@@ -278,7 +278,8 @@ Open console, interact with feature, verify logs:
 ### Step 6: Update GA4 Configuration (Post-Deploy)
 
 After events are live:
-1. Create custom dimensions for new parameters (GA4 Admin → Custom definitions)
+1. Create custom dimensions for new parameters (GA4 Admin → Custom definitions, or from Claude on the Mac
+   with Google's Analytics MCP server: `docs/api-setup.md` → Google Analytics MCP server)
 2. Mark key events if applicable (GA4 Admin → Events)
 3. Update explorations/reports to include new events
 

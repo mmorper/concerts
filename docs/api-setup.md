@@ -11,6 +11,9 @@ The data pipeline uses three Google Cloud services and two music metadata servic
 4. **setlist.fm API** - To fetch concert setlists for Artist Scene liner notes (v1.5.0+)
 5. **Ticketmaster Discovery API** - To fetch upcoming tour dates for artists (v2.0.0+)
 
+Separately, [Google's Analytics MCP server](#google-analytics-mcp-server-claude-on-the-mac) lets
+Claude on the Mac read GA4 reports and register custom dimensions. It isn't part of the pipeline.
+
 ## Google Sheets API Setup
 
 ### 1. Create a Google Cloud Project
@@ -907,3 +910,96 @@ Both APIs stay within free tiers for typical usage:
 **Total monthly cost: $0**
 
 For detailed cost analysis and caching strategy, see [DATA_PIPELINE.md - Geocoding Strategy](DATA_PIPELINE.md#geocoding-strategy).
+
+---
+
+## Google Analytics MCP server (Claude on the Mac)
+
+Google's [`analytics-mcp`](https://github.com/googleanalytics/google-analytics-mcp) (published
+under the `googleanalytics` GitHub organisation) gives Claude Code or Claude Desktop on the Mac
+access to the concerts GA4 property:
+
+- **Read-only by default:** reports, funnels, conversions, real-time, the property's details and
+  its existing custom dimensions (`run_report`, `run_realtime_report`, `get_custom_dimensions_and_metrics`, …).
+- **Writes only when started with `--allow-write`** (version 1.1.0 and later):
+  `create_custom_dimension`, `create_key_event` and `create_property_annotation`. This is how the
+  custom dimensions in #617, #35 and #36 can be registered from a chat.
+
+It runs **on the Mac only**, signed in as you. It can't run in a Claude Code cloud session (the
+sign-in is a file of Google credentials, not an API key), and none of its credentials belong in
+this repository.
+
+**What you need:** the Editor role on the GA4 property (Measurement ID `G-VKSC8MCN5N`, the
+public ID already in the site's pages), and on the Mac `pipx` and the Google Cloud CLI:
+
+```bash
+brew install pipx
+brew install --cask google-cloud-sdk
+pipx ensurepath
+```
+
+### 1. A Google Cloud project with the two Analytics APIs
+
+1. In the [Google Cloud Console](https://console.cloud.google.com/), pick a project you own. The
+   one from [Google Sheets API Setup](#google-sheets-api-setup) is fine.
+2. **APIs & Services → Library:** enable the **Google Analytics Admin API** and the **Google
+   Analytics Data API**.
+3. **APIs & Services → OAuth consent screen:** if the project has none, create one (type
+   External, status Testing) and add your own Google account as a test user.
+
+### 2. An OAuth client for the sign-in
+
+1. **APIs & Services → Credentials → Create credentials → OAuth client ID**, type **Desktop app**,
+   name it `analytics-mcp`.
+2. Download its JSON. It holds a client secret: save it in 1Password ("GA MCP OAuth client") and
+   keep the file **outside this repository**:
+   ```bash
+   mkdir -p ~/.config/analytics-mcp
+   mv ~/Downloads/client_secret_*.json ~/.config/analytics-mcp/client.json
+   chmod 600 ~/.config/analytics-mcp/client.json
+   ```
+
+### 3. Sign in once
+
+```bash
+gcloud auth application-default login \
+  --scopes=https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/analytics.edit,https://www.googleapis.com/auth/cloud-platform \
+  --client-id-file="$HOME/.config/analytics-mcp/client.json"
+```
+
+A browser window asks you to approve. `gcloud` then writes your refresh token to
+`~/.config/gcloud/application_default_credentials.json`. That file is a credential: it stays on
+the Mac, and other tools that use Google's "application default credentials" on the Mac will use
+it too. Leave out the `analytics.edit` scope if you never want writes.
+
+### 4. Add it to Claude
+
+Pinned, read-only (the everyday setting). Replace `<project-id>` with the Cloud project's ID:
+
+```bash
+claude mcp add analytics-mcp --scope user -e GOOGLE_CLOUD_PROJECT=<project-id> \
+  -- pipx run --spec analytics-mcp==1.1.0 analytics-mcp
+```
+
+For setup work, remove it and add it again with writes on, then switch back afterwards:
+
+```bash
+claude mcp remove analytics-mcp --scope user
+claude mcp add analytics-mcp --scope user -e GOOGLE_CLOUD_PROJECT=<project-id> \
+  -- pipx run --spec analytics-mcp==1.1.0 analytics-mcp --allow-write
+```
+
+Claude Desktop takes the same command in its MCP settings (`command: pipx`, `args`: the rest).
+Check that it works by asking Claude to list your Google Analytics accounts: the concerts
+property should be there.
+
+### Using it, and the care it needs
+
+- **Check before approving a write.** A custom dimension counts against the property's limit (50
+  event-scoped on a standard property), and its event parameter can't be changed afterwards. Check
+  the name and the parameter (case-sensitive, as the site sends it) before approving the tool
+  call. Claude asks before each one.
+- **Dimensions aren't retroactive:** data sent before one exists can't be broken down by it.
+- **Keep `--allow-write` off** except while doing setup.
+- **To revoke:** `gcloud auth application-default revoke`, then delete the OAuth client in the
+  Cloud Console. Where these credentials live: [`SECRETS.md`](./SECRETS.md).
