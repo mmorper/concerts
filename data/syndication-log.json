@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-26T19:27:43.865Z",
+  "updatedAt": "2026-11-28T18:00:02.079Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -392,26 +392,21 @@
     {
       "slug": "house-of-blues-anaheim-6-shows-over-3-decades-2",
       "platform": "bluesky",
-      "status": "seeded",
-      "seededAt": "2026-08-22T04:22:15.524Z"
-    },
-    {
-      "slug": "house-of-blues-anaheim-6-shows-over-3-decades-2",
-      "platform": "instagram",
-      "status": "seeded",
-      "seededAt": "2026-08-22T04:22:15.524Z"
+      "status": "posted",
+      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n3fbmqamrt2o",
+      "rkey": "3n3fbmqamrt2o",
+      "postedAt": "2026-11-28T17:56:29.501Z",
+      "tier": 2,
+      "source": "venue-places"
     },
     {
       "slug": "house-of-blues-anaheim-6-shows-over-3-decades-2",
       "platform": "mastodon",
-      "status": "seeded",
-      "seededAt": "2026-08-22T04:22:15.524Z"
-    },
-    {
-      "slug": "house-of-blues-anaheim-6-shows-over-3-decades-2",
-      "platform": "x",
-      "status": "seeded",
-      "seededAt": "2026-08-22T04:22:15.524Z"
+      "status": "posted",
+      "uri": "117695368517517876",
+      "postedAt": "2026-11-28T18:00:02.079Z",
+      "tier": 2,
+      "source": "venue-places"
     },
     {
       "slug": "howard-jones-17-years-between-shows",
