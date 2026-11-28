@@ -96,15 +96,7 @@
           "verdict": "reject"
         },
         "2166E9C8-BB99-41AA-A803-3C4BE4129058": {
-          "verdict": "keep",
-          "artist": "The Dollyrots",
-          "subject": "performer",
-          "crop": {
-            "x": 0.2383,
-            "y": 0,
-            "w": 0.5997,
-            "h": 1
-          }
+          "verdict": "reject"
         },
         "3B07C1A4-6685-4B49-818B-C70D80E2E3AA": {
           "verdict": "reject"
@@ -128,15 +120,7 @@
           "verdict": "reject"
         },
         "55C5E1AC-AEA9-4996-A0CF-6D4498B67D22": {
-          "verdict": "keep",
-          "artist": "The Dollyrots",
-          "subject": "performer",
-          "crop": {
-            "x": 0.208,
-            "y": 0,
-            "w": 0.5997,
-            "h": 1
-          }
+          "verdict": "reject"
         },
         "589EBA7F-CB85-4A05-9B9F-8074B03340C0": {
           "verdict": "keep",
@@ -216,16 +200,7 @@
           "verdict": "reject"
         },
         "73C4D05B-3F67-4581-87B6-C028BA68444D": {
-          "verdict": "keep",
-          "artist": "The Dollyrots",
-          "subject": "performer",
-          "crop": {
-            "x": 0.203,
-            "y": 0,
-            "w": 0.5997,
-            "h": 1
-          },
-          "hero": true
+          "verdict": "reject"
         },
         "742FB9A6-3406-4FF1-BF6C-342127324649": {
           "verdict": "reject"
@@ -528,9 +503,8 @@
         },
         "FD41AC79-9C10-493B-AAED-8B181B5B731B": {
           "verdict": "keep",
-          "artist": "Rancid",
+          "artist": "Transplants",
           "subject": "performer",
-          "hero": true,
           "crop": {
             "x": 0.2402,
             "y": 0,
@@ -897,7 +871,7 @@
         "CA4B6D47-1BE5-4381-877D-8AA7E336CC68": {
           "verdict": "keep",
           "artist": "Howard Jones",
-          "subject": "venue",
+          "subject": "performer",
           "crop": {
             "x": 0,
             "y": 0,
@@ -1124,15 +1098,7 @@
           "verdict": "reject"
         },
         "93C9EA97-677D-4FC8-8D99-385B6A5EB484": {
-          "verdict": "keep",
-          "artist": "Foo Fighters",
-          "subject": "performer",
-          "crop": {
-            "x": 0.0526,
-            "y": 0.1867,
-            "w": 0.9,
-            "h": 0.8127
-          }
+          "verdict": "reject"
         },
         "9C3E3935-5184-4E07-A36A-A60033A56BA0": {
           "verdict": "reject"
@@ -1500,56 +1466,22 @@
       "decidedAt": "2026-08-29T19:15:45.323Z",
       "decisions": {
         "349F4D85-4676-41B5-891B-98C6D7204D7E": {
-          "verdict": "keep",
-          "artist": "Social Distortion",
-          "subject": "performer",
-          "hero": true,
-          "crop": {
-            "x": 0.2582,
-            "y": 0.1171,
-            "w": 0.45,
-            "h": 0.75
-          }
+          "verdict": "reject"
         },
         "7C4384A7-4A18-4095-9E74-A20870399C69": {
           "verdict": "reject"
         },
         "879BD381-30A2-4932-A016-8CA629668415": {
-          "verdict": "keep",
-          "artist": "Social Distortion",
-          "subject": "performer",
-          "crop": {
-            "x": 0.3042,
-            "y": 0.2093,
-            "w": 0.4,
-            "h": 0.6667
-          }
+          "verdict": "reject"
         },
         "9A2A581C-CBE7-4FB1-81A1-509AACB6A474": {
           "verdict": "reject"
         },
         "AE51B199-6652-46BE-B54F-BD5204B6C170": {
-          "verdict": "keep",
-          "artist": "Bad Religion",
-          "subject": "performer",
-          "crop": {
-            "x": 0.0779,
-            "y": 0.1667,
-            "w": 0.5,
-            "h": 0.8333
-          }
+          "verdict": "reject"
         },
         "BB77D0C3-4ACD-448F-9B37-F99D81B04574": {
-          "verdict": "keep",
-          "artist": "Bad Religion",
-          "subject": "performer",
-          "hero": true,
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 0.6,
-            "h": 1
-          }
+          "verdict": "reject"
         }
       }
     },
@@ -1617,7 +1549,8 @@
             "y": 0.0187,
             "w": 0.96,
             "h": 0.8997
-          }
+          },
+          "hero": true
         },
         "24A9A8F2-2856-4B2F-91CC-50426E5A99D6": {
           "verdict": "reject"
@@ -1635,15 +1568,7 @@
           "verdict": "reject"
         },
         "B96F7A75-8EDD-4F1C-98B0-63BE90150BD5": {
-          "verdict": "keep",
-          "artist": "Garbage",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1,
-            "h": 0.9372
-          },
-          "hero": true
+          "verdict": "reject"
         },
         "C2D7AB91-9D20-421F-984E-0150B9A2A809": {
           "verdict": "reject"
@@ -2299,15 +2224,7 @@
           "verdict": "reject"
         },
         "FF2C4C1D-97BE-47A4-A800-3CDF30E50630": {
-          "verdict": "keep",
-          "artist": "Crowded House",
-          "subject": "venue",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1,
-            "h": 0.9375
-          }
+          "verdict": "reject"
         },
         "FFB68C43-0390-4461-B470-DA54A58B714C": {
           "verdict": "reject"
@@ -2510,15 +2427,7 @@
           "verdict": "reject"
         },
         "FEBB5A9F-8A07-4526-94B9-37AD4EAE87C0": {
-          "verdict": "keep",
-          "artist": "Foals",
-          "subject": "performer",
-          "crop": {
-            "x": 0.0249,
-            "y": 0,
-            "w": 0.9,
-            "h": 0.8439
-          }
+          "verdict": "reject"
         },
         "frame:93D5D09A-F943-48EF-86C6-128D6C445A4C:0": {
           "verdict": "keep",
@@ -3067,9 +2976,7 @@
           "hero": true
         },
         "frame:3D0337AF-E0D4-42AD-A624-8C020BA9D9B1:1": {
-          "verdict": "keep",
-          "artist": "Howard Jones",
-          "subject": "performer"
+          "verdict": "reject"
         },
         "frame:B1D4891B-89C4-44E1-9399-1C10197E722D:0": {
           "verdict": "keep",
@@ -3126,15 +3033,7 @@
       "decidedAt": "2026-09-06T14:50:42.134Z",
       "decisions": {
         "083330D8-A8D6-47E8-B43F-D8D190BEDA95": {
-          "verdict": "keep",
-          "artist": "Social Distortion",
-          "subject": "performer",
-          "crop": {
-            "x": 0.3366,
-            "y": 0,
-            "w": 0.4374,
-            "h": 1
-          }
+          "verdict": "reject"
         },
         "1DD76B03-EE57-47B6-BA76-35F074E08CB2": {
           "verdict": "reject"
