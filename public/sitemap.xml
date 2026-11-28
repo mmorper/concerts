@@ -1464,7 +1464,6 @@
     <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=social-distortion&amp;show=2024-12-06</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2024-12-06-social-distortion-01.jpg</image:loc></image:image>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2024-12-06-social-distortion-02.jpg</image:loc></image:image>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2024-12-06-social-distortion-03.jpg</image:loc></image:image>
   </url>
@@ -1480,7 +1479,6 @@
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2024-08-20-howard-jones-01.jpg</image:loc></image:image>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2024-08-20-howard-jones-02.jpg</image:loc></image:image>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2024-08-20-howard-jones-03.jpg</image:loc></image:image>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2024-08-20-howard-jones-04.jpg</image:loc></image:image>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2024-08-20-howard-jones-05.jpg</image:loc></image:image>
   </url>
   <url>
@@ -1552,7 +1550,6 @@
     <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=foals&amp;show=2023-07-18</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2023-07-18-foals-02.jpg</image:loc></image:image>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2023-07-18-foals-03.jpg</image:loc></image:image>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2023-07-18-foals-04.jpg</image:loc></image:image>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2023-07-18-foals-05.jpg</image:loc></image:image>
@@ -1578,7 +1575,6 @@
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2023-05-09-crowded-house-03.jpg</image:loc></image:image>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2023-05-09-venue-01.jpg</image:loc></image:image>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2023-05-09-venue-02.jpg</image:loc></image:image>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2023-05-09-venue-03.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=depeche-mode&amp;show=2023-03-28</loc>
@@ -1680,7 +1676,6 @@
     <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=garbage&amp;show=2019-05-16</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2019-05-16-garbage-01.jpg</image:loc></image:image>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2019-05-16-garbage-02.jpg</image:loc></image:image>
   </url>
   <url>
@@ -1703,15 +1698,6 @@
     <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=social-distortion&amp;show=2018-10-28</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2018-10-28-social-distortion-01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2018-10-28-social-distortion-02.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=bad-religion&amp;show=2018-10-28</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2018-10-28-bad-religion-01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2018-10-28-bad-religion-02.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=gary-numan&amp;show=2018-09-21</loc>
@@ -1762,7 +1748,6 @@
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2017-10-12-foo-fighters-01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2017-10-12-foo-fighters-02.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=bat-fangs&amp;show=2017-10-08</loc>
@@ -1811,7 +1796,7 @@
     <priority>0.6</priority>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2016-09-03-howard-jones-02.jpg</image:loc></image:image>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2016-09-03-howard-jones-03.jpg</image:loc></image:image>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2016-09-03-venue-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2016-09-03-howard-jones-04.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=the-smithereens&amp;show=2016-08-26</loc>
@@ -1923,13 +1908,13 @@
     <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=rancid&amp;show=2013-06-19</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2013-06-19-rancid-01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=transplants&amp;show=2013-06-19</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2013-06-19-transplants-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2013-06-19-transplants-02.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=garbage&amp;show=2013-03-24</loc>
@@ -1983,19 +1968,11 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=the-dollyrots&amp;show=2011-06-10</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2011-06-10-the-dollyrots-01.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=the-dollyrots&amp;show=2011-05-06</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2011-05-06-the-dollyrots-01.jpg</image:loc></image:image>
     <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2011-05-06-the-dollyrots-02.jpg</image:loc></image:image>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2011-05-06-the-dollyrots-03.jpg</image:loc></image:image>
-    <image:image><image:loc>https://concerts.morperhaus.org/images/shows/2011-05-06-the-dollyrots-04.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://concerts.morperhaus.org/?scene=artists&amp;artist=bad-religion&amp;show=2011-04-26</loc>
