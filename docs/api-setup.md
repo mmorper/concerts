@@ -934,7 +934,7 @@ public ID already in the site's pages), and on the Mac `pipx` and the Google Clo
 
 ```bash
 brew install pipx
-brew install --cask google-cloud-sdk
+brew install --cask google-cloud-sdk   # if Homebrew says it was renamed (gcloud-cli), use that
 pipx ensurepath
 ```
 
@@ -944,8 +944,14 @@ pipx ensurepath
    one from [Google Sheets API Setup](#google-sheets-api-setup) is fine.
 2. **APIs & Services → Library:** enable the **Google Analytics Admin API** and the **Google
    Analytics Data API**.
-3. **APIs & Services → OAuth consent screen:** if the project has none, create one (type
-   External, status Testing) and add your own Google account as a test user.
+3. **APIs & Services → OAuth consent screen:** if the project has none, create one.
+   - **Signing in with a Google Workspace account** (your own domain): choose user type
+     **Internal**. The sign-in then lasts until you revoke it.
+   - **Signing in with a personal Gmail account:** choose **External** and add yourself as a test
+     user. While the app's publishing status is **Testing**, Google expires the sign-in after
+     7 days, so step 3 would need redoing every week. To avoid that, click **Publish app** (status
+     In production). It stays unverified, which only means Google shows an "unverified app"
+     warning when you sign in; it's for your account alone.
 
 ### 2. An OAuth client for the sign-in
 
@@ -989,7 +995,9 @@ claude mcp add analytics-mcp --scope user -e GOOGLE_CLOUD_PROJECT=<project-id> \
   -- pipx run --spec analytics-mcp==1.1.0 analytics-mcp --allow-write
 ```
 
-Claude Desktop takes the same command in its MCP settings (`command: pipx`, `args`: the rest).
+Claude Desktop takes the same server in its MCP settings: `command` is `pipx`, `args` are
+`run --spec analytics-mcp==1.1.0 analytics-mcp` (plus `--allow-write` for setup), and
+`GOOGLE_CLOUD_PROJECT` goes under `env`, not in `args`.
 Check that it works by asking Claude to list your Google Analytics accounts: the concerts
 property should be there.
 
