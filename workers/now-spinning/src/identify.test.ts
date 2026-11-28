@@ -209,6 +209,17 @@ describe("photos", () => {
     expect(r.photos.length).toBeLessThanOrEqual(5);
   });
 
+  it("never repeat a photo when one night supplies several covered songs", async () => {
+    // Nile Rodgers played two Bowie songs on 2026-07-31; each cover row carries that night's
+    // three photos. Before the fix the strip showed them twice (A B C A B), as it did for
+    // Alison Moyet's four Yazoo songs at the Hollywood Bowl.
+    const r = await look("David Bowie", "Ashes to Ashes");
+    expect(r.screen).toBe("covers");
+    const urls = r.photos.map((p) => p.url);
+    expect(urls.length).toBeGreaterThan(3);
+    expect(new Set(urls).size).toBe(urls.length);
+  });
+
   it("carry the index's 4:5 thumbnail box as `thumb`", async () => {
     const r = await look("Brian Setzer", "Rock This Town");
     for (const p of r.photos) {

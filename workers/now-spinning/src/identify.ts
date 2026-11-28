@@ -325,11 +325,18 @@ function boxOf(t: unknown): { x: number; y: number; w: number; h: number } | nul
   return { x, y, w, h };
 }
 
-/** Photos from these nights, newest night first. Every caption names the night it is from. */
+/**
+ * Photos from these nights, newest night first. Every caption names the night it is from.
+ * Cover rows are one per song, so a night that supplied several songs arrives several times,
+ * each carrying the same photos: each photo is sent once.
+ */
 function photosOf(nights: { d: string; venue: string; photos: Photo[] }[]): Track["photos"] {
   const out: Track["photos"] = [];
+  const sent = new Set<string>();
   for (const n of [...nights].sort((a, b) => cmp(b.d, a.d))) {
     for (const p of n.photos) {
+      if (sent.has(p.u)) continue;
+      sent.add(p.u);
       const thumb = boxOf(p.t);
       out.push({ url: `${SITE}${p.u}`, caption: `${dateLabel(n.d)} · ${n.venue}`, fx: p.fx, fy: p.fy, ...(thumb ? { thumb } : {}) });
       if (out.length === MAX_PHOTOS) return out;
