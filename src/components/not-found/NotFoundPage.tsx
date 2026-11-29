@@ -17,15 +17,20 @@ import { analytics } from '../../services/analytics'
 /** GA4 caps event parameter values at 100 characters. */
 const GA_PARAM_MAX = 100
 
+/** Parameters for the `page_not_found` event: the path asked for, and where the visit came from. */
+export function notFoundEventParams(pathname: string, referrer: string) {
+  return {
+    page_path: pathname.slice(0, GA_PARAM_MAX),
+    referrer: referrer.slice(0, GA_PARAM_MAX) || '(none)',
+  }
+}
+
 export function NotFoundPage() {
   const { pathname } = useLocation()
   const headerRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
-    analytics.trackEvent('page_not_found', {
-      page_path: pathname.slice(0, GA_PARAM_MAX),
-      referrer: document.referrer.slice(0, GA_PARAM_MAX) || '(none)',
-    })
+    analytics.trackEvent('page_not_found', notFoundEventParams(pathname, document.referrer))
   }, [pathname])
 
   // Tab title and noindex while this page is showing; both restored on the way out.

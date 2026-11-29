@@ -300,6 +300,10 @@ See complete list in: `docs/specs/implemented/global-analytics-tracking.md` (lin
 - `page_nav_clicked` — A link in the secondary pages' header (`PageNav`): `destination`
   (`liner-notes`, `how-it-works`, `whats-playing`, `about`), `current`. Its Ask link sends
   `ask_archive_nav_clicked` with `surface: 'pagenav'` instead
+- `page_not_found` — The catch-all route rendered (`NotFoundPage`): `page_path` (the path asked
+  for) and `referrer` (`'(none)'` for a direct visit), each cut to GA4's 100-character limit.
+  Most of it is crawlers trying made-up paths, so in reports, exclude sessions that contain it
+  to drop that traffic. A real `referrer` on it points to a dead link worth redirecting
 
 ### Scene-Specific Events
 

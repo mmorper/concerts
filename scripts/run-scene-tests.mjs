@@ -31,7 +31,8 @@ const TESTS = [
   'test/scenes/test-map.mjs',
   'test/scenes/test-genres.mjs',
   'test/scenes/test-artists.mjs',
-  'test/scenes/test-now-spinning.mjs'
+  'test/scenes/test-now-spinning.mjs',
+  'test/scenes/test-not-found.mjs'
 ]
 
 const PORT = process.env.SCENE_TEST_PORT || '4178'
