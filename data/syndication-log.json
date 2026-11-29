@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T18:00:02.079Z",
+  "updatedAt": "2026-11-29T18:31:44.075Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -762,26 +762,21 @@
     {
       "slug": "notorious-nile-rodgers-and-duran-duran-39-years-apart",
       "platform": "bluesky",
-      "status": "seeded",
-      "seededAt": "2026-08-22T04:22:15.524Z"
-    },
-    {
-      "slug": "notorious-nile-rodgers-and-duran-duran-39-years-apart",
-      "platform": "instagram",
-      "status": "seeded",
-      "seededAt": "2026-08-22T04:22:15.524Z"
+      "status": "posted",
+      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n3htwidzvn2n",
+      "rkey": "3n3htwidzvn2n",
+      "postedAt": "2026-11-29T18:29:23.665Z",
+      "tier": 1,
+      "source": "personal"
     },
     {
       "slug": "notorious-nile-rodgers-and-duran-duran-39-years-apart",
       "platform": "mastodon",
-      "status": "seeded",
-      "seededAt": "2026-08-22T04:22:15.524Z"
-    },
-    {
-      "slug": "notorious-nile-rodgers-and-duran-duran-39-years-apart",
-      "platform": "x",
-      "status": "seeded",
-      "seededAt": "2026-08-22T04:22:15.524Z"
+      "status": "posted",
+      "uri": "117701155480357373",
+      "postedAt": "2026-11-29T18:31:44.075Z",
+      "tier": 1,
+      "source": "personal"
     },
     {
       "slug": "oingo-boingo-5-more-1987-festival-bill",

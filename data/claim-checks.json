@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T17:56:23.730Z",
+  "updatedAt": "2026-11-29T18:29:17.900Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -250,23 +250,22 @@
     },
     {
       "slug": "july-31-40-years-since-the-art-of-noise",
-      "hash": "8f53c2d936159c91",
-      "checkedAt": "2026-11-27T19:20:22.531Z",
+      "hash": "83be07130269a6ae",
+      "checkedAt": "2026-11-29T18:29:00.093Z",
       "issues": [
-        {
-          "field": "Beat 3",
-          "sentence": "*(Who's Afraid of) The Art of Noise?* was already out.",
-          "kind": "contradicted",
-          "severity": "must-fix",
-          "evidence": "Fact sheet states the 1986-07-31 show was touring behind \"In Visible Silence\" (released 1986-05-01), not \"(Who's Afraid of) The Art of Noise?\" (1984).",
-          "replacement": "*In Visible Silence* was the record they were touring behind that summer."
-        },
         {
           "field": "Beat 1",
           "sentence": "I drove to Costa Mesa with no idea what a live Art of Noise show could possibly be.",
           "kind": "personal-invented",
           "severity": "review",
-          "evidence": "The fact sheet's OWNER-CONFIRMED PERSONAL FACTS only states living in Orange County around 1992; driving to the venue is not confirmed."
+          "evidence": "No owner-confirmed personal fact about driving to this show; fact sheet only confirms living in Orange County around 1992, not this specific 1986 drive."
+        },
+        {
+          "field": "Beat 3",
+          "sentence": "*(Who's Afraid of) The Art of Noise?* was already out.",
+          "kind": "contradicted",
+          "severity": "must-fix",
+          "evidence": "Album timing for 1986-07-31 states the band was touring behind 'In Visible Silence' (released 1986-05-01), not the 1984 debut; citing the earlier album misrepresents what the show was tied to."
         }
       ]
     },
@@ -373,6 +372,27 @@
           "kind": "external",
           "severity": "review",
           "evidence": "The fact sheet records no data on the band's regional fame or audience awareness at this time."
+        }
+      ]
+    },
+    {
+      "slug": "notorious-nile-rodgers-and-duran-duran-39-years-apart",
+      "hash": "74792805f8e7de0a",
+      "checkedAt": "2026-11-29T18:29:17.900Z",
+      "issues": [
+        {
+          "field": "hook",
+          "sentence": "Nile Rodgers produced it.",
+          "kind": "external",
+          "severity": "review",
+          "evidence": "The fact sheet does not state who produced Duran Duran's 'Notorious' album; this is historically true (Nile Rodgers produced 'Notorious') but unconfirmed by the archive data."
+        },
+        {
+          "field": "caption",
+          "sentence": "Nile Rodgers produced that record, and when he performed it in 2026, the claim felt completely legitimate.",
+          "kind": "external",
+          "severity": "review",
+          "evidence": "Producer credit for 'Notorious' is not in the fact sheet; likely true externally but not confirmable from archive data."
         }
       ]
     },
@@ -945,36 +965,36 @@
     },
     {
       "slug": "the-brian-setzer-orchestra-days-after-the-bends-dropped",
-      "hash": "6f712d4e3f5ff71f",
-      "checkedAt": "2026-11-28T17:56:15.366Z",
+      "hash": "1966d840c406d3e7",
+      "checkedAt": "2026-11-29T18:28:54.175Z",
       "issues": [
         {
-          "field": "hook",
+          "field": "Hook",
           "sentence": "Thirteen days after The Bends, rockabilly had a different answer to the same question.",
           "kind": "external",
           "severity": "review",
-          "evidence": "The Bends' release date (March 13, 1995) is not in the fact sheet; this is a true, well-documented fact but unverifiable from the archive data itself."
+          "evidence": "The fact sheet contains no data about Radiohead or The Bends; this is an external release-date claim not in the archive. Believed historically accurate (The Bends released 1995-03-13) but cannot be confirmed from fact sheet."
         },
         {
-          "field": "caption",
+          "field": "Caption",
           "sentence": "Radiohead released The Bends on March 13, 1995.",
           "kind": "external",
           "severity": "review",
-          "evidence": "Not present in the fact sheet, which covers only the archive's own shows/albums; believed true but unconfirmed by archive data."
+          "evidence": "Fact sheet has no Radiohead data; release date not in fact sheet."
         },
         {
-          "field": "beat",
+          "field": "Beat 1",
           "sentence": "The Bends landed March 13, 1995 — Radiohead signaling that guitar music could go somewhere new.",
           "kind": "external",
           "severity": "review",
-          "evidence": "Same unverified external release date as in the hook/caption."
+          "evidence": "Fact sheet has no Radiohead data; release date not in fact sheet."
         },
         {
-          "field": "beat",
+          "field": "Beat 3",
           "sentence": "Setzer's was 40 years older.",
           "kind": "invented-number",
           "severity": "must-fix",
-          "evidence": "No birth year or age for Brian Setzer appears anywhere in the fact sheet, so a specific age-gap figure is unsupported.",
+          "evidence": "Fact sheet gives no basis for a '40 years' age/era comparison for Setzer's style; no such figure appears anywhere in the fact sheet.",
           "replacement": "Setzer's was decades older."
         }
       ]
@@ -1093,61 +1113,48 @@
     },
     {
       "slug": "ub40-35-years-between-shows",
-      "hash": "24f4edf9e8a5cb4e",
-      "checkedAt": "2026-11-28T17:55:59.816Z",
+      "hash": "74a8e8872c45d03d",
+      "checkedAt": "2026-11-29T18:28:43.383Z",
       "issues": [
         {
           "field": "hook",
-          "sentence": "'Red Red Wine' made the setlist when I finally saved UB40 again in 2023, 35 years after the first time.",
+          "sentence": "'Red Red Wine' made the setlist when I finally saw UB40 again in 2023, 35 years after the first time.",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "1988-09-09 to 2023-07-21 is 34 years and about 10 months, not a full 35 years.",
-          "replacement": "'Red Red Wine' made the setlist when I finally saw UB40 again in 2023, nearly 35 years after the first time."
+          "evidence": "First show 1988-09-09, second show 2023-07-21 — that's 34 years and ~10 months, not yet 35 years.",
+          "replacement": "'Red Red Wine' made the setlist when I finally saw UB40 again in 2023, 34 years after the first time."
         },
         {
           "field": "caption",
           "sentence": "Thirty-five years later at Peacock Theater, the Birmingham-meets-Jamaica thing landed exactly the same.",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "1988-09-09 to 2023-07-21 is 34 years and about 10 months, short of 35 full years.",
-          "replacement": "Almost thirty-five years later at Peacock Theater, the Birmingham-meets-Jamaica thing landed exactly the same."
+          "evidence": "1988-09-09 to 2023-07-21 is 34 years and roughly 10 months, short of 35 years.",
+          "replacement": "Thirty-four years later at Peacock Theater, the Birmingham-meets-Jamaica thing landed exactly the same."
         },
         {
-          "field": "beat",
+          "field": "beat 3",
+          "sentence": "Thirty-five years went by before I bought another ticket.",
+          "kind": "contradicted",
+          "severity": "must-fix",
+          "evidence": "1988-09-09 to 2023-07-21 is 34 years and ~10 months, not a full 35 years.",
+          "replacement": "Thirty-four years went by before I bought another ticket."
+        },
+        {
+          "field": "beat 2",
           "sentence": "The Labour of Love covers felt like they'd always existed.",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "There is no setlist on record for the 1988-09-09 show, and the band was touring behind the self-titled 'UB40' album (album 10 of 26), not Labour of Love (1983); the only setlist on file is for 2023-07-21.",
-          "replacement": "The covers felt like they'd always existed."
+          "evidence": "No setlist is on record for the 1988-09-09 show; the known cover-heavy setlist belongs to the 2023-07-21 show, and the 1988 tour was behind the self-titled 'UB40' album, not Labour of Love.",
+          "replacement": "The band's reggae-cover pedigree felt like it had always existed."
         },
         {
-          "field": "beat",
-          "sentence": "Thirty-five years went by before I bought another ticket.",
-          "kind": "contradicted",
-          "severity": "must-fix",
-          "evidence": "1988-09-09 to 2023-07-21 is 34 years and about 10 months, not a full 35 years.",
-          "replacement": "Almost thirty-five years went by before I saw them again."
-        },
-        {
-          "field": "beat",
-          "sentence": "Thirty-five years went by before I bought another ticket.",
+          "field": "beat 4",
+          "sentence": "the thing I'd wondered about in the parking lot",
           "kind": "personal-invented",
           "severity": "review",
-          "evidence": "The fact sheet's owner-confirmed personal facts do not include any statement about buying tickets; this is a concrete personal action not on record."
-        },
-        {
-          "field": "beat",
-          "sentence": "That Birmingham-meets-Jamaica energy — the thing I'd wondered about in the parking lot — was exactly where I'd left it.",
-          "kind": "personal-invented",
-          "severity": "review",
-          "evidence": "Wondering about something in a parking lot is a concrete personal memory not listed in owner-confirmed personal facts."
-        },
-        {
-          "field": "caption",
-          "sentence": "Thirty-five years later at Peacock Theater, the Birmingham-meets-Jamaica thing landed exactly the same.",
-          "kind": "external",
-          "severity": "review",
-          "evidence": "UB40's Birmingham origin and Jamaican-reggae style is widely known but not stated in the fact sheet; likely true but unconfirmed by archive data."
+          "evidence": "No fact sheet entry supports a parking-lot detail; not in OWNER-CONFIRMED PERSONAL FACTS.",
+          "replacement": "the thing I'd wondered about all those years"
         }
       ]
     },
