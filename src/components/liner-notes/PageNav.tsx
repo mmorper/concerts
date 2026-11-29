@@ -14,8 +14,9 @@ import { analytics } from '../../services/analytics'
 type Section = 'liner-notes' | 'whats-playing' | 'about' | 'how-it-works'
 
 interface PageNavProps {
-  /** Which section this page belongs to: underlined in the menu */
-  current: Section
+  /** Which section this page belongs to: underlined in the menu. Omitted on pages outside
+   *  the menu (the not-found page), so nothing is underlined. */
+  current?: Section
   /** Dark theme (What's Playing) vs light theme (Liner Notes) */
   theme: 'dark' | 'light'
 }

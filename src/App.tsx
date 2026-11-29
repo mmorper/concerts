@@ -13,6 +13,7 @@ import { ChangelogToast, ChangelogRSS } from './components/changelog'
 import { WhatsPlayingPage } from './components/changelog/WhatsPlayingPage'
 import { LinerNotesPage, LinerNotePermalink } from './components/liner-notes'
 import { AboutPage } from './components/about'
+import { NotFoundPage } from './components/not-found'
 import { ArchiveChapter, HowItWorksPage, NowSpinningChapter } from './components/how-it-works'
 import { DashboardPage } from './components/dashboard/DashboardPage'
 import { AskDevHarness } from './components/ask/AskDevHarness'
@@ -54,6 +55,8 @@ function App() {
         <Route path="/cascade" element={<Navigate to="/how-it-works/the-archive" replace />} />
         <Route path="/changelog" element={<WhatsPlayingPage />} />
         <Route path="/changelog/rss" element={<ChangelogRSS />} />
+        {/* Anything else: a real "not found" page instead of a blank screen. */}
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       {/* Container B — the Spotlight overlay + its power keys, available over any route. */}
       <AskSpotlight />
