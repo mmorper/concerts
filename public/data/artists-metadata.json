@@ -1759,10 +1759,13 @@
   },
   "nick-heyward": {
     "name": "Nick Heyward",
-    "image": "https://cdn-images.dzcdn.net/images/artist/ba6f49b5fd98f05bb44f52d76ca027ed/500x500-000000-80-0-0.jpg",
-    "genres": [],
-    "source": "deezer",
-    "fetchedAt": "2026-10-25T16:12:31.106Z"
+    "image": "https://r2.theaudiodb.com/images/media/artist/thumb/txvppt1558861631.jpg",
+    "genres": [
+      "New Wave"
+    ],
+    "formed": "1980",
+    "source": "theaudiodb",
+    "fetchedAt": "2026-11-30T19:59:28.371Z"
   },
   "dj-z-trip": {
     "name": "Z-Trip",
@@ -1857,5 +1860,19 @@
     "formed": "2014",
     "source": "theaudiodb",
     "fetchedAt": "2026-11-23T18:59:55.519Z"
+  },
+  "andrew-tosh": {
+    "name": "Andrew Tosh",
+    "image": "https://cdn-images.dzcdn.net/images/artist/c6b16bfe7010d7631b49e45323514af1/500x500-000000-80-0-0.jpg",
+    "genres": [],
+    "source": "deezer",
+    "fetchedAt": "2026-11-30T19:59:30.380Z"
+  },
+  "rebuilder": {
+    "name": "Rebuilder",
+    "image": "https://cdn-images.dzcdn.net/images/artist/289da594432bdbb853711b6f8187109a/500x500-000000-80-0-0.jpg",
+    "genres": [],
+    "source": "deezer",
+    "fetchedAt": "2026-11-30T19:59:31.841Z"
   }
 }

@@ -2452,7 +2452,7 @@
   "danny-elfman": {
     "name": "Danny Elfman",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:12:52.431Z",
+    "fetchedAt": "2026-11-30T19:59:34.412Z",
     "resolvedVia": "search",
     "itunesArtistId": 486493,
     "itunesArtistName": "Danny Elfman",
@@ -2466,20 +2466,20 @@
         "streamingUrl": "https://music.apple.com/us/album/whats-this/1440662430?i=1440662601&uo=4"
       },
       {
-        "name": "The Batman Theme",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a1/c5/42/a1c54215-5e59-1092-20f0-f9afd40a5754/mzaf_10926022040203612918.plus.aac.p.m4a",
-        "durationMs": 158333,
-        "albumName": "Batman (Original Motion Picture Score)",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/ad/65/a6/ad65a6de-0b3c-0dc7-0ff3-900300db7c76/s06.covbfpzf.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/the-batman-theme/41229136?i=41229142&uo=4"
-      },
-      {
         "name": "Main Title",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f1/76/9c/f1769c37-d087-b885-2723-ff86c358f43c/mzaf_4345584946932881049.plus.aac.p.m4a",
         "durationMs": 209907,
         "albumName": "Spider-Man (Original Motion Picture Score)",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/c0/80/b2/c080b28b-8e52-63d5-a54b-39b7b3c2aad1/696998668126.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/main-title/264542087?i=264542090&uo=4"
+      },
+      {
+        "name": "The Batman Theme",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a1/c5/42/a1c54215-5e59-1092-20f0-f9afd40a5754/mzaf_10926022040203612918.plus.aac.p.m4a",
+        "durationMs": 158333,
+        "albumName": "Batman (Original Motion Picture Score)",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/ad/65/a6/ad65a6de-0b3c-0dc7-0ff3-900300db7c76/s06.covbfpzf.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/the-batman-theme/41229136?i=41229142&uo=4"
       },
       {
         "name": "Main Titles (Beetlejuice)",
@@ -2502,7 +2502,7 @@
   "dashboard-confessional": {
     "name": "Dashboard Confessional",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:12:52.984Z",
+    "fetchedAt": "2026-11-30T19:59:35.224Z",
     "resolvedVia": "search",
     "itunesArtistId": 1798548,
     "itunesArtistName": "Dashboard Confessional",
@@ -2552,7 +2552,7 @@
   "devo": {
     "name": "Devo",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:12:55.458Z",
+    "fetchedAt": "2026-11-30T19:59:38.151Z",
     "resolvedVia": "search",
     "itunesArtistId": 191239,
     "itunesArtistName": "Devo",
@@ -2602,7 +2602,7 @@
   "dirty-heads": {
     "name": "Dirty Heads",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:12:56.053Z",
+    "fetchedAt": "2026-11-30T19:59:38.920Z",
     "resolvedVia": "search",
     "itunesArtistId": 287941061,
     "itunesArtistName": "Dirty Heads",
@@ -2624,20 +2624,20 @@
         "streamingUrl": "https://music.apple.com/us/album/oxygen/1694729692?i=1694729699&uo=4"
       },
       {
-        "name": "One of Those Days",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/84/9c/44849c06-a85a-10d5-5703-1aed29a2791b/mzaf_11060735327327181764.plus.aac.p.m4a",
-        "durationMs": 180373,
-        "albumName": "7 Seas",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c4/50/63/c45063bd-a42d-5f7c-655f-a875f07177b0/810202536104.png/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/one-of-those-days/1876377820?i=1876377832&uo=4"
-      },
-      {
         "name": "My Sweet Summer",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fe/e2/67/fee26719-ae0a-fe68-e66a-44035983d8f6/mzaf_70927493263886527.plus.aac.p.m4a",
         "durationMs": 202632,
         "albumName": "Sound of Change",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/2a/c6/22/2ac622b8-d36b-ebe4-fa26-18870e106e32/849320022961.png/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/my-sweet-summer/1692930582?i=1692930584&uo=4"
+      },
+      {
+        "name": "One of Those Days",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/84/9c/44849c06-a85a-10d5-5703-1aed29a2791b/mzaf_11060735327327181764.plus.aac.p.m4a",
+        "durationMs": 180373,
+        "albumName": "7 Seas",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c4/50/63/c45063bd-a42d-5f7c-655f-a875f07177b0/810202536104.png/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/one-of-those-days/1876377820?i=1876377832&uo=4"
       },
       {
         "name": "Cabin by the Sea",
@@ -2652,7 +2652,7 @@
   "dirty-vegas": {
     "name": "Dirty Vegas",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:12:56.800Z",
+    "fetchedAt": "2026-11-30T19:59:39.893Z",
     "resolvedVia": "search",
     "itunesArtistId": 573989,
     "itunesArtistName": "Dirty Vegas",
@@ -2702,7 +2702,7 @@
   "dr-sick": {
     "name": "Dr Sick",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:12:57.255Z",
+    "fetchedAt": "2026-11-30T19:59:40.853Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 1230754055,
     "itunesArtistName": "Dr. Sick",
@@ -2752,7 +2752,7 @@
   "drag-the-river": {
     "name": "Drag The River",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:12:57.857Z",
+    "fetchedAt": "2026-11-30T19:59:42.172Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 42042457,
     "itunesArtistName": "Drag the River",
@@ -2802,7 +2802,7 @@
   "dramarama": {
     "name": "Dramarama",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:12:58.795Z",
+    "fetchedAt": "2026-11-30T19:59:42.875Z",
     "resolvedVia": "search",
     "itunesArtistId": 83511633,
     "itunesArtistName": "Dramarama",
@@ -2840,19 +2840,19 @@
         "streamingUrl": "https://music.apple.com/us/album/what-are-we-gonna-do/342366802?i=342366820&uo=4"
       },
       {
-        "name": "Anything, Anything (I'll Give You) [Live At the China Club]",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ad/a4/e3/ada4e3da-21a7-f2c9-546f-8c306ee0e948/mzaf_16963298551613474993.plus.aac.p.m4a",
-        "durationMs": 228329,
-        "albumName": "Live At the China Club - EP",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/2a/e1/c4/mzi.exzishws.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/anything-anything-ill-give-you-live-at-the-china-club/342348970?i=342349005&uo=4"
+        "name": "Scenario",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/3c/14/103c144a-8252-528a-7fbd-e0e163283b3b/mzaf_14767680015840875644.plus.aac.p.m4a",
+        "durationMs": 258933,
+        "albumName": "Cinema Verite",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b9/73/0a/b9730a68-c5f6-4814-e62f-8c52d349827e/mzi.deyyjlgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/scenario/86731575?i=86729235&uo=4"
       }
     ]
   },
   "dropkick-murphys": {
     "name": "Dropkick Murphys",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:12:59.224Z",
+    "fetchedAt": "2026-11-30T19:59:43.700Z",
     "resolvedVia": "search",
     "itunesArtistId": 2928220,
     "itunesArtistName": "Dropkick Murphys",
@@ -2874,6 +2874,14 @@
         "streamingUrl": "https://music.apple.com/us/album/rose-tattoo/1846366266?i=1846366278&uo=4"
       },
       {
+        "name": "The Season's Upon Us",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/ea/db/18eadb4a-ff78-ea6c-53fc-443339058580/mzaf_13167143348373673549.plus.aac.p.m4a",
+        "durationMs": 242143,
+        "albumName": "SIGNED and SEALED in BLOOD (Deluxe)",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/07/20/b7/0720b7a4-c542-c0cb-33bf-bfddc788d423/0075597959734.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/the-seasons-upon-us/1846366266?i=1846366615&uo=4"
+      },
+      {
         "name": "The Boys Are Back",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a8/17/da/a817dacc-7a39-26e2-da48-3364b75167c4/mzaf_3026344844262706949.plus.aac.p.m4a",
         "durationMs": 199155,
@@ -2888,21 +2896,13 @@
         "albumName": "The Meanest of Times (Deluxe Edition)",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8f/d2/cb/8fd2cbbb-86b4-9dc5-405b-1e31fd557a06/0075597996593.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/the-state-of-massachusetts/1846134882?i=1846134891&uo=4"
-      },
-      {
-        "name": "Johnny, I Hardly Knew Ya",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/cf/b2/1ccfb2b6-b0ae-c83b-c145-65450ab53e7a/mzaf_18063700427750842839.plus.aac.p.m4a",
-        "durationMs": 234653,
-        "albumName": "The Meanest of Times (Deluxe Edition)",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8f/d2/cb/8fd2cbbb-86b4-9dc5-405b-1e31fd557a06/0075597996593.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/johnny-i-hardly-knew-ya/1846134882?i=1846135210&uo=4"
       }
     ]
   },
   "duran-duran": {
     "name": "Duran Duran",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:00.363Z",
+    "fetchedAt": "2026-11-30T19:59:44.407Z",
     "resolvedVia": "search",
     "itunesArtistId": 487384,
     "itunesArtistName": "Duran Duran",
@@ -3002,7 +3002,7 @@
   "echo-and-the-bunnymen": {
     "name": "Echo and the Bunnymen",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:01.984Z",
+    "fetchedAt": "2026-11-30T19:59:45.888Z",
     "resolvedVia": "search",
     "itunesArtistId": 829532,
     "itunesArtistName": "Echo & The Bunnymen",
@@ -3032,39 +3032,31 @@
         "streamingUrl": "https://music.apple.com/us/album/bring-on-the-dancing-horses/31740160?i=31740184&uo=4"
       },
       {
-        "name": "Seven Seas",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/e9/01/00e90144-3414-3ddc-e40d-18087ee992f5/mzaf_4993023926546010421.plus.aac.p.m4a",
-        "durationMs": 199386,
-        "albumName": "Ocean Rain (Deluxe Version)",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/9b/87/d4/9b87d435-b64c-1d93-0a43-baf3f901ae2f/s06.xzfgiiti.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/seven-seas/31739912?i=31739926&uo=4"
-      },
-      {
         "name": "The Cutter",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/48/28/17/482817cc-0cfc-a4a9-c000-e3344ec07057/mzaf_16567665747045764400.plus.aac.p.m4a",
         "durationMs": 232736,
         "albumName": "Porcupine (Expanded Version)",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b1/23/be/b123be9d-939c-2324-2663-f85c895121d8/s06.vaoqhtmw.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/the-cutter/31740123?i=31740125&uo=4"
+      },
+      {
+        "name": "Seven Seas",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/e9/01/00e90144-3414-3ddc-e40d-18087ee992f5/mzaf_4993023926546010421.plus.aac.p.m4a",
+        "durationMs": 199386,
+        "albumName": "Ocean Rain (Deluxe Version)",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/9b/87/d4/9b87d435-b64c-1d93-0a43-baf3f901ae2f/s06.xzfgiiti.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/seven-seas/31739912?i=31739926&uo=4"
       }
     ]
   },
   "eek-a-mouse": {
     "name": "Eek A Mouse",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:02.586Z",
+    "fetchedAt": "2026-11-30T19:59:46.672Z",
     "resolvedVia": "search",
     "itunesArtistId": 348592,
     "itunesArtistName": "Eek-A-Mouse",
     "tracks": [
-      {
-        "name": "Wa-Do-Dem",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0f/23/44/0f2344f4-bb89-9aed-ec8a-a2944bf63697/mzaf_14478296672676117440.plus.aac.p.m4a",
-        "durationMs": 235373,
-        "albumName": "Wa-Do-Dem",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/e8/6e/11/e86e1190-5627-9648-c657-5c9ffbb1e35d/601811003169.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/wa-do-dem/383364321?i=383364834&uo=4"
-      },
       {
         "name": "Ganja Smuggling",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/8a/a8/ad8aa84a-2de9-8673-a438-7a20077079e4/mzaf_9261462934168699155.plus.aac.p.m4a",
@@ -3072,6 +3064,14 @@
         "albumName": "Wa-Do-Dem",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/e8/6e/11/e86e1190-5627-9648-c657-5c9ffbb1e35d/601811003169.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/ganja-smuggling/383364321?i=383365257&uo=4"
+      },
+      {
+        "name": "Wa-Do-Dem",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0f/23/44/0f2344f4-bb89-9aed-ec8a-a2944bf63697/mzaf_14478296672676117440.plus.aac.p.m4a",
+        "durationMs": 235373,
+        "albumName": "Wa-Do-Dem",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/e8/6e/11/e86e1190-5627-9648-c657-5c9ffbb1e35d/601811003169.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/wa-do-dem/383364321?i=383364834&uo=4"
       },
       {
         "name": "Sensi Party",
@@ -3082,27 +3082,27 @@
         "streamingUrl": "https://music.apple.com/us/album/sensi-party/731862198?i=731862229&uo=4"
       },
       {
-        "name": "Noah's Ark",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b8/35/ff/b835ff8f-0fef-9d26-fcfb-26a3a1c9054b/mzaf_17561194057758159166.plus.aac.p.m4a",
-        "durationMs": 204067,
-        "albumName": "Wa-Do-Dem",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/e8/6e/11/e86e1190-5627-9648-c657-5c9ffbb1e35d/601811003169.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/noahs-ark/383364321?i=383365692&uo=4"
-      },
-      {
         "name": "Sensee Party",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/35/6e/d8/356ed870-3967-8678-8395-1b4e0b97787a/mzaf_10305371097071756567.plus.aac.p.m4a",
         "durationMs": 184907,
         "albumName": "The Very Best of Eek-A-Mouse",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d8/c5/33/d8c5338a-e0f5-dce7-0de2-d778ca4a9dbd/601811110560.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/sensee-party/383485671?i=383486090&uo=4"
+      },
+      {
+        "name": "Long Time Ago",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cb/8a/20/cb8a2089-0534-f7d9-f955-ae0edd1c380b/mzaf_12674404556957067877.plus.aac.p.m4a",
+        "durationMs": 205467,
+        "albumName": "Wa-Do-Dem",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/e8/6e/11/e86e1190-5627-9648-c657-5c9ffbb1e35d/601811003169.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/long-time-ago/383364321?i=383366319&uo=4"
       }
     ]
   },
   "el-ten-eleven": {
     "name": "El Ten Eleven",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:03.191Z",
+    "fetchedAt": "2026-11-30T19:59:47.384Z",
     "resolvedVia": "search",
     "itunesArtistId": 46677592,
     "itunesArtistName": "El Ten Eleven",
@@ -3116,22 +3116,6 @@
         "streamingUrl": "https://music.apple.com/us/album/my-only-swerving/1764141470?i=1764141471&uo=4"
       },
       {
-        "name": "Fanshawe",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/b5/ca/d0b5cae3-af3a-be5b-9dfc-496d33e2fea9/mzaf_2446182664422624405.plus.aac.p.m4a",
-        "durationMs": 312000,
-        "albumName": "El Ten Eleven",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fc/c3/ec/fcc3ecf3-a1cc-89d0-c1b3-e8895ce26227/47978.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/fanshawe/1764141470?i=1764141486&uo=4"
-      },
-      {
-        "name": "Connie",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/5f/53/2c5f531f-3323-06d6-fd9f-90b7e36f8b80/mzaf_15980767100561868528.plus.aac.p.m4a",
-        "durationMs": 384600,
-        "albumName": "El Ten Eleven",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fc/c3/ec/fcc3ecf3-a1cc-89d0-c1b3-e8895ce26227/47978.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/connie/1764141470?i=1764141490&uo=4"
-      },
-      {
         "name": "Transitions",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/6a/15/1b6a15aa-01ef-d940-8162-e0bdc198f1c5/mzaf_7280232056753211776.plus.aac.p.m4a",
         "durationMs": 635867,
@@ -3140,31 +3124,39 @@
         "streamingUrl": "https://music.apple.com/us/album/transitions/1472608591?i=1472608599&uo=4"
       },
       {
-        "name": "Central Nervous Piston",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ab/f4/9e/abf49e69-d222-a15e-5a19-9191e382390f/mzaf_6348931018792295266.plus.aac.p.m4a",
-        "durationMs": 290200,
+        "name": "Fanshawe",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/b5/ca/d0b5cae3-af3a-be5b-9dfc-496d33e2fea9/mzaf_2446182664422624405.plus.aac.p.m4a",
+        "durationMs": 312000,
         "albumName": "El Ten Eleven",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fc/c3/ec/fcc3ecf3-a1cc-89d0-c1b3-e8895ce26227/47978.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/central-nervous-piston/1764141470?i=1764141481&uo=4"
+        "streamingUrl": "https://music.apple.com/us/album/fanshawe/1764141470?i=1764141486&uo=4"
+      },
+      {
+        "name": "Sorry About Your Irony",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/78/65/50/7865505f-d1cd-469d-9e80-799214859f7b/mzaf_11495422546076202728.plus.aac.p.m4a",
+        "durationMs": 198440,
+        "albumName": "El Ten Eleven",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fc/c3/ec/fcc3ecf3-a1cc-89d0-c1b3-e8895ce26227/47978.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/sorry-about-your-irony/1764141470?i=1764141472&uo=4"
+      },
+      {
+        "name": "Connie",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/5f/53/2c5f531f-3323-06d6-fd9f-90b7e36f8b80/mzaf_15980767100561868528.plus.aac.p.m4a",
+        "durationMs": 384600,
+        "albumName": "El Ten Eleven",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fc/c3/ec/fcc3ecf3-a1cc-89d0-c1b3-e8895ce26227/47978.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/connie/1764141470?i=1764141490&uo=4"
       }
     ]
   },
   "elton-john": {
     "name": "Elton John",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:03.835Z",
+    "fetchedAt": "2026-11-30T19:59:48.183Z",
     "resolvedVia": "search",
     "itunesArtistId": 54657,
     "itunesArtistName": "Elton John",
     "tracks": [
-      {
-        "name": "I Feel Like A Bullet (In The Gun Of Robert Ford) [Piano / Vocal Version]",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e6/03/09/e60309e1-c545-630a-9bdf-ab7946173d9d/mzaf_3843367934023615077.plus.aac.p.m4a",
-        "durationMs": 331234,
-        "albumName": "Rock Of The Westies (50th Anniversary Edition)",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/79/97/3f/79973f0e-7853-b5fc-9a6b-e7784eb24dfe/26UM1IM00320.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/i-feel-like-a-bullet-in-the-gun-of-robert-ford/6815280603?i=6815281433&uo=4"
-      },
       {
         "name": "Rocket Man (I Think It's Going to Be a Long Long Time)",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/09/6d/8c096da7-10b6-422b-51b6-f1f97a66380d/mzaf_5290536375751623365.plus.aac.p.m4a",
@@ -3190,10 +3182,18 @@
         "streamingUrl": "https://music.apple.com/us/album/bennie-and-the-jets-2014-remaster/1440863013?i=1440863120&uo=4"
       },
       {
+        "name": "Your Song",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/85/f4/5e/85f45e08-8724-4144-54c0-d87f0ac42f51/mzaf_17953656609560449107.plus.aac.p.m4a",
+        "durationMs": 244560,
+        "albumName": "Elton John",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a9/52/e6/a952e6c5-a5e1-a56d-a6f4-b01ca42a4368/06UMGIM50695.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/your-song/1440810640?i=1440810937&uo=4"
+      },
+      {
         "name": "I'm Still Standing",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/25/2c/ff/252cff7a-887a-1086-0aed-2f18da51f973/mzaf_15765186317138488450.plus.aac.p.m4a",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4d/14/f1/4d14f179-6279-5f35-f9c2-a189c22d5fe5/mzaf_4058421935632368379.plus.aac.p.m4a",
         "durationMs": 183440,
-        "albumName": "Too Low For Zero (Bonus Track Version)",
+        "albumName": "Too Low For Zero",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/45/e5/b4/45e5b409-0564-a7a3-186c-1dc116c3ffb7/06UMGIM49712.rgb.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/im-still-standing/1440912988?i=1440912993&uo=4"
       }
@@ -3202,7 +3202,7 @@
   "erasure": {
     "name": "Erasure",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:04.391Z",
+    "fetchedAt": "2026-11-30T19:59:48.851Z",
     "resolvedVia": "search",
     "itunesArtistId": 153089,
     "itunesArtistName": "Erasure",
@@ -3224,14 +3224,6 @@
         "streamingUrl": "https://music.apple.com/us/album/chains-of-love/332852548?i=332852867&uo=4"
       },
       {
-        "name": "Oh L'Amour",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/df/db/1b/dfdb1ba1-07ad-2181-efb3-4ffa16fce0f8/mzaf_10582952899753854794.plus.aac.p.m4a",
-        "durationMs": 186533,
-        "albumName": "Erasure: Pop Deluxe Box (Audio Version)",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a8/3b/16/a83b1649-2eb6-a4df-ffae-cc10cfeee213/mzi.gwhutkhz.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/oh-lamour/311071018?i=311071028&uo=4"
-      },
-      {
         "name": "Always",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/a5/40/7aa540a4-bc29-63f5-dd12-84e31fcf08cb/mzaf_16623319295789974962.plus.aac.p.m4a",
         "durationMs": 237800,
@@ -3240,11 +3232,19 @@
         "streamingUrl": "https://music.apple.com/us/album/always/300953686?i=300953761&uo=4"
       },
       {
+        "name": "Oh L'Amour",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/df/db/1b/dfdb1ba1-07ad-2181-efb3-4ffa16fce0f8/mzaf_10582952899753854794.plus.aac.p.m4a",
+        "durationMs": 186533,
+        "albumName": "Erasure: Pop Deluxe Box (Audio Version)",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a8/3b/16/a83b1649-2eb6-a4df-ffae-cc10cfeee213/mzi.gwhutkhz.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/oh-lamour/311071018?i=311071028&uo=4"
+      },
+      {
         "name": "Take a Chance On Me",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ea/a1/8e/eaa18e38-427c-280c-8ce8-249e9729d926/mzaf_16793775938237575827.plus.aac.p.m4a",
         "durationMs": 225867,
         "albumName": "Abba-Esque - EP",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/90/ab/84/mzi.hspzrhoj.jpg/100x100bb.jpg",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/98/23/76/98237656-4462-7def-8cec-2e3cd77634e0/075596138628.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/take-a-chance-on-me/300950206?i=300950262&uo=4"
       }
     ]
@@ -3252,7 +3252,7 @@
   "eric-johnson": {
     "name": "Eric Johnson",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:04.990Z",
+    "fetchedAt": "2026-11-30T19:59:49.618Z",
     "resolvedVia": "search",
     "itunesArtistId": 194697,
     "itunesArtistName": "Eric Johnson",
@@ -3274,20 +3274,20 @@
         "streamingUrl": "https://music.apple.com/us/album/trademark/724495198?i=724497365&uo=4"
       },
       {
-        "name": "Desert Rose",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/52/98/75/52987511-8b5e-787d-790c-3a1fb18ba851/mzaf_4348900368177723609.plus.aac.p.m4a",
-        "durationMs": 297560,
-        "albumName": "Ah Via Musicom",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a5/4e/23/a54e2374-dca6-333d-c997-f07cb1acb9e1/00724359030852.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/desert-rose/724495198?i=724497096&uo=4"
-      },
-      {
         "name": "Cliffs of Dover (Live)",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/f1/de/90/f1de9063-37dc-5a67-1871-e84efd501c92/mzaf_4295370560463808217.plus.aac.p.m4a",
         "durationMs": 373320,
         "albumName": "Live From Austin, TX",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/93/35/4a/93354acb-2e96-4848-3ab5-e13b04ac2406/0607396608430.png/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/cliffs-of-dover-live/1436921625?i=1436921645&uo=4"
+      },
+      {
+        "name": "Manhattan",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/fe/b2/c9feb21a-2366-959c-59fa-26ffbf95c249/mzaf_5783726777678538345.plus.aac.p.m4a",
+        "durationMs": 292600,
+        "albumName": "Venus Isle",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/1e/75/2e/1e752eab-7930-c8f4-00b5-f586debe8e2a/00077779833153.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/manhattan/724666923?i=724667332&uo=4"
       },
       {
         "name": "S. R. V.",
@@ -3302,7 +3302,7 @@
   "fear": {
     "name": "Fear",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:05.590Z",
+    "fetchedAt": "2026-11-30T19:59:50.520Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 45099030,
     "itunesArtistName": "FEAR",
@@ -3324,35 +3324,35 @@
         "streamingUrl": "https://music.apple.com/us/album/the-trouble-today-with-women-the-mouth-dont-stop/1777075362?i=1777075363&uo=4"
       },
       {
-        "name": "Dirty Deeds Done Dirt Cheap",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/d5/ff/93/d5ff9332-3de1-030d-21e7-612a112351ef/mzaf_3780649712705399556.plus.aac.p.m4a",
-        "durationMs": 214413,
-        "albumName": "High Voltage Punk - A Tribute To AC/DC",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/56/85/a1/5685a139-51a1-4670-1da8-6310d543443b/889466365867.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/dirty-deeds-done-dirt-cheap/1687116368?i=1687116373&uo=4"
-      },
-      {
-        "name": "More Beer",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/1b/51/491b5191-bdb0-41ff-8133-bdb46e5cd587/mzaf_1485256940587894170.plus.aac.p.m4a",
-        "durationMs": 221544,
-        "albumName": "More Beer (35th Anniversary Deluxe Edition) Original Album",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0f/b9/d2/0fb9d280-08bf-3216-bd42-c4f63f4f99aa/artwork.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/more-beer/1777075362?i=1777075365&uo=4"
-      },
-      {
         "name": "I Don't Care About You",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a6/7e/15/a67e151f-8012-d4cc-ea45-28adb1a7f4ac/mzaf_8102216233868430.plus.aac.p.m4a",
         "durationMs": 109916,
         "albumName": "The Record",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/94/37/b5/9437b590-e9b4-ae89-dbd7-04a0049e4ec8/artwork.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/i-dont-care-about-you/1886918793?i=1886918797&uo=4"
+      },
+      {
+        "name": "Let's Have A War",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/80/90/af809002-11ef-4717-f274-061aba6b6b69/mzaf_489652277232283209.plus.aac.p.m4a",
+        "durationMs": 140672,
+        "albumName": "The Record",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/94/37/b5/9437b590-e9b4-ae89-dbd7-04a0049e4ec8/artwork.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/lets-have-a-war/1886918793?i=1886918794&uo=4"
+      },
+      {
+        "name": "I Love Living In The City (Single Version)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ab/dd/1d/abdd1d62-016b-d5ef-f810-00ad951f008e/mzaf_17725437682942292516.plus.aac.p.m4a",
+        "durationMs": 130101,
+        "albumName": "I Love Living In The City (Deluxe Edition) - EP",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/88/90/ed/8890ed3e-1da6-a71d-ceea-a1c03b952086/artwork.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/i-love-living-in-the-city-single-version/1775592798?i=1775593039&uo=4"
       }
     ]
   },
   "fishbone": {
     "name": "Fishbone",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:06.192Z",
+    "fetchedAt": "2026-11-30T19:59:51.224Z",
     "resolvedVia": "search",
     "itunesArtistId": 334337,
     "itunesArtistName": "Fishbone",
@@ -3382,27 +3382,27 @@
         "streamingUrl": "https://music.apple.com/us/album/skankin-to-the-beat/193883610?i=193883713&uo=4"
       },
       {
-        "name": "Bonin' In the Boneyard",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cd/aa/13/cdaa13ff-59a2-0c23-0ee6-5386ae13c0b7/mzaf_1611246174778360408.plus.aac.p.m4a",
-        "durationMs": 283874,
-        "albumName": "Truth and Soul",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/09/89/7d/mzi.sviubkbd.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/bonin-in-the-boneyard/196393427?i=196394451&uo=4"
-      },
-      {
         "name": "Freddie's Dead",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/02/54/5d025471-0cb3-a934-63a1-e2af31da52b7/mzaf_18004363716679739653.plus.aac.p.m4a",
         "durationMs": 269408,
         "albumName": "Truth and Soul",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/09/89/7d/mzi.sviubkbd.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/freddies-dead/196393427?i=196393444&uo=4"
+      },
+      {
+        "name": "Bonin' In the Boneyard",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cd/aa/13/cdaa13ff-59a2-0c23-0ee6-5386ae13c0b7/mzaf_1611246174778360408.plus.aac.p.m4a",
+        "durationMs": 283874,
+        "albumName": "Truth and Soul",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/09/89/7d/mzi.sviubkbd.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/bonin-in-the-boneyard/196393427?i=196394451&uo=4"
       }
     ]
   },
   "flock-of-seagulls": {
     "name": "Flock of Seagulls",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:06.820Z",
+    "fetchedAt": "2026-11-30T19:59:51.961Z",
     "resolvedVia": "search",
     "itunesArtistId": 2323031,
     "itunesArtistName": "A Flock of Seagulls",
@@ -3452,7 +3452,7 @@
   "foals": {
     "name": "Foals",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:07.395Z",
+    "fetchedAt": "2026-11-30T19:59:52.650Z",
     "resolvedVia": "search",
     "itunesArtistId": 192738057,
     "itunesArtistName": "Foals",
@@ -3464,14 +3464,6 @@
         "albumName": "Life Is Yours",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f3/bc/df/f3bcdf5e-4a18-d699-b47e-3cfe9fb2684d/190296242441.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/2am/1608050741?i=1608050745&uo=4"
-      },
-      {
-        "name": "Olympic Airways",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/d4/21/9ad4212c-9c5c-5023-bc1d-69897c004fab/mzaf_14690890123256576016.plus.aac.p.m4a",
-        "durationMs": 252093,
-        "albumName": "Antidotes (Bonus Track Version)",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/2a/2d/5a/2a2d5a85-5948-84f9-130d-6423d4b2b004/098787077568.png/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/olympic-airways/276305223?i=276305236&uo=4"
       },
       {
         "name": "Late Night (Solomun Remix)",
@@ -3490,19 +3482,27 @@
         "streamingUrl": "https://music.apple.com/us/album/spanish-sahara/369960478?i=369960569&uo=4"
       },
       {
-        "name": "My Number",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/fe/3d/94/fe3d9498-9b87-80ed-b9ae-5918d7f523ce/mzaf_1025082944737794724.plus.aac.p.m4a",
-        "durationMs": 238853,
-        "albumName": "Holy Fire",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/c7/0c/c9/c70cc9b1-ad6e-4cfa-e81b-49bacce6c5ba/825646535835.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/my-number/573269843?i=573270009&uo=4"
+        "name": "Wake Me Up",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/03/6b/48036b65-d236-7a97-9ce9-f1142dc5fb8a/mzaf_14181788071021374265.plus.aac.p.m4a",
+        "durationMs": 263659,
+        "albumName": "Wake Me Up - Single",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a0/71/2b/a0712bea-47fc-fd66-d04f-00ae40247a63/190296403811.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/wake-me-up/1590409376?i=1590409380&uo=4"
+      },
+      {
+        "name": "Mountain At My Gates",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/34/ac/bb/34acbb9e-058b-8c69-0229-70a7f3d57315/mzaf_8350102050124359865.plus.aac.p.m4a",
+        "durationMs": 244293,
+        "albumName": "What Went Down (Deluxe)",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/87/51/b4/8751b48e-af57-0203-abde-72ecfb735cb0/dj.tdwqiakp.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/mountain-at-my-gates/1003530936?i=1003530938&uo=4"
       }
     ]
   },
   "foo-fighters": {
     "name": "Foo Fighters",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:07.996Z",
+    "fetchedAt": "2026-11-30T19:59:53.427Z",
     "resolvedVia": "search",
     "itunesArtistId": 6906197,
     "itunesArtistName": "Foo Fighters",
@@ -3524,12 +3524,12 @@
         "streamingUrl": "https://music.apple.com/us/album/my-hero/362133451?i=362133488&uo=4"
       },
       {
-        "name": "The Pretender",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5f/41/f8/5f41f86a-1d7a-0c1e-7b29-55cd5fa40c4c/mzaf_1876575708645472937.plus.aac.p.m4a",
-        "durationMs": 269306,
-        "albumName": "Echoes, Silence, Patience & Grace",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1a/a8/d2/1aa8d22d-f1ab-0462-e6f0-4f19b2594383/886971151626.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/the-pretender/262743410?i=262743414&uo=4"
+        "name": "Learn to Fly",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/14/14/63/1414637f-d936-d873-86dd-bf64d8310ef0/mzaf_8349182928810279196.plus.aac.p.m4a",
+        "durationMs": 235293,
+        "albumName": "There Is Nothing Left to Lose",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ef/02/55/ef025575-aa1d-efc2-f789-04f592275b8a/888880335630.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/learn-to-fly/278229648?i=278229654&uo=4"
       },
       {
         "name": "Best of You",
@@ -3540,19 +3540,19 @@
         "streamingUrl": "https://music.apple.com/us/album/best-of-you/300855107?i=300855110&uo=4"
       },
       {
-        "name": "Learn to Fly",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/14/14/63/1414637f-d936-d873-86dd-bf64d8310ef0/mzaf_8349182928810279196.plus.aac.p.m4a",
-        "durationMs": 235293,
-        "albumName": "There Is Nothing Left to Lose",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ef/02/55/ef025575-aa1d-efc2-f789-04f592275b8a/888880335630.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/learn-to-fly/278229648?i=278229654&uo=4"
+        "name": "The Pretender",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5f/41/f8/5f41f86a-1d7a-0c1e-7b29-55cd5fa40c4c/mzaf_1876575708645472937.plus.aac.p.m4a",
+        "durationMs": 269306,
+        "albumName": "Echoes, Silence, Patience & Grace",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1a/a8/d2/1aa8d22d-f1ab-0462-e6f0-4f19b2594383/886971151626.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/the-pretender/262743410?i=262743414&uo=4"
       }
     ]
   },
   "fountains-of-wayne": {
     "name": "Fountains of Wayne",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:08.637Z",
+    "fetchedAt": "2026-11-30T19:59:54.155Z",
     "resolvedVia": "search",
     "itunesArtistId": 154213,
     "itunesArtistName": "Fountains Of Wayne",
@@ -3564,6 +3564,14 @@
         "albumName": "Welcome Interstate Managers",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1e/45/bd/1e45bdc7-54fb-1b2c-e401-b30ce8e08442/13UABIM51319.rgb.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/stacys-mom/712721721?i=712721787&uo=4"
+      },
+      {
+        "name": "Hackensack",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/03/f4/e8/03f4e8bc-b946-d21d-0af5-b6602846f490/mzaf_17669845761049074528.plus.aac.p.m4a",
+        "durationMs": 180093,
+        "albumName": "Welcome Interstate Managers",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1e/45/bd/1e45bdc7-54fb-1b2c-e401-b30ce8e08442/13UABIM51319.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/hackensack/712721721?i=712721790&uo=4"
       },
       {
         "name": "Sink to the Bottom",
@@ -3588,21 +3596,13 @@
         "albumName": "Welcome Interstate Managers",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1e/45/bd/1e45bdc7-54fb-1b2c-e401-b30ce8e08442/13UABIM51319.rgb.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/hey-julie/712721721?i=712721805&uo=4"
-      },
-      {
-        "name": "Hackensack",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/03/f4/e8/03f4e8bc-b946-d21d-0af5-b6602846f490/mzaf_17669845761049074528.plus.aac.p.m4a",
-        "durationMs": 180093,
-        "albumName": "Welcome Interstate Managers",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1e/45/bd/1e45bdc7-54fb-1b2c-e401-b30ce8e08442/13UABIM51319.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/hackensack/712721721?i=712721790&uo=4"
       }
     ]
   },
   "future-islands": {
     "name": "Future Islands",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:09.196Z",
+    "fetchedAt": "2026-11-30T19:59:54.931Z",
     "resolvedVia": "search",
     "itunesArtistId": 288437518,
     "itunesArtistName": "Future Islands",
@@ -3616,14 +3616,6 @@
         "streamingUrl": "https://music.apple.com/us/album/seasons-waiting-on-you/791124020?i=791124024&uo=4"
       },
       {
-        "name": "King of Sweden",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e8/1b/ef/e81bef64-077e-a5e0-503b-258b0342f417/mzaf_3792702100703697185.plus.aac.p.m4a",
-        "durationMs": 251733,
-        "albumName": "King of Sweden - Single",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/de/8b/3c/de8b3c57-f373-9fd0-5d7d-9986e0622e75/191400049055.png/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/king-of-sweden/1607172818?i=1607172826&uo=4"
-      },
-      {
         "name": "For Sure",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ad/45/b3/ad45b3b9-9e4e-0502-7bf2-6918c928c2e7/mzaf_13167721781711020285.plus.aac.p.m4a",
         "durationMs": 205250,
@@ -3632,27 +3624,35 @@
         "streamingUrl": "https://music.apple.com/us/album/for-sure/1519566622?i=1519566625&uo=4"
       },
       {
-        "name": "The Tower",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b3/82/29/b38229dd-2094-3e64-167f-a4e17d2813f9/mzaf_5569150092466067861.plus.aac.p.m4a",
-        "durationMs": 216867,
-        "albumName": "People Who Aren’t There Anymore",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/7f/eb/70/7feb70b4-e352-cc3c-e64c-44c74d5ddcb8/191400062177.png/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/the-tower/1710447164?i=1710447352&uo=4"
+        "name": "Long Flight",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/36/cc/b3/36ccb36a-aa8f-f4dd-ac5f-663ae4f6c129/mzaf_8601085434146896984.plus.aac.p.m4a",
+        "durationMs": 315440,
+        "albumName": "In Evening Air",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/07/cf/c1/07cfc185-6bd2-93a5-d2ab-8dbd3cf6210d/191400101067.png/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/long-flight/6839180805?i=6839180810&uo=4"
       },
       {
-        "name": "A Dream of You and Me",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/92/5a/65/925a6554-bdbf-1a74-3ead-2c30c7a6c153/mzaf_8118764377720895170.plus.aac.p.m4a",
-        "durationMs": 239307,
-        "albumName": "Singles",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/47/43/80/47438060-5bc3-6068-9117-93613414aec9/652637340259.png/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/a-dream-of-you-and-me/791124020?i=791124035&uo=4"
+        "name": "Inch of Dust",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/cd/8c/afcd8cdc-98e4-43a9-cc38-53ad7cf37e58/mzaf_1629372031259250538.plus.aac.p.m4a",
+        "durationMs": 213973,
+        "albumName": "In Evening Air",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/07/cf/c1/07cfc185-6bd2-93a5-d2ab-8dbd3cf6210d/191400101067.png/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/inch-of-dust/6839180805?i=6839180911&uo=4"
+      },
+      {
+        "name": "An Apology",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e8/f4/38/e8f4386f-fae4-30ae-11c3-c9c52606233d/mzaf_5185414242089033752.plus.aac.p.m4a",
+        "durationMs": 223667,
+        "albumName": "In Evening Air",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/07/cf/c1/07cfc185-6bd2-93a5-d2ab-8dbd3cf6210d/191400101067.png/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/an-apology/6839180805?i=6839180814&uo=4"
       }
     ]
   },
   "garbage": {
     "name": "Garbage",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:09.798Z",
+    "fetchedAt": "2026-11-30T19:59:55.736Z",
     "resolvedVia": "search",
     "itunesArtistId": 109997,
     "itunesArtistName": "Garbage",
@@ -3702,7 +3702,7 @@
   "gary-clark-jr": {
     "name": "Gary Clark Jr.",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:10.402Z",
+    "fetchedAt": "2026-11-30T19:59:56.564Z",
     "resolvedVia": "search",
     "itunesArtistId": 266463936,
     "itunesArtistName": "Gary Clark Jr.",
@@ -3732,27 +3732,27 @@
         "streamingUrl": "https://music.apple.com/us/album/wild/1512885758?i=1512885764&uo=4"
       },
       {
-        "name": "Don't Owe You a Thang",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9f/5c/29/9f5c294b-e414-392e-7553-6c23605bdf31/mzaf_12742591933477806583.plus.aac.p.m4a",
-        "durationMs": 215867,
-        "albumName": "The Bright Lights - EP",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/37/36/04/37360406-0311-feb8-d3f6-9760f8f8b047/mzi.cetbnpmo.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/dont-owe-you-a-thang/455141519?i=455141526&uo=4"
-      },
-      {
         "name": "Pearl Cadillac",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/61/99/2461993f-cb72-6139-ce5a-08dcbe4d38eb/mzaf_9924115742999447440.plus.aac.p.m4a",
         "durationMs": 305533,
         "albumName": "This Land",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/82/a7/a3/82a7a3d4-0558-7d16-e428-b67b244c04a6/093624902263.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/pearl-cadillac/1447538299?i=1447538359&uo=4"
+      },
+      {
+        "name": "Don't Owe You a Thang",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9f/5c/29/9f5c294b-e414-392e-7553-6c23605bdf31/mzaf_12742591933477806583.plus.aac.p.m4a",
+        "durationMs": 215867,
+        "albumName": "The Bright Lights - EP",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/37/36/04/37360406-0311-feb8-d3f6-9760f8f8b047/mzi.cetbnpmo.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/dont-owe-you-a-thang/455141519?i=455141526&uo=4"
       }
     ]
   },
   "gary-numan": {
     "name": "Gary Numan",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:10.999Z",
+    "fetchedAt": "2026-11-30T19:59:57.354Z",
     "resolvedVia": "search",
     "itunesArtistId": 2780160,
     "itunesArtistName": "Gary Numan",
@@ -3774,36 +3774,36 @@
         "streamingUrl": "https://music.apple.com/us/album/cars/251652523?i=251652727&uo=4"
       },
       {
-        "name": "The Fall",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0f/3b/f3/0f3bf334-d73d-9926-2c50-102ec0479d33/mzaf_16311170832697057355.plus.aac.p.m4a",
-        "durationMs": 259800,
-        "albumName": "Dead Son Rising",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/e7/12/c8e712ea-982d-4919-10c0-d60572c3785b/4099964295184.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/the-fall/6813580446?i=6813580482&uo=4"
+        "name": "Are 'Friends' Electric? (1998 Remaster)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9c/ac/9e/9cac9e71-d65e-fb5e-a22c-fde5c8e1da9d/mzaf_15376987148163692988.plus.aac.p.m4a",
+        "durationMs": 323133,
+        "albumName": "Replicas (1998 Remaster)",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/c0/89/a9/c089a977-548d-da89-a601-0f0eb050ee9f/607618000707.png/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/are-friends-electric-1998-remaster/1027458090?i=1027458755&uo=4"
       },
       {
-        "name": "For the Rest of My Life",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/f6/37/76f6371e-c07a-dccb-3be6-b2f8f9fc7f52/mzaf_12986104216222731845.plus.aac.p.m4a",
-        "durationMs": 301973,
-        "albumName": "Dead Son Rising",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/e7/12/c8e712ea-982d-4919-10c0-d60572c3785b/4099964295184.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/for-the-rest-of-my-life/6813580446?i=6813580472&uo=4"
+        "name": "Metal",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ed/5c/77/ed5c7792-b601-592e-b267-c444b1e7abb2/mzaf_11908882512535578753.plus.aac.p.m4a",
+        "durationMs": 212933,
+        "albumName": "The Pleasure Principle (Bonus Tracks)",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6d/48/fd/6d48fdae-76f8-cb9b-62c6-51606741c7d5/607618001063.png/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/metal/251652523?i=251652538&uo=4"
       },
       {
-        "name": "When the Sky Bleeds, He Will Come",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/58/0c/79/580c797e-9824-01b5-0388-66f58a3d9bd7/mzaf_17520146874675625966.plus.aac.p.m4a",
-        "durationMs": 287093,
-        "albumName": "Dead Son Rising",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/e7/12/c8e712ea-982d-4919-10c0-d60572c3785b/4099964295184.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/when-the-sky-bleeds-he-will-come/6813580446?i=6813580468&uo=4"
+        "name": "My Name Is Ruin",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/ce/95/20ce9500-d7d4-54f9-f6c9-05f1712835ca/mzaf_11031756537410971816.plus.aac.p.m4a",
+        "durationMs": 377612,
+        "albumName": "Savage (Songs from a Broken World)",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/da/68/03/da6803d7-5339-f2e0-81c3-3e2a271e80bd/4050538309867.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/my-name-is-ruin/1438756581?i=1438756584&uo=4"
       }
     ]
   },
   "gene-loves-jezebel": {
     "name": "Gene Loves Jezebel",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:11.599Z",
-    "resolvedVia": "alias",
+    "fetchedAt": "2026-11-30T19:59:58.056Z",
+    "resolvedVia": "search",
     "itunesArtistId": 3025002,
     "itunesArtistName": "Gene Loves Jezebel",
     "tracks": [
@@ -3824,14 +3824,6 @@
         "streamingUrl": "https://music.apple.com/us/album/the-motion-of-love/3025040?i=3025025&uo=4"
       },
       {
-        "name": "Heartache",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/5a/6e/e9/5a6ee91f-c2fb-1098-7771-7dc84dc36e5a/mzaf_4897221950972387931.plus.aac.p.m4a",
-        "durationMs": 262333,
-        "albumName": "Discover",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9a/21/f8/9a21f8e4-d094-cf26-af4b-6145568a215f/607618201326.png/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/heartache/61473390?i=61471769&uo=4"
-      },
-      {
         "name": "Jealous",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/22/d2/bc/22d2bc5f-4547-27d8-6ffb-6f5e37a646aa/mzaf_10066199855953229474.plus.aac.p.m4a",
         "durationMs": 231533,
@@ -3840,19 +3832,27 @@
         "streamingUrl": "https://music.apple.com/us/album/jealous/3025040?i=3025029&uo=4"
       },
       {
-        "name": "Desire (Extended Version)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/94/57/fc/9457fcf7-0edc-7bfb-33aa-a36f7271769c/mzaf_6052906413550445598.plus.aac.p.m4a",
-        "durationMs": 344240,
-        "albumName": "Immigrant",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8f/97/15/8f9715d9-21bc-6441-f4c6-d7aa73e88e6b/607618201258.png/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/desire-extended-version/1450121784?i=1450121919&uo=4"
+        "name": "Heartache",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/5a/6e/e9/5a6ee91f-c2fb-1098-7771-7dc84dc36e5a/mzaf_4897221950972387931.plus.aac.p.m4a",
+        "durationMs": 262333,
+        "albumName": "Discover",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9a/21/f8/9a21f8e4-d094-cf26-af4b-6145568a215f/607618201326.png/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/heartache/61473390?i=61471769&uo=4"
+      },
+      {
+        "name": "Gorgeous",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/da/57/4a/da574a5d-c7a9-15bf-54f2-b40a17ad0e50/mzaf_5039329986957915778.plus.aac.p.m4a",
+        "durationMs": 225533,
+        "albumName": "Voodoo Dollies - The Best of Gene Loves Jezebel",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/28/1b/b2/281bb205-9df7-d0a8-074b-79e3165f3b04/607618201623.png/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/gorgeous/3025040?i=3025023&uo=4"
       }
     ]
   },
   "george-michael": {
     "name": "George Michael",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:12.212Z",
+    "fetchedAt": "2026-11-30T19:59:58.901Z",
     "resolvedVia": "search",
     "itunesArtistId": 894337,
     "itunesArtistName": "George Michael",
@@ -3874,6 +3874,14 @@
         "streamingUrl": "https://music.apple.com/us/album/father-figure/395918916?i=395918959&uo=4"
       },
       {
+        "name": "Cowboys and Angels (2010 Remastered Version)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/a1/d6/3ba1d6b9-6d6b-6c99-d760-d2489fb5da1b/mzaf_3940025218841856240.plus.aac.p.m4a",
+        "durationMs": 434867,
+        "albumName": "Ladies & Gentlemen",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/89/46/95/8946959a-e959-f22d-ced2-745feb799454/mzm.upagbaeg.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/cowboys-and-angels-2010-remastered-version/429945575?i=429945677&uo=4"
+      },
+      {
         "name": "Careless Whisper",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7c/bb/d8/7cbbd80c-29a1-6142-d0f3-de33e8569a0e/mzaf_12978360432335063808.plus.aac.p.m4a",
         "durationMs": 300107,
@@ -3888,21 +3896,13 @@
         "albumName": "Faith (2010 Remastered)",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/87/29/d2/8729d243-f06f-e588-3ddf-ffa87a2ce17e/mzi.yupygcca.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/one-more-try/395918916?i=395918961&uo=4"
-      },
-      {
-        "name": "Faith",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a5/a0/b9/a5a0b9b5-25c0-eea4-aff5-e653eb2144a5/mzaf_12972342335011969375.plus.aac.p.m4a",
-        "durationMs": 195770,
-        "albumName": "Twenty Five",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/47/55/0c/47550cd6-7ef5-bf86-c194-c7695d63c759/dj.xuditatj.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/faith/282658449?i=282658468&uo=4"
       }
     ]
   },
   "gorillaz": {
     "name": "Gorillaz",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:12.805Z",
+    "fetchedAt": "2026-11-30T20:00:01.817Z",
     "resolvedVia": "search",
     "itunesArtistId": 567072,
     "itunesArtistName": "Gorillaz",
@@ -3952,7 +3952,7 @@
   "haircut-100": {
     "name": "Haircut 100",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:13.404Z",
+    "fetchedAt": "2026-11-30T20:00:02.515Z",
     "resolvedVia": "search",
     "itunesArtistId": 13653048,
     "itunesArtistName": "Haircut 100",
@@ -3982,27 +3982,27 @@
         "streamingUrl": "https://music.apple.com/us/album/fantastic-day/288989497?i=288989522&uo=4"
       },
       {
-        "name": "Love Plus One (12\" Version)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/48/18/f24818cc-b523-0080-3b51-170d313f8aaa/mzaf_11567737737682701123.plus.aac.p.m4a",
-        "durationMs": 339248,
-        "albumName": "Pelican West - 40th Anniversary",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/35/0d/3e/350d3ea7-39d7-1af4-1215-f8ea8c245cf9/196589801821.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/love-plus-one-12-version/1667532975?i=1667533387&uo=4"
-      },
-      {
         "name": "Lemon Firebrigade",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/b6/0c/ca/b60ccaff-9737-111c-6f77-5bb88082eb78/mzaf_10359071894107707584.plus.aac.p.m4a",
         "durationMs": 234360,
         "albumName": "Pelican West Plus",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/d1/36/50/mzi.ajfopjmy.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/lemon-firebrigade/288989497?i=288989516&uo=4"
+      },
+      {
+        "name": "Nobody's Fool",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/5e/4d/70/5e4d706a-d3a7-7bfe-4239-371e8d0a76cd/mzaf_11047114821819148191.plus.aac.p.m4a",
+        "durationMs": 257867,
+        "albumName": "The Very Best of Nick Heyward & Haircut 100",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/08/27/2b/08272b91-7a2d-7253-8ffc-df24a7607228/mzi.mbmmzhdw.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/nobodys-fool/256002996?i=256003632&uo=4"
       }
     ]
   },
   "hatcham-social": {
     "name": "Hatcham Social",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:14.006Z",
+    "fetchedAt": "2026-11-30T20:00:03.209Z",
     "resolvedVia": "search",
     "itunesArtistId": 259863987,
     "itunesArtistName": "Hatcham Social",
@@ -4052,7 +4052,7 @@
   "heart": {
     "name": "Heart",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:14.609Z",
+    "fetchedAt": "2026-11-30T20:00:04.021Z",
     "resolvedVia": "search",
     "itunesArtistId": 487883,
     "itunesArtistName": "Heart",
@@ -4074,20 +4074,20 @@
         "streamingUrl": "https://music.apple.com/us/album/barracuda/193520066?i=193520079&uo=4"
       },
       {
-        "name": "Alone",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8b/f9/99/8bf9995e-6a0f-fb40-d1d7-6b7ce97080dc/mzaf_13640551311416068827.plus.aac.p.m4a",
-        "durationMs": 219293,
-        "albumName": "Greatest Hits 1985-1995",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2b/d4/d5/2bd4d595-6839-5d35-a601-a74045f1f7b1/00724352680351.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/alone/725786124?i=725786574&uo=4"
-      },
-      {
         "name": "Magic Man",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/bd/93/24bd93c5-2011-32c3-f67f-48f8ebbea41a/mzaf_137028963923356712.plus.aac.p.m4a",
         "durationMs": 329449,
         "albumName": "Dreamboat Annie",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/6b/eb/a8/6beba879-07ae-a03f-c1bc-091ca7064842/13UMGIM47968.rgb.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/magic-man/1440830899?i=1440830903&uo=4"
+      },
+      {
+        "name": "Alone",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8b/f9/99/8bf9995e-6a0f-fb40-d1d7-6b7ce97080dc/mzaf_13640551311416068827.plus.aac.p.m4a",
+        "durationMs": 219293,
+        "albumName": "Greatest Hits 1985-1995",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2b/d4/d5/2bd4d595-6839-5d35-a601-a74045f1f7b1/00724352680351.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/alone/725786124?i=725786574&uo=4"
       },
       {
         "name": "All I Wanna Do Is Make Love to You",
@@ -4102,7 +4102,7 @@
   "heaven-17": {
     "name": "Heaven 17",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:15.212Z",
+    "fetchedAt": "2026-11-30T20:00:04.723Z",
     "resolvedVia": "search",
     "itunesArtistId": 5903146,
     "itunesArtistName": "Heaven 17",
@@ -4116,20 +4116,20 @@
         "streamingUrl": "https://music.apple.com/us/album/let-me-go/885783690?i=885783708&uo=4"
       },
       {
-        "name": "(We Don't Need This) Fascist Groove Thang [Remastered]",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0b/c6/75/0bc675ad-cb8d-b582-9467-1b7c17611441/mzaf_6033009328340084092.plus.aac.p.m4a",
-        "durationMs": 261080,
-        "albumName": "Penthouse and Pavement (Special Edition)",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/9c/f0/5a/9cf05a23-2233-d3a5-7806-410386f9354f/05099994757958.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/we-dont-need-this-fascist-groove-thang-remastered/714078083?i=714078902&uo=4"
-      },
-      {
         "name": "Temptation (Edit)",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d3/a9/8f/d3a98fab-d7fb-6b38-75e9-46f2144ab47f/mzaf_10839392907603597668.plus.aac.p.m4a",
         "durationMs": 214093,
         "albumName": "The Luxury Gap (Deluxe Version)",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e1/23/c7/e123c78f-2e93-98aa-827c-30e4ef33c265/05099997945154_T-1021_Image.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/temptation-edit/885783690?i=885783715&uo=4"
+      },
+      {
+        "name": "(We Don't Need This) Fascist Groove Thang [Remastered]",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0b/c6/75/0bc675ad-cb8d-b582-9467-1b7c17611441/mzaf_6033009328340084092.plus.aac.p.m4a",
+        "durationMs": 261080,
+        "albumName": "Penthouse and Pavement (Special Edition)",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/9c/f0/5a/9cf05a23-2233-d3a5-7806-410386f9354f/05099994757958.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/we-dont-need-this-fascist-groove-thang-remastered/714078083?i=714078902&uo=4"
       },
       {
         "name": "Let Me Go",
@@ -4152,7 +4152,7 @@
   "hoodoo-gurus": {
     "name": "Hoodoo Gurus",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:15.809Z",
+    "fetchedAt": "2026-11-30T20:00:05.444Z",
     "resolvedVia": "search",
     "itunesArtistId": 827152,
     "itunesArtistName": "Hoodoo Gurus",
@@ -4202,7 +4202,7 @@
   "hot-hot-heat": {
     "name": "Hot Hot Heat",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:16.414Z",
+    "fetchedAt": "2026-11-30T20:00:06.126Z",
     "resolvedVia": "search",
     "itunesArtistId": 2522346,
     "itunesArtistName": "Hot Hot Heat",
@@ -4232,27 +4232,27 @@
         "streamingUrl": "https://music.apple.com/us/album/goodnight-goodnight/341535736?i=341535740&uo=4"
       },
       {
-        "name": "Talk to Me, Dance with Me",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/4b/f9/494bf912-86c3-43af-aa27-e4d047c4bfd0/mzaf_17094380546910391582.plus.aac.p.m4a",
-        "durationMs": 167800,
-        "albumName": "Make Up the Breakdown",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2003/m09/d17/h18/s03.ufwimoxj.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/talk-to-me-dance-with-me/2522367?i=2522361&uo=4"
-      },
-      {
         "name": "You Owe Me an IOU",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/14/1d/42/141d426e-ea8f-22da-7585-ef2e5a6e5a83/mzaf_7430771650663266011.plus.aac.p.m4a",
         "durationMs": 184287,
         "albumName": "Elevator",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/de/e1/9a/dee19ad7-064c-3562-fb1c-62566f8a25df/mzi.nusbhhxg.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/you-owe-me-an-iou/341535736?i=341535743&uo=4"
+      },
+      {
+        "name": "Talk to Me, Dance with Me",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/4b/f9/494bf912-86c3-43af-aa27-e4d047c4bfd0/mzaf_17094380546910391582.plus.aac.p.m4a",
+        "durationMs": 167800,
+        "albumName": "Make Up the Breakdown",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2003/m09/d17/h18/s03.ufwimoxj.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/talk-to-me-dance-with-me/2522367?i=2522361&uo=4"
       }
     ]
   },
   "hot-rod-lincoln": {
     "name": "Hot Rod Lincoln",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:17.017Z",
+    "fetchedAt": "2026-11-30T20:00:07.080Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 280372295,
     "itunesArtistName": "Hot Rod Lincoln",
@@ -4302,7 +4302,7 @@
   "howard-jones": {
     "name": "Howard Jones",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:17.614Z",
+    "fetchedAt": "2026-11-30T20:00:07.732Z",
     "resolvedVia": "search",
     "itunesArtistId": 552740,
     "itunesArtistName": "Howard Jones",
@@ -4352,7 +4352,7 @@
   "husbands": {
     "name": "Husbands",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:18.217Z",
+    "fetchedAt": "2026-11-30T20:00:08.783Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 955931737,
     "itunesArtistName": "Husbands",
@@ -4402,7 +4402,7 @@
   "inner-circle": {
     "name": "Inner Circle",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:19.414Z",
+    "fetchedAt": "2026-11-30T20:00:10.551Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 100091,
     "itunesArtistName": "Inner Circle",
@@ -4440,19 +4440,19 @@
         "streamingUrl": "https://music.apple.com/us/album/bad-boys/1718311580?i=1718311590&uo=4"
       },
       {
-        "name": "Games People Play",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/3f/ef/993fef8d-3a8d-b332-4a6e-328c2f2c0855/mzaf_6095508674750250289.plus.aac.p.m4a",
-        "durationMs": 208230,
-        "albumName": "Blazzin' Fire",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/0d/79/7c/0d797c4e-bed7-b98d-1660-e73a0a268ccb/881034653161.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/games-people-play/1718311580?i=1718311823&uo=4"
+        "name": "Sweat (A La La La La Long)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/96/28/23/962823ae-3bfb-06fc-d396-960ea2e45b81/mzaf_15277403546305652464.plus.aac.p.m4a",
+        "durationMs": 227067,
+        "albumName": "Bad to the Bone",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/81/86/7e/81867e88-0dca-84cd-abc4-567050f882eb/196922636486.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/sweat-a-la-la-la-la-long/1718303517?i=1718303521&uo=4"
       }
     ]
   },
   "inner-wave": {
     "name": "Inner Wave",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:20.222Z",
+    "fetchedAt": "2026-11-30T20:00:11.290Z",
     "resolvedVia": "search",
     "itunesArtistId": 903094693,
     "itunesArtistName": "Inner Wave",
@@ -4490,19 +4490,19 @@
         "streamingUrl": "https://music.apple.com/us/album/eclipse/1745735104?i=1745735108&uo=4"
       },
       {
-        "name": "88",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/f6/64/51f66410-6fc7-0455-87e2-fa75e6b8fd7d/mzaf_1849210875792754543.plus.aac.p.m4a",
-        "durationMs": 233747,
+        "name": "Diamond Eyes",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/c7/c3/43c7c3aa-d7f1-a7a5-d118-6d903fc5283c/mzaf_15876405372357086757.plus.aac.p.m4a",
+        "durationMs": 316221,
         "albumName": "Sun Transmission",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/70/8e/d5/708ed576-8d9b-d64c-facf-885b661e750a/5054526166981_SunTransmission.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/88/1745550496?i=1745550801&uo=4"
+        "streamingUrl": "https://music.apple.com/us/album/diamond-eyes/1745550496?i=1745550807&uo=4"
       }
     ]
   },
   "interpol": {
     "name": "Interpol",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:21.045Z",
+    "fetchedAt": "2026-11-30T20:00:12.039Z",
     "resolvedVia": "search",
     "itunesArtistId": 2960765,
     "itunesArtistName": "Interpol",
@@ -4552,7 +4552,7 @@
   "james": {
     "name": "James",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:22.064Z",
+    "fetchedAt": "2026-11-30T20:00:13.813Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 130451,
     "itunesArtistName": "James",
@@ -9302,7 +9302,7 @@
   "david-byrne": {
     "name": "David Byrne",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:12:53.832Z",
+    "fetchedAt": "2026-11-30T19:59:35.971Z",
     "resolvedVia": "search",
     "itunesArtistId": 38124,
     "itunesArtistName": "David Byrne",
@@ -9352,7 +9352,7 @@
   "dennis-brown": {
     "name": "Dennis Brown",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:12:54.260Z",
+    "fetchedAt": "2026-11-30T19:59:36.677Z",
     "resolvedVia": "search",
     "itunesArtistId": 167013064,
     "itunesArtistName": "Dennis Brown",
@@ -9366,12 +9366,12 @@
         "streamingUrl": "https://music.apple.com/us/album/here-i-come/309122317?i=309122381&uo=4"
       },
       {
-        "name": "Promised Land",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/c3/78/54c37834-12a8-6928-dc88-fc02b05ca234/mzaf_1475327373180686739.plus.aac.p.m4a",
-        "durationMs": 284800,
-        "albumName": "Love & Hate: The Best of Dennis Brown",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5c/2b/e3/5c2be37c-02d7-d68c-73db-4fbf1abf5dd0/mzi.vwwououi.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/promised-land/309122317?i=309122390&uo=4"
+        "name": "Wolf & Leopards",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/47/df/cc/47dfccc4-676f-791d-36df-a80a7828e7f0/mzaf_9423022671447978197.plus.aac.p.m4a",
+        "durationMs": 166707,
+        "albumName": "Wolf & Leopards",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a5/12/e8/a512e8f7-ea71-13f6-b7db-51a5aa1443e0/054645233361.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/wolf-leopards/309141871?i=309141878&uo=4"
       },
       {
         "name": "If I Had the World",
@@ -9382,27 +9382,27 @@
         "streamingUrl": "https://music.apple.com/us/album/if-i-had-the-world/1445663796?i=1445664073&uo=4"
       },
       {
-        "name": "Wolf & Leopards",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/47/df/cc/47dfccc4-676f-791d-36df-a80a7828e7f0/mzaf_9423022671447978197.plus.aac.p.m4a",
-        "durationMs": 166707,
-        "albumName": "Wolf & Leopards",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a5/12/e8/a512e8f7-ea71-13f6-b7db-51a5aa1443e0/054645233361.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/wolf-leopards/309141871?i=309141878&uo=4"
-      },
-      {
-        "name": "Revolution",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/46/9c/63469ce9-f33f-e622-5744-5295b9c25116/mzaf_13782553678460456423.plus.aac.p.m4a",
-        "durationMs": 262000,
+        "name": "Promised Land",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/c3/78/54c37834-12a8-6928-dc88-fc02b05ca234/mzaf_1475327373180686739.plus.aac.p.m4a",
+        "durationMs": 284800,
         "albumName": "Love & Hate: The Best of Dennis Brown",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5c/2b/e3/5c2be37c-02d7-d68c-73db-4fbf1abf5dd0/mzi.vwwououi.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/revolution/309122317?i=309122406&uo=4"
+        "streamingUrl": "https://music.apple.com/us/album/promised-land/309122317?i=309122390&uo=4"
+      },
+      {
+        "name": "Love Has Found Its Way",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/96/2d/39/962d3916-a97c-1e92-2de9-5fd03fba9ec4/mzaf_16356918619910626031.plus.aac.p.m4a",
+        "durationMs": 270840,
+        "albumName": "Love Has Found Its Way",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/a8/ad/0b/a8ad0bb8-9756-9807-163f-ece7b07f1303/00602567274193.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/love-has-found-its-way/1443204400?i=1443204505&uo=4"
       }
     ]
   },
   "depeche-mode": {
     "name": "Depeche Mode",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:12:54.855Z",
+    "fetchedAt": "2026-11-30T19:59:37.380Z",
     "resolvedVia": "search",
     "itunesArtistId": 148377,
     "itunesArtistName": "Depeche Mode",
@@ -10052,7 +10052,7 @@
   "ian-mcculloch": {
     "name": "Ian McCulloch",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:18.813Z",
+    "fetchedAt": "2026-11-30T20:00:09.574Z",
     "resolvedVia": "search",
     "itunesArtistId": 2735606,
     "itunesArtistName": "Ian McCulloch",
@@ -10074,20 +10074,20 @@
         "streamingUrl": "https://music.apple.com/us/album/the-flickering-wall/1436502516?i=1436502822&uo=4"
       },
       {
-        "name": "I Know You Well",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ae/ce/fa/aecefa01-4e5b-e18f-4c62-b389653589ca/mzaf_12810302424158849534.plus.aac.p.m4a",
-        "durationMs": 248720,
-        "albumName": "Candleland (Expanded)",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/ee/84/e6/ee84e66a-0323-2af8-0428-8cecc57131da/190295549459.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/i-know-you-well/1436502516?i=1436502834&uo=4"
-      },
-      {
         "name": "Honey Drip",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0b/5a/2c/0b5a2c94-9e12-29d5-f297-57e0d0caff8b/mzaf_2236579160702566956.plus.aac.p.m4a",
         "durationMs": 279213,
         "albumName": "Mysterio (Expanded)",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a8/7f/22/a87f22d1-57f3-d3bc-ed39-b561bdc38c23/190295549435.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/honey-drip/1436619155?i=1436619403&uo=4"
+      },
+      {
+        "name": "I Know You Well",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ae/ce/fa/aecefa01-4e5b-e18f-4c62-b389653589ca/mzaf_12810302424158849534.plus.aac.p.m4a",
+        "durationMs": 248720,
+        "albumName": "Candleland (Expanded)",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/ee/84/e6/ee84e66a-0323-2af8-0428-8cecc57131da/190295549459.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/i-know-you-well/1436502516?i=1436502834&uo=4"
       },
       {
         "name": "Lover, Lover, Lover",
@@ -11752,11 +11752,19 @@
   "jah-wobble-s-invaders-of-the-heart": {
     "name": "Jah Wobble's Invaders of the Heart",
     "source": "itunes",
-    "fetchedAt": "2026-10-25T16:13:21.461Z",
+    "fetchedAt": "2026-11-30T20:00:12.775Z",
     "resolvedVia": "search",
     "itunesArtistId": 6677420,
     "itunesArtistName": "Jah Wobble's Invaders of the Heart",
     "tracks": [
+      {
+        "name": "Yalili Ya Aini",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/25/57/bf/2557bf04-fc2e-df72-55eb-015836606469/mzaf_9121431862235119282.plus.aac.p.m4a",
+        "durationMs": 168052,
+        "albumName": "Arabesque Zoudge 2",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1a/1c/51/1a1c51b1-2f22-2121-1737-53a438bba44e/5021620921648.png/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/yalili-ya-aini/967840572?i=967840573&uo=4"
+      },
       {
         "name": "Visions of You (Radio Edit)",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/1f/c7/e41fc78d-b038-10f8-479e-0d741248e0ae/mzaf_6282173213091639034.plus.aac.p.m4a",
@@ -11774,28 +11782,20 @@
         "streamingUrl": "https://music.apple.com/us/album/visions-of-you-new-version/1606446460?i=1606446461&uo=4"
       },
       {
-        "name": "Becoming More Like God (New Version)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/5b/b8/6c/5bb86c28-4453-7a9a-7ef6-726f547b19ab/mzaf_644292494425969945.plus.aac.p.m4a",
-        "durationMs": 270680,
-        "albumName": "Redux: Anthology 1978 - 2015",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/61/e2/d0/61e2d041-d897-9aca-079b-3aa8e2060b14/193483049656.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/becoming-more-like-god-new-version/1606446460?i=1606446466&uo=4"
-      },
-      {
-        "name": "Yalili Ya Aini",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/25/57/bf/2557bf04-fc2e-df72-55eb-015836606469/mzaf_9121431862235119282.plus.aac.p.m4a",
-        "durationMs": 168052,
-        "albumName": "Arabesque Zoudge 2",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1a/1c/51/1a1c51b1-2f22-2121-1737-53a438bba44e/5021620921648.png/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/yalili-ya-aini/967840572?i=967840573&uo=4"
-      },
-      {
         "name": "A Man I Knew",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2a/2b/99/2a2b99b0-ebb9-fea5-6dfe-c92e1478ed97/mzaf_5419523760181166288.plus.aac.p.m4a",
         "durationMs": 379404,
         "albumName": "The Celtic Poets",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9c/fe/ad/9cfeada5-6837-c96d-3db9-3245e9f5ad36/193483048963.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/a-man-i-knew/1586168028?i=1586168322&uo=4"
+      },
+      {
+        "name": "Star of the East",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/0f/20/4e/0f204e4e-d3e4-d802-8b1c-863d5fcbaf4d/mzaf_315182790444643395.plus.aac.p.m4a",
+        "durationMs": 394607,
+        "albumName": "The Celtic Poets",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9c/fe/ad/9cfeada5-6837-c96d-3db9-3245e9f5ad36/193483048963.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/star-of-the-east/1586168028?i=1586168332&uo=4"
       }
     ]
   },
