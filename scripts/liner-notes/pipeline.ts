@@ -23,7 +23,7 @@ import { select, buildPosts, fetchSubjectTracks, POSTS_PER_RUN } from "./curate.
 import type { ImageSources } from "./image-refs.ts";
 import { iTunesClient } from "../utils/itunes-client.ts";
 import { refreshPostImages } from "./refresh-images.ts";
-import { generate, detectorFacts } from "./generate.ts";
+import { generate, detectorFacts, exactSpanLines } from "./generate.ts";
 import { generateSocial, type SocialContext } from "./social.ts";
 import { checkSocial, formatSocialIssues } from "./voice-check.ts";
 import { resolveAnchorConcert } from "../syndication/payload.ts";
@@ -249,8 +249,13 @@ export async function run(options: PipelineOptions): Promise<void> {
   // after the loop had already stopped at `target`; on 2026-09-14 the claim
   // check dropped the one post that had prose and the run ended with a reserve
   // never tried.
+  // The span lines go to the checker too, so it judges durations with the same
+  // arithmetic the writer was handed (see exactSpanLines).
   const getFactSheet = (finding: ScoredFinding): string =>
-    buildFactSheet(factSheetSubjectsFor(finding, concerts), factSheetSources);
+    [
+      buildFactSheet(factSheetSubjectsFor(finding, concerts), factSheetSources),
+      ...exactSpanLines(finding.dataPoints as Record<string, unknown> | undefined, "checker"),
+    ].join("\n");
   const failures: Array<Omit<HeldFinding, "heldAt">> = [];
   const fail = (candidate: ScoredFinding, reason: string): undefined => {
     failures.push({ id: candidate.id, headline: candidate.headline, detector: candidate.detector, reason });
@@ -398,10 +403,13 @@ export async function run(options: PipelineOptions): Promise<void> {
         facts: finding ? detectorFacts(finding) : [],
         // The claim check (#529), against the same subjects the payload builder
         // will eventually resolve this post's credit stack against.
-        factSheet: buildFactSheet(
-          finding ? factSheetSubjectsFor(finding, concerts) : { artists: post.artists, venues: post.venues },
-          factSheetSources
-        ),
+        factSheet: [
+          buildFactSheet(
+            finding ? factSheetSubjectsFor(finding, concerts) : { artists: post.artists, venues: post.venues },
+            factSheetSources
+          ),
+          ...exactSpanLines(finding?.dataPoints as Record<string, unknown> | undefined, "checker"),
+        ].join("\n"),
       };
       return { post, context };
     });

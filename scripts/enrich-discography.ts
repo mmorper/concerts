@@ -139,6 +139,16 @@ const MBID_CORRECTIONS: Record<string, { mbid: string; note: string }> = {
     note: 'leading "The" drops similarity to 67% against the correct record, "Polecats"',
   },
 
+  // The 2-Tone band is filed under "The Beat", its UK name. "The English Beat"
+  // scores 74% against "The English Concert", a baroque ensemble — below the
+  // 0.8 bar, so it resolved to nothing. Its first 90-day re-fetch (2026-11-30)
+  // then replaced a 34-album record with an empty one and broke the
+  // second-hop test in song-albums-covers.test.ts.
+  'the-english-beat': {
+    mbid: '9727e632-c228-47f8-a7ae-398df94f00c7',
+    note: 'filed under the UK name "The Beat"; search scores "The English Concert" at 74%',
+  },
+
   // 🔴 This one was resolved to the WRONG ARTIST and cached, rather than left
   // empty. `artists-metadata.json` carries the display name "smcke" for this
   // act, which is itself upstream corruption — the archive's booking is Smoke
@@ -328,6 +338,18 @@ async function enrichDiscography(
       if (!mbid) {
         console.log(`  ⚠️  Not found in MusicBrainz`)
 
+        // A miss on a re-fetch is not evidence the old record was wrong — the
+        // search is fuzzy and its ranking drifts. Keep what we had, restamp it
+        // so it isn't retried every run, and still count it as a failure so
+        // the summary shows it. Overwriting here is how The English Beat lost
+        // 34 albums on 2026-11-30.
+        if (existingData?.albums?.length) {
+          console.log(`  ↩️  Keeping the cached record (${existingData.albums.length} albums) — re-fetch missed`)
+          existingData.cachedAt = new Date().toISOString()
+          failed++
+          continue
+        }
+
         // Store empty entry to avoid re-fetching
         discography[normalized] = {
           artistName: artist.name,
@@ -353,6 +375,19 @@ async function enrichDiscography(
       // Count albums with cover art
       const withCovers = albums.filter(a => a.coverAvailable).length
       console.log(`  ✅ ${withCovers}/${albums.length} albums have cover art`)
+
+      // getDiscography() returns [] on a network failure rather than throwing,
+      // so an empty result here is as likely a failed request as a fact. Same
+      // rule as the not-found branch: never trade albums for nothing — unless
+      // the MBID itself changed, in which case the old albums belonged to the
+      // wrong artist and empty is the honest answer.
+      if (albums.length === 0 && existingData?.albums?.length && existingData.mbid === mbid) {
+        console.log(`  ↩️  Keeping the cached record (${existingData.albums.length} albums) — re-fetch returned none`)
+        existingData.cachedAt = new Date().toISOString()
+        failed++
+        console.log()
+        continue
+      }
 
       // Store discography entry
       discography[normalized] = {
