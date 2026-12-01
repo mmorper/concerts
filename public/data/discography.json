@@ -129103,6 +129103,17 @@
         "coverAvailable": true
       },
       {
+        "id": "d875ff17-aad2-4cd1-9bfc-d6333a44a2a4",
+        "title": "Surfin' USA",
+        "releaseDate": "2008-06-10",
+        "year": 2008,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/d875ff17-aad2-4cd1-9bfc-d6333a44a2a4/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "19458f57-b120-4cb8-93bc-12b02466453c",
         "title": "GOOD VIBRATIONS",
         "releaseDate": "1997-08-08",
@@ -129133,19 +129144,6 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/530efbfd-c678-39ca-9f69-f3d15920309d/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "71badfc3-4e70-3786-a767-ef99339ca245",
-        "title": "Lost & Found: 1961–1962",
-        "releaseDate": "1991-02",
-        "year": 1991,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Compilation"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/71badfc3-4e70-3786-a767-ef99339ca245/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -129185,19 +129183,6 @@
         ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/13a97bdd-f8aa-3ee0-bd29-e264d7a170ef/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "00e34298-234c-4261-946a-382df5c669da",
-        "title": "The Complete Beach Boys: 50 Greatest Hits",
-        "releaseDate": "1990",
-        "year": 1990,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Compilation"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/00e34298-234c-4261-946a-382df5c669da/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -129276,19 +129261,6 @@
         ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/999d6763-df27-3f07-b3a8-945ba5dc2ff4/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "b4812596-3990-3ae6-96a6-2ab87c53d367",
-        "title": "Surfin’ Safari / Surfin’ USA",
-        "releaseDate": "1990",
-        "year": 1990,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Compilation"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/b4812596-3990-3ae6-96a6-2ab87c53d367/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -129587,6 +129559,19 @@
         "coverAvailable": true
       },
       {
+        "id": "b4812596-3990-3ae6-96a6-2ab87c53d367",
+        "title": "Surfin’ Safari / Surfin’ USA",
+        "releaseDate": "1985",
+        "year": 1985,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/b4812596-3990-3ae6-96a6-2ab87c53d367/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "c3b71d51-f29b-404f-80db-73e75c6fc9d7",
         "title": "Surfer Girl",
         "releaseDate": "1984",
@@ -129597,6 +129582,19 @@
         ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/c3b71d51-f29b-404f-80db-73e75c6fc9d7/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "e30d9e9e-2841-4b77-9e06-2ebda92506a3",
+        "title": "Do It Again",
+        "releaseDate": "1984",
+        "year": 1984,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/e30d9e9e-2841-4b77-9e06-2ebda92506a3/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -129942,7 +129940,7 @@
       },
       {
         "id": "c14fffca-6b3c-4691-bac2-25fac3c1826d",
-        "title": "All-Time Greatest Hits",
+        "title": "All‐Time Greatest Hits",
         "releaseDate": "1974",
         "year": 1974,
         "primaryType": "Album",
@@ -130332,8 +130330,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-08-29T16:56:05.625Z",
-    "cachedAt": "2026-08-29T16:56:05.625Z"
+    "fetchedAt": "2026-12-01T15:52:12.423Z",
+    "cachedAt": "2026-12-01T15:52:12.423Z"
   },
   "echo-and-the-bunnymen": {
     "artistName": "Echo and the Bunnymen",
@@ -131504,10 +131502,10 @@
     "cachedAt": "2026-11-30T20:00:49.403Z"
   },
   "the-english-beat": {
-    "artistName": "The Beat",
+    "artistName": "The English Beat",
     "normalizedName": "the-english-beat",
     "mbid": "9727e632-c228-47f8-a7ae-398df94f00c7",
-    "albumCount": 34,
+    "albumCount": 35,
     "albums": [
       {
         "id": "7056a494-7976-43df-bc79-c621b9ca9883",
@@ -131773,6 +131771,19 @@
         "coverAvailable": true
       },
       {
+        "id": "0ec97224-cc60-4f66-81d8-ea8c57277733",
+        "title": "What Is Beat?",
+        "releaseDate": "1994",
+        "year": 1994,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/0ec97224-cc60-4f66-81d8-ea8c57277733/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "6bfa78c1-398b-3766-8547-b32294b13d3e",
         "title": "What Is Beat?",
         "releaseDate": "1983-11-15",
@@ -131920,8 +131931,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-08-29T16:56:11.801Z",
-    "cachedAt": "2026-08-29T16:56:11.801Z"
+    "fetchedAt": "2026-12-01T15:52:13.601Z",
+    "cachedAt": "2026-12-01T15:52:13.601Z"
   },
   "peter-hook-and-the-light": {
     "artistName": "Peter Hook and The Light",
@@ -133948,367 +133959,117 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-08-29T16:56:19.814Z",
-    "cachedAt": "2026-08-29T16:56:19.815Z"
+    "fetchedAt": "2026-12-01T15:52:15.409Z",
+    "cachedAt": "2026-12-01T15:52:15.409Z"
   },
   "yaz": {
-    "artistName": "Yazoo",
+    "artistName": "Yaz",
     "normalizedName": "yaz",
-    "mbid": "42922db2-2e80-44b8-9cdf-0b3a6634c124",
-    "albumCount": 29,
+    "mbid": "19c9c003-5239-4d29-9c89-42f1d03c90d9",
+    "albumCount": 9,
     "albums": [
       {
-        "id": "048b8e6b-e2ab-4213-9e50-cc33e614aeed",
-        "title": "Dont Go (Marc Hackenberg 2025 demo remix)",
-        "releaseDate": "2025-01-25",
-        "year": 2025,
+        "id": "ccd8b75c-f2e7-4d11-892c-567657bf3dd1",
+        "title": "Dancing in my Room",
+        "releaseDate": "2026-04-17",
+        "year": 2026,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/ccd8b75c-f2e7-4d11-892c-567657bf3dd1/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "7a8bced2-e4fb-488e-b51c-003c4b2e7017",
+        "title": "Big Deal",
+        "releaseDate": "2026-03-05",
+        "year": 2026,
         "primaryType": "Single",
         "secondaryTypes": [],
         "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/048b8e6b-e2ab-4213-9e50-cc33e614aeed/front-500.jpg",
+        "coverUrl": "https://coverartarchive.org/release-group/7a8bced2-e4fb-488e-b51c-003c4b2e7017/front-500.jpg",
         "coverAvailable": true
       },
       {
-        "id": "1962827f-b40a-49fe-b826-8c0fcfaa7d68",
-        "title": "don't go / situation",
-        "releaseDate": "2023-12-15",
-        "year": 2023,
-        "primaryType": "Single",
-        "secondaryTypes": [
-          "DJ-mix"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/1962827f-b40a-49fe-b826-8c0fcfaa7d68/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "33464f70-4121-455d-9d4d-3d1d6ba1d98c",
-        "title": "Four Pieces",
-        "releaseDate": "2018-10-26",
-        "year": 2018,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Compilation"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/33464f70-4121-455d-9d4d-3d1d6ba1d98c/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "16e1c55a-3dfe-4f18-9a6a-38afed072f63",
-        "title": "Only You (2017 Version)",
-        "releaseDate": "2017-11-17",
-        "year": 2017,
+        "id": "ad560597-2361-4cbb-ac24-5774954fa5f3",
+        "title": "Difficult",
+        "releaseDate": "2026-01-22",
+        "year": 2026,
         "primaryType": "Single",
         "secondaryTypes": [],
         "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/16e1c55a-3dfe-4f18-9a6a-38afed072f63/front-500.jpg",
+        "coverUrl": "https://coverartarchive.org/release-group/ad560597-2361-4cbb-ac24-5774954fa5f3/front-500.jpg",
         "coverAvailable": true
       },
       {
-        "id": "b91c5f9d-4719-4ba5-b645-ee896ad11bc4",
-        "title": "Don't Go (Neybuu's \"Yazz Handz\" remix)",
-        "releaseDate": "2014",
-        "year": 2014,
-        "primaryType": "Single",
-        "secondaryTypes": [
-          "Remix"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/b91c5f9d-4719-4ba5-b645-ee896ad11bc4/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "78432fa2-cbb1-48ad-a3d4-97fa7bdf3b37",
-        "title": "The Collection",
-        "releaseDate": "2012-09-10",
-        "year": 2012,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Compilation"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/78432fa2-cbb1-48ad-a3d4-97fa7bdf3b37/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "eed4c5d6-50cd-483a-bb14-7e51edf4c61c",
-        "title": "Reconnected Live",
-        "releaseDate": "2010-09-24",
-        "year": 2010,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Live"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/eed4c5d6-50cd-483a-bb14-7e51edf4c61c/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "53ceb4fb-0e1f-4f78-be9e-b027b13189d8",
-        "title": "The Complete Vol.1",
-        "releaseDate": "2009",
-        "year": 2009,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Compilation"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/53ceb4fb-0e1f-4f78-be9e-b027b13189d8/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "025305ad-e985-3d29-9197-7ad528726d8d",
-        "title": "Reconnected EP",
-        "releaseDate": "2008-06-09",
-        "year": 2008,
-        "primaryType": "EP",
-        "secondaryTypes": [
-          "Remix"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/025305ad-e985-3d29-9197-7ad528726d8d/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "0ecf4184-5d76-32de-957b-acbbd25796c8",
-        "title": "In Your Room",
-        "releaseDate": "2008-05-26",
-        "year": 2008,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Compilation"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/0ecf4184-5d76-32de-957b-acbbd25796c8/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "8ca2f63d-63dc-42ea-8b2d-f5dcebd6dd6f",
-        "title": "Everybody's Got to Learn Sometime / Don't Go",
-        "releaseDate": "2008",
-        "year": 2008,
-        "primaryType": "Single",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/8ca2f63d-63dc-42ea-8b2d-f5dcebd6dd6f/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "abe17000-792e-4559-8f95-4ffb96e519ed",
-        "title": "In Your Room: Club Remixes",
-        "releaseDate": "2008",
-        "year": 2008,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Remix"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/abe17000-792e-4559-8f95-4ffb96e519ed/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "df42f428-139b-484b-961a-dd13af073ed7",
-        "title": "Winter Kills",
-        "releaseDate": "2008",
-        "year": 2008,
+        "id": "a9005574-6fbf-46e2-b96f-889d9af3803e",
+        "title": "Wish You Were Here",
+        "releaseDate": "2024-11-08",
+        "year": 2024,
         "primaryType": "EP",
         "secondaryTypes": [],
         "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/df42f428-139b-484b-961a-dd13af073ed7/front-500.jpg",
+        "coverUrl": "https://coverartarchive.org/release-group/a9005574-6fbf-46e2-b96f-889d9af3803e/front-500.jpg",
         "coverAvailable": true
       },
       {
-        "id": "d4429895-d9f8-3751-a8fb-ea9baa71cdda",
-        "title": "Situation Remixes",
-        "releaseDate": "1999-11-08",
-        "year": 1999,
-        "primaryType": "Single",
-        "secondaryTypes": [
-          "Remix"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/d4429895-d9f8-3751-a8fb-ea9baa71cdda/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "1111f231-d8e4-392e-8608-d915db668d00",
-        "title": "Don't Go / Situation (1999 Mixes)",
-        "releaseDate": "1999-09-07",
-        "year": 1999,
-        "primaryType": "Single",
-        "secondaryTypes": [
-          "Remix"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/1111f231-d8e4-392e-8608-d915db668d00/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "ad8ed465-f512-3112-ba1e-0398c606e944",
-        "title": "Only Yazoo: The Best Of",
-        "releaseDate": "1999-09-06",
-        "year": 1999,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Compilation"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/ad8ed465-f512-3112-ba1e-0398c606e944/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "323c03c0-9d9f-32ca-8643-304fabadc0d6",
-        "title": "The 12 Inch Mixes",
-        "releaseDate": "1993",
-        "year": 1993,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Remix"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/323c03c0-9d9f-32ca-8643-304fabadc0d6/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "c3727084-36b3-4209-9f64-d873c8f9b5d1",
-        "title": "Erasure - Yazoo Megamix / Dead or Alive Megamix",
-        "releaseDate": "1988",
-        "year": 1988,
+        "id": "914f11d3-c705-4f46-8c16-2195fc6a65f2",
+        "title": "Wish You Were Here",
+        "releaseDate": "2024-11-06",
+        "year": 2024,
         "primaryType": "Single",
         "secondaryTypes": [],
         "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/c3727084-36b3-4209-9f64-d873c8f9b5d1/front-500.jpg",
+        "coverUrl": "https://coverartarchive.org/release-group/914f11d3-c705-4f46-8c16-2195fc6a65f2/front-500.jpg",
         "coverAvailable": true
       },
       {
-        "id": "18a9ff71-eb27-3220-9f6d-7df2b1b48c51",
-        "title": "German Kraft / Servant and Master Mix",
-        "releaseDate": "1987",
-        "year": 1987,
-        "primaryType": "Single",
-        "secondaryTypes": [
-          "Remix"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/18a9ff71-eb27-3220-9f6d-7df2b1b48c51/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "4ec353f3-338f-463e-bf00-cf7c571fff1f",
-        "title": "Walk Away from Love",
-        "releaseDate": "1983-08-10",
-        "year": 1983,
+        "id": "3f55c456-1d5b-4f3c-a8e9-4b9533c04ada",
+        "title": "American Girls",
+        "releaseDate": "2024-10-04",
+        "year": 2024,
         "primaryType": "Single",
         "secondaryTypes": [],
         "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/4ec353f3-338f-463e-bf00-cf7c571fff1f/front-500.jpg",
+        "coverUrl": "https://coverartarchive.org/release-group/3f55c456-1d5b-4f3c-a8e9-4b9533c04ada/front-500.jpg",
         "coverAvailable": true
       },
       {
-        "id": "88ee7e72-8495-3db6-ac67-d712b59565c5",
-        "title": "You and Me Both",
-        "releaseDate": "1983-07-04",
-        "year": 1983,
-        "primaryType": "Album",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/88ee7e72-8495-3db6-ac67-d712b59565c5/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "3e510011-6821-3ab6-83d1-c77bd7a4ad30",
-        "title": "Nobody’s Diary",
-        "releaseDate": "1983-04",
-        "year": 1983,
+        "id": "b8e4811b-77ed-4fec-834e-9a239d8d8e42",
+        "title": "Overgrown",
+        "releaseDate": "2022-09-16",
+        "year": 2022,
         "primaryType": "Single",
         "secondaryTypes": [],
         "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/3e510011-6821-3ab6-83d1-c77bd7a4ad30/front-500.jpg",
+        "coverUrl": "https://coverartarchive.org/release-group/b8e4811b-77ed-4fec-834e-9a239d8d8e42/front-500.jpg",
         "coverAvailable": true
       },
       {
-        "id": "6ef55774-0310-3dda-890a-e966db1966ec",
-        "title": "The Other Side of Love",
-        "releaseDate": "1982-11",
-        "year": 1982,
+        "id": "02238f1a-303f-41b9-9412-3348bd743e74",
+        "title": "Anymore",
+        "releaseDate": "2022-08-05",
+        "year": 2022,
         "primaryType": "Single",
         "secondaryTypes": [],
         "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/6ef55774-0310-3dda-890a-e966db1966ec/front-500.jpg",
+        "coverUrl": "https://coverartarchive.org/release-group/02238f1a-303f-41b9-9412-3348bd743e74/front-500.jpg",
         "coverAvailable": true
       },
       {
-        "id": "ca189e76-5704-3097-8dad-b6e1923bc917",
-        "title": "Upstairs at Eric’s",
-        "releaseDate": "1982-08-23",
-        "year": 1982,
-        "primaryType": "Album",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/ca189e76-5704-3097-8dad-b6e1923bc917/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "07c66e57-953d-44af-919c-56418365b01a",
-        "title": "1982-07-19: John Peel Session",
-        "releaseDate": "1982-07-19",
-        "year": 1982,
-        "primaryType": "Broadcast",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/07c66e57-953d-44af-919c-56418365b01a/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "daca1594-6df2-3e98-bb24-708c624078f2",
-        "title": "Don’t Go",
-        "releaseDate": "1982-07-02",
-        "year": 1982,
+        "id": "ae070f6f-c64a-4823-a74d-f9fb5ea3384c",
+        "title": "Mr Valentine",
+        "releaseDate": "2022-02-11",
+        "year": 2022,
         "primaryType": "Single",
         "secondaryTypes": [],
         "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/daca1594-6df2-3e98-bb24-708c624078f2/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "db4cc9c1-b5f3-330e-bf44-0db0bbfcb59e",
-        "title": "Only You",
-        "releaseDate": "1982-04-05",
-        "year": 1982,
-        "primaryType": "Single",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/db4cc9c1-b5f3-330e-bf44-0db0bbfcb59e/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "82e83535-c442-322c-bee1-af357ff5de59",
-        "title": "Live Dominion Theater November 22, 1982",
-        "releaseDate": "1982",
-        "year": 1982,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Live"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/82e83535-c442-322c-bee1-af357ff5de59/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "a0e154d3-0e7c-410e-b854-b327c6050a80",
-        "title": "Situation",
-        "releaseDate": "1982",
-        "year": 1982,
-        "primaryType": "Single",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/a0e154d3-0e7c-410e-b854-b327c6050a80/front-500.jpg",
+        "coverUrl": "https://coverartarchive.org/release-group/ae070f6f-c64a-4823-a74d-f9fb5ea3384c/front-500.jpg",
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-08-29T16:56:21.931Z",
-    "cachedAt": "2026-08-29T16:56:21.931Z"
+    "fetchedAt": "2026-12-01T15:52:17.627Z",
+    "cachedAt": "2026-12-01T15:52:17.627Z"
   },
   "brian-setzer-68-comeback-special": {
     "artistName": "Brian Setzer",
@@ -134557,8 +134318,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-08-29T16:56:23.894Z",
-    "cachedAt": "2026-08-29T16:56:23.894Z"
+    "fetchedAt": "2026-12-01T15:52:19.416Z",
+    "cachedAt": "2026-12-01T15:52:19.417Z"
   },
   "brian-setzer-and-the-nashvillians": {
     "artistName": "Brian Setzer",
@@ -134807,8 +134568,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-08-29T16:56:25.815Z",
-    "cachedAt": "2026-08-29T16:56:25.815Z"
+    "fetchedAt": "2026-12-01T15:52:21.443Z",
+    "cachedAt": "2026-12-01T15:52:21.443Z"
   },
   "bangles": {
     "artistName": "The Bangles",
@@ -136137,8 +135898,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-08-29T16:56:29.834Z",
-    "cachedAt": "2026-08-29T16:56:29.834Z"
+    "fetchedAt": "2026-12-01T15:52:23.422Z",
+    "cachedAt": "2026-12-01T15:52:23.422Z"
   },
   "jane-wiedlin": {
     "artistName": "Jane Wiedlin",
@@ -136281,8 +136042,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-08-29T16:56:31.856Z",
-    "cachedAt": "2026-08-29T16:56:31.856Z"
+    "fetchedAt": "2026-12-01T15:52:25.410Z",
+    "cachedAt": "2026-12-01T15:52:25.410Z"
   },
   "new-morty-show": {
     "artistName": "The New Morty Show",
@@ -136697,7 +136458,7 @@
       },
       {
         "id": "c722f4db-178e-4638-94c5-898bc22c3bcb",
-        "title": "In and out of Control",
+        "title": "In and Out of Control",
         "releaseDate": "2009-10-05",
         "year": 2009,
         "primaryType": "Album",
@@ -136984,11 +136745,11 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-08-29T16:56:35.851Z",
-    "cachedAt": "2026-08-29T16:56:35.851Z"
+    "fetchedAt": "2026-12-01T15:52:27.553Z",
+    "cachedAt": "2026-12-01T15:52:27.553Z"
   },
   "barroom-heroes": {
-    "artistName": "Bar Room Heroes",
+    "artistName": "Barroom Heroes",
     "normalizedName": "barroom-heroes",
     "mbid": "eda753cb-b3b1-46af-8001-c7026fd0736d",
     "albumCount": 1,
@@ -137005,8 +136766,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-08-29T16:56:37.944Z",
-    "cachedAt": "2026-08-29T16:56:37.944Z"
+    "fetchedAt": "2026-12-01T15:52:29.408Z",
+    "cachedAt": "2026-12-01T15:52:29.408Z"
   },
   "joan-jett-the-blackhearts": {
     "artistName": "Joan Jett and the Blackhearts",
@@ -138094,8 +137855,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-08-29T16:56:41.882Z",
-    "cachedAt": "2026-08-29T16:56:41.882Z"
+    "fetchedAt": "2026-12-01T15:52:33.434Z",
+    "cachedAt": "2026-12-01T15:52:33.434Z"
   },
   "gene-loves-jezebel": {
     "artistName": "Gene Loves Jezebel",
@@ -138636,8 +138397,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-08-29T16:56:43.956Z",
-    "cachedAt": "2026-08-29T16:56:43.956Z"
+    "fetchedAt": "2026-12-01T15:52:31.424Z",
+    "cachedAt": "2026-12-01T15:52:31.424Z"
   },
   "smoke-mirrors-sound-system": {
     "artistName": "Smoke and Mirrors Sound System",

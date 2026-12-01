@@ -26095,6 +26095,78 @@
     "constant-insult::no-covenant": {
       "albumName": null,
       "cachedAt": "2026-11-16T16:51:49.761Z"
+    },
+    "yaz::nobodys-diary": {
+      "albumName": "The Best of Yaz",
+      "cachedAt": "2026-12-01T15:55:17.333Z"
+    },
+    "yaz::bad-connection": {
+      "albumName": "Upstairs at Eric's",
+      "cachedAt": "2026-12-01T15:55:20.302Z"
+    },
+    "yaz::mr-blue": {
+      "albumName": "You And Me Both",
+      "cachedAt": "2026-12-01T15:55:23.423Z"
+    },
+    "yaz::good-times": {
+      "albumName": "You And Me Both",
+      "cachedAt": "2026-12-01T15:55:26.413Z"
+    },
+    "yaz::ode-to-boy": {
+      "albumName": "The Best of Yaz",
+      "cachedAt": "2026-12-01T15:55:29.369Z"
+    },
+    "yaz::too-pieces": {
+      "albumName": "Upstairs at Eric's",
+      "cachedAt": "2026-12-01T15:55:32.304Z"
+    },
+    "yaz::in-my-room": {
+      "albumName": "Upstairs at Eric's",
+      "cachedAt": "2026-12-01T15:55:35.290Z"
+    },
+    "yaz::anyone": {
+      "albumName": "You And Me Both",
+      "cachedAt": "2026-12-01T15:55:38.326Z"
+    },
+    "yaz::walk-away-from-love": {
+      "albumName": "Only You",
+      "cachedAt": "2026-12-01T15:55:41.310Z"
+    },
+    "yaz::state-farm": {
+      "albumName": "You And Me Both",
+      "cachedAt": "2026-12-01T15:55:44.308Z"
+    },
+    "yaz::sweet-thing": {
+      "albumName": "You And Me Both",
+      "cachedAt": "2026-12-01T15:55:47.325Z"
+    },
+    "yaz::winter-kills": {
+      "albumName": "Upstairs at Eric's",
+      "cachedAt": "2026-12-01T15:55:50.312Z"
+    },
+    "yaz::midnight": {
+      "albumName": "Upstairs at Eric's",
+      "cachedAt": "2026-12-01T15:55:53.338Z"
+    },
+    "yaz::unmarked": {
+      "albumName": "You And Me Both",
+      "cachedAt": "2026-12-01T15:55:56.342Z"
+    },
+    "yaz::bring-your-love-down-didnt-i": {
+      "albumName": "Upstairs at Eric's",
+      "cachedAt": "2026-12-01T15:55:59.464Z"
+    },
+    "yaz::dont-go": {
+      "albumName": "Upstairs at Eric's",
+      "cachedAt": "2026-12-01T15:56:02.481Z"
+    },
+    "yaz::only-you": {
+      "albumName": "Upstairs at Eric's",
+      "cachedAt": "2026-12-01T15:56:05.288Z"
+    },
+    "yaz::situation": {
+      "albumName": "Upstairs at Eric's",
+      "cachedAt": "2026-12-01T15:56:08.335Z"
     }
   }
 }
