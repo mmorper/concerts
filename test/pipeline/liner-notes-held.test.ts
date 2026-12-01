@@ -16,7 +16,7 @@ import { join } from 'path'
 import { tmpdir } from 'os'
 import { select } from '../../scripts/liner-notes/curate'
 import { activeHeldIds, loadHeld, recordHeld, HOLD_WEEKS } from '../../scripts/liner-notes/held'
-import { exactSpan, exactSpanLines } from '../../scripts/liner-notes/generate'
+import { exactSpan, exactSpanLines, spanPhrasings } from '../../scripts/liner-notes/generate'
 import { buildFactSheet, factSheetSubjectsFor, referencedConcerts } from '../../scripts/liner-notes/fact-sheet'
 import { generateUpTo } from '../../scripts/liner-notes/pipeline'
 import type { ScoredFinding } from '../../scripts/liner-notes/types'
@@ -102,11 +102,15 @@ describe('every gate falls through to the reserve', () => {
 })
 
 describe('exact spans for the writer', () => {
-  it('counts completed years and months, never rounding up', () => {
-    expect(exactSpan('1993-09-18', '2023-05-09')).toBe('29 years, 7 months')
-    expect(exactSpan('1989-07-05', '1999-04-02')).toBe('9 years, 8 months')
+  it('counts completed years, months and days, never rounding up', () => {
+    expect(exactSpan('1993-09-18', '2023-05-09')).toBe('29 years, 7 months, 21 days')
+    expect(exactSpan('1989-07-05', '1999-04-02')).toBe('9 years, 8 months, 28 days')
     expect(exactSpan('2000-01-01', '2010-01-01')).toBe('10 years')
     expect(exactSpan('1986-07-16', '1986-07-31')).toBe('15 days')
+  })
+
+  it('clamps to the end of a short month when counting leftover days', () => {
+    expect(exactSpan('2001-01-31', '2001-03-01')).toBe('1 month, 1 day')
   })
 
   it('lists pairs of dated data points and the no-rounding rule', () => {
@@ -115,13 +119,67 @@ describe('exact spans for the writer', () => {
       headlinerShow: { date: '2023-05-09' },
       gapYears: 30,
     })
-    expect(lines.join('\n')).toContain('openerShow (1993-09-18) → headlinerShow (2023-05-09): 29 years, 7 months')
-    expect(lines.join('\n')).toMatch(/never round up/)
+    expect(lines.join('\n')).toContain('openerShow (1993-09-18) → headlinerShow (2023-05-09): exactly 29 years, 7 months, 21 days')
+    expect(lines.join('\n')).toContain('"nearly three decades"')
+    expect(lines.join('\n')).toMatch(/never round up/i)
+  })
+
+  it('gives the fact-checker the same spans, framed as authoritative', () => {
+    const dp = { firstShow: { date: '1985-08-30' }, lastShow: { date: '2013-12-22' } }
+    const writer = exactSpanLines(dp)
+    const checker = exactSpanLines(dp, 'checker')
+    // Same arithmetic on both sides — only the header and footer differ.
+    const spans = (lines: string[]) => lines.filter((l) => l.startsWith('  •'))
+    expect(spans(checker)).toEqual(spans(writer))
+    expect(spans(checker)).toHaveLength(1)
+    expect(checker[0]).toMatch(/authoritative/)
   })
 
   it('says nothing when fewer than two dates are present', () => {
     expect(exactSpanLines({ only: { date: '2000-01-01' } })).toEqual([])
     expect(exactSpanLines(undefined)).toEqual([])
+  })
+})
+
+describe('true ways to say a span', () => {
+  // The three that killed the 2026-11-30 run: the writer put "almost" in front
+  // of a figure whose months were already counted down, which made it false.
+  it('offers round phrasings for the spans that failed on 2026-11-30', () => {
+    // Hollywood Park: 28y 3m 22d
+    expect(spanPhrasings('1985-08-30', '2013-12-22')).toEqual(
+      expect.arrayContaining(['more than 28 years', 'nearly three decades'])
+    )
+    // Duran Duran: 16y 1m 24d
+    expect(spanPhrasings('1987-07-27', '2003-09-20')).toEqual(
+      expect.arrayContaining(['more than 16 years', 'more than a decade and a half'])
+    )
+    // Irvine Meadows: 19y 1m 12d
+    expect(spanPhrasings('1984-04-27', '2003-06-08')).toEqual(
+      expect.arrayContaining(['more than 19 years', 'nearly two decades'])
+    )
+  })
+
+  it('never offers a phrasing that rounds up past the true span', () => {
+    // 28y 3m 22d is not "nearly 29 years", and nowhere near three decades' worth of "more than".
+    const p = spanPhrasings('1985-08-30', '2013-12-22')
+    expect(p).not.toContain('nearly 29 years')
+    expect(p).not.toContain('more than three decades')
+    // 9y 8m 28d is short of a decade, so "more than a decade" would be false.
+    expect(spanPhrasings('1989-07-05', '1999-04-02')).not.toContain('more than a decade')
+  })
+
+  it('finds anniversaries, on either side of the date', () => {
+    expect(spanPhrasings('2000-01-01', '2010-01-01')).toContain('exactly 10 years, to the day')
+    expect(spanPhrasings('1990-06-10', '2015-06-02')).toContain('25 years almost to the day')
+    expect(spanPhrasings('1990-06-10', '2015-06-18')).toContain('25 years almost to the day')
+    expect(spanPhrasings('1990-06-10', '2015-05-01')).not.toContain('25 years almost to the day')
+  })
+
+  it('works below a year', () => {
+    expect(spanPhrasings('1988-03-15', '1988-10-20')).toEqual(
+      expect.arrayContaining(['more than 7 months', 'more than half a year'])
+    )
+    expect(spanPhrasings('1986-07-16', '1986-07-31')).toContain('more than 2 weeks')
   })
 })
 

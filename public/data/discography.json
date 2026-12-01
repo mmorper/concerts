@@ -131504,13 +131504,424 @@
     "cachedAt": "2026-11-30T20:00:49.403Z"
   },
   "the-english-beat": {
-    "artistName": "The English Beat",
+    "artistName": "The Beat",
     "normalizedName": "the-english-beat",
-    "mbid": null,
-    "albumCount": 0,
-    "albums": [],
-    "fetchedAt": "2026-11-30T20:00:50.811Z",
-    "cachedAt": "2026-11-30T20:00:50.811Z"
+    "mbid": "9727e632-c228-47f8-a7ae-398df94f00c7",
+    "albumCount": 34,
+    "albums": [
+      {
+        "id": "7056a494-7976-43df-bc79-c621b9ca9883",
+        "title": "The Beat at the BBC",
+        "releaseDate": "2025-11-28",
+        "year": 2025,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/7056a494-7976-43df-bc79-c621b9ca9883/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "0067c2f9-6963-44e4-90a9-44b439ec14d4",
+        "title": "Live at the Roundhouse",
+        "releaseDate": "2019-03-15",
+        "year": 2019,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/0067c2f9-6963-44e4-90a9-44b439ec14d4/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "eefc3618-a5d5-40e6-8179-58d70c7440c5",
+        "title": "Public Confidential",
+        "releaseDate": "2019-01-25",
+        "year": 2019,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/eefc3618-a5d5-40e6-8179-58d70c7440c5/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "8c4a496d-f870-4286-b65c-d860b1fa327f",
+        "title": "Paste Studio NYC (New York, NY), 06/25/2018 - Live",
+        "releaseDate": "2018-06-25",
+        "year": 2018,
+        "primaryType": "EP",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/8c4a496d-f870-4286-b65c-d860b1fa327f/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "2fddaf8a-b1a9-4e60-8f8e-a607e700583b",
+        "title": "Here We Go Love",
+        "releaseDate": "2018-05-25",
+        "year": 2018,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/2fddaf8a-b1a9-4e60-8f8e-a607e700583b/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "1815cda3-429b-4e99-9150-35b73fa8c710",
+        "title": "Hard to Beat: Best of The Beat",
+        "releaseDate": "2017-07-28",
+        "year": 2017,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/1815cda3-429b-4e99-9150-35b73fa8c710/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "fa0f781b-c67a-4e60-8f1e-c5a66f8d6504",
+        "title": "6 Music Christmas Ska Party",
+        "releaseDate": "2016-12-13",
+        "year": 2016,
+        "primaryType": "Broadcast",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/fa0f781b-c67a-4e60-8f1e-c5a66f8d6504/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "f7e3e95a-5b24-448d-bf7b-141c8f08b668",
+        "title": "Bounce",
+        "releaseDate": "2016-09-30",
+        "year": 2016,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/f7e3e95a-5b24-448d-bf7b-141c8f08b668/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "390b7b68-ee33-45c1-938a-272806a78c73",
+        "title": "Greatest",
+        "releaseDate": "2015-05-25",
+        "year": 2015,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/390b7b68-ee33-45c1-938a-272806a78c73/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "1c700c43-0ce4-4ea2-b78e-a6615fd8d3c1",
+        "title": "The Complete Studio Recordings",
+        "releaseDate": "2014-05-12",
+        "year": 2014,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/1c700c43-0ce4-4ea2-b78e-a6615fd8d3c1/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "185a2acf-5ddf-4ae1-a1c5-8177820e6587",
+        "title": "Live in London",
+        "releaseDate": "2013-12-13",
+        "year": 2013,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/185a2acf-5ddf-4ae1-a1c5-8177820e6587/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "04a06f1f-afb4-4a76-84da-10c74184bd81",
+        "title": "The Beat / The Maxies",
+        "releaseDate": "2013-10-02",
+        "year": 2013,
+        "primaryType": "EP",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/04a06f1f-afb4-4a76-84da-10c74184bd81/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "ffd5bea5-5d3f-43d6-835f-adc91003ace2",
+        "title": "Live! At the US Festival ’82 & ’83",
+        "releaseDate": "2012-09-11",
+        "year": 2012,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/ffd5bea5-5d3f-43d6-835f-adc91003ace2/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "9c55d502-f40d-40fa-b67b-373ba15fc31b",
+        "title": "The Complete Beat",
+        "releaseDate": "2012-07-10",
+        "year": 2012,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/9c55d502-f40d-40fa-b67b-373ba15fc31b/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "d904c21d-4b4d-48de-b97b-1ad876bb705c",
+        "title": "Keep the Beat: The Very Best of the English Beat",
+        "releaseDate": "2012",
+        "year": 2012,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/d904c21d-4b4d-48de-b97b-1ad876bb705c/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "667df600-580e-36fa-bfd8-dba0cc8f0c7e",
+        "title": "You Just Can’t Beat It: The Best of The Beat",
+        "releaseDate": "2008-02-04",
+        "year": 2008,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/667df600-580e-36fa-bfd8-dba0cc8f0c7e/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "9adfedf7-3bd5-3231-9fa0-3bd8dbd99a7d",
+        "title": "The Platinum Collection",
+        "releaseDate": "2005-12-05",
+        "year": 2005,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/9adfedf7-3bd5-3231-9fa0-3bd8dbd99a7d/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "76084a88-5d24-40bf-928a-e25a2e4715c9",
+        "title": "In Concert At The Royal Festival Hall",
+        "releaseDate": "2004",
+        "year": 2004,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/76084a88-5d24-40bf-928a-e25a2e4715c9/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "13370a3b-fef5-434a-ad85-902dfd7b43bd",
+        "title": "From JA To UK - The History of Ska",
+        "releaseDate": "2000",
+        "year": 2000,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/13370a3b-fef5-434a-ad85-902dfd7b43bd/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "13c76057-dea5-3f77-a906-b88e7c67012f",
+        "title": "Beat This! The Best of the Beat",
+        "releaseDate": "2000",
+        "year": 2000,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/13c76057-dea5-3f77-a906-b88e7c67012f/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "a21b36ee-72e7-3b89-84cc-0f026a67a0d2",
+        "title": "b.p.m …Beats Per Minute",
+        "releaseDate": "1996",
+        "year": 1996,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/a21b36ee-72e7-3b89-84cc-0f026a67a0d2/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "6bfa78c1-398b-3766-8547-b32294b13d3e",
+        "title": "What Is Beat?",
+        "releaseDate": "1983-11-15",
+        "year": 1983,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/6bfa78c1-398b-3766-8547-b32294b13d3e/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "13c1ff9f-1207-4f42-b15a-1b94f3d55f4a",
+        "title": "Can’t Get Used to Losing You (1983 remix version)",
+        "releaseDate": "1983",
+        "year": 1983,
+        "primaryType": "Single",
+        "secondaryTypes": [
+          "Remix"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/13c1ff9f-1207-4f42-b15a-1b94f3d55f4a/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "95dc3cd8-9504-43b3-a8dc-a608f99462f6",
+        "title": "I Confess",
+        "releaseDate": "1982-11-26",
+        "year": 1982,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/95dc3cd8-9504-43b3-a8dc-a608f99462f6/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "3a325f34-8f15-4a7c-8ce2-4f56042a052f",
+        "title": "Save It for Later",
+        "releaseDate": "1982-04-02",
+        "year": 1982,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/3a325f34-8f15-4a7c-8ce2-4f56042a052f/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "27e57535-663d-4252-b610-529761263391",
+        "title": "Jeanette",
+        "releaseDate": "1982",
+        "year": 1982,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/27e57535-663d-4252-b610-529761263391/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "7d02d86d-1b55-3821-9f5f-9e5a83ebd108",
+        "title": "Special Beat Service",
+        "releaseDate": "1982",
+        "year": 1982,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/7d02d86d-1b55-3821-9f5f-9e5a83ebd108/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "f92b61c7-1c38-3ac5-9329-6b6b36fcec1a",
+        "title": "Wha’ppen?",
+        "releaseDate": "1981-06",
+        "year": 1981,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/f92b61c7-1c38-3ac5-9329-6b6b36fcec1a/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "e71a5702-3daf-3302-8309-c834964d83f1",
+        "title": "Doors of Your Heart",
+        "releaseDate": "1981",
+        "year": 1981,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/e71a5702-3daf-3302-8309-c834964d83f1/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "114cb3a9-9732-3f59-8a46-73cc65a47d16",
+        "title": "I Just Can’t Stop It",
+        "releaseDate": "1980-05-01",
+        "year": 1980,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/114cb3a9-9732-3f59-8a46-73cc65a47d16/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "cede10ec-1cd3-446c-980c-6c6924c96335",
+        "title": "Mirror in the Bathroom",
+        "releaseDate": "1980-04-25",
+        "year": 1980,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/cede10ec-1cd3-446c-980c-6c6924c96335/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "9add8261-eddc-4ec9-8e6b-234efc794ea6",
+        "title": "Hands Off .... She's Mine",
+        "releaseDate": "1980-02-14",
+        "year": 1980,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/9add8261-eddc-4ec9-8e6b-234efc794ea6/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "daf5c3f9-f48c-4c01-822e-7a2e0fdcd0c6",
+        "title": "Too Nice to Talk To",
+        "releaseDate": "1980",
+        "year": 1980,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/daf5c3f9-f48c-4c01-822e-7a2e0fdcd0c6/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "8b994e0b-24c7-4777-a38d-48d8fef95b76",
+        "title": "Tears of a Clown / Ranking Full Stop",
+        "releaseDate": "1979-11",
+        "year": 1979,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/8b994e0b-24c7-4777-a38d-48d8fef95b76/front-500.jpg",
+        "coverAvailable": true
+      }
+    ],
+    "fetchedAt": "2026-08-29T16:56:11.801Z",
+    "cachedAt": "2026-08-29T16:56:11.801Z"
   },
   "peter-hook-and-the-light": {
     "artistName": "Peter Hook and The Light",
