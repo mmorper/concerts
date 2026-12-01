@@ -381,8 +381,9 @@ const DECADE_WORDS = ["", "a decade", "two decades", "three decades", "four deca
  * writer chooses words rather than doing date math.
  *
  * Rules, all conservative: "more than X" needs strictly more than X; "nearly X"
- * needs to fall short of X by a small margin (2 weeks for a year anniversary,
- * 3 months for a half-year or a year, 2.5 years for decades).
+ * needs to fall short of X by a small margin (2 weeks for an anniversary, 2
+ * months for a year or a half-year, 2 years for decades, 1 for the quarter
+ * century and the decade and a half).
  */
 export function spanPhrasings(a: string, b: string): string[] {
   const { years: y, months: m, days: d, totalDays } = spanParts(a, b);
@@ -400,8 +401,8 @@ export function spanPhrasings(a: string, b: string): string[] {
   if (y === 0) {
     add(d === 0 ? `${plural(m, "month")} to the day` : `more than ${plural(m, "month")}`);
     if (d >= 20) add(`nearly ${plural(m + 1, "month")}`);
-    if (m >= 6) add("more than half a year");
-    if (m >= 9) add("nearly a year");
+    if (m > 6 || (m === 6 && d > 0)) add("more than half a year");
+    if (m >= 10) add("nearly a year");
     return out;
   }
 
@@ -417,19 +418,20 @@ export function spanPhrasings(a: string, b: string): string[] {
   if (daysShort > 0 && daysShort <= 14) add(`${yearWord(y + 1)} almost to the day`);
 
   if (m || d) add(`more than ${yearWord(y)}`);
-  if (m >= 9) add(`nearly ${yearWord(y + 1)}`);
-  if (m >= 6) add(y === 1 ? "more than a year and a half" : `more than ${y} and a half years`);
-  else if (m >= 3) add(y === 1 ? "nearly a year and a half" : `nearly ${y} and a half years`);
+  if (m >= 10) add(`nearly ${yearWord(y + 1)}`);
+  // Strictly more: exactly N½ years is not "more than" N½ (QA round 1, #745).
+  if (m > 6 || (m === 6 && d > 0)) add(y === 1 ? "more than a year and a half" : `more than ${y} and a half years`);
+  else if (m >= 4 && m < 6) add(y === 1 ? "nearly a year and a half" : `nearly ${y} and a half years`);
 
   // Decades and the quarter century, from the fractional span.
   const span = y + m / 12 + d / 365;
   const dec = Math.floor(span / 10);
   if (dec >= 1 && span > dec * 10 && DECADE_WORDS[dec]) add(`more than ${DECADE_WORDS[dec]}`);
-  if ((dec + 1) * 10 - span <= 2.5 && DECADE_WORDS[dec + 1]) add(`nearly ${DECADE_WORDS[dec + 1]}`);
+  if ((dec + 1) * 10 - span <= 2 && DECADE_WORDS[dec + 1]) add(`nearly ${DECADE_WORDS[dec + 1]}`);
   if (span > 15 && span < 20) add("more than a decade and a half");
-  if (span >= 13.5 && span < 15) add("nearly a decade and a half");
+  if (span >= 14 && span < 15) add("nearly a decade and a half");
   if (span > 25 && span < 27) add("more than a quarter century");
-  if (span >= 23 && span < 25) add("nearly a quarter century");
+  if (span >= 23.5 && span < 25) add("nearly a quarter century");
   return out;
 }
 

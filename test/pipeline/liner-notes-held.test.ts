@@ -168,6 +168,40 @@ describe('true ways to say a span', () => {
     expect(spanPhrasings('1989-07-05', '1999-04-02')).not.toContain('more than a decade')
   })
 
+  it('never says "more than" a half-year the span only equals (QA round 1, #745)', () => {
+    expect(spanPhrasings('1991-05-18', '1991-11-18')).not.toContain('more than half a year')
+    expect(spanPhrasings('1992-05-01', '2004-11-01')).not.toContain('more than 12 and a half years')
+    expect(spanPhrasings('1991-06-17', '1992-12-17')).not.toContain('more than a year and a half')
+    // One day past the boundary, it is true again.
+    expect(spanPhrasings('1992-05-01', '2004-11-02')).toContain('more than 12 and a half years')
+  })
+
+  it('keeps "nearly" to a small shortfall', () => {
+    expect(spanPhrasings('2000-01-01', '2000-10-01')).not.toContain('nearly a year') // 9 months
+    expect(spanPhrasings('2000-01-01', '2000-11-01')).toContain('nearly a year') // 10 months
+    expect(spanPhrasings('2000-01-01', '2007-07-01')).not.toContain('nearly a decade') // 7.5 years
+    expect(spanPhrasings('2000-01-01', '2008-03-01')).toContain('nearly a decade') // 8.2 years
+  })
+
+  it('every "more than X years" holds against the exact span, across a sweep of dates', () => {
+    for (let start = Date.UTC(1984, 0, 1); start < Date.UTC(1986, 0, 1); start += 37 * 86_400_000) {
+      for (let len = 30; len < 40 * 365; len += 97) {
+        const a = new Date(start).toISOString().slice(0, 10)
+        const b = new Date(start + len * 86_400_000).toISOString().slice(0, 10)
+        for (const p of spanPhrasings(a, b)) {
+          const m = p.match(/^more than (\d+) and a half years$/) ?? p.match(/^more than (\d+) years$/)
+          if (!m) continue
+          const n = Number(m[1]) + (p.includes('half') ? 0.5 : 0)
+          const whole = Math.floor(n)
+          const [ya, ma, da] = a.split('-').map(Number)
+          // The date exactly n years after a (half a year = 6 calendar months).
+          const boundary = Date.UTC(ya + whole, ma - 1 + (n % 1 ? 6 : 0), da)
+          expect(Date.parse(b), `${a} → ${b}: "${p}"`).toBeGreaterThan(boundary)
+        }
+      }
+    }
+  })
+
   it('finds anniversaries, on either side of the date', () => {
     expect(spanPhrasings('2000-01-01', '2010-01-01')).toContain('exactly 10 years, to the day')
     expect(spanPhrasings('1990-06-10', '2015-06-02')).toContain('25 years almost to the day')
