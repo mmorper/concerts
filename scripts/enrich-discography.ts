@@ -17,6 +17,11 @@ import * as dotenv from 'dotenv'
  *   npm run enrich:discography -- --artist the-go-go-s --force
  *                                                     # Re-fetch ONE artist
  *
+ * A re-fetch never replaces a cached record that has albums with an empty one,
+ * or with a DIFFERENT artist that a name search turned up — not even under
+ * --force (see keepCachedReason). To move an artist to a new MBID on purpose,
+ * pin it in MBID_CORRECTIONS; a pinned MBID always replaces the record.
+ *
  * Output: public/data/discography.json
  */
 

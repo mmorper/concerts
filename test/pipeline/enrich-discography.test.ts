@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { keepCachedReason } from '../../scripts/enrich-discography'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -592,7 +593,6 @@ describe('enrich-discography.ts', () => {
   })
 })
 
-import { keepCachedReason } from '../../scripts/enrich-discography'
 
 describe('keepCachedReason — a re-fetch never throws away a good record', () => {
   const held = { mbid: 'old-mbid', albums: [{}, {}, {}] }
