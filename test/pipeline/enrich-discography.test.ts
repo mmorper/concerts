@@ -591,3 +591,37 @@ describe('enrich-discography.ts', () => {
     })
   })
 })
+
+import { keepCachedReason } from '../../scripts/enrich-discography'
+
+describe('keepCachedReason — a re-fetch never throws away a good record', () => {
+  const held = { mbid: 'old-mbid', albums: [{}, {}, {}] }
+
+  it('keeps the record when search finds nothing (The English Beat, 2026-11-30)', () => {
+    expect(keepCachedReason(held, { mbid: null, pinned: false })).toMatch(/found no artist/)
+  })
+
+  it('keeps the record when search lands on a different artist (Yaz, 2026-12-01)', () => {
+    expect(keepCachedReason(held, { mbid: 'other-act', pinned: false })).toMatch(/different artist/)
+  })
+
+  it('lets a pinned MBID replace the record — that is how a deliberate fix is made', () => {
+    expect(keepCachedReason(held, { mbid: 'pinned-mbid', pinned: true })).toBeNull()
+    expect(keepCachedReason(held, { mbid: 'pinned-mbid', pinned: true, albumCount: 0 })).toBeNull()
+  })
+
+  it('keeps the record when the same artist comes back with no albums (network failure)', () => {
+    expect(keepCachedReason(held, { mbid: 'old-mbid', pinned: false, albumCount: 0 })).toMatch(/no albums/)
+    expect(keepCachedReason(held, { mbid: 'old-mbid', pinned: true, albumCount: 0 })).toMatch(/no albums/)
+  })
+
+  it('lets an ordinary successful re-fetch through', () => {
+    expect(keepCachedReason(held, { mbid: 'old-mbid', pinned: false, albumCount: 4 })).toBeNull()
+  })
+
+  it('has nothing to protect when no albums are held', () => {
+    expect(keepCachedReason(undefined, { mbid: null, pinned: false })).toBeNull()
+    expect(keepCachedReason({ mbid: null, albums: [] }, { mbid: 'x', pinned: false })).toBeNull()
+    expect(keepCachedReason({ mbid: 'a', albums: [] }, { mbid: 'b', pinned: false })).toBeNull()
+  })
+})
