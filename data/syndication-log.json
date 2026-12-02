@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T18:31:44.075Z",
+  "updatedAt": "2026-12-02T07:33:35.774Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -532,26 +532,21 @@
     {
       "slug": "july-31-40-years-since-the-art-of-noise",
       "platform": "bluesky",
-      "status": "seeded",
-      "seededAt": "2026-08-22T04:22:15.524Z"
-    },
-    {
-      "slug": "july-31-40-years-since-the-art-of-noise",
-      "platform": "instagram",
-      "status": "seeded",
-      "seededAt": "2026-08-22T04:22:15.524Z"
+      "status": "posted",
+      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n3oaky4f4q2d",
+      "rkey": "3n3oaky4f4q2d",
+      "postedAt": "2026-12-02T07:31:34.689Z",
+      "tier": 2,
+      "source": "artist-audiodb"
     },
     {
       "slug": "july-31-40-years-since-the-art-of-noise",
       "platform": "mastodon",
-      "status": "seeded",
-      "seededAt": "2026-08-22T04:22:15.524Z"
-    },
-    {
-      "slug": "july-31-40-years-since-the-art-of-noise",
-      "platform": "x",
-      "status": "seeded",
-      "seededAt": "2026-08-22T04:22:15.524Z"
+      "status": "posted",
+      "uri": "117715554507904079",
+      "postedAt": "2026-12-02T07:33:35.774Z",
+      "tier": 2,
+      "source": "artist-audiodb"
     },
     {
       "slug": "june-21-35-years-since-jimmy-buffett",
@@ -796,6 +791,25 @@
       "postedAt": "2026-09-26T16:18:33.947Z",
       "tier": 2,
       "source": "venue-places"
+    },
+    {
+      "slug": "olympic-velodrome-1-show-before-it-was-demolished",
+      "platform": "bluesky",
+      "status": "posted",
+      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n3oakwcpcx2v",
+      "rkey": "3n3oakwcpcx2v",
+      "postedAt": "2026-12-02T07:31:32.831Z",
+      "tier": 2,
+      "source": "artist-audiodb"
+    },
+    {
+      "slug": "olympic-velodrome-1-show-before-it-was-demolished",
+      "platform": "mastodon",
+      "status": "posted",
+      "uri": "117715554432267358",
+      "postedAt": "2026-12-02T07:33:34.614Z",
+      "tier": 2,
+      "source": "artist-audiodb"
     },
     {
       "slug": "otd-2026-08-23",
