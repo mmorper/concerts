@@ -699,7 +699,8 @@ every candidate blocked by the claim check for two runs in a row.
 
 **A pause is not a silence.** A paused channel (or every channel, under the global switch)
 never starts a "nothing posted" alert. A failing channel's alert stays open while paused,
-and clears on its next real post. When the global switch stops the workflow, the health
+and clears on its next real post. A "nothing posted" alert that was already open when the
+channel was paused clears: a paused channel isn't watched for silence. When the global switch stops the workflow, the health
 file stops moving too; the dashboard's daily check reads the switch from the repo and
 stays quiet.
 The silence threshold is ten days, not three — On This Day publishes on ~142 days a year, so a few quiet days

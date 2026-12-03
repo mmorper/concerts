@@ -211,3 +211,19 @@ export function alertsFor(
   }
   return out;
 }
+
+/**
+ * Whether a run may report its alerts to the owner, and if not, why.
+ *
+ * - A dry run touches no state, and an empty list from it would clear real alerts.
+ * - A run limited with --channels sees only those channels, so its list would
+ *   read every other channel's open alert as cleared.
+ */
+export function alertReportMode(
+  run: { dryRun: boolean; channels: readonly Channel[] },
+  allChannels: readonly Channel[]
+): "report" | "dry-run" | "limited" {
+  if (run.dryRun) return "dry-run";
+  if (!allChannels.every((c) => run.channels.includes(c))) return "limited";
+  return "report";
+}

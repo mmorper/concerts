@@ -1,7 +1,7 @@
 /**
  * How a liner-notes run tells the outside world what it published.
  *
- * Three listeners, all fed from here so no exit path can skip one:
+ * Three listeners, all fed from here so no real run's exit can skip one:
  *
  * 1. `$GITHUB_OUTPUT` → `published=<n>`. The workflow commits first (so the held list is
  *    saved) and then fails the run when this is 0. A red run is what makes GitHub email the
@@ -12,7 +12,8 @@
  *    an empty list when something was. The Worker emails when the finding first appears and
  *    again when it clears, so a run of empty Mondays is one email, not one a week.
  *
- * Only real runs report. A dry run or an analyze-only run never calls this.
+ * Only real runs report. A dry run or an analyze-only run never calls this, and
+ * neither does a manual `--pick` repair run that matches nothing.
  */
 
 import { appendFileSync } from "fs";

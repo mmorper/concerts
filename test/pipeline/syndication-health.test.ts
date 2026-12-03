@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect } from "vitest";
-import { deriveHealth, alertsFor, type SyndicationHealth } from "../../scripts/syndication/health.ts";
+import { deriveHealth, alertsFor, alertReportMode, type SyndicationHealth } from "../../scripts/syndication/health.ts";
 import type { SyndicationLedger } from "../../scripts/syndication/types.ts";
 
 const CHANNELS = ["bluesky", "mastodon"] as const;
@@ -196,5 +196,26 @@ describe("alertsFor keys and pauses", () => {
       channels: [{ channel: "mastodon", postedCount: 1, consecutiveFailures: 2, lastError: "401" }],
     }), { now: NOW, pausedChannels: ["mastodon"] });
     expect(a.map((f) => f.key)).toEqual(["syndication:mastodon:failing"]);
+  });
+});
+
+/** The guard that stops a partial or dry run clearing real alerts. */
+describe("alertReportMode", () => {
+  const ALL = ["bluesky", "mastodon"] as const;
+
+  it("reports a full real run", () => {
+    expect(alertReportMode({ dryRun: false, channels: [...ALL] }, ALL)).toBe("report");
+  });
+
+  it("reports a run over more channels than the default set", () => {
+    expect(alertReportMode({ dryRun: false, channels: ["bluesky", "mastodon", "instagram"] }, ALL)).toBe("report");
+  });
+
+  it("never reports a run limited with --channels", () => {
+    expect(alertReportMode({ dryRun: false, channels: ["mastodon"] }, ALL)).toBe("limited");
+  });
+
+  it("never reports a dry run, even a full one", () => {
+    expect(alertReportMode({ dryRun: true, channels: [...ALL] }, ALL)).toBe("dry-run");
   });
 });
