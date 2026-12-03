@@ -1690,7 +1690,9 @@ export default {
     // Monday 16:00 UTC: the weekly report, and nothing else. Every other trigger is the daily refresh.
     if (event.cron === WEEKLY_CRON) {
       const { sent, subject } = await runWeekly(env);
-      console.log(`weekly: ${sent ? "sent" : "NOT sent"}: ${subject}`);
+      // A failed send fails the run, so the Cron Events list shows it, not just a log line.
+      if (!sent) throw new Error(`weekly report not sent: ${subject}`);
+      console.log(`weekly: sent: ${subject}`);
       return;
     }
     const snapshot = await buildSnapshot(env);

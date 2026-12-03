@@ -380,7 +380,7 @@ function fakeMail() {
   return { sent, binding: { send: vi.fn(async (m: { subject: string; text: string }) => void sent.push(m)) } };
 }
 
-function stubData(over: Record<string, () => Response> = {}) {
+function stubData(over: Record<string, () => Response> = {}, ga?: (body: { requests: unknown[] }) => Promise<Response>) {
   const routes: Record<string, () => Response> = {
     [`${DATA}/concerts.json`]: () => Response.json({ concerts: [{ date: "1988-12-09", headliner: "Depeche Mode", venue: "Rose Bowl" }] }),
     [`${DATA}/media-index.json`]: () => Response.json({ assets: [] }),
@@ -388,8 +388,10 @@ function stubData(over: Record<string, () => Response> = {}) {
     [`${DATA}/on-this-day.json`]: () => Response.json({ posts: [] }),
     ...over,
   };
-  const fn = vi.fn(async (input: RequestInfo | URL) => {
+  const fn = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input instanceof Request ? input.url : input);
+    if (ga && url === "https://oauth2.googleapis.com/token") return Response.json({ access_token: "tok" });
+    if (ga && url.endsWith(":batchRunReports")) return ga(JSON.parse(String(init?.body)));
     if (url.includes("/analytics_engine/sql")) {
       return Response.json({ data: [{ day: "2026-12-02", q: "glasgow", outcome: "answered", kind: "venue", n: "1" }] });
     }
@@ -440,6 +442,65 @@ describe("runWeekly", () => {
   });
 });
 
+describe("runWeekly with GA", () => {
+  /** A throwaway RSA key, so the real token-signing code runs. */
+  async function saKeyJson(): Promise<string> {
+    const pair = (await crypto.subtle.generateKey(
+      { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+      true,
+      ["sign", "verify"],
+    )) as CryptoKeyPair;
+    const der = new Uint8Array((await crypto.subtle.exportKey("pkcs8", pair.privateKey)) as ArrayBuffer);
+    const pem = `-----BEGIN PRIVATE KEY-----\n${btoa(String.fromCharCode(...der))}\n-----END PRIVATE KEY-----\n`;
+    return JSON.stringify({ client_email: "sa@test", private_key: pem });
+  }
+
+  const gaEnv = async (mail: ReturnType<typeof fakeMail>) =>
+    ({ ...(baseEnv(fakeKv(), mail) as object), GA_PROPERTY: "123", GA_SA_KEY_JSON: await saKeyJson() }) as never;
+
+  const reportsBody = (reports: GaReport[]) => Response.json({ reports });
+
+  it("runs the spike batch only after the first one has finished (#748)", async () => {
+    let inFlight = 0;
+    let maxInFlight = 0;
+    const batches: Array<{ requests: unknown[] }> = [];
+    stubData({}, async (body) => {
+      batches.push(body);
+      maxInFlight = Math.max(maxInFlight, ++inFlight);
+      await new Promise((r) => setTimeout(r, 5));
+      inFlight--;
+      return batches.length === 1
+        ? reportsBody(gaReports())
+        : reportsBody([rows([["/how-it-works/now-spinning", 150]]), rows([["reddit.com", 120]])]);
+    });
+    const mail = fakeMail();
+    const out = await runWeekly(await gaEnv(mail), NOW);
+    expect(batches.map((b) => b.requests.length)).toEqual([5, 2]);
+    expect(maxInFlight).toBe(1);
+    expect(out.text).toContain("- Spike: Fri 4 Dec, 195 visits (normal ~15). Top page /how-it-works/now-spinning, top source reddit.com.");
+    expect(out.text).toContain("Visits from social: Mastodon 26, Bluesky 17.");
+  });
+
+  it("sends the spikes without detail when the second batch fails", async () => {
+    let n = 0;
+    stubData({}, async () => (++n === 1 ? reportsBody(gaReports()) : new Response("boom", { status: 500 })));
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const out = await runWeekly(await gaEnv(fakeMail()), NOW);
+    expect(out.sent).toBe(true);
+    expect(out.text).toContain("- Spike: Fri 4 Dec, 195 visits (normal ~15).\n");
+  });
+
+  it("says GA didn't answer when the batch fails, and sends the rest", async () => {
+    stubData({}, async () => new Response("boom", { status: 500 }));
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const mail = fakeMail();
+    const out = await runWeekly(await gaEnv(mail), NOW);
+    expect(out.sent).toBe(true);
+    expect(out.text).toContain("AUDIENCE\n- GA didn't answer this week.");
+    expect(out.text).toContain("COMING UP");
+  });
+});
+
 describe("scheduled() and ?alert=weekly", () => {
   it("the Monday cron sends the report and doesn't refresh the snapshot", async () => {
     stubData();
@@ -449,6 +510,14 @@ describe("scheduled() and ?alert=weekly", () => {
     await worker.scheduled({ cron: WEEKLY_CRON } as ScheduledController, baseEnv(kv, mail), {} as ExecutionContext);
     expect(mail.sent).toHaveLength(1);
     expect(kv.put).not.toHaveBeenCalled();
+  });
+
+  it("the Monday cron fails the run when the send fails", async () => {
+    stubData();
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    await expect(
+      worker.scheduled({ cron: WEEKLY_CRON } as ScheduledController, baseEnv(fakeKv()), {} as ExecutionContext),
+    ).rejects.toThrow(/weekly report not sent/);
   });
 
   it("the daily cron doesn't send it", async () => {
