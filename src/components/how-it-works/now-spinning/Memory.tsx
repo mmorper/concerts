@@ -14,7 +14,7 @@ import { Play, RotateCcw } from 'lucide-react'
 import { analytics } from '../../../services/analytics'
 import { readingTime, useMediaQuery, useReducedMotion } from '../shared'
 import { siteLoader } from './ladder'
-import { allConcertDates, MEMORY_EXAMPLE, memoryOf, type Memory as MemoryData } from './memory'
+import { allConcertDates, MEMORY_EXAMPLE, memoryOf, type Memory as MemoryData } from './memoryData'
 
 const PINK = '#f472b6'
 const COOL = '#7dd3fc'
