@@ -26,6 +26,7 @@ import { join } from "path";
 
 import { run, DEFAULT_OPTIONS, type RunOptions, type RunSummary } from "./run.ts";
 import { deriveHealth, alertsFor, type SyndicationHealth } from "./health.ts";
+import { reportAlerts } from "../utils/owner-alert.ts";
 import { loadLedger } from "./ledger.ts";
 import { ROOT } from "./payload.ts";
 import { CHANNELS, type Channel } from "./types.ts";
@@ -202,7 +203,7 @@ console.log(`   Channels: ${options.channels.join(", ")}`);
 console.log();
 
 /**
- * Write `public/data/syndication-health.json` and push anything alarming.
+ * Write `public/data/syndication-health.json` and report its alerts to the owner.
  *
  * Published under `public/` rather than kept in `data/` so the operator
  * dashboard can read it the same way it reads every other archive file — over
@@ -244,27 +245,18 @@ async function writeHealth(options: RunOptions, summary: RunSummary): Promise<vo
   writeFileSync(healthPath, JSON.stringify(health, null, 2) + "\n");
   console.log(`   ✓ health written: ${healthPath.replace(ROOT + "/", "")}`);
 
-  const alerts = alertsFor(health, { now });
-  if (!alerts.length) return;
-  for (const a of alerts) console.warn(`   🔔 ${a}`);
-
-  const url = process.env.NOTIFY_WEBHOOK_URL;
-  if (!url) {
-    // Same posture as the ask-chat tripwire: absent webhook means log-only, not
-    // an error. An alert nobody configured a destination for is still worth
-    // printing into the run log.
-    console.warn("   (NOTIFY_WEBHOOK_URL unset — alert logged, not pushed)");
+  // The FULL list goes every run, an empty one when all is well: that is how an
+  // alert clears. The dashboard Worker emails only when one starts or clears.
+  const alerts = alertsFor(health, { now, pausedChannels: Object.keys(pause.channels) });
+  for (const a of alerts) console.warn(`   🔔 ${a.text}`);
+  // A run limited with --channels sees only those channels, so its list would
+  // read every other channel's open alert as cleared. Only a full run reports.
+  const full = DEFAULT_OPTIONS.channels.every((c) => options.channels.includes(c));
+  if (!full) {
+    console.warn(`   (run limited to ${options.channels.join(", ")} — alerts logged, not reported)`);
     return;
   }
-  try {
-    await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain" },
-      body: `Syndication: ${alerts.join(" · ")}`,
-    });
-  } catch (e) {
-    console.warn("   ⚠️  alert push failed:", (e as Error).message);
-  }
+  await reportAlerts("syndication", alerts);
 }
 
 run(options)

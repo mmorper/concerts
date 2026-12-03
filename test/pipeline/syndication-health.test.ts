@@ -115,7 +115,8 @@ describe("alertsFor", () => {
       channels: [{ channel: "mastodon", postedCount: 1, consecutiveFailures: 2, lastError: "401" }],
     }), { now: NOW });
     expect(a).toHaveLength(1);
-    expect(a[0]).toContain("401");
+    expect(a[0].key).toBe("syndication:mastodon:failing");
+    expect(a[0].text).toContain("401");
   });
 
   /** The five-night silence: no errors at all, just nothing happening. */
@@ -125,7 +126,8 @@ describe("alertsFor", () => {
                    lastSuccessAt: "2026-08-20T00:00:00.000Z" }],
     }), { now: NOW });
     expect(a).toHaveLength(1);
-    expect(a[0]).toContain("nothing posted for");
+    expect(a[0].key).toBe("syndication:bluesky:quiet");
+    expect(a[0].text).toContain("nothing posted for");
   });
 
   it("stays silent on a healthy channel", () => {
@@ -140,5 +142,59 @@ describe("alertsFor", () => {
     expect(alertsFor(base({
       channels: [{ channel: "instagram", postedCount: 0, consecutiveFailures: 0 }],
     }), { now: NOW })).toEqual([]);
+  });
+});
+
+/**
+ * The owner's email is driven by the KEY: a new key starts an alert, a missing
+ * one clears it. So the key must hold still while the wording moves, or every
+ * morning's "quiet for 12 days" would read as a brand-new alert.
+ */
+describe("alertsFor keys and pauses", () => {
+  const quiet = (over: Partial<SyndicationHealth> = {}): SyndicationHealth => ({
+    version: 1, generatedAt: NOW, paused: false,
+    ledger: { total: 0, posted: 0, seeded: 0, retracted: 0 },
+    channels: [{ channel: "bluesky", postedCount: 5, consecutiveFailures: 0,
+                 lastSuccessAt: "2026-08-20T00:00:00.000Z" }],
+    ...over,
+  });
+
+  it("keeps the key stable while the text changes day to day", () => {
+    const day1 = alertsFor(quiet(), { now: "2026-09-01T00:00:00.000Z" });
+    const day2 = alertsFor(quiet(), { now: "2026-09-02T00:00:00.000Z" });
+    expect(day1[0].key).toBe(day2[0].key);
+    expect(day1[0].text).not.toBe(day2[0].text);
+  });
+
+  it("keeps the failing key stable as the failure count climbs", () => {
+    const fail = (n: number) => alertsFor(quiet({
+      channels: [{ channel: "mastodon", postedCount: 1, consecutiveFailures: n, lastError: "401" }],
+    }), { now: NOW })[0];
+    expect(fail(1).key).toBe(fail(4).key);
+    expect(fail(1).text).not.toBe(fail(4).text);
+  });
+
+  it("gives the claim-check block its own stable key", () => {
+    const a = alertsFor(quiet({ channels: [], consecutiveBlockedRuns: 3 }), { now: NOW });
+    expect(a).toEqual([expect.objectContaining({ key: "syndication:claim-check-blocked" })]);
+  });
+
+  it("never starts a quiet alert while syndication is paused", () => {
+    expect(alertsFor(quiet({ paused: true }), { now: NOW })).toEqual([]);
+  });
+
+  it("never starts a quiet alert for a channel paused on its own", () => {
+    expect(alertsFor(quiet(), { now: NOW, pausedChannels: ["bluesky"] })).toEqual([]);
+    // …and the other channels are still watched.
+    expect(alertsFor(quiet(), { now: NOW, pausedChannels: ["mastodon"] })).toHaveLength(1);
+  });
+
+  /** A paused channel neither posts nor fails, so its failure alert stays open until a real post. */
+  it("keeps a failing channel's alert open while it is paused", () => {
+    const a = alertsFor(quiet({
+      paused: true,
+      channels: [{ channel: "mastodon", postedCount: 1, consecutiveFailures: 2, lastError: "401" }],
+    }), { now: NOW, pausedChannels: ["mastodon"] });
+    expect(a.map((f) => f.key)).toEqual(["syndication:mastodon:failing"]);
   });
 });

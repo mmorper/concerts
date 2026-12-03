@@ -143,10 +143,8 @@ GA Admin → **Custom definitions → Create custom dimensions**. For each, **Sc
   ```bash
   cd workers/dashboard-refresh && npx wrangler secret put REFRESH_KEY    # any random string
   ```
-- [ ] **(optional) Spend alerts (#164)** — turn the tripwires from log-only into real pushes:
-  ```bash
-  cd workers/ask-chat && npx wrangler secret put NOTIFY_WEBHOOK_URL      # ntfy/Pushover-style URL
-  ```
+- [ ] **Spend alerts** — the tripwires email the owner through each Worker's `OWNER_EMAIL`
+  `send_email` binding (in `wrangler.toml`; no secret). See docs/specs/future/global-owner-email.md.
 
 ---
 
@@ -254,7 +252,7 @@ fix it fast.
 [ ] 4a. Register the 7 GA custom dimensions   ⏰ not retroactive
 [ ] 4b. wrangler secret put GA_PROPERTY  (9-digit id)
 [ ] 4c. wrangler secret put GA_SA_KEY_JSON  (+ optional GA_IMPERSONATE_SUBJECT)
-[ ] 5. (optional) GH_TOKEN · REFRESH_KEY · NOTIFY_WEBHOOK_URL
+[ ] 5. (optional) GH_TOKEN · REFRESH_KEY
 [ ] 6. wrangler deploy: ask-chat · dashboard-refresh · mcp-server   ⏰ mcp-server not retroactive
 [ ] 7. curl the workers.dev /?key=REFRESH_KEY  (or wait for 06:00 UTC)
 [ ] 8. Open /dashboard, log in, check Source status = ok

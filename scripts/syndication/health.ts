@@ -26,6 +26,7 @@
  */
 
 import type { Channel, LedgerEntry, SyndicationLedger } from "./types.ts";
+import type { Finding } from "../utils/owner-alert.ts";
 
 export interface ChannelHealth {
   channel: Channel;
@@ -153,38 +154,59 @@ export function deriveHealth(
 }
 
 /**
- * Channels that warrant waking somebody.
+ * Channels that warrant waking somebody, as findings for the owner's email.
  *
  * Two independent triggers, because the two silences had different shapes: one
  * channel erroring while the other posts, and everything going quiet at once.
+ *
+ * Each finding has a STABLE `key` and a `text` that may change from day to day
+ * ("quiet for 11 days", then 12). The dashboard Worker emails when a key first
+ * appears and when it disappears, never because the text moved. So a key must
+ * never carry a count or a date (scripts/utils/owner-alert.ts).
+ *
+ * PAUSED IS NOT QUIET. A paused channel posts nothing on purpose, so it never
+ * starts a "nothing posted" alert. A failing channel's alert is left alone: a
+ * paused channel neither posts nor fails, so its failure count carries forward
+ * and the alert stays open until a real post clears it. `health.paused` (the
+ * global switch) covers every channel; `pausedChannels` names the ones stopped
+ * on their own.
  */
 export function alertsFor(
   health: SyndicationHealth,
-  options: { now: string; quietDays?: number }
-): string[] {
+  options: { now: string; quietDays?: number; pausedChannels?: readonly string[] }
+): Finding[] {
   const quietDays = options.quietDays ?? 10;
-  const out: string[] = [];
+  const paused = new Set(options.pausedChannels ?? []);
+  const out: Finding[] = [];
 
   // Two, not one: a single blocked run is the claim check doing its job.
   const blocked = health.consecutiveBlockedRuns ?? 0;
   if (blocked >= 2) {
-    out.push(`every candidate blocked by the claim check for ${blocked} runs in a row — nothing posted`);
+    out.push({
+      key: "syndication:claim-check-blocked",
+      text: `every candidate blocked by the claim check for ${blocked} runs in a row — nothing posted`,
+    });
   }
 
   for (const c of health.channels) {
     if (c.consecutiveFailures > 0) {
-      out.push(
-        `${c.channel}: ${c.consecutiveFailures} failed run(s) in a row — ${c.lastError ?? "no error recorded"}`
-      );
+      out.push({
+        key: `syndication:${c.channel}:failing`,
+        text: `${c.channel}: ${c.consecutiveFailures} failed run(s) in a row — ${c.lastError ?? "no error recorded"}`,
+      });
       continue;
     }
     // A channel that has NEVER posted is not yet a fault — it may not be live.
     if (!c.lastSuccessAt) continue;
+    if (health.paused || paused.has(c.channel)) continue;
     const days = Math.floor(
       (Date.parse(options.now) - Date.parse(c.lastSuccessAt)) / 86_400_000
     );
     if (days >= quietDays) {
-      out.push(`${c.channel}: nothing posted for ${days} days (last ${c.lastSuccessAt.slice(0, 10)})`);
+      out.push({
+        key: `syndication:${c.channel}:quiet`,
+        text: `${c.channel}: nothing posted for ${days} days (last ${c.lastSuccessAt.slice(0, 10)})`,
+      });
     }
   }
   return out;

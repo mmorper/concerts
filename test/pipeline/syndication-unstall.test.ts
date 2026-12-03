@@ -208,7 +208,7 @@ describe("health: every candidate blocked", () => {
 
     const second = derive(first, { blocked: 4 });
     expect(second.consecutiveBlockedRuns).toBe(2);
-    expect(alertsFor(second, { now: second.generatedAt })[0]).toContain("blocked by the claim check for 2 runs");
+    expect(alertsFor(second, { now: second.generatedAt })[0].text).toContain("blocked by the claim check for 2 runs");
   });
 
   it("carries the count through a run with nothing due, and clears it on a post", () => {

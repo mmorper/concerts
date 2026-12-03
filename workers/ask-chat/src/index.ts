@@ -314,9 +314,9 @@ async function handleChat(request: Request, env: Env, ctx: ExecutionContext): Pr
       const chips = exhibit.kind !== "plain" && status.fraction < 1 ? await chipsFor(env, exhibit, v.turns) : [];
       await send("exhibit", chips.length ? { ...exhibit, chips } : exhibit);
 
-      // Crossing a budget milestone (50/75/100%) → push a deep link to /ask/admin (once/day each).
-      // Backgrounded.
-      ctx.waitUntil(maybeTripwire(env, status, ctx));
+      // Crossing a budget milestone (50/75/100%) → email the owner a link to /ask/admin (once/day
+      // each). Backgrounded.
+      ctx.waitUntil(maybeTripwire(env, status));
       await send("done", { fraction: status.fraction, ...(await shareFor(env, lastUserText, result.text, exhibit, v.turns, day)) });
     } catch (err) {
       console.error("chat turn failed:", err);

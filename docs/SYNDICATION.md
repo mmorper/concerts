@@ -690,10 +690,18 @@ for detection: the ledger can say when a channel last succeeded and can never sa
 it has been failing since. A success clears the record outright — an error that
 outlives its fault sends you hunting for a problem that is already fixed.
 
-**Alerts go to `NOTIFY_WEBHOOK_URL`**, the same ntfy/Pushover-style slot the Ask
-spend tripwire uses. Absent → alerts are printed in the run log and the run still
-passes. Three triggers: any channel failing, a channel silent for 10+ days, or every
-candidate blocked by the claim check for two runs in a row.
+**Alerts are emailed to the owner**, once when they start and once when they clear
+(docs/specs/future/global-owner-email.md). Every full run sends its whole list to the
+dashboard Worker, an empty one when all is well; a run limited with `--channels` only
+logs. Absent `OWNER_ALERT_URL` / `OWNER_ALERT_KEY` → alerts are printed in the run log and
+the run still passes. Three triggers: any channel failing, a channel silent for 10+ days, or
+every candidate blocked by the claim check for two runs in a row.
+
+**A pause is not a silence.** A paused channel (or every channel, under the global switch)
+never starts a "nothing posted" alert. A failing channel's alert stays open while paused,
+and clears on its next real post. When the global switch stops the workflow, the health
+file stops moving too; the dashboard's daily check reads the switch from the repo and
+stays quiet.
 The silence threshold is ten days, not three — On This Day publishes on ~142 days a year, so a few quiet days
 are normal.
 
