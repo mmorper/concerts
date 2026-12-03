@@ -291,7 +291,7 @@ export function queryUsageFraction(u: QueryUsageRecord): number {
 export function queryTripwireEmail(next: QueryUsageRecord): { subject: string; text: string } {
   const pct = Math.round(queryUsageFraction(next) * 100);
   return {
-    subject: `Concert Archive: MCP query tool at ${pct}% of today's cap`,
+    subject: `Morperhaus Concerts: MCP query tool at ${pct}% of today's cap`,
     text: [
       `The MCP server's query tool has used ${pct}% of today's cap.`,
       "",

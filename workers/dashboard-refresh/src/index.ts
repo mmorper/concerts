@@ -1711,7 +1711,7 @@ export default {
     if (alert === "test") {
       const sent = await sendOwnerEmail(
         env,
-        "Concert Archive: test alert",
+        "Morperhaus Concerts: test alert",
         "This is a test from the dashboard's alert sender. If you can read it, alert email works.\n\n" +
           "Nothing needs doing. Dashboard: https://concerts.morperhaus.org/dashboard",
       );

@@ -31,8 +31,8 @@ export function tripwireEmail(pct: number, status: SpendStatus): { subject: stri
   const cap = usd(status.capMicroUsd);
   const subject =
     pct >= 100
-      ? `Concert Archive: Ask spent today's budget (${spent})`
-      : `Concert Archive: Ask at ${pct}% of today's budget (${spent} of ${cap})`;
+      ? `Morperhaus Concerts: Ask spent today's budget (${spent})`
+      : `Morperhaus Concerts: Ask at ${pct}% of today's budget (${spent} of ${cap})`;
   const what =
     pct >= 100
       ? "Ask the Archive has spent today's budget and will refuse new questions until midnight UTC."

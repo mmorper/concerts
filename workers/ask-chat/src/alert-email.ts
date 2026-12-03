@@ -10,7 +10,7 @@
  */
 
 export const OWNER_ADDRESS = "alerts@morperhaus.org";
-const FROM: EmailAddress = { name: "Concert Archive", email: OWNER_ADDRESS };
+const FROM: EmailAddress = { name: "Morperhaus Concerts", email: OWNER_ADDRESS };
 
 /** Collapse every run of whitespace, line breaks included, to one space. */
 export function oneLine(s: string): string {

@@ -237,7 +237,7 @@ Monday at 16:00 UTC (8 am Pacific). Add `"0 16 * * 1"` to `[triggers] crons` and
 It's always sent, even on a quiet week.
 
 ```
-Subject: Concert Archive: week of 30 Nov
+Subject: Morperhaus Concerts: week of 30 Nov
 
 COMING UP
 - Tue 9 Dec: Depeche Mode, 1988, Rose Bowl. Photos: none

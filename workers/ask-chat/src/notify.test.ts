@@ -102,7 +102,7 @@ describe("maybeTripwire", () => {
 describe("tripwireEmail", () => {
   it("links to the admin page and gives spend against the cap", () => {
     const { subject, text } = tripwireEmail(75, status(0.75));
-    expect(subject).toBe("Concert Archive: Ask at 75% of today's budget ($0.63 of $0.83)");
+    expect(subject).toBe("Morperhaus Concerts: Ask at 75% of today's budget ($0.63 of $0.83)");
     expect(text).toContain(ADMIN_URL);
   });
 });
