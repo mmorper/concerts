@@ -26,7 +26,7 @@
  */
 
 import type { Channel, LedgerEntry, SyndicationLedger } from "./types.ts";
-import type { Finding } from "../utils/owner-alert.ts";
+import { reportAlerts, type Finding } from "../utils/owner-alert.ts";
 
 export interface ChannelHealth {
   channel: Channel;
@@ -226,4 +226,33 @@ export function alertReportMode(
   if (run.dryRun) return "dry-run";
   if (!allChannels.every((c) => run.channels.includes(c))) return "limited";
   return "report";
+}
+
+/**
+ * Log this run's alerts and, when the run may report, send the FULL list to the
+ * owner's email, an empty one when all is well: that is how an alert clears.
+ * The dashboard Worker emails only when one starts or clears.
+ *
+ * `report` is injectable so the guard is tested where it is used, not only in
+ * `alertReportMode`. Returns what it decided, for the same reason.
+ */
+export async function reportHealthAlerts(
+  health: SyndicationHealth,
+  options: {
+    now: string;
+    run: { dryRun: boolean; channels: readonly Channel[] };
+    allChannels: readonly Channel[];
+    pausedChannels?: readonly string[];
+    report?: (source: "syndication", findings: Finding[]) => Promise<unknown>;
+  }
+): Promise<{ mode: ReturnType<typeof alertReportMode>; alerts: Finding[] }> {
+  const alerts = alertsFor(health, { now: options.now, pausedChannels: options.pausedChannels });
+  for (const a of alerts) console.warn(`   🔔 ${a.text}`);
+  const mode = alertReportMode(options.run, options.allChannels);
+  if (mode !== "report") {
+    console.warn(`   (${mode} run — alerts logged, not reported)`);
+    return { mode, alerts };
+  }
+  await (options.report ?? reportAlerts)("syndication", alerts);
+  return { mode, alerts };
 }

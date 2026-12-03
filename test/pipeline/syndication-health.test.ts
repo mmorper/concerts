@@ -8,8 +8,8 @@
  * carried forward in the health file rather than re-derived.
  */
 
-import { describe, it, expect } from "vitest";
-import { deriveHealth, alertsFor, alertReportMode, type SyndicationHealth } from "../../scripts/syndication/health.ts";
+import { describe, it, expect, vi } from "vitest";
+import { deriveHealth, alertsFor, alertReportMode, reportHealthAlerts, type SyndicationHealth } from "../../scripts/syndication/health.ts";
 import type { SyndicationLedger } from "../../scripts/syndication/types.ts";
 
 const CHANNELS = ["bluesky", "mastodon"] as const;
@@ -217,5 +217,42 @@ describe("alertReportMode", () => {
 
   it("never reports a dry run, even a full one", () => {
     expect(alertReportMode({ dryRun: true, channels: [...ALL] }, ALL)).toBe("dry-run");
+  });
+});
+
+/** The step writeHealth runs: the guard, tested where it is used. */
+describe("reportHealthAlerts", () => {
+  const ALL = ["bluesky", "mastodon"] as const;
+  const failing: SyndicationHealth = {
+    version: 1, generatedAt: NOW, paused: false,
+    ledger: { total: 0, posted: 0, seeded: 0, retracted: 0 },
+    channels: [{ channel: "mastodon", postedCount: 1, consecutiveFailures: 1, lastError: "401" }],
+  };
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+
+  it("reports the full list on a full real run", async () => {
+    const report = vi.fn(async () => undefined);
+    const out = await reportHealthAlerts(failing, { now: NOW, run: { dryRun: false, channels: [...ALL] }, allChannels: ALL, report });
+    expect(out.mode).toBe("report");
+    expect(report).toHaveBeenCalledWith("syndication", [expect.objectContaining({ key: "syndication:mastodon:failing" })]);
+  });
+
+  it("reports an empty list when all is well, which is how alerts clear", async () => {
+    const report = vi.fn(async () => undefined);
+    await reportHealthAlerts({ ...failing, channels: [] }, { now: NOW, run: { dryRun: false, channels: [...ALL] }, allChannels: ALL, report });
+    expect(report).toHaveBeenCalledWith("syndication", []);
+  });
+
+  it("does not report a run limited with --channels", async () => {
+    const report = vi.fn(async () => undefined);
+    const out = await reportHealthAlerts(failing, { now: NOW, run: { dryRun: false, channels: ["bluesky"] }, allChannels: ALL, report });
+    expect(out.mode).toBe("limited");
+    expect(report).not.toHaveBeenCalled();
+  });
+
+  it("does not report a dry run", async () => {
+    const report = vi.fn(async () => undefined);
+    await reportHealthAlerts(failing, { now: NOW, run: { dryRun: true, channels: [...ALL] }, allChannels: ALL, report });
+    expect(report).not.toHaveBeenCalled();
   });
 });

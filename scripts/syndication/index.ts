@@ -25,8 +25,7 @@ import { existsSync, readFileSync, writeFileSync } from "fs";
 import { join } from "path";
 
 import { run, DEFAULT_OPTIONS, type RunOptions, type RunSummary } from "./run.ts";
-import { deriveHealth, alertsFor, alertReportMode, type SyndicationHealth } from "./health.ts";
-import { reportAlerts } from "../utils/owner-alert.ts";
+import { deriveHealth, reportHealthAlerts, type SyndicationHealth } from "./health.ts";
 import { loadLedger } from "./ledger.ts";
 import { ROOT } from "./payload.ts";
 import { CHANNELS, type Channel } from "./types.ts";
@@ -245,17 +244,12 @@ async function writeHealth(options: RunOptions, summary: RunSummary): Promise<vo
   writeFileSync(healthPath, JSON.stringify(health, null, 2) + "\n");
   console.log(`   ✓ health written: ${healthPath.replace(ROOT + "/", "")}`);
 
-  // The FULL list goes every run, an empty one when all is well: that is how an
-  // alert clears. The dashboard Worker emails only when one starts or clears.
-  const alerts = alertsFor(health, { now, pausedChannels: Object.keys(pause.channels) });
-  for (const a of alerts) console.warn(`   🔔 ${a.text}`);
-  // Only a full, real run reports (alertReportMode says why).
-  const mode = alertReportMode(options, DEFAULT_OPTIONS.channels);
-  if (mode !== "report") {
-    console.warn(`   (${mode} run — alerts logged, not reported)`);
-    return;
-  }
-  await reportAlerts("syndication", alerts);
+  await reportHealthAlerts(health, {
+    now,
+    run: options,
+    allChannels: DEFAULT_OPTIONS.channels,
+    pausedChannels: Object.keys(pause.channels),
+  });
 }
 
 run(options)
