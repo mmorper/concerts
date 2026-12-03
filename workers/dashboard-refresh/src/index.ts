@@ -17,6 +17,9 @@
  * Data contract mirrored on the client in src/types/dashboard.ts — keep the two in sync.
  */
 
+import { sendOwnerEmail } from "./alert-email.js";
+import { handleAlertPost } from "./alerts.js";
+
 export type SourceStatus = "ok" | "error" | "not_configured";
 
 export interface DashboardSnapshot {
@@ -240,6 +243,10 @@ export interface Env {
   DATA_BASE_URL?: string;
   /** Phase 6 — optional GitHub token (repo:read) for the Development tab. Absent → section hidden. */
   GH_TOKEN?: string;
+  /** Owner email (global-owner-email spec). A send_email binding locked to the owner's address. */
+  OWNER_EMAIL?: SendEmail;
+  /** Bearer key for POST /alert (GitHub Actions report alerts with it). Unset → /alert answers 503. */
+  OWNER_ALERT_KEY?: string;
 }
 
 const SNAPSHOT_KEY = "dashboard:snapshot";
@@ -1681,8 +1688,28 @@ export default {
 
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    // GitHub Actions report alerts here, with their own key (not REFRESH_KEY). See src/alerts.ts.
+    if (url.pathname === "/alert") return handleAlertPost(request, env);
+
     if (!env.REFRESH_KEY) return new Response("refresh trigger disabled (set REFRESH_KEY)\n", { status: 403 });
     if (url.searchParams.get("key") !== env.REFRESH_KEY) return new Response("forbidden\n", { status: 403 });
+
+    // ?alert=test — proves owner email end to end: the binding, the domain, DMARC and the forward.
+    const alert = url.searchParams.get("alert");
+    if (alert === "test") {
+      const sent = await sendOwnerEmail(
+        env,
+        "Concert Archive: test alert",
+        "This is a test from the dashboard's alert sender. If you can read it, alert email works.\n\n" +
+          "Nothing needs doing. Dashboard: https://concerts.morperhaus.org/dashboard",
+      );
+      return new Response(JSON.stringify({ sent }), {
+        status: sent ? 200 : 502,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    if (alert !== null) return new Response(`unknown alert action: ${alert}\n`, { status: 400 });
+
     const snapshot = await buildSnapshot(env);
     await writeSnapshot(env, snapshot);
     return new Response(JSON.stringify(snapshot, null, 2), { headers: { "Content-Type": "application/json" } });
