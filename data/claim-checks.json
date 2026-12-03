@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T07:31:27.853Z",
+  "updatedAt": "2026-12-03T12:16:05.086Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -831,6 +831,37 @@
       ]
     },
     {
+      "slug": "social-distortion-1-4-years-before-born-to-kill",
+      "hash": "86240d7d41628786",
+      "checkedAt": "2026-12-03T12:16:05.086Z",
+      "issues": [
+        {
+          "field": "beat2",
+          "sentence": "Four of those songs had no release date, no label announcement, no album behind them.",
+          "kind": "contradicted",
+          "severity": "must-fix",
+          "evidence": "'Over You' was already played live at the 2018-10-28 and 2022-12-08 shows, and 'Tonight' at the 2022-12-08 show — these songs existed in the live set years before the 2024-12-06 Belasco show, so the framing that they were unheard/untested that night is false.",
+          "replacement": "Four of those songs still had no album behind them, with 'Born to Kill' the title track of a record that hadn't been announced yet."
+        },
+        {
+          "field": "beat3",
+          "sentence": "'Tonight,' 'Over You,' 'The Way Things Were,' and 'Born to Kill' — played like they'd been in the set for years.",
+          "kind": "contradicted",
+          "severity": "review",
+          "evidence": "'Over You' and 'Tonight' actually had been in the set for years — both appear in the 2018-10-28 and/or 2022-12-08 setlists — so the 'like' framing misrepresents them as freshly debuted songs.",
+          "replacement": "'Tonight,' 'Over You,' 'The Way Things Were,' and 'Born to Kill' — slotted in like staples, not previews."
+        },
+        {
+          "field": "beat5",
+          "sentence": "A band formed in 1978 doesn't audition new material.",
+          "kind": "external",
+          "severity": "review",
+          "evidence": "The fact sheet contains no formation year for Social Distortion; 1978 is an external claim not sourced from the archive data.",
+          "replacement": "A band this far into its catalog doesn't audition new material."
+        }
+      ]
+    },
+    {
       "slug": "social-distortion-14-more-2018-festival-bill",
       "hash": "034ba5da79f54fdc",
       "checkedAt": "2026-11-24T20:28:54.981Z",
@@ -964,31 +995,36 @@
     },
     {
       "slug": "the-brian-setzer-orchestra-days-after-the-bends-dropped",
-      "hash": "80e53981597dac97",
-      "checkedAt": "2026-12-02T07:31:23.995Z",
+      "hash": "0d24fb5884b9489a",
+      "checkedAt": "2026-12-03T12:15:40.290Z",
       "issues": [
         {
-          "field": "caption",
+          "field": "Hook",
+          "sentence": "Thirteen days after The Bends, rockabilly had a different answer to the same question.",
+          "kind": "external",
+          "severity": "review",
+          "evidence": "The Bends release date (March 13, 1995) is not in the fact sheet; album release dates not in the fact sheet are external claims."
+        },
+        {
+          "field": "Caption",
           "sentence": "Radiohead released The Bends on March 13, 1995.",
           "kind": "external",
           "severity": "review",
-          "evidence": "Radiohead/The Bends release date is not in the fact sheet at all; cannot be confirmed from archive data.",
-          "replacement": "Thirteen days before this show, a very different band was redefining guitar music entirely."
+          "evidence": "This release date is not part of the fact sheet's album timing data, which only covers Brian Setzer Orchestra albums."
         },
         {
-          "field": "beat",
+          "field": "Beat 1",
           "sentence": "The Bends landed March 13, 1995 — Radiohead signaling that guitar music could go somewhere new.",
           "kind": "external",
           "severity": "review",
-          "evidence": "Radiohead/The Bends release date is not in the fact sheet; external music-history claim unverifiable from archive data."
+          "evidence": "Radiohead release date/commentary is not supported by the fact sheet."
         },
         {
-          "field": "beat",
+          "field": "Beat 3",
           "sentence": "Setzer's was 40 years older.",
           "kind": "invented-number",
           "severity": "must-fix",
-          "evidence": "No birth years or ages for any artist appear in the fact sheet; '40 years older' is a fabricated figure.",
-          "replacement": "Setzer's answer looked decades older."
+          "evidence": "No birth year or age data exists in the fact sheet for Brian Setzer; this age comparison is fabricated."
         }
       ]
     },
@@ -1106,39 +1142,39 @@
     },
     {
       "slug": "ub40-35-years-between-shows",
-      "hash": "45b9ba598ea77898",
-      "checkedAt": "2026-12-02T07:31:15.036Z",
+      "hash": "2caf82fde99f2b15",
+      "checkedAt": "2026-12-03T12:15:30.859Z",
       "issues": [
         {
-          "field": "Hook",
+          "field": "hook",
           "sentence": "'Red Red Wine' made the setlist when I finally saw UB40 again in 2023, 35 years after the first time.",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "Shows are 1988-09-09 and 2023-07-21, a span of about 34 years and 10 months, not 35 years.",
+          "evidence": "First show 1988-09-09, second show 2023-07-21 — that's about 34 years and 10 months, not a full 35 years.",
           "replacement": "'Red Red Wine' made the setlist when I finally saw UB40 again in 2023, nearly 35 years after the first time."
         },
         {
-          "field": "Caption",
+          "field": "caption",
           "sentence": "Thirty-five years later at Peacock Theater, the Birmingham-meets-Jamaica thing landed exactly the same.",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "Span between 1988-09-09 and 2023-07-21 is about 34 years 10 months, not a full thirty-five years.",
+          "evidence": "Span between 1988-09-09 and 2023-07-21 is about 34 years and 10 months, short of 35 years.",
           "replacement": "Nearly thirty-five years later at Peacock Theater, the Birmingham-meets-Jamaica thing landed exactly the same."
         },
         {
-          "field": "Beat 3",
+          "field": "beat3",
           "sentence": "Thirty-five years went by before I bought another ticket.",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "The gap between the 1988 and 2023 shows is about 34 years and 10 months, not a full thirty-five years.",
+          "evidence": "Span between the two UB40 shows is about 34 years and 10 months, not a full 35 years.",
           "replacement": "Nearly thirty-five years went by before I bought another ticket."
         },
         {
-          "field": "Beat 4",
+          "field": "beat4",
           "sentence": "That Birmingham-meets-Jamaica energy — the thing I'd wondered about in the parking lot — was exactly where I'd left it.",
           "kind": "personal-invented",
           "severity": "review",
-          "evidence": "No fact sheet or owner-confirmed detail supports being in a parking lot or wondering there; this is a specific personal recollection not in the data."
+          "evidence": "No fact sheet or owner-confirmed detail mentions a parking lot moment or wondering there; this is a concrete personal detail not supported by the data."
         }
       ]
     },
