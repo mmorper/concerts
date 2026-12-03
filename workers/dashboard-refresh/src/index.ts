@@ -673,12 +673,30 @@ async function gaAccessToken(sa: GaServiceAccount, subject?: string): Promise<st
   return j.access_token;
 }
 
-async function gaBatch(token: string, property: string, requests: unknown[]): Promise<GaReport[]> {
-  const r = await fetch(`${GA_DATA_API}/properties/${property}:batchRunReports`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ requests }),
-  });
+/**
+ * One retry on 429. Running the batches one at a time stops a run from tripping GA's concurrency
+ * quota by itself, but something else on the property (a manual `?key=` refresh during the cron)
+ * can still take the slots for a moment. One failed batch blanks the whole GA section, so wait and
+ * try once more. Any other error, or a second 429, throws as before.
+ */
+export async function gaBatch(
+  token: string,
+  property: string,
+  requests: unknown[],
+  retryDelayMs = 2000,
+): Promise<GaReport[]> {
+  const send = () =>
+    fetch(`${GA_DATA_API}/properties/${property}:batchRunReports`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ requests }),
+    });
+  let r = await send();
+  if (r.status === 429) {
+    await r.body?.cancel();
+    await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+    r = await send();
+  }
   if (!r.ok) throw new Error(`GA batchRunReports ${r.status}: ${(await r.text()).slice(0, 200)}`);
   const j = (await r.json()) as { reports?: GaReport[] };
   const reports = j.reports ?? [];
@@ -700,12 +718,12 @@ function eventFilter(names: string[]) {
     : { filter: { fieldName: "eventName", inListFilter: { values: names } } };
 }
 
-async function fetchGA(env: Env): Promise<GaSection> {
+export async function fetchGA(env: Env): Promise<GaSection> {
   const sa = JSON.parse(env.GA_SA_KEY_JSON as string) as GaServiceAccount;
   const property = env.GA_PROPERTY as string;
   const token = await gaAccessToken(sa, env.GA_IMPERSONATE_SUBJECT);
 
-  // Three ≤5-report batches: website, events, "what's getting clicked".
+  // Four ≤5-report batches: website, events, "what's getting clicked", daily. Run one at a time (below).
   const websiteReqs = [
     { dateRanges: [dr(7), dr(30), dr(90)], metrics: [{ name: "sessions" }] }, // 0 — one row per range
     { dateRanges: [dr(30)], dimensions: [{ name: "sessionDefaultChannelGroup" }], metrics: [{ name: "sessions" }] },
@@ -737,12 +755,14 @@ async function fetchGA(env: Env): Promise<GaSection> {
     { dateRanges: [dr(30)], dimensions: [{ name: "date" }], metrics: [{ name: "sessions" }], orderBys: [{ dimension: { dimensionName: "date" }, desc: false }], limit: 40 },
   ];
 
-  const [web, events, clicked, daily] = await Promise.all([
-    gaBatch(token, property, websiteReqs),
-    gaBatch(token, property, eventReqs),
-    gaBatch(token, property, clickedReqs),
-    gaBatch(token, property, dailyReqs),
-  ]);
+  // One batch at a time, never in parallel. The GA Data API caps how many requests run at once on a
+  // property; four batches together (16 reports) went over it. GA then failed on 6 of the 21 days
+  // to 2026-12-03 with 429 "Exhausted concurrent requests quota", blanking the GA tabs those days.
+  // This runs once a day, so the extra seconds cost nothing.
+  const web = await gaBatch(token, property, websiteReqs);
+  const events = await gaBatch(token, property, eventReqs);
+  const clicked = await gaBatch(token, property, clickedReqs);
+  const daily = await gaBatch(token, property, dailyReqs);
 
   const allEvents = gaRecord(events[0]);
   return {

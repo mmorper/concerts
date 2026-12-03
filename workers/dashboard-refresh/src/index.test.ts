@@ -20,6 +20,9 @@ import {
   checkVenuePhotos,
   checkArtistImages,
   deriveArtistUniverse,
+  fetchGA,
+  gaBatch,
+  type Env,
   type GaReport,
 } from "./index.js";
 
@@ -644,5 +647,81 @@ describe("image health checks (#369)", () => {
     expect(u.headlinerList.sort()).toEqual(["depeche-mode", "nitzer-ebb"]);
     expect(u.openerList).toEqual([]);
     expect(u.artistList).toHaveLength(2);
+  });
+});
+
+// ── GA Data API: one batch at a time, one retry on 429 ──────────────────────────────────────────
+// fetchGA ran its four batches together and tripped GA's per-property concurrency quota (429) on
+// 6 of 21 mornings. These pin the fix: never more than one batch in flight, and a lone 429 retried.
+
+async function testServiceAccountJson(): Promise<string> {
+  const pair = (await crypto.subtle.generateKey(
+    { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+    true,
+    ["sign", "verify"],
+  )) as CryptoKeyPair;
+  const der = new Uint8Array((await crypto.subtle.exportKey("pkcs8", pair.privateKey)) as ArrayBuffer);
+  const b64 = btoa(String.fromCharCode(...der)).replace(/(.{64})/g, "$1\n");
+  return JSON.stringify({
+    client_email: "qa@test.iam.gserviceaccount.com",
+    private_key: `-----BEGIN PRIVATE KEY-----\n${b64}\n-----END PRIVATE KEY-----\n`,
+    token_uri: "https://oauth2.test/token",
+  });
+}
+
+/** A GA stand-in: answers each batch after a tick, with one empty report per request. */
+function gaFetchStub(statuses: number[] = []) {
+  const seen = { inFlight: 0, maxInFlight: 0, batches: 0 };
+  const fn = vi.fn(async (url: string, init?: RequestInit) => {
+    if (url.startsWith("https://oauth2.test/")) return Response.json({ access_token: "t" });
+    seen.batches++;
+    seen.inFlight++;
+    seen.maxInFlight = Math.max(seen.maxInFlight, seen.inFlight);
+    await new Promise((r) => setTimeout(r, 5));
+    seen.inFlight--;
+    const status = statuses.shift() ?? 200;
+    if (status !== 200) return new Response("quota", { status });
+    const n = (JSON.parse(String(init?.body)) as { requests: unknown[] }).requests.length;
+    return Response.json({ reports: Array.from({ length: n }, () => ({ rows: [] })) });
+  });
+  return { fn, seen };
+}
+
+describe("fetchGA", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("never has more than one GA batch in flight", async () => {
+    const { fn, seen } = gaFetchStub();
+    vi.stubGlobal("fetch", fn);
+    const env = { GA_SA_KEY_JSON: await testServiceAccountJson(), GA_PROPERTY: "123" } as unknown as Env;
+    await fetchGA(env);
+    expect(seen.batches).toBe(4);
+    expect(seen.maxInFlight).toBe(1);
+  });
+});
+
+describe("gaBatch", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("retries once after a 429, then succeeds", async () => {
+    const { fn, seen } = gaFetchStub([429]);
+    vi.stubGlobal("fetch", fn);
+    const reports = await gaBatch("t", "123", [{}, {}], 0);
+    expect(reports).toHaveLength(2);
+    expect(seen.batches).toBe(2);
+  });
+
+  it("gives up after a second 429", async () => {
+    const { fn, seen } = gaFetchStub([429, 429]);
+    vi.stubGlobal("fetch", fn);
+    await expect(gaBatch("t", "123", [{}], 0)).rejects.toThrow(/429/);
+    expect(seen.batches).toBe(2);
+  });
+
+  it("does not retry other errors", async () => {
+    const { fn, seen } = gaFetchStub([500]);
+    vi.stubGlobal("fetch", fn);
+    await expect(gaBatch("t", "123", [{}], 0)).rejects.toThrow(/500/);
+    expect(seen.batches).toBe(1);
   });
 });
