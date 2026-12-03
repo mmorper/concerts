@@ -737,12 +737,14 @@ async function fetchGA(env: Env): Promise<GaSection> {
     { dateRanges: [dr(30)], dimensions: [{ name: "date" }], metrics: [{ name: "sessions" }], orderBys: [{ dimension: { dimensionName: "date" }, desc: false }], limit: 40 },
   ];
 
-  const [web, events, clicked, daily] = await Promise.all([
-    gaBatch(token, property, websiteReqs),
-    gaBatch(token, property, eventReqs),
-    gaBatch(token, property, clickedReqs),
-    gaBatch(token, property, dailyReqs),
-  ]);
+  // One batch at a time, never in parallel. The GA Data API caps how many requests run at once on a
+  // property; four batches together (16 reports) went over it. GA then failed on 6 of the 21 days
+  // to 2026-12-03 with 429 "Exhausted concurrent requests quota", blanking the GA tabs those days.
+  // This runs once a day, so the extra seconds cost nothing.
+  const web = await gaBatch(token, property, websiteReqs);
+  const events = await gaBatch(token, property, eventReqs);
+  const clicked = await gaBatch(token, property, clickedReqs);
+  const daily = await gaBatch(token, property, dailyReqs);
 
   const allEvents = gaRecord(events[0]);
   return {
