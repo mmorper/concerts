@@ -1,6 +1,6 @@
 /**
  * Owner alerts: email when a problem starts and when it clears, never on every run.
- * Spec: docs/specs/future/global-owner-email.md ("Open-alert tracking", "POST /alert").
+ * Spec: docs/specs/implemented/global-owner-email.md ("Open-alert tracking", "POST /alert").
  *
  * A caller (a GitHub Actions job through POST /alert, or this Worker's own daily check) sends its
  * FULL list of current findings every time, an empty list when all is well. KV keeps the list that

@@ -691,7 +691,7 @@ it has been failing since. A success clears the record outright — an error tha
 outlives its fault sends you hunting for a problem that is already fixed.
 
 **Alerts are emailed to the owner**, once when they start and once when they clear
-(docs/specs/future/global-owner-email.md). Every full run sends its whole list to the
+(docs/specs/implemented/global-owner-email.md). Every full run sends its whole list to the
 dashboard Worker, an empty one when all is well; a run limited with `--channels` only
 logs. Absent `OWNER_ALERT_URL` / `OWNER_ALERT_KEY` → alerts are printed in the run log and
 the run still passes. Three triggers: any channel failing, a channel silent for 10+ days, or

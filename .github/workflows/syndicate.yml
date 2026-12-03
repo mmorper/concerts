@@ -186,7 +186,7 @@ jobs:
           # is `3 + this`.
           DEFAULT_BACKLOG: "1"
           SYNDICATION_PAUSED: ${{ vars.SYNDICATION_PAUSED }}
-          # Owner email (docs/specs/future/global-owner-email.md). Every full run
+          # Owner email (docs/specs/implemented/global-owner-email.md). Every full run
           # reports its whole alert list to the dashboard Worker, which emails
           # when an alert starts and when it clears. Absent → alerts are logged,
           # never sent, and the run still passes.

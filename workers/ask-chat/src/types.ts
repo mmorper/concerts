@@ -34,7 +34,7 @@ export interface Env {
   ACCESS_TEAM_DOMAIN?: string; // <team>.cloudflareaccess.com
   ACCESS_AUD?: string; // the Access application's AUD tag
 
-  // Owner email (docs/specs/future/global-owner-email.md): the spend tripwire. A send_email
+  // Owner email (docs/specs/implemented/global-owner-email.md): the spend tripwire. A send_email
   // binding locked to the owner's address. Optional: absent → the tripwire is a log line only.
   OWNER_EMAIL?: SendEmail;
 

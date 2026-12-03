@@ -52,7 +52,7 @@ fallthrough = true
 binding = "MCP_QUERY_USAGE"
 id = "8aee948db1eb48c6ad9bbed2c4a43fa8"
 
-# Owner email (docs/specs/future/global-owner-email.md): the `query` tool's 80% daily-cap tripwire.
+# Owner email (docs/specs/implemented/global-owner-email.md): the `query` tool's 80% daily-cap tripwire.
 # Locked to one recipient and one sender, so a bug can only ever email the owner. alerts@ is a
 # routing address: Email Routing forwards it to the owner's inbox, which keeps that inbox out of
 # this public repo. morperhaus.org is onboarded under Email Service → Email Sending (2026-12-03).

@@ -1,4 +1,4 @@
-// Spend tripwire email (spec §"Detection = the remedy"; owner email: docs/specs/future/global-owner-email.md).
+// Spend tripwire email (spec §"Detection = the remedy"; owner email: docs/specs/implemented/global-owner-email.md).
 // When committed spend crosses a budget milestone, email the owner with a link to /ask/admin, so
 // alert and fix are one tap apart.
 //

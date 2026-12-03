@@ -144,7 +144,7 @@ GA Admin → **Custom definitions → Create custom dimensions**. For each, **Sc
   cd workers/dashboard-refresh && npx wrangler secret put REFRESH_KEY    # any random string
   ```
 - [ ] **Spend alerts** — the tripwires email the owner through each Worker's `OWNER_EMAIL`
-  `send_email` binding (in `wrangler.toml`; no secret). See docs/specs/future/global-owner-email.md.
+  `send_email` binding (in `wrangler.toml`; no secret). See docs/specs/implemented/global-owner-email.md.
 
 ---
 

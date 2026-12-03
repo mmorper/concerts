@@ -1,0 +1,487 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  WEEKLY_CRON,
+  askedSummary,
+  audienceFromReports,
+  changeVsAverage,
+  comingUp,
+  composeWeekly,
+  detectSpikes,
+  median,
+  runWeekly,
+  spikeGaRequests,
+  topItems,
+  weekOf,
+  weeklyGaRequests,
+  wentOut,
+  withSpikeDetail,
+  type Audience,
+  type AskRow,
+  type WeeklyInput,
+} from "./weekly.js";
+import type { GaReport } from "./index.js";
+import worker from "./index.js";
+
+const D = 86_400_000;
+// The Monday cron: Mon 7 Dec 2026, 16:00 UTC. The week covered is Mon 30 Nov to Sun 6 Dec.
+const NOW = Date.parse("2026-12-07T16:00:00Z");
+const WEEK = weekOf(NOW);
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe("weekOf", () => {
+  it("covers the 7 days just ended, and the 7 before", () => {
+    expect(WEEK.dates).toEqual(["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06"]);
+    expect(WEEK.prevDates[0]).toBe("2026-11-23");
+    expect(WEEK.prevDates[6]).toBe("2026-11-29");
+    expect(WEEK.endMs).toBe(Date.parse("2026-12-07T00:00:00Z"));
+  });
+});
+
+// ── coming up ──────────────────────────────────────────────────────────────────────────────────
+
+describe("comingUp", () => {
+  const concerts = [
+    { date: "1988-12-09", headliner: "Depeche Mode", venue: "Rose Bowl" },
+    { date: "1992-12-12", headliner: "The Cure", venue: "Great Western Forum" },
+    { date: "1990-12-07", headliner: "Today's Show", venue: "X" }, // today: already posted
+    { date: "1995-12-15", headliner: "Eight Days Out", venue: "X" }, // past the 7 days
+    { date: "2001-06-01", headliner: "Summer", venue: "X" },
+  ];
+  const assets = [
+    { date: "1992-12-12", kind: "image", source: "personal" },
+    { date: "1992-12-12", kind: "image", source: "personal" },
+    { date: "1992-12-12", kind: "video", source: "personal" },
+    { date: "1988-12-09", kind: "image", source: "press" }, // not the owner's
+  ];
+
+  it("lists shows tomorrow to a week out, with the owner's own photos and videos", () => {
+    const out = comingUp(concerts, assets, NOW);
+    expect(out.map((s) => s.headliner)).toEqual(["Depeche Mode", "The Cure"]);
+    expect(out[0]).toMatchObject({ onDay: "2026-12-09", photos: 0, videos: 0 });
+    expect(out[1]).toMatchObject({ onDay: "2026-12-12", photos: 2, videos: 1 });
+  });
+
+  it("includes the 7th day and wraps the year", () => {
+    const nye = Date.parse("2026-12-28T16:00:00Z");
+    const out = comingUp([{ date: "1985-01-04", headliner: "New Year", venue: "V" }, { date: "1985-01-05", headliner: "Too Far", venue: "V" }], [], nye);
+    expect(out).toEqual([expect.objectContaining({ headliner: "New Year", onDay: "2027-01-04" })]);
+  });
+
+  it("leaves the counts unknown when the media index didn't load", () => {
+    expect(comingUp(concerts, null, NOW)[0]).toMatchObject({ photos: null, videos: null });
+  });
+});
+
+// ── what people asked ──────────────────────────────────────────────────────────────────────────
+
+describe("askedSummary", () => {
+  const row = (day: string, q: string, n = 1, outcome = "answered", kind = "artist"): AskRow => ({ day, q, outcome, kind, n });
+
+  it("counts this week and last, and keeps questions asked at least twice", () => {
+    const out = askedSummary(
+      [
+        row("2026-12-01", "How many times have I seen The Cure?", 2),
+        row("2026-12-03", "how many times have i seen the cure", 1),
+        row("2026-12-04", "glasgow", 1),
+        row("2026-11-25", "older question", 4),
+        row("2026-12-07", "today, not counted", 9),
+      ],
+      [],
+      WEEK,
+    );
+    expect(out.thisWeek).toBe(4);
+    expect(out.lastWeek).toBe(4);
+    expect(out.top).toEqual([{ term: "how many times have i seen the cure", n: 3 }]);
+  });
+
+  it("splits what it couldn't answer the dashboard's way, at most 5", () => {
+    const rows = [
+      row("2026-12-01", "alison moyet", 3, "refused", "none"),
+      ...["a1", "a2", "a3", "a4", "a5"].map((q) => row("2026-12-02", `wish ${q}`, 1, "answered", "none")),
+    ];
+    const out = askedSummary(rows, ["Alison Moyet"], WEEK);
+    expect(out.unanswered).toHaveLength(5);
+    expect(out.unanswered[0]).toEqual({ term: "alison moyet", n: 3 });
+  });
+
+  it("is all zeros on a quiet fortnight", () => {
+    expect(askedSummary([], [], WEEK)).toEqual({ thisWeek: 0, lastWeek: 0, top: [], unanswered: [] });
+  });
+});
+
+// ── what went out ──────────────────────────────────────────────────────────────────────────────
+
+describe("wentOut", () => {
+  it("lists posts published in the week, oldest first", () => {
+    const out = wentOut(
+      [
+        { headline: "Thompson Twins, 1984", publishedAt: "2026-11-30T08:05:00Z" },
+        { headline: "Too early", publishedAt: "2026-11-29T23:59:59Z" },
+        { headline: "Today, next week's", publishedAt: "2026-12-07T08:00:00Z" },
+        { headline: "Never published" },
+      ],
+      [{ artist: "Pet Shop Boys", showDate: "1991-12-03", publishedAt: "2026-12-03T14:00:00Z" }],
+      WEEK,
+    );
+    expect(out.map((p) => `${p.kind}: ${p.label}`)).toEqual(["Liner note: Thompson Twins, 1984", "On This Day: Pet Shop Boys, 1991"]);
+  });
+});
+
+// ── audience ───────────────────────────────────────────────────────────────────────────────────
+
+/** 35 days ending on `last`, `base` sessions each, with overrides. Days set to null are left out (GA omits zero days). */
+function series(last: string, base: number, over: Record<string, number | null> = {}) {
+  const end = Date.parse(`${last}T00:00:00Z`);
+  const out: Array<{ date: string; sessions: number }> = [];
+  for (let i = 34; i >= 0; i--) {
+    const date = new Date(end - i * D).toISOString().slice(0, 10);
+    const v = date in over ? over[date] : base;
+    if (v !== null) out.push({ date, sessions: v });
+  }
+  return out;
+}
+
+describe("median", () => {
+  it("handles odd, even and empty", () => {
+    expect(median([3, 1, 2])).toBe(2);
+    expect(median([4, 1, 2, 3])).toBe(2.5);
+    expect(median([])).toBe(0);
+  });
+});
+
+describe("detectSpikes", () => {
+  it("fires at 3× the median and 50 visits, not at 2.9×", () => {
+    // median 20: 60 is 3×, 58 is 2.9×.
+    expect(detectSpikes(series("2026-12-06", 20, { "2026-12-02": 60 }), WEEK.dates)).toEqual([{ date: "2026-12-02", sessions: 60, normal: 20 }]);
+    expect(detectSpikes(series("2026-12-06", 20, { "2026-12-02": 58 }), WEEK.dates)).toEqual([]);
+  });
+
+  it("needs 50 visits, not 49, however quiet the month", () => {
+    expect(detectSpikes(series("2026-12-06", 2, { "2026-12-02": 50 }), WEEK.dates)).toHaveLength(1);
+    expect(detectSpikes(series("2026-12-06", 2, { "2026-12-02": 49 }), WEEK.dates)).toEqual([]);
+  });
+
+  it("counts a day GA left out as zero", () => {
+    // Every prior day missing: the median is 0, so 50 visits is a spike.
+    const daily = [{ date: "2026-12-02", sessions: 50 }];
+    expect(detectSpikes(daily, WEEK.dates)).toEqual([{ date: "2026-12-02", sessions: 50, normal: 0 }]);
+  });
+
+  it("keeps the two biggest, in date order", () => {
+    const daily = series("2026-12-06", 10, { "2026-11-30": 100, "2026-12-02": 300, "2026-12-05": 200 });
+    expect(detectSpikes(daily, WEEK.dates).map((s) => s.date)).toEqual(["2026-12-02", "2026-12-05"]);
+  });
+
+  it("only looks at the week, not the baseline days", () => {
+    expect(detectSpikes(series("2026-12-06", 10, { "2026-11-20": 500 }), WEEK.dates)).toEqual([]);
+  });
+});
+
+describe("topItems", () => {
+  it("keeps 3, each with n ≥ 3, and reads GA's placeholders", () => {
+    expect(
+      topItems([
+        { name: "(direct)", n: 90 },
+        { name: "(not set)", n: 50 },
+        { name: "reddit.com", n: 12 },
+        { name: "bluesky", n: 3 },
+        { name: "github.com", n: 3 },
+        { name: "crate", n: 2 },
+      ]),
+    ).toEqual([
+      { name: "direct", n: 90 },
+      { name: "reddit.com", n: 12 },
+      { name: "bluesky", n: 3 },
+    ]);
+    expect(topItems([{ name: "/", n: 2 }])).toEqual([]);
+  });
+});
+
+describe("changeVsAverage", () => {
+  it("compares the week with a quarter of the 28 days before", () => {
+    expect(changeVsAverage(140, 400)).toBe("up 40% on the 4-week average");
+    expect(changeVsAverage(50, 400)).toBe("down 50% on the 4-week average");
+    expect(changeVsAverage(100, 400)).toBe("level with the 4-week average");
+    expect(changeVsAverage(10, 0)).toBeNull();
+  });
+});
+
+const rows = (pairs: Array<[string, number]>): GaReport => ({
+  rows: pairs.map(([d, n]) => ({ dimensionValues: [{ value: d }], metricValues: [{ value: String(n) }] })),
+});
+
+function gaReports(): GaReport[] {
+  return [
+    {
+      // GA orders range rows by value, not by index: read by tag.
+      rows: [
+        { dimensionValues: [{ value: "date_range_2" }], metricValues: [{ value: "400" }, { value: "350" }, { value: "500" }] },
+        { dimensionValues: [{ value: "date_range_0" }], metricValues: [{ value: "141" }, { value: "110" }, { value: "180" }] },
+        { dimensionValues: [{ value: "date_range_1" }], metricValues: [{ value: "98" }, { value: "80" }, { value: "120" }] },
+      ],
+    },
+    rows(series("2026-12-06", 15, { "2026-12-04": 195 }).map((d) => [d.date.replace(/-/g, ""), d.sessions])),
+    rows([["(direct)", 120], ["reddit.com", 30], ["mastodon", 26], ["bluesky", 17], ["x", 0]]),
+    rows([["/", 300], ["/how-it-works/now-spinning", 90], ["/liner-notes", 2]]),
+    rows([["Thompson Twins", 6], ["Danny Elfman", 4], ["Human League", 3], ["Yazoo", 2]]),
+  ];
+}
+
+describe("audienceFromReports", () => {
+  it("reads the batch of five", () => {
+    const a = audienceFromReports(gaReports(), WEEK);
+    expect(a).toMatchObject({ users: 141, newUsers: 110, sessions: 180, usersLastWeek: 98, usersBaseline: 400 });
+    expect(a.spikes).toEqual([{ date: "2026-12-04", sessions: 195, normal: 15 }]);
+    expect(a.sources.map((s) => s.name)).toEqual(["direct", "reddit.com", "mastodon"]);
+    expect(a.pages.map((s) => s.name)).toEqual(["/", "/how-it-works/now-spinning"]);
+    expect(a.artists.map((s) => s.name)).toEqual(["Thompson Twins", "Danny Elfman", "Human League"]);
+    expect(a.social).toEqual({ mastodon: 26, bluesky: 17 });
+  });
+
+  it("asks GA for one batch of five, and two reports per spike after", () => {
+    expect(weeklyGaRequests()).toHaveLength(5);
+    expect(spikeGaRequests([{ date: "2026-12-04", sessions: 195, normal: 15 }])).toHaveLength(2);
+  });
+
+  it("adds each spike's top page and source", () => {
+    const spikes = [{ date: "2026-12-04", sessions: 195, normal: 15 }];
+    expect(withSpikeDetail(spikes, [rows([["/how-it-works/now-spinning", 150]]), rows([["(not set)", 150]])])).toEqual([
+      { ...spikes[0], topPage: "/how-it-works/now-spinning", topSource: undefined },
+    ]);
+  });
+});
+
+// ── the email ──────────────────────────────────────────────────────────────────────────────────
+
+function fullInput(): WeeklyInput {
+  return {
+    week: WEEK,
+    comingUp: [
+      { onDay: "2026-12-09", showDate: "1988-12-09", headliner: "Depeche Mode", venue: "Rose Bowl", photos: 0, videos: 0 },
+      { onDay: "2026-12-12", showDate: "1992-12-12", headliner: "The Cure", venue: "Great Western Forum", photos: 4, videos: 1 },
+    ],
+    asked: {
+      thisWeek: 9,
+      lastWeek: 4,
+      top: [{ term: "how many times have i seen the cure", n: 3 }],
+      unanswered: [{ term: "alison moyet", n: 1 }],
+    },
+    wentOut: [
+      { kind: "Liner note", label: "Thompson Twins, 1984", at: "2026-11-30T08:05:00Z" },
+      { kind: "On This Day", label: "Pet Shop Boys, 1991", at: "2026-12-03T14:00:00Z" },
+    ],
+    audience: { ...audienceFromReports(gaReports(), WEEK), spikes: [{ date: "2026-12-04", sessions: 195, normal: 15, topPage: "/how-it-works/now-spinning", topSource: "reddit.com" }] } as Audience,
+    open: [{ source: "syndication", key: "syndication:bluesky:failing", text: "bluesky: 3 failed runs in a row: 401", since: "2026-12-01T09:00:00Z" }],
+  };
+}
+
+describe("composeWeekly", () => {
+  it("writes every section", () => {
+    const { subject, text } = composeWeekly(fullInput());
+    expect(subject).toBe("Morperhaus Concerts: week of 30 Nov");
+    expect(text).toBe(
+      [
+        "COMING UP",
+        "- Wed 9 Dec: Depeche Mode, 1988, Rose Bowl. Photos: none",
+        "- Sat 12 Dec: The Cure, 1992, Great Western Forum. Photos: 4, videos: 1",
+        "On This Day writes each post that morning. It may pick another show, or skip the day.",
+        "A show with your photos gets your photo on the card.",
+        "",
+        "WHAT PEOPLE ASKED  (9 questions, last week 4)",
+        '- "how many times have i seen the cure"  ×3',
+        "Couldn't answer:",
+        "- alison moyet",
+        "",
+        "WHAT WENT OUT",
+        "- Liner note: Thompson Twins, 1984 (Mon)",
+        "- On This Day: Pet Shop Boys, 1991 (Thu)",
+        "Visits from social: Mastodon 26, Bluesky 17.",
+        "",
+        "AUDIENCE",
+        "- 141 visitors, up 41% on the 4-week average (last week 98)",
+        "- 22% returning",
+        "- Spike: Fri 4 Dec, 195 visits (normal ~15). Top page /how-it-works/now-spinning, top source reddit.com.",
+        "- Top sources: direct, reddit.com, mastodon",
+        "- Top pages: /, /how-it-works/now-spinning",
+        "- Top artists opened: Thompson Twins (6), Danny Elfman (4), Human League (3)",
+        "",
+        "STILL OPEN",
+        "- Syndication: bluesky: 3 failed runs in a row: 401 (since Tue 1 Dec)",
+        "",
+        "Dashboard: https://concerts.morperhaus.org/dashboard",
+      ].join("\n"),
+    );
+  });
+
+  it("leaves empty sections out, and still sends on a quiet week", () => {
+    const quiet: WeeklyInput = {
+      ...fullInput(),
+      comingUp: [],
+      asked: { thisWeek: 0, lastWeek: 0, top: [], unanswered: [] },
+      wentOut: [],
+      audience: { ...fullInput().audience!, spikes: [], sources: [], pages: [], artists: [], social: {} },
+      open: [],
+    };
+    const { text } = composeWeekly(quiet);
+    expect(text).not.toMatch(/COMING UP|WHAT PEOPLE ASKED|WHAT WENT OUT|STILL OPEN|Top |Spike/);
+    expect(text).toMatch(/^AUDIENCE\n- 141 visitors/);
+    expect(text).toMatch(/Dashboard: /);
+  });
+
+  it("says when GA didn't answer, and sends the rest", () => {
+    const { text } = composeWeekly({ ...fullInput(), audience: null });
+    expect(text).toContain("AUDIENCE\n- GA didn't answer this week.");
+    expect(text).toContain("COMING UP");
+    expect(text).not.toContain("Visits from social");
+  });
+
+  it("says when a source failed, rather than leaving it out", () => {
+    const { text } = composeWeekly({ ...fullInput(), comingUp: null, asked: null, wentOut: null });
+    expect(text).toContain("COMING UP\n- The concert list didn't load this week.");
+    expect(text).toContain("WHAT PEOPLE ASKED\n- Ask data didn't load this week.");
+    expect(text).toContain("WHAT WENT OUT\n- The post lists didn't load this week.\nVisits from social");
+  });
+
+  it("keeps a week with visits from social but no new posts", () => {
+    const { text } = composeWeekly({ ...fullInput(), wentOut: [] });
+    expect(text).toContain("WHAT WENT OUT\n- No new posts.\nVisits from social: Mastodon 26, Bluesky 17.");
+  });
+
+  it("drops the photo count when the media index didn't load, and says 1 question", () => {
+    const input = fullInput();
+    input.comingUp = [{ ...input.comingUp![0], photos: null, videos: null }];
+    input.asked = { thisWeek: 1, lastWeek: 0, top: [], unanswered: [] };
+    const { text } = composeWeekly(input);
+    expect(text).toContain("- Wed 9 Dec: Depeche Mode, 1988, Rose Bowl.\n");
+    expect(text).toContain("WHAT PEOPLE ASKED  (1 question, last week 0)");
+  });
+});
+
+// ── runWeekly and the triggers ─────────────────────────────────────────────────────────────────
+
+const DATA = "https://data.test";
+
+function fakeKv(seed: Record<string, unknown> = {}) {
+  const store = new Map<string, string>(Object.entries(seed).map(([k, v]) => [k, JSON.stringify(v)]));
+  return {
+    get: vi.fn(async (key: string, type?: string) => {
+      const v = store.get(key);
+      if (v === undefined) return null;
+      return type === "json" ? JSON.parse(v) : v;
+    }),
+    put: vi.fn(async () => {}),
+    delete: vi.fn(async () => {}),
+  };
+}
+
+function fakeMail() {
+  const sent: Array<{ subject: string; text: string }> = [];
+  return { sent, binding: { send: vi.fn(async (m: { subject: string; text: string }) => void sent.push(m)) } };
+}
+
+function stubData(over: Record<string, () => Response> = {}) {
+  const routes: Record<string, () => Response> = {
+    [`${DATA}/concerts.json`]: () => Response.json({ concerts: [{ date: "1988-12-09", headliner: "Depeche Mode", venue: "Rose Bowl" }] }),
+    [`${DATA}/media-index.json`]: () => Response.json({ assets: [] }),
+    [`${DATA}/liner-notes.json`]: () => Response.json({ posts: [] }),
+    [`${DATA}/on-this-day.json`]: () => Response.json({ posts: [] }),
+    ...over,
+  };
+  const fn = vi.fn(async (input: RequestInfo | URL) => {
+    const url = String(input instanceof Request ? input.url : input);
+    if (url.includes("/analytics_engine/sql")) {
+      return Response.json({ data: [{ day: "2026-12-02", q: "glasgow", outcome: "answered", kind: "venue", n: "1" }] });
+    }
+    const route = routes[url];
+    if (!route) throw new Error(`unexpected fetch ${url}`);
+    return route();
+  });
+  vi.stubGlobal("fetch", fn);
+  return fn;
+}
+
+const baseEnv = (kv: ReturnType<typeof fakeKv>, mail?: ReturnType<typeof fakeMail>) =>
+  ({
+    CONCERTS_DASHBOARD: kv as unknown as KVNamespace,
+    CF_API_TOKEN: "t",
+    CF_ACCOUNT_ID: "a",
+    DATA_BASE_URL: DATA,
+    REFRESH_KEY: "rk",
+    OWNER_EMAIL: mail?.binding as unknown as SendEmail,
+  }) as never;
+
+describe("runWeekly", () => {
+  it("sends one email, with the open alerts and without GA when it isn't configured", async () => {
+    stubData();
+    const kv = fakeKv({
+      "alerts:open:watchdog": [{ key: "watchdog:source:github", text: "GitHub has failed two days running", since: "2026-11-13T06:00:00Z" }],
+    });
+    const mail = fakeMail();
+    const out = await runWeekly(baseEnv(kv, mail), NOW);
+    expect(out.sent).toBe(true);
+    expect(mail.sent).toHaveLength(1);
+    expect(mail.sent[0].subject).toBe("Morperhaus Concerts: week of 30 Nov");
+    expect(out.text).toContain("- Wed 9 Dec: Depeche Mode, 1988, Rose Bowl. Photos: none");
+    expect(out.text).toContain("WHAT PEOPLE ASKED  (1 question, last week 0)");
+    expect(out.text).toContain("GA didn't answer this week.");
+    expect(out.text).toContain("- Daily check: GitHub has failed two days running (since Fri 13 Nov)");
+    // Nothing written: the report is read-only.
+    expect(kv.put).not.toHaveBeenCalled();
+  });
+
+  it("still sends when a data file fails", async () => {
+    stubData({ [`${DATA}/concerts.json`]: () => new Response("", { status: 500 }) });
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const mail = fakeMail();
+    const out = await runWeekly(baseEnv(fakeKv(), mail), NOW);
+    expect(out.sent).toBe(true);
+    expect(out.text).toContain("The concert list didn't load this week.");
+  });
+});
+
+describe("scheduled() and ?alert=weekly", () => {
+  it("the Monday cron sends the report and doesn't refresh the snapshot", async () => {
+    stubData();
+    const kv = fakeKv();
+    const mail = fakeMail();
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    await worker.scheduled({ cron: WEEKLY_CRON } as ScheduledController, baseEnv(kv, mail), {} as ExecutionContext);
+    expect(mail.sent).toHaveLength(1);
+    expect(kv.put).not.toHaveBeenCalled();
+  });
+
+  it("the daily cron doesn't send it", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("offline"); }));
+    const kv = fakeKv();
+    const mail = fakeMail();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    await worker.scheduled({ cron: "0 6 * * *" } as ScheduledController, baseEnv(kv, mail), {} as ExecutionContext);
+    expect(kv.put.mock.calls.map((c) => (c as unknown[])[0])).toContain("dashboard:snapshot");
+    expect(mail.sent.every((m) => !m.subject.includes("week of"))).toBe(true);
+  });
+
+  it("?alert=weekly sends it now and returns the text", async () => {
+    stubData();
+    const mail = fakeMail();
+    const res = await worker.fetch(new Request("https://w.test/?key=rk&alert=weekly"), baseEnv(fakeKv(), mail));
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { sent: boolean; subject: string; text: string };
+    expect(body.sent).toBe(true);
+    expect(body.subject).toMatch(/^Morperhaus Concerts: week of /);
+    expect(mail.sent).toHaveLength(1);
+  });
+
+  it("?alert=weekly needs the key", async () => {
+    const res = await worker.fetch(new Request("https://w.test/?key=wrong&alert=weekly"), baseEnv(fakeKv(), fakeMail()));
+    expect(res.status).toBe(403);
+  });
+
+  it("?alert=weekly answers 502 when the send fails", async () => {
+    stubData();
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const res = await worker.fetch(new Request("https://w.test/?key=rk&alert=weekly"), baseEnv(fakeKv()));
+    expect(res.status).toBe(502);
+  });
+});

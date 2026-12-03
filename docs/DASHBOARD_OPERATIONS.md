@@ -29,6 +29,8 @@ Nothing blocks the page if a source fails — that section shows "pending" and t
 ## Daily refresh (the cron)
 
 - Schedule: **`0 6 * * *`** (06:00 UTC), defined in `workers/dashboard-refresh/wrangler.toml`.
+  The same file has a second cron, **`0 16 * * 1`**, for the weekly report (see "Owner email").
+  `scheduled()` tells them apart by `event.cron`.
 - A snapshot older than **26h** shows a **stale** badge on the Overview.
 
 ### Manual refresh (on demand)
@@ -40,6 +42,75 @@ curl "https://concerts-dashboard-refresh.morps.workers.dev/?key=<REFRESH_KEY>"
 ```
 
 (The `*.workers.dev` URL is harmless without the key; the key is the gate.)
+
+## Owner email
+
+The project emails one reader: the owner. Spec:
+[`specs/implemented/global-owner-email.md`](./specs/implemented/global-owner-email.md).
+
+**Where it goes.** Every Worker that sends has a `send_email` binding locked to
+`alerts@morperhaus.org`, as both sender and recipient. A send to any other address fails. Email
+Routing forwards `alerts@` to the owner's inbox.
+
+**To change the inbox,** edit the `alerts@morperhaus.org` rule under Email Routing → Routing rules
+in the Cloudflare dashboard. No deploy is needed, and the repo never holds the inbox address.
+
+### Alerts: once when they start, once when they clear
+
+A problem emails once when it starts and once when it clears. A problem that lasts isn't re-sent.
+It's listed under "Still open" in each weekly report until it clears.
+
+| Source | What fires |
+|---|---|
+| Syndication (GitHub Actions, via `POST /alert`) | A channel failing. A channel silent for 10+ days. The claim check blocking two runs in a row. Quiet while paused. |
+| Liner notes (GitHub Actions, via `POST /alert`) | A run that publishes nothing. |
+| Daily check (this Worker, after the 06:00 snapshot) | Syndication health not written for 72 h. The data refresh not run for 9 days. The Now Spinning listener offline 24 h, its recognizer failing, or its health unreadable. A dashboard source in `error` two days running. |
+| Spend (`ask-chat`, its own binding) | 50, 75 and 100% of the daily cap. |
+| Query cap (`mcp-server`, its own binding) | 80% of the daily `query` cap. |
+
+Open alerts live in KV under `alerts:open:<source>`. KV is written only after a send succeeds, so a
+failed send is retried on the next report.
+
+**Daily cap.** At most 20 alert emails a day (UTC), counted in KV under `alerts:sent:<day>`. Past
+that, alerts are logged and one email says the cap was hit. Nothing is lost: each source retries on
+its next report. Spend alerts and the weekly report don't count toward the cap.
+
+### The weekly report
+
+Mondays at 16:00 UTC (8 am Pacific), after the data refresh and liner notes. It's always sent,
+even on a quiet week, so **a Monday with no report means the system itself is down.** It covers
+Monday to Sunday just ended. Built in `workers/dashboard-refresh/src/weekly.ts`.
+
+- **Coming up:** shows whose date falls in the next 7 days, with your photo and video counts.
+- **What people asked:** Ask questions this week and last, repeats, and what Ask couldn't answer.
+- **What went out:** liner notes and On This Day posts published that week, and visits from social.
+- **Audience:** visitors against the 4-week average, returning share, spikes, top sources, pages
+  and artists. A spike is a day at 3× the median of the 28 days before it and at least 50 visits.
+  Top lists show 3 items, each seen at least 3 times.
+- **Still open:** every open alert, with the day it started.
+
+A section with nothing in it is left out. A source that fails says so in one line ("GA didn't
+answer this week"), and the rest still sends. GA runs one batch at a time, after everything else.
+
+### Test triggers
+
+Each needs the `REFRESH_KEY` (1Password). Each sends a real email.
+
+```bash
+curl -s "https://concerts-dashboard-refresh.morps.workers.dev/?key=<REFRESH_KEY>&alert=test"
+```
+
+```bash
+curl -s "https://concerts-dashboard-refresh.morps.workers.dev/?key=<REFRESH_KEY>&alert=watchdog"
+```
+
+```bash
+curl -s "https://concerts-dashboard-refresh.morps.workers.dev/?key=<REFRESH_KEY>&alert=weekly"
+```
+
+- `alert=test`: a fixed test message. Proves the binding, DKIM, DMARC and the forward.
+- `alert=watchdog`: the daily check against the stored snapshot. It starts and clears real alerts.
+- `alert=weekly`: this week's report, sent now. The response also carries the text.
 
 ## Reading the Syndication panel (Overview)
 

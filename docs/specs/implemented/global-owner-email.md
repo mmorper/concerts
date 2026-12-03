@@ -1,6 +1,6 @@
 # Owner Email: Alerts and a Weekly Report
 
-**Status:** In progress (Windows 1–2 done; Window 3, the weekly report, next)
+**Status:** Implemented (Windows 1–3). The first Monday cron send is still to confirm.
 **Target Version:** next
 **Priority:** High
 **Estimated Complexity:** Medium
@@ -70,7 +70,7 @@ I need to implement the Owner Email feature (alerts + weekly report) for Morperh
 - A Monday cron sends the weekly report, which also proves the system is alive
 
 **Key References:**
-- Full spec: docs/specs/future/global-owner-email.md
+- Full spec: docs/specs/implemented/global-owner-email.md
 - Dashboard operations: docs/DASHBOARD_OPERATIONS.md
 - Syndication health rules: docs/SYNDICATION.md ("Is it still posting?")
 - Secrets map: docs/SECRETS.md
@@ -242,8 +242,8 @@ Subject: Morperhaus Concerts: week of 30 Nov
 COMING UP
 - Tue 9 Dec: Depeche Mode, 1988, Rose Bowl. Photos: none
 - Fri 12 Dec: The Cure, 1992, Great Western Forum. Photos: 4
-On This Day writes each post that morning, and it may skip a night. A night with
-your photos gets your photo on the card.
+On This Day writes each post that morning. It may pick another show, or skip the day.
+A show with your photos gets your photo on the card.
 
 WHAT PEOPLE ASKED  (9 questions, last week 4)
 - "how many times have I seen the cure"  ×3
@@ -254,7 +254,7 @@ Couldn't answer:
 WHAT WENT OUT
 - Liner note: Thompson Twins, 1984 (Mon)
 - On This Day: Pet Shop Boys, 1991 (Thu)
-Bluesky sent 17 visits · Mastodon sent 26
+Visits from social: Mastodon 26, Bluesky 17.
 
 AUDIENCE
 - 141 visitors, up 40% on the 4-week average (last week 98)
@@ -301,7 +301,8 @@ batch:
 | 4 | `customEvent:artist_name` × `eventCount`, `artist_card_opened`, 7 days, top 5 |
 
 - "Returning" = `(totalUsers − newUsers) / totalUsers`.
-- **A spike** is a day at ≥ 3× the median of the 28 days before it **and** ≥ 50 sessions. Report
+- **A spike** is a day at ≥ 3× the median of the 28 days before it **and** ≥ 50 sessions. GA
+  leaves out days with no sessions, so a missing day counts as 0 in the median. Report
   at most 2. For each, a second batch (run after the first) asks for `landingPage` and
   `sessionSource` on that one date, top 1 each.
 - **Top lists:** 3 items, each with n ≥ 3. A section with nothing over the bar is left out. It
@@ -400,7 +401,9 @@ cron), `src/index.ts` (cron branch, `&alert=weekly`).
 - `SECRETS.md`: add `OWNER_ALERT_KEY` (three homes) and the `OWNER_ALERT_URL` variable. Remove
   `NOTIFY_WEBHOOK_URL`. Note the dashboard now reads `NOW_SPINNING_DISPLAY_TOKEN`.
 
-- [ ] The weekly report sends from the Monday cron, and on demand
+- [x] The weekly report sends on demand (`&alert=weekly`), and the Monday cron branch is tested.
+      The first real Monday send is still to confirm.
+- [x] `SYNDICATION.md` and `SECRETS.md` were updated in Window 2; `DASHBOARD_OPERATIONS.md` here
 - [ ] All three Workers' CI and the root CI are green, including `typecheck:scripts`
 
 ---
@@ -430,7 +433,11 @@ cron), `src/index.ts` (cron branch, `&alert=weekly`).
   watchdog reads the kill switch; `alertsFor` never starts a "nothing posted" alert for a paused
   channel. A failing channel's alert stays open while paused and clears on its next real post.
   See "Quiet while syndication is paused" and docs/SYNDICATION.md.
-- **Spike floor.** Is 50 sessions right? A normal day is about 20 today. (Window 3.)
+- ~~**Spike floor.**~~ Settled 2026-12-03: 50 stands. Measured on 193 days of GA history in
+  `dashboard:history:*` (23 May to 1 Dec). A normal day is far below the guess of 20: the median
+  is 2, and about 15 since November. At that size 3× alone means little, so the floor does the
+  work. At 50, four days fire: 1 Nov (55), 5 Nov (69), 8 Nov (757) and 28 Nov (195). At 25,
+  another five fire, all ordinary days now (25 to 41). No week had more than two spikes.
 
 ---
 
@@ -440,5 +447,7 @@ cron), `src/index.ts` (cron branch, `&alert=weekly`).
 - **2026-12-03:** v2, two streams: real-time alerts with start and clear, plus the weekly report
 - **2026-12-03:** Window 1 shipped (#749). Window 2: the open questions on `lastBuildAt` and
   pausing settled; alert keys, the listener-health finding and `&alert=watchdog` recorded
+- **2026-12-03:** Window 3: the weekly report and `&alert=weekly`. Spike floor settled at 50 from
+  real data. Moved to `implemented/`
 - **Author:** Claude (Opus 5.5), with Mike
-- **Status:** In progress
+- **Status:** Implemented

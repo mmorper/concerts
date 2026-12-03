@@ -20,6 +20,7 @@
 import { sendOwnerEmail } from "./alert-email.js";
 import { handleAlertPost } from "./alerts.js";
 import { runWatchdog } from "./watchdog.js";
+import { WEEKLY_CRON, runWeekly } from "./weekly.js";
 
 export type SourceStatus = "ok" | "error" | "not_configured";
 
@@ -318,7 +319,7 @@ export function spendWindows(
 function isoDay(ms: number): string {
   return new Date(ms).toISOString().slice(0, 10);
 }
-const numOf = (v: unknown): number => {
+export const numOf = (v: unknown): number => {
   const n = typeof v === "string" ? Number(v) : (v as number);
   return Number.isFinite(n) ? n : 0;
 };
@@ -387,7 +388,7 @@ async function fetchCloudflare(env: Env, nowMs: number): Promise<CloudflareSecti
 // doubles = [in, out, cacheCreate, cacheRead, costMicroUsd(double5), fraction(double6)].
 // _sample_interval is the adaptive-sampling weight — multiply counts/sums by it for accuracy.
 
-async function aeSql<T = Record<string, unknown>>(env: Env, sql: string): Promise<T[]> {
+export async function aeSql<T = Record<string, unknown>>(env: Env, sql: string): Promise<T[]> {
   const url = `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/analytics_engine/sql`;
   const r = await fetch(url, {
     method: "POST",
@@ -478,7 +479,7 @@ async function fetchAskAndSpend(
 // Service-account JWT (RS256, signed via Web Crypto) → DWD OAuth token → batchRunReports.
 // I/O is not unit-tested (matching the CF/AE pattern); the row-shaping helpers below are.
 
-interface GaServiceAccount {
+export interface GaServiceAccount {
   client_email: string;
   private_key: string;
   token_uri?: string;
@@ -648,7 +649,7 @@ function pemToPkcs8(pem: string): ArrayBuffer {
 const GA_SCOPE = "https://www.googleapis.com/auth/analytics.readonly";
 const GA_DATA_API = "https://analyticsdata.googleapis.com/v1beta";
 
-async function gaAccessToken(sa: GaServiceAccount, subject?: string): Promise<string> {
+export async function gaAccessToken(sa: GaServiceAccount, subject?: string): Promise<string> {
   const tokenUri = sa.token_uri ?? "https://oauth2.googleapis.com/token";
   const now = Math.floor(Date.now() / 1000);
   const header = b64urlStr(JSON.stringify({ alg: "RS256", typ: "JWT" }));
@@ -1685,7 +1686,13 @@ async function writeSnapshot(env: Env, snapshot: DashboardSnapshot): Promise<voi
 }
 
 export default {
-  async scheduled(_event: ScheduledController, env: Env, _ctx: ExecutionContext): Promise<void> {
+  async scheduled(event: ScheduledController, env: Env, _ctx: ExecutionContext): Promise<void> {
+    // Monday 16:00 UTC: the weekly report, and nothing else. Every other trigger is the daily refresh.
+    if (event.cron === WEEKLY_CRON) {
+      const { sent, subject } = await runWeekly(env);
+      console.log(`weekly: ${sent ? "sent" : "NOT sent"}: ${subject}`);
+      return;
+    }
     const snapshot = await buildSnapshot(env);
     await writeSnapshot(env, snapshot);
     // The daily silent-failure check, AFTER the snapshot is safely written, in its own try/catch:
@@ -1728,6 +1735,14 @@ export default {
       const out = await runWatchdog(env, stored);
       return new Response(JSON.stringify(out, null, 2), {
         status: out.result.status === "send_failed" ? 502 : 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    // ?alert=weekly — the Monday report, built and sent now. The response carries the text too.
+    if (alert === "weekly") {
+      const out = await runWeekly(env);
+      return new Response(JSON.stringify(out, null, 2), {
+        status: out.sent ? 200 : 502,
         headers: { "Content-Type": "application/json" },
       });
     }
