@@ -25,7 +25,7 @@ import { existsSync, readFileSync, writeFileSync } from "fs";
 import { join } from "path";
 
 import { run, DEFAULT_OPTIONS, type RunOptions, type RunSummary } from "./run.ts";
-import { deriveHealth, alertsFor, type SyndicationHealth } from "./health.ts";
+import { deriveHealth, reportHealthAlerts, type SyndicationHealth } from "./health.ts";
 import { loadLedger } from "./ledger.ts";
 import { ROOT } from "./payload.ts";
 import { CHANNELS, type Channel } from "./types.ts";
@@ -202,7 +202,7 @@ console.log(`   Channels: ${options.channels.join(", ")}`);
 console.log();
 
 /**
- * Write `public/data/syndication-health.json` and push anything alarming.
+ * Write `public/data/syndication-health.json` and report its alerts to the owner.
  *
  * Published under `public/` rather than kept in `data/` so the operator
  * dashboard can read it the same way it reads every other archive file — over
@@ -244,27 +244,12 @@ async function writeHealth(options: RunOptions, summary: RunSummary): Promise<vo
   writeFileSync(healthPath, JSON.stringify(health, null, 2) + "\n");
   console.log(`   ✓ health written: ${healthPath.replace(ROOT + "/", "")}`);
 
-  const alerts = alertsFor(health, { now });
-  if (!alerts.length) return;
-  for (const a of alerts) console.warn(`   🔔 ${a}`);
-
-  const url = process.env.NOTIFY_WEBHOOK_URL;
-  if (!url) {
-    // Same posture as the ask-chat tripwire: absent webhook means log-only, not
-    // an error. An alert nobody configured a destination for is still worth
-    // printing into the run log.
-    console.warn("   (NOTIFY_WEBHOOK_URL unset — alert logged, not pushed)");
-    return;
-  }
-  try {
-    await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain" },
-      body: `Syndication: ${alerts.join(" · ")}`,
-    });
-  } catch (e) {
-    console.warn("   ⚠️  alert push failed:", (e as Error).message);
-  }
+  await reportHealthAlerts(health, {
+    now,
+    run: options,
+    allChannels: DEFAULT_OPTIONS.channels,
+    pausedChannels: Object.keys(pause.channels),
+  });
 }
 
 run(options)

@@ -19,6 +19,7 @@
 
 import { sendOwnerEmail } from "./alert-email.js";
 import { handleAlertPost } from "./alerts.js";
+import { runWatchdog } from "./watchdog.js";
 
 export type SourceStatus = "ok" | "error" | "not_configured";
 
@@ -247,6 +248,8 @@ export interface Env {
   OWNER_EMAIL?: SendEmail;
   /** Bearer key for POST /alert (GitHub Actions report alerts with it). Unset → /alert answers 503. */
   OWNER_ALERT_KEY?: string;
+  /** Read-only Now Spinning display token, for the daily check's listener rules. Unset → those rules are off. */
+  NOW_SPINNING_DISPLAY_TOKEN?: string;
 }
 
 const SNAPSHOT_KEY = "dashboard:snapshot";
@@ -1683,7 +1686,16 @@ async function writeSnapshot(env: Env, snapshot: DashboardSnapshot): Promise<voi
 
 export default {
   async scheduled(_event: ScheduledController, env: Env, _ctx: ExecutionContext): Promise<void> {
-    await writeSnapshot(env, await buildSnapshot(env));
+    const snapshot = await buildSnapshot(env);
+    await writeSnapshot(env, snapshot);
+    // The daily silent-failure check, AFTER the snapshot is safely written, in its own try/catch:
+    // nothing in it can stop the snapshot. A failure here is logged and tried again tomorrow.
+    try {
+      const { findings, result } = await runWatchdog(env, snapshot);
+      console.log(`watchdog: ${findings.length} finding(s), ${result.status}`);
+    } catch (e) {
+      console.error("watchdog failed", e);
+    }
   },
 
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -1699,12 +1711,23 @@ export default {
     if (alert === "test") {
       const sent = await sendOwnerEmail(
         env,
-        "Concert Archive: test alert",
+        "Morperhaus Concerts: test alert",
         "This is a test from the dashboard's alert sender. If you can read it, alert email works.\n\n" +
           "Nothing needs doing. Dashboard: https://concerts.morperhaus.org/dashboard",
       );
       return new Response(JSON.stringify({ sent }), {
         status: sent ? 200 : 502,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    // ?alert=watchdog — the daily check, on demand, against the last stored snapshot. Real alerts:
+    // it emails exactly what the cron would.
+    if (alert === "watchdog") {
+      const stored = (await env.CONCERTS_DASHBOARD.get(SNAPSHOT_KEY, "json")) as DashboardSnapshot | null;
+      if (!stored) return new Response("no snapshot stored yet — run a refresh first\n", { status: 409 });
+      const out = await runWatchdog(env, stored);
+      return new Response(JSON.stringify(out, null, 2), {
+        status: out.result.status === "send_failed" ? 502 : 200,
         headers: { "Content-Type": "application/json" },
       });
     }

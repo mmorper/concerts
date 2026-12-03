@@ -93,7 +93,7 @@ describe("diffFindings", () => {
 describe("composeAlertEmail", () => {
   it("puts a single new problem in the subject", () => {
     const { subject, text } = composeAlertEmail("syndication", [failing], []);
-    expect(subject).toBe(`Concert Archive: Syndication: ${failing.text}`);
+    expect(subject).toBe(`Morperhaus Concerts: Syndication: ${failing.text}`);
     expect(text).toContain("STARTED\n- bluesky");
     expect(text).not.toContain("CLEARED");
     expect(text).toContain("https://concerts.morperhaus.org/dashboard");
@@ -101,13 +101,13 @@ describe("composeAlertEmail", () => {
 
   it("says when a cleared problem began", () => {
     const { subject, text } = composeAlertEmail("syndication", [], [{ ...failing, since: "2026-12-02T10:00:00Z" }]);
-    expect(subject).toBe(`Concert Archive: Syndication cleared: ${failing.text}`);
+    expect(subject).toBe(`Morperhaus Concerts: Syndication cleared: ${failing.text}`);
     expect(text).toContain("(since Wed 2 Dec)");
   });
 
   it("counts when several things change at once", () => {
     const { subject } = composeAlertEmail("watchdog", [failing, quiet], [{ ...quiet, key: "x", since: "2026-12-01T00:00:00Z" }]);
-    expect(subject).toBe("Concert Archive: Daily check: 2 new, 1 cleared");
+    expect(subject).toBe("Morperhaus Concerts: Daily check: 2 new, 1 cleared");
   });
 
   it("never sends a line break in a subject, whatever the caller passed", async () => {
@@ -330,7 +330,7 @@ describe("Worker fetch", () => {
     const res = await fetchWith("https://x.workers.dev/?key=r&alert=test", { ...env, REFRESH_KEY: "r" });
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ sent: true });
-    expect(mail.sent[0].subject).toBe("Concert Archive: test alert");
+    expect(mail.sent[0].subject).toBe("Morperhaus Concerts: test alert");
   });
 
   it("?alert=test needs the refresh key", async () => {

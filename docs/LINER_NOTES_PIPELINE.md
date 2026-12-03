@@ -1151,11 +1151,12 @@ fact sheet text, which changes the hash, which forces a fresh check automaticall
 separate invalidation logic to keep in sync.
 
 **An empty run is alerted, not silent.** When every candidate fails (or none is selected),
-the pipeline writes `published=0` to `$GITHUB_OUTPUT`, emits a `::warning::`, and pushes to
-`NOTIFY_WEBHOOK_URL` (the syndication health alerts' slot; absent → logged only). The
-workflow commits the held list first, then **fails the run** — a red run is what makes GitHub
-email the owner, with no webhook needed. Until November 2026 it was a green run with a
-warning, and four empty Mondays went unnoticed.
+the pipeline writes `published=0` to `$GITHUB_OUTPUT`, emits a `::warning::`, and reports one
+alert to the owner's email (`scripts/liner-notes/run-alert.ts`; absent `OWNER_ALERT_*` →
+logged only). The email goes once when empty runs start, and once when a run publishes again.
+A crash counts as publishing nothing. The workflow commits the held list first, then **fails
+the run** — a red run makes GitHub email the owner too, and is kept as the backup. Until
+November 2026 it was a green run with a warning, and four empty Mondays went unnoticed.
 
 **Ambiguity means stop**, the kill switch's own posture: if the verifier itself fails (a bad
 API response, malformed JSON), the post is held — skipped this run, not published unchecked.

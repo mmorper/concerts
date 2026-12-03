@@ -1,6 +1,6 @@
 # Owner Email: Alerts and a Weekly Report
 
-**Status:** Planned
+**Status:** In progress (Windows 1–2 done; Window 3, the weekly report, next)
 **Target Version:** next
 **Priority:** High
 **Estimated Complexity:** Medium
@@ -171,8 +171,8 @@ In `workers/dashboard-refresh/src/alerts.ts`.
 
 | Source | Where | Sends |
 |---|---|---|
-| `syndication` | `scripts/syndication/index.ts`, after `deriveHealth` | `alertsFor(health)`, changed to return `{ key, text }`. Failing channel, quiet 10+ days, claim check blocking 2 runs in a row. |
-| `liner-notes` | `scripts/liner-notes/pipeline.ts` | One finding when a run publishes nothing, `[]` when it publishes. Keep the red run: it's GitHub's backup email. |
+| `syndication` | `scripts/syndication/index.ts`, after `deriveHealth` | `alertsFor(health)`, changed to return `{ key, text }`. Failing channel, quiet 10+ days, claim check blocking 2 runs in a row. Keys: `syndication:<channel>:failing`, `syndication:<channel>:quiet`, `syndication:claim-check-blocked`. A run limited with `--channels` logs and doesn't report, since its list would clear every other channel's alerts. |
+| `liner-notes` | `scripts/liner-notes/run-alert.ts`, called on every exit of `pipeline.ts` | One finding (`liner-notes:nothing-published`, the reason in its text) when a run publishes nothing, `[]` when it publishes. A crash counts as nothing published. Dry and analyze-only runs never report. Keep the red run: it's GitHub's backup email. |
 | `watchdog` | `dashboard-refresh` daily cron | The silent-failure rules below |
 | spend | `ask-chat/src/notify.ts` | 50 / 75 / 100% of the daily cap |
 | query cap | `mcp-server/src/data.ts` | 80% of the daily `query` cap |
@@ -195,12 +195,31 @@ after a successful send. Remove `NOTIFY_WEBHOOK_URL` from both Workers' types.
 | The Now Spinning listener, seen before, offline 24 h+ | `watchdog:listener-offline` | `GET /api/now-spinning/health` |
 | The Now Spinning recognizer reports `failing` | `watchdog:recognizer-failing` | same |
 | A dashboard source in `error` **two days running** | `watchdog:source:<name>` | today's snapshot and `dashboard:history:<yesterday>` |
+| The listener's health can't be read | `watchdog:listener-health-unreadable` | same as the listener rules |
 
 **Why 72 h, not 48:** GitHub runs the syndicate cron hours late, and it has skipped a calendar
 day (runs on 30 Nov 23:04 UTC, then 2 Dec 07:30 UTC). 48 h would misfire on a healthy job.
 
 **Why two days for sources:** a one-day failure is usually a passing quota or network blip.
-A failure two days running is a broken key, like `GH_TOKEN` today.
+A failure two days running is a broken key, like `GH_TOKEN` today. `spend` isn't checked on its
+own: it comes from the same query as `ask` and fails with it.
+
+**Why 9 days for data:** settled 2026-12-03 from git history. The Monday data refresh moves
+`lastBuildAt` every week, new concerts or not: `concerts.json` had 186 concerts on both 23 and
+30 Nov, and `metadata.lastUpdated` moved both times. From August to December the gap was 7 days
+(the refresh lands between 07:00 and 20:00 UTC), with one exception: 14 days from 10 to 24 Aug,
+when the 17 Aug refresh never landed. That one should alert, and at 9 days it would have. A
+missed Monday fires on Thursday's 06:00 check.
+
+**Quiet while syndication is paused** (settled 2026-12-03). The stale rule stays quiet when the
+repo's kill switch is engaged, read from the public repo
+(`raw.githubusercontent.com/mmorper/concerts/main/data/syndication-pause.json`), or when the
+health file itself says `paused`. A pause by repository variable doesn't stop the workflow, so
+the file keeps moving and says `paused`. A switch that can't be read never silences the alert.
+
+**The listener** checks in every few minutes, all day (a systemd service on the Pi), so 24 h of
+silence means it is off or broken. The recognizer rule only applies while the listener is
+online: an offline listener's last report is old news, and "offline" already says more.
 
 `NOW_SPINNING_DISPLAY_TOKEN` is already set on this Worker (docs/SECRETS.md) but no code reads it
 yet. Add it to `Env`. If the health fetch itself fails, that becomes a finding. It never crashes
@@ -218,7 +237,7 @@ Monday at 16:00 UTC (8 am Pacific). Add `"0 16 * * 1"` to `[triggers] crons` and
 It's always sent, even on a quiet week.
 
 ```
-Subject: Concert Archive: week of 30 Nov
+Subject: Morperhaus Concerts: week of 30 Nov
 
 COMING UP
 - Tue 9 Dec: Depeche Mode, 1988, Rose Bowl. Photos: none
@@ -339,7 +358,8 @@ count toward the 3,000 a month included in the plan. Expected volume is under 40
 - [ ] `GET /?key=<REFRESH_KEY>&alert=test` delivers, and the headers show DKIM `pass` with
       `d=morperhaus.org` and DMARC `pass`
 - [ ] `&alert=watchdog` and `&alert=weekly` run the real thing on demand
-- [ ] A dry-run syndicate with `OWNER_ALERT_*` set reaches the endpoint (the response is logged)
+- [ ] A normal syndicate run logs the endpoint's response (`✓ owner alert reported`). A dry run
+      never reports: it must touch no state, and an empty list from it would clear real alerts.
 - [ ] The first real weekly report reads right on a phone
 
 ---
@@ -364,8 +384,9 @@ count toward the 3,000 a month included in the plan. Expected volume is under 40
 - `ask-chat`: `notify.ts`, `types.ts`, `wrangler.toml`
 - `mcp-server`: `data.ts`, `types.ts`, `wrangler.toml`
 
-- [ ] Every source starts and clears an alert in a test
-- [ ] `NOTIFY_WEBHOOK_URL` is gone from code, workflows and docs
+- [x] Every source starts and clears an alert in a test
+- [x] `NOTIFY_WEBHOOK_URL` is gone from code, workflows and docs (historical specs under
+      `docs/specs/implemented/` keep it, as a record)
 
 ### Window 3: the weekly report and docs
 
@@ -403,11 +424,13 @@ cron), `src/index.ts` (cron branch, `&alert=weekly`).
 
 ## Questions for Review
 
-- **`lastBuildAt` cadence.** Does the Monday data refresh move it in a week with no new concerts?
-  If not, the 9-day rule will misfire. Check before shipping that rule.
-- **Pausing syndication** stops the health file being written, so the 72 h rule fires while paused
-  on purpose. Recommended: accept it. A pause is rare, the email is true, and it clears on resume.
-- **Spike floor.** Is 50 sessions right? A normal day is about 20 today.
+- ~~**`lastBuildAt` cadence.**~~ Settled 2026-12-03: it moves every Monday, new concerts or not.
+  9 days stands. See "Why 9 days for data".
+- ~~**Pausing syndication.**~~ Settled 2026-12-03: stay quiet while paused, on both sides. The
+  watchdog reads the kill switch; `alertsFor` never starts a "nothing posted" alert for a paused
+  channel. A failing channel's alert stays open while paused and clears on its next real post.
+  See "Quiet while syndication is paused" and docs/SYNDICATION.md.
+- **Spike floor.** Is 50 sessions right? A normal day is about 20 today. (Window 3.)
 
 ---
 
@@ -415,5 +438,7 @@ cron), `src/index.ts` (cron branch, `&alert=weekly`).
 
 - **2026-12-03:** v1, morning summary only (as `global-owner-alerts.md`)
 - **2026-12-03:** v2, two streams: real-time alerts with start and clear, plus the weekly report
+- **2026-12-03:** Window 1 shipped (#749). Window 2: the open questions on `lastBuildAt` and
+  pausing settled; alert keys, the listener-health finding and `&alert=watchdog` recorded
 - **Author:** Claude (Opus 5.5), with Mike
-- **Status:** Planned
+- **Status:** In progress

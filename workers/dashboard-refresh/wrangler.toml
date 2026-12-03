@@ -48,3 +48,5 @@ DATA_BASE_URL = "https://concerts.morperhaus.org/data"
 #   GA_IMPERSONATE_SUBJECT Phase 3 GA — optional DWD subject the SA impersonates (a GA-Viewer user).
 #   OWNER_ALERT_KEY       Bearer key for POST /alert (GitHub Actions report alerts with it). Also a
 #                         GitHub Actions secret of the same name. Unset → /alert answers 503.
+#   NOW_SPINNING_DISPLAY_TOKEN  Read-only display token; the daily check reads the Now Spinning
+#                         listener's /health with it. Unset → the listener rules are off.

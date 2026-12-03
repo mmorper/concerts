@@ -8,8 +8,8 @@
  * carried forward in the health file rather than re-derived.
  */
 
-import { describe, it, expect } from "vitest";
-import { deriveHealth, alertsFor, type SyndicationHealth } from "../../scripts/syndication/health.ts";
+import { describe, it, expect, vi } from "vitest";
+import { deriveHealth, alertsFor, alertReportMode, reportHealthAlerts, type SyndicationHealth } from "../../scripts/syndication/health.ts";
 import type { SyndicationLedger } from "../../scripts/syndication/types.ts";
 
 const CHANNELS = ["bluesky", "mastodon"] as const;
@@ -115,7 +115,8 @@ describe("alertsFor", () => {
       channels: [{ channel: "mastodon", postedCount: 1, consecutiveFailures: 2, lastError: "401" }],
     }), { now: NOW });
     expect(a).toHaveLength(1);
-    expect(a[0]).toContain("401");
+    expect(a[0].key).toBe("syndication:mastodon:failing");
+    expect(a[0].text).toContain("401");
   });
 
   /** The five-night silence: no errors at all, just nothing happening. */
@@ -125,7 +126,8 @@ describe("alertsFor", () => {
                    lastSuccessAt: "2026-08-20T00:00:00.000Z" }],
     }), { now: NOW });
     expect(a).toHaveLength(1);
-    expect(a[0]).toContain("nothing posted for");
+    expect(a[0].key).toBe("syndication:bluesky:quiet");
+    expect(a[0].text).toContain("nothing posted for");
   });
 
   it("stays silent on a healthy channel", () => {
@@ -140,5 +142,117 @@ describe("alertsFor", () => {
     expect(alertsFor(base({
       channels: [{ channel: "instagram", postedCount: 0, consecutiveFailures: 0 }],
     }), { now: NOW })).toEqual([]);
+  });
+});
+
+/**
+ * The owner's email is driven by the KEY: a new key starts an alert, a missing
+ * one clears it. So the key must hold still while the wording moves, or every
+ * morning's "quiet for 12 days" would read as a brand-new alert.
+ */
+describe("alertsFor keys and pauses", () => {
+  const quiet = (over: Partial<SyndicationHealth> = {}): SyndicationHealth => ({
+    version: 1, generatedAt: NOW, paused: false,
+    ledger: { total: 0, posted: 0, seeded: 0, retracted: 0 },
+    channels: [{ channel: "bluesky", postedCount: 5, consecutiveFailures: 0,
+                 lastSuccessAt: "2026-08-20T00:00:00.000Z" }],
+    ...over,
+  });
+
+  it("keeps the key stable while the text changes day to day", () => {
+    const day1 = alertsFor(quiet(), { now: "2026-09-01T00:00:00.000Z" });
+    const day2 = alertsFor(quiet(), { now: "2026-09-02T00:00:00.000Z" });
+    expect(day1[0].key).toBe(day2[0].key);
+    expect(day1[0].text).not.toBe(day2[0].text);
+  });
+
+  it("keeps the failing key stable as the failure count climbs", () => {
+    const fail = (n: number) => alertsFor(quiet({
+      channels: [{ channel: "mastodon", postedCount: 1, consecutiveFailures: n, lastError: "401" }],
+    }), { now: NOW })[0];
+    expect(fail(1).key).toBe(fail(4).key);
+    expect(fail(1).text).not.toBe(fail(4).text);
+  });
+
+  it("gives the claim-check block its own stable key", () => {
+    const a = alertsFor(quiet({ channels: [], consecutiveBlockedRuns: 3 }), { now: NOW });
+    expect(a).toEqual([expect.objectContaining({ key: "syndication:claim-check-blocked" })]);
+  });
+
+  it("never starts a quiet alert while syndication is paused", () => {
+    expect(alertsFor(quiet({ paused: true }), { now: NOW })).toEqual([]);
+  });
+
+  it("never starts a quiet alert for a channel paused on its own", () => {
+    expect(alertsFor(quiet(), { now: NOW, pausedChannels: ["bluesky"] })).toEqual([]);
+    // …and the other channels are still watched.
+    expect(alertsFor(quiet(), { now: NOW, pausedChannels: ["mastodon"] })).toHaveLength(1);
+  });
+
+  /** A paused channel neither posts nor fails, so its failure alert stays open until a real post. */
+  it("keeps a failing channel's alert open while it is paused", () => {
+    const a = alertsFor(quiet({
+      paused: true,
+      channels: [{ channel: "mastodon", postedCount: 1, consecutiveFailures: 2, lastError: "401" }],
+    }), { now: NOW, pausedChannels: ["mastodon"] });
+    expect(a.map((f) => f.key)).toEqual(["syndication:mastodon:failing"]);
+  });
+});
+
+/** The guard that stops a partial or dry run clearing real alerts. */
+describe("alertReportMode", () => {
+  const ALL = ["bluesky", "mastodon"] as const;
+
+  it("reports a full real run", () => {
+    expect(alertReportMode({ dryRun: false, channels: [...ALL] }, ALL)).toBe("report");
+  });
+
+  it("reports a run over more channels than the default set", () => {
+    expect(alertReportMode({ dryRun: false, channels: ["bluesky", "mastodon", "instagram"] }, ALL)).toBe("report");
+  });
+
+  it("never reports a run limited with --channels", () => {
+    expect(alertReportMode({ dryRun: false, channels: ["mastodon"] }, ALL)).toBe("limited");
+  });
+
+  it("never reports a dry run, even a full one", () => {
+    expect(alertReportMode({ dryRun: true, channels: [...ALL] }, ALL)).toBe("dry-run");
+  });
+});
+
+/** The step writeHealth runs: the guard, tested where it is used. */
+describe("reportHealthAlerts", () => {
+  const ALL = ["bluesky", "mastodon"] as const;
+  const failing: SyndicationHealth = {
+    version: 1, generatedAt: NOW, paused: false,
+    ledger: { total: 0, posted: 0, seeded: 0, retracted: 0 },
+    channels: [{ channel: "mastodon", postedCount: 1, consecutiveFailures: 1, lastError: "401" }],
+  };
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+
+  it("reports the full list on a full real run", async () => {
+    const report = vi.fn(async () => undefined);
+    const out = await reportHealthAlerts(failing, { now: NOW, run: { dryRun: false, channels: [...ALL] }, allChannels: ALL, report });
+    expect(out.mode).toBe("report");
+    expect(report).toHaveBeenCalledWith("syndication", [expect.objectContaining({ key: "syndication:mastodon:failing" })]);
+  });
+
+  it("reports an empty list when all is well, which is how alerts clear", async () => {
+    const report = vi.fn(async () => undefined);
+    await reportHealthAlerts({ ...failing, channels: [] }, { now: NOW, run: { dryRun: false, channels: [...ALL] }, allChannels: ALL, report });
+    expect(report).toHaveBeenCalledWith("syndication", []);
+  });
+
+  it("does not report a run limited with --channels", async () => {
+    const report = vi.fn(async () => undefined);
+    const out = await reportHealthAlerts(failing, { now: NOW, run: { dryRun: false, channels: ["bluesky"] }, allChannels: ALL, report });
+    expect(out.mode).toBe("limited");
+    expect(report).not.toHaveBeenCalled();
+  });
+
+  it("does not report a dry run", async () => {
+    const report = vi.fn(async () => undefined);
+    await reportHealthAlerts(failing, { now: NOW, run: { dryRun: true, channels: [...ALL] }, allChannels: ALL, report });
+    expect(report).not.toHaveBeenCalled();
   });
 });

@@ -17,6 +17,7 @@ import type {
   VenuesMetadata,
 } from "./types.js";
 import { QUERY_DAILY_CALL_CAP, QUERY_DAILY_TOKEN_CAP } from "./types.js";
+import { sendOwnerEmail } from "./alert-email.js";
 
 // Mirrors workers/meta-injector/worker.js cachedJsonFetch — same caches.default + 300s TTL pattern
 // from W1 (PR #118). Uses ctx.waitUntil so the cache write doesn't block the response.
@@ -264,52 +265,65 @@ export function recordQueryUsage(
       expirationTtl: QUERY_USAGE_TTL_SECONDS,
     }),
   );
-  ctx.waitUntil(maybeQueryTripwire(env, previous, next));
+  ctx.waitUntil(maybeQueryTripwire(env, next));
 }
 
 // ---------- `query` daily-cap tripwire ----------
-// The `query` escape hatch has its own small daily budget (tokens + calls). Warn once/day when it
-// crosses 80% of EITHER ceiling, so a quiet line item never silently maxes out unnoticed.
+// The `query` escape hatch has its own small daily budget (tokens + calls). Email the owner once a
+// day when it crosses 80% of EITHER ceiling, so a quiet line item never silently maxes out.
 // The cap is denominated in TOKENS, not dollars, so it survived the move to Sonnet 5 intact —
 // but the same 250K tokens/day now costs about twice what it did on Haiku 4.5: roughly $15/mo
 // against the $10 this comment used to name. **The owner took that trade on 2026-09-06**: keep
 // the call volume, accept the higher line item. So the ceiling below is a deliberate ~$15/mo,
 // not a leftover from Haiku pricing — halve it only if that decision is revisited.
-// Same push shape as the ask-chat worker; latched in the same KV namespace the usage lives in.
+//
+// The latch is written AFTER a successful send (owner email spec, docs/specs/future/
+// global-owner-email.md). That is also why this checks every call at or over the line, not only
+// the one that crosses it: a send that fails is tried again on the next call, not lost for the
+// day. Latched in the same KV namespace the usage lives in.
 
-function queryUsageFraction(u: QueryUsageRecord): number {
+export const QUERY_TRIP = 0.8;
+
+export function queryUsageFraction(u: QueryUsageRecord): number {
   return Math.max(u.tokens / QUERY_DAILY_TOKEN_CAP, u.calls / QUERY_DAILY_CALL_CAP);
 }
 
-async function maybeQueryTripwire(
-  env: Env,
-  previous: QueryUsageRecord,
-  next: QueryUsageRecord,
-): Promise<void> {
-  const TRIP = 0.8;
-  // Only on the call that actually crosses the line (not every call once over it).
-  if (!(queryUsageFraction(previous) < TRIP && queryUsageFraction(next) >= TRIP)) return;
+export function queryTripwireEmail(next: QueryUsageRecord): { subject: string; text: string } {
+  const pct = Math.round(queryUsageFraction(next) * 100);
+  return {
+    subject: `Morperhaus Concerts: MCP query tool at ${pct}% of today's cap`,
+    text: [
+      `The MCP server's query tool has used ${pct}% of today's cap.`,
+      "",
+      `Calls: ${next.calls} of ${QUERY_DAILY_CALL_CAP}. Tokens: ${next.tokens} of ${QUERY_DAILY_TOKEN_CAP}.`,
+      "At 100% the tool refuses until midnight UTC. Nothing needs doing unless that's a surprise.",
+    ].join("\n"),
+  };
+}
 
-  const day = new Date().toISOString().slice(0, 10);
-  const latchKey = `query-tripwire:${day}`;
+/** Runs in the background (ctx.waitUntil). Never throws. */
+export async function maybeQueryTripwire(
+  env: Env,
+  next: QueryUsageRecord,
+  now: Date = new Date(),
+): Promise<void> {
+  if (queryUsageFraction(next) < QUERY_TRIP) return;
+
+  const latchKey = `query-tripwire:${now.toISOString().slice(0, 10)}`;
   try {
-    if (await env.MCP_QUERY_USAGE.get(latchKey)) return; // already fired today
-    await env.MCP_QUERY_USAGE.put(latchKey, "1", { expirationTtl: QUERY_USAGE_TTL_SECONDS });
+    if (await env.MCP_QUERY_USAGE.get(latchKey)) return; // already sent today
   } catch (e) {
-    console.error("query tripwire latch failed", e);
+    console.error("query tripwire latch read failed", e);
+    // fall through — better a duplicate than a miss
   }
 
-  const pct = Math.round(queryUsageFraction(next) * 100);
-  console.warn(`mcp query tripwire: ${pct}% of daily query cap (${next.calls} calls, ${next.tokens} tokens)`);
+  const { subject, text } = queryTripwireEmail(next);
+  console.warn(`mcp query tripwire: ${subject}`);
+  if (!(await sendOwnerEmail(env, subject, text))) return; // unlatched: the next call tries again
 
-  if (!env.NOTIFY_WEBHOOK_URL) return;
-  const body = `MCP archive: query tool at ${pct}% of today's cap (${next.calls}/${QUERY_DAILY_CALL_CAP} calls).`;
-  await fetch(env.NOTIFY_WEBHOOK_URL, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain" },
-    body,
-  }).then(
-    () => undefined,
-    (e) => console.error("query tripwire push failed", e),
-  );
+  try {
+    await env.MCP_QUERY_USAGE.put(latchKey, "1", { expirationTtl: QUERY_USAGE_TTL_SECONDS });
+  } catch (e) {
+    console.error("query tripwire latch write failed", e);
+  }
 }

@@ -53,7 +53,6 @@ the live runtime store; "CI" = GitHub Actions repo secret.
 |--------|---------|-------|
 | `SESSION_HMAC_KEY` | signs the short-lived Turnstile→session token | local dev mints sessions with `scripts/mint-dev-session.mjs` using the **same** value |
 | `TURNSTILE_SECRET` | Turnstile server-side verification (session issuance) | public **site** key is separate (frontend, not secret) |
-| `NOTIFY_WEBHOOK_URL` | optional ≥80%-cap tripwire push | optional — tripwire logs only if unset |
 
 `ACCESS_TEAM_DOMAIN` / `ACCESS_AUD` in `ask-chat/wrangler.toml` `[vars]` are **identifiers,
 not secrets** — they identify the Cloudflare Access app; knowing them grants nothing.

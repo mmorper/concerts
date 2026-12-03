@@ -97,7 +97,7 @@ export function composeAlertEmail(
     lines.push("CLEARED", ...cleared.map((f) => `- ${f.text} (since ${shortDay(f.since)})`), "");
   }
   lines.push(`Dashboard: ${DASHBOARD_URL}`);
-  return { subject: clip(`Concert Archive: ${subject}`, 150), text: lines.join("\n") };
+  return { subject: clip(`Morperhaus Concerts: ${subject}`, 150), text: lines.join("\n") };
 }
 
 /** Validate a POST /alert body. Returns the parsed report, or a reason it was refused. */
@@ -182,7 +182,7 @@ export async function report(
     if (sentToday === DAILY_CAP) {
       const ok = await sendOwnerEmail(
         env,
-        "Concert Archive: alert limit reached for today",
+        "Morperhaus Concerts: alert limit reached for today",
         `${DAILY_CAP} alert emails have gone out today, so further alerts are held until tomorrow (UTC). ` +
           `They aren't lost: each one is retried on its source's next report.\n\nDashboard: ${DASHBOARD_URL}`,
       );
