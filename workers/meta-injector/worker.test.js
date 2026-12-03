@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import worker from './worker.js'
 import howItWorks from '../../public/data/how-it-works.json'
+import { readFileSync } from 'node:fs'
 
 /**
  * This Worker sits in front of **every request to concerts.morperhaus.org**, so
@@ -14,6 +15,10 @@ import howItWorks from '../../public/data/how-it-works.json'
  */
 
 const HTML = '<html><head><title>Morperhaus Concert Archives</title></head><body></body></html>'
+
+// The SPA's index.html as Pages serves it for any path with no file: it carries the React root.
+const SHELL =
+  '<html><head><title>Morperhaus Concert Archives</title></head><body><div id="root"></div></body></html>'
 
 // The real `index.html` head, trimmed to the tags the injector rewrites. `HTML`
 // alone carries no <meta>, so the replace would no-op and a description
@@ -78,13 +83,14 @@ describe('meta-injector worker', () => {
   // ── Passthrough: the failures that would break the site ────────────────────
 
   describe('passthrough', () => {
-    it('passes a human straight through without reading the body', async () => {
-      const res = await worker.fetch(req('/?scene=artists&artist=depeche-mode', { ua: CHROME }), {}, ctx)
+    it('gives a person the same page as a bot', async () => {
+      // A page that differs by User-Agent is cloaking to a security crawler (see worker.js).
+      const asBot = await (await worker.fetch(req('/?scene=artists&artist=depeche-mode'), {}, ctx)).text()
+      const asPerson = await (
+        await worker.fetch(req('/?scene=artists&artist=depeche-mode', { ua: CHROME }), {}, ctx)
+      ).text()
 
-      expect(fetch).toHaveBeenCalledTimes(1)
-      expect(await res.text()).toBe(HTML)
-      // No meta injection, no extra origin fetches for JSON.
-      expect(ctx.waitUntil).not.toHaveBeenCalled()
+      expect(asPerson).toBe(asBot)
     })
 
     it.each([
@@ -142,14 +148,80 @@ describe('meta-injector worker', () => {
       ['ClaudeBot', 'Mozilla/5.0 (compatible; ClaudeBot/1.0)'],
       ['GPTBot', 'Mozilla/5.0 (compatible; GPTBot/1.0)'],
     ])('treats %s as a bot', async (_name, ua) => {
-      await worker.fetch(req('/', { ua }), {}, ctx)
-      // A bot on an HTML route triggers the JSON fetch for scene meta.
-      expect(fetch.mock.calls.length).toBeGreaterThan(1)
+      const res = await worker.fetch(req('/', { ua }), {}, ctx)
+      // Only the cache lifetime differs for a bot; the page itself never does.
+      expect(res.headers.get('Cache-Control')).toBe('public, max-age=3600')
     })
 
-    it('does not treat an empty User-Agent as a bot', async () => {
-      await worker.fetch(req('/', { ua: '' }), {}, ctx)
-      expect(fetch).toHaveBeenCalledTimes(1)
+    it.each([
+      ['an empty User-Agent', ''],
+      ['a browser', CHROME],
+    ])('does not treat %s as a bot', async (_name, ua) => {
+      const res = await worker.fetch(req('/', { ua }), {}, ctx)
+      expect(res.headers.get('Cache-Control')).not.toBe('public, max-age=3600')
+    })
+  })
+
+  // ── Real 404s ──────────────────────────────────────────────────────────────
+
+  describe('a path the app does not have', () => {
+    beforeEach(() => {
+      vi.mocked(fetch).mockImplementation(async () => htmlResponse(SHELL))
+    })
+
+    it.each([
+      '/.env',
+      '/wp-login.php',
+      '/.git/config',
+      '/definitely-not-a-page',
+      '/.well-known/security.txt',
+      '/data/missing.json',
+      '/assets/index-gone.js',
+    ])('answers %s with a 404 when origin fell back to the app shell', async (path) => {
+      for (const ua of [GOOGLEBOT, CHROME]) {
+        const res = await worker.fetch(req(path, { ua, accept: '*/*' }), {}, ctx)
+        expect(res.status).toBe(404)
+        // The app's own not-found page still renders for a person.
+        expect(await res.text()).toBe(SHELL)
+      }
+    })
+
+    it.each([
+      '/',
+      '/about',
+      '/about/',
+      '/liner-notes',
+      '/liner-notes/some-post',
+      '/liner-notes/rss',
+      '/how-it-works/the-archive',
+      '/dashboard/anything',
+      '/ask',
+    ])('serves the app route %s with a 200', async (path) => {
+      const res = await worker.fetch(req(path), {}, ctx)
+      expect(res.status).toBe(200)
+    })
+
+    it('leaves a static HTML page at an unrouted path alone', async () => {
+      // public/*.html pages carry no React root, so they are real files, not a fallback.
+      vi.mocked(fetch).mockImplementation(async () => htmlResponse(HTML))
+      const res = await worker.fetch(req('/some-static-page'), {}, ctx)
+      expect(res.status).toBe(200)
+    })
+
+    it('knows every route src/App.tsx declares', async () => {
+      // Guards the copy of the route list in worker.js. A route added to the app and not to the
+      // Worker would 404 in production while the app itself renders it.
+      const app = readFileSync(new URL('../../src/App.tsx', import.meta.url), 'utf8')
+      const paths = [...app.matchAll(/<Route path="([^"]+)"/g)]
+        .map((m) => m[1])
+        .filter((p) => p !== '*' && p !== '/ask-dev') // the not-found route; a dev-only harness
+      expect(paths.length).toBeGreaterThan(10)
+
+      for (const path of paths) {
+        const concrete = path.replace(/:[^/]+/g, 'x').replace(/\*$/, 'x')
+        const res = await worker.fetch(req(concrete), {}, ctx)
+        expect(res.status, path).toBe(200)
+      }
     })
   })
 
@@ -192,14 +264,26 @@ describe('meta-injector worker', () => {
       expect(body).not.toMatch(/<title>Morperhaus Concert Archives<\/title>/)
     })
 
-    it('leaves the same page untouched for a human', async () => {
-      serveWithData({ posts: [{ slug: 'my-post', headline: 'A Very Specific Headline' }] })
+    it('gives a person the same permalink head as a bot', async () => {
+      const data = {
+        posts: [
+          {
+            slug: 'my-post',
+            headline: 'A Very Specific Headline',
+            prose: 'Some prose about the show.',
+            image: { url: 'https://cdn.test/x.jpg', alt: 'x', source: 'venue' },
+            category: 'personal',
+            publishedAt: '2026-07-01T00:00:00.000Z',
+          },
+        ],
+      }
+      serveWithData(data)
+      const asBot = await (await worker.fetch(req('/liner-notes/my-post'), {}, ctx)).text()
+      serveWithData(data)
+      const asPerson = await (await worker.fetch(req('/liner-notes/my-post', { ua: CHROME }), {}, ctx)).text()
 
-      const res = await worker.fetch(req('/liner-notes/my-post', { ua: CHROME }), {}, ctx)
-      const body = await res.text()
-
-      expect(body).toBe(HTML)
-      expect(body).not.toContain('A Very Specific Headline')
+      expect(asPerson).toContain('A Very Specific Headline')
+      expect(asPerson).toBe(asBot)
     })
   })
 
@@ -1118,11 +1202,11 @@ describe('meta-injector worker', () => {
       expect(res.headers.get('Cache-Control')).toBe('no-cache')
     })
 
-    it.each(['/?scene=ask', '/?scene=artists&artist=the-cure', '/'])('still passes %s straight through for a person', async (path) => {
-      const res = await worker.fetch(req(path, { ua: IPHONE }), {}, ctx)
+    it.each(['/?scene=ask', '/?scene=artists&artist=the-cure', '/'])('gives a person the same head as a bot on %s', async (path) => {
+      const asBot = await (await worker.fetch(req(path), {}, ctx)).text()
+      const asPerson = await (await worker.fetch(req(path, { ua: IPHONE }), {}, ctx)).text()
 
-      expect(fetch).toHaveBeenCalledTimes(1)
-      expect(await res.text()).toBe(PAGE)
+      expect(asPerson).toBe(asBot)
     })
   })
 })

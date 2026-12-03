@@ -1,17 +1,20 @@
 /**
  * Cloudflare Worker: Dynamic Meta Tag Injection
  *
- * Intercepts bot requests and injects dynamic meta tags based on URL parameters.
- * Human users bypass this worker completely for optimal performance.
+ * Gives every page of the SPA its own title, description and share card, and
+ * answers a path the app does not have with a real 404.
  *
  * Flow:
- * 1. Detect if request is from a bot (Googlebot, Facebook, Twitter, etc.)
- * 2. If bot: Parse URL params (?scene=artists&artist=depeche-mode)
- * 3. Fetch entity metadata from origin
- * 4. Inject dynamic meta tags into HTML <head>
- * 5. Return modified HTML
+ * 1. Fetch the page from origin (Cloudflare Pages)
+ * 2. If origin fell back to the app shell for a path the app does not route: 404
+ * 3. Otherwise parse the route (?scene=artists&artist=depeche-mode, /liner-notes/…)
+ * 4. Inject that route's meta tags into the HTML <head>
  *
- * If not bot: Pass through unchanged (fast SPA)
+ * Everyone gets the same page. Until 2026-12 only bots (and shared links) got the
+ * injected head, and people got the generic one. Security crawlers compare a page
+ * fetched with a browser's User-Agent against one fetched as a bot; a page that
+ * differs by User-Agent is "cloaking", the signature of a phishing kit, and two
+ * vendors on VirusTotal listed the site as phishing/malicious while it did.
  */
 
 // List of known bot user agents
@@ -155,14 +158,37 @@ export default {
       return fetch(new Request(fresh.toString(), request));
     }
 
-    // Only process HTML requests from bots, and links made to be shared. /about-mcp and
-    // /now-spinning are static files with their own titles (and, for /now-spinning, noindex), so
-    // the scene fallback would only overwrite them.
-    const bot = isBot(userAgent);
-    if (!(bot || isSharedLink(url)) || !isHTMLRequest(request) || STATIC_PAGES.has(url.pathname)) {
-      return fetch(request);
+    // Fetch original HTML from origin
+    const response = await fetch(request);
+
+    // If not OK or not HTML, pass through
+    const contentType = response.headers.get('Content-Type') || '';
+    if (!response.ok || !contentType.includes('text/html')) {
+      return response;
     }
 
+    // /about-mcp and /now-spinning are static files with their own titles (and, for
+    // /now-spinning, noindex), so the scene fallback would only overwrite them.
+    if (STATIC_PAGES.has(url.pathname)) {
+      return response;
+    }
+
+    let html = await response.text();
+
+    // Pages answers every unknown path with the app shell and a 200, so /.env and /wp-login.php
+    // looked present to a scanner. The shell for a path the app does not route is a miss: send
+    // it as a 404. The body stays the shell, so a person still sees the app's own not-found page.
+    if (isAppShell(html) && !isAppRoute(url.pathname)) {
+      return new Response(html, { status: 404, statusText: 'Not Found', headers: response.headers });
+    }
+
+    // Asset paths and non-HTML requests get the origin's bytes untouched. The decision rests on
+    // the path and the Accept header only, never the User-Agent: see the header comment.
+    if (!isHTMLRequest(request)) {
+      return new Response(html, response);
+    }
+
+    const bot = isBot(userAgent);
     if (bot) console.log(`[Bot Detected] ${userAgent.substring(0, 50)}... | ${url.pathname}${url.search}`);
 
     // Parse deep link parameters
@@ -173,17 +199,6 @@ export default {
     const region = url.searchParams.get('region');
     const show = url.searchParams.get('show'); // #193 — concert date, YYYY-MM-DD
     const photo = url.searchParams.get('photo'); // one still or video from that night
-
-    // Fetch original HTML from origin
-    const response = await fetch(request);
-
-    // If not OK or not HTML, pass through
-    const contentType = response.headers.get('Content-Type') || '';
-    if (!response.ok || !contentType.includes('text/html')) {
-      return response;
-    }
-
-    let html = await response.text();
 
     // Inject dynamic meta tags — pathname routes take precedence over query params
     if (url.pathname === '/how-it-works' || url.pathname.startsWith('/how-it-works/')) {
@@ -224,7 +239,8 @@ export default {
     // Only override specific headers
     headers.set('Content-Type', 'text/html;charset=UTF-8');
     // Cache bot responses for 1 hour. A person keeps the origin's own caching, or a browser could
-    // hold an hour-old shell that names assets a deploy has since replaced.
+    // hold an hour-old shell that names assets a deploy has since replaced. Only this header
+    // differs by User-Agent; the page itself is the same for everyone.
     if (bot) headers.set('Cache-Control', 'public, max-age=3600');
 
     // Return modified HTML with all original headers preserved
@@ -245,16 +261,41 @@ function isBot(userAgent) {
 }
 
 /**
- * A link made to be shared: an Ask answer or song, or one night or one frame of it. These get
- * their preview whoever asks, because a phone builds a preview itself with an ordinary browser's
- * User-Agent: the iOS share sheet does, and Messages sends that preview along with the link. Bots
- * alone got the subject's card, so a link shared from an iPhone arrived with the site's default.
- * A person gets the same app either way; only the head's tags differ.
+ * The paths the SPA routes, mirroring `<Routes>` in `src/App.tsx`. Its `*` route renders the
+ * not-found page; this list is what tells the Worker to send that page as a 404.
+ * `worker.test.js` reads App.tsx and fails if a route is added there and not here.
  */
-function isSharedLink(url) {
-  const scene = url.searchParams.get('scene');
-  if (scene === 'ask') return url.searchParams.has('answer') || url.searchParams.has('song');
-  return scene === 'artists' && url.searchParams.has('artist') && url.searchParams.has('show');
+const APP_ROUTES = new Set([
+  '/',
+  '/ask',
+  '/liner-notes',
+  '/liner-notes/rss',
+  '/whats-playing',
+  '/about',
+  '/how-it-works',
+  '/how-it-works/the-archive',
+  '/how-it-works/now-spinning',
+  '/dashboard',
+  '/cascade',
+  '/changelog',
+  '/changelog/rss',
+]);
+
+/** Routes with a parameter or a splat: `/liner-notes/:slug` and `/dashboard/*`. */
+const APP_ROUTE_PREFIXES = ['/liner-notes/', '/dashboard/'];
+
+function isAppRoute(pathname) {
+  // React Router matches with or without a trailing slash, so /about/ is /about.
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  return APP_ROUTES.has(path) || APP_ROUTE_PREFIXES.some((prefix) => path.startsWith(prefix));
+}
+
+/**
+ * The SPA's `index.html`, which Pages also serves for any path with no file. Static pages in
+ * `public/` (about-mcp, now-spinning) have no React root, so they never count as a miss.
+ */
+function isAppShell(html) {
+  return html.includes('<div id="root">');
 }
 
 /**
