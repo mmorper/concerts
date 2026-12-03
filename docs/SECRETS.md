@@ -73,7 +73,7 @@ were set straight to prod, so there is normally no `.dev.vars` for this worker. 
 | `GH_TOKEN` | fine-grained PAT (`mmorper/concerts`, read Contents/Issues/PRs) for the Development tab | optional; expires (current one: about 3 March 2027) — regenerate on the GitHub PAT page and re-put |
 
 **`OWNER_ALERT_KEY` is the exception: three homes.** It's the bearer key GitHub Actions jobs use
-to report alerts to `POST /alert` on this Worker (`docs/specs/future/global-owner-email.md`).
+to report alerts to `POST /alert` on this Worker (`docs/specs/implemented/global-owner-email.md`).
 
 | Home | Where |
 |---|---|

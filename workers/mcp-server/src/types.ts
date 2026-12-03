@@ -2,7 +2,7 @@ export interface Env {
   DATA_BASE_URL: string;
   MCP_QUERY_USAGE: KVNamespace;
   ANTHROPIC_API_KEY?: string;
-  // Owner email (docs/specs/future/global-owner-email.md): the `query` tool's 80% daily-cap
+  // Owner email (docs/specs/implemented/global-owner-email.md): the `query` tool's 80% daily-cap
   // tripwire. A send_email binding locked to the owner's address. Absent → a log line only.
   OWNER_EMAIL?: SendEmail;
   // Phase 4 (#174) — per-tool-call telemetry to Cloudflare Analytics Engine (dataset `mcp_queries`).

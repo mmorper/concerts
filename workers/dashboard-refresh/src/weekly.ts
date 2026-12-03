@@ -1,0 +1,563 @@
+/**
+ * The weekly report: Mondays at 16:00 UTC, to the owner only.
+ * Spec: docs/specs/implemented/global-owner-email.md ("The weekly report").
+ *
+ * It covers the week that just ended (Monday to Sunday, UTC days) and looks 7 days ahead. It is
+ * always sent, even on a quiet week: the email arriving is itself the sign that the system is up.
+ *
+ * Plain text, short lines. A section with nothing in it is left out. A source that fails says so in
+ * one line, and the rest still sends.
+ *
+ * The pure helpers below are unit-tested (weekly.test.ts). `runWeekly` is the I/O seam.
+ */
+
+import { DASHBOARD_URL, oneLine, sendOwnerEmail } from "./alert-email.js";
+import { ALERT_SOURCES, shortDay, type OpenFinding } from "./alerts.js";
+import {
+  aeSql,
+  assembleTopics,
+  gaAccessToken,
+  gaBatch,
+  gaConfigured,
+  gaScalarByRange,
+  gaTopN,
+  numOf,
+  topTopics,
+  type Env,
+  type GaReport,
+  type GaServiceAccount,
+} from "./index.js";
+
+/** The Monday cron in wrangler.toml. `scheduled()` branches on it. */
+export const WEEKLY_CRON = "0 16 * * 1";
+
+const DAY_MS = 86_400_000;
+
+/**
+ * A spike is a day at 3× the median of the 28 days before it AND at least 50 visits (sessions).
+ *
+ * The floor was settled 2026-12-03 from 193 days of GA history in `dashboard:history:*`. The site
+ * is quiet: the median day is 2 visits, and about 15 since November. At that size 3× alone means
+ * little (6 visits clears it), so the floor does the real work. At 50, four days in six months
+ * fire: 1 Nov (55), 5 Nov (69), 8 Nov (757) and 28 Nov (195). Each one is a day a person would
+ * call a spike. At 25 another five fire, all ordinary days now (25 to 41 visits). No week had more
+ * than two, which is the most the report lists.
+ */
+export const SPIKE_RATIO = 3;
+export const SPIKE_FLOOR = 50;
+export const MAX_SPIKES = 2;
+/** How many days before a day make its "normal". */
+export const BASELINE_DAYS = 28;
+
+/** Top lists: at most 3 items, each seen at least 3 times. */
+export const TOP_N = 3;
+export const TOP_MIN = 3;
+
+/** Asked questions: a top question needs 2 askers; each list shows at most 5. */
+export const ASK_TOP_MIN = 2;
+export const ASK_MAX = 5;
+
+/** Syndication channels, as GA sees them: the syndicator tags links with utm_source=<channel>. */
+const SOCIAL: Record<string, string> = { bluesky: "Bluesky", mastodon: "Mastodon", instagram: "Instagram", x: "X" };
+
+const SOURCE_LABEL: Record<string, string> = {
+  syndication: "Syndication",
+  "liner-notes": "Liner notes",
+  watchdog: "Daily check",
+};
+
+// ──────────────────────────── dates ─────────────────────────────
+
+const isoDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+const dayMs = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
+
+/** "30 Nov", in UTC. */
+export function dayMonth(iso: string): string {
+  return new Date(dayMs(iso.slice(0, 10))).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+}
+
+/** "Mon", in UTC. */
+export function weekday(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" });
+}
+
+export interface Week {
+  /** The 7 UTC days just ended, oldest first: today − 7 … today − 1. On the Monday cron, Mon to Sun. */
+  dates: string[];
+  /** The 7 days before those. */
+  prevDates: string[];
+  /** Today 00:00 UTC, the end of the window (exclusive). */
+  endMs: number;
+}
+
+export function weekOf(nowMs: number): Week {
+  const today = dayMs(isoDay(nowMs));
+  const span = (from: number, n: number) => Array.from({ length: n }, (_, i) => isoDay(today - (from - i) * DAY_MS));
+  return { dates: span(7, 7), prevDates: span(14, 7), endMs: today };
+}
+
+// ──────────────────────────── coming up ─────────────────────────────
+
+export interface ConcertLite {
+  date?: string;
+  headliner?: string;
+  venue?: string;
+}
+export interface MediaAssetLite {
+  date?: string;
+  kind?: string;
+  source?: string;
+}
+export interface UpcomingShow {
+  /** The calendar day it falls on this year (ISO). */
+  onDay: string;
+  /** The original show date (ISO). */
+  showDate: string;
+  headliner: string;
+  venue: string;
+  /** Personal photos and videos for that show date. null when the media index didn't load. */
+  photos: number | null;
+  videos: number | null;
+}
+
+/**
+ * Concerts whose month and day fall in the next 7 days (tomorrow to a week out). The counts are the
+ * owner's own photos and videos for that date. This only names candidates: On This Day scores and
+ * writes the post that morning, and may pick another show or none.
+ */
+export function comingUp(concerts: ConcertLite[], assets: MediaAssetLite[] | null, nowMs: number): UpcomingShow[] {
+  const today = dayMs(isoDay(nowMs));
+  const ahead = new Map<string, string>(); // "MM-DD" → this year's ISO date
+  for (let i = 1; i <= 7; i++) {
+    const d = isoDay(today + i * DAY_MS);
+    ahead.set(d.slice(5), d);
+  }
+  const photos = new Map<string, number>();
+  const videos = new Map<string, number>();
+  for (const a of assets ?? []) {
+    if (a.source !== "personal" || !a.date) continue;
+    const m = a.kind === "video" ? videos : photos;
+    m.set(a.date, (m.get(a.date) ?? 0) + 1);
+  }
+  const out: UpcomingShow[] = [];
+  for (const c of concerts) {
+    if (!c.date || !c.headliner) continue;
+    const onDay = ahead.get(c.date.slice(5));
+    if (!onDay) continue;
+    out.push({
+      onDay,
+      showDate: c.date,
+      headliner: c.headliner,
+      venue: c.venue ?? "",
+      photos: assets ? (photos.get(c.date) ?? 0) : null,
+      videos: assets ? (videos.get(c.date) ?? 0) : null,
+    });
+  }
+  return out.sort((a, b) => a.onDay.localeCompare(b.onDay) || a.showDate.localeCompare(b.showDate));
+}
+
+// ──────────────────────────── what people asked ─────────────────────────────
+
+export interface AskRow {
+  day: string;
+  q: string;
+  outcome: string;
+  kind: string;
+  n: number;
+}
+export interface AskedSummary {
+  thisWeek: number;
+  lastWeek: number;
+  top: Array<{ term: string; n: number }>;
+  unanswered: Array<{ term: string; n: number }>;
+}
+
+/**
+ * Questions this week and last, the ones asked at least twice, and the ones Ask couldn't answer.
+ * "Couldn't answer" is the dashboard's own gap and wishlist logic (`assembleTopics`), over 7 days.
+ */
+export function askedSummary(rows: AskRow[], archiveNames: string[], week: Week): AskedSummary {
+  const cur = new Set(week.dates);
+  const prev = new Set(week.prevDates);
+  const thisRows = rows.filter((r) => cur.has(r.day));
+  const sum = (rs: AskRow[]) => rs.reduce((t, r) => t + r.n, 0);
+  const t = assembleTopics(thisRows, archiveNames, week.endMs);
+  return {
+    thisWeek: sum(thisRows),
+    lastWeek: sum(rows.filter((r) => prev.has(r.day))),
+    top: topTopics(thisRows, 50).filter((x) => x.n >= ASK_TOP_MIN).slice(0, ASK_MAX),
+    unanswered: [...t.contentGaps, ...t.wishlist].sort((a, b) => b.n - a.n).slice(0, ASK_MAX),
+  };
+}
+
+// ──────────────────────────── what went out ─────────────────────────────
+
+export interface WentOutItem {
+  kind: "Liner note" | "On This Day";
+  label: string;
+  at: string;
+}
+
+/** New posts whose `publishedAt` falls in the week. The back-catalogue drip to social isn't here. */
+export function wentOut(
+  liner: Array<{ headline?: string; publishedAt?: string }>,
+  otd: Array<{ artist?: string; showDate?: string; publishedAt?: string }>,
+  week: Week,
+): WentOutItem[] {
+  const start = dayMs(week.dates[0]);
+  const inWeek = (at?: string) => {
+    const t = at ? Date.parse(at) : NaN;
+    return t >= start && t < week.endMs;
+  };
+  const out: WentOutItem[] = [];
+  for (const p of liner) {
+    if (p.headline && inWeek(p.publishedAt)) out.push({ kind: "Liner note", label: p.headline, at: p.publishedAt! });
+  }
+  for (const p of otd) {
+    if (p.artist && inWeek(p.publishedAt)) {
+      const year = p.showDate?.slice(0, 4);
+      out.push({ kind: "On This Day", label: year ? `${p.artist}, ${year}` : p.artist, at: p.publishedAt! });
+    }
+  }
+  return out.sort((a, b) => a.at.localeCompare(b.at));
+}
+
+// ──────────────────────────── audience ─────────────────────────────
+
+export function median(xs: number[]): number {
+  if (xs.length === 0) return 0;
+  const s = [...xs].sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+}
+
+export interface Spike {
+  date: string;
+  sessions: number;
+  /** The median of the 28 days before it: what a normal day looked like. */
+  normal: number;
+  topPage?: string;
+  topSource?: string;
+}
+
+/**
+ * Days in `dates` at SPIKE_RATIO × the median of the 28 days before AND at least SPIKE_FLOOR.
+ * GA leaves out days with no sessions, so a missing day counts as 0. The biggest MAX_SPIKES are
+ * kept, listed in date order.
+ */
+export function detectSpikes(daily: Array<{ date: string; sessions: number }>, dates: string[]): Spike[] {
+  const byDate = new Map(daily.map((d) => [d.date, d.sessions]));
+  const at = (ms: number) => byDate.get(isoDay(ms)) ?? 0;
+  const spikes: Spike[] = [];
+  for (const date of dates) {
+    const t = dayMs(date);
+    const sessions = at(t);
+    const normal = median(Array.from({ length: BASELINE_DAYS }, (_, i) => at(t - (i + 1) * DAY_MS)));
+    if (sessions >= SPIKE_FLOOR && sessions >= SPIKE_RATIO * normal) spikes.push({ date, sessions, normal });
+  }
+  return spikes
+    .sort((a, b) => b.sessions - a.sessions)
+    .slice(0, MAX_SPIKES)
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** GA's placeholder values aren't names. "(direct)" reads better as "direct". */
+function gaName(raw: string): string | null {
+  if (raw === "(direct)") return "direct";
+  if (raw === "(not set)" || raw === "(none)" || raw === "") return null;
+  return raw;
+}
+
+/** At most TOP_N items, each with n ≥ TOP_MIN. */
+export function topItems(items: Array<{ name: string; n: number }>): Array<{ name: string; n: number }> {
+  return items
+    .map((x) => ({ name: gaName(x.name), n: x.n }))
+    .filter((x): x is { name: string; n: number } => x.name !== null && x.n >= TOP_MIN)
+    .sort((a, b) => b.n - a.n)
+    .slice(0, TOP_N);
+}
+
+export interface Audience {
+  users: number;
+  newUsers: number;
+  sessions: number;
+  usersLastWeek: number;
+  /** totalUsers over the 28 days before last week. */
+  usersBaseline: number;
+  spikes: Spike[];
+  sources: Array<{ name: string; n: number }>;
+  pages: Array<{ name: string; n: number }>;
+  artists: Array<{ name: string; n: number }>;
+  /** Sessions per syndication channel this week (utm_source), only channels with any. */
+  social: Record<string, number>;
+}
+
+// The three ranges of report 0. GA's "yesterday" is the property's day; on the Monday cron
+// (08:00 Pacific) that is Sunday, the same day as the UTC week's last date.
+const RANGE_WEEK = { startDate: "7daysAgo", endDate: "yesterday" };
+const RANGE_PREV = { startDate: "14daysAgo", endDate: "8daysAgo" };
+const RANGE_BASE = { startDate: "42daysAgo", endDate: "15daysAgo" };
+const bySessions = [{ metric: { metricName: "sessions" }, desc: true }];
+
+/** The one batch of 5 reports. Read positionally by `audienceFromReports`. */
+export function weeklyGaRequests(): unknown[] {
+  return [
+    // 0 — one row per range, tagged date_range_N
+    { dateRanges: [RANGE_WEEK, RANGE_PREV, RANGE_BASE], metrics: [{ name: "totalUsers" }, { name: "newUsers" }, { name: "sessions" }] },
+    // 1 — per-day sessions for spike detection: the week plus the 28 days before its first day
+    { dateRanges: [{ startDate: "35daysAgo", endDate: "yesterday" }], dimensions: [{ name: "date" }], metrics: [{ name: "sessions" }], orderBys: [{ dimension: { dimensionName: "date" }, desc: false }], limit: 50 },
+    // 2 — sources. Wider than the 3 shown, so a small social channel still reaches "What went out".
+    { dateRanges: [RANGE_WEEK], dimensions: [{ name: "sessionSource" }], metrics: [{ name: "sessions" }], orderBys: bySessions, limit: 25 },
+    // 3 — pages
+    { dateRanges: [RANGE_WEEK], dimensions: [{ name: "pagePath" }], metrics: [{ name: "screenPageViews" }], orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }], limit: 5 },
+    // 4 — artist cards opened
+    {
+      dateRanges: [RANGE_WEEK],
+      dimensions: [{ name: "customEvent:artist_name" }],
+      metrics: [{ name: "eventCount" }],
+      dimensionFilter: { filter: { fieldName: "eventName", stringFilter: { value: "artist_card_opened" } } },
+      orderBys: [{ metric: { metricName: "eventCount" }, desc: true }],
+      limit: 5,
+    },
+  ];
+}
+
+/** The second batch, only when there are spikes: top landing page and top source on each day. */
+export function spikeGaRequests(spikes: Spike[]): unknown[] {
+  return spikes.flatMap((s) => [
+    { dateRanges: [{ startDate: s.date, endDate: s.date }], dimensions: [{ name: "landingPage" }], metrics: [{ name: "sessions" }], orderBys: bySessions, limit: 1 },
+    { dateRanges: [{ startDate: s.date, endDate: s.date }], dimensions: [{ name: "sessionSource" }], metrics: [{ name: "sessions" }], orderBys: bySessions, limit: 1 },
+  ]);
+}
+
+const gaDate = (s?: string): string => (s && /^\d{8}$/.test(s) ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}` : "");
+
+export function audienceFromReports(reports: GaReport[], week: Week): Audience {
+  const [totals, daily, sources, pages, artists] = reports;
+  const daySeries = (daily?.rows ?? [])
+    .map((r) => ({ date: gaDate(r.dimensionValues?.[0]?.value), sessions: numOf(r.metricValues?.[0]?.value) }))
+    .filter((d) => d.date);
+  const allSources = gaTopN(sources, 25);
+  const social: Record<string, number> = {};
+  for (const s of allSources) if (SOCIAL[s.name] && s.n > 0) social[s.name] = s.n;
+  return {
+    users: gaScalarByRange(totals, 0, 0),
+    newUsers: gaScalarByRange(totals, 0, 1),
+    sessions: gaScalarByRange(totals, 0, 2),
+    usersLastWeek: gaScalarByRange(totals, 1, 0),
+    usersBaseline: gaScalarByRange(totals, 2, 0),
+    spikes: detectSpikes(daySeries, week.dates),
+    sources: topItems(allSources),
+    pages: topItems(gaTopN(pages, 5)),
+    artists: topItems(gaTopN(artists, 5)),
+    social,
+  };
+}
+
+/** Fill each spike's top page and source from the second batch (two reports per spike, in order). */
+export function withSpikeDetail(spikes: Spike[], reports: GaReport[]): Spike[] {
+  const first = (r: GaReport | undefined) => gaName(r?.rows?.[0]?.dimensionValues?.[0]?.value ?? "") ?? undefined;
+  return spikes.map((s, i) => ({ ...s, topPage: first(reports[2 * i]), topSource: first(reports[2 * i + 1]) }));
+}
+
+// ──────────────────────────── the email ─────────────────────────────
+
+export interface OpenAlert extends OpenFinding {
+  source: string;
+}
+
+export interface WeeklyInput {
+  week: Week;
+  /** null: concerts.json didn't load. */
+  comingUp: UpcomingShow[] | null;
+  /** null: the ask_turns query failed. */
+  asked: AskedSummary | null;
+  /** null: liner-notes.json or on-this-day.json didn't load. */
+  wentOut: WentOutItem[] | null;
+  /** null: GA isn't configured, or didn't answer. */
+  audience: Audience | null;
+  open: OpenAlert[];
+}
+
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** "up 40% on the 4-week average". The baseline is 28 days of users, so a week's share is a quarter. */
+export function changeVsAverage(current: number, baseline28: number): string | null {
+  const avg = baseline28 / 4;
+  if (avg <= 0) return null;
+  const pct = Math.round((current / avg - 1) * 100);
+  if (pct === 0) return "level with the 4-week average";
+  return `${pct > 0 ? "up" : "down"} ${Math.abs(pct)}% on the 4-week average`;
+}
+
+function comingUpLines(shows: UpcomingShow[] | null): string[] {
+  if (shows === null) return ["COMING UP", "- The concert list didn't load this week."];
+  if (shows.length === 0) return [];
+  const media = (s: UpcomingShow) => {
+    if (s.photos === null) return "";
+    const p = s.photos ? `Photos: ${s.photos}` : "Photos: none";
+    return s.videos ? ` ${p}, videos: ${s.videos}` : ` ${p}`;
+  };
+  return [
+    "COMING UP",
+    ...shows.map((s) => `- ${shortDay(s.onDay)}: ${s.headliner}, ${s.showDate.slice(0, 4)}${s.venue ? `, ${s.venue}` : ""}.${media(s)}`),
+    "On This Day writes each post that morning. It may pick another show, or skip the day.",
+    "A show with your photos gets your photo on the card.",
+  ];
+}
+
+function askedLines(a: AskedSummary | null): string[] {
+  if (a === null) return ["WHAT PEOPLE ASKED", "- Ask data didn't load this week."];
+  if (a.thisWeek === 0 && a.lastWeek === 0) return [];
+  const lines = [`WHAT PEOPLE ASKED  (${plural(a.thisWeek, "question")}, last week ${a.lastWeek})`];
+  lines.push(...a.top.map((t) => `- "${t.term}"  ×${t.n}`));
+  if (a.unanswered.length) lines.push("Couldn't answer:", ...a.unanswered.map((t) => `- ${t.term}`));
+  return lines;
+}
+
+function wentOutLines(items: WentOutItem[] | null, social: Record<string, number> | undefined): string[] {
+  const socialLine = Object.entries(social ?? {})
+    .sort((a, b) => b[1] - a[1])
+    .map(([ch, n]) => `${SOCIAL[ch]} ${n}`)
+    .join(", ");
+  if (items === null) {
+    return ["WHAT WENT OUT", "- The post lists didn't load this week.", ...(socialLine ? [`Visits from social: ${socialLine}.`] : [])];
+  }
+  if (items.length === 0 && !socialLine) return [];
+  return [
+    "WHAT WENT OUT",
+    ...items.map((p) => `- ${p.kind}: ${p.label} (${weekday(p.at)})`),
+    ...(items.length === 0 ? ["- No new posts."] : []),
+    ...(socialLine ? [`Visits from social: ${socialLine}.`] : []),
+  ];
+}
+
+function audienceLines(a: Audience | null): string[] {
+  if (a === null) return ["AUDIENCE", "- GA didn't answer this week."];
+  const change = changeVsAverage(a.users, a.usersBaseline);
+  const lines = ["AUDIENCE", `- ${plural(a.users, "visitor")}${change ? `, ${change}` : ""} (last week ${a.usersLastWeek})`];
+  if (a.users > 0) lines.push(`- ${Math.round(((a.users - a.newUsers) / a.users) * 100)}% returning`);
+  for (const s of a.spikes) {
+    const detail = [s.topPage && `Top page ${s.topPage}`, s.topSource && `top source ${s.topSource}`].filter(Boolean).join(", ");
+    lines.push(`- Spike: ${shortDay(s.date)}, ${plural(s.sessions, "visit")} (normal ~${Math.round(s.normal)}).${detail ? ` ${detail}.` : ""}`);
+  }
+  const names = (xs: Array<{ name: string }>) => xs.map((x) => x.name).join(", ");
+  if (a.sources.length) lines.push(`- Top sources: ${names(a.sources)}`);
+  if (a.pages.length) lines.push(`- Top pages: ${names(a.pages)}`);
+  if (a.artists.length) lines.push(`- Top artists opened: ${a.artists.map((x) => `${x.name} (${x.n})`).join(", ")}`);
+  return lines;
+}
+
+function openLines(open: OpenAlert[]): string[] {
+  if (open.length === 0) return [];
+  return [
+    "STILL OPEN",
+    ...[...open]
+      .sort((a, b) => a.since.localeCompare(b.since))
+      .map((o) => `- ${SOURCE_LABEL[o.source] ?? o.source}: ${oneLine(o.text)} (since ${shortDay(o.since)})`),
+  ];
+}
+
+export function composeWeekly(input: WeeklyInput): { subject: string; text: string } {
+  const sections = [
+    comingUpLines(input.comingUp),
+    askedLines(input.asked),
+    wentOutLines(input.wentOut, input.audience?.social),
+    audienceLines(input.audience),
+    openLines(input.open),
+  ].filter((s) => s.length > 0);
+  const text = [...sections.map((s) => s.join("\n")), `Dashboard: ${DASHBOARD_URL}`].join("\n\n");
+  return { subject: `Morperhaus Concerts: week of ${dayMonth(input.week.dates[0])}`, text };
+}
+
+// ──────────────────────────── runWeekly (I/O) ─────────────────────────────
+
+async function fetchAudience(env: Env, week: Week): Promise<Audience> {
+  const sa = JSON.parse(env.GA_SA_KEY_JSON as string) as GaServiceAccount;
+  const property = env.GA_PROPERTY as string;
+  const token = await gaAccessToken(sa, env.GA_IMPERSONATE_SUBJECT);
+  // One batch, then (only on a spike week) one more. Never two at once: that is what tripped GA's
+  // concurrent-request quota before #748. gaBatch retries once on a 429.
+  const audience = audienceFromReports(await gaBatch(token, property, weeklyGaRequests()), week);
+  if (audience.spikes.length) {
+    try {
+      audience.spikes = withSpikeDetail(audience.spikes, await gaBatch(token, property, spikeGaRequests(audience.spikes)));
+    } catch (e) {
+      console.warn("weekly: spike detail failed; sending the spikes without it", e);
+    }
+  }
+  return audience;
+}
+
+async function readOpenAlerts(env: Env): Promise<OpenAlert[]> {
+  const lists = await Promise.all(
+    ALERT_SOURCES.map(async (source) => {
+      const open = ((await env.CONCERTS_DASHBOARD.get(`alerts:open:${source}`, "json")) as OpenFinding[] | null) ?? [];
+      return open.map((o) => ({ ...o, source }));
+    }),
+  );
+  return lists.flat();
+}
+
+/** Build the report and send it. Never throws: each source that fails becomes a line saying so. */
+export async function runWeekly(
+  env: Env,
+  nowMs: number = Date.now(),
+): Promise<{ sent: boolean; subject: string; text: string }> {
+  const week = weekOf(nowMs);
+  const base = (env.DATA_BASE_URL ?? "https://concerts.morperhaus.org/data").replace(/\/$/, "");
+  const getJson = async <T>(name: string): Promise<T> => {
+    const r = await fetch(`${base}/${name}.json`);
+    if (!r.ok) throw new Error(`${name}.json ${r.status}`);
+    return (await r.json()) as T;
+  };
+  const warn = (what: string) => (e: unknown) => {
+    console.warn(`weekly: ${what} failed`, e);
+    return null;
+  };
+
+  // The data files, the Ask query and KV first, together. None of them is GA.
+  const [concerts, media, liner, otd, askRows, open] = await Promise.all([
+    getJson<{ concerts?: Array<ConcertLite & { openers?: string[] }> }>("concerts").catch(warn("concerts.json")),
+    getJson<{ assets?: MediaAssetLite[] }>("media-index").catch(warn("media-index.json")),
+    getJson<{ posts?: Array<{ headline?: string; publishedAt?: string }> }>("liner-notes").catch(warn("liner-notes.json")),
+    getJson<{ posts?: Array<{ artist?: string; showDate?: string; publishedAt?: string }> }>("on-this-day").catch(warn("on-this-day.json")),
+    aeSql<{ day: string; q: string; outcome: string; kind: string; n: string }>(
+      env,
+      `SELECT blob1 AS day, blob2 AS q, blob4 AS outcome, blob3 AS kind, SUM(_sample_interval) AS n
+       FROM ask_turns
+       WHERE timestamp >= NOW() - INTERVAL '15' DAY AND blob2 != ''
+       GROUP BY day, q, outcome, kind`,
+    ).catch(warn("ask_turns")),
+    readOpenAlerts(env).catch((e) => {
+      console.warn("weekly: open alerts failed", e);
+      return [] as OpenAlert[];
+    }),
+  ]);
+
+  // Then GA, after the rest, on its own.
+  const audience = gaConfigured(env) ? await fetchAudience(env, week).catch(warn("GA")) : null;
+
+  // The gap-vs-wishlist test set, as the dashboard builds it: headliners, openers and venues.
+  const names = new Set<string>();
+  for (const c of concerts?.concerts ?? []) {
+    for (const n of [c.headliner, c.venue, ...(c.openers ?? [])]) if (n) names.add(n.toLowerCase());
+  }
+
+  const { subject, text } = composeWeekly({
+    week,
+    comingUp: concerts ? comingUp(concerts.concerts ?? [], media ? (media.assets ?? []) : null, nowMs) : null,
+    asked: askRows
+      ? askedSummary(
+          askRows.map((r) => ({ day: r.day, q: r.q, outcome: r.outcome, kind: r.kind, n: numOf(r.n) })),
+          [...names],
+          week,
+        )
+      : null,
+    wentOut: liner && otd ? wentOut(liner.posts ?? [], otd.posts ?? [], week) : null,
+    audience,
+    open,
+  });
+  const sent = await sendOwnerEmail(env, subject, text);
+  return { sent, subject, text };
+}

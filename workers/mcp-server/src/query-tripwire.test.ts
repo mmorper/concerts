@@ -1,5 +1,5 @@
 /**
- * The `query` tool's 80% daily-cap email (owner email spec, docs/specs/future/global-owner-email.md).
+ * The `query` tool's 80% daily-cap email (owner email spec, docs/specs/implemented/global-owner-email.md).
  * The rule that matters: the day's latch is written only after the email actually went, so a
  * failed send is retried on the next call instead of being lost until tomorrow.
  */

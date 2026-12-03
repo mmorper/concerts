@@ -190,7 +190,7 @@ function IpAllowlist({
 
 // Tripwires derived from the LIVE day-spend fraction. The admin API exposes spend but not whether
 // each email went, so we report armed/tripped honestly from the cap fraction. Each milestone is
-// emailed to the owner once a day (docs/specs/future/global-owner-email.md).
+// emailed to the owner once a day (docs/specs/implemented/global-owner-email.md).
 function Tripwires({ fraction }: { fraction: number }) {
   const pct = spendPct(fraction)
   const rows: { at: number; label: string; color: string }[] = [

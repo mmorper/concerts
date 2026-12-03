@@ -8,9 +8,10 @@ compatibility_date = "2024-11-01"
 # Pinning it removes the lookup instead of widening the token.
 account_id = "6db8591bbcba4588ae4ef9c3839cd209"
 
-# Daily refresh at 06:00 UTC.
+# Daily refresh at 06:00 UTC. The weekly report to the owner, Mondays at 16:00 UTC (8 am Pacific),
+# after the data refresh and liner notes. scheduled() tells them apart by event.cron (src/weekly.ts).
 [triggers]
-crons = ["0 6 * * *"]
+crons = ["0 6 * * *", "0 16 * * 1"]
 
 # Shared with the Concerts site's CONCERTS_DASHBOARD binding — same namespace.
 # Create it once:  npx wrangler kv namespace create CONCERTS_DASHBOARD
@@ -19,7 +20,7 @@ crons = ["0 6 * * *"]
 binding = "CONCERTS_DASHBOARD"
 id = "502609752daf419e9b7e1727329f2485"
 
-# Owner email (docs/specs/future/global-owner-email.md). Locked to one recipient and one sender, so
+# Owner email (docs/specs/implemented/global-owner-email.md). Locked to one recipient and one sender, so
 # a bug or a leaked OWNER_ALERT_KEY can only ever email the owner. alerts@ is a routing address:
 # Email Routing forwards it to the owner's inbox, which keeps that address out of this public repo.
 # Needs morperhaus.org onboarded under Email Service → Email Sending (done 2026-12-03).

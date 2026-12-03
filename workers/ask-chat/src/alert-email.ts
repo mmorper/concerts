@@ -1,5 +1,5 @@
 /**
- * Email to the owner, and only the owner (docs/specs/future/global-owner-email.md).
+ * Email to the owner, and only the owner (docs/specs/implemented/global-owner-email.md).
  *
  * The `OWNER_EMAIL` binding in wrangler.toml is locked to one recipient and one sender, so a bug
  * can only ever email the owner. The address is a routing address on our own domain; Email Routing

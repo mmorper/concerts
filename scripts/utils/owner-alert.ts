@@ -1,5 +1,5 @@
 /**
- * Report a job's alerts to the owner (docs/specs/future/global-owner-email.md).
+ * Report a job's alerts to the owner (docs/specs/implemented/global-owner-email.md).
  *
  * The dashboard-refresh Worker does the emailing. This posts the job's FULL list of current
  * findings to its `POST /alert`, an empty list when all is well. The Worker compares that list

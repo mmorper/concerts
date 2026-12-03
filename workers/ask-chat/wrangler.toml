@@ -86,7 +86,7 @@ id = "89028f6ec4e347b4a313074d2d8f3046"
 binding = "ASK_ANALYTICS"
 dataset = "ask_turns"
 
-# Owner email (docs/specs/future/global-owner-email.md): the 50/75/100% spend tripwire. Locked to
+# Owner email (docs/specs/implemented/global-owner-email.md): the 50/75/100% spend tripwire. Locked to
 # one recipient and one sender, so a bug can only ever email the owner. alerts@ is a routing
 # address: Email Routing forwards it to the owner's inbox, which keeps that inbox out of this
 # public repo. morperhaus.org is onboarded under Email Service → Email Sending (2026-12-03).

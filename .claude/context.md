@@ -177,7 +177,7 @@ Four Mondays between 2026-09-14 and 2026-10-26 published nothing. Fixed in PR #5
 
 ### Operational to-dos (owner)
 
-- [#164](https://github.com/mmorper/concerts/issues/164) — superseded by owner email (docs/specs/future/global-owner-email.md): every alert path now emails the owner through Cloudflare Email Sending. `NOTIFY_WEBHOOK_URL` is gone. Windows 1–2 done; the weekly report (Window 3) is next.
+- [#164](https://github.com/mmorper/concerts/issues/164) — superseded by owner email (docs/specs/implemented/global-owner-email.md): every alert path now emails the owner through Cloudflare Email Sending. `NOTIFY_WEBHOOK_URL` is gone. All three windows done: alerts start and clear by email, and a weekly report goes out Mondays at 16:00 UTC (`&alert=weekly` sends one on demand).
 - [#515](https://github.com/mmorper/concerts/issues/515) — TypeScript 7: root done (#523); the three Workers are still on 5.7.
 
 ### Paused Initiatives

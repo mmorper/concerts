@@ -1,5 +1,5 @@
 /**
- * The 50/75/100% spend tripwire email (owner email spec, docs/specs/future/global-owner-email.md).
+ * The 50/75/100% spend tripwire email (owner email spec, docs/specs/implemented/global-owner-email.md).
  * The rule that matters: a milestone's latch is written only after the email actually went. The
  * old order (latch, then push) lost the milestone for the day whenever the push failed.
  */

@@ -1,5 +1,5 @@
 /**
- * The daily check for SILENT failures (docs/specs/future/global-owner-email.md, "Silent-failure
+ * The daily check for SILENT failures (docs/specs/implemented/global-owner-email.md, "Silent-failure
  * rules"). A job that breaks loudly reports itself through POST /alert. A job that simply stops
  * running can't report anything, so only a check from outside can notice the absence. This is it.
  *
