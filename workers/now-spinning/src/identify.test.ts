@@ -255,7 +255,10 @@ describe("CPU on a cold isolate", () => {
   // and sort correctly as plain strings, so the lookup never needs it.
   it("the lookup uses no locale-aware comparison", async () => {
     const { readFileSync } = await import("node:fs");
-    const src = readFileSync(new URL("./identify.ts", import.meta.url), "utf8");
+    const { join } = await import("node:path");
+    // A path string, not `new URL(...)`: the global URL here is the Workers one, which
+    // @types/node 26 no longer accepts where it expects its own (#710).
+    const src = readFileSync(join(__dirname, "identify.ts"), "utf8");
     expect(src.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "")).not.toMatch(/localeCompare|Intl\.Collator/);
   });
 });
