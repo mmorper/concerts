@@ -9,7 +9,7 @@
  * is why a dead token emails once rather than every morning.
  */
 
-import { DASHBOARD_URL, sendOwnerEmail, type MailEnv } from "./alert-email.js";
+import { DASHBOARD_URL, oneLine, sendOwnerEmail, type MailEnv } from "./alert-email.js";
 
 export interface Finding {
   /** Stable identity, e.g. "syndication:bluesky:failing". The email is driven by this. */
@@ -115,8 +115,10 @@ export function parseReport(raw: unknown): { source: AlertSource; findings: Find
     if (typeof key !== "string" || !key || key.length > LIMITS.keyChars) {
       return { error: `each finding needs a key of 1–${LIMITS.keyChars} characters` };
     }
-    if (typeof text !== "string" || !text) return { error: "each finding needs a text" };
-    out.push({ key, text: clip(text, LIMITS.textChars) });
+    // A finding is one line in the email: fold line breaks, so a caller can't fake extra lines.
+    const line = typeof text === "string" ? oneLine(text) : "";
+    if (!line) return { error: "each finding needs a text" };
+    out.push({ key, text: clip(line, LIMITS.textChars) });
   }
   return { source: source as AlertSource, findings: out };
 }

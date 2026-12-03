@@ -110,6 +110,13 @@ describe("composeAlertEmail", () => {
     expect(subject).toBe("Concert Archive: Daily check: 2 new, 1 cleared");
   });
 
+  it("never sends a line break in a subject, whatever the caller passed", async () => {
+    const { env, mail } = makeEnv();
+    await report(env, "syndication", [{ key: "k", text: "first\r\nBcc: x@y.z" }], T0);
+    expect(mail.sent[0].subject).not.toMatch(/[\r\n]/);
+    expect(mail.sent[0].subject).toContain("first Bcc: x@y.z");
+  });
+
   it("keeps the subject to a sane length", () => {
     const { subject } = composeAlertEmail("syndication", [{ key: "k", text: "x".repeat(400) }], []);
     expect(subject.length).toBeLessThanOrEqual(150);
@@ -212,6 +219,15 @@ describe("parseReport", () => {
     expect(parseReport(body)).toHaveProperty("error");
   });
 
+  it("folds line breaks in a text to spaces", () => {
+    const r = parseReport({ source: "syndication", findings: [{ key: "k", text: "a\r\nBcc: x@y.z\n\nCLEARED" }] });
+    expect("findings" in r && r.findings[0].text).toBe("a Bcc: x@y.z CLEARED");
+  });
+
+  it("refuses a text that is only whitespace", () => {
+    expect(parseReport({ source: "syndication", findings: [{ key: "k", text: " \r\n " }] })).toHaveProperty("error");
+  });
+
   it("trims an over-long text rather than refusing it", () => {
     const r = parseReport({ source: "syndication", findings: [{ key: "k", text: "x".repeat(900) }] });
     expect("findings" in r && r.findings[0].text.length).toBe(500);
@@ -276,7 +292,13 @@ describe("POST /alert", () => {
 
   it("400 for malformed JSON or a bad report", async () => {
     expect((await handleAlertPost(post("{not json"), ctx.env)).status).toBe(400);
-    expect((await handleAlertPost(post({ source: "evil", findings: [] }), ctx.env)).status).toBe(400);
+  });
+
+  it.each(["evil", "watchdog"])("400 for source %s, even with the right key", async (source) => {
+    const res = await handleAlertPost(post({ source, findings: [failing] }), ctx.env);
+    expect(res.status).toBe(400);
+    expect(ctx.mail.sent).toHaveLength(0);
+    expect(ctx.kv.put).not.toHaveBeenCalled();
   });
 
   it("413 for an oversize body", async () => {

@@ -14,6 +14,11 @@ const FROM: EmailAddress = { name: "Concert Archive", email: OWNER_ADDRESS };
 
 export const DASHBOARD_URL = "https://concerts.morperhaus.org/dashboard";
 
+/** Collapse every run of whitespace, line breaks included, to one space. */
+export function oneLine(s: string): string {
+  return s.replace(/\s+/g, " ").trim();
+}
+
 export interface MailEnv {
   OWNER_EMAIL?: SendEmail;
 }
@@ -22,7 +27,10 @@ export interface MailEnv {
  * Send a plain-text email to the owner. Never throws: returns false, and logs, when the binding is
  * missing or the send fails, so a caller can decide whether to retry later.
  */
-export async function sendOwnerEmail(env: MailEnv, subject: string, text: string): Promise<boolean> {
+export async function sendOwnerEmail(env: MailEnv, rawSubject: string, text: string): Promise<boolean> {
+  // A subject is one header line. Finding text reaches it from POST /alert, so a CR or LF in that
+  // text must not become a line break (a second header, or a broken one): fold all whitespace.
+  const subject = oneLine(rawSubject);
   if (!env.OWNER_EMAIL) {
     console.warn(`owner email not configured; not sent: ${subject}`);
     return false;
