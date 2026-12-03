@@ -7,7 +7,7 @@
 **Dependencies:**
 - Workers Paid plan (#692, live since 2026-11-26)
 - Email Routing on `morperhaus.org` (already live)
-- The GA quota fix (`fix/dashboard-ga-quota`). GA failed on 6 of the 21 days to 2026-12-03.
+- The GA quota fix (#748). GA failed on 6 of the 21 days to 2026-12-03.
 - A working `GH_TOKEN` on `dashboard-refresh`. It has answered 401 since at least 2026-11-13.
 
 ---
