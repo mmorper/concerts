@@ -43,7 +43,7 @@ npx wrangler secret put REFRESH_KEY
 npx wrangler secret put GA_SA_KEY_JSON
 npx wrangler secret put GA_IMPERSONATE_SUBJECT
 
-# 3. Deploy (cron runs 06:00 UTC; or trigger manually with the key).
+# 3. Deploy (cron runs 06:00 UTC daily, plus the weekly owner report Mondays 16:00 UTC; or trigger manually with the key).
 npx wrangler deploy
 curl "https://concerts-dashboard-refresh.<subdomain>.workers.dev/?key=<REFRESH_KEY>"
 ```

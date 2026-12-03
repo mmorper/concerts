@@ -1,7 +1,85 @@
 {
-  "generatedAt": "2026-11-23T19:58:10.235Z",
-  "dataHash": "8f9bbcf1",
+  "generatedAt": "2026-12-02T06:07:31.267Z",
+  "dataHash": "04579f5a",
   "posts": [
+    {
+      "id": "venue-ghost-olympic-velodrome",
+      "slug": "olympic-velodrome-1-show-before-it-was-demolished",
+      "category": "deep-cut",
+      "temporality": "evergreen",
+      "headline": "Olympic Velodrome: 1 Show Before It Was Demolished",
+      "prose": "The Olympic Velodrome in Carson only shows up once in my whole concert history, and it's Peter Gabriel, September 18, 1993, start to finish. One show, one artist, one night — that's the entire record of the place as far as I was there. The building lasted less than a decade after that, demolished to make way for what became the Home Depot Center, so my single visit turned out to be close to the whole lifespan I got to witness. The last song I heard in that room was \"Biko,\" and it's strange to think that's also the last song anyone heard from me in a building that doesn't exist anymore. I didn't go looking for a velodrome's closing night. I just went to see Peter Gabriel.",
+      "image": {
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/xwtsqv1386887602.jpg",
+        "alt": "Peter Gabriel",
+        "source": "artist",
+        "ref": "peter-gabriel"
+      },
+      "audio": {
+        "trackName": "In Your Eyes",
+        "artistName": "Peter Gabriel",
+        "albumName": "So",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/ec/8c/19ec8cce-0f01-0d4f-afd4-4340859ff3ad/mzaf_8332966889452856893.plus.aac.p.m4a",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/29/d7/7d/29d77d60-24b8-f45b-936f-d8cf3ce52d8d/884108003503.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/in-your-eyes/986800858?i=986800927&uo=4",
+        "source": "itunes"
+      },
+      "artists": [
+        "peter-gabriel"
+      ],
+      "venues": [
+        "olympic-velodrome"
+      ],
+      "years": [
+        1993
+      ],
+      "tags": [
+        "#venue-ghost",
+        "#demolished",
+        "#last-song"
+      ],
+      "deepLinks": [
+        {
+          "label": "Peter Gabriel",
+          "url": "/?scene=artists&artist=peter-gabriel",
+          "type": "artist"
+        },
+        {
+          "label": "Olympic Velodrome",
+          "url": "/?scene=venues&venue=olympic-velodrome",
+          "type": "venue"
+        },
+        {
+          "label": "September 18, 1993",
+          "url": "/?scene=artists&artist=peter-gabriel&show=1993-09-18",
+          "type": "setlist"
+        },
+        {
+          "label": "1993",
+          "url": "/?scene=timeline&year=1993",
+          "type": "timeline"
+        }
+      ],
+      "relatedSlugs": [
+        "peter-gabriel-11-more-1993-festival-bill",
+        "25-shows-in-a-row-on-the-west-coast-1989-1999"
+      ],
+      "score": 22,
+      "detector": "venue-ghost",
+      "publishedAt": "2026-12-02T06:07:31.267Z",
+      "factsAsOf": "2026-12-02T06:07:31.269Z",
+      "social": {
+        "hook": "Biko was the closing song of the night, and also of a building.",
+        "caption": "I saw Peter Gabriel at the Olympic Velodrome in Carson in 1993. It was demolished within the decade, replaced by what became the Home Depot Center.",
+        "beats": [
+          "The Olympic Velodrome appears exactly once in my concert history: September 18, 1993.",
+          "Peter Gabriel, start to finish, the only show I ever saw in that building.",
+          "The venue was gone within a decade, torn down for what became the Home Depot Center.",
+          "Biko closed the set that night, the last music I associate with a room that no longer stands."
+        ],
+        "authoredAt": "2026-12-02T06:07:31.270Z"
+      }
+    },
     {
       "id": "longevity-depeche-mode",
       "slug": "depeche-mode-38-years-of-shows-2",
@@ -105,7 +183,7 @@
       "headline": "Peter Gabriel + 11 More: 1993 Festival Bill",
       "prose": "Twelve acts on one bill at the Olympic Velodrome in Carson tells you something about how festivals were built in 1993: not around genre, but around Peter Gabriel's own curiosity. Sinéad O'Connor and Crowded House sat on the same lineup as the Terem Quartet and the Drummers of Burundi, with James, P.M. Dawn, Ziggy Marley, and Sheila Chandra filling out a bill that looked more like a world-music record collection than a radio format. I remember the sheer logistics of it, eleven openers deep before Gabriel even took the stage. That kind of bill doesn't really get built anymore, and I was there for the one night it was.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/2ed7ee8fde056cba5788efcab21fef2e/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/xwtsqv1386887602.jpg",
         "alt": "Peter Gabriel",
         "source": "artist",
         "ref": "peter-gabriel"
@@ -1151,7 +1229,7 @@
       "headline": "July 31: 40 Years Since The Art of Noise",
       "prose": "I drove down to the Pacific Amphitheatre in Costa Mesa on July 31, 1986, genuinely unsure what a live Art of Noise show would even look like — they were a studio project, built from samples and synthesizers, and the stage setup felt more like a science experiment than a concert. It's been 40 years since that night, and I still remember the disorientation of watching music that seemed to exist only on record suddenly fill an outdoor amphitheatre with actual air and heat and crowd noise. They had already released *(Who's Afraid of) The Art of Noise?* by then, and hearing those fractured rhythms in the open California summer felt genuinely strange in the best way. Some shows you attend; that one attended me.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/3828cec2328056a62275ab2dc633aa80/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/art-of-noise-50dfd27c82328.jpg",
         "alt": "Art of Noise",
         "source": "artist",
         "ref": "the-art-of-noise"
@@ -1228,7 +1306,7 @@
       "headline": "Pacific Amphitheatre: 17 Shows Over 5 Decades",
       "prose": "I keep coming back to Pacific Amphitheatre, seventeen times now, and the span still gets me: Tears For Fears on July 10, 1985, and Nile Rodgers on July 31, 2026. That's five decades under the same Costa Mesa sky, from the *Songs from the Big Chair* era straight through to a stage I still can't quite believe I was standing in front of in July 2026. In between, Run-DMC, UB40, the Art of Noise, the Beach Boys — fifteen artists total, and somehow this one amphitheater kept pulling me back for all of them. I don't have a tidy reason why. I just know I never once regretted the drive.",
       "image": {
-        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLfbaf36zqKJxCbdnaepVhFLzV3UhY3ItX4fIxZatwbM0JhkJBm8T4aIj3mSQJtBL7HGvokVfL2byR_Smf0rPFA2x9PBUxaiV39oHRzNcralUzw9UybEIPFptmWkgAAWy3keok7r5w=s4800-h1200",
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLc5VrrwsIPzvYcHN6RrJpAv-OarPG5rDDODEwx30ArYqLdm2f7Gl6s_N9j1-hcLYNHZicMLkFu61n_WUf77Dz-ndOcKJOYt4cD4bkevtb01LI1LAXi3LHf2pqxHlu-fFSUNvEd7hg=s4800-h1200",
         "alt": "Pacific Amphitheatre",
         "source": "venue",
         "ref": "pacific-amphitheatre"
@@ -1341,7 +1419,7 @@
       "headline": "July 16: 40 Years Since Beach Boys",
       "prose": "I was at the Pacific Amphitheatre in Costa Mesa on July 16, 1986 — 40 years ago today — and I still remember the way the summer air felt when the opening notes hit. The Beach Boys had been together 25 years by then, and somehow they made those harmonies sound like they were being invented right there in front of me. It was the 15th show in my archive, a little over two years after the first. Forty years later, that night still feels like part of the foundation.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/d728129020af9a9f9b2f1127d3cfd751/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/rvqysx1385325837.jpg",
         "alt": "The Beach Boys",
         "source": "artist",
         "ref": "beach-boys"
@@ -1410,7 +1488,7 @@
       "headline": "House of Blues Anaheim: 6 Shows Over 3 Decades",
       "prose": "I still think about walking into House of Blues Anaheim for the first time in August 2003 to see Joe Jackson — an artist who'd been making records since before I probably knew what a record was. Six shows across three decades under that name, from that night with Joe Jackson all the way to Social Distortion in December 2022, with Streetlight Manifesto, Future Islands, and Royal Blood filling the years in between. Five artists who share almost nothing sonically, which tells me the venue was doing something right. Somehow a club in Anaheim became a quiet constant in my concert life, and I never quite planned it that way.",
       "image": {
-        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLekEe6E_ufUiKY7CL7dqSsw6pOdjE5DPSLC1mV0ENW44-1449M0Lu0idpGrYFvXCvSX05uW4xRSiogt929ddvscbHMey0Op9eSfNgPD8lOo2-UCWaAKVc620awqR6qidOYOpxkRZg=s4800-h1200",
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLduAG0vllXBdHMUvxONAtLbPRpnL0qeL-LalxDVAtl3hHJTbvSElVys3MrZWHbMalxsHISojE8ab2Fz-OVYGoI6by2P_nJU5vcIX_7IMm1dTSgTk8ZkoRSs-No8GE1IWDO7dgDIcw=s4800-h1200",
         "alt": "House of Blues Anaheim",
         "source": "venue",
         "ref": "house-of-blues-anaheim"
@@ -1499,7 +1577,7 @@
       "headline": "June 21: 35 Years Since Jimmy Buffett",
       "prose": "I was at Irvine Meadows on June 21, 1991 — 35 years ago today — and I remember the sun going down over the amphitheater in a way that felt almost staged, like the sky was in on the joke. Jimmy Buffett had been playing that Southern California crowd like a warm ocean current, and somewhere between opening with \"Changes in Latitudes, Changes in Attitudes\" and closing with \"Margaritaville,\" the whole place stopped being a concert and started being a backyard party full of strangers. I didn't own a single piece of Parrothead gear, but I understood it completely by the end of the night. Some shows teach you why a fanbase exists — this was one of them.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/76b68c142f93163991baee5bf51815ef/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/tspqvv1366946673.jpg",
         "alt": "Jimmy Buffett",
         "source": "artist",
         "ref": "jimmy-buffett"
@@ -1575,7 +1653,7 @@
       "headline": "No Doubt: Caught Once, Never Again",
       "prose": "Here's something that stopped me cold in my own archive: I saw No Doubt at Disneyland in March 1988 — just two years after they formed — on a bill with The Nylons in Anaheim, before virtually anyone outside Southern California knew their name. That's the only No Doubt entry in my entire archive, which means I caught them exactly once, at what had to be one of their earliest public performances, and never crossed paths with them again through *Tragic Kingdom*, *Rock Steady*, or any of the singles years. The fact that my sole sighting happened at a theme park in 1988 is the kind of detail I couldn't have invented.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/48ec84474b37a0677d7375f7bf10d78a/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/vxvvtr1348513703.jpg",
         "alt": "No Doubt",
         "source": "artist",
         "ref": "no-doubt"
@@ -1645,7 +1723,7 @@
       "headline": "Run DMC: Caught Once, Never Again",
       "prose": "I caught Run DMC exactly once in my entire concert history — June 20, 1987 at Pacific Amphitheatre with the Beastie Boys opening. This was right in their Raising Hell era, when both acts were ascending rapidly, and somehow I never managed to see either of them again despite decades of concertgoing. Looking back, that single show captured lightning in a bottle: two pioneering hip-hop acts sharing a stage just as the genre was breaking into the mainstream. I can't believe I never got another Run DMC sighting after that night.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/0a27ad88911f5e66b47a40d983303b03/500x500-000000-80-0-0.jpg",
+        "url": "https://www.theaudiodb.com/images/media/artist/thumb/r3ocic1789581189.jpg",
         "alt": "Run-D.M.C.",
         "source": "artist",
         "ref": "run-dmc"
@@ -1865,7 +1943,7 @@
       "headline": "April 12: 40 Years Since The Alarm",
       "prose": "I remember standing in that UCLA crowd 40 years ago today, watching The Alarm tear through their set with an intensity that felt almost desperate. Mike Peters had this way of leaning into the microphone like he was trying to pull every person in the venue into whatever urgent message he was delivering, and I was completely susceptible to that kind of raw conviction. Strength was their newest record, and you could feel the band's belief that rock music could still change the world—a notion that seemed both naive and absolutely necessary in 1986. Forty years later, I still get that same surge of adrenaline when \"68 Guns\" comes on shuffle.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/6999c912b02ffbace7bd5377a3be8eda/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/wswstt1388681264.jpg",
         "alt": "The Alarm",
         "source": "artist",
         "ref": "the-alarm"
@@ -2274,7 +2352,7 @@
       "headline": "Tears For Fears: 17 Years Between Shows",
       "prose": "I remember walking out of the Universal Amphitheater in 2005 after Tears For Fears, thinking it might be the last time I'd see Roland Orzabal and Curt Smith together on stage. Seventeen years later, I found myself at the Kia Forum in Inglewood, watching them perform like no time had passed at all. The gap between those shows spans nearly two decades of my life — jobs, moves, relationships — but hearing \"Mad World\" again felt like stepping back into that younger version of myself. Four shows total across all these years, and somehow each one marked a different chapter of growing up with their music.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/4c802732227999ca78fdb5c8d76eae50/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/yusuxr1341941676.jpg",
         "alt": "Tears for Fears",
         "source": "artist",
         "ref": "tears-for-fears"
@@ -2431,7 +2509,7 @@
       "headline": "Echo and the Bunnymen: 26 Years Between Headline Shows",
       "prose": "I caught Echo and the Bunnymen at Irvine Meadows in 1984, when their post-punk atmospherics still felt urgent and new. I saw them again 19 years later as one of The Cure's openers in 2003, but it took 26 years to see them headline again, at a club in D.C. called The Black Cat in 2010. By then, Ian McCulloch's voice had weathered but the songs from *Porcupine* and those early albums still carried that same moody weight. Sometimes the longest waits between shows make you appreciate how certain bands become part of your internal soundtrack, whether you're actively listening or not.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/fb36f786b4d37dccf0b4a6bed971a645/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/22zdag1638977527.jpg",
         "alt": "Echo & The Bunnymen",
         "source": "artist",
         "ref": "echo-and-the-bunnymen"
@@ -2510,7 +2588,7 @@
       "headline": "Bruce Springsteen: Caught Once, Never Again",
       "prose": "I saw Bruce Springsteen exactly once in my entire concert-going life — September 29, 1985 at the Los Angeles Memorial Coliseum during the Born in the U.S.A. tour. Despite more than 160 shows over the next four decades, The Boss never crossed my path again, making him one of the most glaring single-sighting artists in my archive. It's almost impossible to believe that someone who built a career on marathon three-hour shows and relentless touring somehow became my ultimate one-and-done experience. Sometimes the biggest names leave the smallest footprints.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/7003fc8e2a26471a8bf000b10eff8698/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/pj57t31658769167.jpg",
         "alt": "Bruce Springsteen",
         "source": "artist",
         "ref": "bruce-springsteen"
@@ -3520,7 +3598,7 @@
       "headline": "Billy Idol: Caught Once, Never Again",
       "prose": "I saw Billy Idol exactly once in four decades of concertgoing — August 13, 1984 at Irvine Meadows — and somehow never crossed paths with him again. This strikes me as nearly impossible given how ubiquitous he became after *Rebel Yell*, yet my archive shows a complete Billy Idol drought from 1985 to present. Maybe I was unconsciously avoiding the crowds, or maybe our touring schedules just never aligned, but it's wild that a single summer night in Orange County represents my entire Billy Idol experience.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/dd4a56da5e3a5e74812ffded839ab883/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/qprtqv1342815862.jpg",
         "alt": "Billy Idol",
         "source": "artist",
         "ref": "billy-idol"
@@ -3684,7 +3762,7 @@
       "headline": "Duran Duran: 16 Years Between Shows",
       "prose": "I remember standing at Irvine Meadows in 1987 watching Duran Duran, not knowing it would be 16 years before I'd see them again. Their 2003 festival set in San Bernardino felt like stepping into a time machine — Simon Le Bon's voice cutting through 16 years of silence, bringing back memories of new wave summers and MTV afternoons. Four shows total across my concert history, but that first gap speaks volumes about how life can drift you away from the bands that once defined your weekends. Sometimes the longest waits make for the sweetest reunions.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/86f76b67c1ac24310182281b4f1a419b/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/73oxf41638977308.jpg",
         "alt": "Duran Duran",
         "source": "artist",
         "ref": "duran-duran"
@@ -3764,7 +3842,7 @@
       "headline": "Stryper: Caught Once, Never Again",
       "prose": "I saw Stryper exactly once in my entire concert-going life — May 17, 1985 at Knots Berry Farm in Buena Park. This was just two years after they formed, two days after \"Soldiers Under Command\" came out, and before \"To Hell with the Devil.\" Something about that single sighting feels perfectly calibrated: I caught them at exactly the right moment, then never felt compelled to return. Maybe once was enough to appreciate the novelty of headbanging to hymns in an amusement park.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/da9c0f20bd53627770b067a739b70e02/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/8nyeap1666438385.jpg",
         "alt": "Stryper",
         "source": "artist",
         "ref": "stryper"
@@ -3937,7 +4015,7 @@
       "headline": "The Smithereens: 21 Years Between Shows",
       "prose": "I saw The Smithereens at The Celebrity Theatre in Anaheim in 1992, then didn't catch them again until 21 years later at The Hamilton Live in Washington. That gap ran from June 1992 to June 2013 — I was a different person entirely by the time I heard those power-pop hooks again. It's strange how some bands just vanish from your radar, even when they keep making music. Sometimes the longest breaks make the reunion feel like discovering an old friend's phone number in a jacket pocket.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/4eb56de04a29d74833768127eb8ad724/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/qswpwx1377465655.jpg",
         "alt": "The Smithereens",
         "source": "artist",
         "ref": "the-smithereens"
@@ -4018,7 +4096,7 @@
       "headline": "Wham!: Caught Once, Never Again",
       "prose": "I saw Wham! exactly once in my entire concert-going history — August 30, 1985 at Hollywood Park Racetrack in Inglewood — and somehow never crossed paths with them again despite decades of shows. This was right in their \"Make It Big\" era, with Chaka Khan and Katrina and the Waves opening, yet they became the ultimate one-and-done in my archive. Looking back, it's wild that a duo this massive during the mid-80s pop explosion left such a singular footprint in my concert memory.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/bce24f7465694d29781e0d99f1918d79/500x500-000000-80-0-0.jpg",
+        "url": "https://www.theaudiodb.com/images/media/artist/thumb/7j2ft41789638669.jpg",
         "alt": "Wham!",
         "source": "artist",
         "ref": "wham"
@@ -4362,7 +4440,7 @@
       "headline": "Maxi Priest + 6 More: 1991 Festival Bill",
       "prose": "This was reggae's moment in American mainstream consciousness, and I caught a perfect snapshot of it at Pacific Amphitheatre in June 1991. Bonafide was Maxi Priest's latest album, and he headlined a seven-artist bill that included Dennis Brown and Andrew Tosh — Peter Tosh's son, carrying forward his father's legacy. I remember the crowd being surprisingly diverse for Orange County, drawn by reggae's growing radio presence around that time. What struck me most was how the music unified this massive outdoor crowd, from the opening act through Priest's closing set under the California stars.",
       "image": {
-        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLfbaf36zqKJxCbdnaepVhFLzV3UhY3ItX4fIxZatwbM0JhkJBm8T4aIj3mSQJtBL7HGvokVfL2byR_Smf0rPFA2x9PBUxaiV39oHRzNcralUzw9UybEIPFptmWkgAAWy3keok7r5w=s4800-h1200",
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLc5VrrwsIPzvYcHN6RrJpAv-OarPG5rDDODEwx30ArYqLdm2f7Gl6s_N9j1-hcLYNHZicMLkFu61n_WUf77Dz-ndOcKJOYt4cD4bkevtb01LI1LAXi3LHf2pqxHlu-fFSUNvEd7hg=s4800-h1200",
         "alt": "Pacific Amphitheatre",
         "source": "venue",
         "ref": "pacific-amphitheatre"
@@ -4546,7 +4624,7 @@
       "headline": "Oingo Boingo + 5 More: 1987 Festival Bill",
       "prose": "This was the era when alternative rock was still finding its footing alongside new wave's final flourishes — and somehow I caught all of it on one stage in Tijuana. Six acts that would define different corners of the late-80s landscape: Oingo Boingo four months out from BOI-NGO, The Bangles, Squeeze's sophisticated pop craft, and Australia's Hoodoo Gurus bringing their garage rock energy just five years after forming. I remember the surreal border-crossing pilgrimage to Caliente Racetrack, where Chris Isaak's crooning and The Fixx's synth-rock completed this unlikely but perfect snapshot of 1987's musical diversity.",
       "image": {
-        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdlrNSZlCSB58z_OP7wQxULowO0N9sU1huEXkcr5xA3OEd7V1Q7mFnBcqqQUXe5an0n3TTQrrg3l8t3DC4Jp0_Qh6fDPH39Vfi_g2qE9D3SFIwtCkNI8MlRVmaWP0t9xSanYoJw=s4800-h1200",
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLefDSqhWJABSy2cD9FoSc7BOjW0sX649zBK5EW42Tq-mzHmIAe4cETk2tWalBoHd-VlyYjVGtIK5T_SAgnmynZ1KxnQ_jy5-V6snaUlMLU_xbCiETKBi_zbUgnaIWpvfQfeYLXW=s4800-h1200",
         "alt": "Caliente Racetrack",
         "source": "venue",
         "ref": "caliente-racetrack"
@@ -4637,7 +4715,7 @@
       "headline": "50 Shows in a Row in the D.C. Area, 2009–2018",
       "prose": "For my first 25 years of shows, California was nearly the whole map: 71 of the first 76, starting with Adam Ant at Irvine Meadows in 1984. Then, from Rob Thomas at EagleBank Arena in November 2009 to Beck at The Anthem in April 2018, I saw 50 shows in a row in D.C., Maryland and Virginia, 11 of them at the 9:30 Club. Between Brian Setzer at Doheny in May 2009 and The Human League at Huntington State Beach in May 2018, I didn't see a single show in California. After that, 50 of the next 55 shows were back in California. Echo and the Bunnymen were one of the bands I saw on both coasts, Irvine Meadows in 1984 and The Black Cat in 2010 — the same band, a whole country apart.",
       "image": {
-        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLeeCb0gvi80qBey-hHe4SqnNWdyxQNSmT-ByNylgBIOoQg7vK37jam10h_fCD5yYmUVQzYNAwMwqcQAHUvPG6ibirB_cBkFRTrxn0l_-j5l21YDUMEdrE_M1LCEBQmFQqjJ4dpJ=s4800-h1200",
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLc8EtcejxqQhZghPG3gOsuFfhznAYyzon248zeyUsC_LG5P6pGU_-F18f9VnPBn5UbNWod7SCD13eEeZLWhZz1v8LDM_G3CKDGhwJBAPHiizS9Hqn_vQ8iiFkcVGxYxJpGvEq6M=s4800-h1200",
         "alt": "EagleBank Arena",
         "source": "venue",
         "ref": "eaglebank-arena"
@@ -4833,7 +4911,7 @@
       "headline": "Squeeze: From Opener to Headliner",
       "prose": "Few bands embodied the scrappy spirit of new wave quite like Squeeze, and my concert history happened to catch them on both sides of the bill: twice as an opener, once as the headliner. I first saw them opening for Oingo Boingo at a racetrack in Tijuana in 1987, when their clever wordplay and pub rock energy felt perfectly suited to warming up a crowd. Twenty-five years later, I watched them headline Rams Head Live in Baltimore, now seasoned veterans commanding the stage with the same wit but deeper confidence. It's rare to see one band from both sides of the bill in your own concert diary — a support slot in 1987, top billing in 2012.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/c9759ca151843776ba2b0d3924679d97/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/stywtv1376542198.jpg",
         "alt": "Squeeze",
         "source": "artist",
         "ref": "squeeze"
@@ -4908,7 +4986,7 @@
       "headline": "Tears For Fears: 37 Years of Shows",
       "prose": "I remember discovering Tears For Fears at Pacific Amphitheatre in 1985, when \"Songs from the Big Chair\" was still fresh and Roland Orzabal's voice felt like it could crack open the world. Four shows across 37 years might not seem like much, but each one marked a different chapter of my life — from that first encounter in Costa Mesa to their triumphant return at the Kia Forum in 2022. What strikes me most is how their pop-rock has aged: the synthesizers that once felt futuristic now carry the weight of memory, and those soaring choruses hit differently when you've lived through four decades of hearing them. Some artists you grow out of; others grow with you.",
       "image": {
-        "url": "https://cdn-images.dzcdn.net/images/artist/4c802732227999ca78fdb5c8d76eae50/500x500-000000-80-0-0.jpg",
+        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/yusuxr1341941676.jpg",
         "alt": "Tears for Fears",
         "source": "artist",
         "ref": "tears-for-fears"
@@ -5184,7 +5262,7 @@
       "headline": "Kia Forum: 5 Shows Over 3 Decades",
       "prose": "I remember walking into the Forum for the first time in March 1990 to see Erasure, that massive bowl of a venue feeling both intimate and overwhelming. Five shows across 33 years have brought me back to Inglewood — from Bell Biv DeVoe's New Jack Swing energy to Elton John's piano grandeur to Tears for Fears' nostalgic pull. My most recent visit was Depeche Mode in 2023, and I realized I've been loyal to this place longer than some of my friendships. There's something about the Forum's acoustics that makes every synthesizer sound like it's coming from the future.",
       "image": {
-        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcatBr3jIS7k5lhQIxHVV5gPUemTDxlStXScv5w19gRkD_lnAuQJf29ASIvGz6ZfVzMk6ZuRQDUR82jMsHtTioHanU_QW3OkFRzQh7dUaBq6fRAzWRJY1SrYT4M9kUagD-v31qA1A=s4800-h1200",
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLd7_iAmsXCv0j3iKvnyLDi-wYg8KRoSCG4DOxzA6Y4ugWtJYFSl2ImgUJXvC_iM2aqxBSBY2a38DJ0aJYtiKOvNDZptg6y0Y8KwNsDkpCxZ9z9ZeEMo5wtyFDZvzRcZu2z-sMi8Hw=s4800-h1200",
         "alt": "Kia Forum",
         "source": "venue",
         "ref": "kia-forum"
@@ -5266,10 +5344,10 @@
     }
   ],
   "metadata": {
-    "totalPosts": 59,
-    "totalGenerated": 106,
-    "averageScore": 37.6,
-    "lastPipelineRun": "2026-11-23T19:58:10.235Z",
+    "totalPosts": 60,
+    "totalGenerated": 107,
+    "averageScore": 37.4,
+    "lastPipelineRun": "2026-12-02T06:07:31.267Z",
     "concertsAnalyzed": 184,
     "feedUrl": "/liner-notes.xml"
   }

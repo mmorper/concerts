@@ -17,6 +17,11 @@ import * as dotenv from 'dotenv'
  *   npm run enrich:discography -- --artist the-go-go-s --force
  *                                                     # Re-fetch ONE artist
  *
+ * A re-fetch never replaces a cached record that has albums with an empty one,
+ * or with a DIFFERENT artist that a name search turned up — not even under
+ * --force (see keepCachedReason). To move an artist to a new MBID on purpose,
+ * pin it in MBID_CORRECTIONS; a pinned MBID always replaces the record.
+ *
  * Output: public/data/discography.json
  */
 
@@ -139,6 +144,25 @@ const MBID_CORRECTIONS: Record<string, { mbid: string; note: string }> = {
     note: 'leading "The" drops similarity to 67% against the correct record, "Polecats"',
   },
 
+  // The 2-Tone band is filed under "The Beat", its UK name. "The English Beat"
+  // scores 74% against "The English Concert", a baroque ensemble — below the
+  // 0.8 bar, so it resolved to nothing. Its first 90-day re-fetch (2026-11-30)
+  // then replaced a 34-album record with an empty one and broke the
+  // second-hop test in song-albums-covers.test.ts.
+  'the-english-beat': {
+    mbid: '9727e632-c228-47f8-a7ae-398df94f00c7',
+    note: 'filed under the UK name "The Beat"; search scores "The English Concert" at 74%',
+  },
+
+  // The synthpop duo is filed under its UK name, "Yazoo". Once the display name
+  // became "Yaz", search found an unrelated act of exactly that name (Big Deal,
+  // Overgrown) and its 9 releases replaced the duo's 29 on the 2026-12-01
+  // refresh — a wrong artist with a healthy catalogue, so no count check fired.
+  'yaz': {
+    mbid: '42922db2-2e80-44b8-9cdf-0b3a6634c124',
+    note: 'filed under the UK name "Yazoo"; "Yaz" matches an unrelated act',
+  },
+
   // 🔴 This one was resolved to the WRONG ARTIST and cached, rather than left
   // empty. `artists-metadata.json` carries the display name "smcke" for this
   // act, which is itself upstream corruption — the archive's booking is Smoke
@@ -222,6 +246,35 @@ export function applyReleaseDateCorrections(
 /**
  * Enrich artist discographies from MusicBrainz
  */
+/**
+ * Should a re-fetch leave the cached record alone? Returns why, or null to let
+ * the new result replace it.
+ *
+ * The rule behind all three cases: a record that was checked when it was made
+ * is worth more than a fuzzy search's latest answer. Each one cost real data:
+ * - search MISSED: The English Beat lost 34 albums (2026-11-30).
+ * - search returned a DIFFERENT artist: Yaz's 29 albums were replaced by an
+ *   unrelated act's 9 (2026-12-01). Exempt when the MBID is pinned in
+ *   MBID_CORRECTIONS, which is how a deliberate change is made.
+ * - same artist, NO ALBUMS: getDiscography() returns [] on a network failure.
+ */
+export function keepCachedReason(
+  existing: { mbid: string | null; albums?: unknown[] } | undefined,
+  next: { mbid: string | null; pinned: boolean; albumCount?: number }
+): string | null {
+  const held = existing?.albums?.length ?? 0
+  if (!held) return null
+  if (!next.mbid) return `re-fetch found no artist; keeping ${held} cached albums`
+  if (!next.pinned && existing!.mbid && next.mbid !== existing!.mbid) {
+    return `search returned a different artist (${next.mbid}) than the cached record (${existing!.mbid}); ` +
+      `keeping ${held} cached albums. If the new one is right, pin it in MBID_CORRECTIONS`
+  }
+  if (next.albumCount === 0 && next.mbid === existing!.mbid) {
+    return `re-fetch returned no albums for the same artist; keeping ${held} cached albums`
+  }
+  return null
+}
+
 async function enrichDiscography(
   options: { dryRun?: boolean; force?: boolean; artist?: string } = {}
 ) {
@@ -325,6 +378,15 @@ async function enrichDiscography(
       }
       const mbid = correction?.mbid ?? (await mbClient.searchArtist(artist.name))
 
+      const keepBeforeFetch = keepCachedReason(existingData, { mbid, pinned: !!correction })
+      if (keepBeforeFetch) {
+        console.warn(`  ⚠️  ${keepBeforeFetch}`)
+        existingData!.cachedAt = new Date().toISOString()
+        failed++
+        console.log()
+        continue
+      }
+
       if (!mbid) {
         console.log(`  ⚠️  Not found in MusicBrainz`)
 
@@ -353,6 +415,15 @@ async function enrichDiscography(
       // Count albums with cover art
       const withCovers = albums.filter(a => a.coverAvailable).length
       console.log(`  ✅ ${withCovers}/${albums.length} albums have cover art`)
+
+      const keepAfterFetch = keepCachedReason(existingData, { mbid, pinned: !!correction, albumCount: albums.length })
+      if (keepAfterFetch) {
+        console.warn(`  ⚠️  ${keepAfterFetch}`)
+        existingData!.cachedAt = new Date().toISOString()
+        failed++
+        console.log()
+        continue
+      }
 
       // Store discography entry
       discography[normalized] = {

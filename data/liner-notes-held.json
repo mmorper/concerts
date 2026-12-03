@@ -28,6 +28,41 @@
       "detector": "venue-ghost",
       "reason": "fact-checker: \"Between those two sat Siouxsie and the Banshees and the Brian Setzer Orchestra, just two other artists filling out five visits to the same room.\" (contradicted) — Universal Amphitheater's full show list includes Tears For Fears on 1993-11-04, which falls between the 1989 Howard Jones show and the 2005 Tears For Fears show — so three shows, not two artists, filled the middle.",
       "heldAt": "2026-11-23"
+    },
+    {
+      "id": "album-context-own-burning-spear-1991-09-08",
+      "headline": "Burning Spear — Days After Jah Kingdom Dropped",
+      "detector": "album-context",
+      "reason": "fact-checker: \"most of the time you got a career-spanning set built around whatever had charted years earlier\" (external) — Chart and sales claims are banned outright regardless of truth; fact sheet contains no chart data.",
+      "heldAt": "2026-11-30"
+    },
+    {
+      "id": "drought-comeback-duran-duran",
+      "headline": "Duran Duran: 16 Years Between Shows",
+      "detector": "drought-comeback",
+      "reason": "claim check: \"That's nearly 16 years and 2 months apart, with nothing in between.\" (contradicted) — 1987-07-27 to 2003-09-20 is 16 years and 1 month 24 days, not 2 months.",
+      "heldAt": "2026-11-30"
+    },
+    {
+      "id": "rare-sighting-billy-idol",
+      "headline": "Billy Idol: Caught Once, Never Again",
+      "detector": "rare-sighting",
+      "reason": "voice-check: {\"severity\":\"error\",\"rule\":\"banned-phrase\",\"detail\":\"the hindsight device (\\\"I had no idea I was starting something\\\") — say what happened instead\"}",
+      "heldAt": "2026-11-30"
+    },
+    {
+      "id": "venue-ghost-hollywood-park-racetrack",
+      "headline": "Hollywood Park Racetrack: 1 Show Before It Was Demolished",
+      "detector": "venue-ghost",
+      "reason": "claim check: \"The racetrack ran almost 28 years and 3 months after that show before it was demolished for the SoFi Stadium development in December 2013\" (contradicted) — Show was 1985-08-30; demolition was 2013-12-22, which is 28 years, 3 months, and 22 days later — slightly more than 28 years and 3 months, not 'almost' that span.",
+      "heldAt": "2026-11-30"
+    },
+    {
+      "id": "venue-loyalty-irvine-meadows",
+      "headline": "Irvine Meadows: 16 Shows Over 3 Decades",
+      "detector": "venue-loyalty",
+      "reason": "claim check: \"I went to Irvine Meadows 16 times, starting with Adam Ant in April 1984 and ending with Peter Gabriel in June 2003 — almost 19 years and 2 months of walking into that same amphitheater in Irvine, California.\" (contradicted) — First show 1984-04-27, last show 2003-06-08: that span is 19 years, 1 month, and 12 days, not 'almost 19 years and 2 months.'",
+      "heldAt": "2026-11-30"
     }
   ]
 }

@@ -5,7 +5,7 @@
     <link>https://concerts.morperhaus.org/liner-notes</link>
     <description>New features, updates, and statistics for the Morperhaus Concert Archives</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 23 Nov 2026 19:08:40 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 15:56:22 GMT</lastBuildDate>
     <atom:link href="https://concerts.morperhaus.org/rss.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://concerts.morperhaus.org/og-image.jpg</url>
@@ -16,10 +16,19 @@
     <item>
       <title>By the Numbers - Archive Statistics</title>
       <link>https://concerts.morperhaus.org/liner-notes</link>
-      <guid isPermaLink="false">https://concerts.morperhaus.org/liner-notes#facts-2026-11-23</guid>
-      <pubDate>Mon, 23 Nov 2026 19:08:28 GMT</pubDate>
+      <guid isPermaLink="false">https://concerts.morperhaus.org/liner-notes#facts-2026-12-01</guid>
+      <pubDate>Tue, 01 Dec 2026 15:56:11 GMT</pubDate>
       <category>Statistics</category>
       <description><![CDATA[<h3>Archive Statistics</h3><h4>Artists</h4><ul><li><strong>Social Distortion: 8 concerts</strong> — The most-seen live act, 1990–2024</li><li><strong>Howard Jones: 6 concerts</strong> — Another favorite who keeps drawing me back</li><li><strong>Depeche Mode: 5 concerts</strong> — Rounding out the top three most-seen</li></ul><h4>Venues</h4><ul><li><strong>Pacific Amphitheatre: 17 shows</strong> — A favorite spot, visited 1985–2026</li><li><strong>Irvine Meadows: 16 shows</strong> — Another venue with great memories</li><li><strong>80 unique venues</strong> — From clubs to arenas and amphitheaters</li></ul><h4>Timeline</h4><ul><li><strong>186 concerts since 1984</strong> — 44 years of live music memories</li><li><strong>First show: Adam Ant (1984)</strong> — Where it all began — Irvine Meadows</li><li><strong>Latest: Royal Blood (2027)</strong> — The most recent addition — The Belasco</li><li><strong>2022: 14 shows</strong> — The peak year for live music attendance</li><li><strong>2010s: 65 shows</strong> — The golden era of concert-going</li></ul><h4>Genres</h4><ul><li><strong>New Wave: 49 shows</strong> — The dominant sound in this collection</li><li><strong>Punk: 15 shows</strong> — Another genre that shaped the journey</li></ul><h4>Geography</h4><ul><li><strong>California: 123 concerts</strong> — Home base for most concert experiences</li><li><strong>36 cities visited</strong> — Live music across the map</li></ul><p><a href="https://concerts.morperhaus.org/liner-notes">View all statistics</a></p>]]></description>
+    </item>
+
+    <item>
+      <title>Now Spinning - v7.0.0</title>
+      <link>https://concerts.morperhaus.org/how-it-works/now-spinning</link>
+      <guid isPermaLink="false">https://concerts.morperhaus.org/liner-notes#v7.0.0</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <category>Release</category>
+      <description><![CDATA[<p>Put a record on at home and the archive answers. The turntable feeds a small listener that recognises the song, and the TV shows it with its album, every night I heard it live, and my photos from those nights. Drop the needle on Depeche Mode’s “Everything Counts” and the screen says I’ve heard it five times. Play something I’ve never seen and it says so. Nothing is kept: the screen shows what’s playing now and lets it go when the record stops.</p><ul><li>Drop the needle and the TV shows the song in about 20 seconds: the title, the album, and the nights I heard it live</li><li>Photos from those nights run along the bottom of the screen, and a big number says how many times I’ve heard it</li><li>A record I’ve never seen live gets an honest answer: “Not in the archive. Yet.”</li><li>Most-played songs now count what the opening acts played too, so the site and the TV agree</li><li>Sting’s photo is Sting again, and a grey silhouette no longer stands in for a missing artist photo</li></ul>]]></description>
     </item>
 
     <item>

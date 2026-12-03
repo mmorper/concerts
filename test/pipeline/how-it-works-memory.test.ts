@@ -1,5 +1,5 @@
 /**
- * The How It Works "Memory" diagram (src/components/how-it-works/now-spinning/memory.ts) lights
+ * The How It Works "Memory" diagram (src/components/how-it-works/now-spinning/memoryData.ts) lights
  * the concerts where a song was on the setlist, and quotes the TV's sentence for it. Both come
  * from the real index here, so the diagram can never show a different number from the TV.
  */
@@ -7,7 +7,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { buildIndex, readInputs } from '../../scripts/build-now-spinning-index.ts'
 import type { Loader } from '../../workers/now-spinning/src/identify.ts'
-import { MEMORY_EXAMPLE, memoryOf } from '../../src/components/how-it-works/now-spinning/memory'
+import { MEMORY_EXAMPLE, memoryOf } from '../../src/components/how-it-works/now-spinning/memoryData'
 
 const DATA = path.join(__dirname, '..', '..', 'public', 'data')
 const { manifest, files } = buildIndex(readInputs(DATA))

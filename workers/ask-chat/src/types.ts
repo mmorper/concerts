@@ -34,11 +34,14 @@ export interface Env {
   ACCESS_TEAM_DOMAIN?: string; // <team>.cloudflareaccess.com
   ACCESS_AUD?: string; // the Access application's AUD tag
 
+  // Owner email (docs/specs/implemented/global-owner-email.md): the spend tripwire. A send_email
+  // binding locked to the owner's address. Optional: absent → the tripwire is a log line only.
+  OWNER_EMAIL?: SendEmail;
+
   // Secrets (wrangler secret put):
   ANTHROPIC_API_KEY?: string;
   TURNSTILE_SECRET?: string; // Turnstile server-side secret (session issuance)
   SESSION_HMAC_KEY?: string; // signs the short-lived session token
-  NOTIFY_WEBHOOK_URL?: string; // tripwire push endpoint (ntfy/Pushover-style); optional
   ASK_ADMIN_IPS?: string; // optional comma-separated break-glass admin IPs (KV admin:ips is primary)
 }
 

@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import * as d3 from 'd3'
+// d3 7.9.2 marks itself side-effect-free, so the bundler drops the module that
+// adds selection.transition(). Import it directly for that side effect.
+import 'd3-transition'
 import type { Concert } from '../../types/concert'
 import { deriveArchiveStats } from '../../utils/archiveStats'
 import { TimelineHoverPreview, useTimelineHover } from '../TimelineHoverPreview'

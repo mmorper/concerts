@@ -1,0 +1,5 @@
+# Cloudflare Pages response headers. The meta-injector Worker passes these through.
+# Same-origin framing only: How It Works frames /now-spinning; nothing else may.
+/*
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'

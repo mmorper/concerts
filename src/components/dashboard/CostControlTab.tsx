@@ -188,9 +188,9 @@ function IpAllowlist({
   )
 }
 
-// Tripwires derived from the LIVE day-spend fraction. The admin API exposes spend but not the
-// notification transport, so we report armed/tripped honestly from the cap fraction and flag the
-// log-only transport per #164 (real pushes land once NOTIFY_WEBHOOK_URL is set).
+// Tripwires derived from the LIVE day-spend fraction. The admin API exposes spend but not whether
+// each email went, so we report armed/tripped honestly from the cap fraction. Each milestone is
+// emailed to the owner once a day (docs/specs/implemented/global-owner-email.md).
 function Tripwires({ fraction }: { fraction: number }) {
   const pct = spendPct(fraction)
   const rows: { at: number; label: string; color: string }[] = [
@@ -200,7 +200,7 @@ function Tripwires({ fraction }: { fraction: number }) {
   ]
   return (
     <Card>
-      <CardTitle hint="derived from live day spend · notifications log-only until NOTIFY_WEBHOOK_URL is set (#164)">
+      <CardTitle hint="derived from live day spend · each milestone is emailed to the owner once a day">
         Spend-alert tripwires
       </CardTitle>
       <div className="mt-3 divide-y divide-stone-100">
@@ -230,7 +230,7 @@ function Tripwires({ fraction }: { fraction: number }) {
       <div className="mt-3 flex items-center gap-2 text-xs text-stone-400">
         Transport:
         <span className="rounded bg-stone-100 px-1.5 py-0.5 font-semibold text-stone-500">
-          log-only — set NOTIFY_WEBHOOK_URL
+          email to the owner
         </span>
       </div>
     </Card>

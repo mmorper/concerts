@@ -177,7 +177,7 @@ Four Mondays between 2026-09-14 and 2026-10-26 published nothing. Fixed in PR #5
 
 ### Operational to-dos (owner)
 
-- [#164](https://github.com/mmorper/concerts/issues/164) — set `NOTIFY_WEBHOOK_URL` (ntfy topic) as a GitHub Actions secret and in `workers/ask-chat` + `workers/mcp-server`. Every alert path (spend tripwires, syndication health, empty liner-note runs) is log-only until then.
+- [#164](https://github.com/mmorper/concerts/issues/164) — superseded by owner email (docs/specs/implemented/global-owner-email.md): every alert path now emails the owner through Cloudflare Email Sending. `NOTIFY_WEBHOOK_URL` is gone. All three windows done: alerts start and clear by email, and a weekly report goes out Mondays at 16:00 UTC (`&alert=weekly` sends one on demand).
 - [#515](https://github.com/mmorper/concerts/issues/515) — TypeScript 7: root done (#523); the three Workers are still on 5.7.
 
 ### Paused Initiatives
@@ -212,7 +212,7 @@ See [docs/ROADMAP.md](../docs/ROADMAP.md) for current priorities.
 **Open GitHub issues (top of the queue):**
 
 1. **#334 / #336** — Instagram credentials and account setup (manual; code is done)
-2. **#164** — Alert transport (`NOTIFY_WEBHOOK_URL`)
+2. **#164** — Alert transport: owner email, Windows 1–2 done; the weekly report is next
 3. **#335** — X adapter
 4. **#454** — Mastodon @-mentions
 5. **#22** — Audio preview on setlist items (next step toward #5)

@@ -10,7 +10,7 @@
  * Called by index.ts (CLI) and by build-data.ts (full pipeline).
  */
 
-import { readFileSync, writeFileSync, existsSync, appendFileSync } from "fs";
+import { readFileSync, writeFileSync, existsSync } from "fs";
 import { createHash } from "crypto";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
@@ -23,7 +23,7 @@ import { select, buildPosts, fetchSubjectTracks, POSTS_PER_RUN } from "./curate.
 import type { ImageSources } from "./image-refs.ts";
 import { iTunesClient } from "../utils/itunes-client.ts";
 import { refreshPostImages } from "./refresh-images.ts";
-import { generate, detectorFacts } from "./generate.ts";
+import { generate, detectorFacts, exactSpanLines } from "./generate.ts";
 import { generateSocial, type SocialContext } from "./social.ts";
 import { checkSocial, formatSocialIssues } from "./voice-check.ts";
 import { resolveAnchorConcert } from "../syndication/payload.ts";
@@ -31,6 +31,7 @@ import { buildSetlistIndex, type SetlistIndex } from "./setlists.ts";
 import { buildAliasMap, EMPTY_ALIAS_MAP, type AliasMap } from "./artist-aliases.ts";
 import { buildFactSheet, factSheetSubjectsFor, loadOwnerFacts as parseOwnerFacts, type FactSheetSources, type OwnerFactsMap } from "./fact-sheet.ts";
 import { activeHeldIds, loadHeld, recordHeld, saveHeld, type HeldFinding } from "./held.ts";
+import { reportRun } from "./run-alert.ts";
 import { verifyClaims, formatClaimIssues, type ClaimIssue, type CopyFields } from "./verify-claims.ts";
 import type { PipelineOptions, ScoredFinding } from "./types.ts";
 import type { Concert } from "../../src/types/concert.ts";
@@ -228,8 +229,7 @@ export async function run(options: PipelineOptions): Promise<void> {
   if (selected.length === 0) {
     console.log("\n⚠️  No candidates selected — nothing to publish this run.");
     if (!options.dryRun) {
-      reportPublished(0);
-      await alertNothingPublished("no candidates were selected");
+      await reportRun(0, "no candidates were selected");
     }
     return;
   }
@@ -249,8 +249,13 @@ export async function run(options: PipelineOptions): Promise<void> {
   // after the loop had already stopped at `target`; on 2026-09-14 the claim
   // check dropped the one post that had prose and the run ended with a reserve
   // never tried.
+  // The span lines go to the checker too, so it judges durations with the same
+  // arithmetic the writer was handed (see exactSpanLines).
   const getFactSheet = (finding: ScoredFinding): string =>
-    buildFactSheet(factSheetSubjectsFor(finding, concerts), factSheetSources);
+    [
+      buildFactSheet(factSheetSubjectsFor(finding, concerts), factSheetSources),
+      ...exactSpanLines(finding.dataPoints as Record<string, unknown> | undefined, "checker"),
+    ].join("\n");
   const failures: Array<Omit<HeldFinding, "heldAt">> = [];
   const fail = (candidate: ScoredFinding, reason: string): undefined => {
     failures.push({ id: candidate.id, headline: candidate.headline, detector: candidate.detector, reason });
@@ -325,8 +330,8 @@ export async function run(options: PipelineOptions): Promise<void> {
 
   if (clean.length === 0) {
     console.log("\n⚠️  Nothing passed voice/claim checks — nothing to publish this run.");
-    reportPublished(0);
-    await alertNothingPublished(
+    await reportRun(
+      0,
       `every candidate failed voice/claim checks (${failures.map((f) => f.headline).join("; ")})`
     );
     return;
@@ -398,10 +403,13 @@ export async function run(options: PipelineOptions): Promise<void> {
         facts: finding ? detectorFacts(finding) : [],
         // The claim check (#529), against the same subjects the payload builder
         // will eventually resolve this post's credit stack against.
-        factSheet: buildFactSheet(
-          finding ? factSheetSubjectsFor(finding, concerts) : { artists: post.artists, venues: post.venues },
-          factSheetSources
-        ),
+        factSheet: [
+          buildFactSheet(
+            finding ? factSheetSubjectsFor(finding, concerts) : { artists: post.artists, venues: post.venues },
+            factSheetSources
+          ),
+          ...exactSpanLines(finding?.dataPoints as Record<string, unknown> | undefined, "checker"),
+        ].join("\n"),
       };
       return { post, context };
     });
@@ -494,7 +502,7 @@ export async function run(options: PipelineOptions): Promise<void> {
 
   if (newPosts.length === 0 && !refreshMutated) {
     console.log("\n⚠️  No posts built and no image changes. Nothing written.");
-    reportPublished(0);
+    await reportRun(0, "candidates passed their checks but no post was built");
     return;
   }
   if (newPosts.length === 0) {
@@ -525,7 +533,10 @@ export async function run(options: PipelineOptions): Promise<void> {
 
   writeFileSync(LINER_NOTES_PATH, JSON.stringify(output, null, 2));
   console.log(`   ✓ Written: public/data/liner-notes.json (${allPosts.length} total posts)`);
-  reportPublished(newPosts.length);
+  await reportRun(
+    newPosts.length,
+    newPosts.length ? undefined : "no post was built; only image refreshes were written"
+  );
 
   // ── Stage 7: RSS feed ────────────────────────────────────────────────────
   try {
@@ -723,44 +734,6 @@ function loadOwnerFactsFile(): OwnerFactsMap | undefined {
   } catch (err) {
     console.warn(`   ⚠️  Could not read owner-facts.json (${(err as Error).message})`);
     return undefined;
-  }
-}
-
-/**
- * A run that publishes nothing still exits 0, so on its own it is invisible —
- * three weekly runs in a row went this way before anyone noticed (Sep–Oct 2026).
- * Annotate the Actions run and push to NOTIFY_WEBHOOK_URL, the same slot the
- * syndication health alerts use. Absent webhook → logged only, never an error.
- */
-/**
- * Tells the workflow how many posts this run published, via $GITHUB_OUTPUT.
- * The workflow commits first (so the held list is saved) and then fails the run
- * when this is 0 — a red run is what makes GitHub email the owner, which works
- * with no NOTIFY_WEBHOOK_URL at all. Four empty Mondays went unnoticed while it
- * was a green run with a warning annotation.
- */
-function reportPublished(count: number): void {
-  const out = process.env.GITHUB_OUTPUT;
-  if (!out) return;
-  try {
-    appendFileSync(out, `published=${count}\n`);
-  } catch (e) {
-    console.warn("   ⚠️  could not write GITHUB_OUTPUT:", (e as Error).message);
-  }
-}
-
-async function alertNothingPublished(reason: string): Promise<void> {
-  const message = `Liner notes: nothing published this run — ${reason}`;
-  if (process.env.GITHUB_ACTIONS) console.log(`::warning title=No liner note published::${message}`);
-  const url = process.env.NOTIFY_WEBHOOK_URL;
-  if (!url) {
-    console.warn("   (NOTIFY_WEBHOOK_URL unset — alert logged, not pushed)");
-    return;
-  }
-  try {
-    await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain" }, body: message });
-  } catch (e) {
-    console.warn("   ⚠️  alert push failed:", (e as Error).message);
   }
 }
 

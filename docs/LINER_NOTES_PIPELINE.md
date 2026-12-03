@@ -960,7 +960,7 @@ Selection is deterministic, so before November 2026 a finding that failed the fa
 Two of those failures were the pipeline's own bugs, fixed at the same time:
 
 - **The fact sheet now lists every show a post names**, not just its subjects (`factSheetSubjectsFor` / `referencedConcerts` in `fact-sheet.ts`). geographic-chapter names the shows that bound a run; the verifier could not see Beach Boys in Phoenix (1988) or The Art of Noise in Boston (1999) and called both true sentences contradicted.
-- **The writer gets exact spans** (`exactSpanLines` in `generate.ts`). `spanYears`/`gapYears` subtract calendar years — 1993-09 → 2023-05 reads as 30 — and the prose repeated them. The fields stay for scoring; the prompt carries "29 years, 7 months" beside them and a never-round-up rule.
+- **The writer gets exact spans and true phrasings** (`exactSpanLines` / `spanPhrasings` in `generate.ts`). `spanYears`/`gapYears` subtract calendar years — 1993-09 → 2023-05 reads as 30 — and the prose repeated them. The fields stay for scoring; the prompt carries the exact span ("29 years, 7 months, 21 days") beside them plus a menu of phrasings computed in code under conservative rules ("more than" means strictly more; "nearly" allows only a small shortfall) ("more than 29 years", "nearly three decades", "25 years almost to the day"). A single truncated figure plus a "say nearly" rule produced "almost 28 years and 3 months" for 28y 3m 22d — false — and killed three of five candidates on 2026-11-30. The fact-checker gets the same span lines in its fact sheet, so the two calls share one arithmetic and a looser-but-true phrasing is not flagged.
 
 `STANDARD_THRESHOLD` is retired; `MIN_SCORE = 20` in `score.ts` is the single floor.
 
@@ -1151,11 +1151,12 @@ fact sheet text, which changes the hash, which forces a fresh check automaticall
 separate invalidation logic to keep in sync.
 
 **An empty run is alerted, not silent.** When every candidate fails (or none is selected),
-the pipeline writes `published=0` to `$GITHUB_OUTPUT`, emits a `::warning::`, and pushes to
-`NOTIFY_WEBHOOK_URL` (the syndication health alerts' slot; absent → logged only). The
-workflow commits the held list first, then **fails the run** — a red run is what makes GitHub
-email the owner, with no webhook needed. Until November 2026 it was a green run with a
-warning, and four empty Mondays went unnoticed.
+the pipeline writes `published=0` to `$GITHUB_OUTPUT`, emits a `::warning::`, and reports one
+alert to the owner's email (`scripts/liner-notes/run-alert.ts`; absent `OWNER_ALERT_*` →
+logged only). The email goes once when empty runs start, and once when a run publishes again.
+A crash counts as publishing nothing. The workflow commits the held list first, then **fails
+the run** — a red run makes GitHub email the owner too, and is kept as the backup. Until
+November 2026 it was a green run with a warning, and four empty Mondays went unnoticed.
 
 **Ambiguity means stop**, the kill switch's own posture: if the verifier itself fails (a bad
 API response, malformed JSON), the post is held — skipped this run, not published unchecked.

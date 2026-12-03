@@ -2,6 +2,9 @@ import { useEffect, useRef, useMemo, useState, useCallback } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import * as d3 from 'd3'
+// d3 7.9.2 marks itself side-effect-free, so the bundler drops the module that
+// adds selection.transition(). Import it directly for that side effect.
+import 'd3-transition'
 import type { Concert } from '../../types/concert'
 import { analytics } from '../../services/analytics'
 

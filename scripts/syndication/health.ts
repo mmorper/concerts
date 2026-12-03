@@ -26,6 +26,7 @@
  */
 
 import type { Channel, LedgerEntry, SyndicationLedger } from "./types.ts";
+import { reportAlerts, type Finding } from "../utils/owner-alert.ts";
 
 export interface ChannelHealth {
   channel: Channel;
@@ -153,39 +154,105 @@ export function deriveHealth(
 }
 
 /**
- * Channels that warrant waking somebody.
+ * Channels that warrant waking somebody, as findings for the owner's email.
  *
  * Two independent triggers, because the two silences had different shapes: one
  * channel erroring while the other posts, and everything going quiet at once.
+ *
+ * Each finding has a STABLE `key` and a `text` that may change from day to day
+ * ("quiet for 11 days", then 12). The dashboard Worker emails when a key first
+ * appears and when it disappears, never because the text moved. So a key must
+ * never carry a count or a date (scripts/utils/owner-alert.ts).
+ *
+ * PAUSED IS NOT QUIET. A paused channel posts nothing on purpose, so it never
+ * starts a "nothing posted" alert. A failing channel's alert is left alone: a
+ * paused channel neither posts nor fails, so its failure count carries forward
+ * and the alert stays open until a real post clears it. `health.paused` (the
+ * global switch) covers every channel; `pausedChannels` names the ones stopped
+ * on their own.
  */
 export function alertsFor(
   health: SyndicationHealth,
-  options: { now: string; quietDays?: number }
-): string[] {
+  options: { now: string; quietDays?: number; pausedChannels?: readonly string[] }
+): Finding[] {
   const quietDays = options.quietDays ?? 10;
-  const out: string[] = [];
+  const paused = new Set(options.pausedChannels ?? []);
+  const out: Finding[] = [];
 
   // Two, not one: a single blocked run is the claim check doing its job.
   const blocked = health.consecutiveBlockedRuns ?? 0;
   if (blocked >= 2) {
-    out.push(`every candidate blocked by the claim check for ${blocked} runs in a row — nothing posted`);
+    out.push({
+      key: "syndication:claim-check-blocked",
+      text: `every candidate blocked by the claim check for ${blocked} runs in a row — nothing posted`,
+    });
   }
 
   for (const c of health.channels) {
     if (c.consecutiveFailures > 0) {
-      out.push(
-        `${c.channel}: ${c.consecutiveFailures} failed run(s) in a row — ${c.lastError ?? "no error recorded"}`
-      );
+      out.push({
+        key: `syndication:${c.channel}:failing`,
+        text: `${c.channel}: ${c.consecutiveFailures} failed run(s) in a row — ${c.lastError ?? "no error recorded"}`,
+      });
       continue;
     }
     // A channel that has NEVER posted is not yet a fault — it may not be live.
     if (!c.lastSuccessAt) continue;
+    if (health.paused || paused.has(c.channel)) continue;
     const days = Math.floor(
       (Date.parse(options.now) - Date.parse(c.lastSuccessAt)) / 86_400_000
     );
     if (days >= quietDays) {
-      out.push(`${c.channel}: nothing posted for ${days} days (last ${c.lastSuccessAt.slice(0, 10)})`);
+      out.push({
+        key: `syndication:${c.channel}:quiet`,
+        text: `${c.channel}: nothing posted for ${days} days (last ${c.lastSuccessAt.slice(0, 10)})`,
+      });
     }
   }
   return out;
+}
+
+/**
+ * Whether a run may report its alerts to the owner, and if not, why.
+ *
+ * - A dry run touches no state, and an empty list from it would clear real alerts.
+ * - A run limited with --channels sees only those channels, so its list would
+ *   read every other channel's open alert as cleared.
+ */
+export function alertReportMode(
+  run: { dryRun: boolean; channels: readonly Channel[] },
+  allChannels: readonly Channel[]
+): "report" | "dry-run" | "limited" {
+  if (run.dryRun) return "dry-run";
+  if (!allChannels.every((c) => run.channels.includes(c))) return "limited";
+  return "report";
+}
+
+/**
+ * Log this run's alerts and, when the run may report, send the FULL list to the
+ * owner's email, an empty one when all is well: that is how an alert clears.
+ * The dashboard Worker emails only when one starts or clears.
+ *
+ * `report` is injectable so the guard is tested where it is used, not only in
+ * `alertReportMode`. Returns what it decided, for the same reason.
+ */
+export async function reportHealthAlerts(
+  health: SyndicationHealth,
+  options: {
+    now: string;
+    run: { dryRun: boolean; channels: readonly Channel[] };
+    allChannels: readonly Channel[];
+    pausedChannels?: readonly string[];
+    report?: (source: "syndication", findings: Finding[]) => Promise<unknown>;
+  }
+): Promise<{ mode: ReturnType<typeof alertReportMode>; alerts: Finding[] }> {
+  const alerts = alertsFor(health, { now: options.now, pausedChannels: options.pausedChannels });
+  for (const a of alerts) console.warn(`   🔔 ${a.text}`);
+  const mode = alertReportMode(options.run, options.allChannels);
+  if (mode !== "report") {
+    console.warn(`   (${mode} run — alerts logged, not reported)`);
+    return { mode, alerts };
+  }
+  await (options.report ?? reportAlerts)("syndication", alerts);
+  return { mode, alerts };
 }

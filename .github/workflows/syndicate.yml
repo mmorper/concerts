@@ -186,9 +186,12 @@ jobs:
           # is `3 + this`.
           DEFAULT_BACKLOG: "1"
           SYNDICATION_PAUSED: ${{ vars.SYNDICATION_PAUSED }}
-          # Absent → alerts are logged, never pushed, and the run still passes.
-          # Same posture as the ask-chat spend tripwire.
-          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+          # Owner email (docs/specs/implemented/global-owner-email.md). Every full run
+          # reports its whole alert list to the dashboard Worker, which emails
+          # when an alert starts and when it clears. Absent → alerts are logged,
+          # never sent, and the run still passes.
+          OWNER_ALERT_URL: ${{ vars.OWNER_ALERT_URL }}
+          OWNER_ALERT_KEY: ${{ secrets.OWNER_ALERT_KEY }}
           # The claim check (#529) — verifies every candidate payload before it is
           # drawn or posted. "Ambiguity means stop": absent or invalid, every post
           # is held rather than published unchecked, so this is not optional here

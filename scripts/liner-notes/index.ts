@@ -16,6 +16,7 @@
 import { config } from "dotenv";
 config({ override: true });
 import { run } from "./pipeline.ts";
+import { reportRun } from "./run-alert.ts";
 import type { PipelineOptions } from "./types.ts";
 
 const args = process.argv.slice(2);
@@ -47,7 +48,14 @@ if (options.date)         console.log(`   Date override: ${options.date}`);
 if (options.pick)         console.log(`   Pick: only findings matching "${options.pick}"`);
 console.log();
 
-run(options).catch((err) => {
-  console.error("\n❌ Pipeline failed:", err.message ?? err);
+run(options).catch(async (err) => {
+  const message = err?.message ?? String(err);
+  console.error("\n❌ Pipeline failed:", message);
+  // A crash publishes nothing too. Same finding, so a crash one week and an
+  // empty run the next are one alert, not two. Dry and analyze-only runs touch
+  // no state, so they never report.
+  if (!options.dryRun && !options.analyzeOnly) {
+    await reportRun(0, `the run crashed: ${message}`);
+  }
   process.exit(1);
 });

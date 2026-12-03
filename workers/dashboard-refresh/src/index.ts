@@ -17,6 +17,11 @@
  * Data contract mirrored on the client in src/types/dashboard.ts — keep the two in sync.
  */
 
+import { sendOwnerEmail } from "./alert-email.js";
+import { handleAlertPost } from "./alerts.js";
+import { runWatchdog } from "./watchdog.js";
+import { WEEKLY_CRON, runWeekly } from "./weekly.js";
+
 export type SourceStatus = "ok" | "error" | "not_configured";
 
 export interface DashboardSnapshot {
@@ -240,6 +245,12 @@ export interface Env {
   DATA_BASE_URL?: string;
   /** Phase 6 — optional GitHub token (repo:read) for the Development tab. Absent → section hidden. */
   GH_TOKEN?: string;
+  /** Owner email (global-owner-email spec). A send_email binding locked to the owner's address. */
+  OWNER_EMAIL?: SendEmail;
+  /** Bearer key for POST /alert (GitHub Actions report alerts with it). Unset → /alert answers 503. */
+  OWNER_ALERT_KEY?: string;
+  /** Read-only Now Spinning display token, for the daily check's listener rules. Unset → those rules are off. */
+  NOW_SPINNING_DISPLAY_TOKEN?: string;
 }
 
 const SNAPSHOT_KEY = "dashboard:snapshot";
@@ -308,7 +319,7 @@ export function spendWindows(
 function isoDay(ms: number): string {
   return new Date(ms).toISOString().slice(0, 10);
 }
-const numOf = (v: unknown): number => {
+export const numOf = (v: unknown): number => {
   const n = typeof v === "string" ? Number(v) : (v as number);
   return Number.isFinite(n) ? n : 0;
 };
@@ -377,7 +388,7 @@ async function fetchCloudflare(env: Env, nowMs: number): Promise<CloudflareSecti
 // doubles = [in, out, cacheCreate, cacheRead, costMicroUsd(double5), fraction(double6)].
 // _sample_interval is the adaptive-sampling weight — multiply counts/sums by it for accuracy.
 
-async function aeSql<T = Record<string, unknown>>(env: Env, sql: string): Promise<T[]> {
+export async function aeSql<T = Record<string, unknown>>(env: Env, sql: string): Promise<T[]> {
   const url = `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/analytics_engine/sql`;
   const r = await fetch(url, {
     method: "POST",
@@ -468,7 +479,7 @@ async function fetchAskAndSpend(
 // Service-account JWT (RS256, signed via Web Crypto) → DWD OAuth token → batchRunReports.
 // I/O is not unit-tested (matching the CF/AE pattern); the row-shaping helpers below are.
 
-interface GaServiceAccount {
+export interface GaServiceAccount {
   client_email: string;
   private_key: string;
   token_uri?: string;
@@ -638,7 +649,7 @@ function pemToPkcs8(pem: string): ArrayBuffer {
 const GA_SCOPE = "https://www.googleapis.com/auth/analytics.readonly";
 const GA_DATA_API = "https://analyticsdata.googleapis.com/v1beta";
 
-async function gaAccessToken(sa: GaServiceAccount, subject?: string): Promise<string> {
+export async function gaAccessToken(sa: GaServiceAccount, subject?: string): Promise<string> {
   const tokenUri = sa.token_uri ?? "https://oauth2.googleapis.com/token";
   const now = Math.floor(Date.now() / 1000);
   const header = b64urlStr(JSON.stringify({ alg: "RS256", typ: "JWT" }));
@@ -673,12 +684,30 @@ async function gaAccessToken(sa: GaServiceAccount, subject?: string): Promise<st
   return j.access_token;
 }
 
-async function gaBatch(token: string, property: string, requests: unknown[]): Promise<GaReport[]> {
-  const r = await fetch(`${GA_DATA_API}/properties/${property}:batchRunReports`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ requests }),
-  });
+/**
+ * One retry on 429. Running the batches one at a time stops a run from tripping GA's concurrency
+ * quota by itself, but something else on the property (a manual `?key=` refresh during the cron)
+ * can still take the slots for a moment. One failed batch blanks the whole GA section, so wait and
+ * try once more. Any other error, or a second 429, throws as before.
+ */
+export async function gaBatch(
+  token: string,
+  property: string,
+  requests: unknown[],
+  retryDelayMs = 2000,
+): Promise<GaReport[]> {
+  const send = () =>
+    fetch(`${GA_DATA_API}/properties/${property}:batchRunReports`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ requests }),
+    });
+  let r = await send();
+  if (r.status === 429) {
+    await r.body?.cancel();
+    await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+    r = await send();
+  }
   if (!r.ok) throw new Error(`GA batchRunReports ${r.status}: ${(await r.text()).slice(0, 200)}`);
   const j = (await r.json()) as { reports?: GaReport[] };
   const reports = j.reports ?? [];
@@ -700,12 +729,12 @@ function eventFilter(names: string[]) {
     : { filter: { fieldName: "eventName", inListFilter: { values: names } } };
 }
 
-async function fetchGA(env: Env): Promise<GaSection> {
+export async function fetchGA(env: Env): Promise<GaSection> {
   const sa = JSON.parse(env.GA_SA_KEY_JSON as string) as GaServiceAccount;
   const property = env.GA_PROPERTY as string;
   const token = await gaAccessToken(sa, env.GA_IMPERSONATE_SUBJECT);
 
-  // Three ≤5-report batches: website, events, "what's getting clicked".
+  // Four ≤5-report batches: website, events, "what's getting clicked", daily. Run one at a time (below).
   const websiteReqs = [
     { dateRanges: [dr(7), dr(30), dr(90)], metrics: [{ name: "sessions" }] }, // 0 — one row per range
     { dateRanges: [dr(30)], dimensions: [{ name: "sessionDefaultChannelGroup" }], metrics: [{ name: "sessions" }] },
@@ -737,12 +766,14 @@ async function fetchGA(env: Env): Promise<GaSection> {
     { dateRanges: [dr(30)], dimensions: [{ name: "date" }], metrics: [{ name: "sessions" }], orderBys: [{ dimension: { dimensionName: "date" }, desc: false }], limit: 40 },
   ];
 
-  const [web, events, clicked, daily] = await Promise.all([
-    gaBatch(token, property, websiteReqs),
-    gaBatch(token, property, eventReqs),
-    gaBatch(token, property, clickedReqs),
-    gaBatch(token, property, dailyReqs),
-  ]);
+  // One batch at a time, never in parallel. The GA Data API caps how many requests run at once on a
+  // property; four batches together (16 reports) went over it. GA then failed on 6 of the 21 days
+  // to 2026-12-03 with 429 "Exhausted concurrent requests quota", blanking the GA tabs those days.
+  // This runs once a day, so the extra seconds cost nothing.
+  const web = await gaBatch(token, property, websiteReqs);
+  const events = await gaBatch(token, property, eventReqs);
+  const clicked = await gaBatch(token, property, clickedReqs);
+  const daily = await gaBatch(token, property, dailyReqs);
 
   const allEvents = gaRecord(events[0]);
   return {
@@ -1655,14 +1686,70 @@ async function writeSnapshot(env: Env, snapshot: DashboardSnapshot): Promise<voi
 }
 
 export default {
-  async scheduled(_event: ScheduledController, env: Env, _ctx: ExecutionContext): Promise<void> {
-    await writeSnapshot(env, await buildSnapshot(env));
+  async scheduled(event: ScheduledController, env: Env, _ctx: ExecutionContext): Promise<void> {
+    // Monday 16:00 UTC: the weekly report, and nothing else. Every other trigger is the daily refresh.
+    if (event.cron === WEEKLY_CRON) {
+      const { sent, subject } = await runWeekly(env);
+      // A failed send fails the run, so the Cron Events list shows it, not just a log line.
+      if (!sent) throw new Error(`weekly report not sent: ${subject}`);
+      console.log(`weekly: sent: ${subject}`);
+      return;
+    }
+    const snapshot = await buildSnapshot(env);
+    await writeSnapshot(env, snapshot);
+    // The daily silent-failure check, AFTER the snapshot is safely written, in its own try/catch:
+    // nothing in it can stop the snapshot. A failure here is logged and tried again tomorrow.
+    try {
+      const { findings, result } = await runWatchdog(env, snapshot);
+      console.log(`watchdog: ${findings.length} finding(s), ${result.status}`);
+    } catch (e) {
+      console.error("watchdog failed", e);
+    }
   },
 
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    // GitHub Actions report alerts here, with their own key (not REFRESH_KEY). See src/alerts.ts.
+    if (url.pathname === "/alert") return handleAlertPost(request, env);
+
     if (!env.REFRESH_KEY) return new Response("refresh trigger disabled (set REFRESH_KEY)\n", { status: 403 });
     if (url.searchParams.get("key") !== env.REFRESH_KEY) return new Response("forbidden\n", { status: 403 });
+
+    // ?alert=test — proves owner email end to end: the binding, the domain, DMARC and the forward.
+    const alert = url.searchParams.get("alert");
+    if (alert === "test") {
+      const sent = await sendOwnerEmail(
+        env,
+        "Morperhaus Concerts: test alert",
+        "This is a test from the dashboard's alert sender. If you can read it, alert email works.\n\n" +
+          "Nothing needs doing. Dashboard: https://concerts.morperhaus.org/dashboard",
+      );
+      return new Response(JSON.stringify({ sent }), {
+        status: sent ? 200 : 502,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    // ?alert=watchdog — the daily check, on demand, against the last stored snapshot. Real alerts:
+    // it emails exactly what the cron would.
+    if (alert === "watchdog") {
+      const stored = (await env.CONCERTS_DASHBOARD.get(SNAPSHOT_KEY, "json")) as DashboardSnapshot | null;
+      if (!stored) return new Response("no snapshot stored yet — run a refresh first\n", { status: 409 });
+      const out = await runWatchdog(env, stored);
+      return new Response(JSON.stringify(out, null, 2), {
+        status: out.result.status === "send_failed" ? 502 : 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    // ?alert=weekly — the Monday report, built and sent now. The response carries the text too.
+    if (alert === "weekly") {
+      const out = await runWeekly(env);
+      return new Response(JSON.stringify(out, null, 2), {
+        status: out.sent ? 200 : 502,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    if (alert !== null) return new Response(`unknown alert action: ${alert}\n`, { status: 400 });
+
     const snapshot = await buildSnapshot(env);
     await writeSnapshot(env, snapshot);
     return new Response(JSON.stringify(snapshot, null, 2), { headers: { "Content-Type": "application/json" } });

@@ -53,8 +53,10 @@ jobs:
         id: generate
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          # Alerted when a run publishes nothing; absent → logged only.
-          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+          # Owner email: one alert when a run publishes nothing, cleared by the
+          # next run that publishes. Absent → logged only, never an error.
+          OWNER_ALERT_URL: ${{ vars.OWNER_ALERT_URL }}
+          OWNER_ALERT_KEY: ${{ secrets.OWNER_ALERT_KEY }}
         run: |
           MODE="${{ inputs.mode }}"
           MODE="${MODE:-normal}"
@@ -92,9 +94,10 @@ jobs:
           fi
 
       # A run that publishes nothing goes red, AFTER the commit above has saved
-      # the held list. Red is what makes GitHub email the owner — it needs no
-      # NOTIFY_WEBHOOK_URL. Four Mondays published nothing between 2026-09-14
-      # and 2026-10-26 as green runs with a warning nobody saw.
+      # the held list. Red is what makes GitHub email the owner. It is kept as
+      # the backup to the owner alert email, and needs nothing configured.
+      # Four Mondays published nothing between 2026-09-14 and 2026-10-26 as
+      # green runs with a warning nobody saw.
       - name: Fail if nothing was published
         if: steps.generate.outputs.published == '0'
         run: |

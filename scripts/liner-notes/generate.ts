@@ -336,28 +336,110 @@ function temporalFraming(finding: ScoredFinding, today: string): string[] {
   return lines;
 }
 
-/** "29 years, 7 months" — completed years and months between two ISO dates (a <= b). */
-export function exactSpan(a: string, b: string): string {
+/** Completed years, months and days from a to b (ISO dates, a <= b). */
+export function spanParts(a: string, b: string): { years: number; months: number; days: number; totalDays: number } {
   const [ya, ma, da] = a.split("-").map(Number);
   const [yb, mb, db] = b.split("-").map(Number);
+  const utc = (y: number, m: number, d: number) => Date.UTC(y, m - 1, d);
+  const totalDays = Math.max(0, Math.round((utc(yb, mb, db) - utc(ya, ma, da)) / 86_400_000));
   let months = (yb - ya) * 12 + (mb - ma) - (db < da ? 1 : 0);
   if (months < 0) months = 0;
-  const years = Math.floor(months / 12);
-  const rem = months % 12;
-  if (years === 0 && rem === 0) {
-    const days = Math.round((Date.UTC(yb, mb - 1, db) - Date.UTC(ya, ma - 1, da)) / 86_400_000);
-    return `${days} day${days === 1 ? "" : "s"}`;
-  }
+  // Step forward by the completed months, clamping the day to the month's end
+  // (Jan 31 + 1 month is Feb 28/29, not Mar 3), then count the leftover days.
+  const anchorMonth = ma - 1 + months;
+  const ay = ya + Math.floor(anchorMonth / 12);
+  const am = (anchorMonth % 12) + 1;
+  const lastDay = new Date(Date.UTC(ay, am, 0)).getUTCDate();
+  const days = Math.max(0, Math.round((utc(yb, mb, db) - utc(ay, am, Math.min(da, lastDay))) / 86_400_000));
+  return { years: Math.floor(months / 12), months: months % 12, days, totalDays };
+}
+
+const plural = (n: number, unit: string) => `${n} ${unit}${n === 1 ? "" : "s"}`;
+
+/** "28 years, 3 months, 22 days" — the exact span, nothing rounded. */
+export function exactSpan(a: string, b: string): string {
+  const { years, months, days } = spanParts(a, b);
   const parts: string[] = [];
-  if (years) parts.push(`${years} year${years === 1 ? "" : "s"}`);
-  if (rem) parts.push(`${rem} month${rem === 1 ? "" : "s"}`);
+  if (years) parts.push(plural(years, "year"));
+  if (months) parts.push(plural(months, "month"));
+  if (days || !parts.length) parts.push(plural(days, "day"));
   return parts.join(", ");
+}
+
+const DECADE_WORDS = ["", "a decade", "two decades", "three decades", "four decades", "five decades"];
+
+/**
+ * Natural ways to say the span between two dates, every one of them TRUE.
+ *
+ * 🔴 Why a menu and not one figure. The writer used to get a single truncated
+ * figure ("28 years, 3 months") and a rule — "if it falls short of a round
+ * number, say nearly". It wrote "almost 28 years and 3 months" about a span of
+ * 28y 3m 22d, which is MORE than that, and the fact-checker dropped it. Three of
+ * five candidates died that way on 2026-11-30 and nothing was published. Month
+ * precision was never the point of those sentences; "nearly three decades" was
+ * what they were reaching for. So the arithmetic happens here, in code, and the
+ * writer chooses words rather than doing date math.
+ *
+ * Rules, all conservative: "more than X" needs strictly more than X; "nearly X"
+ * needs to fall short of X by a small margin (2 weeks for an anniversary, 2
+ * months for a year or a half-year, 2 years for decades, 1 for the quarter
+ * century and the decade and a half).
+ */
+export function spanPhrasings(a: string, b: string): string[] {
+  const { years: y, months: m, days: d, totalDays } = spanParts(a, b);
+  const out: string[] = [];
+  const add = (s: string) => { if (!out.includes(s)) out.push(s); };
+
+  if (y === 0 && m === 0) {
+    const w = Math.floor(totalDays / 7);
+    if (totalDays >= 7 && totalDays % 7 === 0) add(plural(w, "week"));
+    else if (w >= 1) add(`more than ${plural(w, "week")}`);
+    if (totalDays % 7 >= 5) add(`nearly ${plural(w + 1, "week")}`);
+    return out;
+  }
+
+  if (y === 0) {
+    add(d === 0 ? `${plural(m, "month")} to the day` : `more than ${plural(m, "month")}`);
+    if (d >= 20) add(`nearly ${plural(m + 1, "month")}`);
+    if (m > 6 || (m === 6 && d > 0)) add("more than half a year");
+    if (m >= 10) add("nearly a year");
+    return out;
+  }
+
+  const yearWord = (n: number) => (n === 1 ? "a year" : plural(n, "year"));
+
+  // Anniversaries — the shape a liner note most wants.
+  if (m === 0 && d === 0) add(`exactly ${yearWord(y)}, to the day`);
+  else if (m === 0 && d <= 14) add(`${yearWord(y)} almost to the day`);
+  const [ya, ma, da] = a.split("-").map(Number);
+  const [yb, mb, db] = b.split("-").map(Number);
+  const nextAnniv = Date.UTC(ya + y + 1, ma - 1, da);
+  const daysShort = Math.round((nextAnniv - Date.UTC(yb, mb - 1, db)) / 86_400_000);
+  if (daysShort > 0 && daysShort <= 14) add(`${yearWord(y + 1)} almost to the day`);
+
+  if (m || d) add(`more than ${yearWord(y)}`);
+  if (m >= 10) add(`nearly ${yearWord(y + 1)}`);
+  // Strictly more: exactly N½ years is not "more than" N½ (QA round 1, #745).
+  if (m > 6 || (m === 6 && d > 0)) add(y === 1 ? "more than a year and a half" : `more than ${y} and a half years`);
+  else if (m >= 4 && m < 6) add(y === 1 ? "nearly a year and a half" : `nearly ${y} and a half years`);
+
+  // Decades and the quarter century, from the fractional span.
+  const span = y + m / 12 + d / 365;
+  const dec = Math.floor(span / 10);
+  if (dec >= 1 && span > dec * 10 && DECADE_WORDS[dec]) add(`more than ${DECADE_WORDS[dec]}`);
+  if ((dec + 1) * 10 - span <= 2 && DECADE_WORDS[dec + 1]) add(`nearly ${DECADE_WORDS[dec + 1]}`);
+  if (span > 15 && span < 20) add("more than a decade and a half");
+  if (span >= 14 && span < 15) add("nearly a decade and a half");
+  if (span > 25 && span < 27) add("more than a quarter century");
+  if (span >= 23.5 && span < 25) add("nearly a quarter century");
+  return out;
 }
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
- * Exact spans between the dated shows in DATA POINTS.
+ * Exact spans between the dated shows in DATA POINTS, with the true ways to
+ * say each one (see spanPhrasings).
  *
  * 🔴 `spanYears` and `gapYears` subtract calendar years, so 1993-09 → 2023-05
  * reads as 30 and 1989-07 → 1999-04 as 10. The writer repeated them as "thirty
@@ -365,8 +447,15 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
  * contradicted, and the posts were dropped (2026-09-28, 2026-10-26). Those
  * fields stay as they are because scoring reads them; the writer gets the true
  * figure next to them.
+ *
+ * ONE SOURCE FOR BOTH PROMPTS: the writer gets these lines as guidance and the
+ * fact-checker gets the same lines in its fact sheet (pipeline.ts), so the two
+ * calls cannot disagree about the arithmetic.
  */
-export function exactSpanLines(dataPoints: Record<string, unknown> | undefined): string[] {
+export function exactSpanLines(
+  dataPoints: Record<string, unknown> | undefined,
+  audience: "writer" | "checker" = "writer"
+): string[] {
   if (!dataPoints) return [];
   const dated: Array<{ key: string; date: string }> = [];
   for (const [key, value] of Object.entries(dataPoints)) {
@@ -380,14 +469,26 @@ export function exactSpanLines(dataPoints: Record<string, unknown> | undefined):
   for (let i = 0; i < dated.length && pairs.length < 15; i++) {
     for (let j = i + 1; j < dated.length && pairs.length < 15; j++) {
       if (dated[i].date === dated[j].date) continue;
-      pairs.push(`  • ${dated[i].key} (${dated[i].date}) → ${dated[j].key} (${dated[j].date}): ${exactSpan(dated[i].date, dated[j].date)}`);
+      const phrasings = spanPhrasings(dated[i].date, dated[j].date);
+      pairs.push(
+        `  • ${dated[i].key} (${dated[i].date}) → ${dated[j].key} (${dated[j].date}): exactly ${exactSpan(dated[i].date, dated[j].date)}` +
+          (phrasings.length ? ` — true ways to say it: ${phrasings.map((p) => `"${p}"`).join(" · ")}` : "")
+      );
     }
   }
   if (!pairs.length) return [];
+  if (audience === "checker") {
+    return [
+      "TIME BETWEEN DATED SHOWS (computed from the dates; authoritative — use these rather than your own date arithmetic):",
+      ...pairs,
+      "Every quoted phrasing above is true. A looser phrasing that is also true (\"more than 20 years\", \"decades later\") is not a contradiction.",
+    ];
+  }
   return [
-    "EXACT TIME BETWEEN THESE DATES (use these, not spanYears/gapYears, which subtract calendar years and can overstate by one):",
+    "TIME BETWEEN THESE DATES (use these, not spanYears/gapYears, which subtract calendar years and can overstate by one):",
     ...pairs,
-    "When you state a duration, use the exact figure. If it falls short of a round number, say \"nearly\" or \"almost\" — never round up.",
+    "When you state a duration, use one of the quoted phrasings or the exact figure — you do not need month-level precision, and the rounder phrasing usually reads better.",
+    "Do not do your own date arithmetic, and never put \"nearly\" or \"almost\" in front of a figure that is not quoted above: the months in the exact figure are already counted down, so \"almost 28 years and 3 months\" is false when the span is 28 years, 3 months and 22 days. Never round up.",
   ];
 }
 

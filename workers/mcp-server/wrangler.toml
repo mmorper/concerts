@@ -52,6 +52,15 @@ fallthrough = true
 binding = "MCP_QUERY_USAGE"
 id = "8aee948db1eb48c6ad9bbed2c4a43fa8"
 
+# Owner email (docs/specs/implemented/global-owner-email.md): the `query` tool's 80% daily-cap tripwire.
+# Locked to one recipient and one sender, so a bug can only ever email the owner. alerts@ is a
+# routing address: Email Routing forwards it to the owner's inbox, which keeps that inbox out of
+# this public repo. morperhaus.org is onboarded under Email Service → Email Sending (2026-12-03).
+[[send_email]]
+name = "OWNER_EMAIL"
+destination_address = "alerts@morperhaus.org"
+allowed_sender_addresses = ["alerts@morperhaus.org"]
+
 # Analytics Engine — per-tool-call telemetry (Phase 4 / #174). One row per tool invocation
 # (blob1=day, blob2=tool, blob3=source, blob4=outcome; double1=1). The dataset is created on the
 # first writeDataPoint after deploy — there is NO namespace to pre-create. The operator dashboard's

@@ -359,7 +359,7 @@
       }
     },
     "beach-boys": {
-      "fetchedAt": "2026-10-31T22:48:24.129Z",
+      "fetchedAt": "2026-12-01T15:56:08.443Z",
       "via": "id",
       "checked": [
         "6ac5e93d-d669-34ee-8be5-5d3977bec839",
@@ -391,6 +391,7 @@
         "530efbfd-c678-39ca-9f69-f3d15920309d",
         "0588a04b-648f-3ce5-bc45-af4cba55f424",
         "19458f57-b120-4cb8-93bc-12b02466453c",
+        "d875ff17-aad2-4cd1-9bfc-d6333a44a2a4",
         "899d54db-beff-4c2b-8324-69c1694d7800"
       ],
       "covers": {
@@ -418,6 +419,7 @@
         "9baa156d-1f8e-3cfe-917b-674abeac8ac5": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/c6/71/a7/c671a7ba-7ed2-0af1-e6d5-60daf79ff395/00602547508416.rgb.jpg/100x100bb.jpg",
         "d1730905-7d36-3124-bb1e-421a3127390d": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/d0/68/88/d0688879-4bef-0a3c-54fc-e43dfe3ac697/00602547508447.rgb.jpg/100x100bb.jpg",
         "9ae9a6ec-181c-3025-bcd1-aa3184d50618": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cc/35/ac/cc35ac9c-f3fc-e2ae-d016-8da6f48e15ca/13UABIM04203.rgb.jpg/100x100bb.jpg",
+        "d875ff17-aad2-4cd1-9bfc-d6333a44a2a4": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/1c/86/39/1c86394a-6b1a-64d0-84c3-882415654d12/15UMGIM14285.rgb.jpg/100x100bb.jpg",
         "899d54db-beff-4c2b-8324-69c1694d7800": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/c7/d2/bf/c7d2bffe-18b7-bd53-f426-b0f6bccbbc8b/05099970541953.jpg/100x100bb.jpg"
       }
     },
@@ -2946,7 +2948,7 @@
       }
     },
     "joan-jett-the-blackhearts": {
-      "fetchedAt": "2026-10-31T23:01:06.757Z",
+      "fetchedAt": "2026-11-30T20:06:19.456Z",
       "via": "id",
       "checked": [
         "5ed75d75-b112-38b9-992b-42f3488d62fb",
@@ -2959,7 +2961,8 @@
         "1878ed51-9321-3153-bf4d-4f7b8cd6652e",
         "44be22aa-16ae-36ce-b79c-ee4d74ddd01c",
         "4174bda3-98a6-40d2-b506-fafcb92fd6b0",
-        "70b2ba11-2fa1-447f-9c2e-b8e6d3d9fbb6"
+        "70b2ba11-2fa1-447f-9c2e-b8e6d3d9fbb6",
+        "965a55a6-4af5-4720-a838-e8f292ca4fd6"
       ],
       "covers": {
         "5ed75d75-b112-38b9-992b-42f3488d62fb": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ab/11/50/ab115097-b05e-fee8-61e1-4607fb82af89/886447254332_Cover.jpg/100x100bb.jpg",
@@ -2970,7 +2973,8 @@
         "be475573-38b7-3c22-be37-27033ff541e1": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/22/e5/f6/22e5f679-3611-6b48-e7b8-d38e9c335d25/886445300437.jpg/100x100bb.jpg",
         "2cba2aa5-3e5f-3e4a-99e3-da4090f8ddee": "https://is1-ssl.mzstatic.com/image/thumb/Music/7c/ae/b9/mzi.xloohtvf.jpg/100x100bb.jpg",
         "44be22aa-16ae-36ce-b79c-ee4d74ddd01c": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/db/15/5e/db155e0b-cc8c-0113-f20c-fc1906a618b8/886447254646_Cover.jpg/100x100bb.jpg",
-        "4174bda3-98a6-40d2-b506-fafcb92fd6b0": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9f/a6/82/9fa6826f-4577-b123-9a66-2d96c16e2824/886447254868_Cover.jpg/100x100bb.jpg"
+        "4174bda3-98a6-40d2-b506-fafcb92fd6b0": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9f/a6/82/9fa6826f-4577-b123-9a66-2d96c16e2824/886447254868_Cover.jpg/100x100bb.jpg",
+        "965a55a6-4af5-4720-a838-e8f292ca4fd6": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ab/11/50/ab115097-b05e-fee8-61e1-4607fb82af89/886447254332_Cover.jpg/100x100bb.jpg"
       }
     },
     "joe-jackson": {
@@ -5172,20 +5176,20 @@
       }
     },
     "the-art-of-noise": {
-      "fetchedAt": "2026-10-31T23:14:03.373Z",
+      "fetchedAt": "2026-11-30T20:06:22.882Z",
       "via": "id",
       "checked": [
+        "f70005c3-593e-4c94-bec3-d61c0a3e6a00",
         "a989c2cb-1331-3006-8e01-23e1d7530b75",
         "32602c3f-9c01-3f47-b069-38a6ba02f226",
         "1f6203b0-8038-43eb-8414-71541ff1f2df",
         "91befc1d-eade-3142-bc5c-f2039fe08f83",
         "43faea92-85c7-3452-abbc-4ee66aba7457",
         "18c08d50-950f-38c1-bef5-0e9aec220d24",
-        "881e0a5f-e5d1-4c3a-b432-06b9896c4ea2",
-        "c3cc3df3-e5b1-4272-8221-29275b12de7b",
-        "23fc780a-64f7-4da8-b4f2-1cd5ee387009"
+        "c3cc3df3-e5b1-4272-8221-29275b12de7b"
       ],
       "covers": {
+        "f70005c3-593e-4c94-bec3-d61c0a3e6a00": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/b2/bf/0d/b2bf0dc9-908e-03d8-02f8-c0f7d4dfc3f3/23UMGIM88967.rgb.jpg/100x100bb.jpg",
         "a989c2cb-1331-3006-8e01-23e1d7530b75": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/ee/2b/af/ee2baf45-2e5b-0f21-d38d-39ee860f358c/00602567503323.rgb.jpg/100x100bb.jpg",
         "32602c3f-9c01-3f47-b069-38a6ba02f226": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/8f/fb/1f/8ffb1f8b-cc70-e2b5-8c86-99a16e697455/825646110438.jpg/100x100bb.jpg",
         "1f6203b0-8038-43eb-8414-71541ff1f2df": "https://is1-ssl.mzstatic.com/image/thumb/Music7/v4/d9/5d/e5/d95de563-1557-4eea-c815-0e5944dc0022/825646111718.jpg/100x100bb.jpg",
@@ -6333,16 +6337,12 @@
       }
     },
     "yaz": {
-      "fetchedAt": "2026-10-31T23:24:35.214Z",
+      "fetchedAt": "2026-12-01T15:56:11.572Z",
       "via": "id",
       "checked": [
-        "ca189e76-5704-3097-8dad-b6e1923bc917",
-        "88ee7e72-8495-3db6-ac67-d712b59565c5"
+        "ccd8b75c-f2e7-4d11-892c-567657bf3dd1"
       ],
-      "covers": {
-        "ca189e76-5704-3097-8dad-b6e1923bc917": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/55/cb/bf/55cbbfdb-26f4-e1ec-ea6c-8f9c8031b673/s06.ssiefitl.jpg/100x100bb.jpg",
-        "88ee7e72-8495-3db6-ac67-d712b59565c5": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/42/3f/cf/423fcfa3-077f-2a9c-04da-7823ba6aa709/dj.qqnldmcp.jpg/100x100bb.jpg"
-      }
+      "covers": {}
     },
     "ziggy-marley": {
       "fetchedAt": "2026-10-31T23:24:38.388Z",

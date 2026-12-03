@@ -1,5 +1,6 @@
 # Cloudflare Worker Configuration
-# This worker injects dynamic meta tags for bots while keeping the SPA fast for humans
+# This worker injects per-route meta tags into every page (the same page for bots and people)
+# and answers a path the app does not route with a 404.
 
 name = "concerts-meta-injector"
 main = "worker.js"

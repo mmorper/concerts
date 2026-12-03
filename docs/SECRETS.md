@@ -53,7 +53,6 @@ the live runtime store; "CI" = GitHub Actions repo secret.
 |--------|---------|-------|
 | `SESSION_HMAC_KEY` | signs the short-lived Turnstile→session token | local dev mints sessions with `scripts/mint-dev-session.mjs` using the **same** value |
 | `TURNSTILE_SECRET` | Turnstile server-side verification (session issuance) | public **site** key is separate (frontend, not secret) |
-| `NOTIFY_WEBHOOK_URL` | optional ≥80%-cap tripwire push | optional — tripwire logs only if unset |
 
 `ACCESS_TEAM_DOMAIN` / `ACCESS_AUD` in `ask-chat/wrangler.toml` `[vars]` are **identifiers,
 not secrets** — they identify the Cloudflare Access app; knowing them grants nothing.
@@ -71,7 +70,20 @@ were set straight to prod, so there is normally no `.dev.vars` for this worker. 
 | `GA_IMPERSONATE_SUBJECT` | domain-wide-delegation subject the SA impersonates (`mike@morper.net`) | identifier-ish, not a credential; required because GA access is via DWD |
 | `GA_PROPERTY` | numeric GA4 property id (`343639505`) | not secret (an identifier); stored as a secret for convenience |
 | `REFRESH_KEY` | gates the manual-refresh endpoint (`GET /?key=…`) | optional; any random string. Rotate by `wrangler secret put` + re-share. |
-| `GH_TOKEN` | fine-grained PAT (`mmorper/concerts`, read Contents/Issues/PRs) for the Development tab | optional; expires — re-mint on the GitHub PAT page and re-put |
+| `GH_TOKEN` | fine-grained PAT (`mmorper/concerts`, read Contents/Issues/PRs) for the Development tab | optional; expires (current one: about 3 March 2027) — regenerate on the GitHub PAT page and re-put |
+
+**`OWNER_ALERT_KEY` is the exception: three homes.** It's the bearer key GitHub Actions jobs use
+to report alerts to `POST /alert` on this Worker (`docs/specs/implemented/global-owner-email.md`).
+
+| Home | Where |
+|---|---|
+| 1Password | the copy to restore from |
+| prod `wrangler secret` | `dashboard-refresh` |
+| GitHub Actions | repo secret `OWNER_ALERT_KEY` |
+
+Rotate all three together, or GitHub's reports get 401 and stop arriving. Unset on the Worker,
+`/alert` answers 503 to everyone. The endpoint's address is the GitHub Actions **variable**
+`OWNER_ALERT_URL` (not a secret).
 
 ### Now Spinning tokens — two tokens, several homes each (#687)
 

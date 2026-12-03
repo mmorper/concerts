@@ -2,7 +2,7 @@
   "name": "concerts-meta-injector",
   "version": "1.0.0",
   "private": true,
-  "description": "Cloudflare Worker injecting per-route meta tags for bots while passing humans straight through to the SPA",
+  "description": "Cloudflare Worker injecting per-route meta tags into every page, and answering unknown paths with a 404",
   "type": "module",
   "main": "worker.js",
   "scripts": {
@@ -12,7 +12,7 @@
     "test:watch": "vitest"
   },
   "devDependencies": {
-    "vitest": "^5.0.5",
-    "wrangler": "^4.156.0"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.0"
   }
 }
