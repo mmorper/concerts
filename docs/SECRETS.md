@@ -58,6 +58,17 @@ the live runtime store; "CI" = GitHub Actions repo secret.
 `ACCESS_TEAM_DOMAIN` / `ACCESS_AUD` in `ask-chat/wrangler.toml` `[vars]` are **identifiers,
 not secrets** — they identify the Cloudflare Access app; knowing them grants nothing.
 
+### Mac-only credentials (Google Analytics MCP server)
+
+For Claude on the Mac reading GA4 and registering custom dimensions. Setup:
+[`api-setup.md` → Google Analytics MCP server](./api-setup.md#google-analytics-mcp-server-claude-on-the-mac).
+Neither credential is ever in this repository, a cloud session or a Worker.
+
+| Credential | Homes | Rotate / revoke |
+|---|---|---|
+| OAuth client (Desktop app) JSON, with its client secret | 1Password ("GA MCP OAuth client") · `~/.config/analytics-mcp/client.json` on the Mac (mode 600) | Delete the client in Cloud Console → APIs & Services → Credentials, create a new one, replace both homes, sign in again |
+| Your sign-in (refresh token) from `gcloud auth application-default login` | `~/.config/gcloud/application_default_credentials.json` on the Mac only | `gcloud auth application-default revoke`, then sign in again. Other tools on the Mac that use application default credentials share this file |
+
 ### Worker-only secrets (dashboard-refresh) — prod `wrangler secret` (single home each)
 
 The operator dashboard's daily snapshot builder. Each has **one home** (the prod worker) — they
