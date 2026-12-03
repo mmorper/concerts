@@ -78,7 +78,7 @@ describe("comingUp", () => {
 describe("askedSummary", () => {
   const row = (day: string, q: string, n = 1, outcome = "answered", kind = "artist"): AskRow => ({ day, q, outcome, kind, n });
 
-  it("counts this week and last, and keeps questions asked at least twice", () => {
+  it("counts this week and last, and lists the week's questions most-asked first", () => {
     const out = askedSummary(
       [
         row("2026-12-01", "How many times have I seen The Cure?", 2),
@@ -92,7 +92,21 @@ describe("askedSummary", () => {
     );
     expect(out.thisWeek).toBe(4);
     expect(out.lastWeek).toBe(4);
-    expect(out.top).toEqual([{ term: "how many times have i seen the cure", n: 3 }]);
+    expect(out.top).toEqual([
+      { term: "how many times have i seen the cure", n: 3 },
+      { term: "glasgow", n: 1 },
+    ]);
+  });
+
+  it("still lists questions when none repeat, at most 5", () => {
+    const out = askedSummary(
+      ["q1", "q2", "q3", "q4", "q5", "q6"].map((q) => row("2026-12-02", q)),
+      [],
+      WEEK,
+    );
+    expect(out.thisWeek).toBe(6);
+    expect(out.top).toHaveLength(5);
+    expect(out.top.every((t) => t.n === 1)).toBe(true);
   });
 
   it("splits what it couldn't answer the dashboard's way, at most 5", () => {
@@ -355,6 +369,23 @@ describe("composeWeekly", () => {
     const { text } = composeWeekly(input);
     expect(text).toContain("- Wed 9 Dec: Depeche Mode, 1988, Rose Bowl.\n");
     expect(text).toContain("WHAT PEOPLE ASKED  (1 question, last week 0)");
+  });
+
+  it("puts a count only on a question asked more than once", () => {
+    const input = fullInput();
+    input.asked = {
+      thisWeek: 4,
+      lastWeek: 0,
+      top: [
+        { term: "top 5 songs played by social distortion", n: 2 },
+        { term: "what song has mike heard live the most", n: 1 },
+      ],
+      unanswered: [],
+    };
+    const { text } = composeWeekly(input);
+    expect(text).toContain(
+      'WHAT PEOPLE ASKED  (4 questions, last week 0)\n- "top 5 songs played by social distortion"  ×2\n- "what song has mike heard live the most"\n\n',
+    );
   });
 });
 

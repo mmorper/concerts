@@ -82,7 +82,8 @@ even on a quiet week, so **a Monday with no report means the system itself is do
 Monday to Sunday just ended. Built in `workers/dashboard-refresh/src/weekly.ts`.
 
 - **Coming up:** shows whose date falls in the next 7 days, with your photo and video counts.
-- **What people asked:** Ask questions this week and last, repeats, and what Ask couldn't answer.
+- **What people asked:** Ask questions this week and last, up to 5 of the week's questions (most-asked
+  first), and what Ask couldn't answer.
 - **What went out:** liner notes and On This Day posts published that week, and visits from social.
 - **Audience:** visitors against the 4-week average, returning share, spikes, top sources, pages
   and artists. A spike is a day at 3× the median of the 28 days before it and at least 50 visits.

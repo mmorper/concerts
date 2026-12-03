@@ -281,7 +281,7 @@ Day's scoring: the post is generated that morning, and the section only promises
 so in the email.
 
 **What people asked.** `ask_turns` for the last 7 days and the 7 before (the same AE SQL the
-dashboard uses). Top questions need n ≥ 2. "Couldn't answer" comes from the `contentGaps` and
+dashboard uses). The week's questions, most-asked first, with a ×n count on repeats. "Couldn't answer" comes from the `contentGaps` and
 `wishlist` logic in `assembleTopics`, run over 7 days instead of 30. Show at most 5.
 
 **What went out.** Posts whose `publishedAt` falls in the last 7 days, from `liner-notes.json` and
