@@ -53,8 +53,7 @@ export const BASELINE_DAYS = 28;
 export const TOP_N = 3;
 export const TOP_MIN = 3;
 
-/** Asked questions: a top question needs 2 askers; each list shows at most 5. */
-export const ASK_TOP_MIN = 2;
+/** Asked questions: each list shows at most 5, most-asked first. */
 export const ASK_MAX = 5;
 
 /** Syndication channels, as GA sees them: the syndicator tags links with utm_source=<channel>. */
@@ -173,7 +172,8 @@ export interface AskedSummary {
 }
 
 /**
- * Questions this week and last, the ones asked at least twice, and the ones Ask couldn't answer.
+ * Questions this week and last, the week's questions (most-asked first), and the ones Ask couldn't
+ * answer. A few questions a week is normal, so a question asked once is still listed.
  * "Couldn't answer" is the dashboard's own gap and wishlist logic (`assembleTopics`), over 7 days.
  */
 export function askedSummary(rows: AskRow[], archiveNames: string[], week: Week): AskedSummary {
@@ -185,7 +185,7 @@ export function askedSummary(rows: AskRow[], archiveNames: string[], week: Week)
   return {
     thisWeek: sum(thisRows),
     lastWeek: sum(rows.filter((r) => prev.has(r.day))),
-    top: topTopics(thisRows, 50).filter((x) => x.n >= ASK_TOP_MIN).slice(0, ASK_MAX),
+    top: topTopics(thisRows, ASK_MAX),
     unanswered: [...t.contentGaps, ...t.wishlist].sort((a, b) => b.n - a.n).slice(0, ASK_MAX),
   };
 }
@@ -410,7 +410,7 @@ function askedLines(a: AskedSummary | null): string[] {
   if (a === null) return ["WHAT PEOPLE ASKED", "- Ask data didn't load this week."];
   if (a.thisWeek === 0 && a.lastWeek === 0) return [];
   const lines = [`WHAT PEOPLE ASKED  (${plural(a.thisWeek, "question")}, last week ${a.lastWeek})`];
-  lines.push(...a.top.map((t) => `- "${t.term}"  ×${t.n}`));
+  lines.push(...a.top.map((t) => `- "${t.term}"${t.n > 1 ? `  ×${t.n}` : ""}`));
   if (a.unanswered.length) lines.push("Couldn't answer:", ...a.unanswered.map((t) => `- ${t.term}`));
   return lines;
 }
