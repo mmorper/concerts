@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:52:04.532Z",
+  "updatedAt": "2026-12-04T22:52:37.102Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -672,21 +672,23 @@
     {
       "slug": "maxi-priest-6-more-1991-festival-bill",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mvsdlauoz42x",
       "rkey": "3mvsdlauoz42x",
       "postedAt": "2026-09-18T14:04:54.011Z",
       "tier": 2,
-      "source": "venue-places"
+      "source": "venue-places",
+      "retractedAt": "2026-12-04T22:52:36.467Z"
     },
     {
       "slug": "maxi-priest-6-more-1991-festival-bill",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117292425145328861",
       "postedAt": "2026-09-18T14:06:16.117Z",
       "tier": 2,
-      "source": "venue-places"
+      "source": "venue-places",
+      "retractedAt": "2026-12-04T22:52:37.102Z"
     },
     {
       "slug": "my-west-coast-chapter-26-concerts-over-11-years",
