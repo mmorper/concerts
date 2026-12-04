@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T23:01:24.043Z",
+  "updatedAt": "2026-12-04T23:02:20.183Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -1572,21 +1572,23 @@
     {
       "slug": "the-human-league-8-more-2018-festival-bill",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mwtczodfbo2x",
       "rkey": "3mwtczodfbo2x",
       "postedAt": "2026-10-01T16:52:55.434Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "retractedAt": "2026-12-04T23:02:19.743Z"
     },
     {
       "slug": "the-human-league-8-more-2018-festival-bill",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117366702163651163",
       "postedAt": "2026-10-01T16:55:51.571Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "retractedAt": "2026-12-04T23:02:20.183Z"
     },
     {
       "slug": "the-smithereens-21-years-between-shows",
