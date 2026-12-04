@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T23:04:32.339Z",
+  "updatedAt": "2026-12-04T23:05:23.281Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -1718,7 +1718,7 @@
     {
       "slug": "universal-amphitheater-5-shows-over-3-decades",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mv7fw5y6kx2b",
       "rkey": "3mv7fw5y6kx2b",
       "postedAt": "2026-09-11T01:26:12.766Z",
@@ -1731,12 +1731,13 @@
           "postedAt": "2026-09-06T13:22:45.877Z",
           "replacedAt": "2026-09-11T01:26:10.614Z"
         }
-      ]
+      ],
+      "retractedAt": "2026-12-04T23:05:22.766Z"
     },
     {
       "slug": "universal-amphitheater-5-shows-over-3-decades",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117249800587081286",
       "postedAt": "2026-09-11T01:26:14.961Z",
       "tier": 2,
@@ -1747,7 +1748,8 @@
           "postedAt": "2026-09-06T13:26:27.103Z",
           "replacedAt": "2026-09-11T01:26:13.449Z"
         }
-      ]
+      ],
+      "retractedAt": "2026-12-04T23:05:23.281Z"
     },
     {
       "slug": "wham-caught-once-never-again",
