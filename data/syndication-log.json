@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T23:06:10.168Z",
+  "updatedAt": "2026-12-04T23:06:56.667Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -1775,7 +1775,7 @@
     {
       "slug": "ziggy-marley-17-4-years-before-love-is-my-religion",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mv76fcxlu22c",
       "rkey": "3mv76fcxlu22c",
       "postedAt": "2026-09-10T23:11:31.341Z",
@@ -1788,12 +1788,13 @@
           "postedAt": "2026-09-07T15:29:03.024Z",
           "replacedAt": "2026-09-10T23:11:29.384Z"
         }
-      ]
+      ],
+      "retractedAt": "2026-12-04T23:06:56.049Z"
     },
     {
       "slug": "ziggy-marley-17-4-years-before-love-is-my-religion",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117249263667071598",
       "postedAt": "2026-09-10T23:09:42.230Z",
       "tier": 2,
@@ -1804,7 +1805,8 @@
           "postedAt": "2026-09-07T15:31:42.194Z",
           "replacedAt": "2026-09-10T23:09:41.045Z"
         }
-      ]
+      ],
+      "retractedAt": "2026-12-04T23:06:56.667Z"
     },
     {
       "slug": "ziggy-marley-caught-once-never-again",
