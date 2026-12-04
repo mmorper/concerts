@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:56:12.729Z",
+  "updatedAt": "2026-12-04T22:56:56.703Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -1265,21 +1265,23 @@
     {
       "slug": "social-distortion-14-more-2018-festival-bill",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n33ibsm6aw2z",
       "rkey": "3n33ibsm6aw2z",
       "postedAt": "2026-11-24T20:29:01.719Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "retractedAt": "2026-12-04T22:56:55.919Z"
     },
     {
       "slug": "social-distortion-14-more-2018-festival-bill",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117673305298124896",
       "postedAt": "2026-11-24T20:29:04.411Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "retractedAt": "2026-12-04T22:56:56.703Z"
     },
     {
       "slug": "social-distortion-34-years-of-shows",
