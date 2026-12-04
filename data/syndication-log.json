@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T23:21:39.872Z",
+  "updatedAt": "2026-12-04T23:22:16.107Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -488,7 +488,7 @@
     {
       "slug": "irvine-meadows-16-shows-over-3-decades",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mv7fxsk6js2r",
       "rkey": "3mv7fxsk6js2r",
       "postedAt": "2026-09-11T01:27:07.958Z",
@@ -507,12 +507,13 @@
           "postedAt": "2026-09-10T23:05:07.420Z",
           "replacedAt": "2026-09-11T01:27:05.813Z"
         }
-      ]
+      ],
+      "retractedAt": "2026-12-04T23:22:15.637Z"
     },
     {
       "slug": "irvine-meadows-16-shows-over-3-decades",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117249804264482091",
       "postedAt": "2026-09-11T01:27:11.313Z",
       "tier": 2,
@@ -528,7 +529,8 @@
           "postedAt": "2026-09-10T23:05:10.272Z",
           "replacedAt": "2026-09-11T01:27:09.210Z"
         }
-      ]
+      ],
+      "retractedAt": "2026-12-04T23:22:16.107Z"
     },
     {
       "slug": "july-16-40-years-since-beach-boys",
