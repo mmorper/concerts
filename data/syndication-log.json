@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:41:44.602Z",
+  "updatedAt": "2026-12-04T22:42:48.553Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -103,21 +103,23 @@
     {
       "slug": "billy-idol-caught-once-never-again",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mx7u2bgd2t2u",
       "rkey": "3mx7u2bgd2t2u",
       "postedAt": "2026-10-06T16:29:25.889Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T22:42:47.690Z"
     },
     {
       "slug": "billy-idol-caught-once-never-again",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117394914156423404",
       "postedAt": "2026-10-06T16:30:32.295Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T22:42:48.553Z"
     },
     {
       "slug": "blancmange-caught-once-never-again",
