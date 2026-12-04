@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:53:16.532Z",
+  "updatedAt": "2026-12-04T22:53:58.673Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -748,21 +748,23 @@
     {
       "slug": "no-doubt-caught-once-never-again",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n2tlja2sq32o",
       "rkey": "3n2tlja2sq32o",
       "postedAt": "2026-11-21T17:05:34.051Z",
       "tier": 2,
-      "source": "artist-deezer"
+      "source": "artist-deezer",
+      "retractedAt": "2026-12-04T22:53:58.153Z"
     },
     {
       "slug": "no-doubt-caught-once-never-again",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117655521144481394",
       "postedAt": "2026-11-21T17:06:19.443Z",
       "tier": 2,
-      "source": "artist-deezer"
+      "source": "artist-deezer",
+      "retractedAt": "2026-12-04T22:53:58.673Z"
     },
     {
       "slug": "no-doubt-days-before-it-takes-a-nation-of-millions-to-hold-us-back-dropped",
