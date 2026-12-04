@@ -12,6 +12,8 @@ export interface Concert {
   state: string;
   cityState: string;
   reference?: string;
+  /** Who went: the owner, his wife, or both. Absent = not recorded. Never a name. */
+  attendedBy?: 'me' | 'wife' | 'both';
 
   // Parsed date fields
   year: number;

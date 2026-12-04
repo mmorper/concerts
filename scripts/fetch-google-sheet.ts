@@ -2,6 +2,7 @@ import { GoogleSheetsClient } from './utils/google-sheets-client'
 import { getCityCoordinates, getDefaultCoordinates } from '../src/utils/city-coordinates'
 import { normalizeArtistName, normalizeVenueName, normalizeGenreName } from '../src/utils/normalize.js'
 import { createBackup } from './utils/backup'
+import { parseAttendedBy, type AttendedBy } from './utils/attendance'
 import { writeFileSync, readFileSync, existsSync } from 'fs'
 import { join } from 'path'
 import * as dotenv from 'dotenv'
@@ -23,6 +24,7 @@ interface ProcessedConcert {
   state: string
   cityState: string
   reference?: string
+  attendedBy?: AttendedBy
   year: number
   month: number
   day: number
@@ -188,6 +190,7 @@ async function fetchGoogleSheet(options: { dryRun?: boolean } = {}) {
         state,
         cityState: row.cityState,
         reference: row.reference,
+        attendedBy: parseAttendedBy(row.who),
         year: date.getFullYear(),
         month: date.getMonth() + 1,
         day: date.getDate(),

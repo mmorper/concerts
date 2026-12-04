@@ -1,0 +1,71 @@
+import { describe, it, expect } from 'vitest'
+import { readFileSync } from 'fs'
+import { indoorWords, unknownNames, unsourcedRecollection, notAttended, venueSetting } from '../../scripts/liner-notes/gates'
+import { parseAttendedBy, ownerAttended } from '../../scripts/utils/attendance'
+
+describe('attendance', () => {
+  it('maps the sheet cell to a neutral value, never a name', () => {
+    expect(parseAttendedBy('Mike', 'Mike')).toBe('me')
+    expect(parseAttendedBy(' mike ', 'Mike')).toBe('me')
+    expect(parseAttendedBy('Someone', 'Mike')).toBe('wife')
+    expect(parseAttendedBy('Mike, Someone', 'Mike')).toBe('both')
+    expect(parseAttendedBy('Someone & Mike', 'Mike')).toBe('both')
+    expect(parseAttendedBy('', 'Mike')).toBeUndefined()
+    expect(parseAttendedBy(undefined, 'Mike')).toBeUndefined()
+  })
+  it('does not read unknown attendance as the owner being there', () => {
+    expect(ownerAttended(undefined)).toBe(false)
+    expect(ownerAttended('wife')).toBe(false)
+    expect(ownerAttended('both')).toBe(true)
+  })
+  it('flags a show the owner missed, and leaves unrecorded shows alone', () => {
+    expect(notAttended([{ date: '1987-01-01', attendedBy: 'wife' }, { date: '1990-01-01', attendedBy: 'both' }, { date: '1991-01-01' }]))
+      .toEqual([{ rule: 'not-attended', detail: '1987-01-01: the owner was not at this show' }])
+  })
+})
+
+describe('venue settings', () => {
+  it('covers every venue in the archive', () => {
+    const venues = Object.keys(JSON.parse(readFileSync('public/data/venues-metadata.json', 'utf8')))
+    const listed = JSON.parse(readFileSync('data/venue-settings.json', 'utf8')).venues
+    expect(venues.filter(v => !(v in listed))).toEqual([])
+  })
+  it('knows an amphitheatre from a club', () => {
+    expect(venueSetting('irvine-meadows')).toBe('outdoor')
+    expect(venueSetting('9-30-club')).toBe('indoor')
+    expect(venueSetting('a-venue-added-tomorrow')).toBe('unsure')
+  })
+})
+
+describe('indoor words', () => {
+  it('rejects "room" for an amphitheatre or an unknown venue', () => {
+    expect(indoorWords('More than any other room I have been to.', ['outdoor'])).toHaveLength(1)
+    expect(indoorWords('The whole room sang.', ['unsure'])).toHaveLength(1)
+    expect(indoorWords('The whole room sang.', ['indoor', 'outdoor'])).toHaveLength(1)
+    expect(indoorWords('The whole room sang.', [])).toHaveLength(1)
+  })
+  it('allows it indoors, and leaves innocent words alone', () => {
+    expect(indoorWords('The whole room sang.', ['indoor'])).toEqual([])
+    expect(indoorWords('There was no room to move and we met in the hallway.', ['outdoor'])).toEqual([])
+  })
+})
+
+describe('names', () => {
+  const known = ['Adam Ant', 'Irvine Meadows', 'Irvine, California', 'Goody Two Shoes']
+  it('flags a person who is not a performer', () => {
+    expect(unknownNames('I went with my neighbor Pat to see Adam Ant at Irvine Meadows.', known).map(i => i.detail)).toEqual([
+      expect.stringContaining('"Pat"'),
+    ])
+  })
+  it('passes acts, places, titles, months and sentence openers', () => {
+    expect(unknownNames("Adam Ant played Goody Two Shoes in March. My neighbor's brother drove us to Irvine.", known)).toEqual([])
+  })
+})
+
+describe('recollection', () => {
+  it('needs an owner interview behind it', () => {
+    expect(unsourcedRecollection('I remember it being really cold.', false)).toHaveLength(1)
+    expect(unsourcedRecollection('I remember it being really cold.', true)).toEqual([])
+    expect(unsourcedRecollection('I saw them five times at this venue.', false)).toEqual([])
+  })
+})

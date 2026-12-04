@@ -10,6 +10,52 @@
 
 ---
 
+## The Writing Standard (applies to everything published)
+
+This section governs every piece of text the site publishes or posts: Liner Notes,
+their headlines, social copy, On This Day posts, MCP narrations and the How It Works
+chapters. Where a later section of this file disagrees with it, this section wins.
+
+**The test:** would a person who goes to a lot of concerts say this to a friend, and
+would the friend be glad they did? If a sentence exists because a slot needed filling,
+cut it. A week with nothing worth saying publishes nothing.
+
+1. **I was there.** The archive is one person's concert-going. Every note is written
+   by someone who attended, never as coverage of an event. A note may only stand on
+   shows the owner attended (`attendedBy` is `me` or `both`). Default to "I"; use "we"
+   only where the owner has said who "we" was.
+2. **Attendance facts are always fair game.** That I was there, where and when, who
+   played, what the setlist records, where the night falls among my shows, my own
+   photographs.
+3. **Memory is supplied, never invented.** Feelings, sensory detail, the weather, the
+   crowd, who came along, what I thought: only from the owner's interview answers, in
+   his meaning. No interview, no recollection. An honest note without a memory is a
+   note about the finding.
+4. **The finding leads; the memory is the human part.** A note is built on something
+   the data or the outside record turns up (a pattern across shows, a setlist oddity,
+   what happened to the band or the venue next). It is not a paraphrase of an
+   interview. Some notes need no interview at all.
+5. **No names.** Performers are named. Everyone else is "my wife", "my neighbor",
+   "a friend", "the kids".
+6. **No criticism of performers.** Say what was good, or say nothing. No rankings of
+   who was worse, no verdicts on records or careers.
+7. **Call the venue what it is.** Many are amphitheatres, stadiums, fields and
+   racetracks. "Room", "hall" and "ceiling" are for venues listed as indoor in
+   `data/venue-settings.json`. "Venue", "stage", "crowd", or the name itself always work.
+8. **Nothing that will be wrong next year.** No "still", "to this day", "has never
+   since" about things that can change.
+9. **Plain sentences.** Say the thing. No drumroll before a point, no line written to
+   be quoted, no summing-up sentence that repeats the paragraph, no groups of three
+   by reflex, no "not X but Y" setups. Length follows the story: two sentences if
+   that is all there is, several paragraphs if the night earns it.
+10. **Channel limits are hard limits.** Social text obeys `scripts/syndication/budgets.ts`.
+
+Rules 1, 5, 7 and the "no interview, no recollection" half of rule 3 are enforced in
+`scripts/liner-notes/gates.ts`; rules 6 and 8 in `voice-check.ts`. The rest are judged
+by the rubric.
+
+---
+
 ## The Voice
 
 **Tone:** Warm, inviting, slightly reverent about live music. Like telling a close friend about your record collection — personal, specific, a little wry.
@@ -29,11 +75,12 @@
 
 Every post must:
 
-- Be **2–5 sentences** (not a paragraph, not a one-liner)
 - Name **specific artists, venues, and years**
-- Include **at least one number** (years apart, concert count, attendance, etc.)
-- End with something **human** — a reaction, reflection, or wry observation
 - Be **self-contained** — no "as I mentioned above" or forward references
+- Be as long as the story needs and no longer (see the Writing Standard, rule 9)
+
+There is no required sentence count, no required number, and no required closing
+reflection. Those three rules produced notes that all had the same shape.
 
 ---
 
@@ -52,7 +99,7 @@ Lead with "I" and the personal moment. Bridge to what it meant.
 ### Deep-Cut Correlation (`"deep-cut"`)
 Lead with the surprising discovery. Prove it with the data. React to it.
 
-> *"I've been to the Hollywood Palladium 14 times across four decades, which I only noticed when sorting by venue. That's more than any other room — more than the Forum, more than the Staples Center. Apparently I have a type."*
+> *"I've been to the Hollywood Palladium 14 times across four decades, which I only noticed when sorting by venue. That's more than any other venue — more than the Forum, more than the Staples Center. Apparently I have a type."*
 
 ---
 
@@ -349,9 +396,7 @@ way, and is simply not eligible to syndicate.
 Before accepting generated prose, verify:
 
 - [ ] Written in first person (contains "I" or "my")
-- [ ] 2–5 sentences
 - [ ] Names at least one specific artist, venue, or year
-- [ ] Contains at least one number
 - [ ] No Tier 3 cultural references
 - [ ] No album named that is not in the finding's data points (v6.0)
 - [ ] `road-tested` claims the album, never the song's existence (v6.0)
@@ -376,13 +421,8 @@ And for the social payload (`checkSocial`) ✨ v7.0:
 
 ## Anthropic API Parameters
 
-```typescript
-model: "claude-sonnet-4-6"
-max_tokens: 400
-temperature: 0.7
-```
-
-Temperature 0.7 balances creativity with factual grounding. Do not lower below 0.5 (output becomes dry) or raise above 0.9 (hallucination risk increases).
+The model and request settings live in code (`scripts/liner-notes/generate.ts`,
+`social.ts`), not here. This file used to restate them and went stale.
 
 ---
 
@@ -392,4 +432,4 @@ Full voice and generation spec: `docs/specs/future/agentic-liner-notes-v3.md`
 - System prompt design: "Story Generator — Agentic Prose Layer"
 - Cultural context tiers: "Cultural Context Correlation (Era Flavor)"
 
-**Last Updated:** 2026-08-07
+**Last Updated:** 2026-12-04
