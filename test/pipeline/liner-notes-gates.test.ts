@@ -8,11 +8,17 @@ describe('attendance', () => {
     const cells = ['Mike', ' mike ', 'Zaphod', 'Mike, Zaphod', 'Zaphod & Mike', '', undefined, 'Zaphod']
     expect(resolveAttendance(cells, 'Mike').values).toEqual(['me', 'me', 'wife', 'both', 'both', undefined, undefined, 'wife'])
   })
-  it('leaves anything else unrecorded instead of guessing', () => {
-    const cells = ['Mike, Zaphod', 'Zaphod', '?', 'Mike and friends', 'Mike (solo)', 'x', 'Trillian']
+  it('ignores other people in the cell and never stores them', () => {
+    const cells = ['Mike, Zaphod', 'Zaphod', 'Mike, Trillian', 'Mike, Zaphod, Trillian, Ford', 'Zaphod, Ford', 'Mike and friends']
     const { values, unreadable } = resolveAttendance(cells, 'Mike')
-    expect(values).toEqual(['both', 'wife', undefined, undefined, undefined, undefined, undefined])
-    expect(unreadable).toEqual([2, 3, 4, 5, 6])
+    expect(values).toEqual(['both', 'wife', 'me', 'both', 'wife', 'me'])
+    expect(unreadable).toEqual([])
+  })
+  it('leaves a cell unrecorded when it is not names, or names neither of the two', () => {
+    const cells = ['Mike, Zaphod', 'Zaphod', '?', 'Mike (solo)', 'Trillian', 'Ford, Trillian']
+    const { values, unreadable } = resolveAttendance(cells, 'Mike')
+    expect(values).toEqual(['both', 'wife', undefined, undefined, undefined, undefined])
+    expect(unreadable).toEqual([2, 3, 4, 5])
   })
   it('does not read unknown attendance as the owner being there', () => {
     expect(ownerAttended(undefined)).toBe(false)

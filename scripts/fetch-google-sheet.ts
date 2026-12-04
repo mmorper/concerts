@@ -173,7 +173,7 @@ async function fetchGoogleSheet(options: { dryRun?: boolean } = {}) {
     // Who attended, as a neutral value (see scripts/utils/attendance.ts)
     const attendance = resolveAttendance(validRows.map(row => row.who))
     if (attendance.unreadable.length > 0) {
-      console.warn(`⚠️  ${attendance.unreadable.length} row(s) have a "who" cell that is not just the two expected names; attendance left unrecorded for them`)
+      console.warn(`⚠️  ${attendance.unreadable.length} row(s) have a "who" cell that could not be read as a list of names including the owner or his wife; attendance left unrecorded for them`)
     }
 
     // Process and enrich data

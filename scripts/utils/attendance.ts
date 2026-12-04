@@ -8,8 +8,10 @@
  *
  * Only the owner's name is known here. The other attendee is whoever the sheet
  * names most often besides the owner; that name is used for this run and never
- * written anywhere. Any cell that is not made of exactly those two names
- * ("?", "Mike and friends", a typo) resolves to undefined rather than a guess.
+ * written anywhere. A cell may list other people too (friends, family); they
+ * are ignored and never stored. A cell that is not a list of bare names ("?",
+ * "Mike (solo)"), or that names neither of the two, resolves to undefined
+ * rather than a guess.
  */
 export type AttendedBy = 'me' | 'wife' | 'both'
 
@@ -43,13 +45,10 @@ export function resolveAttendance(
   const values = parsed.map((names, i): AttendedBy | undefined => {
     if (names && names.length === 0) return undefined // blank: not recorded
     const set = new Set(names ?? [])
-    const ok = names !== null && [...set].every(n => n === owner || n === other)
-    if (!ok) {
-      unreadable.push(i)
-      return undefined
-    }
-    if (set.has(owner)) return set.size > 1 ? 'both' : 'me'
-    return 'wife'
+    if (set.has(owner)) return other !== undefined && set.has(other) ? 'both' : 'me'
+    if (other !== undefined && set.has(other)) return 'wife'
+    unreadable.push(i)
+    return undefined
   })
   return { values, unreadable }
 }
