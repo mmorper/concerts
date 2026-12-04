@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T23:22:16.107Z",
+  "updatedAt": "2026-12-04T23:56:14.524Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -232,21 +232,23 @@
     {
       "slug": "depeche-mode-38-years-of-shows-2",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mw6xunt6cg2v",
       "rkey": "3mw6xunt6cg2v",
       "postedAt": "2026-09-23T14:40:02.466Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "retractedAt": "2026-12-04T23:56:13.912Z"
     },
     {
       "slug": "depeche-mode-38-years-of-shows-2",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117320876802257954",
       "postedAt": "2026-09-23T14:41:52.017Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "retractedAt": "2026-12-04T23:56:14.524Z"
     },
     {
       "slug": "duran-duran-21-years-between-shows",
