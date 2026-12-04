@@ -9,11 +9,13 @@ name: On This Day
 # Measured yield: ~73 posts a year, about 1.4 a week, clustered rather than even.
 
 on:
-  schedule:
-    # 07:00 UTC daily — an hour before Liner Notes on Mondays, so a day that
-    # produces both has the On This Day card written before the weekly note
-    # starts competing for the same Anthropic rate limit.
-    - cron: '0 7 * * *'
+  # SCHEDULE OFF since 2026-12-04, while the writing-quality rework is in
+  # progress. Manual runs still work. To restore, uncomment the block below:
+  # schedule:
+  #   # 07:00 UTC daily — an hour before Liner Notes on Mondays, so a day that
+  #   # produces both has the On This Day card written before the weekly note
+  #   # starts competing for the same Anthropic rate limit.
+  #   - cron: '0 7 * * *'
   workflow_dispatch:
     inputs:
       date:
