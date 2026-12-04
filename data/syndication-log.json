@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T23:03:02.809Z",
+  "updatedAt": "2026-12-04T23:03:43.825Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -1633,21 +1633,23 @@
     {
       "slug": "thompson-twins-in-1984-the-year-of-1984-los-angeles-summer-olympics",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mx2okhuego2s",
       "rkey": "3mx2okhuego2s",
       "postedAt": "2026-10-04T15:07:48.389Z",
       "tier": 2,
-      "source": "venue-archival"
+      "source": "venue-archival",
+      "retractedAt": "2026-12-04T23:03:43.287Z"
     },
     {
       "slug": "thompson-twins-in-1984-the-year-of-1984-los-angeles-summer-olympics",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117383277988344547",
       "postedAt": "2026-10-04T15:11:18.501Z",
       "tier": 2,
-      "source": "venue-archival"
+      "source": "venue-archival",
+      "retractedAt": "2026-12-04T23:03:43.825Z"
     },
     {
       "slug": "thompson-twins-in-1984-what-was-in-the-air",
