@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:57:33.786Z",
+  "updatedAt": "2026-12-04T22:58:16.677Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -1341,7 +1341,7 @@
     {
       "slug": "sting-days-after-nevermind-dropped",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n2mzmi6iay2z",
       "rkey": "3n2mzmi6iay2z",
       "postedAt": "2026-11-19T02:29:17.503Z",
@@ -1354,12 +1354,13 @@
           "postedAt": "2026-11-18T18:38:04.498Z",
           "replacedAt": "2026-11-19T02:29:15.436Z"
         }
-      ]
+      ],
+      "retractedAt": "2026-12-04T22:58:16.168Z"
     },
     {
       "slug": "sting-days-after-nevermind-dropped",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117640748077818595",
       "postedAt": "2026-11-19T02:29:20.253Z",
       "tier": 2,
@@ -1370,7 +1371,8 @@
           "postedAt": "2026-11-18T18:41:13.274Z",
           "replacedAt": "2026-11-19T02:29:18.583Z"
         }
-      ]
+      ],
+      "retractedAt": "2026-12-04T22:58:16.677Z"
     },
     {
       "slug": "stryper-caught-once-never-again",
