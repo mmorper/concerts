@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:51:19.647Z",
+  "updatedAt": "2026-12-04T22:52:04.532Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -651,21 +651,23 @@
     {
       "slug": "march-23-21-years-since-social-distortion",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3myhw36kthx25",
       "rkey": "3myhw36kthx25",
       "postedAt": "2026-10-22T14:52:13.467Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "retractedAt": "2026-12-04T22:52:03.936Z"
     },
     {
       "slug": "march-23-21-years-since-social-distortion",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117485129159938427",
       "postedAt": "2026-10-22T14:53:24.006Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "retractedAt": "2026-12-04T22:52:04.532Z"
     },
     {
       "slug": "maxi-priest-6-more-1991-festival-bill",
