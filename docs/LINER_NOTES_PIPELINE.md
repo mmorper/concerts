@@ -328,6 +328,12 @@ npm run propose:stories -- --leads # print the leads only; no model call
 
 New proposals are appended to `data/story-proposals.json` with `status: "proposed"`. The step never changes the status of an earlier proposal.
 
+### The interview
+
+`/interview` (`.claude/commands/interview.md`) asks the owner about open proposals and recent shows in one batch. `npm run interview:brief` (`scripts/liner-notes/interview-brief.ts`) builds the batch: each question sits beside the date, bill, setlist and photos already on file. It never includes a future show, a show the owner did not attend, or a show that already has a memory.
+
+His raw answers are saved in the private repository `mmorper/concert-memories`. This repository receives a short, name-free restatement in `data/owner-facts.json` with a `show` date. A fact with a `show` is a memory of that night: `memoriesOf()` in `fact-sheet.ts` returns it for notes about that show, and it is left out of the general "owner-confirmed facts" section that every note sees.
+
 ---
 
 ## Syndication Stage (v7.0, #323)

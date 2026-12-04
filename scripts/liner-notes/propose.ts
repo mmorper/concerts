@@ -231,7 +231,7 @@ async function main() {
   }
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()!)) {
+if (process.argv[1]?.endsWith("propose.ts")) {
   main().catch(err => {
     console.error(err);
     process.exit(1);

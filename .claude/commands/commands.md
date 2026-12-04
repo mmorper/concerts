@@ -20,6 +20,7 @@ Slash commands for common workflows. Run these in Claude Code with `/{command}`.
 | `/validate` | Run all checks | Before releases, after data changes |
 | `/data-refresh` | Refresh data pipeline | Adding concerts, monthly maintenance |
 | `/media-add` | Add a show's media from chat | New photos or videos from a show |
+| `/interview` | Ask the owner about shows and story ideas | After new shows or new story proposals |
 | `/seo` | SEO analysis report | Monthly audits, after improvements |
 | `/preview` | Start dev server | Local development with context |
 | `/hotfix` | Emergency patch | Urgent production fixes |

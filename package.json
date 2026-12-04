@@ -70,6 +70,7 @@
     "generate:liner-notes-rss": "tsx scripts/generate-liner-notes-rss.ts",
     "generate:liner-notes": "tsx scripts/liner-notes/index.ts",
     "propose:stories": "tsx scripts/liner-notes/propose.ts",
+    "interview:brief": "tsx scripts/liner-notes/interview-brief.ts",
     "syndicate": "tsx scripts/syndication/index.ts",
     "harvest:handles": "tsx scripts/syndication/harvest-handles.ts",
     "contact-sheet": "tsx scripts/syndication/contact-sheet.ts",
