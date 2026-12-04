@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:43:31.448Z",
+  "updatedAt": "2026-12-04T22:44:14.119Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -169,21 +169,23 @@
     {
       "slug": "concert-150-my-150th-show",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3myal37nwoj2k",
       "rkey": "3myal37nwoj2k",
       "postedAt": "2026-10-19T16:46:45.304Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "retractedAt": "2026-12-04T22:44:13.349Z"
     },
     {
       "slug": "concert-150-my-150th-show",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117468601038851185",
       "postedAt": "2026-10-19T16:50:05.243Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "retractedAt": "2026-12-04T22:44:14.119Z"
     },
     {
       "slug": "crowded-house-from-opener-to-headliner",
