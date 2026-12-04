@@ -8,8 +8,10 @@ name: Liner Notes
 # Generated prose is committed directly (no review gate).
 
 on:
-  schedule:
-    - cron: '0 8 * * 1'  # Mondays 08:00 UTC (after Data Refresh)
+  # SCHEDULE OFF since 2026-12-04, while the writing-quality rework is in
+  # progress. Manual runs still work. To restore, uncomment these two lines:
+  # schedule:
+  #   - cron: '0 8 * * 1'  # Mondays 08:00 UTC (after Data Refresh)
   workflow_dispatch:
     inputs:
       mode:

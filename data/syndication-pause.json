@@ -1,6 +1,5 @@
 {
-  "paused": false,
-  "reason": "Development in progress — Phases 2-3 and the brand assets are still landing. Resume only when Mike says so.",
-  "pausedAt": "2026-08-22T16:41:49.288Z",
-  "resumedAt": "2026-09-05T19:13:59.276Z"
+  "paused": true,
+  "reason": "Writing-quality rework in progress: notes and social copy are being rebuilt so nothing invented or formulaic goes out. Resume only when Mike says so.",
+  "pausedAt": "2026-12-04T17:51:00.000Z"
 }

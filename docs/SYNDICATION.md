@@ -219,6 +219,12 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 
 ### Schedule (UTC)
 
+> ⏸ **Paused since 2026-12-04** for the writing-quality rework. The kill switch
+> is engaged, and the On This Day and Liner Notes schedules are commented out in
+> their workflow files so no new copy is written in the meantime. Both still
+> run by hand. To restart: uncomment the two `schedule:` blocks, then resume the
+> switch. The table below is the normal schedule.
+
 | Time | Workflow | What it does |
 |---|---|---|
 | 07:00 daily | On This Day | Scores today; publishes if it clears the bar. **Most days: nothing.** |
