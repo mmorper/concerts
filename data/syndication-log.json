@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T07:33:35.774Z",
+  "updatedAt": "2026-12-04T22:41:44.602Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -58,21 +58,23 @@
     {
       "slug": "april-12-40-years-since-the-alarm",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n2jpuhvxkc23",
       "rkey": "3n2jpuhvxkc23",
       "postedAt": "2026-11-17T18:56:49.188Z",
       "tier": 2,
-      "source": "artist-deezer"
+      "source": "artist-deezer",
+      "retractedAt": "2026-12-04T22:41:43.928Z"
     },
     {
       "slug": "april-12-40-years-since-the-alarm",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117633307309013461",
       "postedAt": "2026-11-17T18:57:03.312Z",
       "tier": 2,
-      "source": "artist-deezer"
+      "source": "artist-deezer",
+      "retractedAt": "2026-12-04T22:41:44.602Z"
     },
     {
       "slug": "april-15-40-years-since-blancmange",
