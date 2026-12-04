@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:56:56.703Z",
+  "updatedAt": "2026-12-04T22:57:33.786Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -1305,7 +1305,7 @@
     {
       "slug": "squeeze-from-opener-to-headliner",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mv765cdcre2c",
       "rkey": "3mv765cdcre2c",
       "postedAt": "2026-09-10T23:07:02.918Z",
@@ -1318,12 +1318,13 @@
           "postedAt": "2026-09-09T14:08:08.751Z",
           "replacedAt": "2026-09-10T23:07:00.242Z"
         }
-      ]
+      ],
+      "retractedAt": "2026-12-04T22:57:33.147Z"
     },
     {
       "slug": "squeeze-from-opener-to-headliner",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117249253356817537",
       "postedAt": "2026-09-10T23:07:04.969Z",
       "tier": 2,
@@ -1334,7 +1335,8 @@
           "postedAt": "2026-09-09T14:11:18.710Z",
           "replacedAt": "2026-09-10T23:07:03.214Z"
         }
-      ]
+      ],
+      "retractedAt": "2026-12-04T22:57:33.786Z"
     },
     {
       "slug": "sting-days-after-nevermind-dropped",
