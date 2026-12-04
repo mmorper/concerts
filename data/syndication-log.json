@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:49:55.050Z",
+  "updatedAt": "2026-12-04T22:50:43.207Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -594,7 +594,7 @@
     {
       "slug": "kia-forum-5-shows-over-3-decades",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mv75yi6qxv2o",
       "rkey": "3mv75yi6qxv2o",
       "postedAt": "2026-09-10T23:04:20.584Z",
@@ -607,12 +607,13 @@
           "postedAt": "2026-09-05T19:41:55.380Z",
           "replacedAt": "2026-09-10T23:04:18.733Z"
         }
-      ]
+      ],
+      "retractedAt": "2026-12-04T22:50:42.866Z"
     },
     {
       "slug": "kia-forum-5-shows-over-3-decades",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117249242691705353",
       "postedAt": "2026-09-10T23:04:22.203Z",
       "tier": 2,
@@ -623,7 +624,8 @@
           "postedAt": "2026-09-05T19:43:28.483Z",
           "replacedAt": "2026-09-10T23:04:21.014Z"
         }
-      ]
+      ],
+      "retractedAt": "2026-12-04T22:50:43.207Z"
     },
     {
       "slug": "march-22-13-years-since-bad-religion",
