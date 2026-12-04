@@ -13,6 +13,8 @@ export interface RawConcertRow {
   venue: string
   cityState: string
   reference?: string
+  /** Raw "who" cell: first names of who attended. Never written to generated data. */
+  who?: string
   openers: string[] // Parsed from Opener_ columns
 }
 
@@ -121,6 +123,7 @@ export class GoogleSheetsClient {
       const genreCol = this.getColumnIndex(columnMap, 'genre_headliner', 'genre')
       const openerCol = this.getColumnIndex(columnMap, 'opener')
       const referenceCol = this.getColumnIndex(columnMap, 'reference')
+      const whoCol = this.getColumnIndex(columnMap, 'who')
 
       // Log warnings for missing optional columns
       if (genreCol === undefined) {
@@ -169,6 +172,7 @@ export class GoogleSheetsClient {
           }
 
           const reference = referenceCol !== undefined ? row[referenceCol] : undefined
+          const who = whoCol !== undefined ? row[whoCol] : undefined
 
           // Parse additional openers from Opener_1 through Opener_N columns
           const openers: string[] = []
@@ -201,6 +205,7 @@ export class GoogleSheetsClient {
             venue,
             cityState,
             reference,
+            who,
             openers,
           } as RawConcertRow
         } catch (error) {

@@ -2,6 +2,7 @@ import { GoogleSheetsClient } from './utils/google-sheets-client'
 import { getCityCoordinates, getDefaultCoordinates } from '../src/utils/city-coordinates'
 import { normalizeArtistName, normalizeVenueName, normalizeGenreName } from '../src/utils/normalize.js'
 import { createBackup } from './utils/backup'
+import { resolveAttendance, type AttendedBy } from './utils/attendance'
 import { writeFileSync, readFileSync, existsSync } from 'fs'
 import { join } from 'path'
 import * as dotenv from 'dotenv'
@@ -23,6 +24,7 @@ interface ProcessedConcert {
   state: string
   cityState: string
   reference?: string
+  attendedBy?: AttendedBy
   year: number
   month: number
   day: number
@@ -168,6 +170,12 @@ async function fetchGoogleSheet(options: { dryRun?: boolean } = {}) {
     const geocodeCache = loadGeocodeCache()
     console.log(`📍 Loaded geocode cache with ${geocodeCache.size} venue locations\n`)
 
+    // Who attended, as a neutral value (see scripts/utils/attendance.ts)
+    const attendance = resolveAttendance(validRows.map(row => row.who))
+    if (attendance.unreadable.length > 0) {
+      console.warn(`⚠️  ${attendance.unreadable.length} row(s) have a "who" cell that is not just the two expected names; attendance left unrecorded for them`)
+    }
+
     // Process and enrich data
     const concerts: ProcessedConcert[] = validRows.map((row, index) => {
       const date = new Date(row.date)
@@ -188,6 +196,7 @@ async function fetchGoogleSheet(options: { dryRun?: boolean } = {}) {
         state,
         cityState: row.cityState,
         reference: row.reference,
+        attendedBy: attendance.values[index],
         year: date.getFullYear(),
         month: date.getMonth() + 1,
         day: date.getDate(),
