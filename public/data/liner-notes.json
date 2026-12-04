@@ -8,7 +8,7 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "Depeche Mode: 38 Years of Shows",
-      "prose": "I saw Depeche Mode first at Irvine Meadows in 1985, and the last time was Kia Forum in Inglewood, almost 38 years later in March 2023. Five shows, five different venues, and the one constant across all of them was \"Everything Counts\" — every single time, it was there. I think about that span more than I think about any one night: a song that outlasted the rooms it was played in, and outlasted a fair amount of my own life too. Thirty-seven years, eleven months, same band, same song closing the gap every time.",
+      "prose": "I saw Depeche Mode first at Irvine Meadows in 1985, and the last time was at the Kia Forum in Inglewood, almost 38 years later in March 2023. Five shows, five different venues, and \"Everything Counts\" was played at every one.",
       "image": {
         "url": "/images/shows/2023-03-28-depeche-mode-01.jpg",
         "alt": "Depeche Mode",
@@ -76,9 +76,7 @@
           "type": "timeline"
         }
       ],
-      "relatedSlugs": [
-        "25-shows-in-a-row-on-the-west-coast-1989-1999"
-      ],
+      "relatedSlugs": [],
       "score": 41,
       "detector": "artist-longevity",
       "publishedAt": "2026-11-23T19:58:10.235Z",
@@ -102,7 +100,7 @@
       "category": "cultural",
       "temporality": "evergreen",
       "headline": "Crowded House: From Opener to Headliner",
-      "prose": "Opening slots are where you learn whether a band has staying power, and Crowded House answered that slowly. I caught them on September 18, 1993 at the Olympic Velodrome in Carson, California, opening for Peter Gabriel — one show, one setlist, nothing to suggest what was coming. Almost 29 years and 8 months later, I watched them headline The Wiltern in Los Angeles, and five songs bridged the gap: \"When You Come,\" \"Fall at Your Feet,\" \"Private Universe,\" \"Don't Dream It's Over,\" and \"Weather With You\" showed up in both sets. Same songs, completely different room — I went from standing in a stadium crowd waiting for Peter Gabriel to standing in a theater that existed just for them.",
+      "prose": "I caught Crowded House on September 18, 1993 at the Olympic Velodrome in Carson, opening for Peter Gabriel. Almost 29 years and 8 months later, I watched them headline The Wiltern in Los Angeles. Five songs were in both sets: \"When You Come,\" \"Fall at Your Feet,\" \"Private Universe,\" \"Don't Dream It's Over,\" and \"Weather With You.\"",
       "image": {
         "url": "/images/shows/2023-05-09-crowded-house-02.jpg",
         "alt": "Crowded House",
@@ -169,9 +167,7 @@
           "type": "timeline"
         }
       ],
-      "relatedSlugs": [
-        "25-shows-in-a-row-on-the-west-coast-1989-1999"
-      ],
+      "relatedSlugs": [],
       "score": 30,
       "detector": "opener-to-headliner",
       "publishedAt": "2026-11-09T22:44:52.542Z",
@@ -190,159 +186,12 @@
       }
     },
     {
-      "id": "geographic-west-coast-1989",
-      "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
-      "category": "personal",
-      "temporality": "evergreen",
-      "headline": "25 Shows in a Row on the West Coast, 1989–1999",
-      "prose": "I caught Howard Jones at Universal Amphitheater on July 5, 1989, and from there I settled into a run of 25 straight West Coast shows that didn't let up until Alien Fashion Show at Club Caprice in Redondo Beach on April 2, 1999 — nearly nine years and eight months apart. In between, I moved through 16 different venues and saw 21 different artists, all without a show from anywhere else breaking the chain. Before that run started, my last stop had been the Beach Boys in Phoenix in November 1988. After Alien Fashion Show closed it out, I didn't land on the West Coast again for a while — my next show was The Art of Noise in Boston that October. Twenty-five shows is a lot of parking lots in the same stretch of coastline, and I only notice the shape of it now, looking back.",
-      "image": {
-        "url": "/images/venues/universalamphitheater-1.jpg",
-        "alt": "Universal Amphitheater",
-        "source": "venue",
-        "ref": "universal-amphitheater"
-      },
-      "audio": {
-        "trackName": "No One Is To Blame",
-        "artistName": "Howard Jones",
-        "albumName": "Action Replay",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/df/99/76/df997638-87b7-daac-b0ed-59a50eee951a/mzaf_15859020045805298129.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b4/30/b7/b430b70f-1cc8-b120-1217-6ada0096fe7a/5037300817439.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/no-one-is-to-blame/1764332125?i=1764332265&uo=4",
-        "source": "itunes"
-      },
-      "artists": [
-        "howard-jones",
-        "tone-loc",
-        "erasure",
-        "depeche-mode",
-        "jesus-jones",
-        "social-distortion",
-        "bell-biv-devoe",
-        "maxi-priest",
-        "jimmy-buffett",
-        "burning-spear",
-        "sting",
-        "siouxsie-and-the-banshees",
-        "the-smithereens",
-        "adam-ant",
-        "peter-gabriel",
-        "tears-for-fears",
-        "violent-femmes",
-        "the-brian-setzer-orchestra",
-        "big-audio-dynamite",
-        "pat-dinizio",
-        "alien-fashion-show"
-      ],
-      "venues": [
-        "universal-amphitheater",
-        "jets",
-        "kia-forum",
-        "irvine-meadows",
-        "dodger-stadium",
-        "hollywood-palladium",
-        "cal-state-fullerton",
-        "pacific-amphitheatre",
-        "long-beach-arena",
-        "the-celebrity-theatre",
-        "the-coach-house",
-        "olympic-velodrome",
-        "hard-rock-cafe",
-        "the-galaxy-theatre",
-        "greek-theatre",
-        "club-caprice"
-      ],
-      "years": [
-        1989,
-        1990,
-        1990,
-        1990,
-        1990,
-        1990,
-        1990,
-        1991,
-        1991,
-        1991,
-        1991,
-        1991,
-        1991,
-        1992,
-        1993,
-        1993,
-        1993,
-        1995,
-        1995,
-        1995,
-        1995,
-        1997,
-        1998,
-        1998,
-        1999
-      ],
-      "tags": [
-        "#geographic",
-        "#two-coasts"
-      ],
-      "deepLinks": [
-        {
-          "label": "Howard Jones",
-          "url": "/?scene=artists&artist=howard-jones",
-          "type": "artist"
-        },
-        {
-          "label": "Tone-Loc",
-          "url": "/?scene=artists&artist=tone-loc",
-          "type": "artist"
-        },
-        {
-          "label": "Erasure (US)",
-          "url": "/?scene=artists&artist=erasure",
-          "type": "artist"
-        },
-        {
-          "label": "Universal Amphitheater",
-          "url": "/?scene=venues&venue=universal-amphitheater",
-          "type": "venue"
-        },
-        {
-          "label": "Jets",
-          "url": "/?scene=venues&venue=jets",
-          "type": "venue"
-        },
-        {
-          "label": "1989",
-          "url": "/?scene=timeline&year=1989",
-          "type": "timeline"
-        }
-      ],
-      "relatedSlugs": [
-        "gwen-stefani-walked-on-for-the-brian-setzer-orchestra",
-        "pacific-amphitheatre-16-shows-over-5-decades-2"
-      ],
-      "score": 31,
-      "detector": "geographic-chapter",
-      "publishedAt": "2026-11-02T17:59:47.708Z",
-      "factsAsOf": "2026-11-02T17:59:47.709Z",
-      "social": {
-        "hook": "Twenty-five shows went by before anything from outside the coastline broke in.",
-        "caption": "Howard Jones started this run in 1989. A decade-ending stretch at Club Caprice closed it, not a bigger name.",
-        "beats": [
-          "Before this run, my last show was the Beach Boys, in Phoenix.",
-          "Then 25 shows straight, across 16 venues, with no show from anywhere else between them.",
-          "Depeche Mode, Peter Gabriel, Sting, Siouxsie and The Banshees all fell inside this stretch.",
-          "It closed with Alien Fashion Show at Club Caprice in Redondo Beach, April 1999.",
-          "My next show after that was The Art of Noise, in Boston."
-        ],
-        "authoredAt": "2026-11-02T17:59:47.717Z"
-      }
-    },
-    {
       "id": "guest-bridge-gwen-stefani-brian-setzer-you-re-the-boss",
       "slug": "gwen-stefani-walked-on-for-the-brian-setzer-orchestra",
       "category": "cultural",
       "temporality": "evergreen",
       "headline": "Gwen Stefani Walked On for The Brian Setzer Orchestra",
-      "prose": "Swing revival acts didn't usually share stages with ska-punk singers, which is what made August 8, 1998 at the Greek Theatre stand out in my notebook: Gwen Stefani walked on with The Brian Setzer Orchestra for \"You're the Boss.\" I'd only seen her once before, with No Doubt, a full ten years earlier at Disneyland back in 1988. One show, one decade apart, one unexpected duet — that's the whole file I have on Gwen Stefani, and I wouldn't trade it for a longer one.",
+      "prose": "On August 8, 1998 at the Greek Theatre, Gwen Stefani walked on with The Brian Setzer Orchestra for \"You're the Boss.\" I'd only seen her once before, with No Doubt, ten years earlier at Disneyland in 1988.",
       "image": {
         "url": "/images/shows/2017-11-25-the-brian-setzer-orchestra-01.jpg",
         "alt": "The Brian Setzer Orchestra",
@@ -442,7 +291,7 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "Garbage — 17 Songs From The Album That Shares Their Name, Live",
-      "prose": "I have seen Garbage perform 17 different songs tied to their debut album across 6 shows, stretching from 2005 all the way to 2022, and I still find that number a little staggering. That self-titled record never left the setlists I caught — \"Only Happy When It Rains\" and \"Stupid Girl\" turned up at all six shows and \"Vow\" at five, like they knew those songs were worth defending. The 9:30 Club show in October 2015 sits at the center of that run for me, right around the time of the album's 20th anniversary remaster, and there was something almost defiant about hearing those songs played that loud in that room. Some bands make peace with their past; Garbage just keeps performing it like it's still an argument they intend to win.",
+      "prose": "I have seen Garbage perform 17 different songs tied to their debut album across 6 shows, from 2005 to 2022. \"Only Happy When It Rains\" and \"Stupid Girl\" turned up at all six shows and \"Vow\" at five. The 9:30 Club show in October 2015 came right around the album's 20th anniversary remaster.",
       "image": {
         "url": "/images/shows/2019-05-16-garbage-02.jpg",
         "alt": "Garbage",
@@ -536,7 +385,7 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "3 Concerts in 12 Days",
-      "prose": "I don't know what got into me in July 2023, but I saw 3 shows across 3 different genres in 12 days without once feeling like I was overdoing it. Foals at The Belasco on the 18th, UB40 at Peacock Theater on the 21st, X at Pacific Amphitheatre in Costa Mesa on the 30th — indie rock, reggae, and punk, all inside a single Southern California summer. There's something about that stretch that still makes me smile: I went from the close, sweaty energy of The Belasco to an amphitheatre in Orange County without stopping to ask whether any of it made sense as a playlist. It didn't, and that was exactly the point.",
+      "prose": "In July 2023 I saw 3 shows across 3 different genres in 12 days: Foals at The Belasco on the 18th, UB40 at Peacock Theater on the 21st, and X at Pacific Amphitheatre in Costa Mesa on the 30th. Indie rock, reggae and punk.",
       "image": {
         "url": "/images/shows/2023-07-18-foals-06.jpg",
         "alt": "Foals",
@@ -632,7 +481,7 @@
       "category": "cultural",
       "temporality": "evergreen",
       "headline": "Social Distortion — 1.4 Years Before Born to Kill",
-      "prose": "Punk rock has always been about the song before the studio catches up, and at The Belasco in Los Angeles on December 6, 2024, I heard four tracks from *Born to Kill* a full 518 days before the record existed in anyone's hands. Four songs — \"Tonight,\" \"Over You,\" \"The Way Things Were,\" and the title track itself — dropped into an 18-song set like they'd always belonged there, which, knowing Social Distortion, they probably had for years already. That's the thing about a band formed in 1978: they don't audition new material, they road-test it, and the crowd at The Belasco had no idea they were the test.",
+      "prose": "At The Belasco in Los Angeles on December 6, 2024, I heard four tracks from *Born to Kill* 518 days before the record came out: \"Tonight,\" \"Over You,\" \"The Way Things Were,\" and the title track, in an 18-song set.",
       "image": {
         "url": "/images/shows/2024-12-06-social-distortion-02.jpg",
         "alt": "Social Distortion",
@@ -718,7 +567,7 @@
       "category": "cultural",
       "temporality": "evergreen",
       "headline": "\"Notorious\": Nile Rodgers and Duran Duran, 39 Years Apart",
-      "prose": "\"Notorious\" is a song with two owners in a sense: Duran Duran wrote it, and Nile Rodgers produced it. I heard Duran Duran play it at Irvine Meadows in July 1987, and then 39 years later I watched Rodgers claim it fully at the Pacific Amphitheatre, playing it as his own with complete justification. Two different Southern California venues, two different summers, the same song landing with the same authority both times.",
+      "prose": "Duran Duran wrote \"Notorious\" and Nile Rodgers produced it. I heard Duran Duran play it at Irvine Meadows in July 1987, and 39 years later I heard Rodgers play it at the Pacific Amphitheatre.",
       "image": {
         "url": "/images/shows/2026-07-31-nile-rodgers-06.jpg",
         "alt": "Nile Rodgers",
@@ -815,7 +664,7 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "Pacific Amphitheatre: 17 Shows Over 5 Decades",
-      "prose": "I keep coming back to Pacific Amphitheatre, seventeen times now, and the span still gets me: Tears For Fears on July 10, 1985, and Nile Rodgers on July 31, 2026. That's five decades under the same Costa Mesa sky, from the *Songs from the Big Chair* era straight through to a stage I still can't quite believe I was standing in front of in July 2026. In between, Run-DMC, UB40, the Art of Noise, the Beach Boys — fifteen artists total, and somehow this one amphitheater kept pulling me back for all of them. I don't have a tidy reason why. I just know I never once regretted the drive.",
+      "prose": "I've been to Pacific Amphitheatre seventeen times: the first was Tears For Fears on July 10, 1985, and the latest was Nile Rodgers on July 31, 2026. In between came Run-DMC, UB40, the Art of Noise and the Beach Boys, fifteen artists in all.",
       "image": {
         "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLc5VrrwsIPzvYcHN6RrJpAv-OarPG5rDDODEwx30ArYqLdm2f7Gl6s_N9j1-hcLYNHZicMLkFu61n_WUf77Dz-ndOcKJOYt4cD4bkevtb01LI1LAXi3LHf2pqxHlu-fFSUNvEd7hg=s4800-h1200",
         "alt": "Pacific Amphitheatre",
@@ -928,7 +777,7 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "House of Blues Anaheim: 6 Shows Over 3 Decades",
-      "prose": "I still think about walking into House of Blues Anaheim for the first time in August 2003 to see Joe Jackson — an artist who'd been making records since before I probably knew what a record was. Six shows across three decades under that name, from that night with Joe Jackson all the way to Social Distortion in December 2022, with Streetlight Manifesto, Future Islands, and Royal Blood filling the years in between. Five artists who share almost nothing sonically, which tells me the venue was doing something right. Somehow a club in Anaheim became a quiet constant in my concert life, and I never quite planned it that way.",
+      "prose": "My first show at House of Blues Anaheim was Joe Jackson in August 2003. Six shows across three decades followed under that name, through to Social Distortion in December 2022, with Streetlight Manifesto, Future Islands, and Royal Blood in between.",
       "image": {
         "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLduAG0vllXBdHMUvxONAtLbPRpnL0qeL-LalxDVAtl3hHJTbvSElVys3MrZWHbMalxsHISojE8ab2Fz-OVYGoI6by2P_nJU5vcIX_7IMm1dTSgTk8ZkoRSs-No8GE1IWDO7dgDIcw=s4800-h1200",
         "alt": "House of Blues Anaheim",
@@ -1017,7 +866,7 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "Echo and the Bunnymen: 26 Years Between Headline Shows",
-      "prose": "I caught Echo and the Bunnymen at Irvine Meadows in 1984, when their post-punk atmospherics still felt urgent and new. I saw them again 19 years later as one of The Cure's openers in 2003, but it took 26 years to see them headline again, at a club in D.C. called The Black Cat in 2010. By then, Ian McCulloch's voice had weathered but the songs from *Porcupine* and those early albums still carried that same moody weight. Sometimes the longest waits between shows make you appreciate how certain bands become part of your internal soundtrack, whether you're actively listening or not.",
+      "prose": "I caught Echo and the Bunnymen at Irvine Meadows in 1984. I saw them again 19 years later as one of The Cure's openers in 2003, but it took 26 years to see them headline again, at The Black Cat in D.C. in 2010.",
       "image": {
         "url": "https://r2.theaudiodb.com/images/media/artist/thumb/22zdag1638977527.jpg",
         "alt": "Echo & The Bunnymen",
@@ -1095,7 +944,7 @@
       "category": "deep-cut",
       "temporality": "evergreen",
       "headline": "The Brian Setzer Orchestra: A Jazz/Blues Outlier in a Rock / Electronic / Reggae Archive",
-      "prose": "It turns out The Brian Setzer Orchestra is one of the few swing and blues acts in an archive that's 86% rock, electronic, and reggae. Four shows across 22 years — Hard Rock Cafe in Newport Beach in 1995, the Greek Theatre in 1998, Universal Amphitheater in 2002, and the Warner Theatre in DC in 2017 — stand as genre outliers in my concert history. It's fascinating that my musical wandering led me to catch them during three different decades, from the \"Dirty Boogie\" era through their Christmas tours. Sometimes the most revealing thing about your taste is what doesn't fit the pattern.",
+      "prose": "The Brian Setzer Orchestra is one of the few swing and blues acts in an archive that's 86% rock, electronic, and reggae. I saw them four times across 22 years: Hard Rock Cafe in Newport Beach in 1995, the Greek Theatre in 1998, Universal Amphitheater in 2002, and the Warner Theatre in DC in 2017.",
       "image": {
         "url": "/images/shows/2017-11-25-the-brian-setzer-orchestra-01.jpg",
         "alt": "The Brian Setzer Orchestra",
@@ -1271,7 +1120,7 @@
       "category": "deep-cut",
       "temporality": "evergreen",
       "headline": "Irvine Meadows: 16 Shows Before It Was Demolished",
-      "prose": "I discovered I saw 16 shows at Irvine Meadows between 1984 and 2003, from Adam Ant's April '84 performance to Peter Gabriel in June 2003, before the venue was demolished in 2016. What strikes me is how this amphitheater captured a specific era — my concert history there reads like a New Wave and post-punk time capsule, heavy on acts like Thompson Twins, Billy Idol, Echo and the Bunnymen, and Depeche Mode. Thirteen different headliners across nearly two decades, and now it's all housing where those summer nights used to echo with synthesizers and guitar feedback.",
+      "prose": "I saw 16 shows at Irvine Meadows between 1984 and 2003, from Adam Ant in April 1984 to Peter Gabriel in June 2003, before the venue was demolished in 2016. Thirteen different headliners, heavy on new wave and post-punk: Thompson Twins, Billy Idol, Echo and the Bunnymen, Depeche Mode. It's housing now.",
       "image": {
         "url": "/images/venues/irvinemeadows-1.jpg",
         "alt": "Irvine Meadows",
@@ -1377,7 +1226,7 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "The Smithereens: 21 Years Between Shows",
-      "prose": "I saw The Smithereens at The Celebrity Theatre in Anaheim in 1992, then didn't catch them again until 21 years later at The Hamilton Live in Washington. That gap ran from June 1992 to June 2013 — I was a different person entirely by the time I heard those power-pop hooks again. It's strange how some bands just vanish from your radar, even when they keep making music. Sometimes the longest breaks make the reunion feel like discovering an old friend's phone number in a jacket pocket.",
+      "prose": "I saw The Smithereens at The Celebrity Theatre in Anaheim in June 1992, then didn't see them again until June 2013, 21 years later, at The Hamilton Live in Washington.",
       "image": {
         "url": "https://r2.theaudiodb.com/images/media/artist/thumb/qswpwx1377465655.jpg",
         "alt": "The Smithereens",
@@ -1458,7 +1307,7 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "Howard Jones: 39 Years of Shows",
-      "prose": "I first caught Howard Jones at Irvine Meadows in 1985, right in the thick of his \"Dream Into Action\" era. What strikes me now is how I kept coming back — six shows across 39 years, from that outdoor amphitheater in Orange County to the YouTube Theatre in Inglewood in August 2024. There's something about his earnest optimism and those unmistakable keyboard melodies that pulls me back decade after decade.",
+      "prose": "I first caught Howard Jones at Irvine Meadows in 1985, in his \"Dream Into Action\" era. I've seen him six times across 39 years, most recently at the YouTube Theatre in Inglewood in August 2024.",
       "image": {
         "url": "/images/shows/2012-07-05-howard-jones-01.jpg",
         "alt": "Howard Jones",
@@ -1551,7 +1400,7 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "Social Distortion: 34 Years of Shows",
-      "prose": "I first caught Social Distortion at Cal State Fullerton in 1990, less than six months after the self-titled album that would define them came out. Eight shows across 34 years might not sound like devotion, but with Social D, each one felt like checking in with an old friend who'd weathered the same storms. My most recent show was in December 2024 at The Belasco, and those same punk rock anthems still hit with the same raw honesty. There's something comforting about a band that refuses to reinvent itself—they just keep getting better at being exactly who they've always been.",
+      "prose": "I first caught Social Distortion at Cal State Fullerton in 1990, less than six months after their self-titled album came out. Eight shows across 34 years; the most recent was in December 2024 at The Belasco.",
       "image": {
         "url": "/images/shows/2024-12-06-social-distortion-02.jpg",
         "alt": "Social Distortion",
@@ -1836,120 +1685,12 @@
         ],
         "authoredAt": "2026-09-10T22:35:10.564Z"
       }
-    },
-    {
-      "id": "venue-loyalty-irvine-meadows",
-      "slug": "irvine-meadows-16-shows-over-3-decades",
-      "category": "personal",
-      "temporality": "evergreen",
-      "headline": "Irvine Meadows: 16 Shows Over 3 Decades",
-      "prose": "I discovered Irvine Meadows on April 27, 1984, watching Adam Ant command that massive outdoor stage under the California sun. Something about that amphitheater just clicked — an open-air stage in Irvine where I'd end up seeing sixteen shows. Over the next 19 years, I kept coming back, catching everyone from Thompson Twins to Billy Idol to my final show there with Peter Gabriel in 2003.",
-      "image": {
-        "url": "/images/venues/irvinemeadows-1.jpg",
-        "alt": "Irvine Meadows",
-        "source": "venue",
-        "ref": "irvine-meadows"
-      },
-      "audio": {
-        "trackName": "Goody Two Shoes",
-        "artistName": "Adam Ant",
-        "albumName": "The Essential Adam Ant",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/15/4f/be/154fbe11-e98b-d65e-e933-fb03516b2dfc/mzaf_3769504448482768076.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/09/de/b4/09deb44c-e956-6d43-e4cf-840784faf7d7/mzi.ogdifckc.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/goody-two-shoes/391324319?i=391324334&uo=4",
-        "source": "itunes"
-      },
-      "artists": [
-        "adam-ant",
-        "thompson-twins",
-        "billy-idol",
-        "echo-and-the-bunnymen",
-        "depeche-mode",
-        "howard-jones",
-        "new-order",
-        "duran-duran",
-        "george-michael",
-        "oingo-boingo",
-        "erasure",
-        "jimmy-buffett",
-        "peter-gabriel"
-      ],
-      "venues": [
-        "irvine-meadows"
-      ],
-      "years": [
-        1984,
-        1984,
-        1984,
-        1984,
-        1985,
-        1985,
-        1985,
-        1985,
-        1987,
-        1988,
-        1988,
-        1990,
-        1991,
-        1995,
-        1997,
-        2003
-      ],
-      "tags": [
-        "#venue-loyalty",
-        "#home-venue"
-      ],
-      "deepLinks": [
-        {
-          "label": "Adam Ant",
-          "url": "/?scene=artists&artist=adam-ant",
-          "type": "artist"
-        },
-        {
-          "label": "Thompson Twins",
-          "url": "/?scene=artists&artist=thompson-twins",
-          "type": "artist"
-        },
-        {
-          "label": "Billy Idol",
-          "url": "/?scene=artists&artist=billy-idol",
-          "type": "artist"
-        },
-        {
-          "label": "Irvine Meadows",
-          "url": "/?scene=venues&venue=irvine-meadows",
-          "type": "venue"
-        },
-        {
-          "label": "1984",
-          "url": "/?scene=timeline&year=1984",
-          "type": "timeline"
-        }
-      ],
-      "relatedSlugs": [
-        "depeche-mode-38-years-of-shows-2"
-      ],
-      "score": 34,
-      "detector": "venue-loyalty",
-      "publishedAt": "2026-01-04T15:12:00.000Z",
-      "social": {
-        "hook": "I kept going back to Irvine Meadows for 19 years.",
-        "caption": "I first walked into Irvine Meadows for Adam Ant in 1984. Sixteen shows and thirteen headliners in all, and the last was Peter Gabriel in 2003.",
-        "beats": [
-          "Adam Ant on April 27, 1984 — and Irvine Meadows made sense immediately.",
-          "Open-air seats in Irvine, and the sound carrying clean across all sixteen shows.",
-          "Thompson Twins, Billy Idol, Depeche Mode, New Order, George Michael — the 80s lived there.",
-          "Erasure, then Jimmy Buffett three times — the 90s stretched it in directions I didn't expect.",
-          "Peter Gabriel in 2003 was the last one. Sixteen shows in all."
-        ],
-        "authoredAt": "2026-08-31T20:45:15.383Z"
-      }
     }
   ],
   "metadata": {
-    "totalPosts": 19,
+    "totalPosts": 17,
     "totalGenerated": 107,
-    "averageScore": 36.3,
+    "averageScore": 36.8,
     "lastPipelineRun": "2026-12-02T06:07:31.267Z",
     "concertsAnalyzed": 184,
     "feedUrl": "/liner-notes.xml"
