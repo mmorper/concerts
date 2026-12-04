@@ -5102,11 +5102,19 @@
   "klangphonics": {
     "name": "Klangphonics",
     "source": "itunes",
-    "fetchedAt": "2026-10-31T22:41:06.532Z",
+    "fetchedAt": "2026-12-04T23:48:14.198Z",
     "resolvedVia": "search",
     "itunesArtistId": 1357836412,
     "itunesArtistName": "Klangphonics",
     "tracks": [
+      {
+        "name": "Feeling Pressure",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/80/2b/71/802b714d-d501-c434-228a-de49fcfb2ab7/mzaf_11093486612708748884.plus.aac.p.m4a",
+        "durationMs": 322935,
+        "albumName": "Feeling Pressure - Single",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/77/23/83/77238380-6987-eff6-c301-3d45d2415be6/cover.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/feeling-pressure/1704315564?i=1704315576&uo=4"
+      },
       {
         "name": "Great Plains",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/fa/27/99fa2763-eaa0-09e5-2c2f-0a8e5622700b/mzaf_13038399438392883669.plus.aac.p.m4a",
@@ -5114,14 +5122,6 @@
         "albumName": "Songs to Try",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/f1/7d/f9/f17df91d-f420-8778-ab36-3f1d653ed3c4/196323371757_Cover.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/great-plains/1638143442?i=1638143787&uo=4"
-      },
-      {
-        "name": "Holocene (feat. Anna Metko)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3f/62/20/3f622018-0729-3a2c-5b4e-63d464223d5f/mzaf_5573462873114162575.plus.aac.p.m4a",
-        "durationMs": 438900,
-        "albumName": "Songs to Try",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/f1/7d/f9/f17df91d-f420-8778-ab36-3f1d653ed3c4/196323371757_Cover.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/holocene-feat-anna-metko/1638143442?i=1638143801&uo=4"
       },
       {
         "name": "Ich Brauch Mehr Bass",
@@ -5132,20 +5132,20 @@
         "streamingUrl": "https://music.apple.com/us/album/ich-brauch-mehr-bass/1739390071?i=1739390075&uo=4"
       },
       {
-        "name": "Holocene, Pt. II",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/af/e8/12afe8de-5ae3-af20-04d8-d9b258c11074/mzaf_8223446721489904226.plus.aac.p.m4a",
-        "durationMs": 414600,
-        "albumName": "Holocene, Pt. II - Single",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/56/d6/a0/56d6a0be-515b-243b-6a35-5a22c4e565ab/cover.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/holocene-pt-ii/1683165015?i=1683165316&uo=4"
+        "name": "Holocene (feat. Anna Metko)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3f/62/20/3f622018-0729-3a2c-5b4e-63d464223d5f/mzaf_5573462873114162575.plus.aac.p.m4a",
+        "durationMs": 438900,
+        "albumName": "Songs to Try",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/f1/7d/f9/f17df91d-f420-8778-ab36-3f1d653ed3c4/196323371757_Cover.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/holocene-feat-anna-metko/1638143442?i=1638143801&uo=4"
       },
       {
-        "name": "Shapes in the Spray",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/19/26/54/19265453-4a79-f91d-6c9a-beac2ce8df8d/mzaf_12908179025177812535.plus.aac.p.m4a",
-        "durationMs": 429055,
-        "albumName": "Shapes in the Spray - Single",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/cd/32/dd/cd32dd1a-df4d-5e85-16a9-199b50edee0d/cover.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/shapes-in-the-spray/1675318226?i=1675318241&uo=4"
+        "name": "Free (My Mind)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/01/3d/52/013d5212-84b9-e240-d340-57480363a3f0/mzaf_5325822783748817366.plus.aac.p.m4a",
+        "durationMs": 373750,
+        "albumName": "Perfect Opposure",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a1/f9/66/a1f9665f-3d5e-38da-1009-0b79a57441e9/cover.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/free-my-mind/1768721704?i=1768722129&uo=4"
       }
     ]
   },
@@ -6302,7 +6302,7 @@
   "pennywise": {
     "name": "Pennywise",
     "source": "itunes",
-    "fetchedAt": "2026-10-31T22:41:33.277Z",
+    "fetchedAt": "2026-12-04T23:48:16.268Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 2820315,
     "itunesArtistName": "Pennywise",
@@ -9602,7 +9602,7 @@
   "katrina-and-the-waves": {
     "name": "Katrina And the Waves",
     "source": "itunes",
-    "fetchedAt": "2026-10-31T22:41:01.137Z",
+    "fetchedAt": "2026-12-04T23:48:12.850Z",
     "resolvedVia": "search",
     "itunesArtistId": 15878468,
     "itunesArtistName": "Katrina and the Waves",
@@ -9614,14 +9614,6 @@
         "albumName": "Anthology",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f6/b6/37/f6b6378c-9b34-72fb-9abe-4a6d6042ad53/13ULAIM49571.rgb.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/walking-on-sunshine/723501408?i=723501674&uo=4"
-      },
-      {
-        "name": "Walking on Sunshine (2004 Version)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f7/d5/b7/f7d5b706-483a-4df2-4def-de3c27665dac/mzaf_2023299123174406144.plus.aac.p.m4a",
-        "durationMs": 216000,
-        "albumName": "Walking on Sunshine (2004 Version) - Single",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/7b/5a/54/7b5a5404-9fb9-42af-0ba8-f26b3f15cc0e/0842108054284.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/walking-on-sunshine-2004-version/1451519979?i=1451519980&uo=4"
       },
       {
         "name": "Que Te Quiero",
@@ -9638,6 +9630,14 @@
         "albumName": "Katrina and the Waves",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cc/0b/bd/cc0bbd86-f930-2f01-1e7d-47574fc36723/13ULAIM49572.rgb.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/mexico/724739256?i=724739487&uo=4"
+      },
+      {
+        "name": "Walking on Sunshine (2004 Version)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f7/d5/b7/f7d5b706-483a-4df2-4def-de3c27665dac/mzaf_2023299123174406144.plus.aac.p.m4a",
+        "durationMs": 216000,
+        "albumName": "Walking on Sunshine (2004 Version) - Single",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/7b/5a/54/7b5a5404-9fb9-42af-0ba8-f26b3f15cc0e/0842108054284.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/walking-on-sunshine-2004-version/1451519979?i=1451519980&uo=4"
       },
       {
         "name": "Going Down to Liverpool",

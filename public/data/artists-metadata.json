@@ -31,10 +31,14 @@
   },
   "adam-ant": {
     "name": "Adam Ant",
-    "image": "https://cdn-images.dzcdn.net/images/artist/26367b6ce2aa35a71ffe56f5138d5f2b/500x500-000000-80-0-0.jpg",
-    "genres": [],
-    "source": "deezer",
-    "fetchedAt": "2026-11-02T19:35:04.773Z"
+    "image": "https://r2.theaudiodb.com/images/media/artist/thumb/ant-adam-500052f733720.jpg",
+    "genres": [
+      "Punk Rock",
+      "Rock/Pop"
+    ],
+    "website": "www.adam-ant.net",
+    "source": "theaudiodb",
+    "fetchedAt": "2026-12-04T23:48:02.298Z"
   },
   "against-me": {
     "name": "Against Me!",
@@ -195,10 +199,15 @@
   },
   "blondie": {
     "name": "Blondie",
-    "image": "https://cdn-images.dzcdn.net/images/artist/cafb14187fa6dc5c5764eee3d4281490/500x500-000000-80-0-0.jpg",
-    "genres": [],
-    "source": "deezer",
-    "fetchedAt": "2026-11-02T19:35:05.764Z"
+    "image": "https://r2.theaudiodb.com/images/media/artist/thumb/4kj6071638975443.jpg",
+    "genres": [
+      "New Wave",
+      "Punk"
+    ],
+    "formed": "1974",
+    "website": "www.blondie.net",
+    "source": "theaudiodb",
+    "fetchedAt": "2026-12-04T23:48:04.283Z"
   },
   "blood-or-whiskey": {
     "name": "Blood or Whiskey",
@@ -636,10 +645,15 @@
   },
   "erasure": {
     "name": "Erasure",
-    "image": "https://cdn-images.dzcdn.net/images/artist/1257f78c1c946f99aec96a6900070aa0/500x500-000000-80-0-0.jpg",
-    "genres": [],
-    "source": "deezer",
-    "fetchedAt": "2026-11-02T19:35:05.234Z"
+    "image": "https://r2.theaudiodb.com/images/media/artist/thumb/xpytqt1342444014.jpg",
+    "genres": [
+      "Synthpop",
+      "Rock/Pop"
+    ],
+    "formed": "1985",
+    "website": "erasureinfo.com",
+    "source": "theaudiodb",
+    "fetchedAt": "2026-12-04T23:48:03.790Z"
   },
   "fishbone": {
     "name": "Fishbone",
@@ -1139,14 +1153,14 @@
   },
   "men-at-work": {
     "name": "Men at Work",
-    "image": "https://www.theaudiodb.com/images/media/artist/thumb/0u1h3v1789560502.jpg",
+    "image": "https://r2.theaudiodb.com/images/media/artist/thumb/0u1h3v1789560502.jpg",
     "genres": [
       "Alternative Rock",
       "Rock/Pop"
     ],
     "formed": "1979",
     "source": "theaudiodb",
-    "fetchedAt": "2026-12-01T15:48:42.788Z"
+    "fetchedAt": "2026-12-04T23:48:08.773Z"
   },
   "midge-ure": {
     "name": "Midge Ure",
@@ -1433,14 +1447,14 @@
   },
   "run-dmc": {
     "name": "Run-D.M.C.",
-    "image": "https://www.theaudiodb.com/images/media/artist/thumb/r3ocic1789581189.jpg",
+    "image": "https://r2.theaudiodb.com/images/media/artist/thumb/r3ocic1789581189.jpg",
     "genres": [
       "Hip-Hop",
       "Urban/R&B"
     ],
     "formed": "1982",
     "source": "theaudiodb",
-    "fetchedAt": "2026-12-01T15:46:51.510Z"
+    "fetchedAt": "2026-12-04T23:48:03.316Z"
   },
   "save-ferris": {
     "name": "Save Ferris",
@@ -1497,7 +1511,7 @@
   },
   "smash-mouth": {
     "name": "Smash Mouth",
-    "image": "https://www.theaudiodb.com/images/media/artist/thumb/xyai4t1789586813.jpg",
+    "image": "https://r2.theaudiodb.com/images/media/artist/thumb/xyai4t1789586813.jpg",
     "genres": [
       "Rock",
       "Rock/Pop"
@@ -1505,7 +1519,7 @@
     "formed": "1994",
     "website": "www.smashmouth.com",
     "source": "theaudiodb",
-    "fetchedAt": "2026-12-01T15:48:43.295Z"
+    "fetchedAt": "2026-12-04T23:48:09.275Z"
   },
   "snarky-puppy": {
     "name": "Snarky Puppy",
@@ -2054,14 +2068,14 @@
   },
   "wham": {
     "name": "Wham!",
-    "image": "https://www.theaudiodb.com/images/media/artist/thumb/7j2ft41789638669.jpg",
+    "image": "https://r2.theaudiodb.com/images/media/artist/thumb/7j2ft41789638669.jpg",
     "genres": [
       "Pop",
       "Rock/Pop"
     ],
     "formed": "1981",
     "source": "theaudiodb",
-    "fetchedAt": "2026-12-01T15:46:48.505Z"
+    "fetchedAt": "2026-12-04T23:48:02.787Z"
   },
   "when-in-rome": {
     "name": "When in Rome",
@@ -2120,13 +2134,12 @@
   },
   "cleopatrick": {
     "name": "cleopatrick",
-    "image": "http://www.theaudiodb.com/images/media/artist/thumb/cleopatrick-60f7c3a74bd46.jpg",
     "genres": [
       "Unknown"
     ],
     "formed": "2015",
     "source": "theaudiodb",
-    "fetchedAt": "2026-12-01T15:48:35.590Z"
+    "fetchedAt": "2026-12-04T23:48:08.273Z"
   },
   "siouxsie-and-the-banshees": {
     "name": "Siouxsie and the Banshees",
@@ -2336,14 +2349,14 @@
   },
   "soft-cell": {
     "name": "Soft Cell",
-    "image": "https://www.theaudiodb.com/images/media/artist/thumb/lerhw81789587466.jpg",
+    "image": "https://r2.theaudiodb.com/images/media/artist/thumb/lerhw81789587466.jpg",
     "genres": [
       "Synthpop",
       "Rock/Pop"
     ],
     "formed": "1980",
     "source": "theaudiodb",
-    "fetchedAt": "2026-12-01T15:48:48.396Z"
+    "fetchedAt": "2026-12-04T23:48:09.782Z"
   },
   "nile-rodgers": {
     "name": "Nile Rodgers",
@@ -2565,10 +2578,15 @@
   },
   "dj-z-trip": {
     "name": "Z-Trip",
-    "image": "https://cdn-images.dzcdn.net/images/artist/fe5090413afb06a9ed7b85faf579f7b8/500x500-000000-80-0-0.jpg",
-    "genres": [],
-    "source": "deezer",
-    "fetchedAt": "2026-11-02T19:37:18.302Z"
+    "image": "https://r2.theaudiodb.com/images/media/artist/thumb/z-trip-508c638b55e1e.jpg",
+    "genres": [
+      "Hip-Hop",
+      "Electronic"
+    ],
+    "formed": "1989",
+    "website": "www.djztrip.com",
+    "source": "theaudiodb",
+    "fetchedAt": "2026-12-04T23:48:07.290Z"
   },
   "beck": {
     "name": "Beck",
@@ -2580,7 +2598,7 @@
     "formed": "1988",
     "website": "www.beck.com",
     "source": "theaudiodb",
-    "fetchedAt": "2026-11-02T20:04:43.510Z"
+    "fetchedAt": "2026-12-04T23:48:04.795Z"
   },
   "james": {
     "name": "James",
@@ -2592,7 +2610,7 @@
     "formed": "1982",
     "website": "www.wearejames.com",
     "source": "theaudiodb",
-    "fetchedAt": "2026-11-02T20:04:44.588Z"
+    "fetchedAt": "2026-12-04T23:48:05.274Z"
   },
   "john-doe": {
     "name": "John Doe",
@@ -2600,7 +2618,7 @@
     "genres": [],
     "formed": "1954",
     "source": "theaudiodb",
-    "fetchedAt": "2026-11-02T20:04:45.085Z"
+    "fetchedAt": "2026-12-04T23:48:05.778Z"
   },
   "heart": {
     "name": "Heart",
@@ -2612,7 +2630,7 @@
     "formed": "1973",
     "website": "www.heart-music.com",
     "source": "theaudiodb",
-    "fetchedAt": "2026-11-02T20:04:45.600Z"
+    "fetchedAt": "2026-12-04T23:48:06.273Z"
   },
   "fear": {
     "name": "Fear",
@@ -2620,7 +2638,7 @@
     "genres": [],
     "formed": "1977",
     "source": "theaudiodb",
-    "fetchedAt": "2026-11-02T20:04:46.071Z"
+    "fetchedAt": "2026-12-04T23:48:07.800Z"
   },
   "constant-insult": {
     "name": "Constant Insult",
