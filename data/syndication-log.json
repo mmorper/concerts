@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:47:10.118Z",
+  "updatedAt": "2026-12-04T22:47:55.715Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -427,21 +427,23 @@
     {
       "slug": "howard-jones-17-years-between-shows",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mxrk5354qr2x",
       "rkey": "3mxrk5354qr2x",
       "postedAt": "2026-10-13T17:19:57.822Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "retractedAt": "2026-12-04T22:47:55.333Z"
     },
     {
       "slug": "howard-jones-17-years-between-shows",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117434745651673978",
       "postedAt": "2026-10-13T17:20:13.002Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "retractedAt": "2026-12-04T22:47:55.715Z"
     },
     {
       "slug": "howard-jones-39-years-of-shows",
