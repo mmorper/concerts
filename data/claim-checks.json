@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T12:16:05.086Z",
+  "updatedAt": "2026-12-04T18:41:07.197Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -832,32 +832,39 @@
     },
     {
       "slug": "social-distortion-1-4-years-before-born-to-kill",
-      "hash": "86240d7d41628786",
-      "checkedAt": "2026-12-03T12:16:05.086Z",
+      "hash": "2ef411881783eecf",
+      "checkedAt": "2026-12-04T18:41:07.197Z",
       "issues": [
         {
-          "field": "beat2",
+          "field": "hook",
+          "sentence": "Four songs from an album that wouldn't exist for another 518 days.",
+          "kind": "contradicted",
+          "severity": "must-fix",
+          "evidence": "Setlists on record show 'Over You' and 'Born to Kill' already played at 2018-10-28, and 'Tonight', 'Over You', and 'Born to Kill' already played at 2022-12-08 — three of the four songs predate the 2024-12-06 show by years, so they weren't new material tied to an unreleased album.",
+          "replacement": "Four songs tied to an album that wouldn't exist for another 518 days."
+        },
+        {
+          "field": "caption",
+          "sentence": "The crowd had no idea they were the test.",
+          "kind": "contradicted",
+          "severity": "must-fix",
+          "evidence": "Setlists show 'Tonight', 'Over You', and 'Born to Kill' were already performed at the 2018-10-28 and 2022-12-08 shows, so they weren't being 'tested' for the first time at The Belasco.",
+          "replacement": "The crowd just heard them played like old favorites."
+        },
+        {
+          "field": "beat",
           "sentence": "Four of those songs had no release date, no label announcement, no album behind them.",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "'Over You' was already played live at the 2018-10-28 and 2022-12-08 shows, and 'Tonight' at the 2022-12-08 show — these songs existed in the live set years before the 2024-12-06 Belasco show, so the framing that they were unheard/untested that night is false.",
-          "replacement": "Four of those songs still had no album behind them, with 'Born to Kill' the title track of a record that hadn't been announced yet."
+          "evidence": "'Tonight' appears in the 2022-12-08 setlist, and 'Over You' and 'Born to Kill' appear in both the 2018-10-28 and 2022-12-08 setlists — these were not new, untested songs at the 2024-12-06 show.",
+          "replacement": "Three of those songs had already been road-tested for years; none yet had an album behind them."
         },
         {
-          "field": "beat3",
-          "sentence": "'Tonight,' 'Over You,' 'The Way Things Were,' and 'Born to Kill' — played like they'd been in the set for years.",
-          "kind": "contradicted",
-          "severity": "review",
-          "evidence": "'Over You' and 'Tonight' actually had been in the set for years — both appear in the 2018-10-28 and/or 2022-12-08 setlists — so the 'like' framing misrepresents them as freshly debuted songs.",
-          "replacement": "'Tonight,' 'Over You,' 'The Way Things Were,' and 'Born to Kill' — slotted in like staples, not previews."
-        },
-        {
-          "field": "beat5",
+          "field": "beat",
           "sentence": "A band formed in 1978 doesn't audition new material.",
           "kind": "external",
           "severity": "review",
-          "evidence": "The fact sheet contains no formation year for Social Distortion; 1978 is an external claim not sourced from the archive data.",
-          "replacement": "A band this far into its catalog doesn't audition new material."
+          "evidence": "The fact sheet contains no formation year for Social Distortion; this is an external claim not sourced from the archive data (though it is widely reported as accurate)."
         }
       ]
     },
@@ -995,36 +1002,57 @@
     },
     {
       "slug": "the-brian-setzer-orchestra-days-after-the-bends-dropped",
-      "hash": "0d24fb5884b9489a",
-      "checkedAt": "2026-12-03T12:15:40.290Z",
+      "hash": "5d31ffb91b3db68e",
+      "checkedAt": "2026-12-04T18:40:12.306Z",
       "issues": [
         {
-          "field": "Hook",
+          "field": "hook",
           "sentence": "Thirteen days after The Bends, rockabilly had a different answer to the same question.",
           "kind": "external",
           "severity": "review",
-          "evidence": "The Bends release date (March 13, 1995) is not in the fact sheet; album release dates not in the fact sheet are external claims."
+          "evidence": "The Bends' release date (1995-03-13) is not in the fact sheet; it's an external music-history claim about another artist, unconfirmed by archive data though likely true."
         },
         {
-          "field": "Caption",
+          "field": "caption",
           "sentence": "Radiohead released The Bends on March 13, 1995.",
           "kind": "external",
           "severity": "review",
-          "evidence": "This release date is not part of the fact sheet's album timing data, which only covers Brian Setzer Orchestra albums."
+          "evidence": "Fact sheet contains no data on Radiohead or The Bends; release date is unconfirmable by the archive."
         },
         {
-          "field": "Beat 1",
+          "field": "beat1",
           "sentence": "The Bends landed March 13, 1995 — Radiohead signaling that guitar music could go somewhere new.",
           "kind": "external",
           "severity": "review",
-          "evidence": "Radiohead release date/commentary is not supported by the fact sheet."
+          "evidence": "Same external release-date claim about Radiohead, not present in fact sheet."
         },
         {
-          "field": "Beat 3",
+          "field": "beat2",
+          "sentence": "Thirteen days later: pompadour, upright bass, a swing revival in a Newport Beach Hard Rock Cafe.",
+          "kind": "external",
+          "severity": "review",
+          "evidence": "Depends on the unconfirmed external Radiohead release date to establish the 'thirteen days later' framing."
+        },
+        {
+          "field": "beat3",
+          "sentence": "Two answers to the same post-grunge question, two weeks apart.",
+          "kind": "external",
+          "severity": "review",
+          "evidence": "Relies on the unconfirmed Radiohead release date for the 'two weeks apart' framing."
+        },
+        {
+          "field": "beat3",
           "sentence": "Setzer's was 40 years older.",
           "kind": "invented-number",
           "severity": "must-fix",
-          "evidence": "No birth year or age data exists in the fact sheet for Brian Setzer; this age comparison is fabricated."
+          "evidence": "Fact sheet gives no birth year or age for Brian Setzer or any age comparison basis."
+        },
+        {
+          "field": "beat4",
+          "sentence": "Retro-fetishism and reinvention shared the same fortnight.",
+          "kind": "external",
+          "severity": "review",
+          "evidence": "Depends on the unconfirmed external Radiohead release date to establish the shared timeframe."
         }
       ]
     },
@@ -1142,15 +1170,15 @@
     },
     {
       "slug": "ub40-35-years-between-shows",
-      "hash": "2caf82fde99f2b15",
-      "checkedAt": "2026-12-03T12:15:30.859Z",
+      "hash": "445c54b1914ca1d3",
+      "checkedAt": "2026-12-04T18:39:59.148Z",
       "issues": [
         {
           "field": "hook",
-          "sentence": "'Red Red Wine' made the setlist when I finally saw UB40 again in 2023, 35 years after the first time.",
+          "sentence": "'Red Red Wine' made the setlist when I finally saved UB40 again in 2023, 35 years after the first time.",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "First show 1988-09-09, second show 2023-07-21 — that's about 34 years and 10 months, not a full 35 years.",
+          "evidence": "First UB40 show was 1988-09-09 and the 2023 show was 2023-07-21 — a gap of about 34 years and 10 months, not a full 35 years.",
           "replacement": "'Red Red Wine' made the setlist when I finally saw UB40 again in 2023, nearly 35 years after the first time."
         },
         {
@@ -1158,7 +1186,7 @@
           "sentence": "Thirty-five years later at Peacock Theater, the Birmingham-meets-Jamaica thing landed exactly the same.",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "Span between 1988-09-09 and 2023-07-21 is about 34 years and 10 months, short of 35 years.",
+          "evidence": "1988-09-09 to 2023-07-21 is about 34 years and 10 months, not a full 35 years.",
           "replacement": "Nearly thirty-five years later at Peacock Theater, the Birmingham-meets-Jamaica thing landed exactly the same."
         },
         {
@@ -1166,15 +1194,30 @@
           "sentence": "Thirty-five years went by before I bought another ticket.",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "Span between the two UB40 shows is about 34 years and 10 months, not a full 35 years.",
-          "replacement": "Nearly thirty-five years went by before I bought another ticket."
+          "evidence": "1988-09-09 to 2023-07-21 is about 34 years and 10 months, not a full 35 years.",
+          "replacement": "Nearly thirty-five years went by before I saw them again."
+        },
+        {
+          "field": "beat3",
+          "sentence": "Thirty-five years went by before I bought another ticket.",
+          "kind": "personal-invented",
+          "severity": "review",
+          "evidence": "The fact sheet contains no record of the owner buying a ticket; this is a specific personal act not in OWNER-CONFIRMED PERSONAL FACTS.",
+          "replacement": "Nearly thirty-five years went by before I saw them again."
+        },
+        {
+          "field": "beat2",
+          "sentence": "The Labour of Love covers felt like they'd always existed.",
+          "kind": "external",
+          "severity": "review",
+          "evidence": "No setlist is on record for the 1988-09-09 show, so claiming Labour of Love covers were played that night cannot be confirmed."
         },
         {
           "field": "beat4",
-          "sentence": "That Birmingham-meets-Jamaica energy — the thing I'd wondered about in the parking lot — was exactly where I'd left it.",
+          "sentence": "the thing I'd wondered about in the parking lot",
           "kind": "personal-invented",
           "severity": "review",
-          "evidence": "No fact sheet or owner-confirmed detail mentions a parking lot moment or wondering there; this is a concrete personal detail not supported by the data."
+          "evidence": "This specific personal recollection (wondering in the parking lot) is not in the fact sheet or OWNER-CONFIRMED PERSONAL FACTS."
         }
       ]
     },
