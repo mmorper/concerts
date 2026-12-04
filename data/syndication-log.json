@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:58:16.677Z",
+  "updatedAt": "2026-12-04T22:59:05.925Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -1377,21 +1377,23 @@
     {
       "slug": "stryper-caught-once-never-again",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mwvqu66ctf22",
       "rkey": "3mwvqu66ctf22",
       "postedAt": "2026-10-02T16:05:42.598Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T22:59:00.518Z"
     },
     {
       "slug": "stryper-caught-once-never-again",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117372181303881054",
       "postedAt": "2026-10-02T16:09:16.689Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T22:59:05.925Z"
     },
     {
       "slug": "tears-for-fears-17-years-between-shows",
