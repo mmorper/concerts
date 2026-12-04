@@ -6337,12 +6337,16 @@
       }
     },
     "yaz": {
-      "fetchedAt": "2026-12-01T15:56:11.572Z",
+      "fetchedAt": "2026-12-04T23:51:26.052Z",
       "via": "id",
       "checked": [
-        "ccd8b75c-f2e7-4d11-892c-567657bf3dd1"
+        "ca189e76-5704-3097-8dad-b6e1923bc917",
+        "88ee7e72-8495-3db6-ac67-d712b59565c5"
       ],
-      "covers": {}
+      "covers": {
+        "ca189e76-5704-3097-8dad-b6e1923bc917": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/55/cb/bf/55cbbfdb-26f4-e1ec-ea6c-8f9c8031b673/s06.ssiefitl.jpg/100x100bb.jpg",
+        "88ee7e72-8495-3db6-ac67-d712b59565c5": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/42/3f/cf/423fcfa3-077f-2a9c-04da-7823ba6aa709/dj.qqnldmcp.jpg/100x100bb.jpg"
+      }
     },
     "ziggy-marley": {
       "fetchedAt": "2026-10-31T23:24:38.388Z",

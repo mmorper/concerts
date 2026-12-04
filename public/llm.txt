@@ -192,13 +192,13 @@ All data is publicly accessible as JSON:
 
 ### Song → Album Attribution
 **URL:** https://concerts.morperhaus.org/data/song-albums.json
-**Records:** 1,843 of 2,074 unique artist+song pairs (88.9%)
-**Source:** three tiers — `artists-top-tracks.json` (271), MusicBrainz (1,467), iTunes Search (26)
+**Records:** 1,836 of 2,067 unique artist+song pairs (88.8%)
+**Source:** three tiers — `artists-top-tracks.json` (271), MusicBrainz (1,460), iTunes Search (26)
 **What it answers:** which studio album a song performed live came off.
 **Key format:** `artistKey::folded-song-title`. Derive it with `songAlbumKey()` from `scripts/utils/song-title.ts` — a caller that folds differently matches nothing while looking like it simply found nothing.
 
 **Two properties that matter when reading this file:**
-- **`releaseDate` precision varies.** 1,567 entries are full dates, 165 are `YYYY-MM`, 111 are bare `YYYY`. Any gap measured against it must respect that width — a 14-day claim against a month-precision date is undefined, not merely imprecise.
+- **`releaseDate` precision varies.** 1,560 entries are full dates, 165 are `YYYY-MM`, 111 are bare `YYYY`. Any gap measured against it must respect that width — a 14-day claim against a month-precision date is undefined, not merely imprecise.
 - **The album is the EARLIEST studio album carrying the song**, which is not always where the song first appeared. A standalone single that later landed on an album attributes to that album. The file supports claims about the *album*, never about when the song came into existence.
 
 **Schema:**
@@ -645,7 +645,7 @@ These facts are updated with each data refresh and can be quoted directly:
 - "First show: Adam Ant (1984)" — Where it all began — Irvine Meadows
 - "California: 123 concerts" — Home base for most concert experiences
 
-**Facts computed:** 2026-12-01T15:56:11.672Z
+**Facts computed:** 2026-12-04T23:51:26.131Z
 **Source:** https://concerts.morperhaus.org/data/facts.json
 **Browse visually:** https://concerts.morperhaus.org/liner-notes
 
@@ -812,6 +812,6 @@ Concert enthusiast since 1984. This archive documents personal attendance histor
 
 ---
 
-**Last Updated:** 2026-12-01
+**Last Updated:** 2026-12-04
 **Version:** v7.0.2
 **Total Content:** 186 concerts | 261 artists | 80 venues | 11,598+ albums | 1984-2027
