@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T23:09:48.119Z",
+  "updatedAt": "2026-12-04T23:10:42.836Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -833,21 +833,23 @@
     {
       "slug": "olympic-velodrome-1-show-before-it-was-demolished",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n3oakwcpcx2v",
       "rkey": "3n3oakwcpcx2v",
       "postedAt": "2026-12-02T07:31:32.831Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T23:10:41.777Z"
     },
     {
       "slug": "olympic-velodrome-1-show-before-it-was-demolished",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117715554432267358",
       "postedAt": "2026-12-02T07:33:34.614Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T23:10:42.836Z"
     },
     {
       "slug": "otd-2026-08-23",
