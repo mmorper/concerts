@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:59:05.925Z",
+  "updatedAt": "2026-12-04T23:00:00.369Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -1398,21 +1398,23 @@
     {
       "slug": "tears-for-fears-17-years-between-shows",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mycuhy4zry2d",
       "rkey": "3mycuhy4zry2d",
       "postedAt": "2026-10-20T14:40:16.829Z",
       "tier": 2,
-      "source": "artist-deezer"
+      "source": "artist-deezer",
+      "retractedAt": "2026-12-04T22:59:59.389Z"
     },
     {
       "slug": "tears-for-fears-17-years-between-shows",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117473767296216799",
       "postedAt": "2026-10-20T14:43:55.744Z",
       "tier": 2,
-      "source": "artist-deezer"
+      "source": "artist-deezer",
+      "retractedAt": "2026-12-04T23:00:00.369Z"
     },
     {
       "slug": "tears-for-fears-37-years-of-shows",
