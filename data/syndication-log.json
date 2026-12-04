@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T23:07:41.627Z",
+  "updatedAt": "2026-12-04T23:08:23.001Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -966,21 +966,23 @@
     {
       "slug": "otd-2026-09-03",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mus7ohatsm2c",
       "rkey": "3mus7ohatsm2c",
       "postedAt": "2026-09-05T19:29:54.739Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T23:08:21.823Z"
     },
     {
       "slug": "otd-2026-09-03",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117220101724689793",
       "postedAt": "2026-09-05T19:33:26.707Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T23:08:23.001Z"
     },
     {
       "slug": "otd-2026-09-13",
