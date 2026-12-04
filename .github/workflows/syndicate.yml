@@ -178,7 +178,10 @@ jobs:
           echo "paused=false" >> "$GITHUB_OUTPUT"
 
       - name: Syndicate
-        if: steps.killswitch.outputs.paused != 'true' && inputs.mode != 'pause' && inputs.mode != 'resume'
+        # Retraction runs even when paused, as docs/SYNDICATION.md promises: a
+        # pause that also disabled the undo is the wrong shape. The run loop
+        # already retracts before it checks the switch; this gate has to agree.
+        if: (steps.killswitch.outputs.paused != 'true' || inputs.mode == 'retract') && inputs.mode != 'pause' && inputs.mode != 'resume'
         env:
           # How many archived notes a SCHEDULED run drips. A dispatch overrides it
           # with the `backlog` input; this is what the cron uses when nobody asked.
@@ -278,7 +281,7 @@ jobs:
         # the same reason: the run that fails is the one whose health matters,
         # and a health file that only survives successful runs would record every
         # state except the one worth alerting on (#337).
-        if: always() && inputs.mode != 'dry-run' && inputs.mode != 'pause' && inputs.mode != 'resume' && steps.killswitch.outputs.paused != 'true'
+        if: always() && inputs.mode != 'dry-run' && inputs.mode != 'pause' && inputs.mode != 'resume' && (steps.killswitch.outputs.paused != 'true' || inputs.mode == 'retract')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
