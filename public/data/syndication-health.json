@@ -1,26 +1,26 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T23:10:42.837Z",
-  "lastRunAt": "2026-12-04T23:10:42.837Z",
+  "generatedAt": "2026-12-04T23:21:39.873Z",
+  "lastRunAt": "2026-12-04T23:21:39.873Z",
   "paused": true,
   "pausedReason": "paused since 2026-12-04 — Writing-quality rework in progress: notes and social copy are being rebuilt so nothing invented or formulaic goes out. Resume only when Mike says so.",
   "ledger": {
     "total": 186,
-    "posted": 58,
+    "posted": 56,
     "seeded": 48,
-    "retracted": 80
+    "retracted": 82
   },
   "channels": [
     {
       "channel": "bluesky",
       "lastSuccessAt": "2026-11-29T18:29:23.665Z",
-      "postedCount": 29,
+      "postedCount": 28,
       "consecutiveFailures": 0
     },
     {
       "channel": "mastodon",
       "lastSuccessAt": "2026-11-29T18:31:44.075Z",
-      "postedCount": 29,
+      "postedCount": 28,
       "consecutiveFailures": 0
     },
     {
