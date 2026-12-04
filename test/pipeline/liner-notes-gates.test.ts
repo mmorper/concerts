@@ -1,26 +1,27 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'fs'
 import { indoorWords, unknownNames, unsourcedRecollection, notAttended, venueSetting } from '../../scripts/liner-notes/gates'
-import { parseAttendedBy, ownerAttended } from '../../scripts/utils/attendance'
+import { resolveAttendance, ownerAttended } from '../../scripts/utils/attendance'
 
 describe('attendance', () => {
-  it('maps the sheet cell to a neutral value, never a name', () => {
-    expect(parseAttendedBy('Mike', 'Mike')).toBe('me')
-    expect(parseAttendedBy(' mike ', 'Mike')).toBe('me')
-    expect(parseAttendedBy('Someone', 'Mike')).toBe('wife')
-    expect(parseAttendedBy('Mike, Someone', 'Mike')).toBe('both')
-    expect(parseAttendedBy('Someone & Mike', 'Mike')).toBe('both')
-    expect(parseAttendedBy('', 'Mike')).toBeUndefined()
-    expect(parseAttendedBy(undefined, 'Mike')).toBeUndefined()
+  it('maps sheet cells to neutral values, never a name', () => {
+    const cells = ['Mike', ' mike ', 'Zaphod', 'Mike, Zaphod', 'Zaphod & Mike', '', undefined, 'Zaphod']
+    expect(resolveAttendance(cells, 'Mike').values).toEqual(['me', 'me', 'wife', 'both', 'both', undefined, undefined, 'wife'])
+  })
+  it('leaves anything else unrecorded instead of guessing', () => {
+    const cells = ['Mike, Zaphod', 'Zaphod', '?', 'Mike and friends', 'Mike (solo)', 'x', 'Trillian']
+    const { values, unreadable } = resolveAttendance(cells, 'Mike')
+    expect(values).toEqual(['both', 'wife', undefined, undefined, undefined, undefined, undefined])
+    expect(unreadable).toEqual([2, 3, 4, 5, 6])
   })
   it('does not read unknown attendance as the owner being there', () => {
     expect(ownerAttended(undefined)).toBe(false)
     expect(ownerAttended('wife')).toBe(false)
     expect(ownerAttended('both')).toBe(true)
   })
-  it('flags a show the owner missed, and leaves unrecorded shows alone', () => {
-    expect(notAttended([{ date: '1987-01-01', attendedBy: 'wife' }, { date: '1990-01-01', attendedBy: 'both' }, { date: '1991-01-01' }]))
-      .toEqual([{ rule: 'not-attended', detail: '1987-01-01: the owner was not at this show' }])
+  it('flags a show the owner missed and a show with no attendance recorded', () => {
+    expect(notAttended([{ date: '1987-01-01', attendedBy: 'wife' }, { date: '1990-01-01', attendedBy: 'both' }, { date: '1991-01-01' }]).map(i => i.detail))
+      .toEqual(['1987-01-01: the owner was not at this show', '1991-01-01: attendance is not recorded for this show'])
   })
 })
 
@@ -53,9 +54,12 @@ describe('indoor words', () => {
 describe('names', () => {
   const known = ['Adam Ant', 'Irvine Meadows', 'Irvine, California', 'Goody Two Shoes']
   it('flags a person who is not a performer', () => {
-    expect(unknownNames('I went with my neighbor Pat to see Adam Ant at Irvine Meadows.', known).map(i => i.detail)).toEqual([
-      expect.stringContaining('"Pat"'),
+    expect(unknownNames('I went with my neighbor Zaphod to see Adam Ant at Irvine Meadows.', known).map(i => i.detail)).toEqual([
+      expect.stringContaining('"Zaphod"'),
     ])
+  })
+  it('flags a name that opens a sentence', () => {
+    expect(unknownNames('Zaphod drove us. Trillian and I went in.', known)).toHaveLength(2)
   })
   it('passes acts, places, titles, months and sentence openers', () => {
     expect(unknownNames("Adam Ant played Goody Two Shoes in March. My neighbor's brother drove us to Irvine.", known)).toEqual([])
@@ -67,5 +71,7 @@ describe('recollection', () => {
     expect(unsourcedRecollection('I remember it being really cold.', false)).toHaveLength(1)
     expect(unsourcedRecollection('I remember it being really cold.', true)).toEqual([])
     expect(unsourcedRecollection('I saw them five times at this venue.', false)).toEqual([])
+    for (const t of ['I remembered the rain.', "I'll always remember that night.", 'I never forgot that encore.', 'It gave me chills.', 'I was moved to tears.', 'We remember the rain.'])
+      expect(unsourcedRecollection(t, false), t).toHaveLength(1)
   })
 })

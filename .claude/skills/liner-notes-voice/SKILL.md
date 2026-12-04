@@ -60,7 +60,7 @@ by the rubric.
 
 **Tone:** Warm, inviting, slightly reverent about live music. Like telling a close friend about your record collection — personal, specific, a little wry.
 
-**Person:** Always first person. Always "I" — never "you," never "the archive owner," never "one might say."
+**Person:** Always first person. "I" by default, "we" only where the owner has said who "we" was — never "you," never "the archive owner," never "one might say."
 
 | ✅ Do | ❌ Don't |
 |------|---------|
@@ -86,20 +86,12 @@ reflection. Those three rules produced notes that all had the same shape.
 
 ## Category-Specific Guidance
 
-### Cultural Context (`"cultural"`)
-Lead with the broader significance of the pattern, then bridge to "my experience of it."
+- **Cultural context (`"cultural"`):** lead with what the outside record shows, then say where my show falls in it.
+- **Personal connection (`"personal"`):** lead with the show and what the data says about it. Add how it felt only from an interview answer.
+- **Deep-cut correlation (`"deep-cut"`):** lead with the finding and the numbers that prove it.
 
-> *"Blancmange opened for Depeche Mode at the Sports Arena in 1984, a year before their own debut album. By the time I saw them headline the Palace in 1986, they'd gone from support act to sold-out run — one of the cleaner career arcs I watched happen in real time."*
-
-### Personal Connection (`"personal"`)
-Lead with "I" and the personal moment. Bridge to what it meant.
-
-> *"I first saw Depeche Mode at Irvine Meadows in 1985, the year they released Some Great Reward. 38 years later, I watched them fill Dodger Stadium — same band, same intensity, just 41,000 more people. That gap between two shows contains most of my concert-going life."*
-
-### Deep-Cut Correlation (`"deep-cut"`)
-Lead with the surprising discovery. Prove it with the data. React to it.
-
-> *"I've been to the Hollywood Palladium 14 times across four decades, which I only noticed when sorting by venue. That's more than any other venue — more than the Forum, more than the Staples Center. Apparently I have a type."*
+Worked examples live with the test set, not here: the examples this section used to
+carry invented memories and named shows that are not in the archive.
 
 ---
 
@@ -184,7 +176,7 @@ was a standalone 2017 single that only reached an album in 2021, so the song
 existed the night it was heard. Only the album was ahead.
 
 **`road-tested` is retrospective, never foresight.** The sentence is written
-from now, looking back. Nobody in that room knew what was coming.
+from now, looking back. Nobody in the crowd knew what was coming.
 
 ```
 ✅ "I'd heard four of these a year before the record came out"
@@ -196,7 +188,7 @@ from now, looking back. Nobody in that room knew what was coming.
    (Unsupported — only the ALBUM was in the future)
 
 ❌ "Little did I know I was hearing the record a year early"
-   (Foresight in the moment — nobody in the room knew)
+   (Foresight in the moment — nobody in the crowd knew)
 
 ❌ "Then they played something off Violator"
    (No attribution for that song — say nothing rather than guess)
@@ -403,7 +395,6 @@ Before accepting generated prose, verify:
 - [ ] `road-tested` reads as retrospective, not foresight in the moment (v6.0)
 - [ ] No banned phrases
 - [ ] **Verbs agree with their object — songs are heard, performers watched** ✨ v6.1
-- [ ] Ends with a human moment (not a dry restatement of facts)
 - [ ] 40–500 words total
 - [ ] **No claim that could become false without the post changing** ✨ v5.4
 - [ ] **Album facts cite the data, not a critical verdict** ✨ v5.4

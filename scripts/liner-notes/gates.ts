@@ -23,11 +23,15 @@ export interface GateIssue {
   detail: string;
 }
 
-let settings: Record<string, VenueSetting> | undefined;
+const settingsByPath = new Map<string, Record<string, VenueSetting>>();
 
 /** Indoors or outdoors, by normalized venue name. Unlisted venues are "unsure". */
 export function venueSetting(venueNormalized: string, path = join(process.cwd(), "data/venue-settings.json")): VenueSetting {
-  settings ??= (JSON.parse(readFileSync(path, "utf8")) as { venues: Record<string, VenueSetting> }).venues;
+  let settings = settingsByPath.get(path);
+  if (!settings) {
+    settings = (JSON.parse(readFileSync(path, "utf8")) as { venues: Record<string, VenueSetting> }).venues;
+    settingsByPath.set(path, settings);
+  }
   return settings[venueNormalized] ?? "unsure";
 }
 
@@ -65,11 +69,22 @@ const NOT_NAMES = new Set(
     "Monday Tuesday Wednesday Thursday Friday Saturday Sunday GA VIP UK US DC LA").split(" "),
 );
 
+// What a person does at the start of a sentence: "Sarah drove us", "Bob and I went".
+const AFTER_A_PERSON = /^(?:and|drove|came|took|went|said|was|had|got|bought|brought|met|joined|picked|paid|knew|loved|wanted|told|'s|’s)$/i;
+
 /**
- * Capitalised words that are neither a known proper noun (an act, venue, place,
- * song or album the caller passes in) nor ordinary sentence furniture. In a note
- * about a show, what is left is almost always a person's name, and the standard
- * allows none: people appear as "my wife", "my neighbor", "a friend".
+ * Capitalised words that are neither a known proper noun nor ordinary sentence
+ * furniture. In a note about a show, what is left is almost always a person's
+ * name, and the standard allows none: people appear as "my wife", "my neighbor",
+ * "a friend".
+ *
+ * `known` must carry every proper noun the text is entitled to: acts and their
+ * members, venues, cities and regions, song and album titles, brands. Anything
+ * capitalised that is missing from it is reported, by design: a false alarm
+ * costs a retry, a missed name is published.
+ *
+ * The first word of a sentence is capitalised whatever it is, so it is reported
+ * only when the next word is something a person does ("Sarah drove us").
  */
 export function unknownNames(text: string, known: string[]): GateIssue[] {
   const knownWords = new Set<string>();
@@ -81,9 +96,7 @@ export function unknownNames(text: string, known: string[]): GateIssue[] {
       const w = raw.replace(/['’]s$/, "");
       if (!/^\p{Lu}\p{Ll}/u.test(w)) return;
       if (NOT_NAMES.has(w) || knownWords.has(w.toLowerCase())) return;
-      // A sentence opener is capitalised whatever it is; only flag it if it
-      // could not be an ordinary word, which we cannot know, so skip it.
-      if (i === 0) return;
+      if (i === 0 && !(/['’]s$/.test(raw) || AFTER_A_PERSON.test(words[1] ?? ""))) return;
       found.add(w);
     });
   }
@@ -91,12 +104,15 @@ export function unknownNames(text: string, known: string[]): GateIssue[] {
 }
 
 const RECOLLECTION: RegExp[] = [
-  /\bI (?:still )?(?:remember|recall)\b/i,
-  /\bI can still (?:see|hear|feel|smell|picture)\b/i,
-  /\bI(?:'ll| will) never forget\b/i,
-  /\bwhat I remember\b/i,
+  /\b(?:I|we)(?:'ll|’ll| will| can)? (?:still |always )*(?:remember(?:ed)?|recall(?:ed)?)\b/i,
+  /\b(?:I|we) can still (?:see|hear|feel|smell|picture)\b/i,
+  /\b(?:I|we)(?:'ll| will)? never (?:forget|forgot)\b/i,
+  /\bwhat (?:I|we) remember\b/i,
   /\bmy (?:clearest |only |first )?memory\b/i,
-  /\bI (?:felt|cried|wept|shivered|froze)\b/i,
+  /\b(?:I|we) (?:felt|cried|wept|shivered|froze)\b/i,
+  /\b(?:gave|give|gives) me (?:chills|goosebumps)\b/i,
+  /\b(?:I|we) (?:had|got) (?:chills|goosebumps)\b/i,
+  /\bmoved (?:me )?to tears\b/i,
 ];
 
 /**
@@ -110,9 +126,16 @@ export function unsourcedRecollection(text: string, hasOwnerMemory: boolean): Ga
   return hit ? [{ rule: "unsourced-recollection", detail: `claims a memory or feeling (${hit.source}) with no owner interview behind it` }] : [];
 }
 
-/** A first-person note needs the owner at every show it stands on. */
+/**
+ * A first-person note needs the owner at every show it stands on. A show with
+ * no attendance recorded does not count as attended: the standard says "only
+ * shows the owner attended", and unknown is not a yes.
+ */
 export function notAttended(shows: Array<{ date: string; attendedBy?: AttendedBy }>): GateIssue[] {
   return shows
-    .filter(s => s.attendedBy !== undefined && !ownerAttended(s.attendedBy))
-    .map(s => ({ rule: "not-attended" as const, detail: `${s.date}: the owner was not at this show` }));
+    .filter(s => !ownerAttended(s.attendedBy))
+    .map(s => ({
+      rule: "not-attended" as const,
+      detail: s.attendedBy ? `${s.date}: the owner was not at this show` : `${s.date}: attendance is not recorded for this show`,
+    }));
 }
