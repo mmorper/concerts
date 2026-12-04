@@ -356,7 +356,7 @@ export function checkVoice(finding: ScoredFinding): VoiceIssue[] {
     }
   }
 
-  if (!/\b(I|my|me)\b/.test(prose)) push("error", "person", "not written in first person");
+  if (!/\b(I|[Mm]y|me)\b/.test(prose)) push("error", "person", "not written in first person");
 
   const sentences = prose.split(/(?<=[.!?])\s+/).filter((s) => s.trim().length > 1);
   if (sentences.length < 2 || sentences.length > 5) {
