@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:44:52.463Z",
+  "updatedAt": "2026-12-04T22:45:29.801Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -249,21 +249,23 @@
     {
       "slug": "duran-duran-21-years-between-shows",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mwy45vmgxm2u",
       "rkey": "3mwy45vmgxm2u",
       "postedAt": "2026-10-03T14:33:19.686Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T22:45:29.193Z"
     },
     {
       "slug": "duran-duran-21-years-between-shows",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117377472357171550",
       "postedAt": "2026-10-03T14:34:51.576Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T22:45:29.801Z"
     },
     {
       "slug": "echo-and-the-bunnymen-26-years-between-shows",
