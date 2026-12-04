@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:48:35.192Z",
+  "updatedAt": "2026-12-04T22:49:09.308Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -552,21 +552,23 @@
     {
       "slug": "july-31-40-years-since-the-art-of-noise",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n3oaky4f4q2d",
       "rkey": "3n3oaky4f4q2d",
       "postedAt": "2026-12-02T07:31:34.689Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T22:49:08.888Z"
     },
     {
       "slug": "july-31-40-years-since-the-art-of-noise",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117715554507904079",
       "postedAt": "2026-12-02T07:33:35.774Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T22:49:09.308Z"
     },
     {
       "slug": "june-21-35-years-since-jimmy-buffett",
