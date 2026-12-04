@@ -73,8 +73,7 @@
       "imageUrl": "https://cdn-images.dzcdn.net/images/artist/4c802732227999ca78fdb5c8d76eae50/500x500-000000-80-0-0.jpg",
       "tier": 2,
       "source": "artist-deezer",
-      "url": "https://concerts.morperhaus.org/liner-notes/tears-for-fears-17-years-between-shows",
-      "linerNoteSlug": "tears-for-fears-17-years-between-shows",
+      "url": "https://concerts.morperhaus.org/?scene=artists&artist=tears-for-fears",
       "cardPath": "public/og/on-this-day/otd-2026-11-04.png",
       "social": {
         "hook": "Eight years between the first time I saw Tears for Fears and the second.",
@@ -288,8 +287,7 @@
       "imageUrl": "https://cdn-images.dzcdn.net/images/artist/5b8043688300104410c5c61e8b378d6a/500x500-000000-80-0-0.jpg",
       "tier": 2,
       "source": "artist-deezer",
-      "url": "https://concerts.morperhaus.org/liner-notes/sting-days-after-nevermind-dropped",
-      "linerNoteSlug": "sting-days-after-nevermind-dropped",
+      "url": "https://concerts.morperhaus.org/?scene=artists&artist=sting",
       "cardPath": "public/og/on-this-day/otd-2026-10-04.png",
       "social": {
         "hook": "Sting, solo, at Pacific Amphitheatre — and Squeeze opened for him instead of the other way around.",
@@ -378,8 +376,7 @@
       "imageUrl": "https://r2.theaudiodb.com/images/media/artist/thumb/wwwwtv1455324256.jpg",
       "tier": 2,
       "source": "artist-audiodb",
-      "url": "https://concerts.morperhaus.org/liner-notes/the-cure-14-more-2003-festival-bill",
-      "linerNoteSlug": "the-cure-14-more-2003-festival-bill",
+      "url": "https://concerts.morperhaus.org/?scene=artists&artist=the-cure&show=2003-09-20",
       "cardPath": "public/og/on-this-day/otd-2026-09-20.png",
       "social": {
         "hook": "Fourteen acts opened that day, and Violent Femmes closed out their run with me for good.",
@@ -409,8 +406,7 @@
       "imageUrl": "https://r2.theaudiodb.com/images/media/artist/thumb/marley-ziggy-508440fb16be3.jpg",
       "tier": 2,
       "source": "artist-audiodb",
-      "url": "https://concerts.morperhaus.org/liner-notes/ziggy-marley-17-4-years-before-love-is-my-religion",
-      "linerNoteSlug": "ziggy-marley-17-4-years-before-love-is-my-religion",
+      "url": "https://concerts.morperhaus.org/?scene=artists&artist=ziggy-marley",
       "cardPath": "public/og/on-this-day/otd-2026-09-19.png",
       "social": {
         "hook": "I saw Ziggy Marley headline in 1988, then again in 1993 — under someone else's name on the marquee.",
@@ -440,8 +436,7 @@
       "imageUrl": "https://r2.theaudiodb.com/images/media/artist/thumb/xwtsqv1386887602.jpg",
       "tier": 2,
       "source": "artist-audiodb",
-      "url": "https://concerts.morperhaus.org/liner-notes/peter-gabriel-11-more-1993-festival-bill",
-      "linerNoteSlug": "peter-gabriel-11-more-1993-festival-bill",
+      "url": "https://concerts.morperhaus.org/?scene=artists&artist=peter-gabriel&show=1993-09-18",
       "cardPath": "public/og/on-this-day/otd-2026-09-18.png",
       "social": {
         "hook": "Ten opening acts, and the closest I ever got to a racetrack in Carson was that night.",
@@ -501,8 +496,7 @@
       "imageUrl": "https://r2.theaudiodb.com/images/media/artist/thumb/jones-howard-50fbc0fcc99a1.jpg",
       "tier": 2,
       "source": "artist-audiodb",
-      "url": "https://concerts.morperhaus.org/liner-notes/howard-jones-17-years-between-shows",
-      "linerNoteSlug": "howard-jones-17-years-between-shows",
+      "url": "https://concerts.morperhaus.org/?scene=artists&artist=howard-jones",
       "cardPath": "public/og/on-this-day/otd-2026-09-03.png",
       "social": {
         "hook": "Fifth time seeing him, and then eight years of nothing.",
@@ -561,8 +555,7 @@
       "imageUrl": "https://r2.theaudiodb.com/images/media/artist/thumb/xuwupw1439139539.jpg",
       "tier": 2,
       "source": "artist-audiodb",
-      "url": "https://concerts.morperhaus.org/liner-notes/wham-caught-once-never-again",
-      "linerNoteSlug": "wham-caught-once-never-again",
+      "url": "https://concerts.morperhaus.org/?scene=artists&artist=wham&show=1985-08-30",
       "cardPath": "public/og/on-this-day/otd-2026-08-30.png",
       "social": {
         "hook": "Three openers, three acts I never saw again — Wham! headlined.",
@@ -682,8 +675,7 @@
       "imageUrl": "https://r2.theaudiodb.com/images/media/artist/thumb/new-order-4fd5f3e934e45.jpg",
       "tier": 2,
       "source": "artist-audiodb",
-      "url": "https://concerts.morperhaus.org/liner-notes/new-order-37-years-between-shows",
-      "linerNoteSlug": "new-order-37-years-between-shows",
+      "url": "https://concerts.morperhaus.org/?scene=artists&artist=new-order&show=1985-08-23",
       "cardPath": "public/og/on-this-day/otd-2026-08-23.png",
       "social": {
         "hook": "37 years between the first show and the second — and A Certain Ratio opened the first one.",
