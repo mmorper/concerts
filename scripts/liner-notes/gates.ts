@@ -66,11 +66,14 @@ const NOT_NAMES = new Set(
     "My Our His Her Their Its In On At By For From Of To With Without After Before During Until Since Not No Yes If As Or " +
     "One Two Three Four Five Six Seven Eight Nine Ten Both Each Every Some Most Many All Only Even Still Just Later Years " +
     "January February March April May June July August September October November December " +
-    "Monday Tuesday Wednesday Thursday Friday Saturday Sunday GA VIP UK US DC LA").split(" "),
+    "Monday Tuesday Wednesday Thursday Friday Saturday Sunday GA VIP UK US DC LA " +
+    "Everything Everyone Everybody Nothing Nobody Somebody Someone Something Anyone Anything Tonight Today Yesterday " +
+    "Dad Mom Mum Grandma Grandpa").split(" "),
 );
 
 // What a person does at the start of a sentence: "Sarah drove us", "Bob and I went".
-const AFTER_A_PERSON = /^(?:and|drove|came|took|went|said|was|had|got|bought|brought|met|joined|picked|paid|knew|loved|wanted|told|'s|’s)$/i;
+// Kept to verbs of doing: "was" and "had" follow ordinary words too ("Parking was a mess").
+const AFTER_A_PERSON = /^(?:and|drove|came|took|went|said|bought|brought|met|joined|picked|paid|told)$/i;
 
 /**
  * Capitalised words that are neither a known proper noun nor ordinary sentence
@@ -106,7 +109,8 @@ export function unknownNames(text: string, known: string[]): GateIssue[] {
 const RECOLLECTION: RegExp[] = [
   /\b(?:I|we)(?:'ll|’ll| will| can)? (?:still |always )*(?:remember(?:ed)?|recall(?:ed)?)\b/i,
   /\b(?:I|we) can still (?:see|hear|feel|smell|picture)\b/i,
-  /\b(?:I|we)(?:'ll| will)? never (?:forget|forgot)\b/i,
+  /\b(?:I|we)(?:'ll|'d|'ve| will| would| have)? never (?:forget|forgot|forgotten)\b/i,
+  /\bmade me cry\b|\b(?:I|we) teared up\b|\bchills down my spine\b/i,
   /\bwhat (?:I|we) remember\b/i,
   /\bmy (?:clearest |only |first )?memory\b/i,
   /\b(?:I|we) (?:felt|cried|wept|shivered|froze)\b/i,

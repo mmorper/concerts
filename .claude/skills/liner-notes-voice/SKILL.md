@@ -90,7 +90,7 @@ reflection. Those three rules produced notes that all had the same shape.
 - **Personal connection (`"personal"`):** lead with the show and what the data says about it. Add how it felt only from an interview answer.
 - **Deep-cut correlation (`"deep-cut"`):** lead with the finding and the numbers that prove it.
 
-Worked examples live with the test set, not here: the examples this section used to
+Worked examples will live with the fixed test set built alongside the new writer, not here: the examples this section used to
 carry invented memories and named shows that are not in the archive.
 
 ---

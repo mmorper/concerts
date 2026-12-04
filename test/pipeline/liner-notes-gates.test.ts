@@ -61,6 +61,10 @@ describe('names', () => {
   it('flags a name that opens a sentence', () => {
     expect(unknownNames('Zaphod drove us. Trillian and I went in.', known)).toHaveLength(2)
   })
+  it('leaves ordinary sentence openers alone', () => {
+    for (const t of ['Everything was loud.', 'Nobody knew it was the last tour.', 'Parking was a mess.', "Tonight's show was long.", 'Somebody brought a sign.', 'Dad drove us.'])
+      expect(unknownNames(t, known), t).toEqual([])
+  })
   it('passes acts, places, titles, months and sentence openers', () => {
     expect(unknownNames("Adam Ant played Goody Two Shoes in March. My neighbor's brother drove us to Irvine.", known)).toEqual([])
   })
