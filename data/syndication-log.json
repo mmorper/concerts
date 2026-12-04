@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:52:37.102Z",
+  "updatedAt": "2026-12-04T22:53:16.532Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -727,21 +727,23 @@
     {
       "slug": "new-order-37-years-between-shows",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mxcgxidm7j2x",
       "rkey": "3mxcgxidm7j2x",
       "postedAt": "2026-10-07T17:13:13.038Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T22:53:15.135Z"
     },
     {
       "slug": "new-order-37-years-between-shows",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117400751034002068",
       "postedAt": "2026-10-07T17:14:56.087Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T22:53:16.531Z"
     },
     {
       "slug": "no-doubt-caught-once-never-again",
