@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:45:29.801Z",
+  "updatedAt": "2026-12-04T22:46:23.618Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -289,21 +289,23 @@
     {
       "slug": "erasure-days-before-violator-dropped",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3myffjzvakt2t",
       "rkey": "3myffjzvakt2t",
       "postedAt": "2026-10-21T14:50:58.769Z",
       "tier": 2,
-      "source": "artist-deezer"
+      "source": "artist-deezer",
+      "retractedAt": "2026-12-04T22:46:23.176Z"
     },
     {
       "slug": "erasure-days-before-violator-dropped",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117479466854244817",
       "postedAt": "2026-10-21T14:53:24.373Z",
       "tier": 2,
-      "source": "artist-deezer"
+      "source": "artist-deezer",
+      "retractedAt": "2026-12-04T22:46:23.618Z"
     },
     {
       "slug": "foo-fighters-9-more-2015-festival-bill",
