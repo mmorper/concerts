@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T22:54:50.903Z",
+  "updatedAt": "2026-12-04T22:55:38.629Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -1175,21 +1175,23 @@
     {
       "slug": "peter-gabriel-11-more-1993-festival-bill",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mxexbtlzhy2x",
       "rkey": "3mxexbtlzhy2x",
       "postedAt": "2026-10-08T17:10:39.765Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T22:55:37.934Z"
     },
     {
       "slug": "peter-gabriel-11-more-1993-festival-bill",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117406397091579668",
       "postedAt": "2026-10-08T17:10:48.031Z",
       "tier": 2,
-      "source": "artist-audiodb"
+      "source": "artist-audiodb",
+      "retractedAt": "2026-12-04T22:55:38.629Z"
     },
     {
       "slug": "run-dmc-caught-once-never-again",
