@@ -1,0 +1,37 @@
+{
+  "id": "four-acts-from-1985-and-1986-that-i-did-not-see-again-for-ov",
+  "headline": "Four bands from 1985 and 1986, seen again decades later",
+  "body": "Between August 1985 and April 1986 I saw New Order, Thompson Twins, Blancmange and The Alarm, and then I went more than thirty years without seeing any of them. New Order and Thompson Twins both played Irvine Meadows in 1985, Blancmange played Crawford Hall in Irvine the next February, and The Alarm played UCLA that April.\n\nThe Alarm came back first, 32 years later, on a long bill under The Human League at Huntington State Beach in May 2018. New Order took 37 years. My wife and I saw them at the Hollywood Bowl in October 2022, and they closed with Love Will Tear Us Apart, as they had at Irvine Meadows. I had no particular reason for going back to any of these bands. I had just kept listening to them all along.\n\nThompson Twins and Blancmange took over forty years, and then they turned up on the same bill, at the Pavilion Theatre in Glasgow in September 2026. Thompson Twins were a favorite of mine in my teens, and I liked getting to see them in the UK, near their home ground. About two weeks ahead I found out the tickets I had bought were VIP ones, so my wife and I met Tom Bailey before the show.\n\nWe came from Washington, D.C., where I worked on the Tuesday. We flew overnight to Edinburgh, landed Wednesday morning, took a car to Glasgow and rested for a couple of hours. We arrived at the theater to find the fire brigade outside on an alarm call and smoke coming from the building. After the trip we had just made, we laughed. It was only theatrical smoke, and everything was fine.",
+  "shows": [
+    "1985-08-23",
+    "1985-11-02",
+    "1986-02-15",
+    "1986-04-12",
+    "2018-05-12",
+    "2022-10-07",
+    "2026-09-16"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 4
+    },
+    "mustFix": [
+      {
+        "quote": "It was only theatrical smoke, and everything was fine.",
+        "problem": "This is close to word for word from the memory in the brief (\"It turned out to be theatrical smoke and everything was fine\"). Say it in his own words, for example: \"The smoke was part of the show.\""
+      }
+    ],
+    "summary": "The dates, gaps, venues and repeated closer all check out against the full list, and the Glasgow trip reads like a man telling a friend what happened. Fix the one sentence lifted almost verbatim from the brief, and the note can go up."
+  },
+  "proof": null,
+  "unresolved": []
+}
