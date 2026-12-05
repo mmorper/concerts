@@ -198,7 +198,7 @@ const COPIED_WORDS = 10;
 
 /**
  * The first run of ten words the text shares with a memory, or null. Retelling
- * is wanted; transcription is not. A run made mostly of names from the bill is
+ * is wanted; transcription is not. A run that is half or more names from the bill is
  * let through: who played can only be said one way.
  */
 function copiedRun(text: string, memories: string[], names: string[]): string | null {
@@ -209,7 +209,7 @@ function copiedRun(text: string, memories: string[], names: string[]): string | 
   const sources = memories.map(m => ` ${words(m).join(" ")} `);
   for (let i = 0; i + COPIED_WORDS <= body.length; i++) {
     const slice = body.slice(i, i + COPIED_WORDS);
-    if (slice.filter(w => named.has(w)).length > COPIED_WORDS / 2) continue;
+    if (slice.filter(w => named.has(w)).length >= COPIED_WORDS / 2) continue;
     const run = slice.join(" ");
     if (sources.some(m => m.includes(` ${run} `))) return run;
   }
