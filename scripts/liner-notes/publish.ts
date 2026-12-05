@@ -185,7 +185,13 @@ export function buildLinks(text: string, shows: PublishConcert[], songsByDate: M
       add(song.name, setlistDeepLink(song.artist, s.date), "setlist");
     }
   }
-  const links = named.sort((a, b) => a.at - b.at).map(n => n.link).slice(0, MAX_NAMED_LINKS);
+  // Over the limit, venues give way before acts and songs, last-named first: an
+  // act left as plain text is the worse loss.
+  const ordered = named.sort((a, b) => a.at - b.at).map(n => n.link);
+  for (let i = ordered.length - 1; i >= 0 && ordered.length > MAX_NAMED_LINKS; i--) {
+    if (ordered[i].type === "venue") ordered.splice(i, 1);
+  }
+  const links = ordered.slice(0, MAX_NAMED_LINKS);
 
   const month = (date: string) =>
     new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });

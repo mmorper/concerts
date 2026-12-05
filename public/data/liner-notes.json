@@ -141,9 +141,9 @@
           "type": "artist"
         },
         {
-          "label": "YouTube Theatre",
-          "url": "/?scene=venues&venue=youtube-theatre",
-          "type": "venue"
+          "label": "Cold War Kids",
+          "url": "/?scene=artists&artist=cold-war-kids",
+          "type": "artist"
         },
         {
           "label": "Nile Rodgers setlist, July 2026",
@@ -165,7 +165,7 @@
       "score": 36.8,
       "detector": "story",
       "publishedAt": "2026-12-02T12:00:00.000Z",
-      "factsAsOf": "2026-12-05T23:23:56.801Z"
+      "factsAsOf": "2026-12-05T23:28:13.180Z"
     },
     {
       "id": "longevity-depeche-mode",
