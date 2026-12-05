@@ -22,7 +22,7 @@ import eras from "../../../public/data/album-eras.json";
 const CHARS_PER_TOKEN = 3.6;
 const tokens = (s: string) => s.length / CHARS_PER_TOKEN;
 
-// The same string runQuery sends: minified, the array only, without `attendedBy`.
+// The same string runQuery sends: minified, the array only, `attendedBy` included.
 // Measuring the pretty-printed file on disk overstates it by ~40%.
 const concertsTokens = tokens(queryConcertsJson(concertsData.concerts));
 const projectionTokens = tokens(JSON.stringify(projectEras(eras as never)));

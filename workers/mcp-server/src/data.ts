@@ -272,7 +272,7 @@ export function recordQueryUsage(
 // The `query` escape hatch has its own small daily budget (tokens + calls). Email the owner once a
 // day when it crosses 80% of EITHER ceiling, so a quiet line item never silently maxes out.
 // The cap is denominated in TOKENS, not dollars, so it survived the move to Sonnet 5 intact —
-// but the same 250K tokens/day (280K since #762) now costs about twice what it did on Haiku 4.5: roughly $15/mo
+// but the same 250K tokens/day now costs about twice what it did on Haiku 4.5: roughly $15/mo
 // against the $10 this comment used to name. **The owner took that trade on 2026-09-06**: keep
 // the call volume, accept the higher line item. So the ceiling below is a deliberate ~$15/mo,
 // not a leftover from Haiku pricing — halve it only if that decision is revisited.

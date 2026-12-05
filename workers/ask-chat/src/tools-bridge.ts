@@ -486,9 +486,10 @@ export async function dispatchTool(env: Env, name: string, input: Input): Promis
     case "on_this_day": {
       const data = await getConcerts(e, bgCtx);
       if (!data) return { text: DATA_UNAVAILABLE };
-      const now = new Date();
-      const month = num(input.month) ?? now.getUTCMonth() + 1;
-      const day = num(input.day) ?? now.getUTCDate();
+      // "Today" is the date in California, as everywhere else in Ask.
+      const [, thisMonth, thisDay] = todayISO().split("-").map(Number);
+      const month = num(input.month) ?? thisMonth;
+      const day = num(input.day) ?? thisDay;
       const { text, matches } = onThisDay(data.concerts, month, day);
       if (!matches.length) return { text }; // plain ("a quiet date")
       const media = await getMediaIndex(e, bgCtx);

@@ -1068,6 +1068,7 @@ type ConcertResolution =
 function resolveConcert(
   concerts: Concert[],
   args: { artist?: string; date?: string; concertId?: string },
+  today: string = todayISO(),
 ): ConcertResolution {
   if (args.concertId) {
     const c = concerts.find((x) => x.id === args.concertId);
@@ -1122,11 +1123,19 @@ function resolveConcert(
   if (shows.length === 1) return { kind: "match", concert: shows[0], asked: isThem };
 
   // Multiple candidates and no date narrowed it to one — ask which night.
+  // The count is the owner's nights; every candidate is still offered, labelled.
+  const seen = shows.filter((c) => isMine(c, today)).length;
+  const lead =
+    seen === shows.length
+      ? `I've seen ${r.name} ${seen} times`
+      : seen === 0
+        ? `I haven't seen ${r.name} myself; the archive has ${shows.length} of their shows`
+        : `I've seen ${r.name} ${seen} ${seen === 1 ? "time" : "times"}, and the archive has ${shows.length} of their shows`;
   return {
     kind: "message",
     text: [
-      `I've seen ${r.name} ${shows.length} times — which night?`,
-      ...shows.map((c) => `- ${fullDate(c.date)} — ${c.venue}, ${c.city}${isThem.has(c.headlinerNormalized) ? "" : ` (opening for ${c.headliner})`} [${c.id}]`),
+      `${lead} — which night?`,
+      ...shows.map((c) => `- ${fullDate(c.date)} — ${c.venue}, ${c.city}${isThem.has(c.headlinerNormalized) ? "" : ` (opening for ${c.headliner})`} [${c.id}]${standingLabel(c, today)}`),
     ].join("\n"),
   };
 }
@@ -1170,7 +1179,7 @@ export function concertSetlist(
   aliases: ArtistAliasData | null = null,
   today: string = todayISO(),
 ): string {
-  const r = resolveConcert(concerts, args);
+  const r = resolveConcert(concerts, args, today);
   if (r.kind === "message") return r.text;
 
   const c = r.concert;
@@ -1446,7 +1455,7 @@ export function mediaResults(
           .filter((c) => !filter.year || c.year === filter.year)
           .sort(byDate);
     if (!nights.length) return none(no);
-    const listed = nights.map((c) => `- ${fullDate(c.date)}, ${c.headliner}${c.openers.length ? ` with ${joinList(c.openers)}` : ""}, ${c.venue}`);
+    const listed = nights.map((c) => `- ${fullDate(c.date)}, ${c.headliner}${c.openers.length ? ` with ${joinList(c.openers)}` : ""}, ${c.venue}${standingLabel(c, today)}`);
     return none([no, `The archive has ${nights.length} ${nights.length === 1 ? "show" : "shows"} for that:`, ...listed].join("\n"), nights);
   }
 

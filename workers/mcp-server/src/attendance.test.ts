@@ -17,6 +17,7 @@ import {
   careerShape,
   careerShapeData,
   concertSetlist,
+  mediaResults,
   mineIds,
   onThisDay,
   queryConcertsJson,
@@ -220,6 +221,25 @@ describe("tools that only speak as 'I'", () => {
       "[c2] (my wife's show; I wasn't there).",
     );
     expect(concertSetlist(ALL, null, { concertId: mine1.id }, {}, null, null, {}, null, TODAY)).not.toContain("my wife");
+  });
+
+  it("get_concert_setlist, asked which night, counts his nights and labels the rest", () => {
+    const band = concertSetlist(ALL, null, { artist: "The Band" }, {}, null, null, {}, null, TODAY);
+    expect(band).toContain("I've seen The Band 2 times, and the archive has 5 of their shows — which night?");
+    expect(band).toContain("[c2] (my wife's show; I wasn't there)");
+    expect(band).toContain("[c5] (coming up; hasn't happened yet)");
+    expect(band).toMatch(/\[c1\]$/m);
+    const hersTwice = [...ALL, mk("1989-03-04", "Her Act", "wife", "The Club")];
+    const herAct = concertSetlist(hersTwice, null, { artist: "Her Act" }, {}, null, null, {}, null, TODAY);
+    expect(herAct).toContain("I haven't seen Her Act myself; the archive has 2 of their shows — which night?");
+    expect(herAct).not.toContain("I've seen");
+  });
+
+  it("get_media, with nothing to show, labels the nights it names", () => {
+    const media = { assets: [] } as never;
+    const { text } = mediaResults(ALL, media, { artist: "The Band" }, null, undefined, TODAY);
+    expect(text).toContain("The Bowl (my wife's show; I wasn't there)");
+    expect(text).not.toContain("2027");
   });
 
   it("get_career_position defaults to his most recent night, not a later one that was not his", () => {

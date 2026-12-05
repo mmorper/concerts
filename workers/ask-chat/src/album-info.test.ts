@@ -16,6 +16,7 @@ const concert = (id: string, date: string, headliner: string, slug: string): Con
     state: "California",
     cityState: "Los Angeles, California",
     openers: [],
+    attendedBy: "me",
   }) as unknown as Concert;
 
 const ref = (title: string, releaseDate: string) => ({ mbid: title, title, releaseDate, coverAvailable: true });
@@ -194,6 +195,15 @@ describe("albumExhibit (#593)", () => {
       ["Wicked Game", null, "Chris Isaak"],
       ["Mystery Song", null, null],
     ]);
+  });
+
+  it("never offers a night that was his wife's as the night I heard it, or as an era I saw (#762)", () => {
+    const hers = { ...full, concerts: full.concerts.map((c) => ({ ...c, attendedBy: "wife" as const })) };
+    const album = albumExhibit({ song: "Story of My Life" }, hers);
+    expect(album && "heardLive" in album).toBe(false);
+    const wall = albumExhibit({ artist: "Social Distortion" }, hers);
+    if (wall?.kind !== "discography") throw new Error("expected a discography card");
+    expect(wall.albums.flatMap((a) => a.seen)).toEqual([]);
   });
 
   it("gives a cover's card to the original act, who may not be in the archive", () => {

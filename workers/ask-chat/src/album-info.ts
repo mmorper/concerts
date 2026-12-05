@@ -27,6 +27,7 @@ import type {
 import { lookupSongAlbum, songAlbumArtistKeys } from "../../../scripts/utils/song-album-lookup.js";
 import { artistDeepLink, venueDeepLink, type AlbumExhibit, type AlbumIdentity, type EntityRef, type Exhibit } from "./exhibits.js";
 import { songAlbumKey } from "../../../scripts/utils/song-title.js";
+import { isMine, todayISO } from "../../mcp-server/src/attendance.js";
 
 export interface AlbumInfoArgs {
   song?: string;
@@ -282,12 +283,14 @@ function heardLive(
   data: AlbumExhibitData,
 ): AlbumExhibit["heardLive"] | undefined {
   const byId = new Map(data.concerts.map((c) => [c.id, c]));
+  const today = todayISO();
   const nights = [...(data.setlists?.entries ?? [])].sort((a, b) => b.date.localeCompare(a.date));
   for (const entry of nights) {
     const set = setOf(entry, data);
     if (!set.some((s) => s.rec && hit(s.rec))) continue;
     const c = byId.get(entry.concertId);
-    if (!c) continue;
+    // "The night I heard it" has to be one of the owner's.
+    if (!c || !isMine(c, today)) continue;
     return {
       concertId: c.id,
       date: c.date,
@@ -381,7 +384,10 @@ export function albumExhibit(args: AlbumInfoArgs, data: AlbumExhibitData): Exhib
     const spine = [...artist.keys].map((k) => data.eras?.artists[k]).find(Boolean);
     const ref = archiveRef(artist.name, [...artist.keys][0] ?? "", data);
     if (!spine || !ref || !spine.studioAlbums.length) return undefined;
-    const seenBy = new Map(spine.erasSeen.map((e) => [fold(e.title), e.dates]));
+    // erasSeen is built over every row; "seen" on the card means the owner's nights.
+    const today = todayISO();
+    const mine = new Set(data.concerts.filter((c) => isMine(c, today)).map((c) => c.date));
+    const seenBy = new Map(spine.erasSeen.map((e) => [fold(e.title), e.dates.filter((d) => mine.has(d))]));
     return {
       kind: "discography",
       artist: ref,
