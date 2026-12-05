@@ -124,6 +124,14 @@ describe('the gates on a draft', () => {
     expect(gateDraft({ ...GOOD, body: `${GOOD.body} Parking was a mess. The next one fell on the Fourth of July in Southern California.` }, brief())).toEqual([])
   })
 
+  it('catches a memory copied out word for word, and allows it retold', () => {
+    const said = { facts: [{ id: 'm', show: '2026-07-31', fact: 'When we got to the gate the fire brigade was out front answering an alarm, and there was smoke.' }] }
+    const b = brief(said, { shows: ['2026-07-31'] })
+    const body = 'I saw Late Act at The Amphitheatre on July 31, 2026, forty years after The Band played there.'
+    expect(gateDraft({ ...GOOD, body: `${body} When we got to the gate the fire brigade was out front answering an alarm.` }, b).join(' ')).toContain('copied from what he said')
+    expect(gateDraft({ ...GOOD, body: `${body} The fire brigade was at the gate when we arrived.` }, b)).toEqual([])
+  })
+
   it('does not call an act\'s own song a cover', () => {
     const own: LeadSetlist = { date: '1986-07-31', artistName: 'The Band', setlist: { sets: { set: [{ song: [{ name: 'Own Song', cover: { name: 'the band' } }, { name: 'Borrowed', cover: { name: 'Late Act' } }] }] } } }
     const text = renderBrief(buildBrief(proposal(), { ...sources(), setlists: [own] }))
