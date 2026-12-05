@@ -1,7 +1,7 @@
 {
   "id": "same-date-same-venue-years-apart",
   "headline": "Same date, same venue, years apart",
-  "body": "On July 31, 1986, I saw The Art of Noise at Pacific Amphitheatre in Costa Mesa. On July 31, 2026, my wife and I were at Pacific Amphitheatre for Nile Rodgers, forty years to the day. I had no idea while we were there. When I worked it out later I was pleased.\n\nIt has happened once more, at Universal Amphitheater in Los Angeles. On December 21, 1991, I was there with my girlfriend, now my wife, for Siouxsie and the Banshees, on a bill with Ian McCulloch, School of Fish, The Smithereens and The Wonder Stuff. Eleven years later to the day she and I were there for The Brian Setzer Orchestra, with Richard Cheese. Both nights were Saturdays.\n\nI have seen Joe Jackson four times, and two of those were on June 10. My wife and I saw him at Wolftrap in Virginia in 2017 and at the Orpheum Theatre in Los Angeles in 2022. He played Is She Really Going Out With Him? and Steppin' Out both nights.\n\nThen there is November 16. Three years in a row my wife and I were at a show that night: Foals at the Hollywood Palladium in 2022, the night Terri Nunn came out with Devo at YouTube Theatre in 2023, and Cold War Kids at The Observatory in Santa Ana in 2024. We never planned that.",
+  "body": "On July 31, 1986, I saw The Art of Noise at Pacific Amphitheatre in Costa Mesa. On July 31, 2026, my wife and I were at Pacific Amphitheatre for Nile Rodgers, forty years to the day. I had no idea while we were there. I only found out afterwards, and I think it's great.\n\nIt has happened once more, at Universal Amphitheater in Los Angeles. On December 21, 1991, I was there with my girlfriend, now my wife, for Siouxsie and the Banshees. Eleven years later to the day she and I were there for The Brian Setzer Orchestra, with Richard Cheese.\n\nI have seen Joe Jackson four times, and two of those were on June 10. My wife and I saw him at Wolftrap in Virginia in 2017 and at the Orpheum Theatre in Los Angeles in 2022. He played Is She Really Going Out With Him? and Steppin' Out both nights.\n\nNovember 16 is pure coincidence. Three years in a row my wife and I were at a show that night: Foals at the Hollywood Palladium in 2022, the night Terri Nunn came out with Devo at YouTube Theatre in 2023, and Cold War Kids at The Observatory in Santa Ana in 2024.",
   "shows": [
     "1986-07-31",
     "1991-12-21",
@@ -39,5 +39,6 @@
     "summary": "The facts check out: four Joe Jackson nights, eleven years at Universal, both songs on both setlists, and the Terri Nunn night named only in a clause. It still reads a little like a catalogue. Fix the 'worked it out' line, drop the Saturdays line and consider trimming the full 1991 bill so it sounds more like him talking."
   },
   "proof": null,
-  "unresolved": []
+  "unresolved": [],
+  "ownerNote": "Edited by hand after the last revision to fix the editor's two points (how he found out, and the Saturdays line) and to trim the 1991 bill as the editor suggested."
 }
