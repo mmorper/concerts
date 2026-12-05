@@ -166,7 +166,7 @@
         "Lee Rocker's role in Stray Cats, and whether he was in the Stray Cats lineups on the two Stray Cats bills in the archive",
         "Who wrote Rock This Town"
       ],
-      "status": "proposed",
+      "status": "declined",
       "proposedOn": "2026-12-05"
     },
     {
@@ -186,7 +186,7 @@
       "toCheck": [
         "The time difference between Maryland and Glasgow, if the note counts hours between the two shows"
       ],
-      "status": "proposed",
+      "status": "declined",
       "proposedOn": "2026-12-05"
     },
     {
@@ -195,6 +195,9 @@
       "finding": "Terri Nunn joined Devo at YouTube Theatre on 2023-11-16 for Beautiful World. Berlin has been on five bills I was at, three as headliner and two lower down, from 2003-09-20 to 2022-08-18. The first of those was the fifteen-act Cure bill at Hyundai Pavilion.",
       "shows": [
         "2003-09-20",
+        "2007-06-02",
+        "2008-11-28",
+        "2014-05-02",
         "2022-08-18",
         "2023-11-16"
       ],
@@ -208,7 +211,7 @@
         "Whether Berlin was also on the bill at YouTube Theatre on 2023-11-16; the leads do not say.",
         "That Beautiful World is a Devo song."
       ],
-      "status": "proposed",
+      "status": "accepted",
       "proposedOn": "2026-12-05"
     },
     {
@@ -233,7 +236,7 @@
         "Whether each act toured the United States between the two dates, or was inactive for part of that time.",
         "Whether the lineups at the later shows were the same as in 1985 and 1986."
       ],
-      "status": "proposed",
+      "status": "accepted",
       "proposedOn": "2026-12-05"
     },
     {
@@ -254,7 +257,7 @@
         "Whether the act billed as The English Beat had the same lineup across 2003 to 2024; more than one version of the band has toured.",
         "That the band is known as The Beat outside North America, if the note mentions the name."
       ],
-      "status": "proposed",
+      "status": "accepted",
       "proposedOn": "2026-12-05"
     }
   ]
