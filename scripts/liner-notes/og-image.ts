@@ -234,8 +234,11 @@ function buildTextSvg(
     .map((line, i) => `<text x="60" y="${headlineY + i * lineHeight}" fill="white" font-size="52" font-weight="bold" font-family="system-ui, -apple-system, sans-serif">${escXml(line)}</text>`)
     .join("\n    ");
 
-  const yearRange =
-    years.length >= 2
+  // A headline that gives its own year ("... in 2018") is not followed by a
+  // wider range drawn from the other nights the note mentions.
+  const yearRange = /\b(?:19|20)\d{2}\b/.test(headline)
+    ? ""
+    : years.length >= 2
       ? `${Math.min(...years)}–${Math.max(...years)}`
       : years[0]
       ? String(years[0])

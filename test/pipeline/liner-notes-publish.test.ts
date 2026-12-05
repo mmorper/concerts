@@ -8,8 +8,7 @@ import {
   STORY_HOLD,
   type ApprovedDraft,
   type PublishConcert,
-  type PublishSources,
-} from '../../scripts/liner-notes/publish'
+  type PublishSources, MAX_NAMED_LINKS } from '../../scripts/liner-notes/publish'
 import { buildPayload } from '../../scripts/syndication/payload'
 import type { LinerNotesData, LinerNotesPost } from '../../src/types/liner-notes'
 import { artistDeepLink, setlistDeepLink, venueDeepLink } from '../../src/utils/deepLinks'
@@ -201,6 +200,12 @@ describe('pickImage', () => {
     expect(post.image.source).toBe('venue')
   })
 
+  it('passes over a frame another note already runs under, when the night has another', () => {
+    const media = [photo({ url: '/hero.jpg', hero: true, order: 1 }), photo({ url: '/b.jpg', order: 2 })]
+    expect(pickImage(shows, { media, venuesMetadata: {} }, 'h', new Set(['/hero.jpg'])).url).toBe('/b.jpg')
+    expect(pickImage(shows, { media: [media[0]], venuesMetadata: {} }, 'h', new Set(['/hero.jpg'])).url).toBe('/hero.jpg')
+  })
+
   it('prefers the headliner over a marked frame of another act on the bill', () => {
     const image = pickImage(shows, { media: [photo({ url: '/support-hero.jpg', artistNormalized: 'support-act', hero: true, order: 1 }), photo({ url: '/headliner.jpg', order: 9 })], venuesMetadata: {} }, 'h')
     expect(image.url).toBe('/headliner.jpg')
@@ -311,6 +316,22 @@ describe('withPost', () => {
     const twice = withPost(once, { ...post, headline: 'Changed' })
     expect(twice.posts).toHaveLength(2)
     expect(twice.posts[0].headline).toBe('Changed')
+  })
+})
+
+describe('links at the limit', () => {
+  it('drops venues before acts when a note names more than it can link', () => {
+    const many = Array.from({ length: 12 }, (_, i) => ({
+      ...concerts[0], date: `2001-01-${String(i + 1).padStart(2, '0')}`,
+      headliner: `Act Number${i}`, headlinerNormalized: `act-number${i}`, openers: [],
+      venue: `Hall Number${i}`, venueNormalized: `hall-number${i}`,
+    }))
+    const text = many.map(s => `${s.headliner} at ${s.venue}.`).join(' ')
+    const links = buildLinks(text, many, new Map())
+    expect(links.filter(l => l.type === 'artist')).toHaveLength(12)
+    expect(links.filter(l => l.type === 'venue')).toHaveLength(MAX_NAMED_LINKS - 12)
+    // The venues kept are the first named.
+    expect(links.find(l => l.type === 'venue')!.label).toBe('Hall Number0')
   })
 })
 

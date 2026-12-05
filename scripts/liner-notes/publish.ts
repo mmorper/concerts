@@ -98,7 +98,13 @@ export function actsNamed(text: string, shows: PublishConcert[]): Array<{ name: 
  * frame he marked, then the ranked order. Failing
  * that, a photograph of the venue of the newest night.
  */
-export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources, "media" | "venuesMetadata">, headline: string): PostImage {
+export function pickImage(
+  shows: PublishConcert[],
+  sources: Pick<PublishSources, "media" | "venuesMetadata">,
+  headline: string,
+  /** Pictures other notes already run under. A night with several frames gives this note one of the others. */
+  used: ReadonlySet<string> = new Set(),
+): PostImage {
   const newestFirst = [...shows].sort((a, b) => b.date.localeCompare(a.date));
   // When the headline names acts on these bills, the note is about them, and a
   // frame of someone else who played that night is the wrong picture: a note
@@ -110,6 +116,8 @@ export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources,
       .filter(a => subjects.size === 0 || subjects.has(a.artistNormalized ?? show.headlinerNormalized))
       .sort(
         (a, b) =>
+          // A frame no other note has, so two notes about one night do not share a picture.
+          Number(used.has(a.url!)) - Number(used.has(b.url!)) ||
           // The headliner's frames before anyone else's on the bill.
           Number(b.artistNormalized === show.headlinerNormalized) - Number(a.artistNormalized === show.headlinerNormalized) ||
           Number(Boolean(b.signature)) - Number(Boolean(a.signature)) ||
@@ -177,7 +185,13 @@ export function buildLinks(text: string, shows: PublishConcert[], songsByDate: M
       add(song.name, setlistDeepLink(song.artist, s.date), "setlist");
     }
   }
-  const links = named.sort((a, b) => a.at - b.at).map(n => n.link).slice(0, MAX_NAMED_LINKS);
+  // Over the limit, venues give way before acts and songs, last-named first: an
+  // act left as plain text is the worse loss.
+  const ordered = named.sort((a, b) => a.at - b.at).map(n => n.link);
+  for (let i = ordered.length - 1; i >= 0 && ordered.length > MAX_NAMED_LINKS; i--) {
+    if (ordered[i].type === "venue") ordered.splice(i, 1);
+  }
+  const links = ordered.slice(0, MAX_NAMED_LINKS);
 
   const month = (date: string) =>
     new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
@@ -278,7 +292,7 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
     temporality: "evergreen",
     headline: draft.headline,
     prose: draft.body,
-    image: pickImage(nightsTold(text, shows), sources, draft.headline),
+    image: pickImage(nightsTold(text, shows), sources, draft.headline, new Set(sources.existingPosts.filter(p => p.id !== id).map(p => p.image.url))),
     doNotSyndicate: previous ? previous.doNotSyndicate : STORY_HOLD,
     artists: named.length ? named : uniq(shows.map(s => s.headlinerNormalized)),
     venues: uniq(shows.map(s => s.venueNormalized)),
@@ -373,6 +387,18 @@ async function main() {
   const { generateRss } = await import("./rss.ts");
   const cards = await generateOgImages([post], { force: [post.slug] });
   generateRss(next.posts);
+  // The plain card above is the fallback. A story's card is drawn in the house
+  // style, the same wide split the social cards use.
+  try {
+    const { renderStoryCard } = await import("./story-card.ts");
+    await renderStoryCard(post, {
+      concerts: readJson<{ concerts: never[] }>(data("concerts.json")).concerts,
+      artistsMetadata: readJson(data("artists-metadata.json")),
+      venuesMetadata: readJson(data("venues-metadata.json")),
+    });
+  } catch (err) {
+    console.log(`The share card is the plain one, not the house style: ${(err as Error).message}`);
+  }
 
   console.log(`Published "${post.headline}" at /liner-notes/${post.slug}`);
   console.log(`Picture: ${post.image.source}${post.image.credit ? `, ${post.image.credit}` : ""}`);

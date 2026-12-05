@@ -1,0 +1,35 @@
+{
+  "id": "soft-cell-and-the-human-league-on-one-bill-and-their-songs-f",
+  "headline": "Being Boiled, from The Human League and from Heaven 17",
+  "body": "Heaven 17 closed with Being Boiled at The Observatory in Santa Ana in October 2022. I knew it as a Human League song, of course. The Human League released it as their first single in 1978, when Martyn Ware and Ian Craig Marsh were in the band, and Ware co-wrote it. The two of them left in 1980 and formed Heaven 17.\n\nI heard The Human League play it at The Grove of Anaheim in August 2003, with my wife, and again at the Hollywood Bowl in June 2026, on a bill with Alison Moyet and Soft Cell.\n\nMy wife and I had gone to the Bowl for The Human League and Alison Moyet. Both were outstanding, and I'd make a real effort to see either one again. Our seats were at the foot of the stage, and I took a lot of pictures.",
+  "shows": [
+    "2003-08-24",
+    "2022-10-01",
+    "2026-06-04"
+  ],
+  "status": "published",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 4
+    },
+    "mustFix": [
+      {
+        "quote": "Being Boiled came from Heaven 17, who closed with it",
+        "problem": "\"Came from\" reads as if Heaven 17 wrote the song, and the next sentences say it is The Human League's. Say he first heard it played by Heaven 17. The same fix applies to \"Bedsitter came from Marc Almond\"."
+      }
+    ],
+    "summary": "The facts check out against the brief: dates, the closing slot, the 1978 single, Ware and Marsh leaving in 1980, and \"almost twenty-three years\". It needs work before publishing. The \"came from\" wording muddles who the songs belong to, and \"from somebody else\" sits oddly when one of them is Soft Cell's own singer. The last paragraph about the seats and pictures drifts away from the songs and could be cut or tied back to them."
+  },
+  "proof": null,
+  "unresolved": [],
+  "ownerNote": "Rewritten by hand on the owner's direction, 2026-12-05: less about Soft Cell, built on the Heaven 17 and Human League connection. The 2003 night was added from the archive (Being Boiled is in that set). After the owner's approval, one fact was corrected on the reviewer's finding (see the PR).",
+  "approvedOn": "2026-12-05"
+}

@@ -3,6 +3,171 @@
   "dataHash": "04579f5a",
   "posts": [
     {
+      "id": "story-same-date-same-venue-years-apart",
+      "slug": "same-date-same-venue-years-apart",
+      "category": "personal",
+      "temporality": "evergreen",
+      "headline": "Same date, same venue, years apart",
+      "prose": "On July 31, 1986, I saw The Art of Noise at Pacific Amphitheatre in Costa Mesa. On July 31, 2026, my wife and I were at Pacific Amphitheatre for Nile Rodgers, forty years to the day. I had no idea while we were there. I only found out afterwards, and I think it's great.\n\nIt has happened twice more. One was at Universal Amphitheater in Los Angeles. On December 21, 1991, I was there with my girlfriend, now my wife, for Siouxsie and the Banshees. Eleven years later to the day she and I were there for The Brian Setzer Orchestra, with Richard Cheese.\n\nI have seen Joe Jackson four times, and two of those were on June 10. My wife and I saw him at Wolftrap in Virginia in 2017 and at the Orpheum Theatre in Los Angeles in 2022. He played Is She Really Going Out With Him? and Steppin' Out both nights. The Wolftrap night was the other match: we had seen The Go-Go's there on June 10, 2011.\n\nNovember 16 is pure coincidence. Three years in a row my wife and I were at a show that night: Foals at the Hollywood Palladium in 2022, the night Terri Nunn came out with Devo at YouTube Theatre in 2023, and Cold War Kids at The Observatory in Santa Ana in 2024.",
+      "image": {
+        "url": "/images/shows/2026-07-31-nile-rodgers-04.jpg",
+        "alt": "Nile Rodgers at Pacific Amphitheatre",
+        "source": "show",
+        "ref": "nile-rodgers",
+        "credit": "Mike Morper · 31 July 2026",
+        "shotOn": "2026-07-31",
+        "crop": {
+          "x": 0.1551,
+          "y": 0,
+          "w": 0.6,
+          "h": 0.9992
+        }
+      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
+      "artists": [
+        "the-art-of-noise",
+        "nile-rodgers",
+        "siouxsie-and-the-banshees",
+        "the-brian-setzer-orchestra",
+        "richard-cheese",
+        "joe-jackson",
+        "the-go-go-s",
+        "foals",
+        "devo",
+        "cold-war-kids"
+      ],
+      "venues": [
+        "pacific-amphitheatre",
+        "universal-amphitheater",
+        "wolftrap",
+        "orpheum-theatre",
+        "hollywood-palladium",
+        "youtube-theatre",
+        "the-observatory"
+      ],
+      "years": [
+        1986,
+        1991,
+        2002,
+        2011,
+        2017,
+        2022,
+        2023,
+        2024,
+        2026
+      ],
+      "tags": [
+        "#story"
+      ],
+      "deepLinks": [
+        {
+          "label": "The Art of Noise",
+          "url": "/?scene=artists&artist=the-art-of-noise",
+          "type": "artist"
+        },
+        {
+          "label": "Pacific Amphitheatre",
+          "url": "/?scene=venues&venue=pacific-amphitheatre",
+          "type": "venue"
+        },
+        {
+          "label": "Nile Rodgers",
+          "url": "/?scene=artists&artist=nile-rodgers",
+          "type": "artist"
+        },
+        {
+          "label": "Universal Amphitheater",
+          "url": "/?scene=venues&venue=universal-amphitheater",
+          "type": "venue"
+        },
+        {
+          "label": "Siouxsie and the Banshees",
+          "url": "/?scene=artists&artist=siouxsie-and-the-banshees",
+          "type": "artist"
+        },
+        {
+          "label": "The Brian Setzer Orchestra",
+          "url": "/?scene=artists&artist=the-brian-setzer-orchestra",
+          "type": "artist"
+        },
+        {
+          "label": "Richard Cheese",
+          "url": "/?scene=artists&artist=richard-cheese",
+          "type": "artist"
+        },
+        {
+          "label": "Joe Jackson",
+          "url": "/?scene=artists&artist=joe-jackson",
+          "type": "artist"
+        },
+        {
+          "label": "Wolftrap",
+          "url": "/?scene=venues&venue=wolftrap",
+          "type": "venue"
+        },
+        {
+          "label": "Orpheum Theatre",
+          "url": "/?scene=venues&venue=orpheum-theatre",
+          "type": "venue"
+        },
+        {
+          "label": "Is She Really Going Out With Him?",
+          "url": "/?scene=artists&artist=joe-jackson&show=2022-06-10",
+          "type": "setlist"
+        },
+        {
+          "label": "Steppin' Out",
+          "url": "/?scene=artists&artist=joe-jackson&show=2022-06-10",
+          "type": "setlist"
+        },
+        {
+          "label": "The Go-Go's",
+          "url": "/?scene=artists&artist=the-go-go-s",
+          "type": "artist"
+        },
+        {
+          "label": "Foals",
+          "url": "/?scene=artists&artist=foals",
+          "type": "artist"
+        },
+        {
+          "label": "Hollywood Palladium",
+          "url": "/?scene=venues&venue=hollywood-palladium",
+          "type": "venue"
+        },
+        {
+          "label": "Devo",
+          "url": "/?scene=artists&artist=devo",
+          "type": "artist"
+        },
+        {
+          "label": "Cold War Kids",
+          "url": "/?scene=artists&artist=cold-war-kids",
+          "type": "artist"
+        },
+        {
+          "label": "Nile Rodgers setlist, July 2026",
+          "url": "/?scene=artists&artist=nile-rodgers&show=2026-07-31",
+          "type": "setlist"
+        },
+        {
+          "label": "Cold War Kids setlist, November 2024",
+          "url": "/?scene=artists&artist=cold-war-kids&show=2024-11-16",
+          "type": "setlist"
+        },
+        {
+          "label": "Devo setlist, November 2023",
+          "url": "/?scene=artists&artist=devo&show=2023-11-16",
+          "type": "setlist"
+        }
+      ],
+      "relatedSlugs": [],
+      "score": 36.8,
+      "detector": "story",
+      "publishedAt": "2026-12-02T12:00:00.000Z",
+      "factsAsOf": "2026-12-05T23:28:13.180Z"
+    },
+    {
       "id": "longevity-depeche-mode",
       "slug": "depeche-mode-38-years-of-shows-2",
       "category": "personal",
@@ -1230,6 +1395,110 @@
       "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
+      "id": "story-soft-cell-and-the-human-league-on-one-bill-and-their-songs-f",
+      "slug": "being-boiled-from-the-human-league-and-from-heaven-17",
+      "category": "personal",
+      "temporality": "evergreen",
+      "headline": "Being Boiled, from The Human League and from Heaven 17",
+      "prose": "Heaven 17 closed with Being Boiled at The Observatory in Santa Ana in October 2022. I knew it as a Human League song, of course. The Human League released it as their first single in 1978, when Martyn Ware and Ian Craig Marsh were in the band, and Ware co-wrote it. The two of them left in 1980 and formed Heaven 17.\n\nI heard The Human League play it at The Grove of Anaheim in August 2003, with my wife, and again at the Hollywood Bowl in June 2026, on a bill with Alison Moyet and Soft Cell.\n\nMy wife and I had gone to the Bowl for The Human League and Alison Moyet. Both were outstanding, and I'd make a real effort to see either one again. Our seats were at the foot of the stage, and I took a lot of pictures.",
+      "image": {
+        "url": "/images/shows/2026-06-04-the-human-league-10.jpg",
+        "alt": "The Human League at Hollywood Bowl",
+        "source": "show",
+        "ref": "the-human-league",
+        "credit": "Mike Morper · 4 June 2026",
+        "shotOn": "2026-06-04",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.9375
+        }
+      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
+      "artists": [
+        "the-human-league",
+        "heaven-17",
+        "alison-moyet",
+        "soft-cell"
+      ],
+      "venues": [
+        "the-grove-of-anaheim",
+        "the-observatory",
+        "hollywood-bowl"
+      ],
+      "years": [
+        2003,
+        2022,
+        2026
+      ],
+      "tags": [
+        "#story"
+      ],
+      "deepLinks": [
+        {
+          "label": "Being Boiled",
+          "url": "/?scene=artists&artist=the-human-league&show=2026-06-04",
+          "type": "setlist"
+        },
+        {
+          "label": "The Human League",
+          "url": "/?scene=artists&artist=the-human-league",
+          "type": "artist"
+        },
+        {
+          "label": "Heaven 17",
+          "url": "/?scene=artists&artist=heaven-17",
+          "type": "artist"
+        },
+        {
+          "label": "The Observatory",
+          "url": "/?scene=venues&venue=the-observatory",
+          "type": "venue"
+        },
+        {
+          "label": "The Grove of Anaheim",
+          "url": "/?scene=venues&venue=the-grove-of-anaheim",
+          "type": "venue"
+        },
+        {
+          "label": "Hollywood Bowl",
+          "url": "/?scene=venues&venue=hollywood-bowl",
+          "type": "venue"
+        },
+        {
+          "label": "Alison Moyet",
+          "url": "/?scene=artists&artist=alison-moyet",
+          "type": "artist"
+        },
+        {
+          "label": "Soft Cell",
+          "url": "/?scene=artists&artist=soft-cell",
+          "type": "artist"
+        },
+        {
+          "label": "The Human League setlist, June 2026",
+          "url": "/?scene=artists&artist=the-human-league&show=2026-06-04",
+          "type": "setlist"
+        },
+        {
+          "label": "Heaven 17 setlist, October 2022",
+          "url": "/?scene=artists&artist=heaven-17&show=2022-10-01",
+          "type": "setlist"
+        },
+        {
+          "label": "The Human League setlist, August 2003",
+          "url": "/?scene=artists&artist=the-human-league&show=2003-08-24",
+          "type": "setlist"
+        }
+      ],
+      "relatedSlugs": [],
+      "score": 36.8,
+      "detector": "story",
+      "publishedAt": "2026-06-27T12:00:00.000Z",
+      "factsAsOf": "2026-12-05T23:23:59.020Z"
+    },
+    {
       "id": "story-colin-hay-played-men-at-work-songs-then-men-at-work-played-c",
       "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
       "category": "personal",
@@ -1481,6 +1750,159 @@
       "score": 36.8,
       "detector": "story",
       "publishedAt": "2026-05-28T12:00:00.000Z"
+    },
+    {
+      "id": "story-two-big-bills-at-huntington-state-beach-in-2018",
+      "slug": "two-big-bills-at-huntington-state-beach-in-2018",
+      "category": "personal",
+      "temporality": "evergreen",
+      "headline": "Two big bills at Huntington State Beach in 2018",
+      "prose": "I went to Huntington State Beach for two big bills in 2018. In May it was a one-day 80s and new wave show, nine acts with The Human League on top. In October it was a two-day punk show, fifteen acts with Social Distortion headlining. My wife came to the punk show. In May I had gone with other people.\n\nThree of the eight acts under The Human League were ones I've seen on other nights: The Alarm, Dramarama and When In Rome. The Alarm I had seen at UCLA in 1986, thirty-two years earlier.\n\nA local cover band called The Reflexx played that day too, and I thought they were incredible. Two of them turned out to be from my high school. They have often backed 80s acts playing in town, and their lead guitarist has toured with A Flock of Seagulls.\n\nIn October I went for Social Distortion, Rancid and The Interrupters, and I thought it was awesome. It was my first time seeing The Interrupters, and my wife and I saw them again the next April at The Observatory in Santa Ana. Bad Religion, The Offspring and Pennywise played as well. My wife and I had seen those three on one bill at Pier 6 Pavilion in Baltimore in 2014, with The Vandals. At the beach The Vandals came out during Pennywise's set for Urban Struggle, their own song. I don't remember it.",
+      "image": {
+        "url": "/images/shows/2018-05-12-the-human-league-01.jpg",
+        "alt": "The Human League at Huntington State Beach",
+        "source": "show",
+        "ref": "the-human-league",
+        "credit": "Mike Morper · 12 May 2018",
+        "shotOn": "2018-05-12",
+        "crop": {
+          "h": 0.8906,
+          "w": 0.95,
+          "x": 0.0243,
+          "y": 0.0679
+        }
+      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
+      "artists": [
+        "the-human-league",
+        "social-distortion",
+        "the-alarm",
+        "dramarama",
+        "when-in-rome",
+        "rancid",
+        "the-interrupters",
+        "bad-religion",
+        "the-offspring",
+        "pennywise",
+        "the-vandals"
+      ],
+      "venues": [
+        "ucla",
+        "pier-6-pavilion",
+        "huntington-state-beach",
+        "the-observatory"
+      ],
+      "years": [
+        1986,
+        2014,
+        2018,
+        2019
+      ],
+      "tags": [
+        "#story"
+      ],
+      "deepLinks": [
+        {
+          "label": "Huntington State Beach",
+          "url": "/?scene=venues&venue=huntington-state-beach",
+          "type": "venue"
+        },
+        {
+          "label": "The Human League",
+          "url": "/?scene=artists&artist=the-human-league",
+          "type": "artist"
+        },
+        {
+          "label": "Social Distortion",
+          "url": "/?scene=artists&artist=social-distortion",
+          "type": "artist"
+        },
+        {
+          "label": "The Alarm",
+          "url": "/?scene=artists&artist=the-alarm",
+          "type": "artist"
+        },
+        {
+          "label": "Dramarama",
+          "url": "/?scene=artists&artist=dramarama",
+          "type": "artist"
+        },
+        {
+          "label": "When In Rome",
+          "url": "/?scene=artists&artist=when-in-rome",
+          "type": "artist"
+        },
+        {
+          "label": "UCLA",
+          "url": "/?scene=venues&venue=ucla",
+          "type": "venue"
+        },
+        {
+          "label": "Rancid",
+          "url": "/?scene=artists&artist=rancid",
+          "type": "artist"
+        },
+        {
+          "label": "The Interrupters",
+          "url": "/?scene=artists&artist=the-interrupters",
+          "type": "artist"
+        },
+        {
+          "label": "The Observatory",
+          "url": "/?scene=venues&venue=the-observatory",
+          "type": "venue"
+        },
+        {
+          "label": "Bad Religion",
+          "url": "/?scene=artists&artist=bad-religion",
+          "type": "artist"
+        },
+        {
+          "label": "The Offspring",
+          "url": "/?scene=artists&artist=the-offspring",
+          "type": "artist"
+        },
+        {
+          "label": "Pennywise",
+          "url": "/?scene=artists&artist=pennywise",
+          "type": "artist"
+        },
+        {
+          "label": "Pier 6 Pavilion",
+          "url": "/?scene=venues&venue=pier-6-pavilion",
+          "type": "venue"
+        },
+        {
+          "label": "The Vandals",
+          "url": "/?scene=artists&artist=the-vandals",
+          "type": "artist"
+        },
+        {
+          "label": "Urban Struggle",
+          "url": "/?scene=artists&artist=pennywise&show=2018-10-28",
+          "type": "setlist"
+        },
+        {
+          "label": "Social Distortion setlist, October 2018",
+          "url": "/?scene=artists&artist=social-distortion&show=2018-10-28",
+          "type": "setlist"
+        },
+        {
+          "label": "The Interrupters setlist, April 2019",
+          "url": "/?scene=artists&artist=the-interrupters&show=2019-04-14",
+          "type": "setlist"
+        },
+        {
+          "label": "Pennywise setlist, July 2014",
+          "url": "/?scene=artists&artist=pennywise&show=2014-07-30",
+          "type": "setlist"
+        }
+      ],
+      "relatedSlugs": [],
+      "score": 36.8,
+      "detector": "story",
+      "publishedAt": "2026-04-22T12:00:00.000Z",
+      "factsAsOf": "2026-12-05T23:17:04.021Z"
     },
     {
       "id": "story-following-brian-setzer-through-four-act-names",
@@ -2386,7 +2808,7 @@
     }
   ],
   "metadata": {
-    "totalPosts": 24,
+    "totalPosts": 27,
     "totalGenerated": 107,
     "averageScore": 36.8,
     "lastPipelineRun": "2026-12-02T06:07:31.267Z",
