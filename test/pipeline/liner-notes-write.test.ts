@@ -8,9 +8,14 @@ import {
   WRITER_MODEL,
   WRITER_FALLBACK_MODEL,
   JUDGE_MODEL,
+  JUDGE_SYSTEM,
+  PROOFREADER_MODEL,
+  PROOFREADER_SYSTEM,
+  proofText,
   MAX_REVISIONS,
   type Brief,
   type Judgement,
+  type ProofNote,
 } from '../../scripts/liner-notes/write'
 import type { Proposal } from '../../scripts/liner-notes/propose'
 import type { LeadConcert, LeadSetlist } from '../../scripts/liner-notes/leads'
@@ -179,7 +184,9 @@ const judgement = (over: Partial<Judgement> = {}): Judgement => ({
   ...over,
 })
 
-type Reply = { refusal: true } | { cutOff: true } | { draft: typeof GOOD } | { judgement: Judgement }
+const CLEAN = { proof: [] as ProofNote[] }
+
+type Reply = { refusal: true } | { cutOff: true } | { draft: typeof GOOD } | { judgement: Judgement } | { proof: ProofNote[] }
 
 function fakeClient(replies: Reply[]) {
   const calls: Array<Record<string, any>> = []
@@ -190,7 +197,7 @@ function fakeClient(replies: Reply[]) {
         const reply = replies[calls.length - 1]
         if (!reply) throw new Error(`unexpected call ${calls.length}`)
         if ('refusal' in reply) return { stop_reason: 'refusal', content: [] }
-        const body = 'draft' in reply ? reply.draft : 'judgement' in reply ? reply.judgement : {}
+        const body = 'draft' in reply ? reply.draft : 'judgement' in reply ? reply.judgement : 'proof' in reply ? { problems: reply.proof } : {}
         return { stop_reason: 'cutOff' in reply ? 'max_tokens' : 'end_turn', content: [{ type: 'text', text: JSON.stringify(body) }] }
       },
     },
@@ -206,9 +213,9 @@ describe('writing a note', () => {
   })
 
   it('writes on one model and judges on another', async () => {
-    const { client, calls } = fakeClient([{ draft: GOOD }, { judgement: judgement() }])
+    const { client, calls } = fakeClient([{ draft: GOOD }, { judgement: judgement() }, CLEAN])
     const note = await writeNote('same-stage', brief(), { client })
-    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, JUDGE_MODEL])
+    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, JUDGE_MODEL, PROOFREADER_MODEL])
     expect(WRITER_MODEL).not.toBe(JUDGE_MODEL)
     expect(calls[0].thinking).toBeUndefined()
     expect(calls[0].output_config.format.type).toBe('json_schema')
@@ -219,9 +226,9 @@ describe('writing a note', () => {
 
   it('does not spend a judge call on a draft the gates reject, and tells the writer why', async () => {
     const bad = { ...GOOD, body: `${GOOD.body} I remember the rain.` }
-    const { client, calls } = fakeClient([{ draft: bad }, { draft: GOOD }, { judgement: judgement() }])
+    const { client, calls } = fakeClient([{ draft: bad }, { draft: GOOD }, { judgement: judgement() }, CLEAN])
     const note = await writeNote('same-stage', brief(), { client })
-    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, WRITER_MODEL, JUDGE_MODEL])
+    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, WRITER_MODEL, JUDGE_MODEL, PROOFREADER_MODEL])
     expect(calls[1].messages).toHaveLength(3)
     expect(calls[1].messages[2].content).toContain('claims a memory')
     expect(note).toMatchObject({ passed: true, revisions: 1 })
@@ -229,7 +236,7 @@ describe('writing a note', () => {
 
   it("sends the judge's objections back for a rewrite", async () => {
     const poor = judgement({ scores: { worthTelling: 4, wasThere: 5, plain: 2, faithful: 5 }, mustFix: [{ quote: 'to the day', problem: 'written to be quoted' }], summary: 'Ends on a flourish.' })
-    const { client, calls } = fakeClient([{ draft: GOOD }, { judgement: poor }, { draft: GOOD }, { judgement: judgement() }])
+    const { client, calls } = fakeClient([{ draft: GOOD }, { judgement: poor }, { draft: GOOD }, { judgement: judgement() }, CLEAN])
     const note = await writeNote('same-stage', brief(), { client })
     const feedback = calls[2].messages[2].content
     expect(feedback).toContain('"to the day": written to be quoted')
@@ -260,9 +267,9 @@ describe('writing a note', () => {
   })
 
   it('tries the second writer once when the first declines, and stays on it', async () => {
-    const { client, calls } = fakeClient([{ refusal: true }, { draft: GOOD }, { judgement: judgement() }])
+    const { client, calls } = fakeClient([{ refusal: true }, { draft: GOOD }, { judgement: judgement() }, CLEAN])
     const note = await writeNote('same-stage', brief(), { client })
-    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, WRITER_FALLBACK_MODEL, JUDGE_MODEL])
+    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, WRITER_FALLBACK_MODEL, JUDGE_MODEL, PROOFREADER_MODEL])
     expect(note.writer).toBe(WRITER_FALLBACK_MODEL)
   })
 
@@ -281,5 +288,58 @@ describe('writing a note', () => {
     expect(stuck).toMatchObject({ body: GOOD.body, passed: false, revisions: 0 })
     expect(stuck.judgement?.mustFix).toHaveLength(1)
     expect(stuck.unresolved.join(' ')).toContain('writer declined')
+  })
+
+  describe('the proofreader', () => {
+    const STRAY: ProofNote = { quote: 'The opener came back for the last song.', problem: 'Nothing else in this paragraph is about the opener.' }
+
+    it('is shown the note and nothing else, after the judge has passed it', async () => {
+      const { client, calls } = fakeClient([{ draft: GOOD }, { judgement: judgement() }, CLEAN])
+      const note = await writeNote('same-stage', brief(), { client })
+      expect(calls[2].system).toBe(PROOFREADER_SYSTEM)
+      expect(calls[2].messages).toEqual([{ role: 'user', content: proofText(GOOD) }])
+      expect(calls[2].messages[0].content).not.toContain('THE BRIEF')
+      expect(note.proof).toEqual([])
+    })
+
+    it('is not asked about a draft the judge has not passed', async () => {
+      const poor = judgement({ mustFix: [{ quote: 'x', problem: 'y' }] })
+      const replies: Reply[] = []
+      for (let i = 0; i <= MAX_REVISIONS; i++) replies.push({ draft: GOOD }, { judgement: poor })
+      const { client, calls } = fakeClient(replies)
+      const note = await writeNote('same-stage', brief(), { client })
+      expect(calls.some(c => c.system === PROOFREADER_SYSTEM)).toBe(false)
+      expect(note.proof).toBeNull()
+    })
+
+    it('sends what it trips on back to the writer, and the rewrite is judged and proofread again', async () => {
+      const { client, calls } = fakeClient([{ draft: GOOD }, { judgement: judgement() }, { proof: [STRAY] }, { draft: GOOD }, { judgement: judgement() }, CLEAN])
+      const note = await writeNote('same-stage', brief(), { client })
+      const feedback = calls[3].messages[2].content
+      expect(feedback).toContain(`"${STRAY.quote}": ${STRAY.problem}`)
+      expect(feedback).toContain('had only the note')
+      expect(calls.slice(4).map(c => c.system)).toEqual([JUDGE_SYSTEM, PROOFREADER_SYSTEM])
+      expect(note).toMatchObject({ passed: true, revisions: 1, proof: [], unresolved: [] })
+    })
+
+    it('does not pass a note it still trips on when the revisions run out', async () => {
+      const replies: Reply[] = []
+      for (let i = 0; i <= MAX_REVISIONS; i++) replies.push({ draft: GOOD }, { judgement: judgement() }, { proof: [STRAY] })
+      const note = await writeNote('same-stage', brief(), { client: fakeClient(replies).client })
+      expect(note.passed).toBe(false)
+      expect(note.proof).toEqual([STRAY])
+      expect(note.unresolved).toEqual([`Proofreading: "${STRAY.quote}": ${STRAY.problem}`])
+    })
+
+    it('does not pass a note it declined to read', async () => {
+      const note = await writeNote('x', brief(), { client: fakeClient([{ draft: GOOD }, { judgement: judgement() }, { refusal: true }]).client })
+      expect(note).toMatchObject({ body: GOOD.body, passed: false, proof: null })
+      expect(note.unresolved.join(' ')).toContain('proofreader declined')
+    })
+
+    it('is told to look for a sentence that does not belong to its paragraph', () => {
+      expect(PROOFREADER_SYSTEM).toContain('Does it belong to what the paragraph is about?')
+      expect(PROOFREADER_SYSTEM).toContain('You cannot check its facts')
+    })
   })
 })

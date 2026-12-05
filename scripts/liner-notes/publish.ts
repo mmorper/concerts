@@ -15,6 +15,7 @@
  *
  * Run:  npm run publish:note -- --id <proposal id>
  *       npm run publish:note -- --id <proposal id> --dry-run   (prints the post; writes nothing)
+ *       npm run publish:note -- --id <proposal id> --date YYYY-MM-DD   (dates the note earlier than today)
  */
 import { existsSync, readFileSync, writeFileSync } from "fs";
 import { join } from "path";
@@ -55,6 +56,12 @@ export interface PublishSources {
   today: string;
   /** ISO timestamp stamped on the post. */
   now: string;
+  /**
+   * The day the note is dated, YYYY-MM-DD, when the owner wants it placed
+   * earlier than today so the feed is not a pile of notes from one afternoon.
+   * It may not be before the newest show the note stands on, nor in the future.
+   */
+  publishOn?: string;
 }
 
 function slugFor(headline: string, taken: Set<string>): string {
@@ -191,6 +198,14 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
   const absent = notAttended(shows);
   if (absent.length) throw new Error(`"${draft.id}": ${absent.map(a => a.detail).join("; ")}`);
 
+  const on = sources.publishOn;
+  if (on !== undefined) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(on) || Number.isNaN(Date.parse(`${on}T00:00:00Z`))) throw new Error(`"${on}" is not a date; give it as YYYY-MM-DD`);
+    if (on > sources.today) throw new Error(`"${draft.id}" cannot be dated ${on}, which is in the future`);
+    const newest = shows.map(s => s.date).sort().at(-1)!;
+    if (on < newest) throw new Error(`"${draft.id}" cannot be dated ${on}: it tells of a show on ${newest}`);
+  }
+
   const id = `${STORY_DETECTOR}-${draft.id}`;
   const previous = sources.existingPosts.find(p => p.id === id);
   const taken = new Set(sources.existingPosts.filter(p => p.id !== id).map(p => p.slug));
@@ -218,7 +233,9 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
     // nothing.
     score: previous?.score ?? averageScore(sources.existingPosts),
     detector: STORY_DETECTOR,
-    publishedAt: previous?.publishedAt ?? sources.now,
+    // A date he gives wins, on a first publish or a later one. Midday UTC is
+    // the same calendar day in California and in Europe.
+    publishedAt: on ? `${on}T12:00:00.000Z` : (previous?.publishedAt ?? sources.now),
     ...(previous ? { factsAsOf: sources.now } : {}),
   };
 }
@@ -228,10 +245,12 @@ function averageScore(posts: LinerNotesPost[]): number {
   return Math.round((posts.reduce((sum, p) => sum + p.score, 0) / posts.length) * 10) / 10;
 }
 
-/** The feed with the post in it: replaced in place if it was there, else first. */
+/** The feed with the post in it, newest first by the date each note carries. */
 export function withPost(data: LinerNotesData, post: LinerNotesPost): LinerNotesData {
   const at = data.posts.findIndex(p => p.id === post.id);
-  const posts = at >= 0 ? data.posts.map(p => (p.id === post.id ? post : p)) : [post, ...data.posts];
+  const merged = at >= 0 ? data.posts.map(p => (p.id === post.id ? post : p)) : [post, ...data.posts];
+  // A stable sort: notes that share a moment keep the order they had.
+  const posts = [...merged].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return {
     ...data,
     posts,
@@ -272,6 +291,7 @@ async function main() {
     existingPosts: feed.posts,
     today: todayIn(),
     now: new Date().toISOString(),
+    publishOn: process.argv.includes("--date") ? process.argv[process.argv.indexOf("--date") + 1] : undefined,
   });
 
   if (process.argv.includes("--dry-run")) {

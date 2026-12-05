@@ -108,6 +108,30 @@ describe('buildPost: the post', () => {
   })
 })
 
+describe('buildPost: the date a note carries', () => {
+  it('is today unless he gives one', () => {
+    expect(buildPost(draft(), sources()).publishedAt).toBe('2026-12-05T18:00:00.000Z')
+  })
+
+  it('can be placed earlier, on or after the newest show it tells of', () => {
+    expect(buildPost(draft(), sources({ publishOn: '2026-07-31' })).publishedAt).toBe('2026-07-31T12:00:00.000Z')
+    expect(buildPost(draft(), sources({ publishOn: '2026-09-21' })).publishedAt).toBe('2026-09-21T12:00:00.000Z')
+  })
+
+  it('cannot be dated before a show it tells of, or in the future, or with a non-date', () => {
+    expect(() => buildPost(draft(), sources({ publishOn: '2026-07-30' }))).toThrow(/tells of a show on 2026-07-31/)
+    expect(() => buildPost(draft(), sources({ publishOn: '2026-12-06' }))).toThrow(/future/)
+    expect(() => buildPost(draft(), sources({ publishOn: 'last spring' }))).toThrow(/not a date/)
+  })
+
+  it('moves an already published note when he gives a new date', () => {
+    const first = buildPost(draft(), sources())
+    const moved = buildPost(draft(), sources({ existingPosts: [first], publishOn: '2026-09-21' }))
+    expect(moved.publishedAt).toBe('2026-09-21T12:00:00.000Z')
+    expect(moved.slug).toBe(first.slug)
+  })
+})
+
 describe('pickImage', () => {
   const shows = concerts.slice(0, 2)
 
@@ -194,6 +218,13 @@ describe('withPost', () => {
     generatedAt: 'g', dataHash: 'h', posts: [existing()],
     metadata: { totalPosts: 1, totalGenerated: 9, averageScore: 40, lastPipelineRun: 'l', concertsAnalyzed: 3, feedUrl: 'f' },
   }
+
+  it('files a backdated note among the older ones by its date', () => {
+    const newer = existing({ id: 'newer', slug: 'newer', publishedAt: '2026-11-01T00:00:00.000Z' })
+    const post = buildPost(draft(), sources({ existingPosts: [newer, ...data.posts], publishOn: '2026-08-15' }))
+    const next = withPost({ ...data, posts: [newer, ...data.posts] }, post)
+    expect(next.posts.map(p => p.id)).toEqual(['newer', 'story-same-stage', 'venue-loyalty-x'])
+  })
 
   it('puts a new note first and counts it', () => {
     const post = buildPost(draft(), sources({ existingPosts: data.posts }))

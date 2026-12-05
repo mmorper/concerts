@@ -6,7 +6,7 @@ name: Story Proposals
 #            (scripts/liner-notes/propose.ts). One model call.
 #   write    drafts a note from one saved idea, or from every accepted idea
 #            with no draft, and has a second model judge it
-#            (scripts/liner-notes/write.ts). Up to seven model calls a note.
+#            (scripts/liner-notes/write.ts). Up to ten model calls a note.
 #   social   drafts the social post (caption, card line) for one drafted note,
 #            or for every passed note with no social draft, and has a second
 #            model judge it (scripts/liner-notes/write-social.ts). Up to six
