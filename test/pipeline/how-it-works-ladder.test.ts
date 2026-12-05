@@ -48,9 +48,9 @@ describe('How It Works: honesty ladder', () => {
   })
 
   it('tells the seen wordings apart by the copy identify.ts writes', () => {
-    const base = { screen: 'seen', headline: "You've seen X 2 times.", lines: [] } as unknown as Track
+    const base = { screen: 'seen', headline: "We've seen X 2 times.", lines: [] } as unknown as Track
     expect(seenWording({ ...base, lines: ['Something close to it is on 2 of those setlists: “A”.'] })).toBe('near')
-    expect(seenWording({ ...base, headline: "You've seen X 2 times, but never heard this one live." })).toBe('never')
-    expect(seenWording({ ...base, lines: ["There's no setlist from that night, so maybe you did."] })).toBe('maybe')
+    expect(seenWording({ ...base, headline: "We've seen X 2 times, but never heard this one live." })).toBe('never')
+    expect(seenWording({ ...base, lines: ["There's no setlist from that night, so maybe we did."] })).toBe('maybe')
   })
 })

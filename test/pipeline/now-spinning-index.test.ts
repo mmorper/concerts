@@ -50,6 +50,36 @@ describe("Now Spinning index (real data)", () => {
     for (const c of covers) for (const r of c.rows) expect(shows.has(r.d), `${r.by} ${r.d}`).toBe(true);
   });
 
+  it("says who was at every night and every cover, as concerts.json does", () => {
+    // By date: an act's night is one show, except where two shows share a date and disagree,
+    // which the builder leaves unsaid.
+    const whoOn = new Map<string, Set<string | undefined>>();
+    for (const c of readInputs(DATA).concerts) whoOn.set(c.date, (whoOn.get(c.date) ?? new Set()).add(c.attendedBy));
+    const check = (who: string | undefined, d: string, what: string) => {
+      if (who === undefined) return;
+      expect(["me", "wife", "both"], what).toContain(who);
+      expect(whoOn.get(d)?.has(who), what).toBe(true);
+    };
+    for (const a of acts) for (const n of a.nights) check(n.who, n.d, `${a.slug} ${n.d}`);
+    for (const c of covers) for (const r of c.rows) check(r.who, r.d, `${r.by} ${r.d}`);
+    // Every show that records who went passes it on.
+    const recorded = readInputs(DATA).concerts.filter((c) => ["me", "wife", "both"].includes(c.attendedBy ?? ""));
+    for (const c of recorded) {
+      const night = acts.flatMap((a) => a.nights).find((n) => n.d === c.date && n.billing === c.headlinerNormalized);
+      expect(night?.who, `${c.headliner} ${c.date}`).toBe(c.attendedBy);
+    }
+  });
+
+  it("never counts a show that hasn't happened yet", async () => {
+    const load = async (p: string) => (p in files ? files[p] : null);
+    const concerts = readInputs(DATA).concerts;
+    // As if today were each show's own date: that show, and any later one, must not be counted.
+    for (const c of concerts.slice(-10)) {
+      const r = await lookup({ artist: c.headliner, title: "A Song Nobody Has Written" }, load, { today: c.date });
+      for (const n of r.nights) expect(n.date < c.date, `${c.headliner} ${n.date}`).toBe(true);
+    }
+  });
+
   it("uses only published photos", () => {
     const published = new Set(readInputs(DATA).media.map((m) => m.url));
     for (const a of acts) for (const n of a.nights) for (const p of n.photos) expect(published.has(p.u), p.u).toBe(true);
@@ -101,6 +131,12 @@ describe("Now Spinning index (real data)", () => {
     const r = await lookup({ artist: "Depeche Mode", title: "Everything Counts" }, load);
     expect(r.screen).toBe("heard");
     expect(r.count?.n).toBeGreaterThanOrEqual(5);
+    // One of those nights (1990, Dodger Stadium) was hers alone, so the screen says "we" and
+    // then says which nights were only one of them.
+    expect(r.headline).toMatch(/^We've heard this one live \d+ times\.$/);
+    expect(r.lines[0]).toMatch(/together, \d+ just one of us\.$/);
+    const named = await lookup({ artist: "Depeche Mode", title: "Everything Counts" }, load, { names: { me: "Him", wife: "Her" } });
+    expect(named.lines[0]).toMatch(/^\d+ together, \d+ just Him, \d+ just Her\.$/);
   });
 });
 

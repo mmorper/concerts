@@ -141,9 +141,9 @@ const STEPS: Step[] = [
     node: 'memory',
     ms: 1900,
     phase: 'remember',
-    caption: 'The archive finds three concerts where I heard it: the 9:30 Club in 2015 and 2017, and the House of Blues Anaheim in 2022.',
+    caption: 'The archive finds three concerts where we heard it: the 9:30 Club in 2015 and 2017, and the House of Blues Anaheim in 2022.',
   },
-  { node: 'screen', edges: ['story'], ms: 2600, phase: 'show', caption: 'The archive sends the answer to the TV: “You’ve heard this one live 3 times.”' },
+  { node: 'screen', edges: ['story'], ms: 2600, phase: 'show', caption: 'The archive sends the answer to the TV: “We’ve heard this one live 3 times.”' },
 ]
 
 const PHASES: { id: Step['phase']; label: string; weight: number }[] = [
@@ -505,7 +505,7 @@ function ScreenPop({ n, narrow }: { n: NodeGeo; narrow: boolean }) {
         Out of the Black
       </text>
       <text x={x + 12} y={y + 60} fontSize="11" fill="#dbe2ff">
-        You’ve heard this one live 3 times.
+        We’ve heard this one live 3 times.
       </text>
     </g>
   )

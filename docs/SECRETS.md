@@ -106,6 +106,14 @@ npx wrangler secret put NOW_SPINNING_INGEST_TOKEN     # paste at the prompt, nev
 npx wrangler secret put NOW_SPINNING_DISPLAY_TOKEN
 ```
 
+The same Worker reads two more secrets, `NOW_SPINNING_NAME_ME` and `NOW_SPINNING_NAME_WIFE`: the
+two first names the screen uses for "just <name>". They are not credentials. They are secrets
+only so that they stay out of this public repository; `wrangler.toml` is committed, so they must
+never go in its `[vars]`. Homes: prod `wrangler secret` (now-spinning), and
+`workers/now-spinning/.dev.vars` for local runs. Both are optional: unset, the screen says "just
+one of us". How to set them:
+[`NOW_SPINNING_OPERATIONS.md`](NOW_SPINNING_OPERATIONS.md#the-names-on-screen).
+
 ### Data-pipeline secrets — root `.env` (local) + GitHub Actions (CI)
 
 Google OAuth + Maps/Places + music APIs, consumed by `scripts/` locally and by the

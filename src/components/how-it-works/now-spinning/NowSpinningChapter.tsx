@@ -42,7 +42,7 @@ export function NowSpinningChapter() {
               />
             </picture>
             <figcaption className="hiw-figcaption mt-3 px-1">
-              Royal Blood’s “Out of the Black” is playing. The TV shows the three nights I heard them play it.
+              Royal Blood’s “Out of the Black” is playing. The TV shows the three nights we heard them play it.
             </figcaption>
           </motion.figure>
 
@@ -184,8 +184,9 @@ export function NowSpinningChapter() {
               </p>
               <p>
                 Then it puts the answer together: how many times the song is on those setlists, at which concerts, and
-                which of those concerts I have photos from. The diagram below runs the same lookup on the real
-                archive.
+                which of those concerts I have photos from. The TV speaks for the household: it says “we”, and when
+                one of us was at a show without the other, it says that too. The diagram below runs the same lookup on
+                the real archive.
               </p>
             </Prose>
             <Wide>
@@ -210,7 +211,7 @@ export function NowSpinningChapter() {
                     Reaper”. They treat “&amp;” as “and”, ignore accents, and split a medley into its separate songs.
                   </li>
                   <li>
-                    <strong>Strict and loose matches.</strong> A strict match is needed before the screen claims I heard
+                    <strong>Strict and loose matches.</strong> A strict match is needed before the screen claims we heard
                     a song. A loose match can only do one thing: stop the screen from saying “never heard this one
                     live” when a similar title is on a setlist.
                   </li>

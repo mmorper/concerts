@@ -35,6 +35,15 @@ describe('How It Works: memory diagram', () => {
     for (const d of dates) expect(shows.has(d), d).toBe(true)
   })
 
+  it('leaves out a show that hasn\'t happened yet, as the TV does', async () => {
+    const all = (await memoryOf(MEMORY_EXAMPLE, loader))!
+    const last = all.nights[all.nights.length - 1].date
+    // As if today were the last show's own date: that night isn't counted yet.
+    const before = (await memoryOf(MEMORY_EXAMPLE, loader, last))!
+    expect(before.nights.map((n) => n.date)).toEqual(all.nights.slice(0, -1).map((n) => n.date))
+    expect(before.nights.filter((n) => n.heard).length).toBe(before.track.count?.n)
+  })
+
   it('says nothing when the archive can\'t be reached', async () => {
     expect(await memoryOf(MEMORY_EXAMPLE, async () => null)).toBeNull()
   })
