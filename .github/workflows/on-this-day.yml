@@ -7,13 +7,18 @@ name: On This Day
 # data/social-drafts/ for the owner to read. No card is rendered,
 # public/data/on-this-day.json is not changed and nothing is posted.
 #
+# The one exception is mode "publish", run by hand: it takes the draft the
+# owner approved for today, renders its card and adds the row to
+# on-this-day.json (scripts/on-this-day/publish.ts). It makes no model call and
+# posts nothing; syndication is a separate workflow behind the kill switch.
+#
 # Most days produce nothing: a draft is written only for a show the owner was
 # at, on a day that scores above the threshold. Up to ten model calls a draft.
 
 on:
   # SCHEDULE OFF since 2026-12-04, while the writing-quality rework is in
   # progress. Manual runs still work. Turning a schedule back on is the owner's
-  # decision; until a publish step exists it would only write drafts.
+  # decision; a scheduled run only writes drafts.
   # schedule:
   #   - cron: '0 7 * * *'
   workflow_dispatch:
@@ -23,16 +28,17 @@ on:
         type: string
         default: ''
       mode:
-        description: 'draft: write a draft. brief: print what the writer would be given. dry-run: score only. survey: a year of supply.'
+        description: 'draft: write a draft. publish: put the approved draft for today on file (card and on-this-day.json; posts nothing). brief: print what the writer would be given. dry-run: score only. survey: a year of supply.'
         type: choice
         default: draft
         options:
           - draft
+          - publish   # today's approved draft becomes a card and a row; no model call
           - brief     # print the brief, no model call, no files
           - dry-run   # score and print, no model call, no files
           - survey    # a year of supply at a glance, no writes
       save:
-        description: 'Commit the draft (data/social-drafts/)'
+        description: 'Commit what the run wrote (the draft, or for publish the card and on-this-day.json)'
         type: boolean
         default: false
 
@@ -68,11 +74,12 @@ jobs:
           set -euo pipefail
           ARGS=()
           case "${MODE:-draft}" in
+            publish) ARGS+=(--publish) ;;
             brief)   ARGS+=(--brief) ;;
             dry-run) ARGS+=(--dry-run) ;;
             survey)  ARGS+=(--survey) ;;
           esac
-          if [ -n "$DAY" ]; then ARGS+=(--date "$DAY"); fi
+          if [ -n "$DAY" ] && [ "${MODE:-draft}" != "publish" ]; then ARGS+=(--date "$DAY"); fi
           npm run -s generate:on-this-day -- "${ARGS[@]}" | tee run.log
           {
             echo '### On This Day:' "${MODE:-draft}"
@@ -83,15 +90,23 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit
-        if: inputs.save && inputs.mode == 'draft'
+        if: inputs.save && (inputs.mode == 'draft' || inputs.mode == 'publish')
+        env:
+          MODE: ${{ inputs.mode }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -e data/social-drafts ]; then git add data/social-drafts; fi
-          if git diff --staged --quiet; then
-            echo "No draft was written."
+          if [ "$MODE" = "publish" ]; then
+            git add public/data/on-this-day.json public/og/on-this-day
+            MSG="content: On This Day post on file [automated]"
           else
-            git commit -m "content: social drafts [automated]"
+            if [ -e data/social-drafts ]; then git add data/social-drafts; fi
+            MSG="content: social drafts [automated]"
+          fi
+          if git diff --staged --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "$MSG"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
