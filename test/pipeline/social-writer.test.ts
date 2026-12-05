@@ -229,6 +229,14 @@ describe('the gates on social copy', () => {
     expect(gateSocial({ ...GOOD, caption: 'Forty years ago today I saw The Band play Who Goes There? and Old Song.' }, otdBrief())).toEqual([])
   })
 
+  it('catches copy that cites the archive, the setlist or his records', () => {
+    const with_ = (extra: string) => gateSocial({ ...GOOD, hook: `${GOOD.hook} ${extra}` }, otdBrief()).join(' | ')
+    expect(with_('The setlist has Old Song.')).toContain('It says "setlist"')
+    expect(with_('My archive credits Support Act.')).toContain('It says "archive"')
+    expect(with_('It is in my records.')).toContain('It says "my records"')
+    expect(with_('They played Old Song.')).toBe('')
+  })
+
   it('catches a verdict, a claim that will date, and a venue made to act', () => {
     const with_ = (extra: string) => gateSocial({ ...GOOD, hook: `${GOOD.hook} ${extra}` }, otdBrief()).join(' | ')
     expect(with_('A legendary night.')).toContain('legendary')

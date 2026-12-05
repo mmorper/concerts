@@ -151,7 +151,8 @@ How it reads
 - Name performers. Name no one else: other people are "my wife", "my neighbor", "a friend", "the kids".
 - Call a venue by its name, or "the venue" or "the stage". Use "room" or "hall" only for a venue the brief marks as indoors. A venue does not do things; people do.
 - Nothing that could be untrue next year: no "still", "to this day", "has never since", "the last time".
-- Write about the night, never about the archive, the record or the site.
+- Say what happened. Never cite where the fact comes from: no "the archive", "the setlist", "my records", "on file", "the site". "They played Old Song", never "the setlist has Old Song".
+- Count the way a person talks: "twice", "the first of four times I saw them", never "show number 1 of 4".
 - No hashtags, links, emoji, "link in bio" or "read more". The link and the tags are added afterwards.
 - Plain text, no formatting, and no dashes used as punctuation.
 - The limits are counted in characters, spaces included. If a line is over, say less. Never abbreviate or drop words to fit.
@@ -236,6 +237,8 @@ export function gateSocial(copy: SocialCopy, brief: SocialBrief): string[] {
     if (lengths[channel] > limit) problems.push(`With its link the caption comes to ${lengths[channel]} on ${channel}; the limit there is ${limit}. Shorten the caption.`);
   }
 
+  const cited = text.match(/\b(?:archives?|setlists?|my records?|on file|database)\b/i);
+  if (cited) problems.push(`It says "${cited[0]}". Say what happened; do not cite where the fact is kept.`);
   if (/[—–]|\s-\s/.test(text)) problems.push("It uses a dash as punctuation. Use a full stop or a comma.");
   if (/[*_]{2}|^#|\[[^\]]+\]\(/m.test(text)) problems.push("It has formatting. Plain text only.");
   // A title in the brief may end in "?" or "!"; anything else is a question or a shout.
@@ -332,7 +335,7 @@ List under mustFix anything that cannot go out, quoting the words:
 - "room" or "hall" for a venue the brief does not mark as indoors
 - a line that exists only to sound good
 - a sentence copied from the note or from one of his memories
-- writing about the archive, the record or the site in place of the night
+- citing the archive, the setlist, his records or the site in place of saying what happened, or counting the way a database does ("number 1 of 4")
 An empty list means nothing must change. Then give a summary of one or two sentences for the owner.`;
 
 // ── The loop ─────────────────────────────────────────────────────────────────
