@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { buildBrief, renderBrief, STANDARD_QUESTIONS, type BriefInput } from '../../scripts/liner-notes/interview-brief'
-import { buildFactSheet, loadOwnerFacts, memoriesOf } from '../../scripts/liner-notes/fact-sheet'
+import { askedAbout, buildFactSheet, loadOwnerFacts, memoriesOf } from '../../scripts/liner-notes/fact-sheet'
 import type { Proposal } from '../../scripts/liner-notes/propose'
 import type { LeadConcert } from '../../scripts/liner-notes/leads'
 
@@ -78,6 +78,13 @@ describe('memories of a show', () => {
   it('belong to that show only', () => {
     expect(memoriesOf(facts, ['2026-11-20']).map(f => f.id)).toEqual(['told'])
     expect(memoriesOf(facts, ['2026-11-11'])).toEqual([])
+  })
+
+  it('keeps a "nothing stands out" row out of the memories, but does not ask about that show again', () => {
+    const facts = loadOwnerFacts({ facts: [{ id: 'blank', show: '2026-11-02', fact: 'I was asked about this night and nothing stands out.', noMemory: true }] })
+    expect(memoriesOf(facts, ['2026-11-02'])).toEqual([])
+    expect(askedAbout(facts, '2026-11-02')).toBe(true)
+    expect(askedAbout(facts, '2026-11-03')).toBe(false)
   })
 
   it('are not offered to every note as a general fact', () => {

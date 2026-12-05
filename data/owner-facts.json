@@ -187,6 +187,19 @@
       "show": "2003-09-20",
       "fact": "I stayed for all fifteen acts. My wife and I sat on the lawn, and it was a long, hot day.",
       "note": "From the owner's interview of 2026-12-05, in his meaning. No names."
+    },
+    {
+      "id": "show-2017-01-01-new-venue",
+      "show": "2017-01-01",
+      "fact": "This was the first or second show at the venue, which had just opened. The venue's sound mix was badly off, and that disappointed me. The band was not the problem.",
+      "note": "From the owner's interview of 2026-12-05, in his meaning. No names."
+    },
+    {
+      "id": "show-2007-02-10-nothing",
+      "show": "2007-02-10",
+      "fact": "I was asked about this night and nothing stands out.",
+      "note": "From the owner's interview of 2026-12-05. Recorded so he is not asked again. Marked noMemory: it is not given to any writer.",
+      "noMemory": true
     }
   ]
 }

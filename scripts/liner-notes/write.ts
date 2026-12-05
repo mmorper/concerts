@@ -331,7 +331,7 @@ export interface Judgement {
   summary: string;
 }
 
-const JUDGEMENT_SCHEMA = {
+export const JUDGEMENT_SCHEMA = {
   type: "object",
   properties: {
     scores: {
@@ -396,7 +396,7 @@ export interface ProofNote {
   problem: string;
 }
 
-const PROOF_SCHEMA = {
+export const PROOF_SCHEMA = {
   type: "object",
   properties: {
     problems: {
@@ -443,9 +443,9 @@ export function proofText(draft: Draft): string {
 
 // ── The loop ─────────────────────────────────────────────────────────────────
 
-type Client = Pick<Anthropic, "messages">;
+export type Client = Pick<Anthropic, "messages">;
 
-async function askJson<T>(client: Client, params: Record<string, unknown>, label: string): Promise<{ value: T; refused: boolean }> {
+export async function askJson<T>(client: Client, params: Record<string, unknown>, label: string): Promise<{ value: T; refused: boolean }> {
   const message = await client.messages.create({
     max_tokens: 16000,
     ...params,

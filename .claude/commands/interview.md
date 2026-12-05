@@ -66,6 +66,10 @@ In `data/owner-facts.json`, add one entry per memory:
 - `fact` is first person, plain, and says no more than he said.
 - `show` ties it to that night. A note about another show will not be given it.
 - No names. No criticism of a performer, even if he offered one.
+- If a complaint is about something other than the act (the sound, the venue, the
+  seats), say so in the fact itself. The `note` is never shown to a writer.
+- If he remembers nothing of a show, add the row with `"noMemory": true`. It stops
+  the question being asked again and is given to no writer.
 - If he said who he went with, record it the same way ("I went with my wife and
   two friends."). This is how a note learns to say "we".
 

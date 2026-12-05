@@ -31,11 +31,22 @@ export interface OwnerFact {
    * owner in general.
    */
   show?: string;
+  /**
+   * True when he was asked about the show and remembers nothing of it. The row
+   * stops the interview asking again. It is not a memory: no brief is given it,
+   * and the show still counts as one he has told us nothing about.
+   */
+  noMemory?: boolean;
 }
 
 /** What the owner has said he remembers of these shows, in his own first person. */
 export function memoriesOf(facts: OwnerFactsMap, shows: string[]): OwnerFact[] {
-  return facts.facts.filter((f) => f.show !== undefined && shows.includes(f.show));
+  return facts.facts.filter((f) => f.show !== undefined && shows.includes(f.show) && !f.noMemory);
+}
+
+/** True when he has already been asked about this show, whether or not he remembered anything. */
+export function askedAbout(facts: OwnerFactsMap, show: string): boolean {
+  return facts.facts.some((f) => f.show === show);
 }
 
 export interface OwnerFactsMap {
