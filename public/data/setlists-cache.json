@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-04T23:51:25.593Z",
+  "generatedAt": "2026-12-05T00:20:49.258Z",
   "entries": [
     {
       "concertId": "concert-1",
@@ -114,7 +114,7 @@
       "venue": "Irvine Meadows",
       "city": "Irvine",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:48:38.192Z",
+      "fetchedAt": "2026-12-05T00:18:10.131Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -195,7 +195,7 @@
       "venue": "Irvine Meadows",
       "city": "Irvine",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:48:40.547Z"
+      "fetchedAt": "2026-12-05T00:18:12.250Z"
     },
     {
       "concertId": "concert-5",
@@ -657,7 +657,7 @@
       "venue": "Irvine Meadows",
       "city": "Irvine",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:48:42.255Z",
+      "fetchedAt": "2026-12-05T00:18:13.840Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -1139,7 +1139,7 @@
       "venue": "Irvine Meadows",
       "city": "Irvine",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:48:44.478Z"
+      "fetchedAt": "2026-12-05T00:18:15.957Z"
     },
     {
       "concertId": "concert-14",
@@ -1903,7 +1903,7 @@
       "venue": "Disneyland",
       "city": "Anaheim",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:48:46.192Z",
+      "fetchedAt": "2026-12-05T00:18:17.567Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -2721,7 +2721,7 @@
       "venue": "Jets",
       "city": "Long Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:48:48.425Z",
+      "fetchedAt": "2026-12-05T00:18:19.684Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -3070,7 +3070,7 @@
       "venue": "Hollywood Palladium",
       "city": "Hollywood",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:48:50.584Z"
+      "fetchedAt": "2026-12-05T00:18:21.794Z"
     },
     {
       "concertId": "concert-33",
@@ -3079,7 +3079,7 @@
       "venue": "Hollywood Palladium",
       "city": "Hollywood",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:48:52.324Z",
+      "fetchedAt": "2026-12-05T00:18:23.401Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -3089,7 +3089,7 @@
       "venue": "Cal State Fullerton",
       "city": "Fullerton",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:48:54.544Z",
+      "fetchedAt": "2026-12-05T00:18:25.503Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -3682,7 +3682,7 @@
       "venue": "Long Beach Arena",
       "city": "Long Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:48:56.787Z",
+      "fetchedAt": "2026-12-05T00:18:27.593Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -3692,7 +3692,7 @@
       "venue": "Long Beach Arena",
       "city": "Long Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:48:59.009Z"
+      "fetchedAt": "2026-12-05T00:18:29.707Z"
     },
     {
       "concertId": "concert-37",
@@ -3701,7 +3701,7 @@
       "venue": "Long Beach Arena",
       "city": "Long Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:00.624Z"
+      "fetchedAt": "2026-12-05T00:18:31.335Z"
     },
     {
       "concertId": "concert-37",
@@ -3710,7 +3710,7 @@
       "venue": "Long Beach Arena",
       "city": "Long Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:02.345Z",
+      "fetchedAt": "2026-12-05T00:18:32.930Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -4424,7 +4424,7 @@
       "venue": "Olympic Velodrome",
       "city": "Carson",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:04.569Z"
+      "fetchedAt": "2026-12-05T00:18:35.045Z"
     },
     {
       "concertId": "concert-42",
@@ -4644,7 +4644,7 @@
       "venue": "Olympic Velodrome",
       "city": "Carson",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:06.303Z"
+      "fetchedAt": "2026-12-05T00:18:36.631Z"
     },
     {
       "concertId": "concert-42",
@@ -4653,7 +4653,7 @@
       "venue": "Olympic Velodrome",
       "city": "Carson",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:08.015Z"
+      "fetchedAt": "2026-12-05T00:18:38.250Z"
     },
     {
       "concertId": "concert-42",
@@ -4977,7 +4977,7 @@
       "venue": "The Galaxy Theatre",
       "city": "Santa Ana",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:09.740Z",
+      "fetchedAt": "2026-12-05T00:18:39.856Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -4987,7 +4987,7 @@
       "venue": "The Galaxy Theatre",
       "city": "Santa Ana",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:12.041Z",
+      "fetchedAt": "2026-12-05T00:18:42.007Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -5326,7 +5326,7 @@
       "venue": "Club Caprice",
       "city": "Redondo Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:14.154Z",
+      "fetchedAt": "2026-12-05T00:18:44.109Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -5336,7 +5336,7 @@
       "venue": "Club Caprice",
       "city": "Redondo Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:16.367Z",
+      "fetchedAt": "2026-12-05T00:18:46.194Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -5346,7 +5346,7 @@
       "venue": "Club Caprice",
       "city": "Redondo Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:18.475Z",
+      "fetchedAt": "2026-12-05T00:18:48.273Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -5689,7 +5689,7 @@
       "venue": "Kia Forum",
       "city": "Inglewood",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:20.701Z"
+      "fetchedAt": "2026-12-05T00:18:50.373Z"
     },
     {
       "concertId": "concert-54",
@@ -5698,7 +5698,7 @@
       "venue": "Kia Forum",
       "city": "Inglewood",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:22.421Z"
+      "fetchedAt": "2026-12-05T00:18:52.016Z"
     },
     {
       "concertId": "concert-55",
@@ -6010,7 +6010,7 @@
       "venue": "The Grove of Anaheim",
       "city": "Anaheim",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:24.139Z",
+      "fetchedAt": "2026-12-05T00:18:53.615Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -6907,7 +6907,7 @@
       "venue": "Hyundai Pavilion",
       "city": "San Bernardino",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:26.251Z",
+      "fetchedAt": "2026-12-05T00:18:55.715Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -7566,7 +7566,7 @@
       "venue": "Universal Amphitheater",
       "city": "Los Angeles",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:28.472Z",
+      "fetchedAt": "2026-12-05T00:18:57.800Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -7576,7 +7576,7 @@
       "venue": "Universal Amphitheater",
       "city": "Los Angeles",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:30.689Z",
+      "fetchedAt": "2026-12-05T00:18:59.899Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -7586,7 +7586,7 @@
       "venue": "The Coach House",
       "city": "San Juan Capistrano",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:32.906Z",
+      "fetchedAt": "2026-12-05T00:19:02.002Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -8184,7 +8184,7 @@
       "venue": "The Galaxy Theatre",
       "city": "Santa Ana",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:35.129Z",
+      "fetchedAt": "2026-12-05T00:19:04.112Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -8479,7 +8479,7 @@
       "venue": "Pacific Amphitheatre",
       "city": "Costa Mesa",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:37.344Z",
+      "fetchedAt": "2026-12-05T00:19:06.189Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -8654,7 +8654,7 @@
       "venue": "The Coach House",
       "city": "San Juan Capistrano",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:39.572Z",
+      "fetchedAt": "2026-12-05T00:19:08.303Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -8754,7 +8754,7 @@
       "venue": "Doheny",
       "city": "Dana Point",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:41.803Z",
+      "fetchedAt": "2026-12-05T00:19:10.416Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -8922,7 +8922,7 @@
       "venue": "9:30 Club",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:44.020Z",
+      "fetchedAt": "2026-12-05T00:19:12.516Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -9039,7 +9039,7 @@
       "venue": "The Black Cat",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:46.130Z"
+      "fetchedAt": "2026-12-05T00:19:14.630Z"
     },
     {
       "concertId": "concert-79",
@@ -9048,7 +9048,7 @@
       "venue": "The Black Cat",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:47.853Z",
+      "fetchedAt": "2026-12-05T00:19:16.238Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -9534,7 +9534,7 @@
       "venue": "Wolftrap",
       "city": "Vienna",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:50.097Z"
+      "fetchedAt": "2026-12-05T00:19:18.345Z"
     },
     {
       "concertId": "concert-83",
@@ -9711,7 +9711,7 @@
       "venue": "Rams Head Live! Baltimore",
       "city": "Baltimore",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:51.827Z",
+      "fetchedAt": "2026-12-05T00:19:19.927Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -10081,7 +10081,7 @@
       "venue": "The Strathmore",
       "city": "Bethesda",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:54.044Z"
+      "fetchedAt": "2026-12-05T00:19:22.037Z"
     },
     {
       "concertId": "concert-89",
@@ -10222,7 +10222,7 @@
       "venue": "9:30 Club",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:55.772Z",
+      "fetchedAt": "2026-12-05T00:19:23.611Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -10406,7 +10406,7 @@
       "venue": "9:30 Club",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:49:58.006Z",
+      "fetchedAt": "2026-12-05T00:19:25.713Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -10573,7 +10573,7 @@
       "venue": "9:30 Club",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:00.124Z",
+      "fetchedAt": "2026-12-05T00:19:27.785Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -10795,7 +10795,7 @@
       "venue": "The Hamilton Live",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:02.358Z"
+      "fetchedAt": "2026-12-05T00:19:29.882Z"
     },
     {
       "concertId": "concert-93",
@@ -11069,7 +11069,7 @@
       "venue": "The Fillmore Silver Spring",
       "city": "Silver Spring",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:04.066Z",
+      "fetchedAt": "2026-12-05T00:19:31.462Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -12004,7 +12004,7 @@
       "venue": "The Fillmore Silver Spring",
       "city": "Silver Spring",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:06.271Z",
+      "fetchedAt": "2026-12-05T00:19:33.613Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -12014,7 +12014,7 @@
       "venue": "The Fillmore Silver Spring",
       "city": "Silver Spring",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:08.483Z",
+      "fetchedAt": "2026-12-05T00:19:35.719Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -12134,7 +12134,7 @@
       "venue": "DAR Constitution Hall",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:10.693Z",
+      "fetchedAt": "2026-12-05T00:19:37.826Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -13548,7 +13548,7 @@
       "venue": "RFK Stadium",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:12.812Z"
+      "fetchedAt": "2026-12-05T00:19:39.919Z"
     },
     {
       "concertId": "concert-105",
@@ -13639,7 +13639,7 @@
       "venue": "RFK Stadium",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:14.532Z"
+      "fetchedAt": "2026-12-05T00:19:41.532Z"
     },
     {
       "concertId": "concert-105",
@@ -14139,7 +14139,7 @@
       "venue": "The Fillmore Silver Spring",
       "city": "Silver Spring",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:16.254Z",
+      "fetchedAt": "2026-12-05T00:19:43.186Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -14149,7 +14149,7 @@
       "venue": "The Fillmore Silver Spring",
       "city": "Silver Spring",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:18.465Z",
+      "fetchedAt": "2026-12-05T00:19:45.298Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -14959,7 +14959,7 @@
       "venue": "MGM National Harbor",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:20.707Z"
+      "fetchedAt": "2026-12-05T00:19:47.387Z"
     },
     {
       "concertId": "concert-115",
@@ -15877,7 +15877,7 @@
       "venue": "The Anthem",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:22.432Z",
+      "fetchedAt": "2026-12-05T00:19:48.991Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -15887,7 +15887,7 @@
       "venue": "The Anthem",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:24.655Z",
+      "fetchedAt": "2026-12-05T00:19:51.085Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -17107,7 +17107,7 @@
       "venue": "Huntington State Beach",
       "city": "Huntington Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:26.756Z",
+      "fetchedAt": "2026-12-05T00:19:53.195Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -17117,7 +17117,7 @@
       "venue": "Huntington State Beach",
       "city": "Huntington Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:28.978Z",
+      "fetchedAt": "2026-12-05T00:19:55.311Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -17127,7 +17127,7 @@
       "venue": "Huntington State Beach",
       "city": "Huntington Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:31.205Z",
+      "fetchedAt": "2026-12-05T00:19:57.391Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -17137,7 +17137,7 @@
       "venue": "Carpenter Performing Arts Center",
       "city": "Long Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:33.428Z",
+      "fetchedAt": "2026-12-05T00:19:59.487Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -17694,7 +17694,7 @@
       "venue": "9:30 Club",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:35.529Z",
+      "fetchedAt": "2026-12-05T00:20:01.604Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -18422,7 +18422,7 @@
       "venue": "Huntington State Beach",
       "city": "Huntington Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:37.775Z",
+      "fetchedAt": "2026-12-05T00:20:03.704Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -18691,7 +18691,7 @@
       "venue": "Huntington State Beach",
       "city": "Huntington Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:39.878Z",
+      "fetchedAt": "2026-12-05T00:20:05.812Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -18701,7 +18701,7 @@
       "venue": "Huntington State Beach",
       "city": "Huntington Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:42.103Z",
+      "fetchedAt": "2026-12-05T00:20:07.898Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -19320,7 +19320,7 @@
       "venue": "The Observatory",
       "city": "Santa Ana",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:44.315Z",
+      "fetchedAt": "2026-12-05T00:20:09.972Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -19461,7 +19461,7 @@
       "venue": "Dolby Theatre",
       "city": "Hollywood",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:46.523Z",
+      "fetchedAt": "2026-12-05T00:20:12.077Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -19471,7 +19471,7 @@
       "venue": "Mozambique",
       "city": "Laguna Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:48.618Z",
+      "fetchedAt": "2026-12-05T00:20:14.165Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -19481,7 +19481,7 @@
       "venue": "OC Fair & Event Center",
       "city": "Costa Mesa",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:50.839Z",
+      "fetchedAt": "2026-12-05T00:20:16.248Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -19752,7 +19752,7 @@
       "venue": "The Coach House",
       "city": "San Juan Capistrano",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:53.068Z",
+      "fetchedAt": "2026-12-05T00:20:18.322Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -19856,7 +19856,7 @@
       "venue": "Pacific Amphitheatre",
       "city": "Costa Mesa",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:55.278Z",
+      "fetchedAt": "2026-12-05T00:20:20.423Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -20819,7 +20819,7 @@
       "venue": "Pacific Amphitheatre",
       "city": "Costa Mesa",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:57.495Z"
+      "fetchedAt": "2026-12-05T00:20:22.508Z"
     },
     {
       "concertId": "concert-150",
@@ -20828,7 +20828,7 @@
       "venue": "Pacific Amphitheatre",
       "city": "Costa Mesa",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:50:59.214Z",
+      "fetchedAt": "2026-12-05T00:20:24.111Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -20838,7 +20838,7 @@
       "venue": "Pacific Amphitheatre",
       "city": "Costa Mesa",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:51:01.435Z",
+      "fetchedAt": "2026-12-05T00:20:26.216Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -20940,7 +20940,7 @@
       "venue": "Theatre at the Ace Hotel",
       "city": "Los Angeles",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:51:03.647Z",
+      "fetchedAt": "2026-12-05T00:20:28.328Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -22428,7 +22428,7 @@
       "venue": "House of Blues Anaheim",
       "city": "Anaheim",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:51:05.753Z",
+      "fetchedAt": "2026-12-05T00:20:30.477Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -22438,7 +22438,7 @@
       "venue": "The Belly Up Tavern",
       "city": "Solana Beach",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:51:07.977Z",
+      "fetchedAt": "2026-12-05T00:20:32.586Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -22661,7 +22661,7 @@
       "venue": "21st Amendment",
       "city": "New Orleans",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:51:10.214Z",
+      "fetchedAt": "2026-12-05T00:20:34.697Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -23272,7 +23272,7 @@
       "venue": "The Belasco",
       "city": "Los Angeles",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:51:12.427Z",
+      "fetchedAt": "2026-12-05T00:20:36.814Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -23810,7 +23810,7 @@
       "venue": "Pacific Amphitheatre",
       "city": "Costa Mesa",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:51:14.648Z",
+      "fetchedAt": "2026-12-05T00:20:38.898Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -24702,7 +24702,7 @@
       "venue": "Pacific Amphitheatre",
       "city": "Costa Mesa",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:51:16.892Z",
+      "fetchedAt": "2026-12-05T00:20:40.977Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -27507,7 +27507,7 @@
       "venue": "Union Stage",
       "city": "Washington",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:51:19.128Z",
+      "fetchedAt": "2026-12-05T00:20:43.088Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -27517,7 +27517,7 @@
       "venue": "The Belasco",
       "city": "Los Angeles",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:51:21.366Z",
+      "fetchedAt": "2026-12-05T00:20:45.174Z",
       "error": "API error: 404 Not Found"
     },
     {
@@ -27527,7 +27527,7 @@
       "venue": "The Belasco",
       "city": "Los Angeles",
       "setlist": null,
-      "fetchedAt": "2026-12-04T23:51:23.593Z",
+      "fetchedAt": "2026-12-05T00:20:47.259Z",
       "error": "API error: 404 Not Found"
     }
   ]
