@@ -49,18 +49,19 @@ export function NowSpinningChapter() {
           <div className="mt-12">
             <Prose>
               <p>
-                When a record plays on our living-room turntable, the TV shows three things: the song, the album, and
-                the concerts where I heard that song live. It also shows my photos from those concerts. Nobody has to
-                touch a phone or a remote.
+                When a record plays on our living-room turntable, the TV shows the song, the album and the concerts
+                where I heard that song live, with my photos from those concerts when I have some. Nobody has to touch
+                a phone or a remote.
               </p>
               <p>
-                Four separate pieces make this happen. Each one does a single job and passes the result to the next.
-                This page shows the whole journey first, then explains each step.
+                Four pieces do this: a small computer by the stereo, Shazam, my concert archive and an app on the
+                Apple TV. Each does one job and hands its result to the next. This page shows the whole trip first,
+                then each step.
               </p>
             </Prose>
           </div>
 
-          <Section id="round-trip" title="The whole journey">
+          <Section id="round-trip" title="From the record to the TV">
             <Prose>
               <p>
                 A small computer in the house listens to the record. It sends a short fingerprint of the sound to
@@ -85,9 +86,9 @@ export function NowSpinningChapter() {
                 the size of a deck of cards.
               </p>
               <p>
-                <strong>There is no microphone.</strong> The Pi gets the sound straight from the receiver through a
-                cable, so it hears only the record, not the room. It listens only when the receiver is switched to the
-                turntable. When it hears sound after a few seconds of silence, it knows a new song has started.
+                There is no microphone. The Pi gets the sound from the receiver through a cable, so it hears the
+                record and nothing else in the room. It listens only while the receiver is switched to the turntable,
+                and when sound follows a few seconds of silence, it treats that as a new song.
               </p>
             </Prose>
             <div className="mt-6">
@@ -120,7 +121,7 @@ export function NowSpinningChapter() {
                     receiver back to the Apple TV.
                   </li>
                   <li>
-                    <strong>Kept on a short leash.</strong> The listener is a Python program run by systemd (Linux’s
+                    <strong>Limited permissions.</strong> The listener is a Python program run by systemd (Linux’s
                     service manager) as its own restricted user. It can write to one folder only, and it accepts no
                     incoming connections.
                   </li>
@@ -132,10 +133,9 @@ export function NowSpinningChapter() {
           <Section id="name" step="Step 2" title="Naming the song">
             <Prose>
               <p>
-                To find out what the song is, the Pi uses Shazam, the same service as the phone app. But the Pi doesn’t
-                send Shazam any music. First it turns the 12 seconds of sound into a fingerprint: a pattern made from
-                the loudest moments in the sound. Shazam only ever sees that pattern, and the pattern is enough to
-                identify the song.
+                To name the song, the Pi uses Shazam, the same service as the phone app. It doesn’t send Shazam any
+                music. It records 12 seconds and turns them into a fingerprint, a pattern made from the loudest
+                moments in the sound. Only the fingerprint is sent, and it’s enough to identify the song.
               </p>
               <p>The diagram below shows the four steps. Press <em>Play</em>, or click each step.</p>
             </Prose>
@@ -161,7 +161,7 @@ export function NowSpinningChapter() {
                   soundtrack and a rare Devo live album.
                 </li>
                 <li>
-                  <strong>No guessing.</strong> If Shazam can’t identify a song three times in a row, the screen says
+                  <strong>When Shazam doesn’t know.</strong> If Shazam can’t identify a song three times in a row, the screen says
                   “Listening… Nothing I recognise yet.”
                 </li>
               </ul>
@@ -171,21 +171,22 @@ export function NowSpinningChapter() {
           <Section id="memory" step="Step 3" title="Checking the archive">
             <Prose>
               <p>
-                Shazam knows the song’s name, but it doesn’t know my history. For that, the Pi sends the song’s name to
-                my concert archive. The archive is a small program running on Cloudflare, a cloud service. It knows every
-                concert I’ve been to. For most of them it also has the setlist: the songs each band played that night,
-                opening acts included.
+                Next the Pi sends the song’s name to my concert archive, a small program running on Cloudflare, a
+                cloud service. It has every concert in my spreadsheet, and for many of them the setlist: the songs each
+                band played that night, opening acts included. Some of those concerts are ones my wife went to without
+                me, and the TV counts those too.
               </p>
               <p>
-                The tricky part is that the same song can be written in different ways. Shazam might say{' '}
-                <em>“Everything Counts (Remastered 2006)”</em> while the setlist says <em>“Everything Counts.”</em> One
+                The same song can be written in different ways. Shazam might say{' '}
+                <em>“Everything Counts (Remastered 2006)”</em> where the setlist says <em>“Everything Counts.”</em> One
                 might say <em>Echo &amp; the Bunnymen</em> and the other <em>Echo and the Bunnymen</em>. So the archive
-                tidies both names the same way before comparing them. It uses the same rules as this website, so the TV
-                and the website always agree.
+                tidies both names the same way before comparing them, using the same rules as this website, which
+                keeps the TV and the website in agreement.
               </p>
               <p>
-                Then it puts the answer together: how many times I’ve heard the song live, at which concerts, and which
-                of those concerts I have photos from. The diagram below runs this live, on the real archive.
+                Then it puts the answer together: how many times the song is on those setlists, at which concerts, and
+                which of those concerts I have photos from. The diagram below runs the same lookup on the real
+                archive.
               </p>
             </Prose>
             <Wide>
@@ -199,10 +200,10 @@ export function NowSpinningChapter() {
                     servers, receives the song from the Pi and does the lookup. Only the Pi can send it songs.
                   </li>
                   <li>
-                    <strong>Fast, because it’s prepared ahead of time.</strong> Each time the website is published, it
-                    also builds an index: a short table of contents, plus one small file per band. A lookup reads three
-                    files at most and takes 4–10 milliseconds. It’s split into small files because reading one big 360 KB
-                    file came too close to the 10-millisecond limit of Cloudflare’s free plan.
+                    <strong>Prepared ahead of time.</strong> Each time the website is published, it also builds an
+                    index: a short table of contents, plus one small file per band. A lookup reads three files at most
+                    and takes 4–10 milliseconds. It’s split into small files because reading one big 360 KB file came
+                    too close to the 10-millisecond limit of Cloudflare’s free plan, which is where this started.
                   </li>
                   <li>
                     <strong>How names are tidied.</strong> The rules remove version labels such as “Remastered” or
@@ -220,9 +221,9 @@ export function NowSpinningChapter() {
                     rather than risk missing a real match.
                   </li>
                   <li>
-                    <strong>It remembers only the present.</strong> A Durable Object (Cloudflare’s storage for one small
-                    piece of live data) holds what the screen shows right now and when the Pi last checked in. Nothing
-                    else. The Pi checks in every 60 seconds while a record plays. If it stops checking in for 3 minutes,
+                    <strong>What it stores.</strong> A Durable Object (Cloudflare’s storage for one small piece of live
+                    data) holds what the screen shows right now and when the Pi last checked in, and nothing else. The
+                    Pi checks in every 60 seconds while a record plays. If it stops checking in for 3 minutes,
                     the screen goes back to idle on its own.
                   </li>
                 </ul>
@@ -230,7 +231,7 @@ export function NowSpinningChapter() {
             </div>
           </Section>
 
-          <Section id="screen" step="Step 4" title="Showing it, honestly">
+          <Section id="screen" step="Step 4" title="What the screen says">
             <Prose>
               <p>
                 When the record started, the Pi also turned on the TV and opened the Now Spinning app on the Apple TV.
@@ -238,11 +239,11 @@ export function NowSpinningChapter() {
                 song, the album, one sentence about my history with the song, and my photos from those concerts.
               </p>
               <p>
-                What matters most to me is what the screen <em>won’t</em> say. My setlists aren’t complete. Some
-                concerts, especially older ones, have no setlist at all. So the screen never claims more than the setlists can prove.
+                My setlists aren’t complete, and some concerts, mostly older ones, have none at all. So the screen
+                claims only what the setlists can show.
               </p>
               <p>
-                The screen checks a list of statements in order and uses the first one that’s true. Pick a record below
+                It works through a list of statements in order and uses the first one that’s true. Pick a record below
                 to watch it work. These answers come live from the archive, using the same lookup as the TV.
               </p>
             </Prose>
@@ -283,8 +284,8 @@ export function NowSpinningChapter() {
                 and when the record ends.
               </p>
               <p>
-                If the Pi stops checking in, for example because it loses power, the archive doesn’t wait for it. After
-                three minutes without a word, it clears the screen on its own.
+                If the Pi stops checking in, for example because it loses power, the archive clears the screen itself
+                after three minutes.
               </p>
             </Prose>
             <Wide>
@@ -297,7 +298,7 @@ export function NowSpinningChapter() {
               {[
                 ['No microphone', 'The Pi hears only the turntable, through a cable, and only while the turntable is on.'],
                 ['No music leaves the house', 'Only the fingerprint is sent to Shazam.'],
-                ['No listening history', 'The archive remembers only what’s playing right now. When the record stops, that’s erased. No song is ever logged.'],
+                ['No listening history', 'The archive keeps only what’s playing right now and erases it when the record stops. It keeps no log of songs.'],
                 ['No change to watching TV', 'The Apple TV remote works as it always did. When I’m done with records, the Pi switches the receiver back to the Apple TV.'],
               ].map(([h, b]) => (
                 <li key={h} className="hiw-hood" style={{ padding: '16px 18px' }}>
@@ -314,12 +315,12 @@ export function NowSpinningChapter() {
 
           <Section id="tradeoffs" title="The trade-offs">
             <Prose>
-              <p>Every design has costs. These are the ones I accepted.</p>
+              <p>Doing it this way has costs.</p>
             </Prose>
             <ul className="hiw-prose mt-4" style={{ listStyle: 'disc', paddingLeft: 22 }}>
               <li>
-                <strong>No internet, no screen.</strong> The archive lives in the cloud so it always matches the website
-                and nothing needs copying to the Pi. Without internet, the TV shows nothing. The record still plays.
+                <strong>It needs the internet.</strong> The archive lives in the cloud so that it matches the website
+                and nothing needs copying to the Pi. Without internet, the record still plays and the TV shows nothing.
               </li>
               <li className="mt-2">
                 <strong>Shazam may change.</strong> The Pi talks to Shazam through an unofficial library. If Shazam
@@ -330,10 +331,9 @@ export function NowSpinningChapter() {
                 “Listening…”.
               </li>
               <li className="mt-2">
-                <strong>The turntable takes the inconvenience, not the family.</strong> After a record ends, the Pi waits
-                before switching the receiver back to the Apple TV: about 20 minutes if the needle is lifted, or an hour
-                if it’s left on the record. During that wait, someone using the Apple TV remote may need to switch the
-                receiver by hand.
+                <strong>The wait after a record.</strong> After a record ends, the Pi waits before switching the receiver
+                back to the Apple TV: 15 minutes if the needle is lifted, or an hour if it’s left on the record. During
+                that wait, someone using the Apple TV remote may need to switch the receiver by hand.
               </li>
             </ul>
           </Section>

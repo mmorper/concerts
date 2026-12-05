@@ -40,7 +40,7 @@ export function AskStep({ ledger }: { ledger?: Ledger }) {
       id: 'times-seen',
       q: `How many times have you seen ${band}?`,
       a: nights === undefined ? '…' : `${nights} ${nights === 1 ? 'night' : 'nights'}`,
-      from: nights === undefined ? 'Step 2 · one name, one band' : `Step 2 · all ${nights} nights linked to one band`,
+      from: nights === undefined ? 'Step 2 · each name linked to its band' : `Step 2 · all ${nights} nights linked to one band`,
     },
     {
       id: 'most-seen',

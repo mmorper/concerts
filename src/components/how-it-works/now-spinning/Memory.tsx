@@ -70,8 +70,8 @@ export function Memory() {
     'Shazam sends the song’s name the way its catalogue spells it, often with extra words such as a remaster date.',
     'The archive removes the extra words and simplifies both names into plain keys. Every setlist was simplified the same way, so the two can be compared exactly.',
     nights.length
-      ? `It checks every concert where I saw ${MEMORY_EXAMPLE.artist}: ${spelled(nights.length)} of them, from ${year(nights[0].date)} to ${year(nights[nights.length - 1].date)}. ${withSetlist === nights.length ? `All ${spelled(nights.length)} have a setlist.` : `${spelled(withSetlist)} of them have a setlist.`}`
-      : 'It checks every concert where I saw the band.',
+      ? `It checks every ${MEMORY_EXAMPLE.artist} concert in the archive: ${spelled(nights.length)} of them, from ${year(nights[0].date)} to ${year(nights[nights.length - 1].date)}. ${withSetlist === nights.length ? `All ${spelled(nights.length)} have a setlist.` : `${spelled(withSetlist)} of them have a setlist.`}`
+      : 'It checks every concert in the archive with that band.',
     data ? `The song is on ${heard.length === nights.length ? `all ${spelled(heard.length)}` : spelled(heard.length)} of those setlists, so the TV says: “${data.track.headline}”` : '',
   ]
 

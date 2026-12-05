@@ -48,39 +48,41 @@ export function ArchiveChapter() {
             <div className="mt-12">
               <Prose>
                 <p>
-                  My wife and I have been going to concerts together since our early twenties. During the pandemic, we
-                  decided to write them all down. That took real digging: research, old ticket stubs, concert shirts.
-                  The result was a spreadsheet with one row per show and only a few facts in each: the date, the bands,
-                  the venue and the city.
+                  I’ve been going to concerts since 1984, and my wife and I have been going together since we started
+                  dating in the ’90s. During the pandemic we tried to list every show either of us had been to in a
+                  Google Sheet. It ended up with one row per show and a few facts in each: the date, the bands, the
+                  genre, the venue, the city and who went.
                 </p>
                 <p>
-                  Then it just sat there for a few years. Eventually I picked it back up to learn something new: could I
-                  use Claude to help me build a website driven by data? That spreadsheet is still the only thing I type.
-                  Everything else on this site grew out of it.
+                  For a while the sheet fed a Looker Studio dashboard, which was functional and not much more. Then I
+                  picked it back up because I wanted to learn whether I could build a website from data with Claude’s
+                  help. The spreadsheet is still where every show starts. The maps, band photos, song previews and
+                  setlists on this site were all looked up from what’s in it.
                 </p>
                 <p>
-                  Here’s the idea. Each fact in a row is a key that can unlock more facts. Give a band, a venue or a date
-                  to the right service, and it sends back something new: a photo, an address, the songs played that
-                  night.
+                  Each fact in a row can be used to look up more. Give a band’s name to a music service and it sends
+                  back a photo. Give a venue and a city to Google and it sends back an address. Give a band and a date
+                  to setlist.fm and it sends back the songs played that night.
                 </p>
                 <p>
-                  Each answer becomes a new fact attached to the show, so a row of a few words grows into dozens of
-                  facts. And each new fact makes something new possible on the site. Map coordinates put every show
-                  on the map. Setlists let you see what a band played on a given night, and which songs I’ve heard
-                  most. Photos and previews let you see and hear the bands.
+                  Each answer is saved with the show, so a row of a few words grows into dozens of facts, and the site
+                  is built from those. The coordinates put the show on the map. The setlist shows what the band played
+                  that night and adds to the count of which songs have been played most. The photos and previews go on
+                  the band’s page.
                 </p>
                 <p>
-                  The picture above shows one real row and what it becomes. The rest of this page follows that row,
-                  one step at a time, and keeps count of the facts as they add up.
+                  The picture above shows one real row, Social Distortion at The Belasco in December 2024, and what it
+                  becomes. The rest of this page follows that row one step at a time and keeps count of the facts as
+                  they add up.
                 </p>
               </Prose>
             </div>
 
-            <Section id="journey" title="The whole journey">
+            <Section id="journey" title="The weekly update">
               <Prose>
                 <p>
-                  Most of the work happens once a week, in an automatic update. The update reads my spreadsheet, asks
-                  other services about every band, venue and night, and saves their answers. When you visit the site,
+                  The looking-up happens once a week, in an automatic update. It reads my spreadsheet, asks other
+                  services about each band, venue and night, and saves what they send back. When you visit the site,
                   you’re reading those saved answers.
                 </p>
                 <p>
@@ -97,7 +99,8 @@ export function ArchiveChapter() {
               <Prose>
                 <p>
                   The spreadsheet is a Google Sheet. Each concert is one row: the date, the headliner, the genre, any
-                  opening acts, the venue and the city.
+                  opening acts, the venue and the city. It also has a column for who went and one for a reference
+                  link, which this page leaves out of its count.
                 </p>
                 <p>
                   Some things can be worked out from the row alone, with no outside help: the day of the week, the decade,
@@ -129,19 +132,20 @@ export function ArchiveChapter() {
               </Hood>
             </Section>
 
-            <Section id="names" step="Step 2" title="One name, one band">
+            <Section id="names" step="Step 2" title="Names that mean the same band">
               <Prose>
                 <p>
-                  Social Distortion has always been Social Distortion. So for our row, this step adds one fact: a link
-                  to the band’s page, which gathers every night I’ve seen them.
+                  Social Distortion appear in the sheet under one name, so for this row the step adds one fact: a link
+                  to the band’s page, which lists every night I’ve seen them.
                 </p>
                 <p>
-                  Not every band is that simple. In my archive, Brian Setzer appears under four different names. A short
-                  list tells the site that all four are the same person, so his page shows all of those shows together.
+                  Brian Setzer appears under four: his own name, The Brian Setzer Orchestra, the ’68 Comeback Special
+                  and the Nashvillians. A short list I keep tells the site that all four are the same person, so his
+                  page shows those shows together.
                 </p>
                 <p>
-                  The list also records the opposite case. Stray Cats include Brian Setzer, but they’re a different band,
-                  so the site keeps them separate.
+                  The same list records that Stray Cats are a different band, even though he’s in it, so the site keeps
+                  them apart.
                 </p>
               </Prose>
               <Wide>
@@ -165,11 +169,11 @@ export function ArchiveChapter() {
             <Section id="map" step="Step 3" title="Putting it on the map">
               <Prose>
                 <p>
-                  A venue name and a city aren’t enough to draw a map. So the update asks Google where each venue is.
-                  Google sends back the full address, the exact location, and a photo of the venue.
+                  A venue name and a city aren’t enough to place a pin, so the update asks Google where each venue is.
+                  Google sends back the street address, the coordinates and a photo of the venue.
                 </p>
                 <p>
-                  Pick a venue below to see what comes back, and where it sits among the other venues I’ve been to.
+                  Pick a venue below to see what comes back, and where it sits among the other venues in the archive.
                 </p>
               </Prose>
               <Wide>
@@ -184,12 +188,12 @@ export function ArchiveChapter() {
                   </li>
                   <li>
                     <strong>Addresses and photos</strong> come from Google Places (<code>scripts/enrich-venues.ts</code>)
-                    and are saved in <code>venues-metadata.json</code>. Google’s photo links expire, so the photos are
-                    refreshed every 7 days.
+                    and are saved in <code>venues-metadata.json</code>. Google’s photo links can stop working, so each
+                    weekly update checks that every photo still loads and asks for a new one if it doesn’t.
                   </li>
                   <li>
-                    <strong>Closed venues stay.</strong> Irvine Meadows was demolished in 2016, but it’s still on the map
-                    where it stood, marked as demolished.
+                    <strong>Closed venues stay.</strong> Irvine Meadows closed in 2016 and was torn down. It’s still on
+                    the map where it stood, marked as demolished.
                   </li>
                 </ul>
               </Hood>
@@ -198,13 +202,13 @@ export function ArchiveChapter() {
             <Section id="face" step="Step 4" title="Finding each band’s photo">
               <Prose>
                 <p>
-                  Every band needs a photo. The update asks one service first. If that service has nothing, it asks a
-                  second one. If neither has a photo, the site shows a simple tile with the band’s initials.
+                  For each band’s photo, the update asks one service first and, if that one has nothing, a second. If
+                  neither has a photo, the site shows a plain tile with the band’s initials.
                 </p>
                 <p>
-                  <strong>It never guesses.</strong> Two acts can share a name. On one service, “Heart” leads to someone
-                  else’s song, and “James” leads to a Dutch rapper. For bands like these, the update never asks that
-                  service. A plain tile is better than a stranger’s face.
+                  Two acts can share a name. On the second service, “Heart” leads to another act’s single and “James”
+                  to a Dutch rapper. I keep a list of names like these, and for them the update skips that service. If
+                  the first service has no photo either, the band gets the tile.
                 </p>
               </Prose>
               <Wide>
@@ -236,8 +240,8 @@ export function ArchiveChapter() {
             <Section id="sound" step="Step 5" title="The sound">
               <Prose>
                 <p>
-                  For each band, the update finds a few of its best-known songs, as 30-second previews with their album
-                  covers. These are the previews that play on the artist pages. Try one below.
+                  For each band, the update finds up to five of its best-known songs, as 30-second previews with their
+                  album covers. These are the previews that play on the artist pages. Try one below.
                 </p>
               </Prose>
               <Wide>
@@ -260,14 +264,13 @@ export function ArchiveChapter() {
             <Section id="setlists" step="Step 6" title="The setlists">
               <Prose>
                 <p>
-                  My favourite part of the archive is knowing what was played. For each band on each night, the update
-                  asks setlist.fm, a website where fans record setlists. Then it matches each song to the album it comes
-                  from.
+                  For each band on each night, the update asks setlist.fm, a website where fans write down what was
+                  played. Then it matches each song to the album it comes from.
                 </p>
                 <p>
-                  Cover songs are handled carefully. Social Distortion often play “Ring of Fire”, which they didn’t write.
-                  setlist.fm marks it as a cover, and the archive lists it under the Social Distortion album where they
-                  recorded their own version.
+                  A cover keeps both credits. That night Social Distortion played “Ring of Fire”, which they didn’t
+                  write. setlist.fm marks it as a cover, and the archive lists it under <em>Social Distortion</em>,
+                  their 1990 album, where they recorded their own version.
                 </p>
               </Prose>
               <Wide>
@@ -295,8 +298,8 @@ export function ArchiveChapter() {
             <Section id="lands" title="Where it all lands">
               <Prose>
                 <p>
-                  Here’s the result. Search for any concert in the archive and see where its row ends up on the site: on
-                  the timeline, on the map, on the band’s page, and in its setlist.
+                  Search for any concert in the archive to see where its row ends up on the site: on the timeline, on
+                  the map, on the band’s page and in its setlist.
                 </p>
               </Prose>
               <Wide>
@@ -307,13 +310,13 @@ export function ArchiveChapter() {
             <Section id="ask" title="Facts you can ask about">
               <Prose>
                 <p>
-                  Once every night is a set of labeled facts, you can ask questions about them. Ask the Archive, the chat
-                  built into this site, reads the same files the weekly update writes. Claude, Anthropic’s AI assistant,
-                  can read them too, through a connector I built.
+                  Because every night is stored as labeled facts, a question about the archive can be answered by
+                  looking the facts up. Ask the Archive, the chat built into this site, reads the same files the weekly
+                  update writes. So does Claude, Anthropic’s AI assistant, through a connector I built.
                 </p>
                 <p>
-                  Instead of searching the web, they look up the facts this page has been counting. Here are three
-                  questions, each with the fact that answers it. Try one for real.
+                  Both answer from the facts this page has been counting. Here are three questions, each with the fact
+                  that answers it and a button to ask it for real.
                 </p>
               </Prose>
               <Wide>
@@ -336,47 +339,45 @@ export function ArchiveChapter() {
                 </p>
                 <p>
                   Before saving anything, the update checks that no concerts have gone missing. If more than two have
-                  disappeared, it stops and saves nothing.
+                  disappeared, it stops and saves nothing. That covers a week when the spreadsheet can’t be read
+                  properly.
                 </p>
               </Prose>
               <h3 className="font-sans mt-10 mb-3" style={{ fontSize: 21, fontWeight: 600, color: 'var(--hiw-ink)' }}>
                 The trade-offs
               </h3>
               <Prose>
-                <p>Every design has costs. These are the ones I accepted.</p>
+                <p>Doing it this way has costs.</p>
               </Prose>
               <ul className="hiw-prose mt-4" style={{ listStyle: 'disc', paddingLeft: 22 }}>
                 <li>
-                  <strong>Up to a week behind.</strong> A new show appears after the next update, not the moment I type it.
-                  In return, the site is fast, because it never has to wait for another service while you browse.
+                  <strong>Up to a week behind.</strong> A new show appears after the next update, which can be a week
+                  away unless I start one by hand. In return the site is fast, because almost nothing is looked up
+                  while you browse.
                 </li>
                 <li className="mt-2">
-                  <strong>Gaps instead of guesses.</strong> Some bands have no photo, some songs have no album, and some
-                  nights have no setlist. The site shows the gap rather than something that might be wrong.
+                  <strong>Gaps.</strong> Some bands have no photo, some songs have no album and some nights have no
+                  setlist. Where an answer is missing or doubtful, the site leaves it out.
                 </li>
                 <li className="mt-2">
-                  <strong>Borrowed information.</strong> The photos, previews, albums and setlists come from free outside
+                  <strong>Borrowed information.</strong> The photos, previews, albums and setlists come from outside
                   services. If one of them has a mistake, it can appear here until it’s fixed.
                 </li>
                 <li className="mt-2">
-                  <strong>One thing is live.</strong> Upcoming tour dates are looked up while you browse, so they’re always
-                  current. But they only appear when that service is working.
+                  <strong>Tour dates are live.</strong> Upcoming tour dates are looked up from Ticketmaster while you
+                  browse, so they’re current, but they only appear when Ticketmaster answers.
                 </li>
               </ul>
             </Section>
 
-            <Section id="close" title="From a list to an archive">
+            <Section id="close" title="The whole archive, counted">
               <Prose>
                 <p>
-                  It started as a list my wife and I made during the pandemic, from ticket stubs and old concert shirts.
-                  It still is a list: one row for each show, a few words in each.
+                  That was one row. The spreadsheet is still a list with one row for each show, and counting every
+                  past show the same way gives this:
                 </p>
-                <p>But every row now unlocks everything on this page. Across the whole archive, that adds up to this:</p>
               </Prose>
               <ArchiveCount data={data} />
-              <Prose>
-                <p className="mt-8">After a show, I type one row. On Monday, the update does the rest.</p>
-              </Prose>
             </Section>
           </div>
         </article>

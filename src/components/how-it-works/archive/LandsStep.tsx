@@ -136,7 +136,7 @@ export function LandsStep({ data }: { data?: FactData | null }) {
               <p className="col-span-2" style={{ fontSize: 14, color: 'var(--hiw-ink-3)', lineHeight: 1.45, flex: '1 1 200px' }}>
                 {ledger.songs
                   ? 'Pick another concert and the numbers change.'
-                  : 'No setlist exists for this night, so it has fewer facts. Older shows often don’t.'}
+                  : 'setlist.fm has no setlist for this night, so there are fewer facts. That’s common for older shows.'}
               </p>
             </div>
           )}
@@ -182,7 +182,7 @@ export function LandsStep({ data }: { data?: FactData | null }) {
                     {a?.name ?? c.headliner}
                   </div>
                   <Note>
-                    {shows === 1 ? 'Seen once' : `Seen ${shows} times`}
+                    {shows === 1 ? '1 show in the archive' : `${shows} shows in the archive`}
                     {track ? ` · preview: “${track.name}”` : ''}
                   </Note>
                 </div>
