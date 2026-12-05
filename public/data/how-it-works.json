@@ -28,7 +28,7 @@
       "id": "now-spinning",
       "path": "/how-it-works/now-spinning",
       "title": "Now Spinning",
-      "dek": "Play a record, and the TV shows where I heard it live.",
+      "dek": "Play a record, and the TV shows the concerts in my archive where that song was played.",
       "share": {
         "title": "How Now Spinning Works | Morperhaus Concert Archives",
         "description": "Put a record on, and shortly afterwards the TV shows the song and the concerts where it was played live. A Raspberry Pi listens to the turntable, Shazam names the song, and the archive looks it up in its setlists.",

@@ -27,7 +27,7 @@ export function NowSpinningChapter() {
 
       <article className="px-4 sm:px-6">
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
-          <ChapterHeader id="now-spinning" dek="Play a record, and the TV shows where I heard it live." />
+          <ChapterHeader id="now-spinning" dek="Play a record, and the TV shows the concerts in my archive where that song was played." />
 
           <motion.figure initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }} className="mt-8">
             <picture>
@@ -202,7 +202,7 @@ export function NowSpinningChapter() {
                     <strong>Prepared ahead of time.</strong> Each time the website is published, it also builds an
                     index: a short table of contents, plus one small file per band. A lookup reads three files at most
                     and takes 4–10 milliseconds. It’s split into small files because reading one big 360 KB file came
-                    too close to the 10-millisecond limit of Cloudflare’s free plan, which is where this started.
+                    too close to the 10-millisecond limit of Cloudflare’s free plan, which the Worker ran on at first.
                   </li>
                   <li>
                     <strong>How names are tidied.</strong> The rules remove version labels such as “Remastered” or
@@ -313,9 +313,6 @@ export function NowSpinningChapter() {
           </Section>
 
           <Section id="tradeoffs" title="The trade-offs">
-            <Prose>
-              <p>Doing it this way has costs.</p>
-            </Prose>
             <ul className="hiw-prose mt-4" style={{ listStyle: 'disc', paddingLeft: 22 }}>
               <li>
                 <strong>It needs the internet.</strong> The archive lives in the cloud so that it matches the website

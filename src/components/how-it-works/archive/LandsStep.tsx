@@ -182,7 +182,7 @@ export function LandsStep({ data }: { data?: FactData | null }) {
                     {a?.name ?? c.headliner}
                   </div>
                   <Note>
-                    {shows === 1 ? '1 show in the archive' : `${shows} shows in the archive`}
+                    {shows === 1 ? '1 past show in the archive' : `${shows} past shows in the archive`}
                     {track ? ` · preview: “${track.name}”` : ''}
                   </Note>
                 </div>

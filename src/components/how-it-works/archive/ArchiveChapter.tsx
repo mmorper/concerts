@@ -140,13 +140,13 @@ export function ArchiveChapter() {
                   to the band’s page, which lists every night I’ve seen them.
                 </p>
                 <p>
-                  Brian Setzer appears under four: his own name, The Brian Setzer Orchestra, the ’68 Comeback Special
+                  Brian Setzer appears under four names: his own, The Brian Setzer Orchestra, the ’68 Comeback Special
                   and the Nashvillians. A short list I keep tells the site that all four are the same person, so his
                   page shows those shows together.
                 </p>
                 <p>
-                  The same list records that Stray Cats are a different band, even though he’s in it, so the site keeps
-                  them apart.
+                  The same list records that Stray Cats are a different band, even though he’s a member, so the site
+                  keeps them apart.
                 </p>
               </Prose>
               <Wide>
@@ -348,9 +348,6 @@ export function ArchiveChapter() {
               <h3 className="font-sans mt-10 mb-3" style={{ fontSize: 21, fontWeight: 600, color: 'var(--hiw-ink)' }}>
                 The trade-offs
               </h3>
-              <Prose>
-                <p>Doing it this way has costs.</p>
-              </Prose>
               <ul className="hiw-prose mt-4" style={{ listStyle: 'disc', paddingLeft: 22 }}>
                 <li>
                   <strong>Up to a week behind.</strong> A new show appears after the next update, which can be a week
