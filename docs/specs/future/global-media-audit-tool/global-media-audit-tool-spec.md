@@ -487,7 +487,7 @@ Measured across all 769 concert-window assets:
 | **ML labels** | Is it a concert *scene*? | ~78% of library | Strongest. `Concert, Drum Kit, Entertainer` vs `Groom, Bouquet`. Already computed by Photos — free |
 | **`low_light`** | Is it *dark*? | ~90% | Clean split: 0.00–0.02 daylight, 0.64–1.00 at a show |
 | **GPS / `place`** | Was it *at the venue*? | **63% / 60%** | Only signal that answers this. `place` is reverse-geocoded ("SoFi Stadium") — more robust than a radius |
-| **`share_participants`** | *Whose* camera? | 73% | `{Mike Morper: 454, Dori Morper: 116}` |
+| **`share_participants`** | *Whose* camera? | 73% | `{the owner: 454, his wife: 116}` |
 
 **These are not substitutes.** The wedding had no GPS and the correct contributor, so only
 labels and darkness caught it. Conversely, a dark indoor frame elsewhere on a show night is
@@ -1165,7 +1165,7 @@ behind it. `--sample 50` if the first read lands mid-range.
   not a concert filter** — 66 Beck-window frames were a wedding, so every supply figure here
   counts evenings and must be re-derived. Four discriminating signals identified with real
   coverage (labels, `low_light`, GPS/`place` at 63/60%, `share_participants` at 73% —
-  Mike 454 / Dori 116). Video confirmed unjudgeable from poster frames. Attribution gap
+  the owner 454 / his wife 116). Video confirmed unjudgeable from poster frames. Attribution gap
   found: 48% of shows have openers, so defaulting to the headliner is fabricated
   attribution — the different-artist rule. Two UI fixes (verdict filter, scarcity cue).
 - **2026-08-23 (f):** Full-archive corpus measured across all 184 concerts per owner
