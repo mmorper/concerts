@@ -170,18 +170,17 @@ export function buildBrief(proposal: Proposal, sources: BriefSources): Brief {
   };
 }
 
-/** The year the owner and his wife married. Before it she was his girlfriend. */
-export const MARRIED_YEAR = 1995;
+/** The month the owner and his wife married, as YYYY-MM. Before it she was his girlfriend. */
+export const MARRIED_MONTH = "1995-07";
 
 /**
- * How a show they went to together says who she was to him then. The month of
- * the wedding is not on file, so a show in that year says only "my wife".
+ * How a show they went to together says who she was to him then. The day of
+ * the wedding is not on file; they went to no show together that month.
  */
 export function companionOn(date: string): string {
-  const year = Number(date.slice(0, 4));
-  if (year < MARRIED_YEAR) return `I went with my girlfriend, who is now my wife (we married in ${MARRIED_YEAR})`;
-  if (year === MARRIED_YEAR) return `I went with my wife (we married in ${MARRIED_YEAR}; whether before or after this show is not on file, so call her "my wife" and do not say "girlfriend", "newly married" or anything else about it)`;
-  return "I went with my wife";
+  return date.slice(0, 7) < MARRIED_MONTH
+    ? `I went with my girlfriend, who is now my wife (we married in ${MARRIED_MONTH.slice(0, 4)})`
+    : "I went with my wife";
 }
 
 export function renderBrief(brief: Brief): string {

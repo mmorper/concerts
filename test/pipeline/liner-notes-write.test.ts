@@ -384,7 +384,7 @@ describe('the other nights that bear on a note', () => {
     const b = buildBrief(proposal(), { ...sources(), concerts: all, aliases })
     const text = renderBrief(b)
     expect(text).toContain('any count, first, last or gap it states must be right against this whole list')
-    expect(text).toContain('- 1995-05-01: The Band Orchestra. The Racetrack, Tijuana, Mexico. I went with my wife (we married in 1995')
+    expect(text).toContain('- 1995-05-01: The Band Orchestra. The Racetrack, Tijuana, Mexico. I went with my girlfriend, who is now my wife (we married in 1995).')
     expect(gateDraft({ ...GOOD, body: `${GOOD.body} I saw The Band Orchestra in 1995 too.` }, b).join(' ')).not.toContain('1995')
     expect(renderBrief(brief())).not.toContain('Every other night')
   })
@@ -400,12 +400,12 @@ describe('the words he would use', () => {
 })
 
 describe('who she was to him on the night', () => {
-  it('says girlfriend before the year they married, and wife from then on', async () => {
-    const { companionOn, MARRIED_YEAR } = await import('../../scripts/liner-notes/write')
-    expect(MARRIED_YEAR).toBe(1995)
+  it('says girlfriend before the month they married, and wife from then on', async () => {
+    const { companionOn, MARRIED_MONTH } = await import('../../scripts/liner-notes/write')
+    expect(MARRIED_MONTH).toBe('1995-07')
     expect(companionOn('1991-10-04')).toContain('my girlfriend, who is now my wife')
-    expect(companionOn('1995-02-04')).toContain('I went with my wife')
-    expect(companionOn('1995-02-04')).toContain('do not say "girlfriend"')
+    expect(companionOn('1995-03-26')).toContain('my girlfriend, who is now my wife')
+    expect(companionOn('1995-10-14')).toBe('I went with my wife')
     expect(companionOn('2003-09-20')).toBe('I went with my wife')
   })
 })

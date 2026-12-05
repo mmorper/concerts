@@ -203,8 +203,8 @@
     },
     {
       "id": "married-1995",
-      "fact": "My wife and I married in 1995. At shows we went to together before 1995 she was my girlfriend.",
-      "note": "Told by the owner on 2026-12-05. No names. The briefs word each show from the year in scripts/liner-notes/write.ts (MARRIED_YEAR)."
+      "fact": "My wife and I married in July 1995. At shows we went to together before then she was my girlfriend.",
+      "note": "Told by the owner on 2026-12-05. No names. The briefs word each show from the month in scripts/liner-notes/write.ts (MARRIED_MONTH)."
     }
   ]
 }
