@@ -28,6 +28,7 @@ import {
   unseed,
   LEDGER_PATH,
 } from "./ledger.ts";
+import { describeSlot, dripState, latestShowOf, planDrip } from "./drip.ts";
 import { buildOnThisDayPayload, buildPayload, ROOT, type PayloadSources } from "./payload.ts";
 import { readPause } from "./pause.ts";
 import {
@@ -68,6 +69,14 @@ export interface RunOptions {
    * "must be an explicit mode, never an accident" (#330).
    */
   backlog: number;
+  /**
+   * The spaced drip: send at most one archived note, and only once the plan in
+   * `drip.ts` says its time has come. This is what a scheduled run uses;
+   * `backlog` is the by-hand override and ignores the spacing.
+   */
+  drip?: boolean;
+  /** Injected in tests; defaults to the wall clock. Decides whether the drip is due. */
+  now?: Date;
   /** Minutes of jitter between channels. 0 disables it (tests, dry runs). */
   jitterMinutes: number;
   /** Injected in tests. */
@@ -391,7 +400,15 @@ export async function run(options: RunOptions): Promise<RunSummary> {
   const live = adapters.filter((a) => a.configured()).map((a) => a.channel);
   const selectOptions = { ...options, backlog: 0, channels: live.length ? live : options.channels };
   const selected = selectCandidates(posts, onThisDay, ledger, selectOptions, summary, selectionSources);
-  const drip = selectBacklog(posts, ledger, options.backlog + (options.backlog > 0 ? BACKLOG_SPARES : 0), summary, selectionSources);
+  // The spaced drip wants one note, and never in a run that is posting something else.
+  // The plan itself keeps it off a day the ledger already shows a post on.
+  const now = options.now ?? new Date();
+  const state = dripState(ledger, now);
+  const wanted = options.drip ? 1 : options.backlog;
+  const dripOpen = !options.drip || !selected.length;
+  const drip = dripOpen
+    ? selectBacklog(posts, ledger, wanted + (wanted > 0 ? BACKLOG_SPARES : 0), summary, selectionSources)
+    : [];
   if (!selected.length && !drip.length) {
     console.log("📭 Nothing to syndicate this run.");
     return summary;
@@ -402,7 +419,16 @@ export async function run(options: RunOptions): Promise<RunSummary> {
   const verified = await verifyPayloads(selected, selectionSources, summary, options);
   let dripped = 0;
   for (const payload of drip) {
-    if (dripped >= options.backlog) break;
+    if (dripped >= wanted) break;
+    if (options.drip) {
+      // Checked before the claim check, so a note that is not due costs nothing.
+      const latestShow = latestShowOf(posts.find((p) => p.slug === payload.slug)!, sources.concerts);
+      const [slot] = planDrip([{ slug: payload.slug, latestShow }], state);
+      if (now < slot.at) {
+        console.log(`   ⏳ next backlog note: ${payload.slug}, not before ${describeSlot(slot)}`);
+        break;
+      }
+    }
     const [ok] = await verifyPayloads([payload], selectionSources, summary, options);
     if (!ok) continue;
     unseed(ledger, ok.slug);
