@@ -62,7 +62,9 @@ describe("narrativeFacts", () => {
 
   it("says so when this is the only time", () => {
     const facts = narrativeFacts(candidate(), sources([concert()]));
-    expect(facts.join(" ")).toContain("ONLY time");
+    expect(facts.join(" ")).toContain("I have seen New Order once: this show.");
+    // Plain and undated: nothing here can be untrue next year.
+    expect(facts.join(" ")).not.toMatch(/never again|ONLY|Filed under/);
   });
 
   it("places the night in the artist's run", () => {

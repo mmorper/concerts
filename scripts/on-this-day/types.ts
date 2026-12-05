@@ -58,7 +58,7 @@ export interface OnThisDayPost {
   /** Set when `url` is a liner note rather than a deep link. */
   linerNoteSlug?: string;
 
-  /** Authored by the same generateSocial/checkSocial path a liner note uses. */
+  /** The post's hook, caption and beats. Existing rows came from the retired social prompt; new copy is drafted by write-social.ts. */
   social?: PostSocial;
 
   publishedAt: string;

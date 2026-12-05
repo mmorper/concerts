@@ -2,7 +2,7 @@
  * Claim verifier (#529) — prompt building and response parsing.
  *
  * The API call itself is exercised with an injected client, the same pattern
- * `social.ts`'s tests use — no network, no API key required.
+ * the social writer's tests use — no network, no API key required.
  */
 
 import { describe, it, expect } from "vitest";
