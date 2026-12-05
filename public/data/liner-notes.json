@@ -79,7 +79,7 @@
       "detector": "artist-longevity",
       "publishedAt": "2026-11-23T19:58:10.235Z",
       "factsAsOf": "2026-11-23T19:58:10.236Z",
-      "doNotSyndicate": "Social copy removed 2026-12-04: it counted shows the owner did not attend. Write new copy from the corrected note before this can syndicate."
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "opener-to-headliner-crowded-house",
@@ -252,7 +252,7 @@
       "detector": "guest-bridge",
       "publishedAt": "2026-10-12T17:31:25.657Z",
       "factsAsOf": "2026-10-12T17:31:25.659Z",
-      "doNotSyndicate": "Social copy removed 2026-12-04: it counted shows the owner did not attend. Write new copy from the corrected note before this can syndicate."
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "most-witnessed-album-garbage-garbage",
@@ -610,7 +610,7 @@
       "score": 34,
       "detector": "full-circle",
       "publishedAt": "2026-08-10T09:25:37.420Z",
-      "doNotSyndicate": "Social copy removed 2026-12-04: it counted shows the owner did not attend. Write new copy from the corrected note before this can syndicate."
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "venue-loyalty-pacific-amphitheatre",
@@ -708,7 +708,7 @@
       "detector": "venue-loyalty",
       "publishedAt": "2026-07-20T10:55:39.484Z",
       "factsAsOf": "2026-09-07T02:16:36.400Z",
-      "doNotSyndicate": "Social copy removed 2026-12-04: it counted shows the owner did not attend. Write new copy from the corrected note before this can syndicate."
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "venue-loyalty-house-of-blues-anaheim",
@@ -785,7 +785,7 @@
       "score": 36,
       "detector": "venue-loyalty",
       "publishedAt": "2026-07-06T12:07:53.758Z",
-      "doNotSyndicate": "Social copy removed 2026-12-04: it counted shows the owner did not attend. Write new copy from the corrected note before this can syndicate."
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "drought-comeback-echo-and-the-bunnymen",
@@ -1021,7 +1021,7 @@
       "score": 41,
       "detector": "venue-ghost",
       "publishedAt": "2026-03-03T05:36:00.000Z",
-      "doNotSyndicate": "Social copy removed 2026-12-04: it counted shows the owner did not attend. Write new copy from the corrected note before this can syndicate."
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "venue-ghost-irvine-meadows",
@@ -1110,7 +1110,7 @@
       "score": 39,
       "detector": "venue-ghost",
       "publishedAt": "2026-02-24T20:00:00.000Z",
-      "doNotSyndicate": "Social copy removed 2026-12-04: it counted shows the owner did not attend. Write new copy from the corrected note before this can syndicate."
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "drought-comeback-the-smithereens",
@@ -1267,7 +1267,7 @@
       "score": 39,
       "detector": "artist-longevity",
       "publishedAt": "2026-01-28T02:24:00.000Z",
-      "doNotSyndicate": "Social copy removed 2026-12-04: it counted shows the owner did not attend. Write new copy from the corrected note before this can syndicate."
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "longevity-social-distortion",
@@ -1539,7 +1539,7 @@
       "detector": "geographic-chapter",
       "publishedAt": "2026-01-15T07:12:00.000Z",
       "factsAsOf": "2026-09-10T22:35:10.565Z",
-      "doNotSyndicate": "Social copy removed 2026-12-04: it counted shows the owner did not attend. Write new copy from the corrected note before this can syndicate."
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     }
   ],
   "metadata": {
