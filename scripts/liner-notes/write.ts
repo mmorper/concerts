@@ -339,7 +339,7 @@ async function askJson<T>(client: Client, params: Record<string, unknown>, label
 export interface NoteDraft extends Draft {
   id: string;
   shows: string[];
-  status: "draft";
+  status: "draft" | "published";
   /** True when the gates and the judge were both satisfied. */
   passed: boolean;
   writtenOn: string;
@@ -457,6 +457,12 @@ async function main() {
     ? proposals.filter(p => p.id === id && p.status !== "declined")
     : proposals.filter(p => p.status === "accepted" && !existsSync(draftPath(p)));
   if (id && chosen.length === 0) throw new Error(`No proposal "${id}" in ${PROPOSALS_PATH}, or the owner declined it`);
+  // A published note's draft file holds the text he approved. Writing over it
+  // would lose that; a new version starts from a new proposal.
+  for (const p of chosen) {
+    const kept = readJson<{ status?: string } | null>(draftPath(p), null);
+    if (kept?.status === "published") throw new Error(`"${p.id}" is published; its approved draft is not written over`);
+  }
   if (chosen.length === 0) {
     console.log("No accepted proposal is waiting for a draft.");
     return;

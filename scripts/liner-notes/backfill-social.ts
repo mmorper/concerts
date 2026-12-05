@@ -194,6 +194,12 @@ export function selectForBackfill(
   for (const post of ordered) {
     if (options.slug && post.slug !== options.slug) continue;
     if (post.social && !options.force) continue;
+    // A held post never goes out, so copy written for it is wasted, and for a
+    // story it would be written by the wrong writer.
+    if (post.doNotSyndicate) {
+      skipped.push({ slug: post.slug, reason: `held: ${post.doNotSyndicate}` });
+      continue;
+    }
     if (candidates.length >= limit) break;
 
     const context = contextFor(post, sources);

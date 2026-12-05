@@ -363,7 +363,7 @@ npm run publish:note -- --id <proposal id>
 4. **The picture** is his own photograph from the newest of those nights that has one (the frame he marked, then the ranked order), with his byline. With no photograph of his it is the venue, then the placeholder. A press shot or album cover is never used.
 5. **Links** are made for each act and venue the text names, in the order it names them, plus the setlist of the newest night that has songs on record.
 6. The share card is drawn, the RSS feed is rewritten, the draft is marked `published` and its proposal `written`.
-7. **It stays off social channels.** The post has no social copy and carries a `doNotSyndicate` hold, so the syndication stage refuses it and the social backfill cannot make it eligible. Sending a story out is a later decision and needs its copy written from the note.
+7. **It stays off social channels.** The post has no social copy and carries a `doNotSyndicate` hold, so the syndication stage refuses it and the social backfill skips it. The image refresh leaves a story's picture alone, and `write:note` will not write over a published note's draft. Sending a story out is a later decision and needs its copy written from the note.
 
 Publishing the same id again replaces the post where it stands and keeps its address, its date and whatever was decided about the hold.
 

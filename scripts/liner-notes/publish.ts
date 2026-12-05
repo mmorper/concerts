@@ -21,12 +21,12 @@ import { join } from "path";
 import type { DeepLink, LinerNotesData, LinerNotesPost, PostImage } from "../../src/types/liner-notes.ts";
 import { artistDeepLink, setlistDeepLink, venueDeepLink } from "../../src/utils/deepLinks.ts";
 import { notAttended } from "./gates";
-import { PLACEHOLDER_IMAGE_URL, getVenueImageUrl, showByline, type ImageSources, type MediaIndexAsset } from "./image-refs.ts";
+import { PLACEHOLDER_IMAGE_URL, STORY_DETECTOR, getVenueImageUrl, showByline, type ImageSources, type MediaIndexAsset } from "./image-refs.ts";
 import { todayIn, type LeadConcert } from "./leads";
 import { PROPOSALS_PATH, type ProposalFile } from "./propose";
 import { DRAFTS_DIR, type NoteDraft } from "./write";
 
-export const STORY_DETECTOR = "story";
+export { STORY_DETECTOR };
 export const MAX_DEEP_LINKS = 6;
 
 export interface PublishConcert extends LeadConcert {
@@ -124,7 +124,7 @@ export type ApprovedDraft = NoteDraft & { approvedOn?: string };
 /**
  * Why a story does not go out to social channels. Its social copy would have
  * to be written from the note, and nothing writes that yet; until something
- * does, the hold keeps the older backfill from writing it another way.
+ * does, the hold stops syndication and the social backfill skips a held post.
  */
 export const STORY_HOLD = "a story the owner approved for the site; its social copy has not been written";
 
@@ -226,7 +226,7 @@ async function main() {
   }
 
   const next = withPost(feed, post);
-  writeFileSync(feedPath, JSON.stringify(next, null, 2));
+  writeFileSync(feedPath, JSON.stringify(next, null, 2) + "\n");
   writeFileSync(draftPath, JSON.stringify({ ...draft, status: "published" }, null, 2) + "\n");
 
   const proposalsPath = join(root, PROPOSALS_PATH);
