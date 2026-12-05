@@ -48,7 +48,8 @@ describe('every published post can produce a card', () => {
   })
 
   it('has an authored hook, without which no card can be drawn', () => {
-    expect(posts.filter((p) => !p.social?.hook?.trim()).map((p) => p.slug)).toEqual([])
+    // A post held back from syndication draws no card, so it may be waiting for its copy.
+    expect(posts.filter((p) => !p.doNotSyndicate && !p.social?.hook?.trim()).map((p) => p.slug)).toEqual([])
   })
 })
 

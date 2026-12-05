@@ -13,7 +13,7 @@
  */
 
 import { describe, it, expect } from "vitest";
-import { projectEras } from "./tools.js";
+import { projectEras, queryConcertsJson } from "./tools.js";
 import { QUERY_DAILY_CALL_CAP, QUERY_DAILY_TOKEN_CAP } from "./types.js";
 import concertsData from "../../../public/data/concerts.json";
 import eras from "../../../public/data/album-eras.json";
@@ -22,9 +22,9 @@ import eras from "../../../public/data/album-eras.json";
 const CHARS_PER_TOKEN = 3.6;
 const tokens = (s: string) => s.length / CHARS_PER_TOKEN;
 
-// Mirrors runQuery: the model gets `JSON.stringify(data.concerts)` — minified, and the
-// array only. Measuring the pretty-printed file on disk overstates it by ~40%.
-const concertsTokens = tokens(JSON.stringify(concertsData.concerts));
+// The same string runQuery sends: minified, the array only, without `attendedBy`.
+// Measuring the pretty-printed file on disk overstates it by ~40%.
+const concertsTokens = tokens(queryConcertsJson(concertsData.concerts));
 const projectionTokens = tokens(JSON.stringify(projectEras(eras as never)));
 
 // max_tokens on the Messages call; usage counts input + output against the same ceiling.

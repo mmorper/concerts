@@ -1809,6 +1809,19 @@ export type EraProjection = Record<
   ]
 >;
 
+/**
+ * The concert list as `query` sends it to the model.
+ *
+ * `attendedBy` (who went, from the sheet) is left out. The query prompt does not
+ * describe the field, so the model could not use it, and its ~1,000 tokens per
+ * call were enough to push a day of calls over QUERY_DAILY_TOKEN_CAP
+ * (query-budget.test.ts). Sending it is a spend decision for whoever teaches
+ * this tool about attendance.
+ */
+export function queryConcertsJson(concerts: readonly object[]): string {
+  return JSON.stringify(concerts, (key, value) => (key === "attendedBy" ? undefined : value));
+}
+
 export function projectEras(eras: AlbumEras | null): EraProjection | null {
   if (!eras) return null;
   const out: EraProjection = {};
@@ -2176,7 +2189,7 @@ export function registerTools(server: McpServer, env: Env): void {
       const result = await runQuery(
         env,
         String(args.question ?? ""),
-        JSON.stringify(data.concerts),
+        queryConcertsJson(data.concerts),
         projectEras(eras),
       );
       if (!result) {

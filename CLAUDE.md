@@ -60,6 +60,7 @@ npm run build-data   # Refresh data pipeline
 | `/validate` | Run all validation checks |
 | `/data-refresh` | Orchestrate data pipeline |
 | `/media-add` | Add a show's photos and videos from chat |
+| `/interview` | Ask the owner about shows and story ideas; record his answers |
 | `/seo` | SEO analysis & optimization report |
 | `/preview` | Start dev server with context |
 | `/hotfix` | Emergency patch workflow |

@@ -8,7 +8,7 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "Depeche Mode: 38 Years of Shows",
-      "prose": "I saw Depeche Mode first at Irvine Meadows in 1985, and the last time was at the Kia Forum in Inglewood, almost 38 years later in March 2023. Five shows, five different venues, and \"Everything Counts\" was played at every one.",
+      "prose": "I saw Depeche Mode first at Irvine Meadows in 1985, and the fourth time was at the Kia Forum in Inglewood, almost 38 years later in March 2023. Four shows, four different venues, and \"Everything Counts\" was played at every one.",
       "image": {
         "url": "/images/shows/2023-03-28-depeche-mode-01.jpg",
         "alt": "Depeche Mode",
@@ -38,14 +38,12 @@
       "venues": [
         "irvine-meadows",
         "the-rose-bowl",
-        "dodger-stadium",
         "staples-center",
         "kia-forum"
       ],
       "years": [
         1985,
         1988,
-        1990,
         2005,
         2023
       ],
@@ -81,18 +79,7 @@
       "detector": "artist-longevity",
       "publishedAt": "2026-11-23T19:58:10.235Z",
       "factsAsOf": "2026-11-23T19:58:10.236Z",
-      "social": {
-        "hook": "Five shows, five venues, one song that showed up every single time.",
-        "caption": "I heard Depeche Mode play 'Everything Counts' at every show I caught them at, across nearly thirty-eight years. The last was Kia Forum in March 2023.",
-        "beats": [
-          "I saw Depeche Mode for the first time in 1985, not knowing what would follow.",
-          "Four more shows came after, each one in a different venue.",
-          "'Everything Counts' closed the gap every time — the one constant across all five nights.",
-          "By March 2023, at Kia Forum, thirty-seven years and eleven months had passed since that first show.",
-          "Same band, same closing song, nearly four decades apart."
-        ],
-        "authoredAt": "2026-11-23T19:58:10.238Z"
-      }
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "opener-to-headliner-crowded-house",
@@ -191,7 +178,7 @@
       "category": "cultural",
       "temporality": "evergreen",
       "headline": "Gwen Stefani Walked On for The Brian Setzer Orchestra",
-      "prose": "On August 8, 1998 at the Greek Theatre, Gwen Stefani walked on with The Brian Setzer Orchestra for \"You're the Boss.\" I'd only seen her once before, with No Doubt, ten years earlier at Disneyland in 1988.",
+      "prose": "On August 8, 1998 at the Greek Theatre, Gwen Stefani walked on with The Brian Setzer Orchestra for \"You're the Boss.\"",
       "image": {
         "url": "/images/shows/2017-11-25-the-brian-setzer-orchestra-01.jpg",
         "alt": "The Brian Setzer Orchestra",
@@ -221,12 +208,10 @@
         "gwen-stefani"
       ],
       "venues": [
-        "greek-theatre",
-        "disneyland"
+        "greek-theatre"
       ],
       "years": [
-        1998,
-        1988
+        1998
       ],
       "tags": [
         "#guest-bridge",
@@ -250,11 +235,6 @@
           "type": "venue"
         },
         {
-          "label": "Disneyland",
-          "url": "/?scene=venues&venue=disneyland",
-          "type": "venue"
-        },
-        {
           "label": "August 8, 1998",
           "url": "/?scene=artists&artist=the-brian-setzer-orchestra&show=1998-08-08",
           "type": "setlist"
@@ -272,18 +252,7 @@
       "detector": "guest-bridge",
       "publishedAt": "2026-10-12T17:31:25.657Z",
       "factsAsOf": "2026-10-12T17:31:25.659Z",
-      "social": {
-        "hook": "The only two times I ever saw Gwen Stefani, she wasn't the one I bought a ticket for.",
-        "caption": "First was No Doubt at Disneyland in 1988. Ten years later she walked on with The Brian Setzer Orchestra for one song, 'You're the Boss.'",
-        "beats": [
-          "Swing revival and ska-punk didn't usually share a bill, let alone a stage.",
-          "I'd seen Gwen Stefani exactly once before this night, with No Doubt in 1988.",
-          "That was Disneyland, a full decade earlier, nothing like a swing orchestra.",
-          "Then she walked out with The Brian Setzer Orchestra for 'You're the Boss.'",
-          "One show, ten years apart, one duet — that's the entire file, and it's enough."
-        ],
-        "authoredAt": "2026-10-12T17:31:25.663Z"
-      }
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "most-witnessed-album-garbage-garbage",
@@ -566,8 +535,8 @@
       "slug": "notorious-nile-rodgers-and-duran-duran-39-years-apart",
       "category": "cultural",
       "temporality": "evergreen",
-      "headline": "\"Notorious\": Nile Rodgers and Duran Duran, 39 Years Apart",
-      "prose": "Duran Duran wrote \"Notorious\" and Nile Rodgers produced it. I heard Duran Duran play it at Irvine Meadows in July 1987, and 39 years later I heard Rodgers play it at the Pacific Amphitheatre.",
+      "headline": "\"Notorious\": Duran Duran, Then Nile Rodgers",
+      "prose": "Duran Duran wrote \"Notorious\" and Nile Rodgers produced it. I heard Duran Duran play it in 2003 and again at the Nokia Center in Los Angeles in 2008. In July 2026 I heard Rodgers play it at the Pacific Amphitheatre.",
       "image": {
         "url": "/images/shows/2026-07-31-nile-rodgers-06.jpg",
         "alt": "Nile Rodgers",
@@ -598,10 +567,12 @@
       ],
       "venues": [
         "pacific-amphitheatre",
-        "irvine-meadows"
+        "nokia-center",
+        "hyundai-pavilion"
       ],
       "years": [
-        1987,
+        2003,
+        2008,
         2026
       ],
       "tags": [
@@ -625,46 +596,29 @@
           "type": "venue"
         },
         {
-          "label": "Irvine Meadows",
-          "url": "/?scene=venues&venue=irvine-meadows",
-          "type": "venue"
-        },
-        {
           "label": "July 31, 2026",
           "url": "/?scene=artists&artist=nile-rodgers&show=2026-07-31",
           "type": "setlist"
         },
         {
-          "label": "1987",
-          "url": "/?scene=timeline&year=1987",
+          "label": "2003",
+          "url": "/?scene=timeline&year=2003",
           "type": "timeline"
         }
       ],
-      "relatedSlugs": [
-        "irvine-meadows-16-shows-before-it-was-demolished"
-      ],
+      "relatedSlugs": [],
       "score": 34,
       "detector": "full-circle",
       "publishedAt": "2026-08-10T09:25:37.420Z",
-      "social": {
-        "hook": "Duran Duran wrote it. Nile Rodgers produced it. Thirty-nine years later, I watched him take it back.",
-        "caption": "Duran Duran played 'Notorious' at Irvine Meadows in July 1987. Nile Rodgers produced that record, and when he performed it in 2026, the claim felt completely legitimate.",
-        "beats": [
-          "July 1987: Duran Duran at Irvine Meadows, with the Notorious album 233 days old and the title song in the set.",
-          "Thirty-nine years on, Nile Rodgers played 'Notorious' at Pacific Amphitheatre, mid-set, like it was his own.",
-          "Same song, same Southern California summer heat, different stage — and the authority was identical both times.",
-          "Setlists put that song in four of my shows, 1987 to 2026. These two are the bookends."
-        ],
-        "authoredAt": "2026-09-01T00:36:13.944Z"
-      }
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "venue-loyalty-pacific-amphitheatre",
       "slug": "pacific-amphitheatre-16-shows-over-5-decades-2",
       "category": "personal",
       "temporality": "evergreen",
-      "headline": "Pacific Amphitheatre: 17 Shows Over 5 Decades",
-      "prose": "I've been to Pacific Amphitheatre seventeen times: the first was Tears For Fears on July 10, 1985, and the seventeenth was Nile Rodgers on July 31, 2026. In between came Run-DMC, UB40, the Art of Noise and the Beach Boys, fifteen artists in all.",
+      "headline": "Pacific Amphitheatre: 15 Shows Over 5 Decades",
+      "prose": "I've been to Pacific Amphitheatre fifteen times: the first was Tears For Fears on July 10, 1985, and the fifteenth was Nile Rodgers on July 31, 2026. In between came Run-DMC, Sting, the Art of Noise and the Beach Boys, thirteen artists in all.",
       "image": {
         "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLc5VrrwsIPzvYcHN6RrJpAv-OarPG5rDDODEwx30ArYqLdm2f7Gl6s_N9j1-hcLYNHZicMLkFu61n_WUf77Dz-ndOcKJOYt4cD4bkevtb01LI1LAXi3LHf2pqxHlu-fFSUNvEd7hg=s4800-h1200",
         "alt": "Pacific Amphitheatre",
@@ -685,8 +639,6 @@
         "beach-boys",
         "the-art-of-noise",
         "run-dmc",
-        "ub40",
-        "maxi-priest",
         "sting",
         "garbage",
         "stray-cats",
@@ -705,8 +657,6 @@
         1986,
         1986,
         1987,
-        1988,
-        1991,
         1991,
         2005,
         2008,
@@ -757,27 +707,16 @@
       "score": 39,
       "detector": "venue-loyalty",
       "publishedAt": "2026-07-20T10:55:39.484Z",
-      "social": {
-        "hook": "Pacific Amphitheatre is the reason Tears For Fears and Nile Rodgers are the same story to me.",
-        "caption": "I saw Tears For Fears there in 1985 and Nile Rodgers in 2026, forty-one years apart on the same Costa Mesa stage. Thirteen other headliners played Pacific Amphitheatre in between.",
-        "beats": [
-          "Costa Mesa, July 10, 1985: Tears For Fears, Songs from the Big Chair still new.",
-          "Beach Boys, Art of Noise, Run-D.M.C., UB40 — with Tears For Fears, the eighties gave me five.",
-          "Sting, Garbage, Culture Club, X: no two of these acts belong on the same bill anywhere else.",
-          "Nile Rodgers took the same stage on July 31, 2026, forty-one years after the first.",
-          "Seventeen shows, five decades, one sky over Costa Mesa the whole time."
-        ],
-        "authoredAt": "2026-09-07T02:16:36.401Z"
-      },
-      "factsAsOf": "2026-09-07T02:16:36.400Z"
+      "factsAsOf": "2026-09-07T02:16:36.400Z",
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "venue-loyalty-house-of-blues-anaheim",
       "slug": "house-of-blues-anaheim-6-shows-over-3-decades-2",
       "category": "personal",
       "temporality": "evergreen",
-      "headline": "House of Blues Anaheim: 6 Shows Over 3 Decades",
-      "prose": "My first show at House of Blues Anaheim was Joe Jackson in August 2003. I saw six shows there under that name across three decades; the sixth was Social Distortion in December 2022, with Streetlight Manifesto, Future Islands, and Royal Blood in between.",
+      "headline": "House of Blues Anaheim: 5 Shows Over 3 Decades",
+      "prose": "My first show at House of Blues Anaheim was Joe Jackson in August 2003. I saw five shows there under that name across three decades; the fifth was Social Distortion in December 2022, with Streetlight Manifesto, Future Islands, and Royal Blood in between.",
       "image": {
         "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLduAG0vllXBdHMUvxONAtLbPRpnL0qeL-LalxDVAtl3hHJTbvSElVys3MrZWHbMalxsHISojE8ab2Fz-OVYGoI6by2P_nJU5vcIX_7IMm1dTSgTk8ZkoRSs-No8GE1IWDO7dgDIcw=s4800-h1200",
         "alt": "House of Blues Anaheim",
@@ -807,7 +746,6 @@
         2003,
         2019,
         2021,
-        2022,
         2022,
         2022
       ],
@@ -847,18 +785,7 @@
       "score": 36,
       "detector": "venue-loyalty",
       "publishedAt": "2026-07-06T12:07:53.758Z",
-      "social": {
-        "hook": "Joe Jackson walked me into House of Blues Anaheim. Social Distortion walked me out, nineteen years later.",
-        "caption": "Six shows, five artists with almost nothing in common — House of Blues Anaheim kept making sense anyway. Joe Jackson in 2003 was the start; Social Distortion in 2022 was the end.",
-        "beats": [
-          "August 2003: Joe Jackson at House of Blues Anaheim — my first night in that room.",
-          "Streetlight Manifesto, Future Islands, Royal Blood followed. No common thread except the address.",
-          "Five artists who share almost nothing sonically. That says something about the room.",
-          "Social Distortion closed it out in December 2022. Nineteen years I never once mapped out.",
-          "Six shows. Three decades. House of Blues Anaheim as a quiet constant I never named until now."
-        ],
-        "authoredAt": "2026-08-31T20:55:46.629Z"
-      }
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "drought-comeback-echo-and-the-bunnymen",
@@ -1033,8 +960,8 @@
       "slug": "universal-amphitheater-5-shows-before-it-was-demolished",
       "category": "deep-cut",
       "temporality": "evergreen",
-      "headline": "Universal Amphitheater: 5 Shows Before It Was Demolished",
-      "prose": "I saw five shows at the Universal Amphitheater across 16 years. Howard Jones opened my history there in July 1989, Siouxsie and the Banshees, Tears For Fears and The Brian Setzer Orchestra came in between, and Tears For Fears closed it in November 2005. The building has since been demolished, so that November night is the last one I'll ever have there.",
+      "headline": "Universal Amphitheater: 4 Shows Before It Was Demolished",
+      "prose": "I saw four shows at the Universal Amphitheater across 14 years. Siouxsie and the Banshees opened my history there in December 1991, Tears For Fears and The Brian Setzer Orchestra came in between, and Tears For Fears closed it in November 2005. The building has since been demolished, so that November night is the last one I'll ever have there.",
       "image": {
         "url": "/images/venues/universalamphitheater-1.jpg",
         "alt": "Universal Amphitheater",
@@ -1051,7 +978,6 @@
         "source": "itunes"
       },
       "artists": [
-        "howard-jones",
         "siouxsie-and-the-banshees",
         "tears-for-fears",
         "the-brian-setzer-orchestra"
@@ -1060,7 +986,6 @@
         "universal-amphitheater"
       ],
       "years": [
-        1989,
         1991,
         1993,
         2002,
@@ -1071,11 +996,6 @@
         "#demolished"
       ],
       "deepLinks": [
-        {
-          "label": "Howard Jones",
-          "url": "/?scene=artists&artist=howard-jones",
-          "type": "artist"
-        },
         {
           "label": "Siouxsie and the Banshees",
           "url": "/?scene=artists&artist=siouxsie-and-the-banshees",
@@ -1092,35 +1012,24 @@
           "type": "venue"
         },
         {
-          "label": "1989",
-          "url": "/?scene=timeline&year=1989",
+          "label": "1991",
+          "url": "/?scene=timeline&year=1991",
           "type": "timeline"
         }
       ],
-      "relatedSlugs": [
-        "howard-jones-39-years-of-shows"
-      ],
+      "relatedSlugs": [],
       "score": 41,
       "detector": "venue-ghost",
       "publishedAt": "2026-03-03T05:36:00.000Z",
-      "social": {
-        "hook": "Universal Amphitheater was demolished after my last show there.",
-        "caption": "Five shows at Universal Amphitheater, 1989 to 2005. Tears For Fears played the last of them.",
-        "beats": [
-          "Howard Jones in July 1989 was my first night at Universal Amphitheater.",
-          "Four headliners across 16 years — Howard Jones, Siouxsie and the Banshees, The Brian Setzer Orchestra, Tears For Fears.",
-          "My last show there was Tears For Fears in November 2005. I left without a second thought."
-        ],
-        "authoredAt": "2026-08-31T20:50:41.129Z"
-      }
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "venue-ghost-irvine-meadows",
       "slug": "irvine-meadows-16-shows-before-it-was-demolished",
       "category": "deep-cut",
       "temporality": "evergreen",
-      "headline": "Irvine Meadows: 16 Shows Before It Was Demolished",
-      "prose": "I saw 16 shows at Irvine Meadows between 1984 and 2003, from Adam Ant in April 1984 to Peter Gabriel in June 2003, before the venue was demolished in 2016. Thirteen different headliners, heavy on new wave and post-punk: Thompson Twins, Billy Idol, Echo and the Bunnymen, Depeche Mode. It's housing now.",
+      "headline": "Irvine Meadows: 13 Shows Before It Was Demolished",
+      "prose": "I saw 13 shows at Irvine Meadows between 1984 and 2003, from Adam Ant in April 1984 to Peter Gabriel in June 2003, before the venue was demolished in 2016. Ten different headliners, heavy on new wave and post-punk: Thompson Twins, Billy Idol, Echo and the Bunnymen, Depeche Mode. It's housing now.",
       "image": {
         "url": "/images/venues/irvinemeadows-1.jpg",
         "alt": "Irvine Meadows",
@@ -1144,9 +1053,6 @@
         "depeche-mode",
         "howard-jones",
         "new-order",
-        "duran-duran",
-        "george-michael",
-        "oingo-boingo",
         "erasure",
         "jimmy-buffett",
         "peter-gabriel"
@@ -1163,9 +1069,6 @@
         1985,
         1985,
         1985,
-        1987,
-        1988,
-        1988,
         1990,
         1991,
         1995,
@@ -1207,18 +1110,7 @@
       "score": 39,
       "detector": "venue-ghost",
       "publishedAt": "2026-02-24T20:00:00.000Z",
-      "social": {
-        "hook": "Irvine Meadows is tract housing now. I saw 16 shows before they poured the concrete.",
-        "caption": "Irvine Meadows is gone, and I saw 16 shows there from 1984 to 2003 — synth-pop, new wave, and three nights of Jimmy Buffett. It closed in 2016, thirteen years after my last show there.",
-        "beats": [
-          "Adam Ant opened my run at Irvine Meadows in April 1984. Synthesizers and feedback all the way down.",
-          "Thompson Twins, Billy Idol, Echo & The Bunnymen, Depeche Mode — the setlist reads like a post-punk syllabus.",
-          "New Order, Duran Duran, Erasure — then three Jimmy Buffett nights. Thirteen headliners in all.",
-          "Peter Gabriel in June 2003 was my last night there.",
-          "Demolished in 2016. Housing now. Sixteen nights across nineteen years under the same Orange County sky."
-        ],
-        "authoredAt": "2026-08-31T21:00:47.246Z"
-      }
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "drought-comeback-the-smithereens",
@@ -1307,7 +1199,7 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "Howard Jones: 39 Years of Shows",
-      "prose": "I first caught Howard Jones at Irvine Meadows in 1985, in his \"Dream Into Action\" era. I saw him six times across 39 years; the sixth was at the YouTube Theatre in Inglewood in August 2024.",
+      "prose": "I first caught Howard Jones at Irvine Meadows in 1985, in his \"Dream Into Action\" era. I saw him five times across 39 years; the fifth was at the YouTube Theatre in Inglewood in August 2024.",
       "image": {
         "url": "/images/shows/2012-07-05-howard-jones-01.jpg",
         "alt": "Howard Jones",
@@ -1336,7 +1228,6 @@
       ],
       "venues": [
         "irvine-meadows",
-        "universal-amphitheater",
         "the-coach-house",
         "howard-theater",
         "the-hamilton-live",
@@ -1344,7 +1235,6 @@
       ],
       "years": [
         1985,
-        1989,
         2006,
         2012,
         2016,
@@ -1366,11 +1256,6 @@
           "type": "venue"
         },
         {
-          "label": "Universal Amphitheater",
-          "url": "/?scene=venues&venue=universal-amphitheater",
-          "type": "venue"
-        },
-        {
           "label": "1985",
           "url": "/?scene=timeline&year=1985",
           "type": "timeline"
@@ -1382,17 +1267,7 @@
       "score": 39,
       "detector": "artist-longevity",
       "publishedAt": "2026-01-28T02:24:00.000Z",
-      "social": {
-        "hook": "Six shows, and the synthesizers still hit the same way they did in 1985.",
-        "caption": "Howard Jones at Irvine Meadows in 1985, deep in the Dream Into Action era. Six shows and 39 years later, I was still buying tickets.",
-        "beats": [
-          "Irvine Meadows, June 1985. Dream Into Action was his newest record, and those synth hooks felt like the future.",
-          "Universal Amphitheater in 1989, The Coach House in 2006, then two nights in D.C.",
-          "Six shows across 39 years — Orange County to Inglewood, outdoor amphitheater to YouTube Theatre.",
-          "August 2024, and the keyboard melodies still landed exactly the same way."
-        ],
-        "authoredAt": "2026-08-31T20:47:27.252Z"
-      }
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "longevity-social-distortion",
@@ -1496,13 +1371,13 @@
       "slug": "my-west-coast-chapter-26-concerts-over-11-years",
       "category": "personal",
       "temporality": "evergreen",
-      "headline": "50 Shows in a Row in the D.C. Area, 2009–2018",
-      "prose": "For my first 25 years of shows, California was nearly the whole map: 71 of the first 76, starting with Adam Ant at Irvine Meadows in 1984. Then, from Rob Thomas at EagleBank Arena in November 2009 to Beck at The Anthem in April 2018, I saw 50 shows in a row in D.C., Maryland and Virginia, 11 of them at the 9:30 Club. Between Brian Setzer at Doheny in May 2009 and The Human League at Huntington State Beach in May 2018, I didn't see a single show in California. After that, 50 of the next 55 shows were back in California. Echo and the Bunnymen were one of the bands I saw on both coasts, Irvine Meadows in 1984 and The Black Cat in 2010 — the same band, a whole country apart.",
+      "headline": "48 Shows in a Row in the D.C. Area, 2010–2017",
+      "prose": "For my first 25 years of shows, California was nearly the whole map: 55 of the first 59, starting with Adam Ant at Irvine Meadows in 1984. Then, from The English Beat at the 9:30 Club in February 2010 to Gary Numan at the same club in December 2017, I saw 48 shows in a row in D.C., Maryland and Virginia, 11 of them at the 9:30 Club. Between Brian Setzer at Doheny in May 2009 and The Human League at Huntington State Beach in May 2018, I didn't see a single show in California. After that, 50 of the next 56 shows were back in California. Echo and the Bunnymen were one of the bands I saw on both coasts, Irvine Meadows in 1984 and The Black Cat in 2010 — the same band, a whole country apart.",
       "image": {
-        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLc8EtcejxqQhZghPG3gOsuFfhznAYyzon248zeyUsC_LG5P6pGU_-F18f9VnPBn5UbNWod7SCD13eEeZLWhZz1v8LDM_G3CKDGhwJBAPHiizS9Hqn_vQ8iiFkcVGxYxJpGvEq6M=s4800-h1200",
-        "alt": "EagleBank Arena",
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLc-AW2eY262n_yTNT-FZBtNv0L2kTizQrHQBtFURKIBbaVdx26WhX4mRU8fbNEuif6UGK2yEGtreAedvsYznZZRu0iQO7a-yJ_ub4w661FqdjOBirOiCJfmJNpy4lWaV_A2BRzNvEPiUYJT=s4800-h1200",
+        "alt": "9:30 Club",
         "source": "venue",
-        "ref": "eaglebank-arena"
+        "ref": "9-30-club"
       },
       "audio": {
         "trackName": "3 am",
@@ -1514,7 +1389,6 @@
         "source": "itunes"
       },
       "artists": [
-        "rob-thomas",
         "the-english-beat",
         "echo-and-the-bunnymen",
         "social-distortion",
@@ -1549,8 +1423,7 @@
         "alison-moyet",
         "bat-fangs",
         "colin-hay",
-        "the-brian-setzer-orchestra",
-        "beck"
+        "the-brian-setzer-orchestra"
       ],
       "venues": [
         "eaglebank-arena",
@@ -1579,7 +1452,6 @@
         "warner-theatre"
       ],
       "years": [
-        2009,
         2010,
         2010,
         2010,
@@ -1627,19 +1499,13 @@
         2017,
         2017,
         2017,
-        2017,
-        2018
+        2017
       ],
       "tags": [
         "#geographic",
         "#two-coasts"
       ],
       "deepLinks": [
-        {
-          "label": "Rob Thomas",
-          "url": "/?scene=artists&artist=rob-thomas",
-          "type": "artist"
-        },
         {
           "label": "The Beat",
           "url": "/?scene=artists&artist=the-english-beat",
@@ -1661,8 +1527,8 @@
           "type": "venue"
         },
         {
-          "label": "2009",
-          "url": "/?scene=timeline&year=2009",
+          "label": "2010",
+          "url": "/?scene=timeline&year=2010",
           "type": "timeline"
         }
       ],
@@ -1673,18 +1539,7 @@
       "detector": "geographic-chapter",
       "publishedAt": "2026-01-15T07:12:00.000Z",
       "factsAsOf": "2026-09-10T22:35:10.565Z",
-      "social": {
-        "hook": "No California shows for almost nine years, and 50 in a row on the other coast instead.",
-        "caption": "Brian Setzer in Dana Point in May 2009, then The Human League in Huntington Beach in May 2018. Every show I saw in between was in D.C., Maryland or Virginia.",
-        "beats": [
-          "April 1984: Adam Ant at Irvine Meadows. 71 of my first 76 shows were in California.",
-          "November 2009: Rob Thomas in Fairfax, Virginia, the first of 50 straight shows in D.C., Maryland or Virginia.",
-          "11 of those nights were at the 9:30 Club, and 8 at The Fillmore in Silver Spring.",
-          "May 2018: The Human League at Huntington State Beach, and California again for 50 of the next 55 shows.",
-          "Echo and the Bunnymen on both coasts: 1984 at Irvine Meadows, 2010 at The Black Cat in D.C."
-        ],
-        "authoredAt": "2026-09-10T22:35:10.564Z"
-      }
+      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     }
   ],
   "metadata": {

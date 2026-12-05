@@ -89,8 +89,8 @@ when you may need to pull something off it.
 ### How the switch behaves
 
 `data/syndication-pause.json`, committed. Two independent layers honour it: the
-workflow gates its own step, and `run.ts` checks before anything reaches an
-adapter.
+workflow gates its own step (for every mode except `retract`, which only
+deletes), and `run.ts` checks before anything reaches an adapter.
 
 The defaults are deliberately asymmetric — **ambiguity means stop**:
 
@@ -114,6 +114,8 @@ why it stopped.
 
 **Still works while paused:** retraction (a kill switch that disabled the undo
 would be the wrong shape), ledger seeding (writes no posts), and dry runs.
+From the GitHub workflow only retraction runs while paused; seeding and dry
+runs work from the command line.
 
 ---
 

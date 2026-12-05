@@ -25,6 +25,17 @@ export interface OwnerFact {
   id: string;
   fact: string;
   note?: string;
+  /**
+   * YYYY-MM-DD of the show this is a memory of. Set by `/interview`. A fact with
+   * a show belongs to notes about that show only; one without is true of the
+   * owner in general.
+   */
+  show?: string;
+}
+
+/** What the owner has said he remembers of these shows, in his own first person. */
+export function memoriesOf(facts: OwnerFactsMap, shows: string[]): OwnerFact[] {
+  return facts.facts.filter((f) => f.show !== undefined && shows.includes(f.show));
 }
 
 export interface OwnerFactsMap {
@@ -292,7 +303,8 @@ const NOT_IN_THE_DATA = [
 ];
 
 function ownerFactsSection(sources: FactSheetSources): string[] {
-  const facts = sources.ownerFacts?.facts ?? [];
+  // Memories of one show are not general facts; they reach a note through `memoriesOf`.
+  const facts = (sources.ownerFacts?.facts ?? []).filter((f) => f.show === undefined);
   if (!facts.length) return [];
   return [
     "OWNER-CONFIRMED PERSONAL FACTS (true, and safe to state as fact):",

@@ -313,6 +313,29 @@ Output: `public/data/on-this-day.json` and `public/og/on-this-day/{slug}.png`.
 
 ---
 
+## Story Proposals
+
+Story ideas for the owner to accept or decline. This step writes no note and publishes nothing.
+
+```bash
+npm run propose:stories            # needs ANTHROPIC_API_KEY
+npm run propose:stories -- --leads # print the leads only; no model call
+```
+
+1. **Leads** (`scripts/liner-notes/leads.ts`) are counts and coincidences across the whole archive: the same date in different years, acts on many bills, one act playing another's songs, large bills, long gaps, the busiest year, a near-empty month, an act seen again after 25 years, guests the setlist records, and what each show of the last 120 days added (setlist, photos, first visit to a venue). Leads are built only from past shows the owner attended (`attendedBy` of `me` or `both`). With no attendance in `concerts.json` there are no leads.
+2. **Proposals** (`scripts/liner-notes/propose.ts`): a model reads the leads, the headlines already on the site and the ideas already proposed, and returns the few that are stories. Each has a working title, a finding of two or three sentences, the dates it rests on, any overlap with an existing note, at most two questions for the owner, and a list of outside facts to verify before writing. Writer model `claude-fable-5-2`; one retry on `claude-opus-5-5` if the request is declined.
+3. **Checks** run in code after the model. A proposal is dropped if it cites a show that is not over (today counts as not over, by the date in California) or that the owner did not attend, mentions a year none of its shows fall in, rests on no show, or repeats an earlier idea. Questions beyond two are cut.
+
+New proposals are appended to `data/story-proposals.json` with `status: "proposed"`. The step never changes the status of an earlier proposal.
+
+### The interview
+
+`/interview` (`.claude/commands/interview.md`) asks the owner about open proposals and recent shows in one batch. `npm run interview:brief` (`scripts/liner-notes/interview-brief.ts`) builds the batch: each question sits beside the date, bill, setlist and photos already on file. It never includes a future show, a show the owner did not attend, or a show that already has a memory.
+
+His raw answers are saved in the private repository `mmorper/concert-memories`. This repository receives a short, name-free restatement in `data/owner-facts.json` with a `show` date. A fact with a `show` is a memory of that night: `memoriesOf()` in `fact-sheet.ts` returns it for notes about that show, and it is left out of the general "owner-confirmed facts" section that every note sees.
+
+---
+
 ## Syndication Stage (v7.0, #323)
 
 Syndication is a **separate command and a separate workflow** from the pipeline

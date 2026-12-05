@@ -158,9 +158,16 @@ jobs:
       # gate here means a paused repo cannot post even if the loop is changed,
       # broken, or bypassed — and the job goes green rather than red, because a
       # deliberate pause is not a failure to be chased.
+      #
+      # One exception: mode=retract passes this gate (see the Syndicate step).
+      # A pause must never disable the undo.
       - name: Check the kill switch
         id: killswitch
         if: inputs.mode != 'pause' && inputs.mode != 'resume'
+        env:
+          # Without this the variable form of the switch was only ever seen by
+          # the run loop: this step tested an unset variable and never fired.
+          SYNDICATION_PAUSED: ${{ vars.SYNDICATION_PAUSED }}
         run: |
           set -euo pipefail
           if [ "${SYNDICATION_PAUSED:-}" = "1" ]; then

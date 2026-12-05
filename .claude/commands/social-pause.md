@@ -17,7 +17,8 @@ reads. This command is a convenient way to flip it; the file is the mechanism.
 Two independent layers honour it:
 
 1. `.github/workflows/syndicate.yml` gates the whole step on it, so a paused
-   repo cannot post even if the run loop is changed or bypassed.
+   repo cannot post even if the run loop is changed or bypassed. The one mode
+   it lets through is `retract`, which only deletes.
 2. `scripts/syndication/run.ts` checks it before anything reaches an adapter.
 
 ## The rule that matters
