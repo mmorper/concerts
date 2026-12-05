@@ -66,7 +66,7 @@ describe('the brief', () => {
   it('gives each show its bill, venue, setting, who went, setlist and photo count', () => {
     const text = renderBrief(brief())
     expect(text).toContain('Today is 2026-12-05.')
-    expect(text).toContain('- Thursday 1986-07-31: The Band. The Amphitheatre, Costa Mesa, California (outdoors). I went; my wife did not. 0 of my own photos.')
+    expect(text).toContain('- Thursday 1986-07-31: The Band. The Amphitheatre, Costa Mesa, California (outdoors). I went. 0 of my own photos.')
     expect(text).toContain('- Friday 2026-07-31: Late Act, with Support Act.')
     expect(text).toContain('I went with my wife. 1 of my own photos.')
     expect(text).toContain('Setlist, Late Act: Old Song (The Band cover); Duet (with A Guest)')
@@ -103,7 +103,28 @@ describe('the gates on a draft', () => {
   it('catches a memory nobody supplied, and allows one that was', () => {
     const felt = { ...GOOD, body: `${GOOD.body} I remember the rain on the first three songs.` }
     expect(gateDraft(felt, brief()).join(' ')).toContain('claims a memory')
-    expect(gateDraft(felt, brief(memory))).toEqual([])
+    // A memory of one of the two shows is not a memory of the other.
+    expect(gateDraft(felt, brief(memory)).join(' ')).toContain('no memory of 1986-07-31')
+    expect(gateDraft(felt, brief(memory, { shows: ['2026-07-31'] }))).toEqual([])
+  })
+
+  it('allows "we" where one of his memories says who he was with, and catches it in a headline', () => {
+    const alone = { shows: ['1986-07-31'] }
+    const us = { ...GOOD, body: 'A friend\'s older brother drove us to The Amphitheatre on July 31, 1986 to see The Band, and it was my first show.' }
+    expect(gateDraft(us, brief({}, alone)).join(' ')).toContain('Use "I"')
+    expect(gateDraft(us, brief({ facts: [{ id: 'm', show: '1986-07-31', fact: 'A friend and his older brother took us.' }] }, alone))).toEqual([])
+    expect(gateDraft({ ...GOOD, headline: 'We went to The Band' }, brief({}, alone)).join(' ')).toContain('Use "I"')
+  })
+
+  it('catches a name that opens a sentence, and lets a holiday through', () => {
+    expect(gateDraft({ ...GOOD, body: `${GOOD.body} Dave was there too.` }, brief()).join(' ')).toContain('"Dave"')
+    expect(gateDraft({ ...GOOD, body: `${GOOD.body} Parking was a mess. The next one fell on the Fourth of July in Southern California.` }, brief())).toEqual([])
+  })
+
+  it('does not call an act\'s own song a cover', () => {
+    const own: LeadSetlist = { date: '1986-07-31', artistName: 'The Band', setlist: { sets: { set: [{ song: [{ name: 'Own Song', cover: { name: 'the band' } }, { name: 'Borrowed', cover: { name: 'Late Act' } }] }] } } }
+    const text = renderBrief(buildBrief(proposal(), { ...sources(), setlists: [own] }))
+    expect(text).toContain('Setlist, The Band: Own Song; Borrowed (Late Act cover)')
   })
 
   it('catches a year, a name and a roof that are not in the brief', () => {
@@ -226,6 +247,17 @@ describe('writing a note', () => {
   it('fails loudly on a cut-off answer or when every model declines', async () => {
     await expect(writeNote('x', brief(), { client: fakeClient([{ cutOff: true }]).client })).rejects.toThrow('max_tokens')
     await expect(writeNote('x', brief(), { client: fakeClient([{ refusal: true }, { refusal: true }]).client })).rejects.toThrow('declined')
-    await expect(writeNote('x', brief(), { client: fakeClient([{ draft: GOOD }, { refusal: true }]).client })).rejects.toThrow('judge')
+  })
+
+  it('keeps a draft already written when the judge, or the writer on a revision, declines', async () => {
+    const unjudged = await writeNote('x', brief(), { client: fakeClient([{ draft: GOOD }, { refusal: true }]).client })
+    expect(unjudged).toMatchObject({ body: GOOD.body, passed: false, judgement: null })
+    expect(unjudged.unresolved.join(' ')).toContain('judge declined')
+
+    const poor = judgement({ mustFix: [{ quote: 'x', problem: 'y' }] })
+    const stuck = await writeNote('x', brief(), { client: fakeClient([{ draft: GOOD }, { judgement: poor }, { refusal: true }, { refusal: true }]).client })
+    expect(stuck).toMatchObject({ body: GOOD.body, passed: false, revisions: 0 })
+    expect(stuck.judgement?.mustFix).toHaveLength(1)
+    expect(stuck.unresolved.join(' ')).toContain('writer declined')
   })
 })

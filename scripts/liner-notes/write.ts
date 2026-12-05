@@ -78,8 +78,11 @@ const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 function setlistLine(s: LeadSetlist): string | null {
   const songs = (s.setlist?.sets?.set ?? []).flatMap(set => set.song ?? []).filter(song => song.name && !song.tape);
   if (!songs.length) return null;
+  const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
   const names = songs.map(song => {
-    const marks = [song.cover ? `${song.cover.name} cover` : "", song.with ? `with ${song.with.name}` : ""].filter(Boolean);
+    // setlist.fm sometimes credits an act's own song back to the act; that is not a cover.
+    const cover = song.cover && !same(song.cover.name, s.artistName) ? `${song.cover.name} cover` : "";
+    const marks = [cover, song.with ? `with ${song.with.name}` : ""].filter(Boolean);
     return marks.length ? `${song.name} (${marks.join(", ")})` : song.name!;
   });
   return `${s.artistName}: ${names.join("; ")}`;
@@ -117,7 +120,7 @@ export function buildBrief(proposal: Proposal, sources: BriefSources): Brief {
 export function renderBrief(brief: Brief): string {
   const lines = [`Today is ${brief.today}.`, "", `Working title: ${brief.title}`, `The finding: ${brief.finding}`, "", "The shows:"];
   for (const s of brief.shows) {
-    const who = s.attendedBy === "both" ? "I went with my wife" : "I went; my wife did not";
+    const who = s.attendedBy === "both" ? "I went with my wife" : "I went";
     const where = s.setting === "indoor" ? "indoors" : s.setting === "outdoor" ? "outdoors" : "indoors or outdoors not known";
     lines.push(
       `- ${s.weekday} ${s.date}: ${s.headliner}${s.openers.length ? `, with ${s.openers.join(", ")}` : ""}. ${s.venue}, ${s.cityState} (${where}). ${who}. ${s.photos} of my own photos.`,
@@ -126,8 +129,12 @@ export function renderBrief(brief: Brief): string {
     if (!s.setlists.length) lines.push("    No setlist on file.");
   }
   lines.push("", "What I have said I remember of these shows:");
-  if (brief.memories.length) for (const m of brief.memories) lines.push(`- (${m.show}) ${m.fact}`);
-  else lines.push("- Nothing. I have not been asked about these shows, so the note states no memory, feeling or impression.");
+  if (brief.memories.length) {
+    for (const m of brief.memories) lines.push(`- (${m.show}) ${m.fact}`);
+    for (const s of brief.shows.filter(s => !brief.memories.some(m => m.show === s.date))) {
+      lines.push(`- (${s.date}) Nothing. I have not been asked about this show, so the note states no memory, feeling or impression of it.`);
+    }
+  } else lines.push("- Nothing. I have not been asked about these shows, so the note states no memory, feeling or impression.");
   lines.push("", "Verified facts from outside the archive:");
   lines.push(...(brief.checked.length ? brief.checked.map(c => `- ${c}`) : ["- None."]));
   return lines.join("\n");
@@ -153,7 +160,7 @@ You are given a brief. It is everything you know. Write the note as him, in the 
 
 What a note is
 - It is built on the finding in the brief: something the record of his shows turns up, such as a pattern across years or a connection between two nights. The note makes that finding clear to a reader who has never heard of the bands.
-- He was at every show in the brief. Write as someone who was there, never as a reporter covering an event. Say "I". Say "we" only for a show the brief says he went to with his wife, and then call her "my wife".
+- He was at every show in the brief. Write as someone who was there, never as a reporter covering an event. Say "I". Say "we" only where the brief says who the others were: a show he went to with his wife ("my wife"), or a memory of his that says who he was with.
 - If the brief gives things he remembers, use them where they belong, in his meaning and without embroidering them. The note is still about the finding; it is not a retelling of what he remembers. If the brief gives no memories, state none: no feelings, no weather, no crowd, no "I remember", no impression of how anything looked or sounded.
 
 Facts
@@ -165,7 +172,7 @@ How it reads
 - Plain sentences that say the thing. Start with the point; do not build up to it.
 - No sentence written to be quoted. No closing line that sums up or reflects on what the note just said; stop when the story is told.
 - No "not X but Y" constructions, no lists of three for rhythm, no questions put to the reader, no addressing the reader.
-- No superlatives or verdicts ("legendary", "iconic", "unforgettable"), and nothing critical of any performer.
+- No superlatives or verdicts of your own ("legendary", "iconic", "unforgettable"), and nothing critical of any performer. If one of his memories praises a performer, you may give that as his opinion, in his word.
 - Name performers. Name no one else: other people are "my wife", "my neighbor", "a friend", "the kids".
 - Call a venue by its name, or "the venue" or "the stage". Use "room" or "hall" only for a venue the brief marks as indoors.
 - Nothing that could be untrue next year: no "still", "to this day", "has never since", "the last time".
@@ -202,8 +209,19 @@ export function gateDraft(draft: Draft, brief: Brief): string[] {
   for (const i of notAttended(brief.shows)) problems.push(i.detail);
   for (const i of indoorWords(text, brief.shows.map(s => s.setting))) problems.push(i.detail);
   for (const i of unknownNames(text, [briefText])) problems.push(i.detail);
-  for (const i of unsourcedRecollection(text, brief.memories.length > 0)) problems.push(i.detail);
-  if (/\b[Ww]e\b|\b[Oo]ur\b|\bus\b/.test(draft.body) && !brief.shows.some(s => s.attendedBy === "both")) {
+  // A memory of one show is no licence to remember another. With a memory behind
+  // every show, whether the draft keeps to what he said is the judge's to decide.
+  const unremembered = brief.shows.filter(s => !brief.memories.some(m => m.show === s.date)).map(s => s.date);
+  for (const i of unsourcedRecollection(text, unremembered.length === 0)) {
+    problems.push(
+      brief.memories.length
+        ? `${i.detail}. The brief has no memory of ${unremembered.join(", ")}; say what he remembers of the other shows without "I remember" or "I felt".`
+        : i.detail,
+    );
+  }
+  const WE = /\b[Ww]e\b|\b[Oo]ur\b|\b[Uu]s\b/;
+  const company = brief.shows.some(s => s.attendedBy === "both") || brief.memories.some(m => WE.test(m.fact));
+  if (WE.test(text) && !company) {
     problems.push('It says "we", but the brief does not say who else was there. Use "I".');
   }
   return problems;
@@ -256,7 +274,7 @@ You are given the brief the writer worked from and the draft. The brief is the o
 Score each of these from 1 to 5. A 4 means you would publish it as it stands; a 3 means it needs work.
 
 - worthTelling: would someone who goes to a lot of concerts say this to a friend, and would the friend be glad to hear it? Is the finding clear to a reader who does not know the bands? Does every sentence earn its place?
-- wasThere: does it read as someone who was at these shows, and never as coverage of an event or a summary of data? Is it "I" throughout, with "we" only where the brief says his wife was with him?
+- wasThere: does it read as someone who was at these shows, and never as coverage of an event or a summary of data? Is it "I" throughout, with "we" only where the brief says who was with him (his wife, or the people in one of his memories)?
 - plain: are the sentences plain and direct? Mark down any build-up before a point, any line written to be quoted, a closing sentence that sums up or reflects, "not X but Y", threes for rhythm, questions to the reader, superlatives, marketing warmth, or a headline that is a formula or a teaser.
 - faithful: is every fact in the brief, with the arithmetic right? Is every memory or feeling one the brief gives, in the same meaning and not enlarged? With no memories in the brief there must be none in the draft.
 
@@ -264,7 +282,7 @@ List under mustFix anything that cannot be published, quoting the words:
 - a fact, number, date, name or song that is not in the brief, or is wrong against it
 - a memory, feeling or sensory detail the brief does not give
 - a person named who is not a performer
-- anything critical of a performer
+- anything critical of a performer, or praise of one that is not his own word from a memory in the brief
 - a claim that could stop being true ("still", "to this day", "has never since")
 - "room" or "hall" for a venue the brief does not mark as indoors
 - a sentence that exists only to sound good
@@ -327,7 +345,12 @@ export async function writeNote(id: string, brief: Brief, options: WriteOptions 
       model = WRITER_FALLBACK_MODEL;
       reply = await ask(model);
     }
-    if (reply.refused) throw new Error("Note writer: both models declined the request");
+    if (reply.refused) {
+      // A refusal part-way keeps the draft already paid for; it is saved as not passed.
+      if (attempt === 0) throw new Error("Note writer: both models declined the request");
+      problems = [...problems, "The writer declined to revise this draft."];
+      break;
+    }
     draft = { headline: reply.value.headline.trim(), body: reply.value.body.trim() };
     revisions = attempt;
 
@@ -345,7 +368,10 @@ export async function writeNote(id: string, brief: Brief, options: WriteOptions 
         },
         "Note judge",
       );
-      if (judged.refused) throw new Error("Note judge: the model declined the request");
+      if (judged.refused) {
+        problems = ["The judge declined to read this draft, so nobody has checked it."];
+        break;
+      }
       judgement = judged.value;
       if (passes(judgement)) break;
     }

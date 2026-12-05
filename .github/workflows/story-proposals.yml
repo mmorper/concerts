@@ -6,7 +6,7 @@ name: Story Proposals
 #            (scripts/liner-notes/propose.ts). One model call.
 #   write    drafts a note from one saved idea, or from every accepted idea
 #            with no draft, and has a second model judge it
-#            (scripts/liner-notes/write.ts). Up to six model calls a note.
+#            (scripts/liner-notes/write.ts). Up to seven model calls a note.
 #   leads    prints what "propose" would be given. No model call.
 #
 # Nothing here publishes or posts. Output is printed in the log and the run

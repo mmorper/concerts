@@ -68,12 +68,17 @@ const NOT_NAMES = new Set(
     "January February March April May June July August September October November December " +
     "Monday Tuesday Wednesday Thursday Friday Saturday Sunday GA VIP UK US DC LA " +
     "Everything Everyone Everybody Nothing Nobody Somebody Someone Something Anyone Anything Tonight Today Yesterday " +
-    "Dad Mom Mum Grandma Grandpa").split(" "),
+    "Dad Mom Mum Grandma Grandpa " +
+    "First Second Third Fourth Fifth Sixth Seventh Eighth Ninth Tenth Eve Day Year Year's Christmas Halloween Thanksgiving " +
+    "Easter Memorial Labor Independence Valentine's " +
+    "North South East West Northern Southern Eastern Western America American Europe European British English Scottish Irish").split(" "),
 );
 
 // What a person does at the start of a sentence: "Sarah drove us", "Bob and I went".
 // Kept to verbs of doing: "was" and "had" follow ordinary words too ("Parking was a mess").
 const AFTER_A_PERSON = /^(?:and|drove|came|took|went|said|bought|brought|met|joined|picked|paid|told)$/i;
+// "Dave was there", "Dave had driven": the two words after the name, where they place a person.
+const PLACES_A_PERSON = /^(?:was|is) (?:there|with|along|driving|standing|sitting|waiting)$|^had (?:come|driven|bought|brought|told|taken|met|picked|paid)$/i;
 
 /**
  * Capitalised words that are neither a known proper noun nor ordinary sentence
@@ -87,7 +92,9 @@ const AFTER_A_PERSON = /^(?:and|drove|came|took|went|said|bought|brought|met|joi
  * costs a retry, a missed name is published.
  *
  * The first word of a sentence is capitalised whatever it is, so it is reported
- * only when the next word is something a person does ("Sarah drove us").
+ * only when what follows is something a person does ("Sarah drove us", "Sarah was there").
+ * A name before a bare "was" or "had" ("Sarah was late") still gets through; the
+ * judge is the backstop for that.
  */
 export function unknownNames(text: string, known: string[]): GateIssue[] {
   const knownWords = new Set<string>();
@@ -99,7 +106,8 @@ export function unknownNames(text: string, known: string[]): GateIssue[] {
       const w = raw.replace(/['’]s$/, "");
       if (!/^\p{Lu}\p{Ll}/u.test(w)) return;
       if (NOT_NAMES.has(w) || knownWords.has(w.toLowerCase())) return;
-      if (i === 0 && !(/['’]s$/.test(raw) || AFTER_A_PERSON.test(words[1] ?? ""))) return;
+      const next = words[1] ?? "";
+      if (i === 0 && !(/['’]s$/.test(raw) || AFTER_A_PERSON.test(next) || PLACES_A_PERSON.test(`${next} ${words[2] ?? ""}`))) return;
       found.add(w);
     });
   }
