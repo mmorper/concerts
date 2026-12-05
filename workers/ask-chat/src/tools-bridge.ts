@@ -280,14 +280,14 @@ function venueRef(venues: Parameters<typeof resolveVenue>[0], name: string): Ent
   return { entity: "venue", slug: v.normalizedName, name: v.name, deepLink: venueDeepLink(v.normalizedName) };
 }
 
-// The genuinely-upcoming shows (date strictly after `today`). Haiku can't reliably compare dates
-// (it treats same-month shows as "upcoming"), so instead of asking it to do the math we hand it
-// the short, explicit list of future shows and tell it everything else is past. Deterministic.
+// The owner's shows that are not over: dated today or later, the same cut the data layer makes
+// (attendance.ts), so tonight's show is here rather than in neither list. Haiku can't reliably
+// compare dates (it treats same-month shows as "upcoming"), so instead of asking it to do the
+// math we hand it the short, explicit list and tell it everything else is past. Deterministic.
 export async function getUpcomingShows(env: Env, today: string): Promise<string[]> {
-  const data = await getConcerts(asReused(env), bgCtx);
+  const data = await getConcerts(asReused(env), bgCtx, today);
   if (!data) return [];
-  return data.upcoming
-    .filter((c) => c.date > today)
+  return [...data.upcoming]
     .sort((a, b) => a.date.localeCompare(b.date))
     .map((c) => `${c.headliner} at ${c.venue} (${c.date})`);
 }
