@@ -27,7 +27,9 @@ import { PROPOSALS_PATH, type ProposalFile } from "./propose";
 import { DRAFTS_DIR, type NoteDraft } from "./write";
 
 export { STORY_DETECTOR };
-export const MAX_DEEP_LINKS = 6;
+export const MAX_DEEP_LINKS = 20;
+/** Most nights that get a setlist link of their own under the note. */
+export const MAX_SETLIST_LINKS = 3;
 
 export interface PublishConcert extends LeadConcert {
   headlinerNormalized: string;
@@ -37,8 +39,8 @@ export interface PublishSources {
   concerts: PublishConcert[];
   media: Array<MediaIndexAsset & { source?: string }>;
   venuesMetadata: ImageSources["venuesMetadata"];
-  /** Dates with songs on record; a setlist link is only made for these. */
-  datesWithSetlists: Set<string>;
+  /** Song titles on record for each date. A night with none gets no setlist link. */
+  songsByDate: Map<string, string[]>;
   existingPosts: LinerNotesPost[];
   /** YYYY-MM-DD in California. */
   today: string;
@@ -90,27 +92,46 @@ export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources,
 }
 
 /**
- * Links for what the note names: each act and venue whose name is in the text,
- * in the order the text has them, then the setlist of the newest night that
- * has one. At least one link is always made.
+ * Links into the archive for what the note talks about. The site turns a
+ * link's label into a link wherever the note's text has those words, so:
+ *
+ *   - each act and venue the text names links to its page
+ *   - each song the text names links to the setlist of the newest of the
+ *     note's nights it was played on
+ *   - the newest few nights with songs on record each get a setlist link
+ *     under the note, whether or not the text names a song
+ *
+ * At least one link is always made.
  */
-export function buildLinks(text: string, shows: PublishConcert[], datesWithSetlists: Set<string>): DeepLink[] {
+export function buildLinks(text: string, shows: PublishConcert[], songsByDate: Map<string, string[]>): DeepLink[] {
   const named: Array<{ at: number; link: DeepLink }> = [];
   const seen = new Set<string>();
+  const labels = new Set<string>();
   const add = (label: string, url: string, type: DeepLink["type"]) => {
     const at = text.indexOf(label);
-    if (at < 0 || seen.has(url)) return;
+    if (at < 0 || labels.has(label)) return;
+    labels.add(label);
     seen.add(url);
     named.push({ at, link: { label, url, type } });
   };
+  const newestFirst = [...shows].sort((a, b) => b.date.localeCompare(a.date));
   for (const s of shows) {
     add(s.headliner, artistDeepLink(s.headlinerNormalized), "artist");
     add(s.venue, venueDeepLink(s.venueNormalized), "venue");
   }
-  const links = named.sort((a, b) => a.at - b.at).map(n => n.link).slice(0, MAX_DEEP_LINKS - 1);
-  const withSetlist = [...shows].sort((a, b) => b.date.localeCompare(a.date)).find(s => datesWithSetlists.has(s.date));
-  if (withSetlist) {
-    links.push({ label: `${withSetlist.headliner} setlist`, url: setlistDeepLink(withSetlist.headlinerNormalized, withSetlist.date), type: "setlist" });
+  for (const s of newestFirst) {
+    for (const song of songsByDate.get(s.date) ?? []) {
+      // A one-word title is too easily an ordinary word in the sentence.
+      if (song.trim().split(/\s+/).length < 2) continue;
+      add(song, setlistDeepLink(s.headlinerNormalized, s.date), "setlist");
+    }
+  }
+  const links = named.sort((a, b) => a.at - b.at).map(n => n.link).slice(0, MAX_DEEP_LINKS - MAX_SETLIST_LINKS);
+
+  const month = (date: string) =>
+    new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+  for (const s of newestFirst.filter(x => (songsByDate.get(x.date) ?? []).length > 0).slice(0, MAX_SETLIST_LINKS)) {
+    links.push({ label: `${s.headliner} setlist, ${month(s.date)}`, url: setlistDeepLink(s.headlinerNormalized, s.date), type: "setlist" });
   }
   if (links.length === 0) {
     const s = shows[shows.length - 1];
@@ -163,7 +184,7 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
     venues: uniq(shows.map(s => s.venueNormalized)),
     years: uniq(shows.map(s => Number(s.date.slice(0, 4)))).sort((a, b) => a - b),
     tags: ["#story"],
-    deepLinks: buildLinks(text, shows, sources.datesWithSetlists),
+    deepLinks: buildLinks(text, shows, sources.songsByDate),
     relatedSlugs: previous?.relatedSlugs ?? [],
     // Detector scores rank automatic findings against each other. A story the
     // owner approved was not ranked; it takes the feed's average so it moves
@@ -209,12 +230,17 @@ async function main() {
 
   const feedPath = data("liner-notes.json");
   const feed = readJson<LinerNotesData>(feedPath);
-  const setlists = readJson<{ entries: Array<{ date: string; setlist?: { sets?: { set?: Array<{ song?: unknown[] }> } } | null }> }>(data("setlists-cache.json")).entries;
+  const setlists = readJson<{ entries: Array<{ date: string; setlist?: { sets?: { set?: Array<{ song?: Array<{ name?: string }> }> } } | null }> }>(data("setlists-cache.json")).entries;
+  const songsByDate = new Map<string, string[]>();
+  for (const entry of setlists) {
+    const songs = (entry.setlist?.sets?.set ?? []).flatMap(set => set.song ?? []).map(x => x.name ?? "").filter(Boolean);
+    if (songs.length) songsByDate.set(entry.date, [...(songsByDate.get(entry.date) ?? []), ...songs]);
+  }
   const post = buildPost(draft, {
     concerts: readJson<{ concerts: PublishConcert[] }>(data("concerts.json")).concerts,
     media: readJson<{ assets: PublishSources["media"] }>(data("media-index.json")).assets,
     venuesMetadata: readJson<ImageSources["venuesMetadata"]>(data("venues-metadata.json")),
-    datesWithSetlists: new Set(setlists.filter(s => (s.setlist?.sets?.set ?? []).some(set => (set.song ?? []).length > 0)).map(s => s.date)),
+    songsByDate,
     existingPosts: feed.posts,
     today: todayIn(),
     now: new Date().toISOString(),

@@ -35,7 +35,7 @@ const sources = (over: Partial<PublishSources> = {}): PublishSources => ({
   concerts,
   media: [],
   venuesMetadata: { 'the-amphitheatre': { name: 'The Amphitheatre', manualPhotos: ['/images/venues/the-amphitheatre.jpg'] } },
-  datesWithSetlists: new Set(['2026-07-31']),
+  songsByDate: new Map([['2026-07-31', ['Old Song', 'Intro']]]),
   existingPosts: [],
   today: '2026-12-05',
   now: '2026-12-05T18:00:00.000Z',
@@ -130,23 +130,39 @@ describe('pickImage', () => {
 
 describe('buildLinks', () => {
   const shows = concerts.slice(0, 2)
+  const songs = new Map([['2026-07-31', ['Old Song', 'Intro']], ['1986-07-31', ['Old Song']]])
 
-  it('links what the text names, in the order it names them, then a setlist', () => {
-    const links = buildLinks('Late Act played The Amphitheatre, where I once saw The Band.', shows, new Set(['2026-07-31']))
+  it('links what the text names, in the order it names them, then the setlists', () => {
+    const links = buildLinks('Late Act played The Amphitheatre, where I once saw The Band.', shows, new Map([['2026-07-31', ['Old Song']]]))
     expect(links.map(l => l.url)).toEqual([
       artistDeepLink('late-act'),
       venueDeepLink('the-amphitheatre'),
       artistDeepLink('the-band'),
       setlistDeepLink('late-act', '2026-07-31'),
     ])
+    expect(links[3].label).toBe('Late Act setlist, July 2026')
+  })
+
+  it('links a song the text names to the newest night it was played', () => {
+    const links = buildLinks('They closed with Old Song.', shows, songs)
+    expect(links[0]).toEqual({ label: 'Old Song', url: setlistDeepLink('late-act', '2026-07-31'), type: 'setlist' })
+  })
+
+  it('does not link a one-word song title, which may be an ordinary word', () => {
+    expect(buildLinks('The Intro ran long.', shows, songs).map(l => l.label)).not.toContain('Intro')
+  })
+
+  it('gives each night with songs its own setlist link, newest first', () => {
+    const links = buildLinks('Nothing named.', shows, songs)
+    expect(links.map(l => l.url)).toEqual([setlistDeepLink('late-act', '2026-07-31'), setlistDeepLink('the-band', '1986-07-31')])
   })
 
   it('makes no setlist link for a night with no songs on record', () => {
-    expect(buildLinks('The Band', shows, new Set()).map(l => l.type)).toEqual(['artist'])
+    expect(buildLinks('The Band', shows, new Map()).map(l => l.type)).toEqual(['artist'])
   })
 
   it('always makes at least one link', () => {
-    expect(buildLinks('Nothing named here.', shows, new Set())).toHaveLength(1)
+    expect(buildLinks('Nothing named here.', shows, new Map())).toHaveLength(1)
   })
 })
 
