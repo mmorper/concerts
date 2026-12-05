@@ -119,6 +119,7 @@ describe('the gates on a draft', () => {
   it('catches a name that opens a sentence, and lets a holiday through', () => {
     expect(gateDraft({ ...GOOD, body: `${GOOD.body} Dave was there too.` }, brief()).join(' ')).toContain('"Dave"')
     expect(gateDraft({ ...GOOD, body: `${GOOD.body} My friend Eve came too.` }, brief()).join(' ')).toContain('"Eve"')
+    expect(gateDraft({ ...GOOD, body: `${GOOD.body} My friend Valentine came too.` }, brief()).join(' ')).toContain('"Valentine"')
     expect(gateDraft({ ...GOOD, body: `${GOOD.body} The one before it was on New Year's Eve, and another on Valentine's Day.` }, brief())).toEqual([])
     expect(gateDraft({ ...GOOD, body: `${GOOD.body} Parking was a mess. The next one fell on the Fourth of July in Southern California.` }, brief())).toEqual([])
   })

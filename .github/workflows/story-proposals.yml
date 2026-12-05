@@ -89,7 +89,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/story-proposals.json data/note-drafts 2>/dev/null || true
+          # One path at a time: "git add" stages nothing at all if any path it is given is missing.
+          for path in data/story-proposals.json data/note-drafts; do
+            if [ -e "$path" ]; then git add "$path"; fi
+          done
           if git diff --staged --quiet; then
             echo "Nothing new to commit."
           else
