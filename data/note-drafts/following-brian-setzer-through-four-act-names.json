@@ -1,7 +1,7 @@
 {
   "id": "following-brian-setzer-through-four-act-names",
-  "headline": "Brian Setzer under three act names",
-  "body": "I have seen three acts with Brian Setzer's name on them: The Brian Setzer Orchestra four times between 1995 and 2017, Brian Setzer ’68 Comeback Special at The Coach House in November 2000, and Brian Setzer under his own name at The Wiltern in February 2024. My wife was with me at every one. Whatever the act was called, he played several Stray Cats songs, and Rock This Town with all three. Stray Cats played it both times I saw them too, at Pacific Amphitheatre in 2008 and 2018.\n\nI think the Orchestra is great, and as time went on it turned into his Christmas act. The 2017 set at the Warner Theatre had Jingle Bells and The Nutcracker Suite in it alongside the Stray Cats songs. I lean toward straight rockabilly myself, and I get that from him when he plays without the Orchestra, whatever the act is called.\n\nWhile I've seen him perform a lot, there was a dry period of almost fifteen years, from the Orchestra at Universal Amphitheater in December 2002 to that Warner Theatre show. Sometimes life just gets in the way.\n\nLee Rocker apparently came out for Rock This Town at The Coach House in 2000. I don't remember it, but it's certainly possible. I saw Lee Rocker three more times after that, in 2007, 2018 and 2019, and the 2019 show was back at The Coach House.",
+  "headline": "Brian Setzer under four act names",
+  "body": "I have seen four acts with Brian Setzer's name on them: The Brian Setzer Orchestra four times between 1995 and 2017, Brian Setzer ’68 Comeback Special at The Coach House in November 2000, Brian Setzer and the Nashvillians at Doheny in May 2009, and Brian Setzer under his own name at The Wiltern in February 2024. My wife was with me at every one. With the Orchestra, with the Comeback Special and on his own he played several Stray Cats songs, Rock This Town among them. Stray Cats played it both times I saw them too, at Pacific Amphitheatre in 2008 and 2018.\n\nI think the Orchestra is great, and as time went on it turned into his Christmas act. The 2017 set at the Warner Theatre had Jingle Bells and The Nutcracker Suite in it alongside the Stray Cats songs. I lean toward straight rockabilly myself, and I get that from him when he plays without the Orchestra, whatever the act is called.\n\nWhile I've seen him perform a lot, there was a dry period of more than eight years, from the Nashvillians in 2009 to that Warner Theatre show. Sometimes life just gets in the way.\n\nLee Rocker apparently came out for Rock This Town at The Coach House in 2000. I don't remember it, but it's certainly possible. I saw Lee Rocker three more times after that, in 2007, 2018 and 2019, and the 2019 show was back at The Coach House.",
   "shows": [
     "1995-03-26",
     "1998-08-08",
@@ -9,6 +9,7 @@
     "2002-12-21",
     "2007-11-16",
     "2008-07-22",
+    "2009-05-16",
     "2017-11-25",
     "2018-05-19",
     "2018-08-17",
@@ -16,7 +17,7 @@
     "2024-02-27"
   ],
   "status": "draft",
-  "passed": true,
+  "passed": false,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
   "judge": "claude-opus-5-5",
@@ -32,5 +33,5 @@
     "summary": "Every fact and figure checks against the brief, including the six shows with his wife and the gap of almost fifteen years, and the three memories are paraphrased without being enlarged. The opening paragraph reads a little like a list, but the note is plain and personal enough to publish as it stands."
   },
   "unresolved": [],
-  "ownerNote": "Edited by hand on 2026-12-05 from the owner's own corrections to the judged draft: three passages reworded in his phrasing. The judgement recorded here is of the draft before those edits."
+  "ownerNote": "Edited by hand on 2026-12-05 from the owner's own corrections to the judged draft, then corrected against the archive: a fourth act (the Nashvillians, 2009) and the true longest stretch without seeing him. The judgement recorded here is of the draft before those edits, so passed is false until he approves the text."
 }
