@@ -22,6 +22,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
 import { join } from "path";
 import { loadOwnerFacts, memoriesOf, type OwnerFact } from "./fact-sheet";
 import { indoorWords, notAttended, unknownNames, unsourcedRecollection, venueSetting, type VenueSetting } from "./gates";
+import { ownerAttended } from "../utils/attendance";
+import { normalizeArtistName } from "../../src/utils/normalize.ts";
+import { EMPTY_ALIAS_MAP, billingsOf, buildAliasMap, canonicalOf, relatedActs, type AliasMap } from "./artist-aliases";
 import { todayIn, type LeadConcert, type LeadSetlist, type LeadPhoto } from "./leads";
 import { PROPOSALS_PATH, type Proposal, type ProposalFile } from "./propose";
 
@@ -56,11 +59,28 @@ export interface BriefShow {
   photos: number;
 }
 
+/** A night the note is not about, listed so that a count or a gap in it comes out right. */
+export interface OtherNight {
+  date: string;
+  headliner: string;
+  openers: string[];
+  venue: string;
+  cityState: string;
+  attendedBy?: LeadConcert["attendedBy"];
+}
+
 export interface Brief {
   today: string;
   title: string;
   finding: string;
   shows: BriefShow[];
+  /**
+   * Every other night he saw an act on these bills, under any of its names, or
+   * an act that shares a member with one. A proposal lists the nights that
+   * caught its eye, not every one that bears on it, and a writer shown four of
+   * eight will count four.
+   */
+  otherNights: OtherNight[];
   memories: OwnerFact[];
   /** Facts from outside the archive that have been verified. Unverified ones are not passed on. */
   checked: string[];
@@ -73,6 +93,8 @@ export interface BriefSources {
   ownerFacts: unknown;
   today: string;
   settingOf?: (venueNormalized: string) => VenueSetting;
+  /** Which billings are one act, and which acts share a member. Without it only exact names match. */
+  aliases?: AliasMap;
 }
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -91,6 +113,34 @@ function setlistLine(s: LeadSetlist): string | null {
 }
 
 /** A proposal that names a show missing from the archive cannot be briefed. */
+/** Every billing that is, or shares a member with, an act on one of these bills. */
+function kin(bills: Array<{ headliner: string; openers?: string[] }>, aliases: AliasMap): Set<string> {
+  const slugs = new Set<string>();
+  for (const b of bills) {
+    for (const name of [b.headliner, ...(b.openers ?? [])]) {
+      const slug = canonicalOf(aliases, normalizeArtistName(name));
+      for (const act of [slug, ...relatedActs(aliases, slug)]) {
+        const canonical = canonicalOf(aliases, act);
+        slugs.add(canonical);
+        for (const billing of billingsOf(aliases, canonical)) slugs.add(billing);
+      }
+    }
+  }
+  return slugs;
+}
+
+/** The nights outside the proposal that he attended and that an act on its bills, or its kin, played. */
+export function otherNightsOf(proposal: Proposal, sources: BriefSources): OtherNight[] {
+  const aliases = sources.aliases ?? EMPTY_ALIAS_MAP;
+  const cited = new Set(proposal.shows);
+  const family = kin(sources.concerts.filter(c => cited.has(c.date)), aliases);
+  return sources.concerts
+    .filter(c => !cited.has(c.date) && c.date < sources.today && ownerAttended(c.attendedBy))
+    .filter(c => [c.headliner, ...(c.openers ?? [])].some(name => family.has(normalizeArtistName(name)) || family.has(canonicalOf(aliases, normalizeArtistName(name)))))
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map(c => ({ date: c.date, headliner: c.headliner, openers: c.openers ?? [], venue: c.venue, cityState: c.cityState, attendedBy: c.attendedBy }));
+}
+
 export function buildBrief(proposal: Proposal, sources: BriefSources): Brief {
   const settingOf = sources.settingOf ?? venueSetting;
   const shows = proposal.shows.map(date => {
@@ -114,6 +164,7 @@ export function buildBrief(proposal: Proposal, sources: BriefSources): Brief {
     title: proposal.title,
     finding: proposal.finding,
     shows,
+    otherNights: otherNightsOf(proposal, sources),
     memories: memoriesOf(loadOwnerFacts(sources.ownerFacts), proposal.shows),
     checked: proposal.checked ?? [],
   };
@@ -129,6 +180,13 @@ export function renderBrief(brief: Brief): string {
     );
     for (const l of s.setlists) lines.push(`    Setlist, ${l}`);
     if (!s.setlists.length) lines.push("    No setlist on file.");
+  }
+  if (brief.otherNights.length) {
+    lines.push("", "Every other night I saw one of these acts, under any name it has used, or an act that shares a member with one. The note is not about these nights and need not mention them, but any count, first, last or gap it states must be right against this whole list:");
+    for (const n of brief.otherNights) {
+      const who = n.attendedBy === "both" ? "I went with my wife" : "I went";
+      lines.push(`- ${n.date}: ${n.headliner}${n.openers.length ? `, with ${n.openers.join(", ")}` : ""}. ${n.venue}, ${n.cityState}. ${who}.`);
+    }
   }
   lines.push("", "What I have said I remember of these shows:");
   if (brief.memories.length) {
@@ -310,7 +368,7 @@ Score each of these from 1 to 5. A 4 means you would publish it as it stands; a 
 - worthTelling: would someone who goes to a lot of concerts say this to a friend, and would the friend be glad to hear it? Is the finding clear to a reader who does not know the bands? Does every sentence earn its place? Mark down a note that could lose a third of its words and say the same thing, particulars included.
 - wasThere: does it read as someone who was at these shows, and never as coverage of an event or a summary of data? Is it "I" throughout, with "we" only where the brief says who was with him (his wife, or the people in one of his memories)?
 - plain: are the sentences plain and direct? Mark down any build-up before a point, any line written to be quoted, a closing sentence that sums up or reflects, "not X but Y", threes for rhythm, questions to the reader, superlatives, marketing warmth, or a headline that is a formula or a teaser.
-- faithful: is every fact in the brief, with the arithmetic right? Is every memory or feeling one the brief gives, in the same meaning and not enlarged? With no memories in the brief there must be none in the draft.
+- faithful: is every fact in the brief, with the arithmetic right? Where the brief lists other nights he saw these acts, is every count, first, last and gap right against the whole list and not only the shows the note is about? Is every memory or feeling one the brief gives, in the same meaning and not enlarged? With no memories in the brief there must be none in the draft.
 
 List under mustFix anything that cannot be published, quoting the words:
 - a fact, number, date, name or song that is not in the brief, or is wrong against it
@@ -568,6 +626,7 @@ async function main() {
     photos: readJson<{ assets: LeadPhoto[] }>(data("media-index.json"), { assets: [] }).assets,
     ownerFacts: readJson<unknown>(join(root, "data/owner-facts.json"), {}),
     today: todayIn(),
+    aliases: buildAliasMap(readJson<unknown>(join(root, "data/artist-aliases.json"), {})),
   };
 
   for (const proposal of chosen) {

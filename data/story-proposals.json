@@ -103,6 +103,91 @@
       ],
       "status": "written",
       "proposedOn": "2026-12-04"
+    },
+    {
+      "id": "colin-hay-played-men-at-work-songs-then-men-at-work-played-c",
+      "title": "Colin Hay played Men At Work songs, then Men At Work played Colin Hay songs",
+      "finding": "I saw Colin Hay on 2017-10-21, and he played three songs credited to Men At Work: Who Can It Be Now?, Down Under and Overkill. I saw Men At Work on 2023-07-21, and they played two songs credited to Colin Hay: Come Tumblin' Down and Can't Take This Town. The borrowing ran in both directions across the two nights.",
+      "shows": [
+        "2017-10-21",
+        "2023-07-21"
+      ],
+      "overlap": "",
+      "questions": [
+        "Did you notice the two solo songs in the Men At Work set at the time, or only when you looked at the setlist afterwards?",
+        "Which of the two nights do you remember better?"
+      ],
+      "toCheck": [
+        "Colin Hay's role in Men At Work, and whether he fronted the lineup that played on 2023-07-21",
+        "Writing credits for Who Can It Be Now?, Down Under and Overkill",
+        "Which Colin Hay releases Come Tumblin' Down and Can't Take This Town come from"
+      ],
+      "status": "proposed",
+      "proposedOn": "2026-12-05"
+    },
+    {
+      "id": "eight-acts-from-one-2003-bill-that-turn-up-on-other-nights",
+      "title": "Eight acts from one 2003 bill that turn up on other nights",
+      "finding": "The Cure's bill at Hyundai Pavilion on 2003-09-20 had 15 acts, and eight of them are also on other nights in the archive: Berlin, Bow Wow Wow, Dramarama, Duran Duran, Echo and the Bunnymen, The English Beat, The Psychedelic Furs and Violent Femmes. None of my other big bills has as many; the next is five at Huntington State Beach on 2018-10-28. The English Beat alone has been on ten bills, from 2003-08-24 to 2024-07-26.",
+      "shows": [
+        "2003-08-24",
+        "2003-09-20",
+        "2018-10-28",
+        "2024-07-26"
+      ],
+      "overlap": "The Echo and the Bunnymen and \"Notorious\" notes each follow one act that was on this bill. This would treat the 2003 bill itself as the point where many threads cross.",
+      "questions": [
+        "Which acts did you actually go for that day?",
+        "Did you stay for all 15 acts?"
+      ],
+      "toCheck": [
+        "What the 2003-09-20 event at Hyundai Pavilion was called",
+        "The running order of that bill"
+      ],
+      "status": "proposed",
+      "proposedOn": "2026-12-05"
+    },
+    {
+      "id": "lee-rocker-at-the-coach-house-before-two-of-the-long-gaps",
+      "title": "Lee Rocker at The Coach House before two of the long gaps",
+      "finding": "Lee Rocker joined Brian Setzer ’68 Comeback Special for Rock This Town at The Coach House on 2000-11-17, and has been on the bill three more times since: 2007-11-16, 2018-05-19 and 2019-10-06. The 2000 night was my last show before the 764-day gap. The 2019 night, also at The Coach House, was my last before the 678-day gap.",
+      "shows": [
+        "2000-11-17",
+        "2007-11-16",
+        "2018-05-19",
+        "2019-10-06"
+      ],
+      "overlap": "\"Three long gaps, and the busy year after the third\" covers the gaps, and the Brian Setzer notes cover the act names. This would follow Lee Rocker from guest to his own shows, and note that he played the last night before two of the gaps.",
+      "questions": [
+        "Did you know Lee Rocker would come out in 2000, or was it a surprise?",
+        "What do you remember about the 2019 Coach House show, given it turned out to be the last for almost two years?"
+      ],
+      "toCheck": [
+        "Lee Rocker's role in Stray Cats, and whether he was in the Stray Cats lineups on the two Stray Cats bills in the archive",
+        "Who wrote Rock This Town"
+      ],
+      "status": "proposed",
+      "proposedOn": "2026-12-05"
+    },
+    {
+      "id": "silver-spring-and-glasgow-two-days-apart",
+      "title": "Silver Spring and Glasgow, two days apart",
+      "finding": "I saw Danny Elfman at The Fillmore Silver Spring in Maryland on 2026-09-14 and Thompson Twins at Pavilion Theatre in Glasgow on 2026-09-16. The first was a venue I had been to before and an act I had seen before, at Hollywood Bowl on 2022-10-28. The second was my first show at Pavilion Theatre.",
+      "shows": [
+        "2022-10-28",
+        "2026-09-14",
+        "2026-09-16"
+      ],
+      "overlap": "The Thompson Twins and Blancmange notes cover the Glasgow night itself, and \"3 Concerts in 12 Days\" covers an earlier cluster. This would be about a show on each side of the Atlantic within two days.",
+      "questions": [
+        "Was the Glasgow trip planned around the show, or did the show fit a trip you were already making?",
+        "How did you get from Maryland to Glasgow in time?"
+      ],
+      "toCheck": [
+        "The time difference between Maryland and Glasgow, if the note counts hours between the two shows"
+      ],
+      "status": "proposed",
+      "proposedOn": "2026-12-05"
     }
   ]
 }

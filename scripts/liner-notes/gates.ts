@@ -76,10 +76,10 @@ const NOT_NAMES = new Set(
 
 const HOLIDAY_BEFORE = /^(?:Christmas|Year['’]s|Valentine['’]s|Memorial|Labor|Independence|Thanksgiving)$/;
 
-// What a person does at the start of a sentence: "Sarah drove us", "Bob and I went".
+// What a person does at the start of a sentence: "Hortense drove us", "Ignatius and I went".
 // Kept to verbs of doing: "was" and "had" follow ordinary words too ("Parking was a mess").
 const AFTER_A_PERSON = /^(?:and|drove|came|took|went|said|bought|brought|met|joined|picked|paid|told)$/i;
-// "Dave was there", "Dave had driven": the two words after the name, where they place a person.
+// "Zebulon was there", "Zebulon had driven": the two words after the name, where they place a person.
 const PLACES_A_PERSON = /^(?:was|is) (?:there|with|along|driving|standing|sitting|waiting)$|^had (?:come|driven|bought|brought|told|taken|met|picked|paid)$/i;
 
 /**
@@ -94,8 +94,8 @@ const PLACES_A_PERSON = /^(?:was|is) (?:there|with|along|driving|standing|sittin
  * costs a retry, a missed name is published.
  *
  * The first word of a sentence is capitalised whatever it is, so it is reported
- * only when what follows is something a person does ("Sarah drove us", "Sarah was there").
- * A name before a bare "was" or "had" ("Sarah was late") still gets through; the
+ * only when what follows is something a person does ("Hortense drove us", "Hortense was there").
+ * A name before a bare "was" or "had" ("Hortense was late") still gets through; the
  * judge is the backstop for that.
  */
 export function unknownNames(text: string, known: string[]): GateIssue[] {

@@ -111,11 +111,11 @@ describe('which shows On This Day may draw on', () => {
   })
 
   it('shows earlier captions to the writer without making them a source of facts', () => {
-    const brief = { ...otdBrief(), recent: ['In 1974 I saw Other Act with Dave.'] }
-    expect(renderSocialBrief(brief)).toContain('- In 1974 I saw Other Act with Dave.')
-    const problems = gateSocial({ ...GOOD, caption: `${GOOD.caption} Dave came in 1974.` }, brief).join(' | ')
+    const brief = { ...otdBrief(), recent: ['In 1974 I saw Other Act with Zebulon.'] }
+    expect(renderSocialBrief(brief)).toContain('- In 1974 I saw Other Act with Zebulon.')
+    const problems = gateSocial({ ...GOOD, caption: `${GOOD.caption} Zebulon came in 1974.` }, brief).join(' | ')
     expect(problems).toContain('It mentions 1974')
-    expect(problems).toContain('"Dave"')
+    expect(problems).toContain('"Zebulon"')
   })
 })
 
@@ -195,9 +195,9 @@ describe('the gates on social copy', () => {
   })
 
   it('catches a name, a year and a roof that are not in the brief', () => {
-    const bad = { ...GOOD, caption: 'Forty years ago today I saw The Band. Dave drove us to the hall in 1991.' }
+    const bad = { ...GOOD, caption: 'Forty years ago today I saw The Band. Zebulon drove us to the hall in 1991.' }
     const problems = gateSocial(bad, otdBrief(memory)).join(' | ')
-    expect(problems).toContain('"Dave"')
+    expect(problems).toContain('"Zebulon"')
     expect(problems).toContain('It mentions 1991')
     expect(problems).toContain('"hall"')
     // The same word is fine for a venue marked indoors.
