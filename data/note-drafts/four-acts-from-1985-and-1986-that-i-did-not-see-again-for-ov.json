@@ -1,7 +1,7 @@
 {
   "id": "four-acts-from-1985-and-1986-that-i-did-not-see-again-for-ov",
-  "headline": "Four bands from 1985 and 1986, seen again decades later",
-  "body": "Between August 1985 and April 1986 I saw New Order, Thompson Twins, Blancmange and The Alarm, and then I went more than thirty years without seeing any of them. New Order and Thompson Twins both played Irvine Meadows in 1985, Blancmange played Crawford Hall in Irvine the next February, and The Alarm played UCLA that April.\n\nThe Alarm came back first, 32 years later, on a long bill under The Human League at Huntington State Beach in May 2018. New Order took 37 years. My wife and I saw them at the Hollywood Bowl in October 2022, and they closed with Love Will Tear Us Apart, as they had at Irvine Meadows. I had no particular reason for going back to any of these bands. I had just kept listening to them all along.\n\nThompson Twins and Blancmange took over forty years, and then they turned up on the same bill, at the Pavilion Theatre in Glasgow in September 2026. Thompson Twins were a favorite of mine in my teens, and I liked getting to see them in the UK, near their home ground. About two weeks ahead I found out the tickets I had bought were VIP ones, so my wife and I met Tom Bailey before the show.\n\nWe came from Washington, D.C., where I worked on the Tuesday. We flew overnight to Edinburgh, landed Wednesday morning, took a car to Glasgow and rested for a couple of hours. We arrived at the theater to find the fire brigade outside on an alarm call and smoke coming from the building. After the trip we had just made, we laughed. It was only theatrical smoke, and everything was fine.",
+  "headline": "Four bands from 1985 and 1986 that I did not see again for over thirty years",
+  "body": "Between August 1985 and April 1986 I saw New Order, Thompson Twins, Blancmange and The Alarm, four shows inside eight months. I did not see any of them again for more than thirty years. There was no special reason I went back when I did. I had kept listening to all four through the years.\n\nThe Alarm were the first I saw again. I had seen them at UCLA in April 1986, and 32 years later they were one of nine acts at Huntington State Beach, on a bill headed by The Human League. They played six songs there, and they had played five of them at UCLA. They opened with Declaration and Marching On both times.\n\nNew Order took 37 years. I saw them at Irvine Meadows in August 1985 and at the Hollywood Bowl in October 2022, where they played with Pet Shop Boys and Paul Oakenfold. Ceremony, Age of Consent and Blue Monday were in both sets, and both nights ended with Love Will Tear Us Apart.\n\nThompson Twins and Blancmange took the longest, forty years, and I saw both again on one night, at the Pavilion Theatre in Glasgow in September 2026.\n\nMy wife was with me at the Hollywood Bowl and in Glasgow. Nobody was with me for both an early show and its return.",
   "shows": [
     "1985-08-23",
     "1985-11-02",
@@ -19,18 +19,18 @@
   "revisions": 2,
   "judgement": {
     "scores": {
-      "worthTelling": 4,
-      "wasThere": 4,
+      "worthTelling": 3,
+      "wasThere": 3,
       "plain": 4,
-      "faithful": 4
+      "faithful": 5
     },
     "mustFix": [
       {
-        "quote": "It was only theatrical smoke, and everything was fine.",
-        "problem": "This is close to word for word from the memory in the brief (\"It turned out to be theatrical smoke and everything was fine\"). Say it in his own words, for example: \"The smoke was part of the show.\""
+        "quote": "Nobody was with me for both an early show and its return.",
+        "problem": "This copies the brief's memory sentence almost word for word. It also ends the note on a bookkeeping line instead of something that happened. Cut it, or fold the fact into the sentence about his wife in his own phrasing."
       }
     ],
-    "summary": "The dates, gaps, venues and repeated closer all check out against the full list, and the Glasgow trip reads like a man telling a friend what happened. Fix the one sentence lifted almost verbatim from the brief, and the note can go up."
+    "summary": "Every fact checks out against the brief: the gaps, the five of six Alarm songs repeated with the same opening pair, New Order's shared songs and closer, and the bill count. The note leans on setlist comparison and leaves the forty-year Glasgow return as a bare line, so it reads more like a tally than a man telling a friend. The closing sentence is a near-copy of his own words and has to change."
   },
   "proof": null,
   "unresolved": []
