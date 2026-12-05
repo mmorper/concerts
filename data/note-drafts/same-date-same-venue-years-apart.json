@@ -1,7 +1,7 @@
 {
   "id": "same-date-same-venue-years-apart",
   "headline": "Same date, same venue, years apart",
-  "body": "On July 31, 2026 my wife and I saw Nile Rodgers at Pacific Amphitheatre in Costa Mesa. He played the Chic songs and a lot of others, Let's Dance and Like a Virgin among them. I had seen The Art of Noise at the same venue on July 31, 1986, forty years earlier to the day. The date meant nothing to me while we were there. I learned about the match later, and I think it's great.\n\nThe same thing happened at Universal Amphitheater, on December 21. In 1991 my girlfriend, now my wife, and I saw Siouxsie and the Banshees there, on a bill with Ian McCulloch, School of Fish, The Smithereens and The Wonder Stuff. On December 21, 2002 we were there again for The Brian Setzer Orchestra with Richard Cheese. Both nights were Saturdays, eleven years apart. The second was around when we had our first kid, and going to shows came a long way down the list.\n\nJune 10 has come up twice for Joe Jackson, at two different venues. My wife and I saw him at Wolftrap in Virginia in 2017 and at the Orpheum Theatre in Los Angeles five years later. Six songs were in both shows, Sunday Papers and Steppin' Out among them.\n\nFrom 2022 to 2024 we were at a show every November 16: Foals at the Hollywood Palladium, Devo at YouTube Theatre on the night Terri Nunn came out, then Cold War Kids at The Observatory in Santa Ana. We did not pick any of them for the date.",
+  "body": "On July 31, 1986, I saw The Art of Noise at Pacific Amphitheatre in Costa Mesa. On July 31, 2026, my wife and I were at Pacific Amphitheatre for Nile Rodgers, forty years to the day. I had no idea while we were there. When I worked it out later I was pleased.\n\nIt has happened once more, at Universal Amphitheater in Los Angeles. On December 21, 1991, I was there with my girlfriend, now my wife, for Siouxsie and the Banshees, on a bill with Ian McCulloch, School of Fish, The Smithereens and The Wonder Stuff. Eleven years later to the day she and I were there for The Brian Setzer Orchestra, with Richard Cheese. Both nights were Saturdays.\n\nI have seen Joe Jackson four times, and two of those were on June 10. My wife and I saw him at Wolftrap in Virginia in 2017 and at the Orpheum Theatre in Los Angeles in 2022. He played Is She Really Going Out With Him? and Steppin' Out both nights.\n\nThen there is November 16. Three years in a row my wife and I were at a show that night: Foals at the Hollywood Palladium in 2022, the night Terri Nunn came out with Devo at YouTube Theatre in 2023, and Cold War Kids at The Observatory in Santa Ana in 2024. We never planned that.",
   "shows": [
     "1986-07-31",
     "1991-12-21",
@@ -19,10 +19,25 @@
   "writer": "claude-fable-5-2",
   "judge": "claude-opus-5-5",
   "revisions": 2,
-  "judgement": null,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 3,
+      "plain": 4,
+      "faithful": 4
+    },
+    "mustFix": [
+      {
+        "quote": "When I worked it out later I was pleased.",
+        "problem": "The brief says he only found out afterwards, not that he worked it out himself. It also says he thinks it is great, a present feeling. Keep his meaning: he found out later and thinks it's great."
+      },
+      {
+        "quote": "Both nights were Saturdays.",
+        "problem": "This is a fact pulled from the data that adds nothing he remembers or cares about. It makes the paragraph read like a summary of records, not something told to a friend."
+      }
+    ],
+    "summary": "The facts check out: four Joe Jackson nights, eleven years at Universal, both songs on both setlists, and the Terri Nunn night named only in a clause. It still reads a little like a catalogue. Fix the 'worked it out' line, drop the Saturdays line and consider trimming the full 1991 bill so it sounds more like him talking."
+  },
   "proof": null,
-  "unresolved": [
-    "\"Let\" is not a known act, venue, place or title — a person's name?",
-    "\"Saturdays\" is not a known act, venue, place or title — a person's name?"
-  ]
+  "unresolved": []
 }
