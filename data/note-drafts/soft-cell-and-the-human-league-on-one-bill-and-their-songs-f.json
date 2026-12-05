@@ -1,0 +1,33 @@
+{
+  "id": "soft-cell-and-the-human-league-on-one-bill-and-their-songs-f",
+  "headline": "Bedsitter and Being Boiled at the Hollywood Bowl, after hearing them from Marc Almond and Heaven 17",
+  "body": "Soft Cell and The Human League were on the same bill at the Hollywood Bowl in June 2026, with Alison Moyet. Soft Cell played Bedsitter and The Human League played Being Boiled, and I had heard each of those songs years earlier from somebody else.\n\nBedsitter came from Marc Almond, Soft Cell's singer. He had a solo set at Hyundai Pavilion in San Bernardino in September 2003, on a day when fifteen acts played and The Cure headlined. That was almost twenty-three years before I saw Soft Cell.\n\nBeing Boiled came from Heaven 17, who closed with it at The Observatory in Santa Ana in October 2022. I heard it that night as a Human League song. The Human League released it as their first single in 1978, when Martyn Ware and Ian Craig Marsh were in the band, and Ware co-wrote it. The two of them left and formed Heaven 17 in 1980.\n\nMy wife and I had gone to the Bowl for The Human League and Alison Moyet. Both were outstanding, and I'd make a real effort to see either one again. Our seats were at the foot of the stage, and I took a lot of pictures.",
+  "shows": [
+    "2003-09-20",
+    "2022-10-01",
+    "2026-06-04"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 4
+    },
+    "mustFix": [
+      {
+        "quote": "Being Boiled came from Heaven 17, who closed with it",
+        "problem": "\"Came from\" reads as if Heaven 17 wrote the song, and the next sentences say it is The Human League's. Say he first heard it played by Heaven 17. The same fix applies to \"Bedsitter came from Marc Almond\"."
+      }
+    ],
+    "summary": "The facts check out against the brief: dates, the closing slot, the 1978 single, Ware and Marsh leaving in 1980, and \"almost twenty-three years\". It needs work before publishing. The \"came from\" wording muddles who the songs belong to, and \"from somebody else\" sits oddly when one of them is Soft Cell's own singer. The last paragraph about the seats and pictures drifts away from the songs and could be cut or tied back to them."
+  },
+  "proof": null,
+  "unresolved": []
+}
