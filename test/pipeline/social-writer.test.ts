@@ -502,9 +502,16 @@ describe('the retired social prompt', () => {
     expect(readFileSync(join(root, 'package.json'), 'utf8')).not.toContain('backfill:social')
   })
 
-  it('leaves On This Day with no way to publish or post: it writes a draft', () => {
+  it('leaves On This Day with no way to post, and one way to publish: the approved draft, behind --publish', () => {
     const cli = readFileSync(join(root, 'scripts/on-this-day/index.ts'), 'utf8')
     expect(cli).toContain('saveSocialDraft')
-    expect(cli).not.toMatch(/writeFileSync|renderCard|syndication\/run/)
+    expect(cli).not.toMatch(/syndication\/run/)
+    // The card and the store are written in one place, after checkDraft has let the draft through.
+    const publish = cli.slice(cli.indexOf('if (flag("publish"))'))
+    const rest = cli.slice(0, cli.indexOf('if (flag("publish"))'))
+    expect(rest).not.toMatch(/writeFileSync\(|renderCard\(/)
+    expect(publish.indexOf('checkDraft(')).toBeGreaterThan(-1)
+    expect(publish.indexOf('checkDraft(')).toBeLessThan(publish.indexOf('renderCard('))
+    expect(publish.match(/writeFileSync\(/g)).toHaveLength(1)
   })
 })

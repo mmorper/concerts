@@ -236,7 +236,7 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 
 | Time | Workflow | What it does |
 |---|---|---|
-| 07:00 daily | On This Day | Scores today; writes a **draft** if it clears the bar (it no longer publishes). **Most days: nothing.** |
+| 07:00 daily | On This Day | Scores today; writes a **draft** if it clears the bar. A draft is put on file only by the separate `publish` mode, on its day, after the owner has approved it. **Most days: nothing.** |
 | 08:00 Mondays | Liner Notes | Writes the weekly note |
 | 10:00 daily | **Syndicate** | Posts what is new. The only workflow that posts to a platform |
 | Hourly, 15:00–05:00 UTC | **Syndicate** (drip runs) | Sends one archived note if the spacing plan says one is due. Most runs send nothing |
@@ -265,6 +265,7 @@ npm run syndicate -- --limit 2 --no-jitter
 
 npm run generate:on-this-day             # draft today's On This Day post (writes a file, posts nothing)
 npm run generate:on-this-day -- --survey # a year of supply, no writes
+npm run generate:on-this-day -- --publish # today's approved draft becomes a card and a row in on-this-day.json; posts nothing
 npm run write:social                     # draft the social post for each passed note draft
 ```
 
@@ -333,10 +334,15 @@ Each draft records whether it passed, the judge's scores, and the caption's
 length on every channel beside that channel's limit. How it is written and
 what the gates check is in `LINER_NOTES_PIPELINE.md`, "The social writer".
 
-Nothing reads `data/social-drafts/` yet. Syndication still builds its payloads
-from `post.social` on a published note or On This Day post, so until a publish
-step copies a passed draft across, a new draft cannot be posted even with the
-kill switch off. The `social` copy already on eight published notes was
+Syndication builds its payloads from `post.social` on a published note or On
+This Day post, never from `data/social-drafts/`. One step copies a draft across,
+and only for On This Day: `generate:on-this-day -- --publish`
+(`scripts/on-this-day/publish.ts`). It refuses unless the draft passed its
+checks, carries `approvedOn` (set by hand on the owner's word, never by a
+model), is about the show the archive has for that day, and today is that day:
+the copy says "today", so a row entered early would go out early. It renders
+the card, adds the row and posts nothing. A note's social draft still has no
+publish step. The `social` copy already on eight published notes was
 written by the old prompt and is still there. Those eight are marked
 `doNotSyndicate`, so no run can send or re-send them. When a note's hook,
 caption and beats have been rewritten, remove its `doNotSyndicate` line.
@@ -584,7 +590,7 @@ checks for "no credentials configured" lines.
 | A post is `eligible: false` | The run log gives the reason. Usually no authored social copy, or no publishable media. |
 | `⏭ some-slug: claim check: "..." — ...` | A must-fix claim-check issue (#529) blocked the payload. The run log names the sentence and the evidence; fix the note at the source and re-run. |
 | `⚠ some-slug: claim check failed: ...` | The verifier itself failed (bad API response, malformed JSON) — the post is held, not published unchecked. Usually transient; re-run. |
-| On This Day wrote no draft | Expected on most days. `--survey` shows the year's supply. It never publishes: see *Social copy is drafted* above. |
+| On This Day wrote no draft | Expected on most days. `--survey` shows the year's supply. Drafting never publishes: see *Social copy is drafted* above. |
 
 ---
 

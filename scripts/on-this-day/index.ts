@@ -3,7 +3,9 @@
  * On This Day — CLI (#333).
  *
  * Writes a DRAFT of today's On This Day post to data/social-drafts/ and stops.
- * It renders no card, changes nothing in public/data and posts nothing. The
+ * It renders no card, changes nothing in public/data and posts nothing. With
+ * --publish it writes no draft: it takes the draft the owner approved for
+ * today, renders its card and adds it to on-this-day.json (see publish.ts). The
  * text is written by the social writer (scripts/liner-notes/write-social.ts):
  * brief, writer, code gates, then a judge on a different model.
  *
@@ -13,23 +15,26 @@
  *   npm run generate:on-this-day -- --brief         # print the brief; no model call, no file
  *   npm run generate:on-this-day -- --dry-run       # score and print; no model call, no file
  *   npm run generate:on-this-day -- --survey        # a year of supply, no writes
+ *   npm run generate:on-this-day -- --publish       # put today's APPROVED draft on file: card and on-this-day.json
  *
  * Most days produce nothing, and that is correct: a post is drafted only for a
  * show the owner was at, on a day that scores above the threshold.
  *
- * Requires ANTHROPIC_API_KEY, except for --brief, --dry-run and --survey.
+ * Requires ANTHROPIC_API_KEY, except for --brief, --dry-run, --survey and --publish.
  */
 
 import { config } from "dotenv";
 config({ override: true });
 
-import { existsSync, readFileSync } from "fs";
+import { existsSync, readFileSync, writeFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
 import { todayIn, type LeadPhoto, type LeadSetlist } from "../liner-notes/leads.ts";
 import { printSocialDraft, recentCaptions, renderSocialBrief, saveSocialDraft, writeSocial } from "../liner-notes/write-social.ts";
 import { buildPost, type BuildSources } from "./build.ts";
+import { renderCard } from "./card.ts";
+import { checkDraft, toPost, withPost, type ApprovedSocialDraft } from "./publish.ts";
 import { attendedShows, buildOnThisDayBrief } from "./brief.ts";
 import { calendarDay, candidateForDay, isPublishable, PUBLISH_THRESHOLD } from "./detect.ts";
 import { otdSlug, type OnThisDayData } from "./types.ts";
@@ -174,6 +179,24 @@ async function main(): Promise<void> {
 
   if (dryRun) {
     console.log("\n✅ --dry-run: stopping before the brief and the model call.\n");
+    return;
+  }
+
+  if (flag("publish")) {
+    const draftPath = join(ROOT, "data/social-drafts", `${built.post.slug}.json`);
+    if (!existsSync(draftPath)) throw new Error(`No draft for ${built.post.slug}. Draft it, and have the owner approve it, first.`);
+    const draft = JSON.parse(readFileSync(draftPath, "utf8")) as ApprovedSocialDraft;
+    checkDraft(draft, built.post, realToday);
+    const card = await renderCard(
+      built.post.slug,
+      { date: built.post.showDate, age: built.post.age, artist: built.post.artist, venue: built.post.venue, city: built.post.city, imageUrl: built.post.imageUrl, crop: built.post.crop },
+      { force: true },
+    );
+    // A card on a solid ground is bare type. The image resolved but could not be fetched, so the day does not publish.
+    if (card.usedFallback) throw new Error("The card's picture could not be fetched; a card of bare type is not published.");
+    const now = new Date().toISOString();
+    writeFileSync(STORE, JSON.stringify(withPost(store, toPost(draft, built.post, card.path, now), now), null, 2) + "\n");
+    console.log(`\n✅ ${built.post.slug} is on file with its card (${card.path}). Nothing was posted.\n`);
     return;
   }
 
