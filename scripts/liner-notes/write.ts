@@ -203,7 +203,8 @@ const COPIED_WORDS = 10;
  */
 function copiedRun(text: string, memories: string[], names: string[]): string | null {
   const words = (t: string) => t.toLowerCase().match(/[\p{L}\p{N}'’]+/gu) ?? [];
-  const named = new Set(names.flatMap(words));
+  // "The", "and" and "of" sit inside act and venue names but are not names.
+  const named = new Set(names.flatMap(words).filter(w => !/^(?:the|and|of|at|in|on|a|an|for|to|with|by)$/.test(w)));
   const body = words(text);
   const sources = memories.map(m => ` ${words(m).join(" ")} `);
   for (let i = 0; i + COPIED_WORDS <= body.length; i++) {
