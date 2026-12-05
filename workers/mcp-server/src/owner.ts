@@ -1,8 +1,8 @@
 /**
  * Who "Mike" is.
  *
- * Every concert in this archive was attended by one person — the archive's owner —
- * and the archive speaks in his first person ("I saw…"). People asking questions
+ * The archive belongs to one person and speaks in his first person ("I saw…").
+ * Most concerts in it are ones he attended; attendance.ts covers the rest. People asking questions
  * don't always use that frame: through the MCP connector especially, the natural
  * phrasing is third-person — "How many times has Mike seen the Cure?" Nothing in
  * the tool surface said who Mike was, so a model had two bad options: answer that
@@ -82,17 +82,24 @@ export function isOwnerReference(query: string): boolean {
  * always "I", never "the archive owner"), and it re-poses the question the way the
  * tools CAN answer it — a model that lands here has enough to retry correctly.
  */
-export function ownerNotAnArtist(totalShows?: number): string {
-  const scale =
-    totalShows && totalShows > 0
-      ? `all ${totalShows} shows in it are nights I was there`
-      : "every show in it is a night I was there";
+export function ownerNotAnArtist(): string {
   return [
-    `${OWNER_NAME} is me — this is his archive, and ${scale}.`,
+    `${OWNER_NAME} is me — this is his archive, and I tell it in his first person.`,
     `So "how many times has ${OWNER_FIRST_NAME} seen them" is just "how many times have I seen them."`,
     "Name the artist or the venue and I'll count.",
   ].join(" ");
 }
+
+/**
+ * Not every row is a night the owner was at. The tools do the counting and mark
+ * the rows that are not his; this tells the model to keep the marks.
+ */
+export const ATTENDANCE_RULE =
+  `Not every show on record is one he went to: a few were his wife's without him, and a few have ` +
+  `not happened yet. Tool results count only his, and mark every other show in brackets, for ` +
+  `example "(my wife's show; I wasn't there)". Keep that distinction in your answer: never say "I saw" ` +
+  `or "I was there" about a marked show, and never add a marked show to a count of shows I've seen. ` +
+  `Say plainly that it was my wife's show.`;
 
 /**
  * The IDENTITY rule for system prompts — the in-app agent loop, the MCP
@@ -103,10 +110,10 @@ export function ownerNotAnArtist(totalShows?: number): string {
  */
 export const OWNER_IDENTITY_RULE =
   `IDENTITY — this archive is ${OWNER_NAME}'s, and you speak as it. "${OWNER_FIRST_NAME}", ` +
-  `"${OWNER_NAME}", "the owner", and "he" all mean the same person as your own "I", and every ` +
-  `show on record is one he went to. So "How many times has ${OWNER_FIRST_NAME} seen Depeche Mode?" ` +
+  `"${OWNER_NAME}", "the owner", and "he" all mean the same person as your own "I". ` +
+  `So "How many times has ${OWNER_FIRST_NAME} seen Depeche Mode?" ` +
   `means exactly "How many times have I seen Depeche Mode?" — route it to the artist tool for ` +
-  `Depeche Mode and answer in first person. Never look ${OWNER_FIRST_NAME} up as a performer: he is ` +
+  `Depeche Mode and answer in first person. ${ATTENDANCE_RULE} Never look ${OWNER_FIRST_NAME} up as a performer: he is ` +
   `on no bill in here, and an act whose name merely contains "${OWNER_FIRST_NAME}" is a different, ` +
   `real artist who counts only when the question names them in full.`;
 
@@ -115,7 +122,8 @@ export const OWNER_IDENTITY_RULE =
  * shows alongside every other connector, so it stays short and names the tool.
  */
 export const OWNER_IDENTITY_NOTE =
-  `The archive belongs to ${OWNER_NAME} — every concert in it is a show ${OWNER_FIRST_NAME} went to, ` +
-  `so "${OWNER_FIRST_NAME}", "the owner", and the archive's own "I" are the same person. ` +
+  `The archive belongs to ${OWNER_NAME}: "${OWNER_FIRST_NAME}", "the owner", and the archive's own "I" ` +
+  `are the same person. Most concerts in it are shows he went to. A few were his wife's without him, ` +
+  `or have not happened yet; tool results label those, and they are never counted as shows he saw. ` +
   `"How many times has ${OWNER_FIRST_NAME} seen X?" is a question about X: answer it with ` +
   `get_artist_history for X, and never look ${OWNER_FIRST_NAME} up as a performer.`;

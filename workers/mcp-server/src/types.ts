@@ -29,6 +29,8 @@ export interface Concert {
   state: string;
   cityState: string;
   reference?: string;
+  /** Who went, from the sheet. Absent when the sheet does not say. See attendance.ts. */
+  attendedBy?: "me" | "wife" | "both";
   year: number;
   month: number;
   day: number;
@@ -196,7 +198,8 @@ export interface QueryUsageRecord {
   calls: number;
 }
 
-export const QUERY_DAILY_TOKEN_CAP = 250_000;
+// Raised from 250,000 when `query` began sending who attended each show (#762).
+export const QUERY_DAILY_TOKEN_CAP = 280_000;
 export const QUERY_DAILY_CALL_CAP = 8;
 
 // ---------- album-eras.json (v5.4, #270) ----------

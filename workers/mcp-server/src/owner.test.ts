@@ -71,19 +71,14 @@ describe("isOwnerReference", () => {
 
 describe("ownerNotAnArtist", () => {
   it("names the owner and redirects to a question the tools can answer", () => {
-    const text = ownerNotAnArtist(184);
+    const text = ownerNotAnArtist();
     expect(text).toContain(OWNER_NAME);
-    expect(text).toContain("184 shows");
     expect(text).toMatch(/name the artist or the venue/i);
   });
 
-  it("never says the owner isn't in the archive — he's in all of it", () => {
-    expect(ownerNotAnArtist(184)).not.toMatch(/isn't in the archive/i);
-  });
-
-  it("degrades to a countless phrasing when no total is available", () => {
-    expect(ownerNotAnArtist()).toContain("every show in it is a night I was there");
-    expect(ownerNotAnArtist(0)).toContain("every show in it is a night I was there");
+  it("never says the owner isn't in the archive, and never that he was at every show", () => {
+    expect(ownerNotAnArtist()).not.toMatch(/isn't in the archive/i);
+    expect(ownerNotAnArtist()).not.toMatch(/every show|all \d+ shows/i);
   });
 });
 

@@ -1,0 +1,91 @@
+name: Story Proposals
+
+# Asks a model for Liner Note ideas drawn from the archive's own data
+# (scripts/liner-notes/propose.ts; docs/LINER_NOTES_PIPELINE.md, "Story
+# Proposals"). It writes no note and posts nothing. The ideas are for the
+# owner to accept or decline in /interview.
+#
+# Manual only. One run is one model call. The proposals are printed in the run
+# summary; they are committed to data/story-proposals.json only when "save" is
+# ticked, so a first look costs nothing but the call.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'propose: ask the model. leads: print what it would be given, no model call.'
+        type: choice
+        default: propose
+        options:
+          - propose
+          - leads
+      save:
+        description: 'Commit new proposals to data/story-proposals.json'
+        type: boolean
+        default: false
+
+concurrency:
+  group: story-proposals
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Propose stories
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -o pipefail
+          if [ "$MODE" = "leads" ]; then
+            npm run -s propose:stories -- --leads | tee run.log
+          else
+            npm run -s propose:stories | tee run.log
+          fi
+          {
+            echo '### Story proposals'
+            echo
+            echo '```'
+            cat run.log
+            echo '```'
+            if [ "$MODE" != "leads" ] && [ -f data/story-proposals.json ]; then
+              echo
+              echo '<details><summary>data/story-proposals.json after this run</summary>'
+              echo
+              echo '```json'
+              cat data/story-proposals.json
+              echo '```'
+              echo
+              echo '</details>'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit proposals
+        if: inputs.save && inputs.mode == 'propose'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/story-proposals.json 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "No new proposals to commit."
+          else
+            git commit -m "content: story proposals [automated]"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

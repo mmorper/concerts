@@ -1,10 +1,10 @@
 {
   "version": "1",
-  "generatedAt": "2026-12-05T00:34:38.692Z",
+  "generatedAt": "2026-12-05T00:47:38.691Z",
   "coverage": {
-    "concertsWithSetlist": 119,
-    "totalConcerts": 186,
-    "distinctSongs": 2190
+    "concertsWithSetlist": 108,
+    "totalConcerts": 163,
+    "distinctSongs": 2054
   },
   "songs": [
     {
@@ -43,38 +43,10 @@
       ]
     },
     {
-      "name": "A Moment of Silence",
-      "count": 5,
-      "artists": [
-        "Streetlight Manifesto"
-      ]
-    },
-    {
-      "name": "A Moment of Violence",
-      "count": 5,
-      "artists": [
-        "Streetlight Manifesto"
-      ]
-    },
-    {
       "name": "Ball and Chain",
       "count": 5,
       "artists": [
         "Social Distortion"
-      ]
-    },
-    {
-      "name": "Everything Counts",
-      "count": 5,
-      "artists": [
-        "Depeche Mode"
-      ]
-    },
-    {
-      "name": "Here's to Life",
-      "count": 5,
-      "artists": [
-        "Streetlight Manifesto"
       ]
     },
     {
@@ -96,24 +68,10 @@
       ]
     },
     {
-      "name": "Somewhere in the Between",
-      "count": 5,
-      "artists": [
-        "Streetlight Manifesto"
-      ]
-    },
-    {
       "name": "Story of My Life",
       "count": 5,
       "artists": [
         "Social Distortion"
-      ]
-    },
-    {
-      "name": "The Big Sleep",
-      "count": 5,
-      "artists": [
-        "Streetlight Manifesto"
       ]
     },
     {
@@ -124,13 +82,6 @@
       ]
     },
     {
-      "name": "Watch It Crash",
-      "count": 5,
-      "artists": [
-        "Streetlight Manifesto"
-      ]
-    },
-    {
       "name": "#1 Crush",
       "count": 4,
       "artists": [
@@ -138,7 +89,14 @@
       ]
     },
     {
-      "name": "A Better Place, a Better Time",
+      "name": "A Moment of Silence",
+      "count": 4,
+      "artists": [
+        "Streetlight Manifesto"
+      ]
+    },
+    {
+      "name": "A Moment of Violence",
       "count": 4,
       "artists": [
         "Streetlight Manifesto"
@@ -156,6 +114,13 @@
       "count": 4,
       "artists": [
         "Social Distortion"
+      ]
+    },
+    {
+      "name": "Everything Counts",
+      "count": 4,
+      "artists": [
+        "Depeche Mode"
       ]
     },
     {
@@ -185,6 +150,13 @@
       ]
     },
     {
+      "name": "Here's to Life",
+      "count": 4,
+      "artists": [
+        "Streetlight Manifesto"
+      ]
+    },
+    {
       "name": "I Think I'm Paranoid",
       "count": 4,
       "artists": [
@@ -199,25 +171,17 @@
       ]
     },
     {
-      "name": "Never Let Me Down Again",
-      "count": 4,
-      "artists": [
-        "Depeche Mode"
-      ]
-    },
-    {
-      "name": "Notorious",
-      "count": 4,
-      "artists": [
-        "Duran Duran",
-        "Nile Rodgers"
-      ]
-    },
-    {
       "name": "So Far Away",
       "count": 4,
       "artists": [
         "Social Distortion"
+      ]
+    },
+    {
+      "name": "Somewhere in the Between",
+      "count": 4,
+      "artists": [
+        "Streetlight Manifesto"
       ]
     },
     {
@@ -237,7 +201,14 @@
       ]
     },
     {
-      "name": "The Three of Us",
+      "name": "The Big Sleep",
+      "count": 4,
+      "artists": [
+        "Streetlight Manifesto"
+      ]
+    },
+    {
+      "name": "Watch It Crash",
       "count": 4,
       "artists": [
         "Streetlight Manifesto"
@@ -259,17 +230,17 @@
       ]
     },
     {
+      "name": "A Better Place, a Better Time",
+      "count": 3,
+      "artists": [
+        "Streetlight Manifesto"
+      ]
+    },
+    {
       "name": "A Prayer for the Unborn",
       "count": 3,
       "artists": [
         "Gary Numan"
-      ]
-    },
-    {
-      "name": "A Question of Time",
-      "count": 3,
-      "artists": [
-        "Depeche Mode"
       ]
     },
     {
@@ -292,13 +263,6 @@
       "artists": [
         "Colin Hay",
         "Devo"
-      ]
-    },
-    {
-      "name": "Behind the Wheel",
-      "count": 3,
-      "artists": [
-        "Depeche Mode"
       ]
     },
     {
@@ -352,14 +316,6 @@
       ]
     },
     {
-      "name": "Dead Man's Party",
-      "count": 3,
-      "artists": [
-        "Danny Elfman",
-        "Oingo Boingo"
-      ]
-    },
-    {
       "name": "Do What You Want",
       "count": 3,
       "artists": [
@@ -390,24 +346,10 @@
       ]
     },
     {
-      "name": "Enjoy the Silence",
-      "count": 3,
-      "artists": [
-        "Depeche Mode"
-      ]
-    },
-    {
       "name": "Everything Comes Down to This",
       "count": 3,
       "artists": [
         "Gary Numan"
-      ]
-    },
-    {
-      "name": "Failing, Flailing",
-      "count": 3,
-      "artists": [
-        "Streetlight Manifesto"
       ]
     },
     {
@@ -438,13 +380,6 @@
       "count": 3,
       "artists": [
         "Gary Numan"
-      ]
-    },
-    {
-      "name": "Hungry Like the Wolf",
-      "count": 3,
-      "artists": [
-        "Duran Duran"
       ]
     },
     {
@@ -511,13 +446,6 @@
       ]
     },
     {
-      "name": "Master and Servant",
-      "count": 3,
-      "artists": [
-        "Depeche Mode"
-      ]
-    },
-    {
       "name": "Metal",
       "count": 3,
       "artists": [
@@ -546,11 +474,26 @@
       ]
     },
     {
+      "name": "Never Let Me Down Again",
+      "count": 3,
+      "artists": [
+        "Depeche Mode"
+      ]
+    },
+    {
       "name": "Nobody's Diary",
       "count": 3,
       "artists": [
         "Alison Moyet",
         "Yaz"
+      ]
+    },
+    {
+      "name": "Notorious",
+      "count": 3,
+      "artists": [
+        "Duran Duran",
+        "Nile Rodgers"
       ]
     },
     {
@@ -580,13 +523,6 @@
       "count": 3,
       "artists": [
         "Social Distortion"
-      ]
-    },
-    {
-      "name": "Personal Jesus",
-      "count": 3,
-      "artists": [
-        "Depeche Mode"
       ]
     },
     {
@@ -656,13 +592,6 @@
       ]
     },
     {
-      "name": "Save a Prayer",
-      "count": 3,
-      "artists": [
-        "Duran Duran"
-      ]
-    },
-    {
       "name": "Secret World",
       "count": 3,
       "artists": [
@@ -714,25 +643,10 @@
       ]
     },
     {
-      "name": "Staring at the Sun",
-      "count": 3,
-      "artists": [
-        "The Offspring",
-        "U2"
-      ]
-    },
-    {
       "name": "Steppin' Out",
       "count": 3,
       "artists": [
         "Joe Jackson"
-      ]
-    },
-    {
-      "name": "Stripped",
-      "count": 3,
-      "artists": [
-        "Depeche Mode"
       ]
     },
     {
@@ -757,10 +671,10 @@
       ]
     },
     {
-      "name": "The Wild Boys",
+      "name": "The Three of Us",
       "count": 3,
       "artists": [
-        "Duran Duran"
+        "Streetlight Manifesto"
       ]
     },
     {
@@ -805,20 +719,6 @@
       "count": 3,
       "artists": [
         "Garbage"
-      ]
-    },
-    {
-      "name": "With Any Sort of Certainty",
-      "count": 3,
-      "artists": [
-        "Streetlight Manifesto"
-      ]
-    },
-    {
-      "name": "World in My Eyes",
-      "count": 3,
-      "artists": [
-        "Depeche Mode"
       ]
     },
     {
@@ -906,6 +806,13 @@
       ]
     },
     {
+      "name": "A Question of Time",
+      "count": 2,
+      "artists": [
+        "Depeche Mode"
+      ]
+    },
+    {
       "name": "A Slow Song",
       "count": 2,
       "artists": [
@@ -917,13 +824,6 @@
       "count": 2,
       "artists": [
         "The Cure"
-      ]
-    },
-    {
-      "name": "A View to a Kill",
-      "count": 2,
-      "artists": [
-        "Duran Duran"
       ]
     },
     {
@@ -1055,6 +955,13 @@
       ]
     },
     {
+      "name": "Behind the Wheel",
+      "count": 2,
+      "artists": [
+        "Depeche Mode"
+      ]
+    },
+    {
       "name": "Best of You",
       "count": 2,
       "artists": [
@@ -1080,13 +987,6 @@
       "count": 2,
       "artists": [
         "Snarky Puppy"
-      ]
-    },
-    {
-      "name": "Black Celebration",
-      "count": 2,
-      "artists": [
-        "Depeche Mode"
       ]
     },
     {
@@ -1229,14 +1129,6 @@
       ]
     },
     {
-      "name": "Careless Whisper",
-      "count": 2,
-      "artists": [
-        "George Michael",
-        "Wham!"
-      ]
-    },
-    {
       "name": "Ceremony",
       "count": 2,
       "artists": [
@@ -1365,6 +1257,13 @@
       ]
     },
     {
+      "name": "Dead Man's Party",
+      "count": 2,
+      "artists": [
+        "Danny Elfman"
+      ]
+    },
+    {
       "name": "Dear Lover",
       "count": 2,
       "artists": [
@@ -1464,13 +1363,6 @@
       ]
     },
     {
-      "name": "Down, Down, Down to Mephisto's Cafe",
-      "count": 2,
-      "artists": [
-        "Streetlight Manifesto"
-      ]
-    },
-    {
       "name": "Dreaming",
       "count": 2,
       "artists": [
@@ -1493,17 +1385,17 @@
       ]
     },
     {
+      "name": "Enjoy the Silence",
+      "count": 2,
+      "artists": [
+        "Depeche Mode"
+      ]
+    },
+    {
       "name": "Even Though Our Love Is Doomed",
       "count": 2,
       "artists": [
         "Garbage"
-      ]
-    },
-    {
-      "name": "Everlasting Love",
-      "count": 2,
-      "artists": [
-        "Howard Jones"
       ]
     },
     {
@@ -1514,15 +1406,14 @@
       ]
     },
     {
-      "name": "Everything She Wants",
+      "name": "Everything Went Numb",
       "count": 2,
       "artists": [
-        "George Michael",
-        "Wham!"
+        "Streetlight Manifesto"
       ]
     },
     {
-      "name": "Everything Went Numb",
+      "name": "Failing, Flailing",
       "count": 2,
       "artists": [
         "Streetlight Manifesto"
@@ -1622,14 +1513,6 @@
       ]
     },
     {
-      "name": "Girl",
-      "count": 2,
-      "artists": [
-        "Beck",
-        "Joe Jackson"
-      ]
-    },
-    {
       "name": "Girl U Want",
       "count": 2,
       "artists": [
@@ -1658,14 +1541,6 @@
       ]
     },
     {
-      "name": "Good Times",
-      "count": 2,
-      "artists": [
-        "Wham!",
-        "Yaz"
-      ]
-    },
-    {
       "name": "Gotta Get Away",
       "count": 2,
       "artists": [
@@ -1677,14 +1552,6 @@
       "count": 2,
       "artists": [
         "Devo"
-      ]
-    },
-    {
-      "name": "Halo",
-      "count": 2,
-      "artists": [
-        "Depeche Mode",
-        "Gary Numan"
       ]
     },
     {
@@ -1708,14 +1575,6 @@
       "artists": [
         "Blondie",
         "Mini Mansions"
-      ]
-    },
-    {
-      "name": "Heartbeat",
-      "count": 2,
-      "artists": [
-        "Bat Fangs",
-        "Wham!"
       ]
     },
     {
@@ -1751,6 +1610,13 @@
       "count": 2,
       "artists": [
         "The Human League"
+      ]
+    },
+    {
+      "name": "Hungry Like the Wolf",
+      "count": 2,
+      "artists": [
+        "Duran Duran"
       ]
     },
     {
@@ -2019,6 +1885,13 @@
       ]
     },
     {
+      "name": "Master and Servant",
+      "count": 2,
+      "artists": [
+        "Depeche Mode"
+      ]
+    },
+    {
       "name": "Maxwell Murder",
       "count": 2,
       "artists": [
@@ -2111,20 +1984,6 @@
       ]
     },
     {
-      "name": "New Religion",
-      "count": 2,
-      "artists": [
-        "Duran Duran"
-      ]
-    },
-    {
-      "name": "New Song",
-      "count": 2,
-      "artists": [
-        "Howard Jones"
-      ]
-    },
-    {
       "name": "Nihilism",
       "count": 2,
       "artists": [
@@ -2143,13 +2002,6 @@
       "count": 2,
       "artists": [
         "Garbage"
-      ]
-    },
-    {
-      "name": "No One Is to Blame",
-      "count": 2,
-      "artists": [
-        "Howard Jones"
       ]
     },
     {
@@ -2267,6 +2119,13 @@
       ]
     },
     {
+      "name": "Personal Jesus",
+      "count": 2,
+      "artists": [
+        "Depeche Mode"
+      ]
+    },
+    {
       "name": "Pictures of You",
       "count": 2,
       "artists": [
@@ -2278,21 +2137,6 @@
       "count": 2,
       "artists": [
         "The Cure"
-      ]
-    },
-    {
-      "name": "Play That Funky Music",
-      "count": 2,
-      "artists": [
-        "George Michael",
-        "Trouble Funk"
-      ]
-    },
-    {
-      "name": "Policy of Truth",
-      "count": 2,
-      "artists": [
-        "Depeche Mode"
       ]
     },
     {
@@ -2417,6 +2261,13 @@
       ]
     },
     {
+      "name": "Save a Prayer",
+      "count": 2,
+      "artists": [
+        "Duran Duran"
+      ]
+    },
+    {
       "name": "Seconds",
       "count": 2,
       "artists": [
@@ -2449,13 +2300,6 @@
       "count": 2,
       "artists": [
         "The Cure"
-      ]
-    },
-    {
-      "name": "Shake the Disease",
-      "count": 2,
-      "artists": [
-        "Depeche Mode"
       ]
     },
     {
@@ -2493,13 +2337,6 @@
       "count": 2,
       "artists": [
         "The Alarm"
-      ]
-    },
-    {
-      "name": "Skin Trade",
-      "count": 2,
-      "artists": [
-        "Duran Duran"
       ]
     },
     {
@@ -2574,10 +2411,10 @@
       ]
     },
     {
-      "name": "Strangelove",
+      "name": "Staring at the Sun",
       "count": 2,
       "artists": [
-        "Depeche Mode"
+        "The Offspring"
       ]
     },
     {
@@ -2592,6 +2429,13 @@
       "count": 2,
       "artists": [
         "The Alarm"
+      ]
+    },
+    {
+      "name": "Stripped",
+      "count": 2,
+      "artists": [
+        "Depeche Mode"
       ]
     },
     {
@@ -2752,6 +2596,13 @@
       ]
     },
     {
+      "name": "The Wild Boys",
+      "count": 2,
+      "artists": [
+        "Duran Duran"
+      ]
+    },
+    {
       "name": "The Wild Rover",
       "count": 2,
       "artists": [
@@ -2778,13 +2629,6 @@
       "count": 2,
       "artists": [
         "Snarky Puppy"
-      ]
-    },
-    {
-      "name": "Things Can Only Get Better",
-      "count": 2,
-      "artists": [
-        "Howard Jones"
       ]
     },
     {
@@ -2860,14 +2704,6 @@
       ]
     },
     {
-      "name": "Vertigo",
-      "count": 2,
-      "artists": [
-        "Mini Mansions",
-        "U2"
-      ]
-    },
-    {
       "name": "Volcano",
       "count": 2,
       "artists": [
@@ -2929,13 +2765,6 @@
       "count": 2,
       "artists": [
         "Snarky Puppy"
-      ]
-    },
-    {
-      "name": "What Is Love?",
-      "count": 2,
-      "artists": [
-        "Howard Jones"
       ]
     },
     {
@@ -3025,10 +2854,17 @@
       ]
     },
     {
-      "name": "Would You Be Impressed?",
+      "name": "With Any Sort of Certainty",
       "count": 2,
       "artists": [
         "Streetlight Manifesto"
+      ]
+    },
+    {
+      "name": "World in My Eyes",
+      "count": 2,
+      "artists": [
+        "Depeche Mode"
       ]
     },
     {
@@ -3050,13 +2886,6 @@
       "count": 2,
       "artists": [
         "Joe Jackson"
-      ]
-    },
-    {
-      "name": "You Know I Love You, Don't You?",
-      "count": 2,
-      "artists": [
-        "Howard Jones"
       ]
     },
     {

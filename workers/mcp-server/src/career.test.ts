@@ -35,6 +35,7 @@ function mk(date: string, headliner: string, venue: string): Concert {
     dayOfWeek: "",
     decade: `${Math.floor(y / 10) * 10}s`,
     location: { lat: 0, lng: 0 },
+    attendedBy: "me",
   };
 }
 

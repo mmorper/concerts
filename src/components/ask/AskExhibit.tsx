@@ -54,6 +54,8 @@ function ArtistCard({ exhibit, archive }: { exhibit: ArtistExhibit; archive: Arc
   const caption = (p: Photo) => photoCaption(p, { aboutAct: exhibit.slug, ...lookups })
   const viewer = useFrameOpener(archive, trackPhotoOpened('artist'))
   const portrait = <Portrait name={exhibit.name} image={f.meta?.image} color={color} className="ask-act-sourced" />
+  // Today in California, as YYYY-MM-DD: the same line the Workers draw for "has happened".
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date())
 
   return (
     <Frame>
@@ -77,13 +79,15 @@ function ArtistCard({ exhibit, archive }: { exhibit: ArtistExhibit; archive: Arc
             const thumb = photos[0] ?? null
             const poster = nightClips[0]?.poster
             const opening = c.headlinerNormalized !== exhibit.slug ? `opening for ${c.headliner}` : ''
+            // The list holds every night on record; say which were not mine (#762).
+            const whose = c.date >= today ? 'coming up' : c.attendedBy === 'wife' ? "my wife's show" : ''
             const href = setlistDeepLink(exhibit.slug, c.date)
             return (
               <a key={c.id} className="ask-act-night" href={href} onClick={() => trackDeepLink('artist', href)}>
                 <span className="d">{fmtDate(c.date)}</span>
                 <span className="v">
                   <span className="n">{c.venue}</span>
-                  <span className="c">{[c.city, opening].filter(Boolean).join(' · ')}</span>
+                  <span className="c">{[c.city, opening, whose].filter(Boolean).join(' · ')}</span>
                 </span>
                 {media && (
                   <span className="m">

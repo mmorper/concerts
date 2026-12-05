@@ -50,6 +50,7 @@ import {
 } from "../../mcp-server/src/media.js";
 import { albumInfo, albumExhibit } from "./album-info.js";
 import { OWNER_FIRST_NAME } from "../../mcp-server/src/owner.js";
+import { isMine, todayISO } from "../../mcp-server/src/attendance.js";
 import type { Env } from "./types.js";
 import type { ChipData } from "./chips.js";
 import type { AlbumIdentity, Exhibit, EntityRef } from "./exhibits.js";
@@ -108,7 +109,7 @@ export const TOOL_DEFS = [
     description:
       "Everything I remember about an artist — every show, every venue, every year. " +
       `This is the tool for "how many times has ${OWNER_FIRST_NAME} seen X?" — pass X, the artist. ` +
-      `${OWNER_FIRST_NAME} is my owner, not a performer; every show in here is already his.`,
+      `${OWNER_FIRST_NAME} is my owner, not a performer. The count is the shows he was at; a show that was his wife's without him is listed separately and labelled.`,
     input_schema: {
       type: "object",
       properties: { artist: { type: "string" } },
@@ -280,14 +281,14 @@ function venueRef(venues: Parameters<typeof resolveVenue>[0], name: string): Ent
   return { entity: "venue", slug: v.normalizedName, name: v.name, deepLink: venueDeepLink(v.normalizedName) };
 }
 
-// The genuinely-upcoming shows (date strictly after `today`). Haiku can't reliably compare dates
+// The upcoming shows (dated today or later, the same line attendance.ts draws). Haiku can't reliably compare dates
 // (it treats same-month shows as "upcoming"), so instead of asking it to do the math we hand it
 // the short, explicit list of future shows and tell it everything else is past. Deterministic.
 export async function getUpcomingShows(env: Env, today: string): Promise<string[]> {
   const data = await getConcerts(asReused(env), bgCtx);
   if (!data) return [];
   return data.concerts
-    .filter((c) => c.date > today)
+    .filter((c) => c.date >= today)
     .sort((a, b) => a.date.localeCompare(b.date))
     .map((c) => `${c.headliner} at ${c.venue} (${c.date})`);
 }
@@ -295,13 +296,12 @@ export async function getUpcomingShows(env: Env, today: string): Promise<string[
 // Haiku can't reliably judge past-vs-upcoming from dates, so we hand it the verdict inline in the
 // tool result (right next to the dates it's reading) — far more reliable than asking it to infer.
 function timingNote(shows: { date: string }[], today: string): string {
-  const upcoming = shows.filter((c) => c.date > today);
+  const upcoming = shows.filter((c) => c.date >= today);
   if (!upcoming.length) return "\n\n(Timing — authoritative, do not re-judge: every show above has ALREADY HAPPENED.)";
   return `\n\n(Timing — authoritative, do not re-judge: of the shows above, only ${upcoming
     .map((c) => c.date)
     .join(", ")} ${upcoming.length === 1 ? "is" : "are"} still UPCOMING; every other show has ALREADY HAPPENED.)`;
 }
-const todayISO = () => new Date().toISOString().slice(0, 10);
 
 // A concert carries its own slugs, so a list row needs no resolver — just shape it.
 type ConcertLike = {
@@ -347,7 +347,8 @@ export const RANKED_ACTS = 5;
  */
 export function actsExhibit(concerts: Parameters<typeof tallyActs>[0], aliases: Parameters<typeof tallyActs>[1], today: string): Exhibit | undefined {
   const acts = tallyActs(
-    concerts.filter((c) => c.date < today),
+    // "The artists I've seen most" is about the owner's nights only.
+    concerts.filter((c) => isMine(c, today)),
     aliases,
   ).slice(0, RANKED_ACTS);
   if (!acts.length) return undefined;
@@ -485,9 +486,10 @@ export async function dispatchTool(env: Env, name: string, input: Input): Promis
     case "on_this_day": {
       const data = await getConcerts(e, bgCtx);
       if (!data) return { text: DATA_UNAVAILABLE };
-      const now = new Date();
-      const month = num(input.month) ?? now.getUTCMonth() + 1;
-      const day = num(input.day) ?? now.getUTCDate();
+      // "Today" is the date in California, as everywhere else in Ask.
+      const [, thisMonth, thisDay] = todayISO().split("-").map(Number);
+      const month = num(input.month) ?? thisMonth;
+      const day = num(input.day) ?? thisDay;
       const { text, matches } = onThisDay(data.concerts, month, day);
       if (!matches.length) return { text }; // plain ("a quiet date")
       const media = await getMediaIndex(e, bgCtx);
@@ -592,10 +594,11 @@ export async function dispatchTool(env: Env, name: string, input: Input): Promis
       const data = await getConcerts(e, bgCtx);
       if (!data) return { text: DATA_UNAVAILABLE };
       const today = todayISO();
-      // Only shows that have ALREADY happened (date ≤ today), newest first — the deterministic
-      // answer to "most recent / last seen", so the model can't reach for an upcoming show.
+      // Only shows the owner was at that have ALREADY happened, newest first — the deterministic
+      // answer to "most recent / last seen", so the model can't reach for an upcoming show
+      // or one that was his wife's.
       const past = data.concerts
-        .filter((c) => c.date <= today)
+        .filter((c) => isMine(c, today))
         .sort((a, b) => b.date.localeCompare(a.date));
       if (!past.length) return { text: "I don't have any past shows on record yet." };
       const limit = Math.min(num(input.limit) ?? 5, 25);

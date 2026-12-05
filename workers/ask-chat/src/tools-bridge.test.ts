@@ -140,7 +140,7 @@ describe("noMediaExhibit — a media question with no media lists the shows inst
 
 describe("actsExhibit — the collection overall becomes the seen-most ranking", () => {
   const night = (date: string, headliner: string, openers: string[] = []) =>
-    ({ id: date, date, year: Number(date.slice(0, 4)), headliner, headlinerNormalized: headliner.toLowerCase().replace(/[^a-z0-9]+/g, "-"), openers }) as never;
+    ({ id: date, date, year: Number(date.slice(0, 4)), headliner, headlinerNormalized: headliner.toLowerCase().replace(/[^a-z0-9]+/g, "-"), openers, attendedBy: "me" }) as never;
 
   it("ranks acts across headlining and opening, with each one's years and link", () => {
     const shows = [night("2003-08-24", "The Human League", ["The English Beat"]), night("2024-01-01", "The English Beat"), night("2010-01-01", "Solo")];
@@ -162,6 +162,14 @@ describe("actsExhibit — the collection overall becomes the seen-most ranking",
     const slugs = ex && ex.kind === "acts" ? ex.acts.map((a) => a.artist.slug) : [];
     expect(slugs).toHaveLength(RANKED_ACTS);
     expect(slugs).not.toContain("future");
+  });
+
+  it("leaves out shows that were his wife's, or that have no record of who went (#762)", () => {
+    const hers = { ...(night("1987-06-30", "Hers") as object), attendedBy: "wife" } as never;
+    const unknown = { ...(night("1988-06-30", "Unknown") as object), attendedBy: undefined } as never;
+    const ex = actsExhibit([night("2020-01-01", "Mine"), hers, hers, unknown, unknown], EMPTY_ALIAS_INDEX, "2026-11-02");
+    const slugs = ex && ex.kind === "acts" ? ex.acts.map((a) => a.artist.slug) : [];
+    expect(slugs).toEqual(["mine"]);
   });
 
   it("has no card for an empty archive", () => {

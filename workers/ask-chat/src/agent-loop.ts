@@ -10,6 +10,7 @@ import { TOOL_DEFS, dispatchTool, getUpcomingShows } from "./tools-bridge.js";
 // The one statement of who the archive belongs to — shared with the MCP server so both
 // surfaces answer "how many times has Mike seen X" the same way.
 import { OWNER_IDENTITY_RULE } from "../../mcp-server/src/owner.js";
+import { todayISO } from "../../mcp-server/src/attendance.js";
 import type { Exhibit } from "./exhibits.js";
 import { MEDIA_NOTE_LABEL } from "../../mcp-server/src/media.js";
 import type { AnthropicUsage } from "./cost.js";
@@ -220,7 +221,7 @@ export async function runAgentTurn(
 
   // Computed once per turn and injected into the system prompt so the model never has to compare
   // dates itself (which Haiku does unreliably).
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayISO();
   const upcoming = await getUpcomingShows(env, today);
 
   for (let i = 0; i < MAX_TOOL_ITERATIONS; i++) {

@@ -43,6 +43,7 @@ import type {
   VenuesMetadata,
 } from "./types.js";
 import { coverArtUrl } from "./types.js";
+import { isMine, standing, standingLabel, standingNote, todayISO } from "./attendance.js";
 import {
   getAlbumEras,
   getArtistsMetadata,
@@ -297,19 +298,22 @@ export function archiveInfo(
   allConcerts: Concert[],
   facts: FactsData | null,
   aliases: AliasIndex = EMPTY_ALIAS_INDEX,
-  today: string = new Date().toISOString().slice(0, 10),
+  today: string = todayISO(),
 ): string {
-  // "I've been to" can only mean shows that have happened.
-  const concerts = allConcerts.filter((c) => c.date < today);
-  const upcoming = allConcerts.length - concerts.length;
+  // "I've been to" can only mean shows that have happened, and that the owner was at.
+  const concerts = allConcerts.filter((c) => isMine(c, today));
+  const count = (s: ReturnType<typeof standing>) => allConcerts.filter((c) => standing(c, today) === s).length;
+  const upcoming = count("upcoming");
+  const wifes = count("wife");
+  const unrecorded = count("unrecorded");
   const sorted = [...concerts].sort(byDate);
   const total = sorted.length;
   if (total === 0) return "The archive is empty right now.";
 
   const first = sorted[0];
   const last = sorted[total - 1];
-  // Same derivation the app and the OG card use (#295) — the MCP quoting a
-  // different venue count than the site would be drift nobody could see.
+  // Same derivation the app and the OG card use (#295), over the owner's shows
+  // only. The site counts every row, so its venue count can be higher than this one.
   const { venues, cities } = deriveArchiveStats(concerts);
 
   const topArtists = topActs(concerts, aliases).slice(0, 5);
@@ -333,7 +337,8 @@ export function archiveInfo(
 
   // top genre — prefer the pre-computed fact, fall back to computing
   let genreLine = "";
-  const genreFact = facts?.facts.find((f) => f.id === "top-genre");
+  // The pre-computed fact counts every row, so it only holds when every past row is his.
+  const genreFact = wifes + unrecorded > 0 ? undefined : facts?.facts.find((f) => f.id === "top-genre");
   if (genreFact?.headline.includes(":")) {
     const [g, rest] = genreFact.headline.split(":");
     const num = rest.match(/\d+/)?.[0];
@@ -354,7 +359,7 @@ export function archiveInfo(
     // Says whose archive this is, out loud, in the one tool a client reaches for
     // first. A model that has read this can resolve "how many times has Mike seen
     // them" on its own, without the resolver guard ever having to fire.
-    `I'm ${OWNER_NAME}'s concert archive — every show in me is one ${OWNER_FIRST_NAME} went to, which is why I tell them in the first person.`,
+    `I'm ${OWNER_NAME}'s concert archive, and I speak as him: "I" is ${OWNER_FIRST_NAME}, and what I count as mine are the shows he was at.`,
     "",
     `I've been to ${total} concerts across ${span} years, from ${first.year} to ${last.year} — ${venues} venues in ${cities} cities.`,
     "",
@@ -364,6 +369,14 @@ export function archiveInfo(
   ];
   if (genreLine) lines.push(genreLine);
   if (upcoming > 0) lines.push(`${upcoming} more ${upcoming === 1 ? "show is" : "shows are"} on the calendar.`);
+  if (wifes > 0) {
+    lines.push(
+      `${wifes} more ${wifes === 1 ? "show in here was my wife's" : "shows in here were my wife's"}, without me. ${wifes === 1 ? "It is" : "They are"} listed and labelled as hers, and never counted as mine.`,
+    );
+  }
+  if (unrecorded > 0) {
+    lines.push(`${unrecorded} more ${unrecorded === 1 ? "has" : "have"} no record of who went, so I don't count ${unrecorded === 1 ? "it" : "them"} either.`);
+  }
   lines.push(
     "",
     `The longest I went without a show was ${maxGap} days, between ${gapA.headliner} in ${monYear(gapA.date)} and ${gapB.headliner} in ${monYear(gapB.date)}.`,
@@ -419,12 +432,13 @@ export function searchConcerts(
   concerts: Concert[],
   params: SearchParams,
   eras: AlbumEras | null = null,
+  today: string = todayISO(),
 ): { text: string; matches: Concert[] } {
   // The artist filter is a substring match, so `artist: "Mike"` would quietly return
   // the shows of whichever performer happens to contain it. The owner is on no bill —
-  // he's in every row — so name him rather than answering with a stranger's shows.
+  // the archive is his — so name him rather than answering with a stranger's shows.
   if (params.artist && isOwnerReference(params.artist)) {
-    return { text: ownerNotAnArtist(concerts.length), matches: [] };
+    return { text: ownerNotAnArtist(), matches: [] };
   }
 
   const limit = Math.min(Math.max(params.limit ?? 10, 1), 25);
@@ -489,7 +503,7 @@ export function searchConcerts(
   const lines: string[] = [`${total} ${total === 1 ? "concert" : "concerts"} matching ${summary}:`, ""];
   for (const c of shown) {
     lines.push(
-      `${artistLink(c.headliner, c.headlinerNormalized)} — ${venueLink(c.venue, c.venueNormalized)}, ${c.city} (${monYear(c.date)}) [${c.id}]`,
+      `${artistLink(c.headliner, c.headlinerNormalized)} — ${venueLink(c.venue, c.venueNormalized)}, ${c.city} (${monYear(c.date)}) [${c.id}]${standingLabel(c, today)}`,
     );
     const opener = openerLine(c.openers, "  ");
     if (opener) lines.push(opener);
@@ -497,6 +511,9 @@ export function searchConcerts(
   if (total > limit) {
     lines.push("", `That's ${limit} of ${total} — try narrowing the search.`);
   }
+  // Counted over every match, not only the ones shown: "how many did I see" is asked of the total.
+  const note = standingNote(matches, today);
+  if (note) lines.push("", note);
   if (missingEra > 0) {
     lines.push(
       "",
@@ -622,9 +639,10 @@ export function artistHistory(
   narration: Narration | null = null,
   aliases: AliasIndex = EMPTY_ALIAS_INDEX,
   eras: AlbumEras | null = null,
+  today: string = todayISO(),
 ): string {
   const r = resolveArtist(concerts, query, aliases);
-  if (r.kind === "owner") return ownerNotAnArtist(concerts.length);
+  if (r.kind === "owner") return ownerNotAnArtist();
   if (r.kind === "none") return `${query.trim()} isn't in the archive.`;
   if (r.kind === "ambiguous") {
     return [
@@ -643,9 +661,37 @@ export function artistHistory(
   // Any of the act's billings counts as the act (#227).
   const isThem = new Set(r.slugs);
   const headlined = (c: Concert) => isThem.has(c.headlinerNormalized);
-  const shows = concerts
+  const onBill = concerts
     .filter((c) => headlined(c) || c.openers.some((o) => isThem.has(normalizeName(o))))
     .sort(byDate);
+  // "I've seen them" counts the owner's nights. The rest are listed below, labelled.
+  const shows = onBill.filter((c) => isMine(c, today));
+  const others = onBill.filter((c) => !isMine(c, today));
+  const showLines = (c: Concert, prefix: string): string[] => {
+    const out = [`${prefix}${fullDate(c.date)} — ${venueLink(c.venue, c.venueNormalized)}, ${c.city} [${c.id}]${standingLabel(c, today)}`];
+    if (headlined(c)) {
+      const opener = openerLine(c.openers, "   ");
+      if (opener) out.push(opener);
+    } else {
+      // Who they opened for is the fact that places the night; the rest of the
+      // undercard belongs to the headliner's history, not theirs.
+      out.push(`   Opening for ${artistLink(c.headliner, c.headlinerNormalized)}.`);
+    }
+    return out;
+  };
+  if (shows.length === 0) {
+    const out = [
+      `I haven't seen ${artistLink(r.name, r.slug)} myself. ${others.length === 1 ? "The one show" : `The ${others.length} shows`} in the archive:`,
+      "",
+      ...others.flatMap((c) => showLines(c, "- ")),
+    ].join("\n");
+    return out + linkFooter(out);
+  }
+  // Narration and the album-cycle line are built ahead of time over every row.
+  if (others.length > 0) {
+    narration = null;
+    eras = null;
+  }
   const n = shows.length;
   const firstY = shows[0].year;
   const lastY = shows[n - 1].year;
@@ -687,17 +733,10 @@ export function artistHistory(
   }
 
   lines.push("");
-  shows.forEach((c, i) => {
-    lines.push(`${i + 1}. ${fullDate(c.date)} — ${venueLink(c.venue, c.venueNormalized)}, ${c.city} [${c.id}]`);
-    if (headlined(c)) {
-      const opener = openerLine(c.openers, "   ");
-      if (opener) lines.push(opener);
-    } else {
-      // Who they opened for is the fact that places the night; the rest of the
-      // undercard belongs to the headliner's history, not theirs.
-      lines.push(`   Opening for ${artistLink(c.headliner, c.headlinerNormalized)}.`);
-    }
-  });
+  shows.forEach((c, i) => lines.push(...showLines(c, `${i + 1}. `)));
+  if (others.length > 0) {
+    lines.push("", "Also in the archive, and not counted above:", ...others.flatMap((c) => showLines(c, "- ")));
+  }
 
   const tracks = topTracks[r.slug]?.tracks;
   if (tracks?.length) {
@@ -750,6 +789,7 @@ export function venueHistory(
   concerts: Concert[],
   query: string,
   narration: Narration | null = null,
+  today: string = todayISO(),
 ): string {
   const r = resolveVenue(venues, query);
   if (r.kind === "none") return `${query.trim()} isn't in the archive.`;
@@ -764,15 +804,23 @@ export function venueHistory(
 
   const v = r.venue;
   const shows = [...(v.concerts ?? [])].sort(byDate);
-  const n = v.stats?.totalConcerts ?? shows.length;
-  const firstY = parseISO(v.stats?.firstEvent ?? shows[0]?.date ?? "0-0-0").y;
-  const lastY = parseISO(v.stats?.lastEvent ?? shows[shows.length - 1]?.date ?? "0-0-0").y;
+  const total = v.stats?.totalConcerts ?? shows.length;
 
+  const byId = new Map(concerts.map((c) => [c.id, c]));
   const openersById = new Map(concerts.map((c) => [c.id, c.openers]));
   const slugById = new Map(concerts.map((c) => [c.id, c.headlinerNormalized]));
+  // A venue row that joins to no concert is a data gap, not an attendance fact.
+  const label = (id: string) => (byId.has(id) ? standingLabel(byId.get(id)!, today) : "");
+  const mine = shows.filter((s) => !label(s.id));
+  const allMine = mine.length === shows.length;
+  // Visits are the owner's; the narration and the venue's own stats count every row.
+  if (!allMine) narration = null;
+  const n = allMine ? total : mine.length;
+  const firstY = parseISO((allMine ? v.stats?.firstEvent : undefined) ?? mine[0]?.date ?? "0-0-0").y;
+  const lastY = parseISO((allMine ? v.stats?.lastEvent : undefined) ?? mine[mine.length - 1]?.date ?? "0-0-0").y;
 
   const lines = [
-    `${venueLink(v.name, v.normalizedName)}, ${v.cityState} — ${n} ${n === 1 ? "show" : "shows"} in the archive.`,
+    `${venueLink(v.name, v.normalizedName)}, ${v.cityState} — ${total} ${total === 1 ? "show" : "shows"} in the archive${allMine ? "" : `, ${mine.length === 0 ? "none" : mine.length} of them mine`}.`,
   ];
 
   let ctx = "";
@@ -787,14 +835,15 @@ export function venueHistory(
   shows.forEach((s, i) => {
     const slug = slugById.get(s.id);
     const headliner = slug ? artistLink(s.headliner, slug) : s.headliner;
-    lines.push(`${i + 1}. ${fullDate(s.date)} — ${headliner} [${s.id}]`);
+    lines.push(`${i + 1}. ${fullDate(s.date)} — ${headliner} [${s.id}]${label(s.id)}`);
     const opener = openerLine(openersById.get(s.id) ?? [], "   ");
     if (opener) lines.push(opener);
   });
 
   let note: string;
   if (narration?.closingArc) note = narration.closingArc;
-  else if (n === 1) note = `A single visit — ${fullDate(shows[0].date)}, ${shows[0].headliner}.`;
+  else if (n === 0) note = "I haven't been here myself.";
+  else if (n === 1) note = `A single visit — ${fullDate(mine[0].date)}, ${mine[0].headliner}.`;
   else if (n <= 4) note = `Visited ${n} times, ${firstY} to ${lastY}.`;
   else note = `One of the venues I've returned to most — ${n} times across ${lastY - firstY} years.`;
   lines.push("", note);
@@ -814,6 +863,7 @@ export function onThisDay(
   month: number,
   day: number,
   setlists: SetlistsCache | null = null,
+  today: string = todayISO(),
 ): { text: string; matches: Concert[] } {
   const matches = concerts
     .filter((c) => c.month === month && c.day === day)
@@ -833,7 +883,7 @@ export function onThisDay(
       ? showLink(String(c.year), c.headlinerNormalized, c.date)
       : String(c.year);
     lines.push(
-      `${year}: ${artistLink(c.headliner, c.headlinerNormalized)} at ${venueLink(c.venue, c.venueNormalized)}, ${c.city} [${c.id}]`,
+      `${year}: ${artistLink(c.headliner, c.headlinerNormalized)} at ${venueLink(c.venue, c.venueNormalized)}, ${c.city} [${c.id}]${standingLabel(c, today)}`,
     );
   }
   if (matches.length === 1) {
@@ -925,7 +975,10 @@ export function surpriseMe(
   setlists: SetlistsCache | null,
   artistsMeta: ArtistsMetadata,
   topTracks: ArtistsTopTracks,
+  today: string = todayISO(),
 ): { text: string; angle: SurpriseAngle; concert: Concert } {
+  // Every line this tool writes is "I saw", so it draws only from the owner's nights.
+  concerts = concerts.filter((x) => isMine(x, today));
   const c = concerts[pick(concerts.length)];
 
   const sameArtist = concerts.filter((x) => x.headlinerNormalized === c.headlinerNormalized).sort(byDate);
@@ -1015,6 +1068,7 @@ type ConcertResolution =
 function resolveConcert(
   concerts: Concert[],
   args: { artist?: string; date?: string; concertId?: string },
+  today: string = todayISO(),
 ): ConcertResolution {
   if (args.concertId) {
     const c = concerts.find((x) => x.id === args.concertId);
@@ -1030,7 +1084,7 @@ function resolveConcert(
   }
 
   const r = resolveArtist(concerts, args.artist);
-  if (r.kind === "owner") return { kind: "message", text: ownerNotAnArtist(concerts.length) };
+  if (r.kind === "owner") return { kind: "message", text: ownerNotAnArtist() };
   if (r.kind === "none") return { kind: "message", text: `${args.artist.trim()} isn't in the archive.` };
   if (r.kind === "ambiguous") {
     return {
@@ -1060,7 +1114,7 @@ function resolveConcert(
     if (matched.length === 0) {
       return {
         kind: "message",
-        text: `I don't have a ${r.name} show on ${d} in the archive — I've seen them ${shows.length} ${shows.length === 1 ? "time" : "times"}.`,
+        text: `I don't have a ${r.name} show on ${d} in the archive — they're in it ${shows.length} ${shows.length === 1 ? "time" : "times"}.`,
       };
     }
     shows = matched;
@@ -1069,11 +1123,19 @@ function resolveConcert(
   if (shows.length === 1) return { kind: "match", concert: shows[0], asked: isThem };
 
   // Multiple candidates and no date narrowed it to one — ask which night.
+  // The count is the owner's nights; every candidate is still offered, labelled.
+  const seen = shows.filter((c) => isMine(c, today)).length;
+  const lead =
+    seen === shows.length
+      ? `I've seen ${r.name} ${seen} times`
+      : seen === 0
+        ? `I haven't seen ${r.name} myself; the archive has ${shows.length} of their shows`
+        : `I've seen ${r.name} ${seen} ${seen === 1 ? "time" : "times"}, and the archive has ${shows.length} of their shows`;
   return {
     kind: "message",
     text: [
-      `I've seen ${r.name} ${shows.length} times — which night?`,
-      ...shows.map((c) => `- ${fullDate(c.date)} — ${c.venue}, ${c.city}${isThem.has(c.headlinerNormalized) ? "" : ` (opening for ${c.headliner})`} [${c.id}]`),
+      `${lead} — which night?`,
+      ...shows.map((c) => `- ${fullDate(c.date)} — ${c.venue}, ${c.city}${isThem.has(c.headlinerNormalized) ? "" : ` (opening for ${c.headliner})`} [${c.id}]${standingLabel(c, today)}`),
     ].join("\n"),
   };
 }
@@ -1115,8 +1177,9 @@ export function concertSetlist(
   songAlbums: SongAlbums | null = null,
   artistsMeta: ArtistsMetadata = {},
   aliases: ArtistAliasData | null = null,
+  today: string = todayISO(),
 ): string {
-  const r = resolveConcert(concerts, args);
+  const r = resolveConcert(concerts, args, today);
   if (r.kind === "message") return r.text;
 
   const c = r.concert;
@@ -1133,7 +1196,7 @@ export function concertSetlist(
   const setSlug = sl.artistName ? normalizeName(sl.artistName) : c.headlinerNormalized;
   const head = [
     `${artistLink(c.headliner, c.headlinerNormalized)} at ${venueLink(c.venue, c.venueNormalized)}, ${c.city}`,
-    `${showLink(fullDate(c.date), setSlug, c.date)} [${c.id}]`,
+    `${showLink(fullDate(c.date), setSlug, c.date)} [${c.id}]${standingLabel(c, today)}`,
   ];
 
   // Graceful fallback — covers no-entry, setlist === null, and empty song lists alike.
@@ -1141,8 +1204,8 @@ export function concertSetlist(
   if (sl.songs.length === 0) {
     const lines = [
       openerAsked
-        ? `I don't have a setlist on record for ${artistLink(openerAsked, normalizeName(openerAsked))} opening for ${artistLink(c.headliner, c.headlinerNormalized)} at ${venueLink(c.venue, c.venueNormalized)} on ${fullDate(c.date)} [${c.id}].`
-        : `I don't have a setlist on record for ${artistLink(c.headliner, c.headlinerNormalized)} at ${venueLink(c.venue, c.venueNormalized)} on ${fullDate(c.date)} [${c.id}].`,
+        ? `I don't have a setlist on record for ${artistLink(openerAsked, normalizeName(openerAsked))} opening for ${artistLink(c.headliner, c.headlinerNormalized)} at ${venueLink(c.venue, c.venueNormalized)} on ${fullDate(c.date)} [${c.id}]${standingLabel(c, today)}.`
+        : `I don't have a setlist on record for ${artistLink(c.headliner, c.headlinerNormalized)} at ${venueLink(c.venue, c.venueNormalized)} on ${fullDate(c.date)} [${c.id}]${standingLabel(c, today)}.`,
     ];
     const extras: string[] = [];
     if (c.openers.length) extras.push(`That night ${joinList(c.openers)} opened.`);
@@ -1341,7 +1404,7 @@ export function mediaResults(
   args: MediaArgs,
   venues: VenuesMetadata | null,
   aliases: AliasIndex = EMPTY_ALIAS_INDEX,
-  today: string = new Date().toISOString().slice(0, 10),
+  today: string = todayISO(),
 ): MediaResults {
   const none = (text: string, nights: Concert[] = []): MediaResults => ({ text, items: [], total: 0, title: "", nights });
   const filter: MediaFilter = {
@@ -1353,7 +1416,7 @@ export function mediaResults(
 
   if (args.artist) {
     const r = resolveArtist(concerts, args.artist, aliases);
-    if (r.kind === "owner") return none(ownerNotAnArtist(concerts.length));
+    if (r.kind === "owner") return none(ownerNotAnArtist());
     if (r.kind === "ambiguous") return none(`Which one do you mean: ${joinList(r.options)}?`);
     if (r.kind === "none") return none(`"${args.artist}" isn't in the archive.`);
     filter.slugs = r.slugs;
@@ -1392,7 +1455,7 @@ export function mediaResults(
           .filter((c) => !filter.year || c.year === filter.year)
           .sort(byDate);
     if (!nights.length) return none(no);
-    const listed = nights.map((c) => `- ${fullDate(c.date)}, ${c.headliner}${c.openers.length ? ` with ${joinList(c.openers)}` : ""}, ${c.venue}`);
+    const listed = nights.map((c) => `- ${fullDate(c.date)}, ${c.headliner}${c.openers.length ? ` with ${joinList(c.openers)}` : ""}, ${c.venue}${standingLabel(c, today)}`);
     return none([no, `The archive has ${nights.length} ${nights.length === 1 ? "show" : "shows"} for that:`, ...listed].join("\n"), nights);
   }
 
@@ -1453,6 +1516,7 @@ export function careerPositionNight(
   concerts: Concert[],
   args: { artist?: string; date?: string; concertId?: string },
   aliases: AliasIndex = EMPTY_ALIAS_INDEX,
+  today: string = todayISO(),
 ): { concert: Concert } | { message: string } {
   if (args.concertId) {
     const concert = concerts.find((c) => c.id === args.concertId);
@@ -1462,7 +1526,7 @@ export function careerPositionNight(
     return { message: "Tell me which artist — and a date, if you want a particular night." };
   }
   const r = resolveArtist(concerts, args.artist, aliases);
-  if (r.kind === "owner") return { message: ownerNotAnArtist(concerts.length) };
+  if (r.kind === "owner") return { message: ownerNotAnArtist() };
   if (r.kind === "none") return { message: `${args.artist.trim()} isn't in the archive.` };
   if (r.kind === "ambiguous") {
     return {
@@ -1476,15 +1540,19 @@ export function careerPositionNight(
   }
   const isThem = new Set(r.slugs);
   let shows = concerts.filter((c) => isThem.has(c.headlinerNormalized)).sort(byDate);
+  const seen = shows.filter((c) => isMine(c, today)).length;
   if (args.date) {
     const d = args.date.trim();
     const narrowed = shows.filter((c) => c.date === d || c.date.startsWith(d) || String(c.year) === d);
     if (narrowed.length === 0) {
       return {
-        message: `I don't have a ${r.name} show on ${d} in the archive — I've seen them ${shows.length} ${shows.length === 1 ? "time" : "times"}.`,
+        message: `I don't have a ${r.name} show on ${d} in the archive — they're in it ${shows.length} ${shows.length === 1 ? "time" : "times"}.`,
       };
     }
     shows = narrowed;
+  } else if (seen > 0) {
+    // With no night named, "the night I saw them" is the owner's most recent.
+    shows = shows.filter((c) => isMine(c, today));
   }
   const concert = shows[shows.length - 1];
   return concert ? { concert } : { message: `${r.name} isn't in the archive as a headliner.` };
@@ -1495,10 +1563,11 @@ export function careerPosition(
   eras: AlbumEras | null,
   args: { artist?: string; date?: string; concertId?: string },
   aliases: AliasIndex = EMPTY_ALIAS_INDEX,
+  today: string = todayISO(),
 ): string {
   if (!eras) return "I don't have album-cycle data on hand right now.";
 
-  const night = careerPositionNight(concerts, args, aliases);
+  const night = careerPositionNight(concerts, args, aliases, today);
   if ("message" in night) return night.message;
   const concert = night.concert;
 
@@ -1509,9 +1578,10 @@ export function careerPosition(
   }
 
   const lines = [
-    `${artistLink(concert.headliner, concert.headlinerNormalized)} — ${venueLink(concert.venue, concert.venueNormalized)}, ${showLink(fullDate(concert.date), concert.headlinerNormalized, concert.date)}`,
+    `${artistLink(concert.headliner, concert.headlinerNormalized)} — ${venueLink(concert.venue, concert.venueNormalized)}, ${showLink(fullDate(concert.date), concert.headlinerNormalized, concert.date)}${standingLabel(concert, today)}`,
     "",
   ];
+  const wasThere = isMine(concert, today);
 
   // --- Where they were ---
   if (era.currentAlbum && era.daysSinceRelease !== null) {
@@ -1526,7 +1596,7 @@ export function careerPosition(
     parts.push(`with ${era.albumsBefore} studio ${era.albumsBefore === 1 ? "album" : "albums"} behind them`);
     lines.push(`${parts.join(", ")}.`);
   } else {
-    lines.push(`I saw them before they'd released a studio album.`);
+    lines.push(wasThere ? `I saw them before they'd released a studio album.` : `This was before they'd released a studio album.`);
   }
 
   // --- What hadn't happened yet ---
@@ -1597,8 +1667,14 @@ export interface CareerShapeData {
  * The aggregate get_career_shape narrates, as data. Shared with Ask's shape card (#593) so
  * the covers on the card are the nights the prose quotes, in the same order.
  */
-export function careerShapeData(eras: AlbumEras): CareerShapeData | null {
-  const entries = Object.values(eras.concerts);
+/** The ids of the owner's nights: what `careerShapeData` should count. */
+export function mineIds(concerts: readonly Concert[], today: string = todayISO()): Set<string> {
+  return new Set(concerts.filter((c) => isMine(c, today)).map((c) => c.id));
+}
+
+export function careerShapeData(eras: AlbumEras, only: ReadonlySet<string> | null = null): CareerShapeData | null {
+  // `only`: the concert ids to count. The era file covers every row in the archive.
+  const entries = Object.values(eras.concerts).filter((e) => !only || only.has(e.concertId));
   const placed = entries.filter(
     (e): e is ConcertEra & { cycleBucket: CycleBucket; daysSinceRelease: number } =>
       e.cycleBucket !== null && e.daysSinceRelease !== null,
@@ -1636,7 +1712,10 @@ export function careerShapeData(eras: AlbumEras): CareerShapeData | null {
     .sort((a, b) => (b.definingAlbumMonthsAway ?? 0) - (a.definingAlbumMonthsAway ?? 0));
 
   // erasSeen is per-album, so >1 means the same act caught in genuinely different chapters.
+  // With `only`, an era counts when one of its dates is a night being counted.
+  const dates = only ? new Set(entries.map((e) => e.date)) : null;
   const multiEra = Object.values(eras.artists)
+    .map((a) => (dates ? { ...a, erasSeen: (a.erasSeen ?? []).filter((s) => s.dates.some((d) => dates.has(d))) } : a))
     .filter((a) => (a.erasSeen?.length ?? 0) > 1)
     .sort((a, b) => b.erasSeen.length - a.erasSeen.length);
 
@@ -1651,10 +1730,11 @@ export function careerShapeData(eras: AlbumEras): CareerShapeData | null {
   };
 }
 
-export function careerShape(concerts: Concert[], eras: AlbumEras | null): string {
+export function careerShape(concerts: Concert[], eras: AlbumEras | null, today: string = todayISO()): string {
   if (!eras) return "I don't have album-cycle data on hand right now.";
 
-  const shape = careerShapeData(eras);
+  concerts = concerts.filter((c) => isMine(c, today));
+  const shape = careerShapeData(eras, mineIds(concerts, today));
   if (!shape) {
     return "I don't have enough album-cycle data yet to see a shape in it.";
   }
@@ -1742,12 +1822,12 @@ const LINK_NOTE =
 
 // Tool descriptions read as the archive offering them (spec §"The 6 Tools").
 const DESC = {
-  archive: `The front door. A sense of the collection's shape — four decades, the artists and venues that keep coming back, the rhythm of a concert life. Also says whose archive this is: ${OWNER_NAME}'s, every show in it one he went to.`,
+  archive: `The front door. A sense of the collection's shape — four decades, the artists and venues that keep coming back, the rhythm of a concert life. Also says whose archive this is: ${OWNER_NAME}'s. It counts the shows he was at, and says how many in it were his wife's without him.`,
   search: "Search memory by name, by place, by year." + LINK_NOTE,
   artist:
     "Everything I remember about an artist — every show, every venue, every year. " +
     `This is the tool for "how many times has ${OWNER_FIRST_NAME} seen X?" — pass X, the artist. ` +
-    `${OWNER_FIRST_NAME} is the archive's owner, not a performer; every show in here is already his.` +
+    `${OWNER_FIRST_NAME} is the archive's owner, not a performer. The count is the shows he was at; a show that was his wife's without him is listed separately and labelled.` +
     LINK_NOTE,
   venue: "The rooms I've kept returning to — every show at a single venue, in order." + LINK_NOTE,
   onThisDay: "Concerts that share a date — across all the years, whatever's happened on this day." + LINK_NOTE,
@@ -1812,14 +1892,12 @@ export type EraProjection = Record<
 /**
  * The concert list as `query` sends it to the model.
  *
- * `attendedBy` (who went, from the sheet) is left out. The query prompt does not
- * describe the field, so the model could not use it, and its ~1,000 tokens per
- * call were enough to push a day of calls over QUERY_DAILY_TOKEN_CAP
- * (query-budget.test.ts). Sending it is a spend decision for whoever teaches
- * this tool about attendance.
+ * `attendedBy` (who went, from the sheet) is sent: prompts/query.md tells the
+ * model to count only "me" and "both" as the owner's. It costs about 1,000
+ * tokens a call, which is why QUERY_DAILY_TOKEN_CAP was raised (#762).
  */
 export function queryConcertsJson(concerts: readonly object[]): string {
-  return JSON.stringify(concerts, (key, value) => (key === "attendedBy" ? undefined : value));
+  return JSON.stringify(concerts);
 }
 
 export function projectEras(eras: AlbumEras | null): EraProjection | null {
@@ -1844,6 +1922,7 @@ async function runQuery(
   question: string,
   concertsJson: string,
   eraProjection: EraProjection | null,
+  today: string = todayISO(),
 ): Promise<QueryResult | null> {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -1865,8 +1944,8 @@ async function runQuery(
           // different and false claim. Absent, the prompt's era section simply has nothing
           // to describe and the model answers from concerts.json as it always did.
           content: eraProjection
-            ? `Here is my full concert archive as JSON (concerts.json):\n\n${concertsJson}\n\nAnd here is where each of those shows sat in the artist's album cycle, keyed by concert id (album-eras.json, projected — field order is in your instructions):\n\n${JSON.stringify(eraProjection)}\n\nQuestion: ${question}`
-            : `Here is my full concert archive as JSON (concerts.json):\n\n${concertsJson}\n\nQuestion: ${question}`,
+            ? `Here is my full concert archive as JSON (concerts.json):\n\n${concertsJson}\n\nAnd here is where each of those shows sat in the artist's album cycle, keyed by concert id (album-eras.json, projected — field order is in your instructions):\n\n${JSON.stringify(eraProjection)}\n\nToday is ${today}.\n\nQuestion: ${question}`
+            : `Here is my full concert archive as JSON (concerts.json):\n\n${concertsJson}\n\nToday is ${today}.\n\nQuestion: ${question}`,
         },
       ],
     }),

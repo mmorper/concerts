@@ -10,6 +10,8 @@
  * here describe "songs I actually witnessed," NOT a play-count of the band's catalog.
  *
  * Counting rules:
+ *   - Only past shows the owner attended count (#762). song-index.json, below, still
+ *     covers every show: it is a lookup of what was played, not a claim about who heard it.
  *   - Every act's setlist counts, openers included: a song an opening act played was
  *     heard that night as surely as the headliner's (#690). Until 2026-11 only one
  *     setlist per concert counted, the headliner's, so 547 songs openers played were
@@ -30,6 +32,8 @@
  * Run: npm run generate:most-played-songs (or as part of build-data)
  */
 
+import { ownerAttended, type AttendedBy } from './utils/attendance'
+import { todayIn } from './liner-notes/leads'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -44,6 +48,7 @@ interface Concert {
   headliner: string
   headlinerNormalized: string
   openers?: string[]
+  attendedBy?: AttendedBy
 }
 interface ConcertsData {
   concerts: Concert[]
@@ -197,10 +202,20 @@ export function buildSongIndex(
   return { songs, albums }
 }
 
-export async function generateMostPlayedSongs(): Promise<MostPlayedSongs> {
-  const concertsData: ConcertsData = JSON.parse(
+/**
+ * The shows "songs I've heard most" may count: past ones the owner was at. A
+ * show that was his wife's without him stays in concerts.json, but its songs
+ * are not ones he heard.
+ */
+export function ownerPastShows<T extends { date: string; attendedBy?: AttendedBy }>(concerts: T[], today: string): T[] {
+  return concerts.filter((c) => c.date < today && ownerAttended(c.attendedBy))
+}
+
+export async function generateMostPlayedSongs(today: string = todayIn()): Promise<MostPlayedSongs> {
+  const all: ConcertsData = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'concerts.json'), 'utf-8'),
   )
+  const concertsData: ConcertsData = { concerts: ownerPastShows(all.concerts, today) }
   const setlists: SetlistsCache = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'setlists-cache.json'), 'utf-8'),
   )

@@ -82,10 +82,19 @@ Everything but `query` is deterministic (or hybrid: deterministic data + build-t
 `get_artist_history` and `get_venue_history` read optional prose from
 `public/data/narrations/{artists,venues}.json` and fall back to templates when it's absent.
 
+### Whose show it was
+
+The archive speaks as its owner, but not every row is a night he was at. Each concert carries
+`attendedBy` (`me`, `wife`, `both`, or nothing). A show counts as his only when it is in the
+past and marked `me` or `both`; the rule is in `src/attendance.ts`. Shows that were his wife's
+without him, shows with no record of who went, and shows still to come stay in every list,
+labelled, for example `(my wife's show; I wasn't there)`, and are left out of every "I've seen"
+count. `get_archive_info` says how many there are of each. Ask the Archive uses the same code.
+
 ### The `query` escape hatch
 
-`query` is the only tool that calls an LLM at request time (Claude Haiku, with
-`concerts.json` as context). It's budget-capped via Cloudflare KV — **250K tokens/day or
+`query` is the only tool that calls an LLM at request time (with
+`concerts.json`, including `attendedBy`, as context). It's budget-capped via Cloudflare KV — **280K tokens/day or
 8 calls/day**, whichever trips first — and refuses politely when the day's budget is spent.
 It hedges its answers ("I think…", "my count says…") because it's counting at runtime and
 can miscount. Use the deterministic tools when one fits; reach for `query` only when none do.
