@@ -6,7 +6,8 @@
  * The model chooses which leads are stories and writes each one up as a title,
  * a finding and at most two questions for the owner. It writes no note. The
  * checks afterwards do not trust it: a proposal that cites a show the owner was
- * not at, or a show that has not happened, is dropped.
+ * not at, a show that has not happened, or a year none of its shows fall in,
+ * is dropped.
  *
  * Run:  npm run propose:stories            (needs ANTHROPIC_API_KEY)
  *       npm run propose:stories -- --leads (prints the leads; no model call)
@@ -14,7 +15,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { existsSync, readFileSync, writeFileSync } from "fs";
 import { join } from "path";
-import { eligibleConcerts, gatherLeads, type Lead, type LeadInput } from "./leads";
+import { eligibleConcerts, gatherLeads, todayIn, type Lead, type LeadInput } from "./leads";
 
 export const PROPOSE_MODEL = "claude-fable-5-2";
 /** Used once if the first model declines the request. */
@@ -84,7 +85,7 @@ A lone statistic with nothing behind it is not a story. Propose fewer rather tha
 For each proposal:
 - title: a plain working title, not a headline. No colon-and-number formulas.
 - finding: two or three sentences, first person, only facts that are in the leads. Do not describe what a night felt, looked or sounded like, and do not guess at reasons. You have no memories of these shows.
-- shows: the date (YYYY-MM-DD) of every show the finding rests on, copied from the leads.
+- shows: the date (YYYY-MM-DD) of every show the finding rests on, copied from the leads. Every year the title or finding mentions must be the year of one of these shows.
 - overlap: if an existing note or an earlier proposal covers the same ground, name it and say in a few words how this differs. Otherwise an empty string. Do not propose something that only repeats one.
 - questions: zero, one or two questions for him, each answerable in a sentence, each about something only he would know (why, who with, what he remembers). The story must still work if he answers neither. Never ask him to confirm a fact that is in the data.
 - toCheck: facts from outside the archive that the story would lean on (who wrote a song, who was in which band, what a festival was called). Do not state such facts in the finding as settled; list them here.
@@ -122,9 +123,13 @@ export function checkProposals(
   for (const d of drafts) {
     const id = slug(d.title);
     const bad = d.shows.filter(date => !allowedShows.has(date));
+    // A clean list of shows is not enough if the text talks about another night.
+    const citedYears = new Set(d.shows.map(date => date.slice(0, 4)));
+    const strayYears = [...new Set(`${d.title} ${d.finding}`.match(/\b(?:19|20)\d{2}\b/g) ?? [])].filter(y => !citedYears.has(y));
     if (!id || !d.finding.trim()) dropped.push(`"${d.title}": no title or no finding`);
     else if (d.shows.length === 0) dropped.push(`"${d.title}": rests on no show`);
     else if (bad.length) dropped.push(`"${d.title}": cites ${bad.join(", ")}, not a past show the owner attended`);
+    else if (strayYears.length) dropped.push(`"${d.title}": mentions ${strayYears.join(", ")}, a year of none of its shows`);
     else if (taken.has(id)) dropped.push(`"${d.title}": already proposed`);
     else {
       taken.add(id);
@@ -198,7 +203,7 @@ function readJson<T>(path: string, fallback: T): T {
 async function main() {
   const root = process.cwd();
   const data = (name: string) => join(root, "public/data", name);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayIn();
   const input: LeadInput = {
     concerts: readJson<{ concerts: LeadInput["concerts"] }>(data("concerts.json"), { concerts: [] }).concerts,
     setlists: readJson<{ entries: LeadInput["setlists"] }>(data("setlists-cache.json"), { entries: [] }).entries,

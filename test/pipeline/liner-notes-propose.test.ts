@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { gatherLeads, eligibleConcerts, type LeadConcert, type LeadSetlist } from '../../scripts/liner-notes/leads'
+import { gatherLeads, eligibleConcerts, todayIn, type LeadConcert, type LeadSetlist } from '../../scripts/liner-notes/leads'
 import {
   proposeStories,
   checkProposals,
@@ -55,6 +55,14 @@ describe('story leads', () => {
     ])
     const cited = new Set(gatherLeads(input).flatMap(l => l.shows))
     for (const date of ['1987-06-30', '2024-05-01', '2027-04-23']) expect(cited.has(date)).toBe(false)
+  })
+
+  it('does not count tonight\'s show, or tomorrow\'s seen from a UTC clock, as over', () => {
+    const tonight = [concert('2026-11-11', 'New Act', 'The Garden')]
+    expect(eligibleConcerts(tonight, '2026-11-11')).toEqual([])
+    expect(eligibleConcerts(tonight, '2026-11-12')).toHaveLength(1)
+    // 5pm on March 9 in California is already March 10 in UTC.
+    expect(todayIn('America/Los_Angeles', new Date('2027-03-10T01:00:00Z'))).toBe('2027-03-09')
   })
 
   it('finds the same date at the same venue', () => {
@@ -128,6 +136,15 @@ describe('story proposals', () => {
       '"The racetrack": cites 1987-06-30, not a past show the owner attended',
       '"Nothing": rests on no show',
     ])
+  })
+
+  it('drops a proposal whose text mentions a year none of its shows fall in', () => {
+    const { kept, dropped } = checkProposals(
+      [draft({ finding: 'I saw The Band there in 1986 and 2026, and at The Racetrack in 1987.' })],
+      allowed, new Set(), TODAY,
+    )
+    expect(kept).toEqual([])
+    expect(dropped).toEqual(['"Same stage, forty years on": mentions 1987, a year of none of its shows'])
   })
 
   it('keeps two questions at most and never repeats an earlier idea', () => {

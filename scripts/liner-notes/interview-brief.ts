@@ -15,7 +15,7 @@
 import { existsSync, readFileSync } from "fs";
 import { join } from "path";
 import { loadOwnerFacts, memoriesOf, type OwnerFactsMap } from "./fact-sheet";
-import { eligibleConcerts, type LeadConcert, type LeadInput, type LeadSetlist } from "./leads";
+import { eligibleConcerts, todayIn, type LeadConcert, type LeadInput, type LeadSetlist } from "./leads";
 import { MAX_QUESTIONS, PROPOSALS_PATH, type Proposal, type ProposalFile } from "./propose";
 
 export interface BriefItem {
@@ -133,7 +133,7 @@ function main() {
     photos: readJson<{ assets: BriefInput["photos"] }>(data("media-index.json"), { assets: [] }).assets,
     proposals: readJson<ProposalFile>(join(root, PROPOSALS_PATH), { proposals: [] }).proposals,
     ownerFacts: loadOwnerFacts(readJson<unknown>(join(root, "data/owner-facts.json"), {})),
-    today: new Date().toISOString().slice(0, 10),
+    today: todayIn(),
   };
   if (eligibleConcerts(input.concerts, input.today).length === 0) {
     console.log("No attendance is recorded in concerts.json. Run a data refresh so the sheet's \"who\" column is read.");

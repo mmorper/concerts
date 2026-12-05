@@ -61,7 +61,7 @@ export interface LeadInput {
   concerts: LeadConcert[];
   setlists: LeadSetlist[];
   photos: LeadPhoto[];
-  /** YYYY-MM-DD. Shows after this date are ignored. */
+  /** YYYY-MM-DD, from `todayIn()`. Shows on or after this date are ignored. */
   today: string;
   /** A show this recent counts as new. */
   newWithinDays?: number;
@@ -77,10 +77,21 @@ function songsOf(s: LeadSetlist): LeadSetlistSong[] {
   return (s.setlist?.sets?.set ?? []).flatMap(set => set.song ?? []).filter(song => song.name && !song.tape);
 }
 
-/** Past shows the owner was at, oldest first. */
+/**
+ * Today's date where the owner lives. The UTC date is a day ahead every evening
+ * in California, which would make tomorrow's show look like it had happened.
+ */
+export function todayIn(timeZone = "America/Los_Angeles", now = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+
+/**
+ * Shows the owner was at that are over, oldest first. Tonight's show is not
+ * over: a show dated today is left out until tomorrow.
+ */
 export function eligibleConcerts(concerts: LeadConcert[], today: string): LeadConcert[] {
   return concerts
-    .filter(c => c.date <= today && ownerAttended(c.attendedBy))
+    .filter(c => c.date < today && ownerAttended(c.attendedBy))
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
