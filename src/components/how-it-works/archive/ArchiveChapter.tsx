@@ -48,15 +48,16 @@ export function ArchiveChapter() {
             <div className="mt-12">
               <Prose>
                 <p>
-                  I’ve been going to concerts since 1984, and my wife and I have been going together since we started
-                  dating in the ’90s. During the pandemic we tried to list every show either of us had been to in a
-                  Google Sheet. It ended up with one row per show and a few facts in each: the date, the bands, the
-                  genre, the venue, the city and who went.
+                  I’ve been going to concerts since 1984, and my wife and I have been going together since our early
+                  twenties. During the pandemic we decided to write down every show either of us had been to. That
+                  took real digging: research, old ticket stubs, concert shirts. The result was a Google Sheet with one
+                  row per show and a few facts in each: the date, the bands, the genre, the venue, the city and who
+                  went.
                 </p>
                 <p>
-                  For a while the sheet fed a Looker Studio dashboard, which was functional and not much more. Then I
-                  picked it back up because I wanted to learn whether I could build a website from data with Claude’s
-                  help. The spreadsheet is still where every show starts. The maps, band photos, song previews and
+                  For a while the sheet fed a Looker Studio dashboard, which was functional and not much more. Then it
+                  just sat there for a few years, until I picked it back up because I wanted to learn whether I could
+                  build a website from data with Claude’s help. The spreadsheet is still where every show starts. The maps, band photos, song previews and
                   setlists on this site were all looked up from what’s in it.
                 </p>
                 <p>
@@ -264,8 +265,9 @@ export function ArchiveChapter() {
             <Section id="setlists" step="Step 6" title="The setlists">
               <Prose>
                 <p>
-                  For each band on each night, the update asks setlist.fm, a website where fans write down what was
-                  played. Then it matches each song to the album it comes from.
+                  My favourite part of the archive is knowing what was played. For each band on each night, the update
+                  asks setlist.fm, a website where fans write down setlists. Then it matches each song to the album it
+                  comes from.
                 </p>
                 <p>
                   A cover keeps both credits. That night Social Distortion played “Ring of Fire”, which they didn’t

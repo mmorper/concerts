@@ -50,7 +50,7 @@ export function NowSpinningChapter() {
             <Prose>
               <p>
                 When a record plays on our living-room turntable, the TV shows the song, the album and the concerts
-                where I heard that song live, with my photos from those concerts when I have some. Nobody has to touch
+                in my archive where that song was played, with my photos from those concerts when I have some. Nobody has to touch
                 a phone or a remote.
               </p>
               <p>
@@ -173,8 +173,7 @@ export function NowSpinningChapter() {
               <p>
                 Next the Pi sends the song’s name to my concert archive, a small program running on Cloudflare, a
                 cloud service. It has every concert in my spreadsheet, and for many of them the setlist: the songs each
-                band played that night, opening acts included. Some of those concerts are ones my wife went to without
-                me, and the TV counts those too.
+                band played that night, opening acts included.
               </p>
               <p>
                 The same song can be written in different ways. Shazam might say{' '}
