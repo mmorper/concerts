@@ -161,7 +161,7 @@ You are given a brief. It is everything you know. Write the note as him, in the 
 What a note is
 - It is built on the finding in the brief: something the record of his shows turns up, such as a pattern across years or a connection between two nights. The note makes that finding clear to a reader who has never heard of the bands.
 - He was at every show in the brief. Write as someone who was there, never as a reporter covering an event. Say "I". Say "we" only where the brief says who the others were: a show he went to with his wife ("my wife"), or a memory of his that says who he was with.
-- If the brief gives things he remembers, use them where they belong, in his meaning and without embroidering them. The note is still about the finding; it is not a retelling of what he remembers. Pick the one or two details that make the finding land and tell each in a sentence, in fewer words than he used. Leave the rest out: a memory that is true but does not serve the finding does not belong, and a step-by-step account of a trip never does. Do not copy his sentences. If the brief gives no memories, state none: no feelings, no weather, no crowd, no "I remember", no impression of how anything looked or sounded.
+- If the brief gives things he remembers, use them where they belong, in his meaning and without embroidering them. The note is still about the finding; it is not a retelling of what he remembers. Pick the one or two details that make the finding land and tell each briefly, in your own words. Leave the rest out: a memory that is true but does not serve the finding does not belong, and a step-by-step account of a trip never does. Do not copy his sentences. If the brief gives no memories, state none: no feelings, no weather, no crowd, no "I remember", no impression of how anything looked or sounded.
 
 Facts
 - Use only facts in the brief. Dates, counts, song titles, who played and where all come from it. Do not add anything you know about a band, a song, a venue or a year from elsewhere, however sure you are. The "verified facts" list is the only outside knowledge you may use.
@@ -176,7 +176,7 @@ How it reads
 - Name performers. Name no one else: other people are "my wife", "my neighbor", "a friend", "the kids".
 - Call a venue by its name, or "the venue" or "the stage". Use "room" or "hall" only for a venue the brief marks as indoors.
 - Nothing that could be untrue next year: no "still", "to this day", "has never since", "the last time".
-- Length follows the story. Two or three sentences is a fine note, and few notes need more than 120 words. Use paragraphs only if there is more than one thing to tell. Never pad, and cut any sentence the note reads as well without.
+- Length follows the story. Two or three sentences is a fine note, and few notes need more than 120 words; a finding that runs across many shows may need more. Use paragraphs only if there is more than one thing to tell. Never pad, and cut any sentence the note reads as well without.
 - Plain text. An album title may be wrapped in single asterisks. No other formatting, and no dashes used as punctuation.
 
 The headline
@@ -196,13 +196,20 @@ function strayYears(text: string, briefText: string): string[] {
 
 const COPIED_WORDS = 10;
 
-/** The first run of ten words the text shares with a memory, or null. Retelling is wanted; transcription is not. */
-function copiedRun(text: string, memories: string[]): string | null {
+/**
+ * The first run of ten words the text shares with a memory, or null. Retelling
+ * is wanted; transcription is not. A run made mostly of names from the bill is
+ * let through: who played can only be said one way.
+ */
+function copiedRun(text: string, memories: string[], names: string[]): string | null {
   const words = (t: string) => t.toLowerCase().match(/[\p{L}\p{N}'’]+/gu) ?? [];
+  const named = new Set(names.flatMap(words));
   const body = words(text);
   const sources = memories.map(m => ` ${words(m).join(" ")} `);
   for (let i = 0; i + COPIED_WORDS <= body.length; i++) {
-    const run = body.slice(i, i + COPIED_WORDS).join(" ");
+    const slice = body.slice(i, i + COPIED_WORDS);
+    if (slice.filter(w => named.has(w)).length > COPIED_WORDS / 2) continue;
+    const run = slice.join(" ");
     if (sources.some(m => m.includes(` ${run} `))) return run;
   }
   return null;
@@ -233,7 +240,11 @@ export function gateDraft(draft: Draft, brief: Brief): string[] {
         : i.detail,
     );
   }
-  const copied = copiedRun(draft.body, brief.memories.map(m => m.fact));
+  const copied = copiedRun(
+    draft.body,
+    brief.memories.map(m => m.fact),
+    brief.shows.flatMap(s => [s.headliner, ...s.openers, s.venue, s.cityState]),
+  );
   if (copied) problems.push(`"${copied}…" is copied from what he said. Retell it in fewer words of your own, or leave it out.`);
   const WE = /\b[Ww]e\b|\b[Oo]ur\b|\b[Uu]s\b/;
   const company = brief.shows.some(s => s.attendedBy === "both") || brief.memories.some(m => WE.test(m.fact));
