@@ -1,0 +1,28 @@
+{
+  "id": "same-date-same-venue-years-apart",
+  "headline": "Same date, same venue, years apart",
+  "body": "On July 31, 2026 my wife and I saw Nile Rodgers at Pacific Amphitheatre in Costa Mesa. He played the Chic songs and a lot of others, Let's Dance and Like a Virgin among them. I had seen The Art of Noise at the same venue on July 31, 1986, forty years earlier to the day. The date meant nothing to me while we were there. I learned about the match later, and I think it's great.\n\nThe same thing happened at Universal Amphitheater, on December 21. In 1991 my girlfriend, now my wife, and I saw Siouxsie and the Banshees there, on a bill with Ian McCulloch, School of Fish, The Smithereens and The Wonder Stuff. On December 21, 2002 we were there again for The Brian Setzer Orchestra with Richard Cheese. Both nights were Saturdays, eleven years apart. The second was around when we had our first kid, and going to shows came a long way down the list.\n\nJune 10 has come up twice for Joe Jackson, at two different venues. My wife and I saw him at Wolftrap in Virginia in 2017 and at the Orpheum Theatre in Los Angeles five years later. Six songs were in both shows, Sunday Papers and Steppin' Out among them.\n\nFrom 2022 to 2024 we were at a show every November 16: Foals at the Hollywood Palladium, Devo at YouTube Theatre on the night Terri Nunn came out, then Cold War Kids at The Observatory in Santa Ana. We did not pick any of them for the date.",
+  "shows": [
+    "1986-07-31",
+    "1991-12-21",
+    "2002-12-21",
+    "2017-06-10",
+    "2022-06-10",
+    "2022-11-16",
+    "2023-11-16",
+    "2024-11-16",
+    "2026-07-31"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": null,
+  "proof": null,
+  "unresolved": [
+    "\"Let\" is not a known act, venue, place or title — a person's name?",
+    "\"Saturdays\" is not a known act, venue, place or title — a person's name?"
+  ]
+}
