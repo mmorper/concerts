@@ -1,7 +1,7 @@
 {
   "id": "the-english-beat-on-ten-bills-half-of-them-under-someone-els",
-  "headline": "The English Beat, headlining or not",
-  "body": "Between August 2003 and July 2024 my wife and I saw The English Beat ten times, and on five of those nights they were playing under someone else. I doubt there is a band the two of us would sooner go and see, and it takes very little to get us out for Dave Wakeling.\n\nThe first two times were both in 2003, less than a month apart. In August they were on with The Human League at The Grove of Anaheim. In September they were one of fifteen acts at Hyundai Pavilion in San Bernardino, with The Cure at the top. I went that day for The Cure, The English Beat, Echo and the Bunnymen and Duran Duran. It was a hot day and a long one. My wife and I had a spot on the lawn and didn't leave until all fifteen had played.\n\nIt was 2008 before we saw them headline, at The Coach House in San Juan Capistrano. In 2012 they played under Squeeze in Baltimore. At the Pacific Amphitheatre in Costa Mesa we saw them under The Aquabats! and then under X, and the tenth time, in July 2024, they headlined there themselves.",
+  "headline": "The English Beat, headlining and under other bands",
+  "body": "The English Beat are probably the band my wife and I most like going to see, and five of the ten times we have seen them it was somebody else's show. They played under The Human League, under The Cure on the fifteen-act day at Hyundai Pavilion, and later under Squeeze, The Aquabats! and X.\n\nWe had been seeing them for five years before we saw them headline, at The Coach House in San Juan Capistrano in 2008. The fifth time we saw them headline was in 2024 at the Pacific Amphitheatre in Costa Mesa, on the same stage where they had played under The Aquabats! in 2021 and under X the summer before.",
   "shows": [
     "2003-08-24",
     "2003-09-20",
@@ -21,15 +21,15 @@
       "faithful": 5
     },
     "mustFix": [],
-    "summary": "Every count checks out against the full list: ten nights, five headlining and five supporting, all with your wife, and 2008 really was the first time you saw them headline. It is publishable as it stands; the last paragraph reads a little like an itinerary, but every line in it is accurate and carries a fact."
+    "summary": "Every count and date checks out against the full list: ten English Beat bills, all with your wife, five headlined (first in 2008 at The Coach House, fifth in 2024 at the Pacific Amphitheatre), and the five support slots are named correctly. The note is short and plain, uses its one memory in your own sense, and names the Hyundai Pavilion day only in a clause, so it can go up as it stands."
   },
   "proof": [
     {
-      "quote": "and the tenth time, in July 2024, they headlined there themselves",
-      "problem": "Only seven shows are described before this, so calling this one the tenth leaves the reader counting back and wondering where the other three went."
+      "quote": "under The Aquabats! in 2021 and under X the summer before",
+      "problem": "Coming right after \"in 2021\", \"the summer before\" could mean 2020 or the summer before the 2024 show, so the reader can't tell when the X show was."
     }
   ],
   "unresolved": [
-    "Proofreading: \"and the tenth time, in July 2024, they headlined there themselves\": Only seven shows are described before this, so calling this one the tenth leaves the reader counting back and wondering where the other three went."
+    "Proofreading: \"under The Aquabats! in 2021 and under X the summer before\": Coming right after \"in 2021\", \"the summer before\" could mean 2020 or the summer before the 2024 show, so the reader can't tell when the X show was."
   ]
 }
