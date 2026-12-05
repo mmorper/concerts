@@ -24,6 +24,7 @@ import { fileURLToPath } from "url";
 import { classifyImageUrl, hostOf } from "./provenance.ts";
 import { regionLabel } from "./region.ts";
 import { staleFacts, describeStaleFacts } from "./staleness.ts";
+import { localTime, showDateConflicts } from "./drip.ts";
 import { entityTags } from "./tags.ts";
 import { isPublishableTier, type MediaAsset, type PayloadCredit, type SyndicationPayload } from "./types.ts";
 import { HOOK_MAX, BEATS_MAX, BEATS_MIN, CAPTION_MAX } from "./budgets.ts";
@@ -359,6 +360,8 @@ export function buildPayload(
   // verified does not go out, and the note is repaired at the source with
   // `generate:liner-notes -- --pick`.
   reasons.push(...describeStaleFacts(staleFacts(post, sources.concerts, sources.today)));
+  // A note never goes out ahead of a show it is about, or dated before one.
+  reasons.push(...showDateConflicts(post, sources.concerts, sources.today ?? localTime(new Date()).day));
   if (!concert) reasons.push("no concert resolves for the credit stack");
 
   // ── Text: authored, never derived ──────────────────────────────────────

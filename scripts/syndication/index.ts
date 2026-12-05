@@ -11,7 +11,8 @@
  *   npm run syndicate -- --resume            # allow posting again
  *   npm run syndicate -- --status            # is posting on or off?
  *   npm run syndicate -- --channels bluesky  # restrict the fan-out
- *   npm run syndicate -- --backlog 1         # opt-in drip of one archived note
+ *   npm run syndicate -- --drip              # one archived note, if the spacing plan says it is due
+ *   npm run syndicate -- --backlog 1         # one archived note now, ignoring the spacing
  *   npm run syndicate -- --limit 2 --no-jitter
  *
  * Seeding is not optional on a fresh ledger: 57 notes are already published,
@@ -87,6 +88,7 @@ function parseArgs(): RunOptions {
     channels: parseChannels(value("channels")),
     limit: parsePositive("limit", DEFAULT_OPTIONS.limit),
     backlog: parsePositive("backlog", 0),
+    drip: flag("drip"),
     jitterMinutes: flag("no-jitter") ? 0 : parsePositive("jitter", DEFAULT_OPTIONS.jitterMinutes),
   };
 }
