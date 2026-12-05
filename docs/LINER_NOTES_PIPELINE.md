@@ -322,7 +322,7 @@ npm run propose:stories            # needs ANTHROPIC_API_KEY
 npm run propose:stories -- --leads # print the leads only; no model call
 ```
 
-On GitHub, the **Story Proposals** workflow (`.github/workflows/story-proposals.yml`) runs the same command with the repository's `ANTHROPIC_API_KEY`. It is started by hand, prints the proposals in the run summary, and commits `data/story-proposals.json` only when "save" is ticked.
+On GitHub, the **Story Proposals** workflow (`.github/workflows/story-proposals.yml`) runs these commands, and `write:note` below, with the repository's `ANTHROPIC_API_KEY`. It is started by hand, prints its output in the log and the run summary, and commits `data/story-proposals.json` and `data/note-drafts/` only when "save" is ticked.
 
 1. **Leads** (`scripts/liner-notes/leads.ts`) are counts and coincidences across the whole archive: the same date in different years, acts on many bills, one act playing another's songs, large bills, long gaps, the busiest year, a near-empty month, an act seen again after 25 years, guests the setlist records, and what each show of the last 120 days added (setlist, photos, first visit to a venue). Leads are built only from past shows the owner attended (`attendedBy` of `me` or `both`). With no attendance in `concerts.json` there are no leads.
 2. **Proposals** (`scripts/liner-notes/propose.ts`): a model reads the leads, the headlines already on the site and the ideas already proposed, and returns the few that are stories. Each has a working title, a finding of two or three sentences, the dates it rests on, any overlap with an existing note, at most two questions for the owner, and a list of outside facts to verify before writing. Writer model `claude-fable-5-2`; one retry on `claude-opus-5-5` if the request is declined.
@@ -330,7 +330,25 @@ On GitHub, the **Story Proposals** workflow (`.github/workflows/story-proposals.
 
 New proposals are appended to `data/story-proposals.json` with `status: "proposed"`. The step never changes the status of an earlier proposal.
 
-### The interview
+### The note writer
+
+One story proposal in, one draft note out. Nothing is published; a draft is a file for the owner to read.
+
+```bash
+npm run write:note -- --id <proposal id>   # needs ANTHROPIC_API_KEY
+npm run write:note                         # every accepted proposal with no draft file
+npm run write:note -- --id <id> --brief    # print the brief only; no model call
+```
+
+1. **The brief** (`buildBrief` in `scripts/liner-notes/write.ts`) is everything the writer may use: the finding; each show's bill, venue, indoors or outdoors, whether the owner's wife was with him, the setlists on file and the count of his photos; what he has said he remembers of those shows (`data/owner-facts.json` rows with a `show`); and outside facts listed under the proposal's `checked`. Facts under `toCheck` are unverified and are not passed on.
+2. **The writer** (`claude-fable-5-2`, one retry on `claude-opus-5-5` if declined) returns a headline and a body. Its prompt is the Writing Standard restated as instructions; it carries no tone words and no category formulas.
+3. **Gates** in code reject a draft before any judge call: a show the owner did not attend, "I remember" or "I felt" where a show in the brief has no interview behind it, a year or a capitalised name not in the brief, "room" or "hall" for a venue not marked indoors, "we" where the brief does not say who was with him, a dash used as punctuation, formatting, or a body under 20 or over 450 words. The gates are a coarse net: they cannot tell whether a memory matches what he said, and a name that opens a sentence can get past them. Both are the judge's to catch.
+4. **The judge** (`claude-opus-5-5`, a different model from the writer) scores the draft 1 to 5 on four things: worth telling, reads as someone who was there, plain sentences, faithful to the brief. It lists anything that must change. A draft passes with no must-fix item and every score at 4 or more.
+5. A draft that fails goes back to the writer with the reasons, at most twice. The last draft is saved to `data/note-drafts/<id>.json` with `passed`, the scores, the judge's summary and anything unresolved. The unnamed run skips any proposal that already has a draft file, passed or not; run a failed one again with `--id`.
+
+Publishing a draft into `public/data/liner-notes.json` is a separate step that does not exist yet. The older weekly writer (`generate.ts`) is unchanged and its schedule is off.
+
+## The interview
 
 `/interview` (`.claude/commands/interview.md`) asks the owner about open proposals and recent shows in one batch. `npm run interview:brief` (`scripts/liner-notes/interview-brief.ts`) builds the batch: each question sits beside the date, bill, setlist and photos already on file. It never includes a future show, a show the owner did not attend, or a show that already has a memory.
 

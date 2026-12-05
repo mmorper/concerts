@@ -1,0 +1,265 @@
+import { describe, it, expect } from 'vitest'
+import {
+  buildBrief,
+  renderBrief,
+  gateDraft,
+  writeNote,
+  passes,
+  WRITER_MODEL,
+  WRITER_FALLBACK_MODEL,
+  JUDGE_MODEL,
+  MAX_REVISIONS,
+  type Brief,
+  type Judgement,
+} from '../../scripts/liner-notes/write'
+import type { Proposal } from '../../scripts/liner-notes/propose'
+import type { LeadConcert, LeadSetlist } from '../../scripts/liner-notes/leads'
+
+const TODAY = '2026-12-05'
+
+const concerts: LeadConcert[] = [
+  { date: '1986-07-31', headliner: 'The Band', venue: 'The Amphitheatre', venueNormalized: 'the-amphitheatre', cityState: 'Costa Mesa, California', attendedBy: 'me' },
+  { date: '2026-07-31', headliner: 'Late Act', openers: ['Support Act'], venue: 'The Amphitheatre', venueNormalized: 'the-amphitheatre', cityState: 'Costa Mesa, California', attendedBy: 'both' },
+  { date: '1987-06-30', headliner: 'The Band', venue: 'The Racetrack', venueNormalized: 'the-racetrack', cityState: 'Tijuana, Mexico', attendedBy: 'wife' },
+]
+
+const setlists: LeadSetlist[] = [
+  { date: '2026-07-31', artistName: 'Late Act', setlist: { sets: { set: [{ song: [{ name: 'Old Song', cover: { name: 'The Band' } }, { name: 'Intro', tape: true }, { name: 'Duet', with: { name: 'A Guest' } }] }] } } },
+]
+
+const proposal = (over: Partial<Proposal> = {}): Proposal => ({
+  id: 'same-stage',
+  title: 'Same stage, forty years on',
+  finding: 'I saw The Band at The Amphitheatre on July 31, 1986 and Late Act there on July 31, 2026.',
+  shows: ['1986-07-31', '2026-07-31'],
+  overlap: '',
+  questions: [],
+  toCheck: ['Who produced the 1986 record'],
+  status: 'accepted',
+  proposedOn: TODAY,
+  ...over,
+})
+
+const sources = (ownerFacts: unknown = {}) => ({
+  concerts,
+  setlists,
+  photos: [{ date: '2026-07-31', source: 'personal' }, { date: '2026-07-31', source: 'press' }],
+  ownerFacts,
+  today: TODAY,
+  settingOf: () => 'outdoor' as const,
+})
+
+const memory = { facts: [
+  { id: 'm1', show: '2026-07-31', fact: 'It rained for the first three songs.' },
+  { id: 'm2', show: '1999-01-01', fact: 'A memory of another night.' },
+  { id: 'general', fact: 'I lived in Orange County.' },
+] }
+
+const brief = (ownerFacts: unknown = {}, over: Partial<Proposal> = {}): Brief => buildBrief(proposal(over), sources(ownerFacts))
+
+const GOOD = {
+  headline: 'July 31 at The Amphitheatre, twice',
+  body: 'I saw The Band at The Amphitheatre on July 31, 1986. Forty years later to the day I was back there for Late Act, who played Old Song, a song by The Band.',
+}
+
+describe('the brief', () => {
+  it('gives each show its bill, venue, setting, who went, setlist and photo count', () => {
+    const text = renderBrief(brief())
+    expect(text).toContain('Today is 2026-12-05.')
+    expect(text).toContain('- Thursday 1986-07-31: The Band. The Amphitheatre, Costa Mesa, California (outdoors). I went. 0 of my own photos.')
+    expect(text).toContain('- Friday 2026-07-31: Late Act, with Support Act.')
+    expect(text).toContain('I went with my wife. 1 of my own photos.')
+    expect(text).toContain('Setlist, Late Act: Old Song (The Band cover); Duet (with A Guest)')
+    expect(text).not.toContain('Intro')
+    expect(text).toContain('No setlist on file.')
+  })
+
+  it('passes on only the memories of these shows, and says so when there are none', () => {
+    expect(brief(memory).memories.map(m => m.id)).toEqual(['m1'])
+    expect(renderBrief(brief(memory))).toContain('- (2026-07-31) It rained for the first three songs.')
+    expect(renderBrief(brief())).toContain('the note states no memory, feeling or impression')
+  })
+
+  it('passes on verified outside facts and never the unverified ones', () => {
+    expect(renderBrief(brief())).not.toContain('Who produced')
+    expect(renderBrief(brief({}, { checked: ['The Band broke up in 1990.'] }))).toContain('- The Band broke up in 1990.')
+  })
+
+  it('refuses a proposal that cites a show the archive does not have', () => {
+    expect(() => brief({}, { shows: ['2001-01-01'] })).toThrow('2001-01-01')
+  })
+})
+
+describe('the gates on a draft', () => {
+  it('lets a plain, sourced draft through', () => {
+    expect(gateDraft(GOOD, brief())).toEqual([])
+  })
+
+  it('catches a show his wife went to without him', () => {
+    const b = brief({}, { shows: ['1987-06-30'] })
+    expect(gateDraft(GOOD, b).join(' ')).toContain('the owner was not at this show')
+  })
+
+  it('catches a memory nobody supplied, and allows one that was', () => {
+    const felt = { ...GOOD, body: `${GOOD.body} I remember the rain on the first three songs.` }
+    expect(gateDraft(felt, brief()).join(' ')).toContain('claims a memory')
+    // A memory of one of the two shows is not a memory of the other.
+    expect(gateDraft(felt, brief(memory)).join(' ')).toContain('no memory of 1986-07-31')
+    expect(gateDraft(felt, brief(memory, { shows: ['2026-07-31'] }))).toEqual([])
+  })
+
+  it('allows "we" where one of his memories says who he was with, and catches it in a headline', () => {
+    const alone = { shows: ['1986-07-31'] }
+    const us = { ...GOOD, body: 'A friend\'s older brother drove us to The Amphitheatre on July 31, 1986 to see The Band, and it was my first show.' }
+    expect(gateDraft(us, brief({}, alone)).join(' ')).toContain('Use "I"')
+    expect(gateDraft(us, brief({ facts: [{ id: 'm', show: '1986-07-31', fact: 'A friend and his older brother took us.' }] }, alone))).toEqual([])
+    expect(gateDraft({ ...GOOD, headline: 'We went to The Band' }, brief({}, alone)).join(' ')).toContain('Use "I"')
+  })
+
+  it('catches a name that opens a sentence, and lets a holiday through', () => {
+    expect(gateDraft({ ...GOOD, body: `${GOOD.body} Dave was there too.` }, brief()).join(' ')).toContain('"Dave"')
+    expect(gateDraft({ ...GOOD, body: `${GOOD.body} My friend Eve came too.` }, brief()).join(' ')).toContain('"Eve"')
+    expect(gateDraft({ ...GOOD, body: `${GOOD.body} The one before it was on New Year's Eve, and another on Valentine's Day.` }, brief())).toEqual([])
+    expect(gateDraft({ ...GOOD, body: `${GOOD.body} Parking was a mess. The next one fell on the Fourth of July in Southern California.` }, brief())).toEqual([])
+  })
+
+  it('does not call an act\'s own song a cover', () => {
+    const own: LeadSetlist = { date: '1986-07-31', artistName: 'The Band', setlist: { sets: { set: [{ song: [{ name: 'Own Song', cover: { name: 'the band' } }, { name: 'Borrowed', cover: { name: 'Late Act' } }] }] } } }
+    const text = renderBrief(buildBrief(proposal(), { ...sources(), setlists: [own] }))
+    expect(text).toContain('Setlist, The Band: Own Song; Borrowed (Late Act cover)')
+  })
+
+  it('catches a year, a name and a roof that are not in the brief', () => {
+    const bad = { ...GOOD, body: `${GOOD.body} In 1991 Barry drove us to the same hall.` }
+    const problems = gateDraft(bad, brief()).join(' | ')
+    expect(problems).toContain('It mentions 1991')
+    expect(problems).toContain('"Barry"')
+    expect(problems).toContain('"hall"')
+  })
+
+  it('catches "we" at a show he went to alone', () => {
+    const alone = brief({}, { shows: ['1986-07-31'] })
+    expect(gateDraft({ ...GOOD, body: 'We saw The Band at The Amphitheatre on July 31, 1986, and the whole of the place sang along to it.' }, alone).join(' ')).toContain('Use "I"')
+    expect(gateDraft({ ...GOOD, body: 'I saw The Band at The Amphitheatre on July 31, 1986, my first show in the US after a year away from it.' }, alone)).toEqual([])
+  })
+
+  it('catches dashes, formatting and a body that is too short or too long', () => {
+    expect(gateDraft({ ...GOOD, body: `${GOOD.body} Forty years — to the day.` }, brief()).join(' ')).toContain('dash')
+    expect(gateDraft({ ...GOOD, body: `${GOOD.body} **Forty** years.` }, brief()).join(' ')).toContain('formatting')
+    expect(gateDraft({ ...GOOD, body: 'I saw The Band.' }, brief()).join(' ')).toContain('too short')
+    expect(gateDraft({ ...GOOD, body: Array(460).fill('word').join(' ') }, brief()).join(' ')).toContain('cut it')
+    expect(gateDraft({ ...GOOD, body: `${GOOD.body} They toured *Old Song* that year.` }, brief())).toEqual([])
+  })
+})
+
+const judgement = (over: Partial<Judgement> = {}): Judgement => ({
+  scores: { worthTelling: 4, wasThere: 5, plain: 4, faithful: 5 },
+  mustFix: [],
+  summary: 'Clear and plain.',
+  ...over,
+})
+
+type Reply = { refusal: true } | { cutOff: true } | { draft: typeof GOOD } | { judgement: Judgement }
+
+function fakeClient(replies: Reply[]) {
+  const calls: Array<Record<string, any>> = []
+  const client = {
+    messages: {
+      create: async (params: Record<string, any>) => {
+        calls.push(params)
+        const reply = replies[calls.length - 1]
+        if (!reply) throw new Error(`unexpected call ${calls.length}`)
+        if ('refusal' in reply) return { stop_reason: 'refusal', content: [] }
+        const body = 'draft' in reply ? reply.draft : 'judgement' in reply ? reply.judgement : {}
+        return { stop_reason: 'cutOff' in reply ? 'max_tokens' : 'end_turn', content: [{ type: 'text', text: JSON.stringify(body) }] }
+      },
+    },
+  }
+  return { client: client as any, calls }
+}
+
+describe('writing a note', () => {
+  it('passes only with no must-fix and every score at four or more', () => {
+    expect(passes(judgement())).toBe(true)
+    expect(passes(judgement({ scores: { worthTelling: 3, wasThere: 5, plain: 5, faithful: 5 } }))).toBe(false)
+    expect(passes(judgement({ mustFix: [{ quote: 'x', problem: 'y' }] }))).toBe(false)
+  })
+
+  it('writes on one model and judges on another', async () => {
+    const { client, calls } = fakeClient([{ draft: GOOD }, { judgement: judgement() }])
+    const note = await writeNote('same-stage', brief(), { client })
+    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, JUDGE_MODEL])
+    expect(WRITER_MODEL).not.toBe(JUDGE_MODEL)
+    expect(calls[0].thinking).toBeUndefined()
+    expect(calls[0].output_config.format.type).toBe('json_schema')
+    expect(calls[1].messages[0].content).toContain('THE BRIEF')
+    expect(calls[1].messages[0].content).toContain(GOOD.body)
+    expect(note).toMatchObject({ id: 'same-stage', status: 'draft', passed: true, revisions: 0, shows: ['1986-07-31', '2026-07-31'], unresolved: [] })
+  })
+
+  it('does not spend a judge call on a draft the gates reject, and tells the writer why', async () => {
+    const bad = { ...GOOD, body: `${GOOD.body} I remember the rain.` }
+    const { client, calls } = fakeClient([{ draft: bad }, { draft: GOOD }, { judgement: judgement() }])
+    const note = await writeNote('same-stage', brief(), { client })
+    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, WRITER_MODEL, JUDGE_MODEL])
+    expect(calls[1].messages).toHaveLength(3)
+    expect(calls[1].messages[2].content).toContain('claims a memory')
+    expect(note).toMatchObject({ passed: true, revisions: 1 })
+  })
+
+  it("sends the judge's objections back for a rewrite", async () => {
+    const poor = judgement({ scores: { worthTelling: 4, wasThere: 5, plain: 2, faithful: 5 }, mustFix: [{ quote: 'to the day', problem: 'written to be quoted' }], summary: 'Ends on a flourish.' })
+    const { client, calls } = fakeClient([{ draft: GOOD }, { judgement: poor }, { draft: GOOD }, { judgement: judgement() }])
+    const note = await writeNote('same-stage', brief(), { client })
+    const feedback = calls[2].messages[2].content
+    expect(feedback).toContain('"to the day": written to be quoted')
+    expect(feedback).toContain('scored "plain" 2 of 5')
+    expect(feedback).toContain('Ends on a flourish.')
+    expect(note).toMatchObject({ passed: true, revisions: 1 })
+  })
+
+  it('stops after the allowed revisions and reports the draft as not passed, with the reasons', async () => {
+    const poor = judgement({ mustFix: [{ quote: 'x', problem: 'not in the brief' }] })
+    const replies: Reply[] = []
+    for (let i = 0; i <= MAX_REVISIONS; i++) replies.push({ draft: GOOD }, { judgement: poor })
+    const { client, calls } = fakeClient(replies)
+    const note = await writeNote('same-stage', brief(), { client })
+    expect(calls).toHaveLength((MAX_REVISIONS + 1) * 2)
+    expect(note.passed).toBe(false)
+    expect(note.revisions).toBe(MAX_REVISIONS)
+    expect(note.judgement?.mustFix).toHaveLength(1)
+  })
+
+  it('keeps the gate problems on a draft that never cleared them', async () => {
+    const bad = { ...GOOD, body: `${GOOD.body} I remember the rain.` }
+    const { client, calls } = fakeClient(Array(MAX_REVISIONS + 1).fill({ draft: bad }))
+    const note = await writeNote('same-stage', brief(), { client })
+    expect(calls.every(c => c.model === WRITER_MODEL)).toBe(true)
+    expect(note).toMatchObject({ passed: false, judgement: null })
+    expect(note.unresolved.join(' ')).toContain('claims a memory')
+  })
+
+  it('tries the second writer once when the first declines, and stays on it', async () => {
+    const { client, calls } = fakeClient([{ refusal: true }, { draft: GOOD }, { judgement: judgement() }])
+    const note = await writeNote('same-stage', brief(), { client })
+    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, WRITER_FALLBACK_MODEL, JUDGE_MODEL])
+    expect(note.writer).toBe(WRITER_FALLBACK_MODEL)
+  })
+
+  it('fails loudly on a cut-off answer or when every model declines', async () => {
+    await expect(writeNote('x', brief(), { client: fakeClient([{ cutOff: true }]).client })).rejects.toThrow('max_tokens')
+    await expect(writeNote('x', brief(), { client: fakeClient([{ refusal: true }, { refusal: true }]).client })).rejects.toThrow('declined')
+  })
+
+  it('keeps a draft already written when the judge, or the writer on a revision, declines', async () => {
+    const unjudged = await writeNote('x', brief(), { client: fakeClient([{ draft: GOOD }, { refusal: true }]).client })
+    expect(unjudged).toMatchObject({ body: GOOD.body, passed: false, judgement: null })
+    expect(unjudged.unresolved.join(' ')).toContain('judge declined')
+
+    const poor = judgement({ mustFix: [{ quote: 'x', problem: 'y' }] })
+    const stuck = await writeNote('x', brief(), { client: fakeClient([{ draft: GOOD }, { judgement: poor }, { refusal: true }, { refusal: true }]).client })
+    expect(stuck).toMatchObject({ body: GOOD.body, passed: false, revisions: 0 })
+    expect(stuck.judgement?.mustFix).toHaveLength(1)
+    expect(stuck.unresolved.join(' ')).toContain('writer declined')
+  })
+})

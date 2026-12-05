@@ -1,26 +1,35 @@
 name: Story Proposals
 
-# Asks a model for Liner Note ideas drawn from the archive's own data
-# (scripts/liner-notes/propose.ts; docs/LINER_NOTES_PIPELINE.md, "Story
-# Proposals"). It writes no note and posts nothing. The ideas are for the
-# owner to accept or decline in /interview.
+# Two manual steps of the Liner Notes rework, both in docs/LINER_NOTES_PIPELINE.md:
 #
-# Manual only. One run is one model call. The proposals are printed in the run
-# summary; they are committed to data/story-proposals.json only when "save" is
-# ticked, so a first look costs nothing but the call.
+#   propose  asks a model for note ideas drawn from the archive's own data
+#            (scripts/liner-notes/propose.ts). One model call.
+#   write    drafts a note from one saved idea, or from every accepted idea
+#            with no draft, and has a second model judge it
+#            (scripts/liner-notes/write.ts). Up to seven model calls a note.
+#   leads    prints what "propose" would be given. No model call.
+#
+# Nothing here publishes or posts. Output is printed in the log and the run
+# summary, and is committed (data/story-proposals.json, data/note-drafts/) only
+# when "save" is ticked.
 
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'propose: ask the model. leads: print what it would be given, no model call.'
+        description: 'propose: ask for ideas. write: draft a note. leads: print the leads, no model call.'
         type: choice
         default: propose
         options:
           - propose
+          - write
           - leads
+      proposal:
+        description: 'write only: the id of the idea to draft. Empty drafts every accepted idea with no draft.'
+        type: string
+        default: ''
       save:
-        description: 'Commit new proposals to data/story-proposals.json'
+        description: 'Commit the new proposals or drafts'
         type: boolean
         default: false
 
@@ -47,45 +56,44 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Propose stories
+      - name: Run
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MODE: ${{ inputs.mode }}
+          PROPOSAL: ${{ inputs.proposal }}
         run: |
           set -o pipefail
-          if [ "$MODE" = "leads" ]; then
-            npm run -s propose:stories -- --leads | tee run.log
-          else
-            npm run -s propose:stories | tee run.log
-          fi
+          case "$MODE" in
+            leads) npm run -s propose:stories -- --leads | tee run.log ;;
+            write)
+              if [ -n "$PROPOSAL" ]; then
+                npm run -s write:note -- --id "$PROPOSAL" | tee run.log
+              else
+                npm run -s write:note | tee run.log
+              fi ;;
+            *)
+              npm run -s propose:stories | tee run.log
+              # The log line above is titles only; the full ideas are in the file.
+              if [ -f data/story-proposals.json ]; then cat data/story-proposals.json | tee -a run.log; fi ;;
+          esac
           {
-            echo '### Story proposals'
+            echo '### Story Proposals:' "$MODE"
             echo
             echo '```'
             cat run.log
             echo '```'
-            if [ "$MODE" != "leads" ] && [ -f data/story-proposals.json ]; then
-              echo
-              echo '<details><summary>data/story-proposals.json after this run</summary>'
-              echo
-              echo '```json'
-              cat data/story-proposals.json
-              echo '```'
-              echo
-              echo '</details>'
-            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Commit proposals
-        if: inputs.save && inputs.mode == 'propose'
+      - name: Commit
+        if: inputs.save && inputs.mode != 'leads'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/story-proposals.json 2>/dev/null || true
+          git add data/story-proposals.json data/note-drafts 2>/dev/null || true
           if git diff --staged --quiet; then
-            echo "No new proposals to commit."
+            echo "Nothing new to commit."
           else
-            git commit -m "content: story proposals [automated]"
+            git commit -m "content: story proposals and note drafts [automated]"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

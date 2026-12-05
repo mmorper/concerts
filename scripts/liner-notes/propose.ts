@@ -36,6 +36,8 @@ export interface Proposal {
   questions: string[];
   /** Facts from outside the archive that must be verified before writing. */
   toCheck: string[];
+  /** Outside facts from `toCheck` that someone has since verified, restated plainly. Only these reach the writer. */
+  checked?: string[];
   status: "proposed" | "accepted" | "declined" | "written";
   proposedOn: string;
 }
