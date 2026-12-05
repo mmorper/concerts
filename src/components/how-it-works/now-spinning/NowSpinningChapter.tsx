@@ -42,7 +42,7 @@ export function NowSpinningChapter() {
               />
             </picture>
             <figcaption className="hiw-figcaption mt-3 px-1">
-              Royal Blood’s “Out of the Black” is playing. The TV shows the three nights I heard them play it.
+              Royal Blood’s “Out of the Black” is playing. The TV shows the three nights we heard them play it.
             </figcaption>
           </motion.figure>
 
