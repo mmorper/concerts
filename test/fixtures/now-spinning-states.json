@@ -19,8 +19,9 @@
         "n": 5,
         "times": true
       },
-      "headline": "You've heard this one live 5 times.",
+      "headline": "We've heard this one live 5 times.",
       "lines": [
+        "1 together, 4 just one of us.",
         "First in 1985 · most recent Mar 28, 2023"
       ],
       "nights": [
@@ -33,19 +34,19 @@
         {
           "date": "2005-11-22",
           "dateLabel": "Nov 22, 2005",
-          "text": "Staples Center, Los Angeles",
+          "text": "Staples Center · just one of us",
           "hasPhotos": false
         },
         {
           "date": "1990-08-05",
           "dateLabel": "Aug 5, 1990",
-          "text": "Dodger Stadium, Los Angeles",
+          "text": "Dodger Stadium · just one of us",
           "hasPhotos": false
         },
         {
           "date": "1988-06-18",
           "dateLabel": "Jun 18, 1988",
-          "text": "The Rose Bowl, Pasadena",
+          "text": "The Rose Bowl · just one of us",
           "hasPhotos": false
         }
       ],
@@ -85,7 +86,7 @@
         "n": 1,
         "times": true
       },
-      "headline": "You heard this one live, once.",
+      "headline": "We heard this one live, once.",
       "lines": [],
       "nights": [
         {
@@ -114,7 +115,7 @@
         "n": 2,
         "times": true
       },
-      "headline": "You've seen Oingo Boingo 2 times, and you heard Danny Elfman play this one 2 times.",
+      "headline": "One of us has seen Oingo Boingo 2 times, and we heard Danny Elfman play this one 2 times.",
       "lines": [
         "It isn't on the 1 Oingo Boingo setlist I have. 1 night has no setlist."
       ],
@@ -202,8 +203,9 @@
         "n": 5,
         "times": true
       },
-      "headline": "You've seen Depeche Mode 5 times, but never heard this one live.",
+      "headline": "We've seen Depeche Mode 5 times, but never heard this one live.",
       "lines": [
+        "1 together, 4 just one of us.",
         "It isn't on any of the setlists from those nights."
       ],
       "nights": [
@@ -216,19 +218,19 @@
         {
           "date": "2005-11-22",
           "dateLabel": "Nov 22, 2005",
-          "text": "Staples Center, Los Angeles",
+          "text": "Staples Center · just one of us",
           "hasPhotos": false
         },
         {
           "date": "1990-08-05",
           "dateLabel": "Aug 5, 1990",
-          "text": "Dodger Stadium, Los Angeles",
+          "text": "Dodger Stadium · just one of us",
           "hasPhotos": false
         },
         {
           "date": "1988-06-18",
           "dateLabel": "Jun 18, 1988",
-          "text": "The Rose Bowl, Pasadena",
+          "text": "The Rose Bowl · just one of us",
           "hasPhotos": false
         }
       ],
@@ -264,7 +266,7 @@
         "n": 2,
         "times": true
       },
-      "headline": "You've seen Devo 2 times.",
+      "headline": "We've seen Devo 2 times.",
       "lines": [
         "Something close to it is on 2 of those setlists: “Smart Patrol/Mr. DNA”."
       ],
@@ -338,8 +340,9 @@
         "n": 4,
         "times": true
       },
-      "headline": "You've seen Tears For Fears 4 times.",
+      "headline": "We've seen Tears For Fears 4 times.",
       "lines": [
+        "2 together, 2 just one of us.",
         "It isn't on the 1 setlist I have. 3 nights have no setlist."
       ],
       "nights": [
@@ -352,7 +355,7 @@
         {
           "date": "2005-11-23",
           "dateLabel": "Nov 23, 2005",
-          "text": "Universal Amphitheater, Los Angeles",
+          "text": "Universal Amphitheater · just one of us",
           "hasPhotos": false
         },
         {
@@ -364,7 +367,7 @@
         {
           "date": "1985-07-10",
           "dateLabel": "Jul 10, 1985",
-          "text": "Pacific Amphitheatre, Costa Mesa",
+          "text": "Pacific Amphitheatre · just one of us",
           "hasPhotos": false
         }
       ],
@@ -387,8 +390,9 @@
         "n": 2,
         "times": true
       },
-      "headline": "You've never seen David Bowie. But you've heard this one live, played by Heaven 17 and Nile Rodgers.",
+      "headline": "We've never seen David Bowie. But we've heard this one live, played by Heaven 17 and Nile Rodgers.",
       "lines": [
+        "1 together, 1 just one of us.",
         "Not in the archive yet. This song is, though."
       ],
       "nights": [
@@ -401,7 +405,7 @@
         {
           "date": "2022-10-01",
           "dateLabel": "Oct 1, 2022",
-          "text": "Heaven 17 · The Observatory",
+          "text": "Heaven 17 · The Observatory · just one of us",
           "hasPhotos": false
         }
       ],
@@ -461,7 +465,7 @@
         "n": 3,
         "times": false
       },
-      "headline": "You've never seen The Rolling Stones, but you've heard 3 of their songs live, in other hands.",
+      "headline": "We've never seen The Rolling Stones, but we've heard 3 of their songs live, in other hands.",
       "lines": [],
       "nights": [
         {
@@ -569,8 +573,8 @@
       "screen": "none",
       "headline": "Not in the archive. Yet.",
       "lines": [
-        "No Fleetwood Mac show on the books, and nobody you've seen has played one of their songs either.",
-        "Maybe this is the one you go see next."
+        "No Fleetwood Mac show on the books, and nobody we've seen has played one of their songs either.",
+        "Maybe this is the one we go see next."
       ],
       "nights": [],
       "moreNights": 0,
@@ -636,8 +640,9 @@
         "n": 5,
         "times": true
       },
-      "headline": "You've heard this one live 5 times.",
+      "headline": "We've heard this one live 5 times.",
       "lines": [
+        "1 together, 4 just one of us.",
         "First in 1985 · most recent Mar 28, 2023"
       ],
       "nights": [
@@ -650,19 +655,19 @@
         {
           "date": "2005-11-22",
           "dateLabel": "Nov 22, 2005",
-          "text": "Staples Center, Los Angeles",
+          "text": "Staples Center · just one of us",
           "hasPhotos": false
         },
         {
           "date": "1990-08-05",
           "dateLabel": "Aug 5, 1990",
-          "text": "Dodger Stadium, Los Angeles",
+          "text": "Dodger Stadium · just one of us",
           "hasPhotos": false
         },
         {
           "date": "1988-06-18",
           "dateLabel": "Jun 18, 1988",
-          "text": "The Rose Bowl, Pasadena",
+          "text": "The Rose Bowl · just one of us",
           "hasPhotos": false
         }
       ],

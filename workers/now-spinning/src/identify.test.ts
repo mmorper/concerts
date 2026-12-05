@@ -6,9 +6,10 @@
  * Spec: docs/specs/implemented/global-now-spinning/global-now-spinning-spec.md §Testing Strategy
  */
 import { describe, expect, it } from "vitest";
-import { lookup } from "./identify.js";
+import { describe as describeTrack, localDate, lookup } from "./identify.js";
 import { rulesFingerprint } from "./match.js";
 import { alteredLoader, fixtureLoader } from "./test-loader.js";
+import type { ActFile, CoverRow, Who } from "./types.js";
 
 const look = (artist: string, title: string, album?: string) => lookup({ artist, title, album }, fixtureLoader);
 
@@ -23,8 +24,10 @@ describe("heard", () => {
   it("strips Shazam's version marker and counts every night", async () => {
     const r = await look("Depeche Mode", "Everything Counts (Remastered 2006)");
     expect(r).toMatchObject({ screen: "heard", title: "Everything Counts", count: { n: 5, times: true } });
-    expect(r.headline).toBe("You've heard this one live 5 times.");
-    expect(r.lines[0]).toBe("First in 1985 · most recent Mar 28, 2023");
+    expect(r.headline).toBe("We've heard this one live 5 times.");
+    // One night together, three his alone, one hers alone; no names are set here.
+    expect(r.lines[0]).toBe("1 together, 4 just one of us.");
+    expect(r.lines[1]).toBe("First in 1985 · most recent Mar 28, 2023");
     expect(r.album?.title).toBe("Construction Time Again");
     expect(r.nights).toHaveLength(4);
     expect(r.moreNights).toBe(1);
@@ -33,7 +36,7 @@ describe("heard", () => {
   it("finds a song an opening act played", async () => {
     const r = await look("Blancmange", "Blind Vision - Single Version");
     expect(r).toMatchObject({ screen: "heard", title: "Blind Vision", count: { n: 1, times: true } });
-    expect(r.headline).toBe("You heard this one live, once.");
+    expect(r.headline).toBe("We heard this one live, once.");
     expect(r.nights[0].text).toMatch(/· opening$/);
   });
 
@@ -86,8 +89,9 @@ describe("seen-cover", () => {
   it("Wham!: heard from George Michael", async () => {
     const r = await look("Wham!", "I'm Your Man");
     expect(r).toMatchObject({ screen: "seen-cover", count: { n: 1, times: true } });
-    expect(r.headline).toBe("You've seen Wham! once, and you heard George Michael play this one.");
-    expect(r.lines[0]).toBe("Wham! didn't play it the night you saw them.");
+    // Both nights were the same one person's.
+    expect(r.headline).toBe("One of us has seen Wham! once, and heard George Michael play this one.");
+    expect(r.lines).toEqual(["Wham! didn't play it the night one of us saw them."]);
   });
 
   it("Oingo Boingo: heard from Danny Elfman, twice; mentions the missing setlist", async () => {
@@ -106,27 +110,27 @@ describe("seen", () => {
   it("says 'never heard' only when every night has a setlist", async () => {
     const r = await look("Depeche Mode", "Barrel of a Gun");
     expect(r).toMatchObject({ screen: "seen", count: { n: 5, times: true } });
-    expect(r.headline).toBe("You've seen Depeche Mode 5 times, but never heard this one live.");
+    expect(r.headline).toBe("We've seen Depeche Mode 5 times, but never heard this one live.");
   });
 
   it("says 'maybe' when some nights have no setlist", async () => {
     const r = await look("Tears for Fears", "A Song Nobody Has Written");
     expect(r.screen).toBe("seen");
     expect(r.headline).not.toContain("never heard");
-    expect(r.lines[0]).toMatch(/no setlist/);
+    expect(r.lines.some((l) => /no setlist/.test(l))).toBe(true);
   });
 
   it("says something close is on a setlist, never 'never heard'", async () => {
     const r = await look("Devo", "Mr. DNA");
     expect(r.screen).toBe("seen");
     expect(r.headline).not.toContain("never heard");
-    expect(r.lines[0]).toBe("Something close to it is on 2 of those setlists: “Smart Patrol/Mr. DNA”.");
+    expect(r.lines).toContain("Something close to it is on 2 of those setlists: “Smart Patrol/Mr. DNA”.");
   });
 
   it("never says 'never heard' for a title it couldn't compare", async () => {
     for (const title of ["!!!", ""]) {
       const r = await look("Depeche Mode", title);
-      expect(r).toMatchObject({ screen: "seen", headline: "You've seen Depeche Mode 5 times.", lines: [] });
+      expect(r).toMatchObject({ screen: "seen", headline: "We've seen Depeche Mode 5 times.", lines: ["1 together, 4 just one of us."] });
     }
   });
 
@@ -144,7 +148,7 @@ describe("never seen the act", () => {
   it("cover-of-this: Bowie, via Heaven 17 and Nile Rodgers", async () => {
     const r = await look("David Bowie", "Let's Dance - 2018 Remaster");
     expect(r).toMatchObject({ screen: "cover-of-this", title: "Let's Dance", count: { n: 2 } });
-    expect(r.headline).toBe("You've never seen David Bowie. But you've heard this one live, played by Heaven 17 and Nile Rodgers.");
+    expect(r.headline).toBe("We've never seen David Bowie. But we've heard this one live, played by Heaven 17 and Nile Rodgers.");
   });
 
   it("cover-of-this: shows 'Queen & David Bowie' whole", async () => {
@@ -246,6 +250,218 @@ describe("photos", () => {
     const r = await lookup({ artist: "Brian Setzer", title: "Rock This Town" }, loader);
     expect(r.photos.length).toBeGreaterThan(0);
     for (const p of r.photos) expect(p.thumb).toBeUndefined();
+  });
+});
+
+// ── Who was there ──────────────────────────────────────────────────────────────
+// Synthetic acts, so every mix of attendance is covered. "Him" and "Her" stand in for the two
+// display names, which are Worker secrets and never in the repo.
+
+const NAMES = { me: "Him", wife: "Her" };
+const TODAY = "2026-12-05";
+
+function actWith(whos: (Who | undefined)[], dates?: string[]): ActFile {
+  const nights = whos.map((who, i) => ({
+    d: dates?.[i] ?? `${2000 + i}-06-01`,
+    ...(who ? { who } : {}),
+    billing: "the-band",
+    venue: `Hall ${i + 1}`,
+    city: "Townsville",
+    role: "h" as const,
+    setlist: true,
+    photos: [],
+  }));
+  return {
+    slug: "the-band",
+    name: "The Band",
+    names: ["The Band"],
+    nights,
+    songs: [{ n: "The Song", k: ["the song"], nk: ["thesong"], on: nights.map((_, i) => i), album: null }],
+  };
+}
+const heardBy = (whos: (Who | undefined)[], names = {}, dates?: string[]) =>
+  describeTrack({ artist: "The Band", title: "The Song" }, actWith(whos, dates), [], { names, today: TODAY });
+const seenBy = (whos: (Who | undefined)[], names = {}) =>
+  describeTrack({ artist: "The Band", title: "Another Song" }, actWith(whos), [], { names, today: TODAY });
+const coverRow = (who: Who | undefined, d: string): CoverRow => ({
+  n: "The Song", ...(who ? { who } : {}), k: ["the song"], by: "Someone Else", bySlug: "someone-else", d, venue: "Club", city: "Townsville", photos: [],
+});
+
+describe("who was there: heard", () => {
+  it("says 'we' and nothing more when every night was both of them", () => {
+    expect(heardBy(["both", "both", "both"], NAMES)).toMatchObject({
+      headline: "We've heard this one live 3 times.",
+      lines: ["First in 2000 · most recent Jun 1, 2002"],
+    });
+    expect(heardBy(["both"], NAMES)).toMatchObject({ headline: "We heard this one live, once.", lines: [] });
+  });
+
+  it("counts every night and says which were only one of them", () => {
+    const r = heardBy(["both", "wife", "both", "me", "both"], NAMES);
+    expect(r.count).toEqual({ n: 5, times: true });
+    expect(r.headline).toBe("We've heard this one live 5 times.");
+    expect(r.lines[0]).toBe("3 together, 1 just Him, 1 just Her.");
+    // Newest first, four at most. A solo night's tag takes the city's place.
+    expect(r.nights.map((n) => n.text)).toEqual(["Hall 5, Townsville", "Hall 4 · just Him", "Hall 3, Townsville", "Hall 2 · just Her"]);
+  });
+
+  it("never says 'we' for a song only one of them heard", () => {
+    expect(heardBy(["me", "me"], NAMES).headline).toBe("Him has heard this one live 2 times.");
+    expect(heardBy(["wife"], NAMES).headline).toBe("Her heard this one live, once.");
+    for (const r of [heardBy(["me", "me"], NAMES), heardBy(["wife"], NAMES)]) {
+      expect(r.lines.join(" ")).not.toMatch(/together|just/);
+      expect(r.nights.map((n) => n.text).join(" ")).not.toMatch(/just/);
+    }
+  });
+
+  it("says 'we' when each of them heard it alone, on different nights", () => {
+    expect(heardBy(["me", "wife"], NAMES)).toMatchObject({
+      headline: "We've heard this one live 2 times.",
+      lines: ["1 just Him, 1 just Her.", "First in 2000 · most recent Jun 1, 2001"],
+    });
+  });
+
+  it("reads correctly with no names set", () => {
+    expect(heardBy(["both", "both", "me"]).lines[0]).toBe("2 together, 1 just one of us.");
+    expect(heardBy(["both", "me", "wife"]).lines[0]).toBe("1 together, 2 just one of us.");
+    expect(heardBy(["me", "wife"]).lines[0]).toBe("2 just one of us.");
+    expect(heardBy(["me", "me"]).headline).toBe("One of us has heard this one live 2 times.");
+    expect(heardBy(["wife"]).headline).toBe("One of us heard this one live, once.");
+    expect(heardBy(["both", "wife"]).nights[0].text).toBe("Hall 2 · just one of us");
+  });
+
+  it("uses a name only where it has one", () => {
+    expect(heardBy(["both", "me"], { me: "Him" }).lines[0]).toBe("1 together, 1 just Him.");
+    expect(heardBy(["both", "wife"], { me: "Him" }).lines[0]).toBe("1 together, 1 just one of us.");
+    // Two solo counts need both names; one name alone would read as if the other were unknown.
+    expect(heardBy(["both", "me", "wife"], { me: "Him" }).lines[0]).toBe("1 together, 2 just one of us.");
+    expect(heardBy(["wife", "wife"], { me: "Him" }).headline).toBe("One of us has heard this one live 2 times.");
+  });
+
+  it("tidies a configured name, and ignores an empty one", () => {
+    expect(heardBy(["me"], { me: "  Him\n" }).headline).toBe("Him heard this one live, once.");
+    expect(heardBy(["me"], { me: "   " }).headline).toBe("One of us heard this one live, once.");
+    expect(heardBy(["me"], { me: "x".repeat(80) }).headline).toBe(`${"x".repeat(24)} heard this one live, once.`);
+  });
+
+  it("makes no split when a night has no record of who went", () => {
+    const r = heardBy(["both", undefined, "me"], NAMES);
+    expect(r.headline).toBe("We've heard this one live 3 times.");
+    expect(r.lines).toEqual(["First in 2000 · most recent Jun 1, 2002"]);
+    // An index built before `who` existed: the same.
+    expect(heardBy([undefined, undefined], NAMES).headline).toBe("We've heard this one live 2 times.");
+  });
+
+  it("keeps the medley note and the opening note beside the tag", () => {
+    const act = actWith(["both", "wife"]);
+    act.nights[1].role = "o";
+    act.songs = [{ n: "The Song / Other Song", k: ["the song / other song", "the song", "other song"], nk: [], on: [0, 1], album: null }];
+    const r = describeTrack({ artist: "The Band", title: "The Song" }, act, [], { names: NAMES, today: TODAY });
+    expect(r.nights[0].text).toBe("Hall 2 · in a medley · just Her · opening");
+    expect(r.nights[1].text).toBe("Hall 1 · in a medley");
+  });
+});
+
+describe("who was there: the other screens", () => {
+  it("seen: the same voice and the same split", () => {
+    expect(seenBy(["both", "both"], NAMES)).toMatchObject({
+      headline: "We've seen The Band 2 times, but never heard this one live.",
+      lines: ["It isn't on any of the setlists from those nights."],
+    });
+    expect(seenBy(["both", "wife"], NAMES).lines).toEqual(["1 together, 1 just Her.", "It isn't on any of the setlists from those nights."]);
+    expect(seenBy(["wife", "wife"], NAMES).headline).toBe("Her has seen The Band 2 times, but never heard this one live.");
+    expect(seenBy(["me"]).headline).toBe("One of us has seen The Band once, but never heard this one live.");
+  });
+
+  it("seen, no setlist: 'maybe' is about whoever was there", () => {
+    const maybe = (whos: Who[], names = {}) => {
+      const act = actWith(whos);
+      for (const n of act.nights) n.setlist = false;
+      act.songs = [];
+      return describeTrack({ artist: "The Band", title: "The Song" }, act, [], { names, today: TODAY }).lines.at(-1);
+    };
+    expect(maybe(["both"])).toBe("There's no setlist from that night, so maybe we did.");
+    expect(maybe(["wife"], NAMES)).toBe("There's no setlist from that night, so maybe Her did.");
+    expect(maybe(["me"])).toBe("There's no setlist from that night, so maybe one of us did.");
+  });
+
+  it("seen-cover: each half speaks for the nights it is about", () => {
+    const sc = (seen: Who[], cover: Who[], names = {}) =>
+      describeTrack({ artist: "The Band", title: "Another Song" }, actWith(seen), cover.map((w, i) => ({ ...coverRow(w, `201${i}-01-01`), n: "Another Song", k: ["another song"] })), { names, today: TODAY });
+    expect(sc(["both"], ["both"], NAMES).headline).toBe("We've seen The Band once, and we heard Someone Else play this one.");
+    expect(sc(["me"], ["both"], NAMES)).toMatchObject({
+      headline: "Him has seen The Band once, and we heard Someone Else play this one.",
+      lines: ["The Band didn't play it the night Him saw them."],
+    });
+    expect(sc(["both"], ["wife"], NAMES).headline).toBe("We've seen The Band once, and Her heard Someone Else play this one.");
+    expect(sc(["me"], ["me"], NAMES).headline).toBe("Him has seen The Band once, and heard Someone Else play this one.");
+    expect(sc(["me"], ["wife"], NAMES).headline).toBe("Him has seen The Band once, and Her heard Someone Else play this one.");
+    expect(sc(["me"], ["wife"]).headline).toBe("One of us has seen The Band once, and the other heard Someone Else play this one.");
+    expect(sc(["both"], ["wife"]).headline).toBe("We've seen The Band once, and one of us heard Someone Else play this one.");
+    // The act's own nights were mixed: the split says which count it belongs to.
+    const mixed = sc(["both", "wife"], ["both", "me"], NAMES);
+    expect(mixed.lines).toEqual(["The Band didn't play it on the nights we saw them.", "The Band: 1 together, 1 just Her."]);
+    expect(mixed.nights.map((n) => n.text)).toEqual(["Someone Else · Club · just Him", "Someone Else · Club"]);
+  });
+
+  it("cover-of-this and covers: nobody has seen the act, so 'we've never seen'; the rest follows the nights", () => {
+    const cot = (whos: Who[], names = {}) =>
+      describeTrack({ artist: "Nobody Seen", title: "The Song" }, null, whos.map((w, i) => coverRow(w, `201${i}-01-01`)), { names, today: TODAY });
+    expect(cot(["both"]).headline).toBe("We've never seen Nobody Seen. But we've heard this one live, played by Someone Else.");
+    expect(cot(["wife"], NAMES).headline).toBe("We've never seen Nobody Seen. But Her has heard this one live, played by Someone Else.");
+    expect(cot(["both", "me"], NAMES).lines).toEqual(["1 together, 1 just Him.", "Not in the archive yet. This song is, though."]);
+    const covers = (whos: Who[], names = {}) =>
+      describeTrack({ artist: "Nobody Seen", title: "A Different Song" }, null, whos.map((w, i) => coverRow(w, `201${i}-01-01`)), { names, today: TODAY });
+    expect(covers(["both"]).headline).toBe("We've never seen Nobody Seen, but we've heard one of their songs live, in other hands.");
+    expect(covers(["me"]).headline).toBe("We've never seen Nobody Seen, but one of us has heard one of their songs live, in other hands.");
+    expect(covers(["both", "wife"], NAMES).nights[0].text).toBe("“The Song” · Someone Else · Club · just Her");
+  });
+});
+
+describe("shows that haven't happened yet", () => {
+  it("are not counted as heard or seen, today's included", () => {
+    const dates = ["2020-01-01", TODAY, "2027-03-10"];
+    const act = actWith(["both", "both", "both"], dates);
+    const heard = describeTrack({ artist: "The Band", title: "The Song" }, act, [], { today: TODAY });
+    expect(heard).toMatchObject({ count: { n: 1 }, headline: "We heard this one live, once." });
+    expect(heard.nights.map((n) => n.date)).toEqual(["2020-01-01"]);
+    const seen = describeTrack({ artist: "The Band", title: "Another Song" }, act, [], { today: TODAY });
+    expect(seen).toMatchObject({ screen: "seen", count: { n: 1 }, headline: "We've seen The Band once, but never heard this one live." });
+    // The day after, tonight's show counts.
+    expect(describeTrack({ artist: "The Band", title: "The Song" }, act, [], { today: "2026-12-06" }).count?.n).toBe(2);
+  });
+
+  it("an act whose only show is still to come is not 'seen', and isn't said to have no show", () => {
+    const act = actWith(["both"], ["2027-03-10"]);
+    act.nights[0].setlist = false;
+    act.songs = [];
+    const r = describeTrack({ artist: "The Band", title: "The Song" }, act, [], { today: TODAY });
+    expect(r.screen).toBe("none");
+    expect(r.count).toBeUndefined();
+    expect(r.lines).toEqual(["The first The Band show on the books is Mar 10, 2027, and nobody we've seen has played one of their songs."]);
+  });
+
+  it("a cover at a show still to come is not counted", () => {
+    const r = describeTrack({ artist: "Nobody Seen", title: "The Song" }, null, [coverRow("both", "2027-01-01")], { today: TODAY });
+    expect(r.screen).toBe("none");
+  });
+
+  it("a near miss on a setlist dated in the future softens nothing", () => {
+    const act = actWith(["both", "both"], ["2020-01-01", "2027-03-10"]);
+    act.songs = [{ n: "The Song (Reprise)", k: ["the song reprise"], nk: ["thesong"], on: [1], album: null }];
+    const r = describeTrack({ artist: "The Band", title: "The Song" }, act, [], { today: TODAY });
+    expect(r.headline).toBe("We've seen The Band once, but never heard this one live.");
+  });
+});
+
+describe("localDate", () => {
+  it("gives the date at home, not in UTC", () => {
+    const ms = Date.parse("2026-12-06T03:30:00Z"); // 7:30 PM on Dec 5 in Los Angeles
+    expect(localDate(ms, "America/Los_Angeles")).toBe("2026-12-05");
+    expect(localDate(ms, "UTC")).toBe("2026-12-06");
+  });
+  it("falls back to UTC for a zone it doesn't know", () => {
+    expect(localDate(Date.parse("2026-12-06T03:30:00Z"), "Not/AZone")).toBe("2026-12-06");
   });
 });
 

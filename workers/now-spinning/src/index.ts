@@ -15,7 +15,7 @@
  */
 
 import { sameToken, tokenOf, wantsSubprotocol } from "./auth.js";
-import { lookup, unknownTrack, type Loader } from "./identify.js";
+import { localDate, lookup, unknownTrack, type Loader } from "./identify.js";
 import { actKey, foldSongTitle } from "./match.js";
 import { json, NowSpinningRoom } from "./room.js";
 import type { RoomEvent } from "./room-logic.js";
@@ -29,6 +29,12 @@ export interface Env {
   NOW_SPINNING_DISPLAY_TOKEN?: string;
   DATA_BASE_URL: string;
   DISPLAY_TZ?: string;
+  /**
+   * The two first names the screen uses for "just <name>". Secrets, so they are never in this
+   * public repo; unset, the screen says "just one of us". docs/NOW_SPINNING_OPERATIONS.md.
+   */
+  NOW_SPINNING_NAME_ME?: string;
+  NOW_SPINNING_NAME_WIFE?: string;
 }
 
 const BASE = "/api/now-spinning";
@@ -149,7 +155,10 @@ export async function handle(req: Request, env: Env): Promise<Response> {
       // A track always produces a state. If the lookup itself fails, say nothing about the archive.
       let track;
       try {
-        track = await lookup(parsed.input, makeLoader(env));
+        track = await lookup(parsed.input, makeLoader(env), {
+          names: { me: env.NOW_SPINNING_NAME_ME, wife: env.NOW_SPINNING_NAME_WIFE },
+          today: localDate(Date.now(), env.DISPLAY_TZ || "America/Los_Angeles"),
+        });
       } catch {
         track = unknownTrack(parsed.input);
       }

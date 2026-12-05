@@ -50,8 +50,15 @@ export interface Manifest {
   problems: { kind: "no-key" | "no-act-key" | "ambiguous-act"; what: string }[];
 }
 
+/**
+ * Who of the household was at a show: the owner alone, his wife alone, or both. The same values
+ * as `attendedBy` in concerts.json. Absent when the sheet doesn't say.
+ */
+export type Who = "me" | "wife" | "both";
+
 export interface Night {
   d: string;
+  who?: Who;
   /** The billing slug that night (one act can play under several billings). */
   billing: string;
   venue: string;
@@ -83,9 +90,10 @@ export interface ActFile {
   }[];
 }
 
-/** One time someone else played this act's song, at a show Mike was at. */
+/** One time someone else played this act's song, at a show in the archive. */
 export interface CoverRow {
   n: string;
+  who?: Who;
   k: string[];
   /** The performer's display name. */
   by: string;
@@ -100,6 +108,15 @@ export interface CoverRow {
 /** public/data/now-spinning/covers/<actKey>.json */
 export interface CoversFile {
   rows: CoverRow[];
+}
+
+/**
+ * The two display names, for "just <name>". They come from Worker secrets and are never in the
+ * repo; without them the copy says "just one of us".
+ */
+export interface Names {
+  me?: string;
+  wife?: string;
 }
 
 /** What the listener sends for a song. */
@@ -121,7 +138,7 @@ export interface Track {
   /** The big numeral; `times` → draw the "×". */
   count?: { n: number; times: boolean };
   headline: string;
-  /** 0–2 supporting lines, already written. */
+  /** 0–3 supporting lines, already written. */
   lines: string[];
   /** Newest first, at most 4. */
   nights: { date: string; dateLabel: string; text: string; hasPhotos: boolean }[];

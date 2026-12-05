@@ -8,6 +8,10 @@
 #   npx wrangler secret put NOW_SPINNING_INGEST_TOKEN    # openssl rand -hex 32
 #   npx wrangler secret put NOW_SPINNING_DISPLAY_TOKEN   # a different one
 # Where each token lives: docs/SECRETS.md.
+#
+# Two optional secrets hold the first names the screen uses for "just <name>":
+# NOW_SPINNING_NAME_ME and NOW_SPINNING_NAME_WIFE. Never put them in [vars] below: this file is in
+# a public repository. docs/NOW_SPINNING_OPERATIONS.md, "The names on screen".
 
 name = "morperhaus-now-spinning"
 main = "src/index.ts"

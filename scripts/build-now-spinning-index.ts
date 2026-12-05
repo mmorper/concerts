@@ -4,7 +4,12 @@
  *
  *   manifest.json          which acts exist (by every name they're billed under), version, rules
  *   acts/<slug>.json       one per act, its billings merged: nights, songs, albums, photos
- *   covers/<actKey>.json   one per act whose songs someone else played at a show Mike was at
+ *   covers/<actKey>.json   one per act whose songs someone else played at a show in the archive
+ *
+ * Every night and every cover row carries `who` (the owner, his wife, or both), so the screen can
+ * say "we" and name the nights only one of them was at. Shows that haven't happened yet are in
+ * here too: the index is built at deploy time and a show stops being in the future without a
+ * rebuild, so the lookup leaves them out by date (identify.ts).
  *
  * Many small files rather than one: the Worker runs on Cloudflare's free tier (10 ms of CPU per
  * request), and parsing a single 360 KB file was too close to that.
@@ -28,7 +33,7 @@ import { fileURLToPath } from "node:url";
 import { normalizeArtistName } from "../src/utils/normalize.ts";
 import { lookupSongAlbum, type SongAlbumLookupContext } from "./utils/song-album-lookup.ts";
 import { actKey, nearKeys, rulesFingerprint, titleKeys } from "../workers/now-spinning/src/match.ts";
-import { INDEX_VERSION, type ActFile, type Album, type Box, type CoverRow, type CoversFile, type Manifest, type Night, type Photo } from "../workers/now-spinning/src/types.ts";
+import { INDEX_VERSION, type ActFile, type Album, type Box, type CoverRow, type CoversFile, type Manifest, type Night, type Photo, type Who } from "../workers/now-spinning/src/types.ts";
 
 // ── Inputs ─────────────────────────────────────────────────────────────────────
 
@@ -40,6 +45,8 @@ interface Concert {
   openers: string[];
   venue: string;
   city: string;
+  /** Who was there: concerts.json's `attendedBy`. */
+  attendedBy?: string;
 }
 interface SetlistSong {
   name?: string;
@@ -118,6 +125,10 @@ export function thumbBox(
   return [Math.min(round(x / width), round(1 - fw)), Math.min(round(y / height), round(1 - fh)), fw, fh];
 }
 
+/** concerts.json's `attendedBy`, if it is one of the three values the screen can speak about. */
+const whoOf = (c: Concert): Who | undefined =>
+  c.attendedBy === "me" || c.attendedBy === "wife" || c.attendedBy === "both" ? c.attendedBy : undefined;
+
 // ── Build ──────────────────────────────────────────────────────────────────────
 
 export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOString()): BuiltIndex {
@@ -173,11 +184,14 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
     if (i === undefined) {
       i = act.nights.length;
       act.nightByDate.set(c.date, i);
-      act.nights.push({ d: c.date, billing, venue: c.venue, city: c.city, role, setlist: !!setlist, photos: photos.get(`${c.date}|${billing}`) ?? [] });
+      const who = whoOf(c);
+      act.nights.push({ d: c.date, ...(who ? { who } : {}), billing, venue: c.venue, city: c.city, role, setlist: !!setlist, photos: photos.get(`${c.date}|${billing}`) ?? [] });
     } else {
       // Two billings of one act on one night: one night, headlining if either was.
       const n = act.nights[i];
       if (role === "h") n.role = "h";
+      // Two shows on one date that disagree about who went: say nothing rather than pick one.
+      if (n.who !== whoOf(c)) delete n.who;
       n.setlist ||= !!setlist;
       if (!n.photos.length) n.photos = photos.get(`${c.date}|${billing}`) ?? [];
     }
@@ -228,7 +242,8 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
       const k = titleKeys(s.name!.trim());
       if (!k.length) continue;
       const list = coverRows.get(key) ?? [];
-      const row: CoverRow = { n: s.name!.trim(), k, by: name, bySlug: canon(billing), d: c.date, venue: c.venue, city: c.city, photos: photos.get(`${c.date}|${billing}`) ?? [] };
+      const who = whoOf(c);
+      const row: CoverRow = { n: s.name!.trim(), ...(who ? { who } : {}), k, by: name, bySlug: canon(billing), d: c.date, venue: c.venue, city: c.city, photos: photos.get(`${c.date}|${billing}`) ?? [] };
       if (!list.some((r) => r.n === row.n && r.bySlug === row.bySlug && r.d === row.d)) list.push(row);
       coverRows.set(key, list);
     }

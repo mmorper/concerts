@@ -402,13 +402,33 @@ Checked in this order. Headlines are the mock's; all were run against the real a
 
 | # | `screen` | When | Headline | Photos from |
 |---|---|---|---|---|
-| 1 | `heard` | The act played it on a night Mike was there | "You've heard this one live N times." If someone else also played it, add "Y played it too." | the nights it was heard |
-| 2 | `seen-cover` | Act seen, never heard from them, but someone else played it | "You've seen Wham! once, and you heard George Michael play this one." Second line says what the act's own setlists show. | the nights the other act played it |
+| 1 | `heard` | The act played it on a night Mike was there | "We've heard this one live N times." If someone else also played it, add "Y played it too." | the nights it was heard |
+| 2 | `seen-cover` | Act seen, never heard from them, but someone else played it | "We've seen Wham! once, and we heard George Michael play this one." Second line says what the act's own setlists show. | the nights the other act played it |
 | 3 | `seen` | Act seen, song not found anywhere | Three wordings. Near miss: "Something close to it is on the setlist from …". Every night has a setlist and no near miss: "…but never heard this one live." Otherwise: the "maybe" copy about missing setlists. | every night the act was seen |
-| 4 | `cover-of-this` | Act never seen, someone else played this song | "You've never seen X. But you've heard this one live, played by Y." | those nights |
-| 5 | `covers` | Act never seen, others played other songs of theirs | "…you've heard N of their songs live, in other hands." | those nights |
+| 4 | `cover-of-this` | Act never seen, someone else played this song | "We've never seen X. But we've heard this one live, played by Y." | those nights |
+| 5 | `covers` | Act never seen, others played other songs of theirs | "…we've heard N of their songs live, in other hands." | those nights |
 | 6 | `none` | No connection | "Not in the archive. Yet." | none (the screen takes its colour from the record) |
 | 7 | `unknown` | The index couldn't be loaded | Song, artist and Shazam's album only. No archive line. | none |
+
+**Who is speaking (added after the mock).** The screen is in the household's living room, so it
+says "we". The index carries who was at each night (`who`: `me`, `wife` or `both`, from
+`attendedBy` in `concerts.json`), and the copy follows it:
+
+- Every counted night was both of them: "We've heard this one live N times.", and nothing more.
+- Some nights were only one of them: still "we", and a line gives the split, "3 together, 1 just
+  <name>, 1 just <name>." Those nights are tagged "· just <name>" in the list, in the city's place.
+- Every counted night was the same one person's: that person is the subject, never "we":
+  "<name> has heard this one live 2 times."
+- The same rules apply to "seen" counts and to covers. "We've never seen X" stays "we": neither
+  of them has.
+- A night with no record of who went is counted, and then no split is given.
+- The two names are Worker secrets (`NOW_SPINNING_NAME_ME`, `NOW_SPINNING_NAME_WIFE`), never in
+  the repo. Unset, the copy says "just one of us" and "One of us has…".
+- A show counts once its date is before today in `DISPLAY_TZ`. The index lists upcoming shows
+  too (it is built at deploy time), and the lookup leaves them out. An act whose only show is
+  still to come gets `none`, with "The first X show on the books is <date>…".
+
+`lines` can now hold three entries (the split, "First in …", "Y played it too.").
 
 For an act Mike has seen, covers of the act's *other* songs aren't shown. The act's own nights
 are the better story there.
@@ -475,7 +495,7 @@ interface NowSpinningState {
     screen: 'heard' | 'seen-cover' | 'seen' | 'cover-of-this' | 'covers' | 'none' | 'unknown';
     count?: { n: number; times: boolean };   // the big numeral; times → draw the "×"
     headline: string;
-    lines: string[];                         // 0–2 supporting lines, already written
+    lines: string[];                         // 0–3 supporting lines, already written
     nights: { date: string; dateLabel: string; text: string; hasPhotos: boolean }[]; // max 4, newest first
                                              // hasPhotos is sent but no display draws it (2026-11-24)
     moreNights: number;

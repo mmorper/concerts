@@ -5,6 +5,9 @@
  * The honesty rule governs all of it: the screen never states what the data can't back up.
  *   - "Never heard this one live" only when every night has a setlist, nobody else played it at a
  *     show Mike was at, and nothing close is on a setlist either.
+ *   - The screen speaks as the household: "we". A night only one of the two was at is said to be
+ *     so, and a song only one of them heard never says "we". Shows that haven't happened yet are
+ *     not counted.
  *   - If the index can't be trusted (missing, wrong version, built with different rules, or a file
  *     it lists won't load), the answer is `unknown` — never `none`, which would be a false claim.
  *
@@ -21,10 +24,12 @@ import {
   type CoverRow,
   type CoversFile,
   type Manifest,
+  type Names,
   type Night,
   type Photo,
   type Track,
   type TrackInput,
+  type Who,
 } from "./types.js";
 
 /** Reads one index file by its path under `data/now-spinning/`, or null if it can't be loaded. */
@@ -58,6 +63,102 @@ function listOf(items: string[]): string {
 
 const timesPhrase = (n: number) => (n === 1 ? "once" : `${n} times`);
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+
+// ── Who is speaking ────────────────────────────────────────────────────────────
+
+export interface LookupOptions {
+  /** Display names for "just <name>". Unset: "just one of us". */
+  names?: Names;
+  /** Today's date at home, YYYY-MM-DD. A show counts once its date is before this. Default: today, UTC. */
+  today?: string;
+}
+
+/** The calendar date at an instant in a time zone, YYYY-MM-DD. An unknown zone falls back to UTC. */
+export function localDate(ms: number, tz: string): string {
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(ms);
+    const part = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+    const date = `${part("year")}-${part("month")}-${part("day")}`;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
+  } catch {
+    // fall through
+  }
+  return new Date(ms).toISOString().slice(0, 10);
+}
+
+/** A configured name, tidied: one line, no control characters, at most 24 characters. Or undefined. */
+function cleanName(raw: unknown): string | undefined {
+  if (typeof raw !== "string") return undefined;
+  const name = raw.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 24).trim();
+  return name || undefined;
+}
+
+/** The names as the copy uses them. */
+export function cleanNames(names: Names | undefined): Names {
+  const me = cleanName(names?.me);
+  const wife = cleanName(names?.wife);
+  return { ...(me ? { me } : {}), ...(wife ? { wife } : {}) };
+}
+
+/**
+ * How to speak about a set of nights.
+ *   - Every night was one person's alone: that person is the subject ("<name> has heard…", or
+ *     "One of us has heard…" without a name). Never "we".
+ *   - Otherwise "we". If some nights were only one of them, `split` says how many of each
+ *     ("3 together, 1 just <name>, 1 just <name>."). A night with no record of who went is
+ *     counted, and then there is no split: the numbers wouldn't add up.
+ */
+interface Voice {
+  /** The subject at the start of a sentence, and inside one. */
+  S: string;
+  s: string;
+  /** With "have": "We've" / "<name> has" / "One of us has". */
+  Have: string;
+  have: string;
+  split: string | null;
+  /** Set when every night was one person's alone. */
+  solo: "me" | "wife" | null;
+  /** The tag for a night row, or "" when the night needs none. */
+  tag: (who: Who | undefined) => string;
+}
+
+function voiceOf(list: { who?: Who }[], names: Names): Voice {
+  const count = (w: Who | undefined) => list.filter((x) => x.who === w).length;
+  const both = count("both");
+  const me = count("me");
+  const wife = count("wife");
+  const total = list.length;
+
+  const solo: "me" | "wife" | null = total > 0 && me === total ? "me" : total > 0 && wife === total ? "wife" : null;
+  if (solo) {
+    const name = names[solo];
+    const S = name ?? "One of us";
+    const s = name ?? "one of us";
+    return { S, s, Have: `${S} has`, have: `${s} has`, split: null, solo, tag: () => "" };
+  }
+
+  const just = (who: "me" | "wife") => `just ${names[who] ?? "one of us"}`;
+  let split: string | null = null;
+  if ((me || wife) && both + me + wife === total) {
+    const parts: string[] = [];
+    if (both) parts.push(`${both} together`);
+    if (me && wife && !(names.me && names.wife)) parts.push(`${me + wife} just one of us`);
+    else {
+      if (me) parts.push(`${me} ${just("me")}`);
+      if (wife) parts.push(`${wife} ${just("wife")}`);
+    }
+    split = `${parts.join(", ")}.`;
+  }
+  return {
+    S: "We",
+    s: "we",
+    Have: "We've",
+    have: "we've",
+    split,
+    solo: null,
+    tag: (who) => (who === "me" || who === "wife" ? ` · ${just(who)}` : ""),
+  };
+}
 
 // ── The lookup ─────────────────────────────────────────────────────────────────
 
@@ -93,7 +194,7 @@ export function unknownTrack(input: TrackInput): Track {
   };
 }
 
-export async function lookup(input: TrackInput, load: Loader): Promise<Track> {
+export async function lookup(input: TrackInput, load: Loader, opts: LookupOptions = {}): Promise<Track> {
   const manifest = await load("manifest.json");
   if (!isManifest(manifest) || manifest.rules !== rulesFingerprint()) return unknownTrack(input);
 
@@ -127,7 +228,7 @@ export async function lookup(input: TrackInput, load: Loader): Promise<Track> {
     }
   }
 
-  return describe(input, act, [...rows.values()].sort((a, b) => cmp(a.d, b.d)));
+  return describe(input, act, [...rows.values()].sort((a, b) => cmp(a.d, b.d)), opts);
 }
 
 interface HeardNight {
@@ -137,8 +238,14 @@ interface HeardNight {
 }
 
 /** Pure: everything after the files are loaded. Exported for tests. */
-export function describe(input: TrackInput, act: ActFile | null, covers: CoverRow[]): Track {
+export function describe(input: TrackInput, act: ActFile | null, allCovers: CoverRow[], opts: LookupOptions = {}): Track {
   const t = foldSongTitle(input.title);
+  const names = cleanNames(opts.names);
+  // A show counts once its date has passed. The index lists upcoming shows too.
+  const today = opts.today ?? new Date().toISOString().slice(0, 10);
+  const happened = (d: string) => d < today;
+  const covers = allCovers.filter((r) => happened(r.d));
+  const pastNights = act ? act.nights.filter((n) => happened(n.d)) : [];
 
   // Strict matches on the act's own setlists.
   const matches = act && t ? act.songs.filter((s) => s.k.includes(t)) : [];
@@ -150,12 +257,13 @@ export function describe(input: TrackInput, act: ActFile | null, covers: CoverRo
   }
   const heard: HeardNight[] = [...byNight.entries()]
     .map(([i, medley]) => ({ night: act!.nights[i], medley }))
-    .filter((h) => h.night)
+    .filter((h) => h.night && happened(h.night.d))
     .sort((a, b) => cmp(a.night.d, b.night.d));
 
   const coverOfThis = t ? covers.filter((r) => r.k.includes(t)) : [];
   const nk = nearKey(input.title);
-  const near = act && !matches.length && nk.length >= 4 ? act.songs.filter((s) => s.nk.includes(nk)) : [];
+  const nearOn = (s: ActFile["songs"][number]) => s.on.filter((i) => act!.nights[i] && happened(act!.nights[i].d));
+  const near = act && !matches.length && nk.length >= 4 ? act.songs.filter((s) => s.nk.includes(nk) && nearOn(s).length) : [];
 
   const title = whole ? whole.n : tidyTitle(input.title);
   const artist = act ? act.name : stripFeat(input.artist);
@@ -174,87 +282,103 @@ export function describe(input: TrackInput, act: ActFile | null, covers: CoverRo
     const n = heard.length;
     const first = heard[0].night.d.slice(0, 4);
     const last = heard[n - 1].night.d;
+    const v = voiceOf(heard.map((h) => h.night), names);
     const lines: string[] = [];
+    if (v.split) lines.push(v.split);
     if (n > 1) lines.push(`First in ${first} · most recent ${dateLabel(last)}`);
     if (coverOfThis.length) lines.push(`${listOf(performers(coverOfThis))} played it too.`);
     return {
       ...base,
       screen: "heard",
       count: { n, times: true },
-      headline: n === 1 ? "You heard this one live, once." : `You've heard this one live ${n} times.`,
+      headline: n === 1 ? `${v.S} heard this one live, once.` : `${v.Have} heard this one live ${n} times.`,
       lines,
-      ...ownNights(heard),
+      ...ownNights(heard, v),
       photos: photosOf(heard.map((h) => ({ d: h.night.d, venue: h.night.venue, photos: h.night.photos }))),
     };
   }
 
-  const seen = act?.nights.length ?? 0;
-  const withSetlist = act?.nights.filter((x) => x.setlist).length ?? 0;
+  const seen = pastNights.length;
+  const withSetlist = pastNights.filter((x) => x.setlist).length;
+  const vSeen = voiceOf(pastNights, names);
 
   // 2. seen the act, heard this song from someone else
   if (act && seen && coverOfThis.length) {
     const k = coverOfThis.length;
     const own =
       withSetlist === seen
-        ? `${artist} didn't play it ${seen === 1 ? "the night" : "on the nights"} you saw them.`
+        ? `${artist} didn't play it ${seen === 1 ? "the night" : "on the nights"} ${vSeen.s} saw them.`
         : withSetlist === 0
           ? `There's no ${artist} setlist from ${seen === 1 ? "that night" : "those nights"}, so maybe they played it too.`
           : `It isn't on the ${withSetlist} ${artist} ${plural(withSetlist, "setlist", "setlists")} I have. ${seen - withSetlist} ${plural(seen - withSetlist, "night has", "nights have")} no setlist.`;
+    const vCover = voiceOf(coverOfThis, names);
+    // The second half's subject. The same person as the first half: not repeated. Two different
+    // people with no names set: "the other", so it doesn't read as one person.
+    const heardBy = !vCover.solo
+      ? "we "
+      : vCover.solo === vSeen.solo
+        ? ""
+        : vSeen.solo && !names[vCover.solo]
+          ? "the other "
+          : `${vCover.s} `;
     return {
       ...base,
       screen: "seen-cover",
       count: { n: k, times: true },
-      headline: `You've seen ${artist} ${timesPhrase(seen)}, and you heard ${listOf(performers(coverOfThis))} play this one${k > 1 ? ` ${k} times` : ""}.`,
-      lines: [own],
-      ...coverNights(coverOfThis, (r) => r.by),
+      headline: `${vSeen.Have} seen ${artist} ${timesPhrase(seen)}, and ${heardBy}heard ${listOf(performers(coverOfThis))} play this one${k > 1 ? ` ${k} times` : ""}.`,
+      // Two counts on this screen, so the split names the one it belongs to: the act's own nights.
+      // The other act's nights are tagged in the list below.
+      lines: [own, ...(vSeen.split ? [`${artist}: ${vSeen.split}`] : [])],
+      ...coverNights(coverOfThis, (r) => r.by, vCover),
       photos: photosOf(coverOfThis),
     };
   }
 
   // 3. seen the act, song not found anywhere
   if (act && seen) {
-    const nearNights = new Set(near.flatMap((s) => s.on)).size;
+    const nearNights = new Set(near.flatMap(nearOn)).size;
     let headline: string;
     let line: string | null;
     if (!t) {
       // The title has no key ("!!!", or empty), so nothing was compared: say only what's known.
-      headline = `You've seen ${artist} ${timesPhrase(seen)}.`;
+      headline = `${vSeen.Have} seen ${artist} ${timesPhrase(seen)}.`;
       line = null;
     } else if (near.length) {
-      const firstNight = act.nights[Math.min(...near.flatMap((s) => s.on))];
-      headline = `You've seen ${artist} ${timesPhrase(seen)}.`;
+      const firstNight = act.nights[Math.min(...near.flatMap(nearOn))];
+      headline = `${vSeen.Have} seen ${artist} ${timesPhrase(seen)}.`;
       line = `Something close to it is on ${nearNights === 1 ? `the setlist from ${dateLabel(firstNight.d)}` : `${nearNights} of those setlists`}: “${near[0].n}”.`;
     } else if (withSetlist === seen) {
-      headline = `You've seen ${artist} ${timesPhrase(seen)}, but never heard this one live.`;
+      headline = `${vSeen.Have} seen ${artist} ${timesPhrase(seen)}, but never heard this one live.`;
       line = "It isn't on any of the setlists from those nights.";
     } else {
-      headline = `You've seen ${artist} ${timesPhrase(seen)}.`;
+      headline = `${vSeen.Have} seen ${artist} ${timesPhrase(seen)}.`;
       line =
         withSetlist === 0
-          ? `There's no setlist from ${seen === 1 ? "that night" : "those nights"}, so maybe you did.`
+          ? `There's no setlist from ${seen === 1 ? "that night" : "those nights"}, so maybe ${vSeen.s} did.`
           : `It isn't on the ${withSetlist} ${plural(withSetlist, "setlist", "setlists")} I have. ${seen - withSetlist} ${plural(seen - withSetlist, "night has", "nights have")} no setlist.`;
     }
-    const nights = act.nights.map((night) => ({ night, medley: false }));
+    const nights = pastNights.map((night) => ({ night, medley: false }));
     return {
       ...base,
       screen: "seen",
       count: { n: seen, times: true },
       headline,
-      lines: line ? [line] : [],
-      ...ownNights(nights),
-      photos: photosOf(act.nights),
+      lines: [...(vSeen.split ? [vSeen.split] : []), ...(line ? [line] : [])],
+      ...ownNights(nights, vSeen),
+      photos: photosOf(pastNights),
     };
   }
 
   // 4. never seen the act, but someone else played this song
   if (coverOfThis.length) {
+    const v = voiceOf(coverOfThis, names);
     return {
       ...base,
       screen: "cover-of-this",
       count: { n: coverOfThis.length, times: true },
-      headline: `You've never seen ${artist}. But you've heard this one live, played by ${listOf(performers(coverOfThis))}.`,
-      lines: ["Not in the archive yet. This song is, though."],
-      ...coverNights(coverOfThis, (r) => r.by),
+      headline: `We've never seen ${artist}. But ${v.have} heard this one live, played by ${listOf(performers(coverOfThis))}.`,
+      lines: [...(v.split ? [v.split] : []), "Not in the archive yet. This song is, though."],
+      ...coverNights(coverOfThis, (r) => r.by, v),
       photos: photosOf(coverOfThis),
     };
   }
@@ -262,26 +386,32 @@ export function describe(input: TrackInput, act: ActFile | null, covers: CoverRo
   // 5. never seen the act, but others played other songs of theirs
   if (covers.length) {
     const songs = [...new Set(covers.map((r) => r.n.replace(/"/g, "")))];
+    // The numeral counts songs, not nights, so there is no split here: the list tags the nights.
+    const v = voiceOf(covers, names);
     return {
       ...base,
       screen: "covers",
       count: { n: songs.length, times: false },
-      headline: `You've never seen ${artist}, but you've heard ${songs.length === 1 ? "one of their songs" : `${songs.length} of their songs`} live, in other hands.`,
+      headline: `We've never seen ${artist}, but ${v.have} heard ${songs.length === 1 ? "one of their songs" : `${songs.length} of their songs`} live, in other hands.`,
       lines: [],
-      ...coverNights(covers, (r) => `“${r.n.replace(/"/g, "")}” · ${r.by}`),
+      ...coverNights(covers, (r) => `“${r.n.replace(/"/g, "")}” · ${r.by}`, v),
       photos: photosOf(covers),
     };
   }
 
   // 6. no connection
+  // An act whose only show is still to come is in the index, with no night that counts yet.
+  const next = act?.nights.filter((n) => !happened(n.d)).sort((a, b) => cmp(a.d, b.d))[0];
   return {
     ...base,
     screen: "none",
     headline: "Not in the archive. Yet.",
-    lines: [
-      `No ${artist} show on the books, and nobody you've seen has played one of their songs either.`,
-      "Maybe this is the one you go see next.",
-    ],
+    lines: next
+      ? [`The first ${artist} show on the books is ${dateLabel(next.d)}, and nobody we've seen has played one of their songs.`]
+      : [
+          `No ${artist} show on the books, and nobody we've seen has played one of their songs either.`,
+          "Maybe this is the one we go see next.",
+        ],
     nights: [],
     moreNights: 0,
     photos: [],
@@ -290,27 +420,27 @@ export function describe(input: TrackInput, act: ActFile | null, covers: CoverRo
 
 // ── Nights and photos ──────────────────────────────────────────────────────────
 
-function ownNights(list: HeardNight[]): Pick<Track, "nights" | "moreNights"> {
+function ownNights(list: HeardNight[], v: Voice): Pick<Track, "nights" | "moreNights"> {
   const newest = [...list].reverse();
   return {
     nights: newest.slice(0, MAX_NIGHTS).map(({ night, medley }) => ({
       date: night.d,
       dateLabel: dateLabel(night.d),
-      // A medley note takes the city's place, so the line stays readable.
-      text: `${night.venue}${medley ? " · in a medley" : night.city ? `, ${night.city}` : ""}${night.role === "o" ? " · opening" : ""}`,
+      // A medley note or a "just <name>" tag takes the city's place, so the line stays readable.
+      text: `${night.venue}${medley ? " · in a medley" : ""}${v.tag(night.who) || (!medley && night.city ? `, ${night.city}` : "")}${night.role === "o" ? " · opening" : ""}`,
       hasPhotos: night.photos.length > 0,
     })),
     moreNights: Math.max(0, list.length - MAX_NIGHTS),
   };
 }
 
-function coverNights(rows: CoverRow[], label: (r: CoverRow) => string): Pick<Track, "nights" | "moreNights"> {
+function coverNights(rows: CoverRow[], label: (r: CoverRow) => string, v: Voice): Pick<Track, "nights" | "moreNights"> {
   const newest = [...rows].reverse();
   return {
     nights: newest.slice(0, MAX_NIGHTS).map((r) => ({
       date: r.d,
       dateLabel: dateLabel(r.d),
-      text: `${label(r)} · ${r.venue}`,
+      text: `${label(r)} · ${r.venue}${v.tag(r.who)}`,
       hasPhotos: r.photos.length > 0,
     })),
     moreNights: Math.max(0, rows.length - MAX_NIGHTS),

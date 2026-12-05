@@ -730,6 +730,49 @@ Building and installing the tvOS app is done on the Mac, not the Pi: see issue #
 
 ---
 
+## The names on screen
+
+The screen speaks as the household: "We've heard this one live 5 times." When some of those
+nights were only one of you, a second line says so, and those nights are marked in the list:
+
+```
+We've heard this one live 5 times.
+3 together, 1 just <your name>, 1 just <her name>.
+```
+
+A song only one of you heard never says "we": it reads "<name> has heard this one live 2 times."
+Who was at each show comes from the sheet's "who" column, by way of `attendedBy` in
+`concerts.json`. Shows that haven't happened yet are never counted.
+
+The two names are not in the repository, which is public. They are two secrets on the Worker.
+Until you set them, the screen says "just one of us" and "One of us has heard…", which is
+correct but doesn't say who.
+
+```bash
+# Mac
+cd workers/now-spinning
+npx wrangler secret put NOW_SPINNING_NAME_ME      # your first name, typed at the prompt
+npx wrangler secret put NOW_SPINNING_NAME_WIFE    # her first name, typed at the prompt
+```
+
+- Type each name at the prompt, never on the command line, and don't put them in
+  `wrangler.toml`: that file is committed.
+- A deploy doesn't touch secrets, so this is done once. The next song uses the names; nothing
+  needs restarting, and the tvOS app and the Pi need no change. The song on screen at that
+  moment keeps its old wording until the next one.
+- To go back to "one of us": `npx wrangler secret delete NOW_SPINNING_NAME_ME` (and `_WIFE`).
+- Set both. With only one set, a line that needs both names falls back to "just one of us".
+- A name is shown as typed, trimmed to 24 characters.
+- For local runs, add the same two lines to `workers/now-spinning/.dev.vars` (gitignored).
+
+The names reach only a display that holds the display token (the TV, and a browser you have
+given the token). The How It Works page on the public site runs the same lookup in the
+visitor's browser without the secrets, so it always says "one of us".
+
+Also in [`SECRETS.md`](SECRETS.md).
+
+---
+
 ## When something isn't right: find where the problem is
 
 The web page and the tvOS app show the same thing from the same source. Open the page on a

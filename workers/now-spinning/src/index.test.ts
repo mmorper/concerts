@@ -152,6 +152,17 @@ describe("ingest", () => {
     expect(read.track.title).toBe("Everything Counts");
   });
 
+  it("uses the two names from its secrets, and reads correctly without them", async () => {
+    const song = { event: "track", artist: "Depeche Mode", title: "Everything Counts (Remastered 2006)" };
+    type S = { track: { headline: string; lines: string[] } };
+    const named = makeEnv({ NOW_SPINNING_NAME_ME: "Him", NOW_SPINNING_NAME_WIFE: "Her" }).env;
+    const withNames = (await (await handle(post(song), named)).json()) as S;
+    expect(withNames.track.headline).toBe("We've heard this one live 5 times.");
+    expect(withNames.track.lines[0]).toBe("1 together, 3 just Him, 1 just Her.");
+    const without = (await (await handle(post(song), makeEnv().env)).json()) as S;
+    expect(without.track.lines[0]).toBe("1 together, 4 just one of us.");
+  });
+
   it("says the archive isn't answering, never 'not in the archive', when the index is missing", async () => {
     vi.stubGlobal("fetch", async () => new Response("<!DOCTYPE html>", { status: 200 }));
     const { env } = makeEnv();
