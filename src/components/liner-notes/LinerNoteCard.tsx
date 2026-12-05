@@ -8,12 +8,12 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { format } from 'date-fns'
 import { Share, Check } from 'lucide-react'
-import type { LinerNotesPost, DeepLink } from '../../types/liner-notes'
+import type { LinerNotesPost } from '../../types/liner-notes'
 import { CATEGORY_ACCENT_COLORS, CATEGORY_LABELS, handleImageError } from './constants'
 import { LinerNoteMiniPlayer } from './LinerNoteMiniPlayer'
 import { useShareLink } from '../../hooks/useShareLink'
 import { absoluteUrl } from '../../utils/deepLinks'
-import { splitEmphasis } from '../../utils/prose'
+import { linkifyProse, footerLinks } from './linkifyProse'
 
 interface LinerNoteCardProps {
   post: LinerNotesPost
@@ -23,73 +23,6 @@ interface LinerNoteCardProps {
 const prefersReducedMotion =
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-type Segment = string | React.ReactNode
-
-/**
- * Wraps deepLink labels within one run of text with <Link> elements.
- * Matches are case-sensitive and non-overlapping (longer labels first).
- */
-function linkifyRun(
-  text: string,
-  deepLinks: DeepLink[],
-  accentColor: string,
-  runIndex: number
-): Segment[] {
-  let segments: Segment[] = [text]
-
-  for (const link of deepLinks) {
-    const next: Segment[] = []
-    for (const seg of segments) {
-      if (typeof seg !== 'string') {
-        next.push(seg)
-        continue
-      }
-      const parts = seg.split(link.label)
-      parts.forEach((part, i) => {
-        if (part) next.push(part)
-        if (i < parts.length - 1) {
-          next.push(
-            <Link
-              key={`${runIndex}-${link.url}-${i}`}
-              to={link.url}
-              className="transition-colors hover:underline"
-              style={{ color: accentColor, fontWeight: 500 }}
-            >
-              {link.label}
-            </Link>
-          )
-        }
-      })
-    }
-    segments = next
-  }
-
-  return segments
-}
-
-/**
- * Renders prose: the *asterisk* album titles the generator leaves in the text
- * become emphasis, and deepLink labels become <Link> elements.
- *
- * Emphasis is resolved first because an album title can contain a deep-link
- * label — "*(Who's Afraid of) The Art of Noise?*" wraps the artist link —
- * and linkifying first splits the two markers into separate runs where they
- * no longer pair up, printing them literally.
- */
-function linkifyProse(prose: string, deepLinks: DeepLink[], accentColor: string): Segment[] {
-  // Sort longest first to prevent shorter substrings clobbering longer matches
-  const sorted = [...deepLinks].sort((a, b) => b.label.length - a.label.length)
-
-  const segments: Segment[] = []
-  splitEmphasis(prose).forEach((run, i) => {
-    const linked = linkifyRun(run.text, sorted, accentColor, i)
-    if (run.emphasis) segments.push(<em key={`em-${i}`}>{linked}</em>)
-    else segments.push(...linked)
-  })
-
-  return segments
-}
 
 export function LinerNoteCard({ post, index }: LinerNoteCardProps) {
   const accentColor = CATEGORY_ACCENT_COLORS[post.category]
@@ -170,7 +103,8 @@ export function LinerNoteCard({ post, index }: LinerNoteCardProps) {
           {/* Prose with inline deeplinks */}
           <p
             className="font-sans mb-4"
-            style={{ fontSize: 16, color: '#374151', lineHeight: 1.65 }}
+            // pre-line: a story can run to more than one paragraph.
+            style={{ fontSize: 16, color: '#374151', lineHeight: 1.65, whiteSpace: 'pre-line' }}
           >
             {proseSegments}
           </p>
@@ -185,7 +119,7 @@ export function LinerNoteCard({ post, index }: LinerNoteCardProps) {
           {/* Footer: deep links + share button */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1 flex-1 min-w-0">
-              {post.deepLinks.map((link, i) => (
+              {footerLinks(post).map((link, i) => (
                 <span key={link.url} className="font-sans text-sm font-medium">
                   {i > 0 && <span className="text-gray-400 mx-1">·</span>}
                   <Link

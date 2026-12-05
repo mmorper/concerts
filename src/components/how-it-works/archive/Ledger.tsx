@@ -257,7 +257,7 @@ export function ArchiveCount({ data }: { data: FactData | null | undefined }) {
         ))}
       </p>
       <figcaption id="archive-count-cap" className="hiw-figcaption mt-2">
-        Counted live from today’s data. Each fact counts once: a venue’s address counts once, however many shows I saw
+        Counted live from today’s data. Each fact counts once: a venue’s address counts once, however many shows were
         there.
       </figcaption>
     </figure>

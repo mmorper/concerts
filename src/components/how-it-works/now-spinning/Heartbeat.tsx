@@ -95,7 +95,7 @@ const SCENARIOS: Record<
     ],
     notes: [
       'A song is identified and the screen shows it. The Pi checks in every 60 seconds.',
-      'The Pi loses power. The record keeps playing, but nobody is listening, and the check-ins stop.',
+      'The Pi loses power. The record keeps playing, but the Pi isn’t listening and the check-ins stop.',
       'The archive has an alarm that resets with every check-in. Three minutes after the last one, it rings and sets the screen to idle on its own, so the TV never shows a stale song.',
     ],
   },

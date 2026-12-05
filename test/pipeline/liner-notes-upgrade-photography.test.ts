@@ -43,6 +43,12 @@ describe('upgradeToOwnPhotography', () => {
     expect(posts[0].image.url).toBe('/images/shows/2024-08-20-howard-jones-03.jpg')
   })
 
+  it('leaves a story alone: its picture was chosen from the nights it is about', () => {
+    const posts = [post({ detector: 'story', image: { url: '/images/venues/v.jpg', alt: 'A venue', source: 'venue', ref: 'v' } } as never)]
+    expect(upgradeToOwnPhotography(posts, sources())).toEqual([])
+    expect(posts[0].image.source).toBe('venue')
+  })
+
   it('carries the crop box, the capture date and the byline', () => {
     // The box especially: it cannot be re-derived downstream, and og-image centre-crops
     // without it — which on a 1.91:1 card cuts the subject's head off.

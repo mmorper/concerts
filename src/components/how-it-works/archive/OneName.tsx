@@ -1,5 +1,5 @@
 /**
- * Section 2, "One name, one band": the marquee changes, the person doesn't.
+ * Section 2, "Names that mean the same band": the marquee changes, the person doesn't.
  *
  * Brian Setzer is billed four ways across the archive; public/data/artist-aliases.json (sameAct)
  * folds them into one artist. Stray Cats share a member with him but are a band of their own, so

@@ -181,6 +181,15 @@ describe("selectForBackfill", () => {
     expect(candidates.map((c) => c.post.slug)).toEqual(["newer"]);
   });
 
+  it("never writes copy for a held note, even under --force", () => {
+    const held = post({ slug: "held", doNotSyndicate: "a reason" });
+    for (const options of [{}, { force: true }]) {
+      const { candidates, skipped } = selectForBackfill([held, newer], SOURCES, options);
+      expect(candidates.map((c) => c.post.slug)).toEqual(["newer"]);
+      expect(skipped).toEqual([{ slug: "held", reason: "held: a reason" }]);
+    }
+  });
+
   it("re-authors under --force", () => {
     const done = post({ slug: "done", social: SOCIAL });
     const { candidates } = selectForBackfill([done], SOURCES, { force: true });

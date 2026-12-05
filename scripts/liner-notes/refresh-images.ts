@@ -24,6 +24,7 @@ import {
   PLACEHOLDER_IMAGE_URL,
   PLACE_FORWARD_DETECTORS,
   VENUE_SUBJECT_DETECTORS,
+  STORY_DETECTOR,
   getAlbumArt,
   getShowAsset,
   getVenueImageUrl,
@@ -185,6 +186,9 @@ export function upgradeToOwnPhotography(
   for (const post of posts) {
     if (post.image?.source === "show") continue;
     if (VENUE_SUBJECT_DETECTORS.has(post.detector)) continue;
+    // A story's picture comes from the nights it is about. A photograph of the
+    // same act on another night would put the wrong date under it.
+    if (post.detector === STORY_DETECTOR) continue;
 
     const lead = post.artists[0];
     if (!lead) continue;
