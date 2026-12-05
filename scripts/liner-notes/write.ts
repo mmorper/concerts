@@ -1,0 +1,440 @@
+/**
+ * The note writer: one accepted story proposal in, one draft Liner Note out.
+ *
+ *   brief (code)  →  writer (model)  →  gates (code)  →  judge (another model)
+ *                        ↑______________ one or two revisions ______________|
+ *
+ * The brief is everything the writer may use: the finding, the shows it rests
+ * on (bill, venue, setlist, photos), what the owner has said he remembers of
+ * those shows, and any outside fact someone has verified. The writer is told
+ * the rules of the Writing Standard (.claude/skills/liner-notes-voice/SKILL.md)
+ * and nothing about tone beyond them.
+ *
+ * Nothing here publishes. A draft is written to data/note-drafts/ for the owner
+ * to read; it carries the judge's scores and anything left unresolved.
+ *
+ * Run:  npm run write:note -- --id <proposal id>   (needs ANTHROPIC_API_KEY)
+ *       npm run write:note                         (every accepted proposal with no draft)
+ *       npm run write:note -- --id <id> --brief    (prints the brief; no model call)
+ */
+import Anthropic from "@anthropic-ai/sdk";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
+import { join } from "path";
+import { loadOwnerFacts, memoriesOf, type OwnerFact } from "./fact-sheet";
+import { indoorWords, notAttended, unknownNames, unsourcedRecollection, venueSetting, type VenueSetting } from "./gates";
+import { todayIn, type LeadConcert, type LeadSetlist, type LeadPhoto } from "./leads";
+import { PROPOSALS_PATH, type Proposal, type ProposalFile } from "./propose";
+
+export const WRITER_MODEL = "claude-fable-5-2";
+/** Used once if the writer model declines the request. */
+export const WRITER_FALLBACK_MODEL = "claude-opus-5-5";
+/** A different model from the writer, so a draft is not marked by its own author. */
+export const JUDGE_MODEL = "claude-opus-5-5";
+export const DRAFTS_DIR = "data/note-drafts";
+export const MAX_REVISIONS = 2;
+export const MIN_WORDS = 20;
+export const MAX_WORDS = 450;
+/** Every rubric score must reach this for a draft to pass. */
+export const PASS_SCORE = 4;
+
+// ── The brief ────────────────────────────────────────────────────────────────
+
+export interface BriefShow {
+  date: string;
+  weekday: string;
+  headliner: string;
+  openers: string[];
+  venue: string;
+  cityState: string;
+  setting: VenueSetting;
+  /** "me": the owner went without his wife. "both": they went together. */
+  attendedBy?: LeadConcert["attendedBy"];
+  /** One line per act with a setlist on file. */
+  setlists: string[];
+  photos: number;
+}
+
+export interface Brief {
+  today: string;
+  title: string;
+  finding: string;
+  shows: BriefShow[];
+  memories: OwnerFact[];
+  /** Facts from outside the archive that have been verified. Unverified ones are not passed on. */
+  checked: string[];
+}
+
+export interface BriefSources {
+  concerts: LeadConcert[];
+  setlists: LeadSetlist[];
+  photos: LeadPhoto[];
+  ownerFacts: unknown;
+  today: string;
+  settingOf?: (venueNormalized: string) => VenueSetting;
+}
+
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+function setlistLine(s: LeadSetlist): string | null {
+  const songs = (s.setlist?.sets?.set ?? []).flatMap(set => set.song ?? []).filter(song => song.name && !song.tape);
+  if (!songs.length) return null;
+  const names = songs.map(song => {
+    const marks = [song.cover ? `${song.cover.name} cover` : "", song.with ? `with ${song.with.name}` : ""].filter(Boolean);
+    return marks.length ? `${song.name} (${marks.join(", ")})` : song.name!;
+  });
+  return `${s.artistName}: ${names.join("; ")}`;
+}
+
+/** A proposal that names a show missing from the archive cannot be briefed. */
+export function buildBrief(proposal: Proposal, sources: BriefSources): Brief {
+  const settingOf = sources.settingOf ?? venueSetting;
+  const shows = proposal.shows.map(date => {
+    const c = sources.concerts.find(x => x.date === date);
+    if (!c) throw new Error(`"${proposal.title}" cites ${date}, which is not in the archive`);
+    return {
+      date,
+      weekday: WEEKDAYS[new Date(`${date}T12:00:00Z`).getUTCDay()],
+      headliner: c.headliner,
+      openers: c.openers ?? [],
+      venue: c.venue,
+      cityState: c.cityState,
+      setting: settingOf(c.venueNormalized),
+      attendedBy: c.attendedBy,
+      setlists: sources.setlists.filter(s => s.date === date).map(setlistLine).filter((l): l is string => l !== null),
+      photos: sources.photos.filter(p => p.date === date && p.source === "personal").length,
+    };
+  });
+  return {
+    today: sources.today,
+    title: proposal.title,
+    finding: proposal.finding,
+    shows,
+    memories: memoriesOf(loadOwnerFacts(sources.ownerFacts), proposal.shows),
+    checked: proposal.checked ?? [],
+  };
+}
+
+export function renderBrief(brief: Brief): string {
+  const lines = [`Today is ${brief.today}.`, "", `Working title: ${brief.title}`, `The finding: ${brief.finding}`, "", "The shows:"];
+  for (const s of brief.shows) {
+    const who = s.attendedBy === "both" ? "I went with my wife" : "I went; my wife did not";
+    const where = s.setting === "indoor" ? "indoors" : s.setting === "outdoor" ? "outdoors" : "indoors or outdoors not known";
+    lines.push(
+      `- ${s.weekday} ${s.date}: ${s.headliner}${s.openers.length ? `, with ${s.openers.join(", ")}` : ""}. ${s.venue}, ${s.cityState} (${where}). ${who}. ${s.photos} of my own photos.`,
+    );
+    for (const l of s.setlists) lines.push(`    Setlist, ${l}`);
+    if (!s.setlists.length) lines.push("    No setlist on file.");
+  }
+  lines.push("", "What I have said I remember of these shows:");
+  if (brief.memories.length) for (const m of brief.memories) lines.push(`- (${m.show}) ${m.fact}`);
+  else lines.push("- Nothing. I have not been asked about these shows, so the note states no memory, feeling or impression.");
+  lines.push("", "Verified facts from outside the archive:");
+  lines.push(...(brief.checked.length ? brief.checked.map(c => `- ${c}`) : ["- None."]));
+  return lines.join("\n");
+}
+
+// ── Writer ───────────────────────────────────────────────────────────────────
+
+export interface Draft {
+  headline: string;
+  body: string;
+}
+
+const DRAFT_SCHEMA = {
+  type: "object",
+  properties: { headline: { type: "string" }, body: { type: "string" } },
+  required: ["headline", "body"],
+  additionalProperties: false,
+};
+
+export const WRITER_SYSTEM = `You are writing a short note for one man's personal concert archive, in his voice. He has been going to shows since 1984 and keeps a record of every one. The notes are read by friends and by strangers who like live music. He was disappointed by earlier notes because they read like marketing copy produced to fill a slot, and he wants ones that read as a person telling another person something worth hearing.
+
+You are given a brief. It is everything you know. Write the note as him, in the first person.
+
+What a note is
+- It is built on the finding in the brief: something the record of his shows turns up, such as a pattern across years or a connection between two nights. The note makes that finding clear to a reader who has never heard of the bands.
+- He was at every show in the brief. Write as someone who was there, never as a reporter covering an event. Say "I". Say "we" only for a show the brief says he went to with his wife, and then call her "my wife".
+- If the brief gives things he remembers, use them where they belong, in his meaning and without embroidering them. The note is still about the finding; it is not a retelling of what he remembers. If the brief gives no memories, state none: no feelings, no weather, no crowd, no "I remember", no impression of how anything looked or sounded.
+
+Facts
+- Use only facts in the brief. Dates, counts, song titles, who played and where all come from it. Do not add anything you know about a band, a song, a venue or a year from elsewhere, however sure you are. The "verified facts" list is the only outside knowledge you may use.
+- Do the arithmetic carefully. If you state a number of years between two dates, work it out from the dates.
+- Today's date is in the brief. Every show in it has already happened.
+
+How it reads
+- Plain sentences that say the thing. Start with the point; do not build up to it.
+- No sentence written to be quoted. No closing line that sums up or reflects on what the note just said; stop when the story is told.
+- No "not X but Y" constructions, no lists of three for rhythm, no questions put to the reader, no addressing the reader.
+- No superlatives or verdicts ("legendary", "iconic", "unforgettable"), and nothing critical of any performer.
+- Name performers. Name no one else: other people are "my wife", "my neighbor", "a friend", "the kids".
+- Call a venue by its name, or "the venue" or "the stage". Use "room" or "hall" only for a venue the brief marks as indoors.
+- Nothing that could be untrue next year: no "still", "to this day", "has never since", "the last time".
+- Length follows the story. Two or three sentences is a fine note. Use paragraphs only if there is more than one thing to tell. Never pad.
+- Plain text. An album title may be wrapped in single asterisks. No other formatting, and no dashes used as punctuation.
+
+The headline
+- A plain label for the story, the way a person would title a photo album page. No colon-and-number formula, no pun, no teaser.
+
+Return the headline and the body.`;
+
+function wordCount(text: string): number {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+/** Years the text mentions that are neither a show's year nor present in the brief's own text. */
+function strayYears(text: string, briefText: string): string[] {
+  const allowed = new Set(briefText.match(/\b(?:19|20)\d{2}\b/g) ?? []);
+  return [...new Set(text.match(/\b(?:19|20)\d{2}\b/g) ?? [])].filter(y => !allowed.has(y));
+}
+
+/** The checks code can make. Each string is one problem, worded for the writer to fix. */
+export function gateDraft(draft: Draft, brief: Brief): string[] {
+  const text = `${draft.headline}\n${draft.body}`;
+  const briefText = renderBrief(brief);
+  const problems: string[] = [];
+  const words = wordCount(draft.body);
+  if (!draft.headline.trim()) problems.push("There is no headline.");
+  if (words < MIN_WORDS) problems.push(`The body is ${words} words; that is too short to tell the finding.`);
+  if (words > MAX_WORDS) problems.push(`The body is ${words} words; cut it to under ${MAX_WORDS}.`);
+  if (/[—–]|\s-\s/.test(draft.body)) problems.push("The body uses a dash as punctuation. Use a full stop or a comma.");
+  if (/[*_]{2}|^#|\[[^\]]+\]\(/m.test(draft.body)) problems.push("The body has formatting other than single asterisks around an album title.");
+  for (const y of strayYears(text, briefText)) problems.push(`It mentions ${y}, which is not in the brief.`);
+  for (const i of notAttended(brief.shows)) problems.push(i.detail);
+  for (const i of indoorWords(text, brief.shows.map(s => s.setting))) problems.push(i.detail);
+  for (const i of unknownNames(text, [briefText])) problems.push(i.detail);
+  for (const i of unsourcedRecollection(text, brief.memories.length > 0)) problems.push(i.detail);
+  if (/\b[Ww]e\b|\b[Oo]ur\b|\bus\b/.test(draft.body) && !brief.shows.some(s => s.attendedBy === "both")) {
+    problems.push('It says "we", but the brief does not say who else was there. Use "I".');
+  }
+  return problems;
+}
+
+// ── Judge ────────────────────────────────────────────────────────────────────
+
+export interface Judgement {
+  /** 1 to 5 each. */
+  scores: { worthTelling: number; wasThere: number; plain: number; faithful: number };
+  /** Things that must change before the note could be shown to anyone. */
+  mustFix: Array<{ quote: string; problem: string }>;
+  /** One or two sentences for the owner on what the note does and does not do. */
+  summary: string;
+}
+
+const JUDGEMENT_SCHEMA = {
+  type: "object",
+  properties: {
+    scores: {
+      type: "object",
+      properties: {
+        worthTelling: { type: "integer" },
+        wasThere: { type: "integer" },
+        plain: { type: "integer" },
+        faithful: { type: "integer" },
+      },
+      required: ["worthTelling", "wasThere", "plain", "faithful"],
+      additionalProperties: false,
+    },
+    mustFix: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { quote: { type: "string" }, problem: { type: "string" } },
+        required: ["quote", "problem"],
+        additionalProperties: false,
+      },
+    },
+    summary: { type: "string" },
+  },
+  required: ["scores", "mustFix", "summary"],
+  additionalProperties: false,
+};
+
+export const JUDGE_SYSTEM = `You are the editor who decides whether a short first-person note is fit to go on one man's personal concert archive. You did not write it. He has rejected earlier notes because they did not read as though a person wrote them for other people to read, so be hard to please: a note that is merely free of errors is not good enough.
+
+You are given the brief the writer worked from and the draft. The brief is the only source of truth. Check every statement in the draft against it.
+
+Score each of these from 1 to 5. A 4 means you would publish it as it stands; a 3 means it needs work.
+
+- worthTelling: would someone who goes to a lot of concerts say this to a friend, and would the friend be glad to hear it? Is the finding clear to a reader who does not know the bands? Does every sentence earn its place?
+- wasThere: does it read as someone who was at these shows, and never as coverage of an event or a summary of data? Is it "I" throughout, with "we" only where the brief says his wife was with him?
+- plain: are the sentences plain and direct? Mark down any build-up before a point, any line written to be quoted, a closing sentence that sums up or reflects, "not X but Y", threes for rhythm, questions to the reader, superlatives, marketing warmth, or a headline that is a formula or a teaser.
+- faithful: is every fact in the brief, with the arithmetic right? Is every memory or feeling one the brief gives, in the same meaning and not enlarged? With no memories in the brief there must be none in the draft.
+
+List under mustFix anything that cannot be published, quoting the words:
+- a fact, number, date, name or song that is not in the brief, or is wrong against it
+- a memory, feeling or sensory detail the brief does not give
+- a person named who is not a performer
+- anything critical of a performer
+- a claim that could stop being true ("still", "to this day", "has never since")
+- "room" or "hall" for a venue the brief does not mark as indoors
+- a sentence that exists only to sound good
+An empty list means nothing must change. Then give a summary of one or two sentences for the owner.`;
+
+export function passes(j: Judgement): boolean {
+  return j.mustFix.length === 0 && Object.values(j.scores).every(s => s >= PASS_SCORE);
+}
+
+// ── The loop ─────────────────────────────────────────────────────────────────
+
+type Client = Pick<Anthropic, "messages">;
+
+async function askJson<T>(client: Client, params: Record<string, unknown>, label: string): Promise<{ value: T; refused: boolean }> {
+  const message = await client.messages.create({
+    max_tokens: 16000,
+    ...params,
+  } as Anthropic.MessageCreateParamsNonStreaming);
+  if (message.stop_reason === "refusal") return { value: undefined as T, refused: true };
+  if (message.stop_reason !== "end_turn") throw new Error(`${label}: stopped with "${message.stop_reason}", no usable answer`);
+  const text = message.content.flatMap(b => (b.type === "text" ? [b.text] : [])).join("");
+  return { value: JSON.parse(text) as T, refused: false };
+}
+
+export interface NoteDraft extends Draft {
+  id: string;
+  shows: string[];
+  status: "draft";
+  /** True when the gates and the judge were both satisfied. */
+  passed: boolean;
+  writtenOn: string;
+  writer: string;
+  judge: string;
+  revisions: number;
+  judgement: Judgement | null;
+  /** Gate problems left in the final draft, if any. */
+  unresolved: string[];
+}
+
+export interface WriteOptions {
+  client?: Client;
+}
+
+export async function writeNote(id: string, brief: Brief, options: WriteOptions = {}): Promise<NoteDraft> {
+  const client = options.client ?? new Anthropic();
+  const briefText = renderBrief(brief);
+  const turns: Anthropic.MessageParam[] = [{ role: "user", content: briefText }];
+  let model = WRITER_MODEL;
+  let draft: Draft = { headline: "", body: "" };
+  let judgement: Judgement | null = null;
+  let problems: string[] = [];
+  let revisions = 0;
+
+  for (let attempt = 0; attempt <= MAX_REVISIONS; attempt++) {
+    // Thinking is left to the writer model: Fable rejects an explicit "disabled".
+    const ask = (m: string) =>
+      askJson<Draft>(client, { model: m, system: WRITER_SYSTEM, output_config: { format: { type: "json_schema", schema: DRAFT_SCHEMA } }, messages: turns }, "Note writer");
+    let reply = await ask(model);
+    if (reply.refused && model === WRITER_MODEL) {
+      model = WRITER_FALLBACK_MODEL;
+      reply = await ask(model);
+    }
+    if (reply.refused) throw new Error("Note writer: both models declined the request");
+    draft = { headline: reply.value.headline.trim(), body: reply.value.body.trim() };
+    revisions = attempt;
+
+    problems = gateDraft(draft, brief);
+    judgement = null;
+    if (problems.length === 0) {
+      const judged = await askJson<Judgement>(
+        client,
+        {
+          model: JUDGE_MODEL,
+          thinking: { type: "adaptive" },
+          system: JUDGE_SYSTEM,
+          output_config: { format: { type: "json_schema", schema: JUDGEMENT_SCHEMA } },
+          messages: [{ role: "user", content: `THE BRIEF\n\n${briefText}\n\nTHE DRAFT\n\nHeadline: ${draft.headline}\n\n${draft.body}` }],
+        },
+        "Note judge",
+      );
+      if (judged.refused) throw new Error("Note judge: the model declined the request");
+      judgement = judged.value;
+      if (passes(judgement)) break;
+    }
+    if (attempt === MAX_REVISIONS) break;
+
+    const notes = problems.length
+      ? problems
+      : [
+          ...judgement!.mustFix.map(f => `"${f.quote}": ${f.problem}`),
+          ...Object.entries(judgement!.scores).filter(([, s]) => s < PASS_SCORE).map(([k, s]) => `An editor scored "${k}" ${s} of 5.`),
+          `The editor's summary: ${judgement!.summary}`,
+        ];
+    turns.push(
+      { role: "assistant", content: JSON.stringify(draft) },
+      { role: "user", content: `An editor read that draft and it cannot run yet.\n\n${notes.map(n => `- ${n}`).join("\n")}\n\nWrite it again from the brief. Fix these by changing what the note says, not by rewording the same thing. If a sentence cannot be fixed, leave it out.` },
+    );
+  }
+
+  return {
+    id,
+    headline: draft.headline,
+    body: draft.body,
+    shows: brief.shows.map(s => s.date),
+    status: "draft",
+    passed: problems.length === 0 && judgement !== null && passes(judgement),
+    writtenOn: brief.today,
+    writer: model,
+    judge: JUDGE_MODEL,
+    revisions,
+    judgement,
+    unresolved: problems,
+  };
+}
+
+// ── CLI ──────────────────────────────────────────────────────────────────────
+
+function readJson<T>(path: string, fallback: T): T {
+  return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as T) : fallback;
+}
+
+async function main() {
+  const root = process.cwd();
+  const data = (name: string) => join(root, "public/data", name);
+  const arg = (flag: string) => {
+    const i = process.argv.indexOf(flag);
+    return i > -1 ? process.argv[i + 1] : undefined;
+  };
+  const id = arg("--id");
+  const proposals = readJson<ProposalFile>(join(root, PROPOSALS_PATH), { proposals: [] }).proposals;
+  const draftPath = (p: Proposal) => join(root, DRAFTS_DIR, `${p.id}.json`);
+
+  // Named: any idea the owner has not declined. Unnamed: accepted ideas with no draft yet.
+  const chosen = id
+    ? proposals.filter(p => p.id === id && p.status !== "declined")
+    : proposals.filter(p => p.status === "accepted" && !existsSync(draftPath(p)));
+  if (id && chosen.length === 0) throw new Error(`No proposal "${id}" in ${PROPOSALS_PATH}, or the owner declined it`);
+  if (chosen.length === 0) {
+    console.log("No accepted proposal is waiting for a draft.");
+    return;
+  }
+
+  const sources: BriefSources = {
+    concerts: readJson<{ concerts: LeadConcert[] }>(data("concerts.json"), { concerts: [] }).concerts,
+    setlists: readJson<{ entries: LeadSetlist[] }>(data("setlists-cache.json"), { entries: [] }).entries,
+    photos: readJson<{ assets: LeadPhoto[] }>(data("media-index.json"), { assets: [] }).assets,
+    ownerFacts: readJson<unknown>(join(root, "data/owner-facts.json"), {}),
+    today: todayIn(),
+  };
+
+  for (const proposal of chosen) {
+    const brief = buildBrief(proposal, sources);
+    if (process.argv.includes("--brief")) {
+      console.log(renderBrief(brief), "\n");
+      continue;
+    }
+    const note = await writeNote(proposal.id, brief);
+    mkdirSync(join(root, DRAFTS_DIR), { recursive: true });
+    writeFileSync(draftPath(proposal), JSON.stringify(note, null, 2) + "\n");
+    console.log(`\n${note.passed ? "PASSED" : "NOT PASSED"} after ${note.revisions} revision(s), written by ${note.writer}\n`);
+    console.log(`${note.headline}\n\n${note.body}\n`);
+    if (note.judgement) console.log(`Scores: ${JSON.stringify(note.judgement.scores)}\nEditor: ${note.judgement.summary}`);
+    for (const f of note.judgement?.mustFix ?? []) console.log(`Must fix: "${f.quote}": ${f.problem}`);
+    for (const p of note.unresolved) console.log(`Unresolved: ${p}`);
+  }
+}
+
+if (process.argv[1]?.endsWith("write.ts")) {
+  main().catch(err => {
+    console.error(err);
+    process.exit(1);
+  });
+}
