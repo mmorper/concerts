@@ -70,6 +70,28 @@ function slugFor(headline: string, taken: Set<string>): string {
   for (let i = 2; ; i++) if (!taken.has(`${base}-${i}`)) return `${base}-${i}`;
 }
 
+/** Everyone on a night's bill, headliner first, each with the name the archive files it under. */
+function billOf(show: PublishConcert): Array<{ name: string; slug: string }> {
+  return [
+    { name: show.headliner, slug: show.headlinerNormalized },
+    ...(show.openers ?? []).map(name => ({ name, slug: normalizeArtistName(name) })),
+  ];
+}
+
+/**
+ * The acts on these bills that the text names, headliners and openers alike,
+ * in the order the text first mentions them. This is who a note is about: its
+ * picture, its links and the artists it is filed under all start here.
+ */
+export function actsNamed(text: string, shows: PublishConcert[]): Array<{ name: string; slug: string }> {
+  const first = new Map<string, { name: string; slug: string; at: number }>();
+  for (const act of shows.flatMap(billOf)) {
+    const at = text.indexOf(act.name);
+    if (at >= 0 && at < (first.get(act.slug)?.at ?? Infinity)) first.set(act.slug, { ...act, at });
+  }
+  return [...first.values()].sort((a, b) => a.at - b.at).map(({ name, slug }) => ({ name, slug }));
+}
+
 /**
  * His own photograph of one of the nights the note is about, newest night
  * first; within a night, the headliner before the rest of the bill, then the
@@ -81,9 +103,7 @@ export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources,
   // When the headline names acts on these bills, the note is about them, and a
   // frame of someone else who played that night is the wrong picture: a note
   // about the opener does not run under the headliner's photograph.
-  const subjects = new Set(
-    shows.flatMap(s => [s.headliner, ...(s.openers ?? [])]).filter(name => headline.includes(name)).map(name => normalizeArtistName(name)),
-  );
+  const subjects = new Set(actsNamed(headline, shows).map(act => act.slug));
   for (const show of newestFirst) {
     const frames = sources.media
       .filter(a => a.kind === "image" && a.url && a.date === show.date && a.source === "personal")
@@ -112,7 +132,7 @@ export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources,
   }
   // The venue the headline names, then a night one of its acts played, then the newest.
   const rank = (s: PublishConcert) =>
-    headline.includes(s.venue) ? 0 : [s.headliner, ...(s.openers ?? [])].some(name => subjects.has(normalizeArtistName(name))) ? 1 : 2;
+    headline.includes(s.venue) ? 0 : billOf(s).some(act => subjects.has(act.slug)) ? 1 : 2;
   for (const show of [...newestFirst].sort((a, b) => rank(a) - rank(b))) {
     const url = getVenueImageUrl(show.venueNormalized, { venuesMetadata: sources.venuesMetadata } as ImageSources);
     if (url) return { url, alt: show.venue, source: "venue", ref: show.venueNormalized };
@@ -145,8 +165,7 @@ export function buildLinks(text: string, shows: PublishConcert[], songsByDate: M
   };
   const newestFirst = [...shows].sort((a, b) => b.date.localeCompare(a.date));
   for (const s of shows) {
-    add(s.headliner, artistDeepLink(s.headlinerNormalized), "artist");
-    for (const opener of s.openers ?? []) add(opener, artistDeepLink(normalizeArtistName(opener)), "artist");
+    for (const act of billOf(s)) add(act.name, artistDeepLink(act.slug), "artist");
     add(s.venue, venueDeepLink(s.venueNormalized), "venue");
   }
   for (const s of newestFirst) {
@@ -168,8 +187,8 @@ export function buildLinks(text: string, shows: PublishConcert[], songsByDate: M
   const mentions = (name: string) => text.split(name).length - 1;
   const setOf = (x: PublishConcert): { name: string; slug: string } | undefined => {
     const withSongs = new Set((songsByDate.get(x.date) ?? []).map(song => song.artist));
-    return [x.headliner, ...(x.openers ?? [])]
-      .map((name, i) => ({ name, slug: i === 0 ? x.headlinerNormalized : normalizeArtistName(name), said: mentions(name), i }))
+    return billOf(x)
+      .map((act, i) => ({ ...act, said: mentions(act.name), i }))
       .filter(a => withSongs.has(a.slug))
       .sort((a, b) => b.said - a.said || a.i - b.i)[0];
   };
@@ -178,7 +197,7 @@ export function buildLinks(text: string, shows: PublishConcert[], songsByDate: M
   // carded with another.
   const headline = text.split("\n")[0];
   const inHeadline = (x: PublishConcert) =>
-    Number(headline.includes(x.venue)) + Number([x.headliner, ...(x.openers ?? [])].some(name => headline.includes(name)));
+    Number(headline.includes(x.venue)) + Number(actsNamed(headline, [x]).length > 0);
   const toldNewestFirst = nightsTold(text, shows).sort((a, b) => inHeadline(b) - inHeadline(a) || b.date.localeCompare(a.date));
   for (const s of toldNewestFirst.filter(x => setOf(x)).slice(0, MAX_SETLIST_LINKS)) {
     const act = setOf(s)!;
@@ -243,6 +262,10 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
   const taken = new Set(sources.existingPosts.filter(p => p.id !== id).map(p => p.slug));
   const text = `${draft.headline}\n${draft.body}`;
   const uniq = <T,>(xs: T[]) => [...new Set(xs)];
+  // A note is filed under the acts it names, wherever they stood on the bill:
+  // one about the opener belongs on the opener's page. Only a note that names
+  // no one falls back to who headlined its nights.
+  const named = actsNamed(text, shows).map(act => act.slug);
 
   return {
     id,
@@ -254,7 +277,7 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
     prose: draft.body,
     image: pickImage(nightsTold(text, shows), sources, draft.headline),
     doNotSyndicate: previous ? previous.doNotSyndicate : STORY_HOLD,
-    artists: uniq(shows.map(s => s.headlinerNormalized)),
+    artists: named.length ? named : uniq(shows.map(s => s.headlinerNormalized)),
     venues: uniq(shows.map(s => s.venueNormalized)),
     years: uniq(shows.map(s => Number(s.date.slice(0, 4)))).sort((a, b) => a - b),
     tags: ["#story"],
