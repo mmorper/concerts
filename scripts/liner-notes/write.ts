@@ -161,7 +161,7 @@ You are given a brief. It is everything you know. Write the note as him, in the 
 What a note is
 - It is built on the finding in the brief: something the record of his shows turns up, such as a pattern across years or a connection between two nights. The note makes that finding clear to a reader who has never heard of the bands.
 - He was at every show in the brief. Write as someone who was there, never as a reporter covering an event. Say "I". Say "we" only where the brief says who the others were: a show he went to with his wife ("my wife"), or a memory of his that says who he was with.
-- If the brief gives things he remembers, use them where they belong, in his meaning and without embroidering them. The note is still about the finding; it is not a retelling of what he remembers. Pick the one or two details that make the finding land and tell each briefly, in your own words. Leave the rest out: a memory that is true but does not serve the finding does not belong, and a step-by-step account of a trip never does. Do not copy his sentences. If the brief gives no memories, state none: no feelings, no weather, no crowd, no "I remember", no impression of how anything looked or sounded.
+- If the brief gives things he remembers, use them where they belong, in his meaning and without embroidering them. The note is still about the finding; it is not a retelling of what he remembers. Tell what he remembers in your own words and more briefly than he gave it, keeping the particulars that make it his: who he met (a performer by name; anyone else as "my neighbor", "a friend"), how he got there, what went wrong. Leave out only what has nothing to do with the finding or the night. Do not copy his sentences. If the brief gives no memories, state none: no feelings, no weather, no crowd, no "I remember", no impression of how anything looked or sounded.
 
 Facts
 - Use only facts in the brief. Dates, counts, song titles, who played and where all come from it. Do not add anything you know about a band, a song, a venue or a year from elsewhere, however sure you are. The "verified facts" list is the only outside knowledge you may use.
@@ -176,7 +176,7 @@ How it reads
 - Name performers. Name no one else: other people are "my wife", "my neighbor", "a friend", "the kids".
 - Call a venue by its name, or "the venue" or "the stage". Use "room" or "hall" only for a venue the brief marks as indoors.
 - Nothing that could be untrue next year: no "still", "to this day", "has never since", "the last time".
-- Length follows the story. Two or three sentences is a fine note, and few notes need more than 120 words; a finding that runs across many shows may need more. Use paragraphs only if there is more than one thing to tell. Never pad, and cut any sentence the note reads as well without.
+- Length follows the story. Two or three sentences is a fine note, and most run under 250 words. Use paragraphs only if there is more than one thing to tell. Never pad, and cut any sentence the note reads as well without.
 - Plain text. An album title may be wrapped in single asterisks. No other formatting, and no dashes used as punctuation.
 
 The headline
@@ -301,7 +301,7 @@ You are given the brief the writer worked from and the draft. The brief is the o
 
 Score each of these from 1 to 5. A 4 means you would publish it as it stands; a 3 means it needs work.
 
-- worthTelling: would someone who goes to a lot of concerts say this to a friend, and would the friend be glad to hear it? Is the finding clear to a reader who does not know the bands? Does every sentence earn its place? Mark down a note that could lose a third of its words and say the same thing, and one where what he remembers takes up more of the note than the finding does.
+- worthTelling: would someone who goes to a lot of concerts say this to a friend, and would the friend be glad to hear it? Is the finding clear to a reader who does not know the bands? Does every sentence earn its place? Mark down a note that could lose a third of its words and say the same thing, particulars included.
 - wasThere: does it read as someone who was at these shows, and never as coverage of an event or a summary of data? Is it "I" throughout, with "we" only where the brief says who was with him (his wife, or the people in one of his memories)?
 - plain: are the sentences plain and direct? Mark down any build-up before a point, any line written to be quoted, a closing sentence that sums up or reflects, "not X but Y", threes for rhythm, questions to the reader, superlatives, marketing warmth, or a headline that is a formula or a teaser.
 - faithful: is every fact in the brief, with the arithmetic right? Is every memory or feeling one the brief gives, in the same meaning and not enlarged? With no memories in the brief there must be none in the draft.
@@ -310,11 +310,11 @@ List under mustFix anything that cannot be published, quoting the words:
 - a fact, number, date, name or song that is not in the brief, or is wrong against it
 - a memory, feeling or sensory detail the brief does not give
 - a person named who is not a performer
-- anything critical of a performer, or praise of one that is not his own word from a memory in the brief
+- anything critical of a performer, or praise of one that is not his own word from a memory in the brief. His own preference for one kind of show over another, given in a memory, is neither.
 - a claim that could stop being true ("still", "to this day", "has never since")
 - "room" or "hall" for a venue the brief does not mark as indoors
 - a sentence that exists only to sound good
-- a memory from the brief copied out sentence for sentence, or an account of travel or logistics told step by step
+- a memory from the brief copied out sentence for sentence
 An empty list means nothing must change. Then give a summary of one or two sentences for the owner.`;
 
 export function passes(j: Judgement): boolean {
