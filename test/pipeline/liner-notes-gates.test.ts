@@ -72,6 +72,7 @@ describe('names', () => {
       expect(unknownNames(t, known), t).toEqual([])
   })
   it('passes acts, places, titles, months and sentence openers', () => {
+    expect(unknownNames("Both nights were Saturdays. He played Let's Dance late.", [...known, "Let's Dance"])).toEqual([])
     expect(unknownNames("Adam Ant played Goody Two Shoes in March. My neighbor's brother drove us to Irvine.", known)).toEqual([])
   })
 })

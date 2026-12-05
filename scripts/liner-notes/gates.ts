@@ -107,7 +107,9 @@ export function unknownNames(text: string, known: string[]): GateIssue[] {
     words.forEach((raw, i) => {
       const w = raw.replace(/['’]s$/, "");
       if (!/^\p{Lu}\p{Ll}/u.test(w)) return;
-      if (NOT_NAMES.has(w) || knownWords.has(w.toLowerCase())) return;
+      // "Let's Dance" is known as "let's", not "let"; "Saturdays" is a weekday.
+      if (NOT_NAMES.has(w) || /^(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days$/.test(w) || knownWords.has(w.toLowerCase())) return;
+      if (knownWords.has(raw.toLowerCase().replace(/’/g, "'"))) return;
       // "Eve", "Day" and "Valentine" are also people's names, so they pass only as part of a holiday.
       if ((w === "Eve" || w === "Day") && HOLIDAY_BEFORE.test(words[i - 1] ?? "")) return;
       if (w === "Valentine" && /['’]s$/.test(raw) && words[i + 1] === "Day") return;
