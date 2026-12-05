@@ -187,10 +187,22 @@
       },
       "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
-        "the-human-league",
         "the-cure",
-        "social-distortion",
-        "the-english-beat"
+        "berlin",
+        "bow-wow-wow",
+        "dramarama",
+        "duran-duran",
+        "echo-and-the-bunnymen",
+        "the-english-beat",
+        "the-psychedelic-furs",
+        "violent-femmes",
+        "the-human-league",
+        "bad-religion",
+        "the-offspring",
+        "pennywise",
+        "rancid",
+        "the-interrupters",
+        "social-distortion"
       ],
       "venues": [
         "the-grove-of-anaheim",
@@ -420,6 +432,7 @@
       "artists": [
         "thompson-twins",
         "blancmange",
+        "omd",
         "danny-elfman"
       ],
       "venues": [
@@ -1037,7 +1050,9 @@
       "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "colin-hay",
-        "ub40"
+        "men-at-work",
+        "ub40",
+        "smash-mouth"
       ],
       "venues": [
         "lincoln-theatre",
@@ -1142,17 +1157,14 @@
       "artists": [
         "big-audio-dynamite",
         "jimmy-buffett",
-        "brian-setzer-68-comeback-special",
         "the-brian-setzer-orchestra",
         "lee-rocker",
         "the-aquabats",
         "tears-for-fears",
         "joe-jackson",
-        "culture-club",
         "gorillaz",
         "new-order",
-        "danny-elfman",
-        "foals"
+        "danny-elfman"
       ],
       "venues": [
         "the-galaxy-theatre",
@@ -1298,12 +1310,12 @@
       },
       "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
+        "brian-setzer",
         "the-brian-setzer-orchestra",
         "brian-setzer-68-comeback-special",
-        "lee-rocker",
-        "stray-cats",
         "brian-setzer-and-the-nashvillians",
-        "brian-setzer"
+        "stray-cats",
+        "lee-rocker"
       ],
       "venues": [
         "hard-rock-cafe",
