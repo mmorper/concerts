@@ -15,6 +15,7 @@
  *
  * Run:  npm run publish:note -- --id <proposal id>
  *       npm run publish:note -- --id <proposal id> --dry-run   (prints the post; writes nothing)
+ *       npm run publish:note -- --id <proposal id> --date YYYY-MM-DD   (dates the note earlier than today)
  */
 import { existsSync, readFileSync, writeFileSync } from "fs";
 import { join } from "path";
@@ -55,6 +56,12 @@ export interface PublishSources {
   today: string;
   /** ISO timestamp stamped on the post. */
   now: string;
+  /**
+   * The day the note is dated, YYYY-MM-DD, when the owner wants it placed
+   * earlier than today so the feed is not a pile of notes from one afternoon.
+   * It may not be before the newest show the note stands on, nor in the future.
+   */
+  publishOn?: string;
 }
 
 function slugFor(headline: string, taken: Set<string>): string {
@@ -65,7 +72,8 @@ function slugFor(headline: string, taken: Set<string>): string {
 
 /**
  * His own photograph of one of the nights the note is about, newest night
- * first; within a night, the frame he marked, then the ranked order. Failing
+ * first; within a night, the headliner before the rest of the bill, then the
+ * frame he marked, then the ranked order. Failing
  * that, a photograph of the venue of the newest night.
  */
 export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources, "media" | "venuesMetadata">, headline: string): PostImage {
@@ -75,6 +83,8 @@ export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources,
       .filter(a => a.kind === "image" && a.url && a.date === show.date && a.source === "personal")
       .sort(
         (a, b) =>
+          // The headliner's frames before anyone else's on the bill.
+          Number(b.artistNormalized === show.headlinerNormalized) - Number(a.artistNormalized === show.headlinerNormalized) ||
           Number(Boolean(b.signature)) - Number(Boolean(a.signature)) ||
           Number(Boolean(b.hero)) - Number(Boolean(a.hero)) ||
           Number(Boolean(a.derivedFrom)) - Number(Boolean(b.derivedFrom)) ||
@@ -107,8 +117,8 @@ export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources,
  *   - each act and venue the text names links to its page
  *   - each song the text names links to the setlist of the newest of the
  *     note's nights it was played on
- *   - the newest few nights where the headliner has songs on record each get
- *     a setlist link under the note, whether or not the text names a song
+ *   - the newest few nights the text names, where the headliner has songs on
+ *     record, each get a setlist link under the note
  *
  * At least one link is always made.
  */
@@ -142,7 +152,8 @@ export function buildLinks(text: string, shows: PublishConcert[], songsByDate: M
   const month = (date: string) =>
     new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
   const headlinerHasSongs = (x: PublishConcert) => (songsByDate.get(x.date) ?? []).some(song => song.artist === x.headlinerNormalized);
-  for (const s of newestFirst.filter(headlinerHasSongs).slice(0, MAX_SETLIST_LINKS)) {
+  const toldNewestFirst = nightsTold(text, shows).sort((a, b) => b.date.localeCompare(a.date));
+  for (const s of toldNewestFirst.filter(headlinerHasSongs).slice(0, MAX_SETLIST_LINKS)) {
     links.push({ label: `${s.headliner} setlist, ${month(s.date)}`, url: setlistDeepLink(s.headlinerNormalized, s.date), type: "setlist" });
   }
   if (links.length === 0) {
@@ -150,6 +161,17 @@ export function buildLinks(text: string, shows: PublishConcert[], songsByDate: M
     links.push({ label: s.headliner, url: artistDeepLink(s.headlinerNormalized), type: "artist" });
   }
   return links;
+}
+
+/**
+ * The nights the note actually tells: those whose headliner the text names. A
+ * note about a busy year stands on every show of that year but names a few,
+ * and its picture and setlist links should come from those. With none named,
+ * every night counts.
+ */
+export function nightsTold(text: string, shows: PublishConcert[]): PublishConcert[] {
+  const told = shows.filter(s => text.includes(s.headliner));
+  return told.length ? told : shows;
 }
 
 export type ApprovedDraft = NoteDraft & { approvedOn?: string };
@@ -176,8 +198,20 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
   const absent = notAttended(shows);
   if (absent.length) throw new Error(`"${draft.id}": ${absent.map(a => a.detail).join("; ")}`);
 
+  const on = sources.publishOn;
+  if (on !== undefined) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(on) || Number.isNaN(Date.parse(`${on}T00:00:00Z`))) throw new Error(`"${on}" is not a date; give it as YYYY-MM-DD`);
+    if (on > sources.today) throw new Error(`"${draft.id}" cannot be dated ${on}, which is in the future`);
+    const newest = shows.map(s => s.date).sort().at(-1)!;
+    if (on < newest) throw new Error(`"${draft.id}" cannot be dated ${on}: it tells of a show on ${newest}`);
+  }
+
   const id = `${STORY_DETECTOR}-${draft.id}`;
   const previous = sources.existingPosts.find(p => p.id === id);
+  // Two notes on one day read as a machine emptying a queue. One a day at most.
+  const day = on ?? (previous?.publishedAt ?? sources.now).slice(0, 10);
+  const sameDay = sources.existingPosts.find(p => p.id !== id && p.publishedAt.slice(0, 10) === day);
+  if (sameDay) throw new Error(`"${draft.id}" cannot be dated ${day}: "${sameDay.headline}" already has that day. Give another with --date`);
   const taken = new Set(sources.existingPosts.filter(p => p.id !== id).map(p => p.slug));
   const text = `${draft.headline}\n${draft.body}`;
   const uniq = <T,>(xs: T[]) => [...new Set(xs)];
@@ -190,7 +224,7 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
     temporality: "evergreen",
     headline: draft.headline,
     prose: draft.body,
-    image: pickImage(shows, sources, draft.headline),
+    image: pickImage(nightsTold(text, shows), sources, draft.headline),
     doNotSyndicate: previous ? previous.doNotSyndicate : STORY_HOLD,
     artists: uniq(shows.map(s => s.headlinerNormalized)),
     venues: uniq(shows.map(s => s.venueNormalized)),
@@ -203,7 +237,9 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
     // nothing.
     score: previous?.score ?? averageScore(sources.existingPosts),
     detector: STORY_DETECTOR,
-    publishedAt: previous?.publishedAt ?? sources.now,
+    // A date he gives wins, on a first publish or a later one. Midday UTC is
+    // the same calendar day in California and in Europe.
+    publishedAt: on ? `${on}T12:00:00.000Z` : (previous?.publishedAt ?? sources.now),
     ...(previous ? { factsAsOf: sources.now } : {}),
   };
 }
@@ -213,10 +249,12 @@ function averageScore(posts: LinerNotesPost[]): number {
   return Math.round((posts.reduce((sum, p) => sum + p.score, 0) / posts.length) * 10) / 10;
 }
 
-/** The feed with the post in it: replaced in place if it was there, else first. */
+/** The feed with the post in it, newest first by the date each note carries. */
 export function withPost(data: LinerNotesData, post: LinerNotesPost): LinerNotesData {
   const at = data.posts.findIndex(p => p.id === post.id);
-  const posts = at >= 0 ? data.posts.map(p => (p.id === post.id ? post : p)) : [post, ...data.posts];
+  const merged = at >= 0 ? data.posts.map(p => (p.id === post.id ? post : p)) : [post, ...data.posts];
+  // A stable sort: notes that share a moment keep the order they had.
+  const posts = [...merged].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return {
     ...data,
     posts,
@@ -257,6 +295,7 @@ async function main() {
     existingPosts: feed.posts,
     today: todayIn(),
     now: new Date().toISOString(),
+    publishOn: process.argv.includes("--date") ? process.argv[process.argv.indexOf("--date") + 1] : undefined,
   });
 
   if (process.argv.includes("--dry-run")) {

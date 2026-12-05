@@ -108,6 +108,38 @@ describe('buildPost: the post', () => {
   })
 })
 
+describe('buildPost: the date a note carries', () => {
+  it('is today unless he gives one', () => {
+    expect(buildPost(draft(), sources()).publishedAt).toBe('2026-12-05T18:00:00.000Z')
+  })
+
+  it('can be placed earlier, on or after the newest show it tells of', () => {
+    expect(buildPost(draft(), sources({ publishOn: '2026-07-31' })).publishedAt).toBe('2026-07-31T12:00:00.000Z')
+    expect(buildPost(draft(), sources({ publishOn: '2026-09-21' })).publishedAt).toBe('2026-09-21T12:00:00.000Z')
+  })
+
+  it('cannot be dated before a show it tells of, or in the future, or with a non-date', () => {
+    expect(() => buildPost(draft(), sources({ publishOn: '2026-07-30' }))).toThrow(/tells of a show on 2026-07-31/)
+    expect(() => buildPost(draft(), sources({ publishOn: '2026-12-06' }))).toThrow(/future/)
+    expect(() => buildPost(draft(), sources({ publishOn: 'last spring' }))).toThrow(/not a date/)
+  })
+
+  it('will not put two notes on one day, dated or not', () => {
+    const other = { ...buildPost(draft(), sources({ publishOn: '2026-09-21' })), id: 'story-other', slug: 'other' }
+    expect(() => buildPost(draft(), sources({ existingPosts: [other], publishOn: '2026-09-21' }))).toThrow(/already has that day/)
+    expect(buildPost(draft(), sources({ existingPosts: [other], publishOn: '2026-09-22' })).publishedAt).toContain('2026-09-22')
+    const today = { ...other, publishedAt: '2026-12-05T09:00:00.000Z' }
+    expect(() => buildPost(draft(), sources({ existingPosts: [today] }))).toThrow(/already has that day/)
+  })
+
+  it('moves an already published note when he gives a new date', () => {
+    const first = buildPost(draft(), sources())
+    const moved = buildPost(draft(), sources({ existingPosts: [first], publishOn: '2026-09-21' }))
+    expect(moved.publishedAt).toBe('2026-09-21T12:00:00.000Z')
+    expect(moved.slug).toBe(first.slug)
+  })
+})
+
 describe('pickImage', () => {
   const shows = concerts.slice(0, 2)
 
@@ -115,6 +147,17 @@ describe('pickImage', () => {
     const image = pickImage(shows, { media: [photo({ url: '/b.jpg', order: 2 }), photo({ url: '/hero.jpg', order: 3, hero: true })], venuesMetadata: {} }, 'h')
     expect(image).toMatchObject({ url: '/hero.jpg', source: 'show', shotOn: '2026-07-31', ref: 'late-act' })
     expect(image.credit).toBeTruthy()
+  })
+
+  it('is chosen from the nights the note names', () => {
+    const post = buildPost(draft({ body: 'I saw The Band at The Amphitheatre in 1986 and went back there forty years later, to the day.' }), sources({ media: [photo()] }))
+    // The only photograph is of Late Act, whom this text never names.
+    expect(post.image.source).toBe('venue')
+  })
+
+  it('prefers the headliner over a marked frame of another act on the bill', () => {
+    const image = pickImage(shows, { media: [photo({ url: '/support-hero.jpg', artistNormalized: 'support-act', hero: true, order: 1 }), photo({ url: '/headliner.jpg', order: 9 })], venuesMetadata: {} }, 'h')
+    expect(image.url).toBe('/headliner.jpg')
   })
 
   it('never uses a photograph that is not his', () => {
@@ -159,6 +202,11 @@ describe('buildLinks', () => {
     expect(buildLinks('The Intro ran long.', shows, songs).map(l => l.label)).not.toContain('Intro')
   })
 
+  it('makes setlist links for the nights the text names, not every night it stands on', () => {
+    const links = buildLinks('I saw The Band.', shows, songs)
+    expect(links.filter(l => l.label.includes('setlist,')).map(l => l.url)).toEqual([setlistDeepLink('the-band', '1986-07-31')])
+  })
+
   it('gives each night with songs its own setlist link, newest first', () => {
     const links = buildLinks('Nothing named.', shows, songs)
     expect(links.map(l => l.url)).toEqual([setlistDeepLink('late-act', '2026-07-31'), setlistDeepLink('the-band', '1986-07-31')])
@@ -178,6 +226,13 @@ describe('withPost', () => {
     generatedAt: 'g', dataHash: 'h', posts: [existing()],
     metadata: { totalPosts: 1, totalGenerated: 9, averageScore: 40, lastPipelineRun: 'l', concertsAnalyzed: 3, feedUrl: 'f' },
   }
+
+  it('files a backdated note among the older ones by its date', () => {
+    const newer = existing({ id: 'newer', slug: 'newer', publishedAt: '2026-11-01T00:00:00.000Z' })
+    const post = buildPost(draft(), sources({ existingPosts: [newer, ...data.posts], publishOn: '2026-08-15' }))
+    const next = withPost({ ...data, posts: [newer, ...data.posts] }, post)
+    expect(next.posts.map(p => p.id)).toEqual(['newer', 'story-same-stage', 'venue-loyalty-x'])
+  })
 
   it('puts a new note first and counts it', () => {
     const post = buildPost(draft(), sources({ existingPosts: data.posts }))

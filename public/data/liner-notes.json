@@ -255,6 +255,99 @@
       "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
+      "id": "story-thompson-twins-and-blancmange-on-one-bill-in-glasgow-forty-y",
+      "slug": "thompson-twins-and-blancmange-on-one-bill-in-glasgow-forty-years-after-irvine",
+      "category": "personal",
+      "temporality": "evergreen",
+      "headline": "Thompson Twins and Blancmange on one bill in Glasgow, forty years after Irvine",
+      "prose": "I saw Thompson Twins at Irvine Meadows on November 2, 1985, with OMD, and Blancmange at Crawford Hall in Irvine on February 15, 1986. Those were separate nights about three and a half months apart. On September 16, 2026, forty years after each of them, I saw the two bands on one bill at the Pavilion Theatre in Glasgow, my first show there.\n\nThompson Twins were one of my favorite bands as a teenager, and seeing them in the UK, close to their home turf, was a treat. A couple of weeks before the show I realized the tickets I had bought were VIP tickets, so my wife and I got to meet Tom Bailey before the show.\n\nWe made it a round trip from Washington, D.C. We flew to D.C. on the Sunday and saw Danny Elfman at The Fillmore Silver Spring on the Monday night, a small show in the style of Oingo Boingo and not his orchestral music. I worked on the Tuesday, we took a red-eye to Edinburgh that afternoon, landed Wednesday morning, took a car to Glasgow, rested a couple of hours and went to the show. When we got to the theater the fire brigade was out front answering an alarm, and smoke was coming out of the building. After everything it took to get there, we thought that was pretty funny. It turned out to be theatrical smoke and everything was fine.",
+      "image": {
+        "url": "/images/shows/2026-09-16-thompson-twins-10.jpg",
+        "alt": "Thompson Twins at Pavilion Theatre",
+        "source": "show",
+        "ref": "thompson-twins",
+        "credit": "Mike Morper · 16 September 2026",
+        "shotOn": "2026-09-16",
+        "crop": {
+          "x": 0,
+          "y": 0.0625,
+          "w": 1,
+          "h": 0.9375
+        }
+      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
+      "artists": [
+        "thompson-twins",
+        "blancmange",
+        "danny-elfman"
+      ],
+      "venues": [
+        "irvine-meadows",
+        "crawford-hall",
+        "the-fillmore-silver-spring",
+        "pavilion-theatre"
+      ],
+      "years": [
+        1985,
+        1986,
+        2026
+      ],
+      "tags": [
+        "#story"
+      ],
+      "deepLinks": [
+        {
+          "label": "Thompson Twins",
+          "url": "/?scene=artists&artist=thompson-twins",
+          "type": "artist"
+        },
+        {
+          "label": "Blancmange",
+          "url": "/?scene=artists&artist=blancmange",
+          "type": "artist"
+        },
+        {
+          "label": "Irvine Meadows",
+          "url": "/?scene=venues&venue=irvine-meadows",
+          "type": "venue"
+        },
+        {
+          "label": "Crawford Hall",
+          "url": "/?scene=venues&venue=crawford-hall",
+          "type": "venue"
+        },
+        {
+          "label": "Pavilion Theatre",
+          "url": "/?scene=venues&venue=pavilion-theatre",
+          "type": "venue"
+        },
+        {
+          "label": "Danny Elfman",
+          "url": "/?scene=artists&artist=danny-elfman",
+          "type": "artist"
+        },
+        {
+          "label": "The Fillmore Silver Spring",
+          "url": "/?scene=venues&venue=the-fillmore-silver-spring",
+          "type": "venue"
+        },
+        {
+          "label": "Thompson Twins setlist, September 2026",
+          "url": "/?scene=artists&artist=thompson-twins&show=2026-09-16",
+          "type": "setlist"
+        },
+        {
+          "label": "Danny Elfman setlist, September 2026",
+          "url": "/?scene=artists&artist=danny-elfman&show=2026-09-14",
+          "type": "setlist"
+        }
+      ],
+      "relatedSlugs": [],
+      "score": 36.8,
+      "detector": "story",
+      "publishedAt": "2026-09-19T12:00:00.000Z"
+    },
+    {
       "id": "most-witnessed-album-garbage-garbage",
       "slug": "garbage-17-songs-from-the-album-that-shares-their-name-live",
       "category": "personal",
@@ -786,6 +879,309 @@
       "detector": "venue-loyalty",
       "publishedAt": "2026-07-06T12:07:53.758Z",
       "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
+    },
+    {
+      "id": "story-three-gaps-of-about-two-years-and-the-busiest-year-after-the",
+      "slug": "three-long-gaps-and-the-busy-year-after-the-third",
+      "category": "personal",
+      "temporality": "evergreen",
+      "headline": "Three long gaps, and the busy year after the third",
+      "prose": "Three times I have gone about two years without seeing a show, and each time there was a reason.\n\nThe first stretch ran from Big Audio Dynamite at The Galaxy Theatre in October 1995 to Jimmy Buffett at Irvine Meadows in October 1997. My wife and I were newly married when it began, and buying a house in 1997 left nothing over for tickets.\n\nThe second was the longest, a little over two years, and it has Brian Setzer on both sides. My wife and I saw his ’68 Comeback Special at The Coach House in November 2000, and the next show we saw was The Brian Setzer Orchestra at Universal Amphitheater in December 2002. Our first kid was born right as that stretch began, and concerts dropped down the list.\n\nThe last show before the third was Lee Rocker at The Coach House in October 2019. Then Covid shut everything down. The next show was The Aquabats! at Pacific Amphitheatre in August 2021, almost two years later. After going that long without live music I was hungry for it, and I think that is why I went to 13 shows in 2022, the most of any year. Tears For Fears, Joe Jackson, Gorillaz, New Order and Danny Elfman were among them.",
+      "image": {
+        "url": "/images/shows/2022-10-28-danny-elfman-01.jpg",
+        "alt": "Danny Elfman at Hollywood Bowl",
+        "source": "show",
+        "ref": "danny-elfman",
+        "credit": "Mike Morper · 28 October 2022",
+        "shotOn": "2022-10-28",
+        "crop": {
+          "x": 0.3087,
+          "y": 0.1987,
+          "w": 0.3997,
+          "h": 0.6665
+        }
+      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
+      "artists": [
+        "big-audio-dynamite",
+        "jimmy-buffett",
+        "brian-setzer-68-comeback-special",
+        "the-brian-setzer-orchestra",
+        "lee-rocker",
+        "the-aquabats",
+        "tears-for-fears",
+        "joe-jackson",
+        "culture-club",
+        "gorillaz",
+        "new-order",
+        "danny-elfman",
+        "foals"
+      ],
+      "venues": [
+        "the-galaxy-theatre",
+        "irvine-meadows",
+        "the-coach-house",
+        "universal-amphitheater",
+        "pacific-amphitheatre",
+        "kia-forum",
+        "orpheum-theatre",
+        "youtube-theatre",
+        "hollywood-bowl",
+        "hollywood-palladium"
+      ],
+      "years": [
+        1995,
+        1997,
+        2000,
+        2002,
+        2019,
+        2021,
+        2022
+      ],
+      "tags": [
+        "#story"
+      ],
+      "deepLinks": [
+        {
+          "label": "Big Audio Dynamite",
+          "url": "/?scene=artists&artist=big-audio-dynamite",
+          "type": "artist"
+        },
+        {
+          "label": "The Galaxy Theatre",
+          "url": "/?scene=venues&venue=the-galaxy-theatre",
+          "type": "venue"
+        },
+        {
+          "label": "Jimmy Buffett",
+          "url": "/?scene=artists&artist=jimmy-buffett",
+          "type": "artist"
+        },
+        {
+          "label": "Irvine Meadows",
+          "url": "/?scene=venues&venue=irvine-meadows",
+          "type": "venue"
+        },
+        {
+          "label": "The Coach House",
+          "url": "/?scene=venues&venue=the-coach-house",
+          "type": "venue"
+        },
+        {
+          "label": "The Brian Setzer Orchestra",
+          "url": "/?scene=artists&artist=the-brian-setzer-orchestra",
+          "type": "artist"
+        },
+        {
+          "label": "Universal Amphitheater",
+          "url": "/?scene=venues&venue=universal-amphitheater",
+          "type": "venue"
+        },
+        {
+          "label": "Lee Rocker",
+          "url": "/?scene=artists&artist=lee-rocker",
+          "type": "artist"
+        },
+        {
+          "label": "The Aquabats!",
+          "url": "/?scene=artists&artist=the-aquabats",
+          "type": "artist"
+        },
+        {
+          "label": "Pacific Amphitheatre",
+          "url": "/?scene=venues&venue=pacific-amphitheatre",
+          "type": "venue"
+        },
+        {
+          "label": "Tears For Fears",
+          "url": "/?scene=artists&artist=tears-for-fears",
+          "type": "artist"
+        },
+        {
+          "label": "Joe Jackson",
+          "url": "/?scene=artists&artist=joe-jackson",
+          "type": "artist"
+        },
+        {
+          "label": "Gorillaz",
+          "url": "/?scene=artists&artist=gorillaz",
+          "type": "artist"
+        },
+        {
+          "label": "New Order",
+          "url": "/?scene=artists&artist=new-order",
+          "type": "artist"
+        },
+        {
+          "label": "Danny Elfman",
+          "url": "/?scene=artists&artist=danny-elfman",
+          "type": "artist"
+        },
+        {
+          "label": "Danny Elfman setlist, October 2022",
+          "url": "/?scene=artists&artist=danny-elfman&show=2022-10-28",
+          "type": "setlist"
+        },
+        {
+          "label": "New Order setlist, October 2022",
+          "url": "/?scene=artists&artist=new-order&show=2022-10-07",
+          "type": "setlist"
+        },
+        {
+          "label": "Gorillaz setlist, September 2022",
+          "url": "/?scene=artists&artist=gorillaz&show=2022-09-25",
+          "type": "setlist"
+        }
+      ],
+      "relatedSlugs": [],
+      "score": 36.8,
+      "detector": "story",
+      "publishedAt": "2026-05-28T12:00:00.000Z"
+    },
+    {
+      "id": "story-following-brian-setzer-through-four-act-names",
+      "slug": "brian-setzer-under-four-act-names",
+      "category": "personal",
+      "temporality": "evergreen",
+      "headline": "Brian Setzer under four act names",
+      "prose": "I have seen four acts with Brian Setzer's name on them: The Brian Setzer Orchestra four times between 1995 and 2017, Brian Setzer ’68 Comeback Special at The Coach House in November 2000, Brian Setzer and the Nashvillians at Doheny in May 2009, and Brian Setzer under his own name at The Wiltern in February 2024. My wife was with me at every one. With the Orchestra, with the Comeback Special and on his own he played several Stray Cats songs, Rock This Town among them. Stray Cats played it both times I saw them too, at Pacific Amphitheatre in 2008 and 2018.\n\nI think the Orchestra is great, and as time went on it turned into his Christmas act. The 2017 set at the Warner Theatre had Jingle Bells and The Nutcracker Suite in it alongside the Stray Cats songs. I lean toward straight rockabilly myself, and I get that from him when he plays without the Orchestra, whatever the act is called.\n\nWhile I've seen him perform a lot, there was a dry period of more than eight years, from the Nashvillians in 2009 to that Warner Theatre show. Sometimes life just gets in the way.\n\nLee Rocker apparently came out for Rock This Town at The Coach House in 2000. I don't remember it, but it's certainly possible. I saw Lee Rocker three more times after that, in 2007, 2018 and 2019, and the 2019 show was back at The Coach House.",
+      "image": {
+        "url": "/images/shows/2024-02-27-brian-setzer-01.jpg",
+        "alt": "Brian Setzer at The Wiltern",
+        "source": "show",
+        "ref": "brian-setzer",
+        "credit": "Mike Morper · 27 February 2024",
+        "shotOn": "2024-02-27",
+        "crop": {
+          "x": 0,
+          "y": 0.0361,
+          "w": 0.92,
+          "h": 0.8625
+        }
+      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
+      "artists": [
+        "the-brian-setzer-orchestra",
+        "brian-setzer-68-comeback-special",
+        "lee-rocker",
+        "stray-cats",
+        "brian-setzer-and-the-nashvillians",
+        "brian-setzer"
+      ],
+      "venues": [
+        "hard-rock-cafe",
+        "greek-theatre",
+        "the-coach-house",
+        "universal-amphitheater",
+        "the-galaxy-theatre",
+        "pacific-amphitheatre",
+        "doheny",
+        "warner-theatre",
+        "carpenter-performing-arts-center",
+        "the-wiltern"
+      ],
+      "years": [
+        1995,
+        1998,
+        2000,
+        2002,
+        2007,
+        2008,
+        2009,
+        2017,
+        2018,
+        2019,
+        2024
+      ],
+      "tags": [
+        "#story"
+      ],
+      "deepLinks": [
+        {
+          "label": "Brian Setzer",
+          "url": "/?scene=artists&artist=brian-setzer",
+          "type": "artist"
+        },
+        {
+          "label": "The Brian Setzer Orchestra",
+          "url": "/?scene=artists&artist=the-brian-setzer-orchestra",
+          "type": "artist"
+        },
+        {
+          "label": "Brian Setzer ’68 Comeback Special",
+          "url": "/?scene=artists&artist=brian-setzer-68-comeback-special",
+          "type": "artist"
+        },
+        {
+          "label": "The Coach House",
+          "url": "/?scene=venues&venue=the-coach-house",
+          "type": "venue"
+        },
+        {
+          "label": "Brian Setzer and the Nashvillians",
+          "url": "/?scene=artists&artist=brian-setzer-and-the-nashvillians",
+          "type": "artist"
+        },
+        {
+          "label": "Doheny",
+          "url": "/?scene=venues&venue=doheny",
+          "type": "venue"
+        },
+        {
+          "label": "The Wiltern",
+          "url": "/?scene=venues&venue=the-wiltern",
+          "type": "venue"
+        },
+        {
+          "label": "Stray Cats",
+          "url": "/?scene=artists&artist=stray-cats",
+          "type": "artist"
+        },
+        {
+          "label": "Rock This Town",
+          "url": "/?scene=artists&artist=brian-setzer&show=2024-02-27",
+          "type": "setlist"
+        },
+        {
+          "label": "Pacific Amphitheatre",
+          "url": "/?scene=venues&venue=pacific-amphitheatre",
+          "type": "venue"
+        },
+        {
+          "label": "Warner Theatre",
+          "url": "/?scene=venues&venue=warner-theatre",
+          "type": "venue"
+        },
+        {
+          "label": "Jingle Bells",
+          "url": "/?scene=artists&artist=the-brian-setzer-orchestra&show=2017-11-25",
+          "type": "setlist"
+        },
+        {
+          "label": "Lee Rocker",
+          "url": "/?scene=artists&artist=lee-rocker",
+          "type": "artist"
+        },
+        {
+          "label": "Brian Setzer setlist, February 2024",
+          "url": "/?scene=artists&artist=brian-setzer&show=2024-02-27",
+          "type": "setlist"
+        },
+        {
+          "label": "Stray Cats setlist, August 2018",
+          "url": "/?scene=artists&artist=stray-cats&show=2018-08-17",
+          "type": "setlist"
+        },
+        {
+          "label": "The Brian Setzer Orchestra setlist, November 2017",
+          "url": "/?scene=artists&artist=the-brian-setzer-orchestra&show=2017-11-25",
+          "type": "setlist"
+        }
+      ],
+      "relatedSlugs": [],
+      "score": 36.8,
+      "detector": "story",
+      "publishedAt": "2026-04-07T12:00:00.000Z"
     },
     {
       "id": "drought-comeback-echo-and-the-bunnymen",
@@ -1543,7 +1939,7 @@
     }
   ],
   "metadata": {
-    "totalPosts": 17,
+    "totalPosts": 20,
     "totalGenerated": 107,
     "averageScore": 36.8,
     "lastPipelineRun": "2026-12-02T06:07:31.267Z",

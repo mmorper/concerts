@@ -30,6 +30,8 @@ export const WRITER_MODEL = "claude-fable-5-2";
 export const WRITER_FALLBACK_MODEL = "claude-opus-5-5";
 /** A different model from the writer, so a draft is not marked by its own author. */
 export const JUDGE_MODEL = "claude-opus-5-5";
+/** Reads the finished note cold, with no brief. See PROOFREADER_SYSTEM. */
+export const PROOFREADER_MODEL = "claude-opus-5-5";
 export const DRAFTS_DIR = "data/note-drafts";
 export const MAX_REVISIONS = 2;
 export const MIN_WORDS = 20;
@@ -326,6 +328,59 @@ export function passes(j: Judgement): boolean {
   return j.mustFix.length === 0 && Object.values(j.scores).every(s => s >= PASS_SCORE);
 }
 
+// ── The proofreader ──────────────────────────────────────────────────────────
+
+/** One thing a cold reader tripped on: the words, and what is wrong with them. */
+export interface ProofNote {
+  quote: string;
+  problem: string;
+}
+
+const PROOF_SCHEMA = {
+  type: "object",
+  properties: {
+    problems: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { quote: { type: "string" }, problem: { type: "string" } },
+        required: ["quote", "problem"],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ["problems"],
+  additionalProperties: false,
+};
+
+/**
+ * The proofreader sees the note and nothing else. The judge reads with the
+ * brief beside it, so a sentence that is true to the brief passes even when it
+ * has no business where it sits; a reader has only the page.
+ */
+export const PROOFREADER_SYSTEM = `You are proofreading a short first-person note before it goes on one man's personal concert archive. You have only the note, exactly as a visitor to the site would. You cannot check its facts and should not try. Your job is to find the places where a reader would stop and wonder why a sentence is there or what it means.
+
+Read it once straight through, then go back paragraph by paragraph. For each paragraph, say to yourself what it is about. Then test every sentence in it:
+
+- Does it belong to what the paragraph is about? A sentence about something else, however interesting, is a problem, and so is an aside that the note never connects to anything.
+- Does it follow from the sentence before it? Flag a jump the reader has to guess their way across.
+- Does it lean on something the note has not said yet, or says only later? Flag "that night", "the third one", "also", "again" and the like when the reader cannot tell what they point back to.
+- Is every "he", "it", "they", "there" and "that" clear about what it stands for?
+- Is anything said twice?
+- Does it contradict another sentence in the note?
+- Is there a typo, a dropped or doubled word, or a sentence that does not parse?
+
+Also check that the headline is about what the note is actually about.
+
+Do not flag style, word choice, length, or anything you would merely have written differently. Do not ask for more detail or more feeling. A plain sentence that belongs where it is and can be understood is fine.
+
+List each problem with the exact words quoted from the note and one sentence saying what a reader would trip on. An empty list means the note reads cleanly, and most finished notes should.`;
+
+/** Formats the note the way the proofreader is shown it. */
+export function proofText(draft: Draft): string {
+  return `Headline: ${draft.headline}\n\n${draft.body}`;
+}
+
 // ── The loop ─────────────────────────────────────────────────────────────────
 
 type Client = Pick<Anthropic, "messages">;
@@ -345,14 +400,20 @@ export interface NoteDraft extends Draft {
   id: string;
   shows: string[];
   status: "draft" | "published";
-  /** True when the gates and the judge were both satisfied. */
+  /** True when the gates, the judge and the proofreader were all satisfied. */
   passed: boolean;
   writtenOn: string;
   writer: string;
   judge: string;
   revisions: number;
   judgement: Judgement | null;
-  /** Gate problems left in the final draft, if any. */
+  /**
+   * What the proofreader found in the final draft. Empty means it read
+   * cleanly; null means the draft never got as far as a proofread. Absent on
+   * drafts written before the proofreader existed.
+   */
+  proof?: ProofNote[] | null;
+  /** Gate and proofreading problems left in the final draft, if any. */
   unresolved: string[];
 }
 
@@ -367,6 +428,7 @@ export async function writeNote(id: string, brief: Brief, options: WriteOptions 
   let model = WRITER_MODEL;
   let draft: Draft = { headline: "", body: "" };
   let judgement: Judgement | null = null;
+  let proof: ProofNote[] | null = null;
   let problems: string[] = [];
   let revisions = 0;
 
@@ -390,6 +452,7 @@ export async function writeNote(id: string, brief: Brief, options: WriteOptions 
 
     problems = gateDraft(draft, brief);
     judgement = null;
+    proof = null;
     if (problems.length === 0) {
       const judged = await askJson<Judgement>(
         client,
@@ -407,17 +470,42 @@ export async function writeNote(id: string, brief: Brief, options: WriteOptions 
         break;
       }
       judgement = judged.value;
-      if (passes(judgement)) break;
+      if (passes(judgement)) {
+        // Only now, and without the brief: the last reader has what a visitor has.
+        const read = await askJson<{ problems: ProofNote[] }>(
+          client,
+          {
+            model: PROOFREADER_MODEL,
+            thinking: { type: "adaptive" },
+            system: PROOFREADER_SYSTEM,
+            output_config: { format: { type: "json_schema", schema: PROOF_SCHEMA } },
+            messages: [{ role: "user", content: proofText(draft) }],
+          },
+          "Note proofreader",
+        );
+        if (read.refused) {
+          problems = ["The proofreader declined to read this draft, so nobody has proofread it."];
+          break;
+        }
+        proof = read.value.problems;
+        if (proof.length === 0) break;
+      }
     }
     if (attempt === MAX_REVISIONS) break;
 
+    const proofNotes = (proof ?? []).map(f => `"${f.quote}": ${f.problem}`);
     const notes = problems.length
       ? problems
-      : [
-          ...judgement!.mustFix.map(f => `"${f.quote}": ${f.problem}`),
-          ...Object.entries(judgement!.scores).filter(([, s]) => s < PASS_SCORE).map(([k, s]) => `An editor scored "${k}" ${s} of 5.`),
-          `The editor's summary: ${judgement!.summary}`,
-        ];
+      : proofNotes.length
+        ? [
+            "A proofreader who had only the note, and not the brief, tripped on these. Keep everything else as it is.",
+            ...proofNotes,
+          ]
+        : [
+            ...judgement!.mustFix.map(f => `"${f.quote}": ${f.problem}`),
+            ...Object.entries(judgement!.scores).filter(([, s]) => s < PASS_SCORE).map(([k, s]) => `An editor scored "${k}" ${s} of 5.`),
+            `The editor's summary: ${judgement!.summary}`,
+          ];
     turns.push(
       { role: "assistant", content: JSON.stringify(draft) },
       { role: "user", content: `An editor read that draft and it cannot run yet.\n\n${notes.map(n => `- ${n}`).join("\n")}\n\nWrite it again from the brief. Fix these by changing what the note says, not by rewording the same thing. If a sentence cannot be fixed, leave it out.` },
@@ -430,13 +518,14 @@ export async function writeNote(id: string, brief: Brief, options: WriteOptions 
     body: draft.body,
     shows: brief.shows.map(s => s.date),
     status: "draft",
-    passed: problems.length === 0 && judgement !== null && passes(judgement),
+    passed: problems.length === 0 && judgement !== null && passes(judgement) && proof !== null && proof.length === 0,
     writtenOn: brief.today,
     writer: model,
     judge: JUDGE_MODEL,
     revisions,
     judgement,
-    unresolved: problems,
+    proof,
+    unresolved: [...problems, ...(proof ?? []).map(f => `Proofreading: "${f.quote}": ${f.problem}`)],
   };
 }
 
