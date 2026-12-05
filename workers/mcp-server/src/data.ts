@@ -2,12 +2,12 @@ import type { ArtistAliasData } from "./aliases.js";
 import type { MediaIndexFile } from "./media.js";
 import type {
   AlbumEras,
+  Concert,
   SongAlbums,
   ArtistsMetadata,
   ArtistsTopTracks,
   ConcertData,
   Env,
-  FactsData,
   MostPlayedSongs,
   Narration,
   NarrationKind,
@@ -18,6 +18,14 @@ import type {
 } from "./types.js";
 import { QUERY_DAILY_CALL_CAP, QUERY_DAILY_TOKEN_CAP } from "./types.js";
 import { sendOwnerEmail } from "./alert-email.js";
+import {
+  buildArtistInputs,
+  buildVenueInputs,
+  type Entity,
+  type NarrationAliases,
+  type NarrationVenueMeta,
+} from "../../../scripts/narrations/inputs.js";
+import { attendedEras, attendedMedia, attendedVenues, splitByAttendance, todayIn } from "./attendance.js";
 
 // Mirrors workers/meta-injector/worker.js cachedJsonFetch — same caches.default + 300s TTL pattern
 // from W1 (PR #118). Uses ctx.waitUntil so the cache write doesn't block the response.
@@ -69,7 +77,6 @@ export async function cachedJsonFetch<T>(
 
 const LOAD_FILES = [
   "concerts.json",
-  "facts.json",
   "artists-metadata.json",
 ] as const;
 
@@ -89,11 +96,20 @@ function dataUrl(env: Env, file: string): string {
 
 // ---------- LOAD (eager) helpers ----------
 
-export function getConcerts(
+/**
+ * The shows the owner went to that are over (`concerts`), and the ones he is down
+ * for that have not happened (`upcoming`). Never the raw sheet: see attendance.ts.
+ * Every tool reads concerts through here, so none can count a show he was not at.
+ */
+export async function getConcerts(
   env: Env,
   ctx: ExecutionContext,
-): Promise<ConcertData | null> {
-  return cachedJsonFetch<ConcertData>(dataUrl(env, "concerts.json"), ctx);
+  today: string = todayIn(),
+): Promise<(ConcertData & { upcoming: Concert[] }) | null> {
+  const data = await cachedJsonFetch<ConcertData>(dataUrl(env, "concerts.json"), ctx);
+  if (!data) return null;
+  const { attended, upcoming } = splitByAttendance(data.concerts, today);
+  return { ...data, concerts: attended, upcoming };
 }
 
 export function getArtistAliases(
@@ -101,13 +117,6 @@ export function getArtistAliases(
   ctx: ExecutionContext,
 ): Promise<ArtistAliasData | null> {
   return cachedJsonFetch<ArtistAliasData>(dataUrl(env, "artist-aliases.json"), ctx);
-}
-
-export function getFacts(
-  env: Env,
-  ctx: ExecutionContext,
-): Promise<FactsData | null> {
-  return cachedJsonFetch<FactsData>(dataUrl(env, "facts.json"), ctx);
 }
 
 export function getArtistsMetadata(
@@ -124,14 +133,16 @@ export function getArtistsMetadata(
 // First caller pays the fetch latency for the specific file their tool needs;
 // background prefetch (below) warms the rest for subsequent callers.
 
-export function getVenuesMetadata(
+export async function getVenuesMetadata(
   env: Env,
   ctx: ExecutionContext,
 ): Promise<VenuesMetadata | null> {
-  return cachedJsonFetch<VenuesMetadata>(
-    dataUrl(env, "venues-metadata.json"),
-    ctx,
-  );
+  const [venues, data] = await Promise.all([
+    cachedJsonFetch<VenuesMetadata>(dataUrl(env, "venues-metadata.json"), ctx),
+    getConcerts(env, ctx),
+  ]);
+  // Its show lists and counts cover the whole sheet; cut them to the owner's shows.
+  return venues && data ? attendedVenues(venues, data.concerts) : null;
 }
 
 export function getSetlistsCache(
@@ -154,11 +165,15 @@ export function getArtistsTopTracks(
   );
 }
 
-export function getAlbumEras(
+export async function getAlbumEras(
   env: Env,
   ctx: ExecutionContext,
 ): Promise<AlbumEras | null> {
-  return cachedJsonFetch<AlbumEras>(dataUrl(env, "album-eras.json"), ctx);
+  const [eras, data] = await Promise.all([
+    cachedJsonFetch<AlbumEras>(dataUrl(env, "album-eras.json"), ctx),
+    getConcerts(env, ctx),
+  ]);
+  return eras && data ? attendedEras(eras, data.concerts) : null;
 }
 
 // 340 KB. Lazy for the same reason album-eras.json is: only the setlist path
@@ -172,11 +187,15 @@ export function getSongAlbums(
 }
 
 // Lazy, and a null here says "I can't check" rather than "there are no photos" (media.ts).
-export function getMediaIndex(
+export async function getMediaIndex(
   env: Env,
   ctx: ExecutionContext,
 ): Promise<MediaIndexFile | null> {
-  return cachedJsonFetch<MediaIndexFile>(dataUrl(env, "media-index.json"), ctx);
+  const [media, data] = await Promise.all([
+    cachedJsonFetch<MediaIndexFile>(dataUrl(env, "media-index.json"), ctx),
+    getConcerts(env, ctx),
+  ]);
+  return media && data ? attendedMedia(media, data.concerts) : null;
 }
 
 export function getMostPlayedSongs(
@@ -224,9 +243,47 @@ export async function getNarration(
 ): Promise<Narration | null> {
   const url = `${env.DATA_BASE_URL}/narrations/${kind}.json`;
   const all = await cachedJsonFetch<Record<string, NarrationRecord>>(url, ctx);
-  if (!all) return null;
-  const record = all[slug];
-  return record?.narration ?? null;
+  const record = all?.[slug];
+  if (!record) return null;
+  // A narration is prose about a show list. Use it only when it was written from the
+  // list the tools now show: the owner's shows (#762), split into past and upcoming as
+  // of today. Otherwise it could state a count or a year the answer below it does not
+  // have, and the templated line stands in until the next data refresh rewrites it.
+  const expected = await narrationInputHash(kind, slug, record.promptVersion, env, ctx);
+  return expected === record.inputHash ? record.narration : null;
+}
+
+/** The hash scripts/generate-narrations.ts would give this entity today, or null. */
+export async function narrationInputHash(
+  kind: NarrationKind,
+  slug: string,
+  promptVersion: number,
+  env: Env,
+  ctx: ExecutionContext,
+  today: string = todayIn(),
+): Promise<string | null> {
+  const data = await getConcerts(env, ctx, today);
+  if (!data) return null;
+  const shows = [...data.concerts, ...data.upcoming];
+  let entities: Entity[];
+  if (kind === "artists") {
+    const aliases = await cachedJsonFetch<NarrationAliases>(dataUrl(env, "artist-aliases.json"), ctx);
+    entities = buildArtistInputs(shows, aliases ?? {}, today);
+  } else {
+    // The raw file: the narration names the venue as the sheet does, not as attendedVenues trims it.
+    const venues = await cachedJsonFetch<Record<string, NarrationVenueMeta>>(dataUrl(env, "venues-metadata.json"), ctx);
+    if (!venues) return null;
+    entities = buildVenueInputs(venues, shows, today);
+  }
+  const entity = entities.find((e) => e.slug === slug);
+  return entity ? hashNarrationInput(entity.input, promptVersion) : null;
+}
+
+/** sha256 of the canonical input, exactly as generate-narrations.ts `hashInput`. */
+export async function hashNarrationInput(input: unknown, promptVersion: number): Promise<string> {
+  const canonical = JSON.stringify(input) + `|v${promptVersion}`;
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonical));
+  return "sha256:" + [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 // ---------- Query escape hatch usage tracking ----------

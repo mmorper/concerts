@@ -29,6 +29,8 @@ export interface Concert {
   state: string;
   cityState: string;
   reference?: string;
+  /** Who went, from the sheet. Only `me` and `both` reach a tool (attendance.ts). */
+  attendedBy?: "me" | "wife" | "both";
   year: number;
   month: number;
   day: number;
@@ -50,18 +52,6 @@ export interface ConcertData {
     uniqueVenues: number;
     uniqueCities: number;
   };
-}
-
-export interface Fact {
-  id: string;
-  category: string;
-  headline: string;
-  detail: string;
-}
-
-export interface FactsData {
-  computedAt: string;
-  facts: Fact[];
 }
 
 export interface ArtistMetadata {

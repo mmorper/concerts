@@ -19,6 +19,7 @@ import { deriveArchiveStats } from "../../../src/utils/archiveStats.js";
 // Who "Mike" is — the owner is not an act, and asking for him by name must not
 // fuzzy-match a performer. See owner.ts for the whole story.
 import { OWNER_FIRST_NAME, OWNER_NAME, isOwnerReference, ownerNotAnArtist } from "./owner.js";
+import { todayIn } from "./attendance.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import type {
@@ -31,7 +32,6 @@ import type {
   ConcertEra,
   CycleBucket,
   Env,
-  FactsData,
   MostPlayedSongs,
   Narration,
   SetlistEntry,
@@ -48,7 +48,6 @@ import {
   getArtistsMetadata,
   getArtistsTopTracks,
   getConcerts,
-  getFacts,
   getMostPlayedSongs,
   getNarration,
   getSetlistsCache,
@@ -295,7 +294,6 @@ function topActs(concerts: Concert[], aliases: AliasIndex): [string, number][] {
 
 export function archiveInfo(
   allConcerts: Concert[],
-  facts: FactsData | null,
   aliases: AliasIndex = EMPTY_ALIAS_INDEX,
   today: string = new Date().toISOString().slice(0, 10),
 ): string {
@@ -331,21 +329,14 @@ export function archiveInfo(
     }
   }
 
-  // top genre — prefer the pre-computed fact, fall back to computing
+  // Top genre, counted here rather than read from facts.json: that file counts the
+  // whole sheet, including shows the owner was not at (#762).
   let genreLine = "";
-  const genreFact = facts?.facts.find((f) => f.id === "top-genre");
-  if (genreFact?.headline.includes(":")) {
-    const [g, rest] = genreFact.headline.split(":");
-    const num = rest.match(/\d+/)?.[0];
-    if (num) genreLine = `More ${g.trim()} than anything else — ${num} shows.`;
-  }
-  if (!genreLine) {
-    const topGenre = tally(
-      concerts.filter((c) => c.genre),
-      (c) => c.genre,
-    )[0];
-    if (topGenre) genreLine = `More ${topGenre[0]} than anything else — ${topGenre[1]} shows.`;
-  }
+  const topGenre = tally(
+    concerts.filter((c) => c.genre),
+    (c) => c.genre,
+  )[0];
+  if (topGenre) genreLine = `More ${topGenre[0]} than anything else — ${topGenre[1]} shows.`;
 
   const span = last.year - first.year;
   const fmtCount = ([name, n]: [string, number]) => `${name} (${n})`;
@@ -1900,13 +1891,12 @@ export function registerTools(server: McpServer, env: Env): void {
     "get_archive_info",
     { title: "Archive overview", description: DESC.archive, inputSchema: {} },
     instrument(env, "get_archive_info", async () => {
-      const data = await getConcerts(env, bgCtx);
+      const today = todayIn();
+      const data = await getConcerts(env, bgCtx, today);
       if (!data) return dataUnavailableResult();
-      const [facts, aliasData] = await Promise.all([
-        getFacts(env, bgCtx),
-        getArtistAliases(env, bgCtx),
-      ]);
-      return textResult(archiveInfo(data.concerts, facts, buildAliasIndex(aliasData)));
+      const aliasData = await getArtistAliases(env, bgCtx);
+      // The upcoming shows ride along so the overview can say how many are on the calendar.
+      return textResult(archiveInfo([...data.concerts, ...data.upcoming], buildAliasIndex(aliasData), today));
     }),
   );
 

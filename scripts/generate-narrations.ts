@@ -38,6 +38,8 @@ import {
   type NarrationConcert,
   type NarrationVenueMeta,
 } from "./narrations/inputs.ts";
+import { ownerAttended, type AttendedBy } from "./utils/attendance.ts";
+import { todayIn } from "./liner-notes/leads.ts";
 
 // Load .env so `npm run generate:narrations` picks up ANTHROPIC_API_KEY locally
 // (matches the other scripts). In CI the key comes from the workflow's env block.
@@ -97,10 +99,17 @@ function hashInput(input: EntityInput): string {
 
 // ---------- entity builders ----------
 
-const today = new Date().toISOString().slice(0, 10);
+// The date in California, as the MCP Worker reckons it: the Worker uses a narration only
+// when its hash matches the inputs it builds itself (workers/mcp-server/src/data.ts).
+const today = todayIn();
 
+/**
+ * Only the shows the owner went to (#762). A narration speaks in his first person, so a
+ * show his wife went to alone, or one whose attendance is not recorded, is not his to tell.
+ */
 function readConcerts(): NarrationConcert[] {
-  return readJson<{ concerts: NarrationConcert[] }>(join(DATA_DIR, "concerts.json")).concerts;
+  return readJson<{ concerts: Array<NarrationConcert & { attendedBy?: AttendedBy }> }>(join(DATA_DIR, "concerts.json"))
+    .concerts.filter((c) => ownerAttended(c.attendedBy));
 }
 
 function buildVenues(): Entity[] {

@@ -243,20 +243,20 @@ describe("get_archive_info", () => {
     }) as unknown as Concert;
 
   it("counts opening slots toward the artists seen most", () => {
-    const text = archiveInfo([night("Twice"), night("Twice"), night("Other", ["Openers"]), night("Elsewhere", ["Openers"]), night("Third", ["Openers"])], null);
+    const text = archiveInfo([night("Twice"), night("Twice"), night("Other", ["Openers"]), night("Elsewhere", ["Openers"]), night("Third", ["Openers"])]);
     expect(text).toContain("seen most: Openers (3), Twice (2)");
   });
 
   it("merges an act's billings", () => {
     const aliases = buildAliasIndex({ sameAct: [{ canonical: "act", name: "The Act", billings: ["act", "the-act-band"] }] });
-    const text = archiveInfo([night("Act"), night("The Act Band"), night("Solo")], null, aliases);
+    const text = archiveInfo([night("Act"), night("The Act Band"), night("Solo")], aliases);
     expect(text).toContain("seen most: The Act (2), Solo (1)");
   });
 
   it("doesn't claim to have been to shows that haven't happened", () => {
     const past = night("Past");
     const future = { ...night("Future"), date: "2030-01-01", year: 2030 };
-    const text = archiveInfo([past, future], null, undefined, "2026-11-02");
+    const text = archiveInfo([past, future], undefined, "2026-11-02");
     expect(text).toContain("I've been to 1 concerts");
     expect(text).toContain("from 2020 to 2020");
     expect(text).toContain("1 more show is on the calendar.");
@@ -264,7 +264,7 @@ describe("get_archive_info", () => {
   });
 
   it("counts an act once on a night it appears on twice", () => {
-    expect(archiveInfo([night("Twice", ["Twice"])], null)).toContain("seen most: Twice (1)");
+    expect(archiveInfo([night("Twice", ["Twice"])])).toContain("seen most: Twice (1)");
   });
 
   // Ask's ranking card reads this, so its numbers must match the prose above.
@@ -276,7 +276,7 @@ describe("get_archive_info", () => {
   });
 
   it("narrates the collection's shape", () => {
-    const text = archiveInfo(archive(), null);
+    const text = archiveInfo(archive());
     assertVoice(text);
     expect(text).toContain("Social Distortion (5)");
     expect(text).toContain("Pacific Amphitheatre (4)");
@@ -1239,7 +1239,7 @@ describe("owner identity", () => {
   });
 
   it("says whose archive it is in the overview, so a client learns it up front", () => {
-    const text = archiveInfo(archive(), null);
+    const text = archiveInfo(archive());
     expect(text).toContain("Mike Morper's concert archive");
   });
 });

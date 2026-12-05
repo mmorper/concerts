@@ -56,8 +56,18 @@ interface Concert {
   
   // Reference
   reference: string;             // URL to concert archives or empty
+
+  // Who went, from the sheet's "who" column (scripts/utils/attendance.ts)
+  attendedBy?: 'me' | 'wife' | 'both';  // absent = not recorded
 }
 ```
+
+**Attendance:** concerts.json is the whole sheet, including shows the owner's wife
+went to alone and rows whose "who" cell could not be read. The site shows every row.
+Anything that speaks as the owner ("I saw") counts only `me`/`both` shows that are over:
+Liner Notes (`scripts/liner-notes/gates.ts`, `leads.ts`), the MCP server and Ask the
+Archive (`workers/mcp-server/src/attendance.ts`, applied in `data.ts`), MCP narrations and
+`most-played-songs.json`. Unknown attendance is not a yes.
 
 **Normalization pattern:** Hyphenated lowercase
 - "Echo and the Bunnymen" → `"echo-and-the-bunnymen"`

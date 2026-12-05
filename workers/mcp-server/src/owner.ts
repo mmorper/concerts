@@ -1,8 +1,11 @@
 /**
  * Who "Mike" is.
  *
- * Every concert in this archive was attended by one person — the archive's owner —
- * and the archive speaks in his first person ("I saw…"). People asking questions
+ * Every concert the tools can see was attended by one person — the archive's owner —
+ * and the archive speaks in his first person ("I saw…"). That is true by construction,
+ * not by assumption: concerts.json also holds shows his wife went to alone and rows
+ * with no attendance recorded, and data.ts filters them out before any tool runs
+ * (attendance.ts, #762). The wording below relies on that filter. People asking questions
  * don't always use that frame: through the MCP connector especially, the natural
  * phrasing is third-person — "How many times has Mike seen the Cure?" Nothing in
  * the tool surface said who Mike was, so a model had two bad options: answer that

@@ -30,7 +30,6 @@ import { eraExhibit, shapeExhibit, songsExhibit } from "./career-cards.js";
 import { buildAliasIndex } from "../../mcp-server/src/aliases.js";
 import {
   getConcerts,
-  getFacts,
   getArtistsMetadata,
   getArtistsTopTracks,
   getVenuesMetadata,
@@ -42,6 +41,7 @@ import {
   getSongAlbums,
   getMediaIndex,
 } from "../../mcp-server/src/data.js";
+import { todayIn } from "../../mcp-server/src/attendance.js";
 import {
   artistMediaNote,
   nightMediaNote,
@@ -286,7 +286,7 @@ function venueRef(venues: Parameters<typeof resolveVenue>[0], name: string): Ent
 export async function getUpcomingShows(env: Env, today: string): Promise<string[]> {
   const data = await getConcerts(asReused(env), bgCtx);
   if (!data) return [];
-  return data.concerts
+  return data.upcoming
     .filter((c) => c.date > today)
     .sort((a, b) => a.date.localeCompare(b.date))
     .map((c) => `${c.headliner} at ${c.venue} (${c.date})`);
@@ -387,12 +387,12 @@ export async function dispatchTool(env: Env, name: string, input: Input): Promis
 
   switch (name) {
     case "get_archive_info": {
-      const data = await getConcerts(e, bgCtx);
+      const today = todayIn();
+      const data = await getConcerts(e, bgCtx, today);
       if (!data) return { text: DATA_UNAVAILABLE };
-      const [facts, aliasData] = await Promise.all([getFacts(e, bgCtx), getArtistAliases(e, bgCtx)]);
-      const aliases = buildAliasIndex(aliasData);
+      const aliases = buildAliasIndex(await getArtistAliases(e, bgCtx));
       return {
-        text: archiveInfo(data.concerts, facts, aliases),
+        text: archiveInfo([...data.concerts, ...data.upcoming], aliases, today),
         exhibit: actsExhibit(data.concerts, aliases, todayISO()),
       };
     }

@@ -34,6 +34,8 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { songAlbumKey } from './utils/song-title.js'
+import { ownerAttended, type AttendedBy } from './utils/attendance.js'
+import { todayIn } from './liner-notes/leads.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -44,6 +46,7 @@ interface Concert {
   headliner: string
   headlinerNormalized: string
   openers?: string[]
+  attendedBy?: AttendedBy
 }
 interface ConcertsData {
   concerts: Concert[]
@@ -206,6 +209,11 @@ export async function generateMostPlayedSongs(): Promise<MostPlayedSongs> {
   )
 
   const byConcert = entriesByConcert(setlists.entries)
+  // Only shows the owner went to that are over (#762). Its one reader is the MCP Worker,
+  // which says "the songs I've heard most"; a set his wife saw without him is not a song he
+  // heard. Same rule as the Worker's attendance.ts, so the coverage line counts the same shows.
+  const today = todayIn()
+  const concerts = concertsData.concerts.filter((c) => c.date < today && ownerAttended(c.attendedBy))
 
   const agg = new Map<
     string,
@@ -213,7 +221,7 @@ export async function generateMostPlayedSongs(): Promise<MostPlayedSongs> {
   >()
   let concertsWithSetlist = 0
 
-  for (const c of concertsData.concerts) {
+  for (const c of concerts) {
     const sets = setsOf(byConcert.get(c.id) ?? [])
     if (!sets.length) continue
     concertsWithSetlist++
@@ -252,7 +260,7 @@ export async function generateMostPlayedSongs(): Promise<MostPlayedSongs> {
     generatedAt: new Date().toISOString(),
     coverage: {
       concertsWithSetlist,
-      totalConcerts: concertsData.concerts.length,
+      totalConcerts: concerts.length,
       distinctSongs: agg.size,
     },
     songs,
