@@ -123,6 +123,11 @@ describe('pickImage', () => {
     expect(post.image.source).toBe('venue')
   })
 
+  it('prefers the headliner over a marked frame of another act on the bill', () => {
+    const image = pickImage(shows, { media: [photo({ url: '/support-hero.jpg', artistNormalized: 'support-act', hero: true, order: 1 }), photo({ url: '/headliner.jpg', order: 9 })], venuesMetadata: {} }, 'h')
+    expect(image.url).toBe('/headliner.jpg')
+  })
+
   it('never uses a photograph that is not his', () => {
     const image = pickImage(shows, { media: [photo({ source: 'press' })], venuesMetadata: sources().venuesMetadata }, 'h')
     expect(image.source).toBe('venue')

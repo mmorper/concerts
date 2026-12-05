@@ -65,7 +65,8 @@ function slugFor(headline: string, taken: Set<string>): string {
 
 /**
  * His own photograph of one of the nights the note is about, newest night
- * first; within a night, the frame he marked, then the ranked order. Failing
+ * first; within a night, the headliner before the rest of the bill, then the
+ * frame he marked, then the ranked order. Failing
  * that, a photograph of the venue of the newest night.
  */
 export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources, "media" | "venuesMetadata">, headline: string): PostImage {
@@ -75,6 +76,8 @@ export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources,
       .filter(a => a.kind === "image" && a.url && a.date === show.date && a.source === "personal")
       .sort(
         (a, b) =>
+          // The headliner's frames before anyone else's on the bill.
+          Number(b.artistNormalized === show.headlinerNormalized) - Number(a.artistNormalized === show.headlinerNormalized) ||
           Number(Boolean(b.signature)) - Number(Boolean(a.signature)) ||
           Number(Boolean(b.hero)) - Number(Boolean(a.hero)) ||
           Number(Boolean(a.derivedFrom)) - Number(Boolean(b.derivedFrom)) ||
