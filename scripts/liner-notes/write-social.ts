@@ -208,7 +208,8 @@ const CRITICAL = /\b(?:tired|sloppy|boring|bored|dull|flat|off[- ]key|out of tun
 /** Detail the brief does not supply, and criticism or "still", which no brief supplies. */
 export function unsuppliedDetail(text: string, sources: string): string[] {
   const out: string[] = [];
-  const inSources = (word: string) => sources.toLowerCase().includes(word.toLowerCase());
+  // As whole words: "hot" is not supplied by "photos", nor "cold" by an act called Coldplay.
+  const inSources = (word: string) => new RegExp(`(?<![\\p{L}\\p{N}])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "iu").test(sources);
   for (const [re, what] of SUPPLIED_ONLY) {
     const hit = text.match(re);
     if (hit && !inSources(hit[0])) out.push(`"${hit[0]}" is ${what}, and the brief does not give it. Say only what the brief says.`);

@@ -235,6 +235,8 @@ describe('the gates on social copy', () => {
     expect(cap('I loved every minute.')).toContain('a feeling')
     expect(cap('It was in the pouring rain.')).toContain('the weather')
     expect(cap('The crowd was huge and it was hot.')).toContain('the crowd')
+    // "hot" is in every brief inside "photos"; that does not supply it.
+    expect(cap('It was hot.')).toContain('"hot" is the weather')
     expect(cap('They sounded tired and sloppy.')).toContain('criticism')
     expect(cap('I still have the ticket.')).toContain('may not be true next year')
     // His own memory supplies the word, and then it may be used.
