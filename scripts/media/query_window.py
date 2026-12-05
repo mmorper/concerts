@@ -130,7 +130,7 @@ def _record(p: PhotoInfo, local: datetime) -> dict[str, Any]:
         "place": place_name,
         "latitude": p.latitude,
         "longitude": p.longitude,
-        # Whose camera. 73% coverage; {Mike Morper: 454, Dori Morper: 116} across the
+        # Whose camera. 73% coverage; the owner 454, his wife 116 across the
         # concert windows, and the archive speaks in the first person, so it matters.
         "contributors": list(getattr(p, "share_participants", []) or []),
         "favorite": bool(p.favorite),
