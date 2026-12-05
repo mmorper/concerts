@@ -1,0 +1,32 @@
+{
+  "id": "two-big-bills-at-huntington-state-beach-in-2018",
+  "headline": "Two big bills at Huntington State Beach in 2018",
+  "body": "I went to Huntington State Beach for two big bills in 2018. In May it was a one-day 80s and new wave show, nine acts with The Human League on top. In October it was a two-day punk show, fifteen acts with Social Distortion headlining. My wife came to the punk show. In May I had gone with other people.\n\nThree of the eight acts under The Human League were ones I've seen on other nights: The Alarm, Dramarama and When In Rome. The Alarm I had seen at UCLA in 1986, thirty-two years earlier. I never stopped listening to those bands, and that was all it took to get me there.\n\nA local cover band called The Reflexx played that day too, and I thought they were incredible. Two of them turned out to be from my high school. They have often backed 80s acts playing in town, and their lead guitarist has toured with A Flock of Seagulls.\n\nIn October I went for Social Distortion, Rancid and The Interrupters, and I thought it was awesome. It was my first time seeing The Interrupters, and my wife and I saw them again the next April at The Observatory in Santa Ana. Bad Religion, The Offspring and Pennywise played as well. My wife and I had seen those three on one bill at Pier 6 Pavilion in Baltimore in 2014, with The Vandals. At the beach The Vandals came out during Pennywise's set for Urban Struggle, their own song. I don't remember it.",
+  "shows": [
+    "2018-05-12",
+    "2018-10-28"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 4
+    },
+    "mustFix": [
+      {
+        "quote": "I never stopped listening to those bands, and that was all it took to get me there.",
+        "problem": "The brief says \"we have kept listening\" and that there was no special reason he went. \"Never stopped\" stretches that. \"That was all it took to get me there\" is a turn of phrase, not something he said. Use plain words, e.g. \"There was no special reason I went back, other than that we've kept listening to those bands.\""
+      }
+    ],
+    "summary": "I checked every count, date and pairing against the full list and found no errors. The Pennywise and Vandals detail, ending on \"I don't remember it,\" is good, and the note reads like you. One line should be brought back to what you actually said about why you went."
+  },
+  "proof": null,
+  "unresolved": []
+}
