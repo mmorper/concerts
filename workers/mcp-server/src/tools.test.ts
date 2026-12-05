@@ -59,6 +59,7 @@ function mk(
     dayOfWeek: "",
     decade: `${Math.floor(y / 10) * 10}s`,
     location: { lat: 0, lng: 0 },
+    attendedBy: "me",
     ...opts,
   };
 }
@@ -240,6 +241,7 @@ describe("get_archive_info", () => {
       venueNormalized: "a-room",
       city: "A City",
       genre: "Rock",
+      attendedBy: "me",
     }) as unknown as Concert;
 
   it("counts opening slots toward the artists seen most", () => {

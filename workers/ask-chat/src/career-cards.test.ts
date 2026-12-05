@@ -14,6 +14,7 @@ const concert = (id: string, date: string, headliner: string, slug: string, open
     venueNormalized: "the-belasco",
     city: "Los Angeles",
     openers,
+    attendedBy: "me",
   }) as unknown as Concert;
 
 const ref = (title: string, releaseDate: string) => ({ mbid: title.toLowerCase(), title, releaseDate, coverAvailable: true });
@@ -204,6 +205,16 @@ describe("songsExhibit (#593) — the most-heard songs with their records", () =
     expect(byTitle.get("Just Can't Get Enough")).toBe("thompson-twins"); // 2011 beats 1988
     expect(byTitle.get("Story of My Life")).toBe("social-distortion"); // one act, no setlist row needed
     expect(byTitle.get("Mystery")).toBeNull(); // not an archive act: nothing to show a picture of
+  });
+
+  it("does not name a night that was his wife's as the last time I heard it (#762)", () => {
+    const hers = { ...concert("hers", "2020-01-01", "Thompson Twins", "thompson-twins"), attendedBy: "wife" } as Concert;
+    const mine = concert("mine", "1988-06-18", "Depeche Mode", "depeche-mode");
+    const entry = (c: Concert, artistName: string) =>
+      ({ concertId: c.id, artistName, date: c.date, venue: "x", setlist: { sets: { set: [{ song: [{ name: "Just Can't Get Enough" }] }] } } });
+    const setlists = { version: "1", generatedAt: "", entries: [entry(hers, "Thompson Twins"), entry(mine, "Depeche Mode")] } as unknown as SetlistsCache;
+    const s = songsExhibit(most, undefined, { ...data, concerts: [...data.concerts, hers, mine], setlists })!;
+    expect(s.songs.find((x) => x.title === "Just Can't Get Enough")?.lastAct?.slug).toBe("depeche-mode");
   });
 
   it("falls back to album artwork of the act I last heard play it — never a photo", () => {

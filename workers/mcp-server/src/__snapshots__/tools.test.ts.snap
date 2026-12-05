@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`get_archive_info > narrates the collection's shape 1`] = `
-"I'm Mike Morper's concert archive — every show in me is one Mike went to, which is why I tell them in the first person.
+"I'm Mike Morper's concert archive, and I speak as him: "I" is Mike, and what I count as mine are the shows he was at.
 
 I've been to 11 concerts across 40 years, from 1984 to 2024 — 8 venues in 6 cities.
 

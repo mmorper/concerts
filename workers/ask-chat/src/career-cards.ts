@@ -16,7 +16,7 @@ import type {
   SongAlbums,
 } from "../../mcp-server/src/types.js";
 import type { ArtistAliasData } from "../../mcp-server/src/aliases.js";
-import { careerShapeData } from "../../mcp-server/src/tools.js";
+import { careerShapeData, mineIds } from "../../mcp-server/src/tools.js";
 import { lookupSongAlbum } from "../../../scripts/utils/song-album-lookup.js";
 import {
   artistDeepLink,
@@ -79,7 +79,8 @@ export function eraExhibit(concert: Concert, era: ConcertEra, artistEra: ArtistE
 
 /** get_career_shape as a card: the five buckets and the "before the record" nights the prose quotes. */
 export function shapeExhibit(concerts: Concert[], eras: AlbumEras, limit = 8): ShapeExhibit | undefined {
-  const shape = careerShapeData(eras);
+  // The same nights the prose counts: the owner's.
+  const shape = careerShapeData(eras, mineIds(concerts));
   if (!shape) return undefined;
   const byId = new Map(concerts.map((c) => [c.id, c]));
   const ahead = shape.quotable
@@ -130,13 +131,17 @@ export function songsExhibit(most: MostPlayedSongs | null, limit: number | undef
   const credited = new Map<string, string>();
   // "song|performer" → the latest night I heard that act play it.
   const lastHeard = new Map<string, { date: string; concertId: string }>();
+  const mine = mineIds(data.concerts);
+  // A setlist that joins to no concert is a data gap, not an attendance fact.
+  const notMine = (id: string) => byId.has(id) && !mine.has(id);
   for (const e of data.setlists?.entries ?? []) {
     for (const set of e.setlist?.sets?.set ?? []) {
       for (const song of set.song ?? []) {
         if (!song.name) continue;
         const key = `${song.name.toLowerCase()}|${slugOf(e.artistName)}`;
         if (song.cover?.name) credited.set(key, song.cover.name);
-        if ((lastHeard.get(key)?.date ?? "") < e.date) lastHeard.set(key, { date: e.date, concertId: e.concertId });
+        // A night that was not the owner's is not one he heard it on.
+        if (!notMine(e.concertId) && (lastHeard.get(key)?.date ?? "") < e.date) lastHeard.set(key, { date: e.date, concertId: e.concertId });
       }
     }
   }

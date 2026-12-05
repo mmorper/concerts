@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect } from "vitest";
-import { buildSongIndex } from "../../scripts/aggregate-most-played-songs.ts";
+import { buildSongIndex, ownerPastShows } from "../../scripts/aggregate-most-played-songs.ts";
 
 const concert = (id: string, date: string, headliner = "Social Distortion") => ({
   id,
@@ -75,5 +75,19 @@ describe("buildSongIndex", () => {
     expect(index.albums).toEqual([{ mbid: "m1", title: "Ring of Fire: The Best of", releaseDate: "1963", coverAvailable: true }]);
     const album = Object.fromEntries(index.songs.map((s) => [s.name, s.album]));
     expect(album).toEqual({ "Ring of Fire": 0, "Ball and Chain": 0, "Story of My Life": undefined });
+  });
+});
+
+describe("ownerPastShows", () => {
+  it("keeps past shows the owner was at, and drops his wife's, unrecorded and future ones (#762)", () => {
+    const shows = [
+      { date: "1990-06-04", attendedBy: "me" as const },
+      { date: "2010-06-04", attendedBy: "both" as const },
+      { date: "1987-06-30", attendedBy: "wife" as const },
+      { date: "2015-06-04" },
+      { date: "2027-04-23", attendedBy: "me" as const },
+      { date: "2026-12-05", attendedBy: "me" as const },
+    ];
+    expect(ownerPastShows(shows, "2026-12-05").map((c) => c.date)).toEqual(["1990-06-04", "2010-06-04"]);
   });
 });
