@@ -1,0 +1,255 @@
+/**
+ * Publish: one approved note draft becomes a Liner Note on the site.
+ *
+ *   data/note-drafts/<id>.json  →  public/data/liner-notes.json
+ *
+ * A draft is published only when the owner has approved it: the draft carries
+ * `approvedOn`, set by hand on his word. The judge passing a draft is not
+ * approval. Everything else is worked out from the shows the note stands on:
+ * the picture (his own photograph of one of those nights where there is one,
+ * otherwise the venue), the links, the share card and the feed.
+ *
+ * Publishing puts the note on the site. It writes no social copy and posts
+ * nothing: the post carries a hold (`doNotSyndicate`) that keeps it out of the
+ * social queue.
+ *
+ * Run:  npm run publish:note -- --id <proposal id>
+ *       npm run publish:note -- --id <proposal id> --dry-run   (prints the post; writes nothing)
+ */
+import { existsSync, readFileSync, writeFileSync } from "fs";
+import { join } from "path";
+import type { DeepLink, LinerNotesData, LinerNotesPost, PostImage } from "../../src/types/liner-notes.ts";
+import { artistDeepLink, setlistDeepLink, venueDeepLink } from "../../src/utils/deepLinks.ts";
+import { notAttended } from "./gates";
+import { PLACEHOLDER_IMAGE_URL, getVenueImageUrl, showByline, type ImageSources, type MediaIndexAsset } from "./image-refs.ts";
+import { todayIn, type LeadConcert } from "./leads";
+import { PROPOSALS_PATH, type ProposalFile } from "./propose";
+import { DRAFTS_DIR, type NoteDraft } from "./write";
+
+export const STORY_DETECTOR = "story";
+export const MAX_DEEP_LINKS = 6;
+
+export interface PublishConcert extends LeadConcert {
+  headlinerNormalized: string;
+}
+
+export interface PublishSources {
+  concerts: PublishConcert[];
+  media: Array<MediaIndexAsset & { source?: string }>;
+  venuesMetadata: ImageSources["venuesMetadata"];
+  /** Dates with songs on record; a setlist link is only made for these. */
+  datesWithSetlists: Set<string>;
+  existingPosts: LinerNotesPost[];
+  /** YYYY-MM-DD in California. */
+  today: string;
+  /** ISO timestamp stamped on the post. */
+  now: string;
+}
+
+function slugFor(headline: string, taken: Set<string>): string {
+  const base = headline.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+  if (!taken.has(base)) return base;
+  for (let i = 2; ; i++) if (!taken.has(`${base}-${i}`)) return `${base}-${i}`;
+}
+
+/**
+ * His own photograph of one of the nights the note is about, newest night
+ * first; within a night, the frame he marked, then the ranked order. Failing
+ * that, a photograph of the venue of the newest night.
+ */
+export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources, "media" | "venuesMetadata">, headline: string): PostImage {
+  const newestFirst = [...shows].sort((a, b) => b.date.localeCompare(a.date));
+  for (const show of newestFirst) {
+    const frames = sources.media
+      .filter(a => a.kind === "image" && a.url && a.date === show.date && a.source === "personal")
+      .sort(
+        (a, b) =>
+          Number(Boolean(b.signature)) - Number(Boolean(a.signature)) ||
+          Number(Boolean(b.hero)) - Number(Boolean(a.hero)) ||
+          Number(Boolean(a.derivedFrom)) - Number(Boolean(b.derivedFrom)) ||
+          a.order - b.order,
+      );
+    const frame = frames[0];
+    if (frame) {
+      return {
+        url: frame.url!,
+        alt: `${frame.artist ?? show.headliner} at ${show.venue}`,
+        source: "show",
+        ref: frame.artistNormalized ?? show.headlinerNormalized,
+        credit: showByline(frame.date),
+        shotOn: frame.date,
+        ...(frame.crop ? { crop: frame.crop } : {}),
+      };
+    }
+  }
+  for (const show of newestFirst) {
+    const url = getVenueImageUrl(show.venueNormalized, { venuesMetadata: sources.venuesMetadata } as ImageSources);
+    if (url) return { url, alt: show.venue, source: "venue", ref: show.venueNormalized };
+  }
+  return { url: PLACEHOLDER_IMAGE_URL, alt: headline, source: "placeholder" };
+}
+
+/**
+ * Links for what the note names: each act and venue whose name is in the text,
+ * in the order the text has them, then the setlist of the newest night that
+ * has one. At least one link is always made.
+ */
+export function buildLinks(text: string, shows: PublishConcert[], datesWithSetlists: Set<string>): DeepLink[] {
+  const named: Array<{ at: number; link: DeepLink }> = [];
+  const seen = new Set<string>();
+  const add = (label: string, url: string, type: DeepLink["type"]) => {
+    const at = text.indexOf(label);
+    if (at < 0 || seen.has(url)) return;
+    seen.add(url);
+    named.push({ at, link: { label, url, type } });
+  };
+  for (const s of shows) {
+    add(s.headliner, artistDeepLink(s.headlinerNormalized), "artist");
+    add(s.venue, venueDeepLink(s.venueNormalized), "venue");
+  }
+  const links = named.sort((a, b) => a.at - b.at).map(n => n.link).slice(0, MAX_DEEP_LINKS - 1);
+  const withSetlist = [...shows].sort((a, b) => b.date.localeCompare(a.date)).find(s => datesWithSetlists.has(s.date));
+  if (withSetlist) {
+    links.push({ label: `${withSetlist.headliner} setlist`, url: setlistDeepLink(withSetlist.headlinerNormalized, withSetlist.date), type: "setlist" });
+  }
+  if (links.length === 0) {
+    const s = shows[shows.length - 1];
+    links.push({ label: s.headliner, url: artistDeepLink(s.headlinerNormalized), type: "artist" });
+  }
+  return links;
+}
+
+export type ApprovedDraft = NoteDraft & { approvedOn?: string };
+
+/**
+ * Why a story does not go out to social channels. Its social copy would have
+ * to be written from the note, and nothing writes that yet; until something
+ * does, the hold keeps the older backfill from writing it another way.
+ */
+export const STORY_HOLD = "a story the owner approved for the site; its social copy has not been written";
+
+/** Throws with the reason when the draft may not be published. */
+export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerNotesPost {
+  if (!draft.approvedOn) throw new Error(`"${draft.id}" has no approvedOn: the owner has not approved this draft`);
+  if (!draft.headline.trim() || !draft.body.trim()) throw new Error(`"${draft.id}" has no headline or no body`);
+
+  const shows = draft.shows.map(date => {
+    const c = sources.concerts.find(x => x.date === date);
+    if (!c) throw new Error(`"${draft.id}" stands on ${date}, which is not in the archive`);
+    if (date >= sources.today) throw new Error(`"${draft.id}" stands on ${date}, which has not happened yet`);
+    return c;
+  });
+  if (shows.length === 0) throw new Error(`"${draft.id}" stands on no show`);
+  const absent = notAttended(shows);
+  if (absent.length) throw new Error(`"${draft.id}": ${absent.map(a => a.detail).join("; ")}`);
+
+  const id = `${STORY_DETECTOR}-${draft.id}`;
+  const previous = sources.existingPosts.find(p => p.id === id);
+  const taken = new Set(sources.existingPosts.filter(p => p.id !== id).map(p => p.slug));
+  const text = `${draft.headline}\n${draft.body}`;
+  const uniq = <T,>(xs: T[]) => [...new Set(xs)];
+
+  return {
+    id,
+    // A republished note keeps its address and its place in the feed.
+    slug: previous?.slug ?? slugFor(draft.headline, taken),
+    category: "personal",
+    temporality: "evergreen",
+    headline: draft.headline,
+    prose: draft.body,
+    image: pickImage(shows, sources, draft.headline),
+    doNotSyndicate: previous ? previous.doNotSyndicate : STORY_HOLD,
+    artists: uniq(shows.map(s => s.headlinerNormalized)),
+    venues: uniq(shows.map(s => s.venueNormalized)),
+    years: uniq(shows.map(s => Number(s.date.slice(0, 4)))).sort((a, b) => a - b),
+    tags: ["#story"],
+    deepLinks: buildLinks(text, shows, sources.datesWithSetlists),
+    relatedSlugs: previous?.relatedSlugs ?? [],
+    // Detector scores rank automatic findings against each other. A story the
+    // owner approved was not ranked; it takes the feed's average so it moves
+    // nothing.
+    score: previous?.score ?? averageScore(sources.existingPosts),
+    detector: STORY_DETECTOR,
+    publishedAt: previous?.publishedAt ?? sources.now,
+    ...(previous ? { factsAsOf: sources.now } : {}),
+  };
+}
+
+function averageScore(posts: LinerNotesPost[]): number {
+  if (posts.length === 0) return 0;
+  return Math.round((posts.reduce((sum, p) => sum + p.score, 0) / posts.length) * 10) / 10;
+}
+
+/** The feed with the post in it: replaced in place if it was there, else first. */
+export function withPost(data: LinerNotesData, post: LinerNotesPost): LinerNotesData {
+  const at = data.posts.findIndex(p => p.id === post.id);
+  const posts = at >= 0 ? data.posts.map(p => (p.id === post.id ? post : p)) : [post, ...data.posts];
+  return {
+    ...data,
+    posts,
+    metadata: { ...data.metadata, totalPosts: posts.length, averageScore: averageScore(posts) },
+  };
+}
+
+// ── CLI ──────────────────────────────────────────────────────────────────────
+
+function readJson<T>(path: string): T {
+  return JSON.parse(readFileSync(path, "utf8")) as T;
+}
+
+async function main() {
+  const root = process.cwd();
+  const data = (name: string) => join(root, "public/data", name);
+  const at = process.argv.indexOf("--id");
+  const id = at > -1 ? process.argv[at + 1] : undefined;
+  if (!id) throw new Error("Give the draft to publish: npm run publish:note -- --id <proposal id>");
+  const draftPath = join(root, DRAFTS_DIR, `${id}.json`);
+  if (!existsSync(draftPath)) throw new Error(`No draft at ${DRAFTS_DIR}/${id}.json`);
+  const draft = readJson<ApprovedDraft>(draftPath);
+
+  const feedPath = data("liner-notes.json");
+  const feed = readJson<LinerNotesData>(feedPath);
+  const setlists = readJson<{ entries: Array<{ date: string; setlist?: { sets?: { set?: Array<{ song?: unknown[] }> } } | null }> }>(data("setlists-cache.json")).entries;
+  const post = buildPost(draft, {
+    concerts: readJson<{ concerts: PublishConcert[] }>(data("concerts.json")).concerts,
+    media: readJson<{ assets: PublishSources["media"] }>(data("media-index.json")).assets,
+    venuesMetadata: readJson<ImageSources["venuesMetadata"]>(data("venues-metadata.json")),
+    datesWithSetlists: new Set(setlists.filter(s => (s.setlist?.sets?.set ?? []).some(set => (set.song ?? []).length > 0)).map(s => s.date)),
+    existingPosts: feed.posts,
+    today: todayIn(),
+    now: new Date().toISOString(),
+  });
+
+  if (process.argv.includes("--dry-run")) {
+    console.log(JSON.stringify(post, null, 2));
+    return;
+  }
+
+  const next = withPost(feed, post);
+  writeFileSync(feedPath, JSON.stringify(next, null, 2));
+  writeFileSync(draftPath, JSON.stringify({ ...draft, status: "published" }, null, 2) + "\n");
+
+  const proposalsPath = join(root, PROPOSALS_PATH);
+  if (existsSync(proposalsPath)) {
+    const file = readJson<ProposalFile>(proposalsPath);
+    const proposals = file.proposals.map(p => (p.id === id ? { ...p, status: "written" as const } : p));
+    writeFileSync(proposalsPath, JSON.stringify({ proposals }, null, 2) + "\n");
+  }
+
+  // The share card and the feed are made from the post, so they follow it.
+  const { generateOgImages } = await import("./og-image.ts");
+  const { generateRss } = await import("./rss.ts");
+  const cards = await generateOgImages([post], { force: [post.slug] });
+  generateRss(next.posts);
+
+  console.log(`Published "${post.headline}" at /liner-notes/${post.slug}`);
+  console.log(`Picture: ${post.image.source}${post.image.credit ? `, ${post.image.credit}` : ""}`);
+  if (cards.fellBack.length) console.log("The share card has no picture behind it: the image could not be fetched.");
+}
+
+if (process.argv[1]?.endsWith("publish.ts")) {
+  main().catch(err => {
+    console.error(err instanceof Error ? err.message : err);
+    process.exit(1);
+  });
+}

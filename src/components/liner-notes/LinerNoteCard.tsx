@@ -170,7 +170,8 @@ export function LinerNoteCard({ post, index }: LinerNoteCardProps) {
           {/* Prose with inline deeplinks */}
           <p
             className="font-sans mb-4"
-            style={{ fontSize: 16, color: '#374151', lineHeight: 1.65 }}
+            // pre-line: a story can run to more than one paragraph.
+            style={{ fontSize: 16, color: '#374151', lineHeight: 1.65, whiteSpace: 'pre-line' }}
           >
             {proseSegments}
           </p>

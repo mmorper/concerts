@@ -346,7 +346,26 @@ npm run write:note -- --id <id> --brief    # print the brief only; no model call
 4. **The judge** (`claude-opus-5-5`, a different model from the writer) scores the draft 1 to 5 on four things: worth telling, reads as someone who was there, plain sentences, faithful to the brief. It lists anything that must change. A draft passes with no must-fix item and every score at 4 or more.
 5. A draft that fails goes back to the writer with the reasons, at most twice. The last draft is saved to `data/note-drafts/<id>.json` with `passed`, the scores, the judge's summary and anything unresolved. The unnamed run skips any proposal that already has a draft file, passed or not; run a failed one again with `--id`.
 
-Publishing a draft into `public/data/liner-notes.json` is a separate step that does not exist yet. The older weekly writer (`generate.ts`) is unchanged and its schedule is off.
+The older weekly writer (`generate.ts`) is unchanged and its schedule is off.
+
+## Publishing a note
+
+One draft the owner has approved becomes a Liner Note on the site. Nothing is posted to a social channel.
+
+```bash
+npm run publish:note -- --id <proposal id> --dry-run   # print the post; write nothing
+npm run publish:note -- --id <proposal id>
+```
+
+1. **Approval is the owner's.** `publish.ts` refuses a draft with no `approvedOn` date. That field is added to `data/note-drafts/<id>.json` by hand, on his word, with the date he gave it. A draft the judge passed is not approved, and a draft the judge failed can be approved if he chooses it.
+2. It checks again that every show the note stands on is in the archive, has happened, and was one he attended.
+3. **The post** goes first in `public/data/liner-notes.json` with id `story-<proposal id>` and detector `story`. The headline and body are the draft's, unchanged; paragraph breaks are kept and the site renders them.
+4. **The picture** is his own photograph from the newest of those nights that has one (the frame he marked, then the ranked order), with his byline. With no photograph of his it is the venue, then the placeholder. A press shot or album cover is never used.
+5. **Links** are made for each act and venue the text names, in the order it names them, plus the setlist of the newest night that has songs on record.
+6. The share card is drawn, the RSS feed is rewritten, the draft is marked `published` and its proposal `written`.
+7. **It stays off social channels.** The post has no social copy and carries a `doNotSyndicate` hold, so the syndication stage refuses it and the social backfill cannot make it eligible. Sending a story out is a later decision and needs its copy written from the note.
+
+Publishing the same id again replaces the post where it stands and keeps its address, its date and whatever was decided about the hold.
 
 ## The interview
 

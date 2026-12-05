@@ -194,6 +194,8 @@ export function LinerNotePermalink() {
               // invalid CSS, so the whole declaration was dropped and phones
               // rendered the prose at line-height: normal.
               lineHeight: 1.7,
+              // A story can run to more than one paragraph.
+              whiteSpace: 'pre-line',
             }}
           >
             {splitEmphasis(post.prose).map((run, i) =>
