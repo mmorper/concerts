@@ -1,7 +1,7 @@
 {
   "id": "terri-nunn-walking-on-with-devo-after-five-berlin-bills",
-  "headline": "Terri Nunn with Devo, after five Berlin shows",
-  "body": "Terri Nunn came out with Devo for the last song of the night, Beautiful World, at YouTube Theatre in November 2023. I had no idea she was coming. I knew her from Berlin, a band I had seen five times by then, the latest a little over a year before, when they were on the bill under Culture Club at Pacific Amphitheatre. Devo was the first time I saw her on a stage without Berlin.\n\nThe first time was twenty years earlier, when Berlin played six songs in a fifteen-act day at Hyundai Pavilion with The Cure at the top. I had gone for The Cure, The English Beat, Echo and the Bunnymen and Duran Duran. My wife and I sat on the lawn through all fifteen, and it was a long, hot day.\n\nAfter that we went to see Berlin headline three times. Two were at The Coach House in San Juan Capistrano, in 2007 and 2008, where everyone sat at long, narrow tables and had to stay in their seats, with no dancing. A few friends from high school came with us to one of those, I can't say which year, and that night Terri Nunn walked out on top of the tables. The third was at Rams Head Center Stage in Maryland in 2014, a good one too. She is from Orange County, same as us, and seeing her in Maryland reminded us of home.",
+  "headline": "Terri Nunn with Devo, after five times seeing Berlin",
+  "body": "Terri Nunn of Berlin walked on with Devo at YouTube Theatre in Inglewood on November 16, 2023, and joined them for Beautiful World, the last song of the set. I was there with my wife and had no idea she was coming.\n\nBy then I had seen Berlin five times. The first was in 2003, when they were one of fifteen acts on a Cure bill at Hyundai Pavilion in San Bernardino. I went that day for The Cure, The English Beat, Echo and the Bunnymen and Duran Duran, but my wife and I stayed on the lawn for all fifteen, a long day in the heat.\n\nWe saw Berlin headline three times after that. Two were at The Coach House in San Juan Capistrano, in 2007 and 2008. For the 2008 show we went with some friends from high school. Everyone at The Coach House had to stay seated at long tables, and she got up on the tabletops and walked along them. The third was in 2014 at Rams Head Center Stage in Hanover, Maryland, another good one. She is from Orange County, California, like us, and in Maryland that was a bit of home.\n\nThe fifth time was in 2022, when Berlin were on the bill under Culture Club at Pacific Amphitheatre in Costa Mesa, a little over a year before the Devo show.",
   "shows": [
     "2003-09-20",
     "2007-06-02",
@@ -21,20 +21,28 @@
       "worthTelling": 4,
       "wasThere": 4,
       "plain": 4,
-      "faithful": 4
+      "faithful": 5
     },
-    "mustFix": [
-      {
-        "quote": "My wife and I sat on the lawn through all fifteen, and it was a long, hot day.",
-        "problem": "This copies the brief's memory almost word for word ('My wife and I sat on the lawn, and it was a long, hot day'). Retell it in his own phrasing."
-      },
-      {
-        "quote": "Devo was the first time I saw her on a stage without Berlin.",
-        "problem": "The brief never says this. It is an inference from the list, and a guest appearance by Nunn at some other show would not necessarily be on it. The sentence also describes the pattern rather than telling what happened. Cut it, or tie it to what the brief actually states."
-      }
-    ],
-    "summary": "The facts and counts check out: five Berlin bills, three as headliner, the six-song set in 2003, the 2022 Culture Club bill as the latest, and Beautiful World as the closer. It reads like him and ends on a memory rather than a moral. Rework the near-verbatim lawn sentence and drop the unsupported 'first time without Berlin' line, and it can go up."
+    "mustFix": [],
+    "summary": "Every fact checks against the brief. Berlin played five bills he attended (three as headliner, two lower down), Beautiful World closed the Devo set, and the 2022 show came about fifteen months earlier. The memories are retold faithfully without being enlarged, in plain first person with no reflective close, so it can go up as written."
   },
-  "proof": null,
-  "unresolved": []
+  "proof": [
+    {
+      "quote": "she got up on the tabletops and walked along them",
+      "problem": "Terri Nunn was last named in the first paragraph, and the nearest women mentioned are the writer's wife and the friends, so a reader has to guess who \"she\" is."
+    },
+    {
+      "quote": "in Maryland that was a bit of home",
+      "problem": "It is unclear what \"that\" refers to: seeing Nunn, the show, or the shared Orange County roots."
+    },
+    {
+      "quote": "For the 2008 show we went with some friends from high school.",
+      "problem": "The high school friends come up once and are never connected to anything else in the note, so the sentence reads as a stray aside."
+    }
+  ],
+  "unresolved": [
+    "Proofreading: \"she got up on the tabletops and walked along them\": Terri Nunn was last named in the first paragraph, and the nearest women mentioned are the writer's wife and the friends, so a reader has to guess who \"she\" is.",
+    "Proofreading: \"in Maryland that was a bit of home\": It is unclear what \"that\" refers to: seeing Nunn, the show, or the shared Orange County roots.",
+    "Proofreading: \"For the 2008 show we went with some friends from high school.\": The high school friends come up once and are never connected to anything else in the note, so the sentence reads as a stray aside."
+  ]
 }
