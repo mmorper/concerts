@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T00:00:21.517Z",
+  "updatedAt": "2026-12-05T00:01:08.374Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -456,21 +456,23 @@
     {
       "slug": "howard-jones-39-years-of-shows",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mvuspg6a7i2t",
       "rkey": "3mvuspg6a7i2t",
       "postedAt": "2026-09-19T13:40:59.630Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "retractedAt": "2026-12-05T00:01:07.810Z"
     },
     {
       "slug": "howard-jones-39-years-of-shows",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117297991072244980",
       "postedAt": "2026-09-19T13:41:43.385Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "retractedAt": "2026-12-05T00:01:08.374Z"
     },
     {
       "slug": "irvine-meadows-16-shows-before-it-was-demolished",
