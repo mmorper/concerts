@@ -477,6 +477,8 @@ describe('writing a social draft', () => {
       expect(prompt).toContain('and I was in the room')
     }
     expect(SOCIAL_WRITER_SYSTEM).toContain('With no memory in the brief, that is the whole post')
+    expect(SOCIAL_WRITER_SYSTEM).toContain('the hook is simply the anniversary')
+    expect(SOCIAL_JUDGE_SYSTEM).toContain('the hook is rightly just the anniversary')
   })
 
   it('throws on any other stop reason, from the writer or the judge', async () => {

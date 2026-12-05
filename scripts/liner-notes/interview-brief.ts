@@ -14,7 +14,7 @@
  */
 import { existsSync, readFileSync } from "fs";
 import { join } from "path";
-import { loadOwnerFacts, memoriesOf, type OwnerFactsMap } from "./fact-sheet";
+import { askedAbout, loadOwnerFacts, memoriesOf, type OwnerFactsMap } from "./fact-sheet";
 import { eligibleConcerts, todayIn, type LeadConcert, type LeadInput, type LeadSetlist } from "./leads";
 import { MAX_QUESTIONS, PROPOSALS_PATH, type Proposal, type ProposalFile } from "./propose";
 
@@ -94,7 +94,7 @@ export function buildBrief(input: BriefInput): BriefItem[] {
   const window = input.newWithinDays ?? 120;
   for (const c of attended) {
     const age = Math.round((Date.parse(input.today) - Date.parse(c.date)) / 86_400_000);
-    if (age > window || covered.has(c.date) || memoriesOf(input.ownerFacts, [c.date]).length) continue;
+    if (age > window || covered.has(c.date) || askedAbout(input.ownerFacts, c.date)) continue;
     items.push({
       heading: `Recent show: ${c.headliner}`,
       context: showContext(c, input, attended),
