@@ -200,6 +200,11 @@
       "fact": "I was asked about this night and nothing stands out.",
       "note": "From the owner's interview of 2026-12-05. Recorded so he is not asked again. Marked noMemory: it is not given to any writer.",
       "noMemory": true
+    },
+    {
+      "id": "married-1995",
+      "fact": "My wife and I married in July 1995. At shows we went to together before then she was my girlfriend.",
+      "note": "Told by the owner on 2026-12-05. No names. The briefs word each show from the month in scripts/liner-notes/write.ts (MARRIED_MONTH)."
     }
   ]
 }
