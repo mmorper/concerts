@@ -1,7 +1,7 @@
 {
   "id": "following-brian-setzer-through-four-act-names",
   "headline": "Brian Setzer under three act names",
-  "body": "I have seen Brian Setzer under three act names: The Brian Setzer Orchestra four times between 1995 and 2017, the Brian Setzer ’68 Comeback Special in 2000, and Brian Setzer under his own name at The Wiltern in 2024. All three played songs my archive credits to Stray Cats, and Rock This Town is in a setlist for each of them. For the Orchestra it is the 2017 setlist from the Warner Theatre in Washington. I also saw Stray Cats at the Pacific Amphitheatre in 2008 and 2018, and the song is in both of those setlists.\n\nThe ’68 Comeback Special show was at The Coach House on November 17, 2000, and I went with my wife. Rock This Town is the final song on that setlist, and Lee Rocker joined for it. I went on to see Lee Rocker at The Galaxy Theatre in 2007 and at the Carpenter Performing Arts Center in 2018. Then on October 6, 2019, my wife and I saw him at The Coach House, the same stage where he had joined for that one song almost nineteen years earlier.",
+  "body": "I have seen three acts with Brian Setzer's name on them: The Brian Setzer Orchestra four times between 1995 and 2017, Brian Setzer ’68 Comeback Special at The Coach House in November 2000, and Brian Setzer under his own name at The Wiltern in February 2024. My wife was with me at every one. All three acts played songs my archive credits to Stray Cats, and Rock This Town is in a setlist from each. Stray Cats played it both times I saw them, at Pacific Amphitheatre in 2008 and 2018.\n\nI think the Orchestra is great, and as time went on it turned into his Christmas act. The 2017 set at the Warner Theatre had Jingle Bells and The Nutcracker Suite in it alongside the Stray Cats songs. I lean toward straight rockabilly myself, and I get that from him when he plays without the Orchestra, whatever the act is called.\n\nBetween the Orchestra at Universal Amphitheater in December 2002 and that Warner Theatre show I saw no act with his name on it, a stretch of almost fifteen years. My wife and I had a new baby, our first, when it started, and concerts dropped down the list.\n\nThe Coach House setlist from 2000 has Lee Rocker joining for Rock This Town. I can't recall him coming on stage, though I wouldn't dispute it. I saw Lee Rocker three more times after that, in 2007, 2018 and 2019, and the 2019 show was back at The Coach House.",
   "shows": [
     "1995-03-26",
     "1998-08-08",
@@ -17,10 +17,10 @@
   ],
   "status": "draft",
   "passed": true,
-  "writtenOn": "2026-12-04",
+  "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
   "judge": "claude-opus-5-5",
-  "revisions": 0,
+  "revisions": 1,
   "judgement": {
     "scores": {
       "worthTelling": 4,
@@ -29,7 +29,7 @@
       "faithful": 5
     },
     "mustFix": [],
-    "summary": "Every date, venue, setlist claim and companion checks against the brief. The arithmetic is right: November 2000 to October 2019 is almost nineteen years. The close lands on a fact rather than a reflection, and I would publish it as it stands, though the 'For the Orchestra it is the 2017 setlist' line reads a little like a database note."
+    "summary": "Every fact and figure checks against the brief, including the six shows with his wife and the gap of almost fifteen years, and the three memories are paraphrased without being enlarged. The opening paragraph reads a little like a list, but the note is plain and personal enough to publish as it stands."
   },
   "unresolved": []
 }
