@@ -1,0 +1,35 @@
+{
+  "id": "following-brian-setzer-through-four-act-names",
+  "headline": "Brian Setzer under three act names",
+  "body": "I have seen Brian Setzer under three act names: The Brian Setzer Orchestra four times between 1995 and 2017, the Brian Setzer ’68 Comeback Special in 2000, and Brian Setzer under his own name at The Wiltern in 2024. All three played songs my archive credits to Stray Cats, and Rock This Town is in a setlist for each of them. For the Orchestra it is the 2017 setlist from the Warner Theatre in Washington. I also saw Stray Cats at the Pacific Amphitheatre in 2008 and 2018, and the song is in both of those setlists.\n\nThe ’68 Comeback Special show was at The Coach House on November 17, 2000, and I went with my wife. Rock This Town is the final song on that setlist, and Lee Rocker joined for it. I went on to see Lee Rocker at The Galaxy Theatre in 2007 and at the Carpenter Performing Arts Center in 2018. Then on October 6, 2019, my wife and I saw him at The Coach House, the same stage where he had joined for that one song almost nineteen years earlier.",
+  "shows": [
+    "1995-03-26",
+    "1998-08-08",
+    "2000-11-17",
+    "2002-12-21",
+    "2007-11-16",
+    "2008-07-22",
+    "2017-11-25",
+    "2018-05-19",
+    "2018-08-17",
+    "2019-10-06",
+    "2024-02-27"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2026-12-04",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 0,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every date, venue, setlist claim and companion checks against the brief. The arithmetic is right: November 2000 to October 2019 is almost nineteen years. The close lands on a fact rather than a reflection, and I would publish it as it stands, though the 'For the Orchestra it is the 2017 setlist' line reads a little like a database note."
+  },
+  "unresolved": []
+}
