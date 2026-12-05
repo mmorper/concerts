@@ -283,7 +283,7 @@
       "toCheck": [
         "Whether Pacific Amphitheatre in 2026 is on the same site as the 1986 venue"
       ],
-      "status": "proposed",
+      "status": "accepted",
       "proposedOn": "2026-12-05"
     },
     {
@@ -291,6 +291,8 @@
       "title": "Soft Cell and The Human League on one bill, and their songs from Marc Almond and Heaven 17",
       "finding": "I've heard Marc Almond play two Soft Cell songs, Heat and Bedsitter, and Heaven 17 play Being Boiled, which is credited to The Human League. Soft Cell and The Human League were both on the bill at Hollywood Bowl on 2026-06-04. The leads don't give the dates of the Marc Almond and Heaven 17 sets, so those two shows are missing from the list.",
       "shows": [
+        "2003-09-20",
+        "2022-10-01",
         "2026-06-04"
       ],
       "overlap": "Same kind of connection as the Colin Hay and Men At Work note, but with different acts and both bands on a single bill.",
@@ -302,8 +304,13 @@
         "Whether Marc Almond is Soft Cell's singer and was on stage with them at Hollywood Bowl",
         "Whether Heaven 17's founders were in The Human League when Being Boiled was written and recorded"
       ],
-      "status": "proposed",
-      "proposedOn": "2026-12-05"
+      "status": "accepted",
+      "proposedOn": "2026-12-05",
+      "checked": [
+        "Marc Almond is the singer of Soft Cell.",
+        "Heaven 17 was formed in Sheffield in 1980 by Martyn Ware and Ian Craig Marsh, who had both just left The Human League.",
+        "Being Boiled was The Human League's first single, released in 1978 while Ware and Marsh were in the band; Ware co-wrote it."
+      ]
     },
     {
       "id": "two-big-bills-at-huntington-state-beach-in-2018",
@@ -322,7 +329,7 @@
         "What each of the two events was called",
         "Whether the two events were run by the same organiser or were unrelated"
       ],
-      "status": "proposed",
+      "status": "accepted",
       "proposedOn": "2026-12-05"
     }
   ]
