@@ -8,7 +8,7 @@
     "2026-09-14",
     "2026-09-16"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": true,
   "writtenOn": "2026-12-04",
   "writer": "claude-fable-5-2",
@@ -25,5 +25,6 @@
     "summary": "Publishable as it stands: every fact, including the roughly three-and-a-half-month gap and the forty years, matches the brief, and the memories are your own words with nothing added. The Glasgow part says little about Blancmange beyond the opening, but nothing in it is wrong or invented."
   },
   "unresolved": [],
-  "ownerNote": "The owner read this draft and a shorter redraft (2026-12-05) and chose this one. It was judged before the copied-memory check existed and would not pass that check now; it stands on his choice."
+  "ownerNote": "The owner read this draft and a shorter redraft (2026-12-05) and chose this one. It was judged before the copied-memory check existed and would not pass that check now; it stands on his choice.",
+  "approvedOn": "2026-12-05"
 }

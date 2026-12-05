@@ -16,7 +16,7 @@
     "2019-10-06",
     "2024-02-27"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": false,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -33,5 +33,6 @@
     "summary": "Every fact and figure checks against the brief, including the six shows with his wife and the gap of almost fifteen years, and the three memories are paraphrased without being enlarged. The opening paragraph reads a little like a list, but the note is plain and personal enough to publish as it stands."
   },
   "unresolved": [],
-  "ownerNote": "Edited by hand on 2026-12-05 from the owner's own corrections to the judged draft, then corrected against the archive: a fourth act (the Nashvillians, 2009) and the true longest stretch without seeing him. The judgement recorded here is of the draft before those edits, so passed is false until he approves the text."
+  "ownerNote": "Edited by hand on 2026-12-05 from the owner's own corrections to the judged draft, then corrected against the archive: a fourth act (the Nashvillians, 2009) and the true longest stretch without seeing him. The judgement recorded here is of the draft before those edits. He approved this text for the site on 2026-12-05.",
+  "approvedOn": "2026-12-05"
 }

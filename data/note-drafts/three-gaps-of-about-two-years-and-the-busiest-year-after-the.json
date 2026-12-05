@@ -17,7 +17,7 @@
     "2022-10-28",
     "2022-11-16"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": true,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -33,5 +33,6 @@
     "mustFix": [],
     "summary": "Publishable as it stands: the dates, gaps and 2022 count check out against the brief, and each gap's reason follows his own memories without copying them. Optional polish: the Lee Rocker aside interrupts the second gap and would sit better right after the Coach House sentence, and \"hungry for it\" is a shade stronger than his \"I wanted to see and hear live music again.\""
   },
-  "unresolved": []
+  "unresolved": [],
+  "approvedOn": "2026-12-05"
 }
