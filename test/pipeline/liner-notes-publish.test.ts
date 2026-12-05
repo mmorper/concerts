@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
+  actsNamed,
   buildPost,
   buildLinks,
   pickImage,
@@ -105,6 +106,51 @@ describe('buildPost: the post', () => {
     expect(again.publishedAt).toBe(first.publishedAt)
     expect(again.headline).toBe('A better headline')
     expect(again.doNotSyndicate).toBeUndefined()
+  })
+})
+
+describe('buildPost: the artists a note is filed under', () => {
+  // A second night where the act the note is about played under someone else.
+  const bill: PublishConcert[] = [
+    { date: '2017-10-21', headliner: 'Zebulon Quill', headlinerNormalized: 'zebulon-quill', venue: 'The Playhouse', venueNormalized: 'the-playhouse', cityState: 'Washington, District of Columbia', attendedBy: 'both' },
+    { date: '2023-07-21', headliner: 'Top Of The Bill', headlinerNormalized: 'top-of-the-bill', openers: ['The Hortense Five', 'Third Act'], venue: 'The Amphitheatre', venueNormalized: 'the-amphitheatre', cityState: 'Costa Mesa, California', attendedBy: 'both' },
+  ]
+  const from = (over: Partial<ApprovedDraft>) =>
+    buildPost(draft({ shows: ['2017-10-21', '2023-07-21'], ...over }), sources({ concerts: bill, songsByDate: new Map() }))
+
+  it('files a note about an opener under the opener, not under whoever headlined that night', () => {
+    const post = from({
+      headline: 'Zebulon Quill and The Hortense Five playing each other\'s songs',
+      body: 'I saw Zebulon Quill at The Playhouse. Years later The Hortense Five played The Amphitheatre.',
+    })
+    expect(post.artists).toEqual(['zebulon-quill', 'the-hortense-five'])
+  })
+
+  it('lists every act the text names, headline first, in the order it names them, each once', () => {
+    const post = from({
+      headline: 'The Hortense Five, six years on',
+      body: 'Third Act went on first, then The Hortense Five, on a bill under Top Of The Bill. I had seen Zebulon Quill before that.',
+    })
+    expect(post.artists).toEqual(['the-hortense-five', 'third-act', 'top-of-the-bill', 'zebulon-quill'])
+  })
+
+  it('leaves out a headliner the text never names', () => {
+    const post = from({ headline: 'Two nights', body: 'The second was for The Hortense Five.' })
+    expect(post.artists).toEqual(['the-hortense-five'])
+  })
+
+  it('falls back to the headliners of its nights when the text names no act', () => {
+    const post = from({ headline: 'Two nights, six years apart', body: 'I went back.' })
+    expect(post.artists).toEqual(['zebulon-quill', 'top-of-the-bill'])
+  })
+
+  it('agrees with the picture and the links about who the note names', () => {
+    const text = 'The Hortense Five\nThey opened for Top Of The Bill.'
+    expect(actsNamed(text, bill).map(a => a.slug)).toEqual(['the-hortense-five', 'top-of-the-bill'])
+    expect(buildLinks(text, bill, new Map()).filter(l => l.type === 'artist').map(l => l.url)).toEqual([
+      artistDeepLink('the-hortense-five'),
+      artistDeepLink('top-of-the-bill'),
+    ])
   })
 })
 
