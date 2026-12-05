@@ -1,36 +1,40 @@
 name: On This Day
 
-# The second content stream (#333). Runs DAILY, and most days produce nothing —
-# 142 of 366 calendar days carry a show, and only those scoring above the
-# threshold publish. That is the intended behaviour, not a misconfiguration:
-# the spec is explicit that widening the window to manufacture a daily cadence
-# makes every post weaker and turns the account into a content mill.
+# The second content stream (#333). Since the writing-quality rework this
+# workflow writes a DRAFT and nothing else: the text for today's post is
+# written by the social writer (scripts/liner-notes/write-social.ts), checked
+# by code gates and judged by a second model, then saved under
+# data/social-drafts/ for the owner to read. No card is rendered,
+# public/data/on-this-day.json is not changed and nothing is posted.
 #
-# Measured yield: ~73 posts a year, about 1.4 a week, clustered rather than even.
+# Most days produce nothing: a draft is written only for a show the owner was
+# at, on a day that scores above the threshold. Up to six model calls a draft.
 
 on:
   # SCHEDULE OFF since 2026-12-04, while the writing-quality rework is in
-  # progress. Manual runs still work. To restore, uncomment the block below:
+  # progress. Manual runs still work. Turning a schedule back on is the owner's
+  # decision; until a publish step exists it would only write drafts.
   # schedule:
-  #   # 07:00 UTC daily — an hour before Liner Notes on Mondays, so a day that
-  #   # produces both has the On This Day card written before the weekly note
-  #   # starts competing for the same Anthropic rate limit.
   #   - cron: '0 7 * * *'
   workflow_dispatch:
     inputs:
       date:
-        description: 'Override the day (YYYY-MM-DD)'
+        description: 'Override the day (YYYY-MM-DD). Empty is today in California.'
         type: string
         default: ''
       mode:
-        description: 'Run mode'
+        description: 'draft: write a draft. brief: print what the writer would be given. dry-run: score only. survey: a year of supply.'
         type: choice
-        default: normal
+        default: draft
         options:
-          - normal
-          - dry-run   # score and print, no API call, no files
+          - draft
+          - brief     # print the brief, no model call, no files
+          - dry-run   # score and print, no model call, no files
           - survey    # a year of supply at a glance, no writes
-          - force     # regenerate a day already in the store
+      save:
+        description: 'Commit the draft (data/social-drafts/)'
+        type: boolean
+        default: false
 
 concurrency:
   group: on-this-day
@@ -55,39 +59,39 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate
+      - name: Draft
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODE: ${{ inputs.mode }}
+          DAY: ${{ inputs.date }}
         run: |
           set -euo pipefail
-          MODE="${{ inputs.mode }}"
-          MODE="${MODE:-normal}"
-          ARGS=""
-          case "$MODE" in
-            dry-run) ARGS="--dry-run" ;;
-            survey)  ARGS="--survey" ;;
-            force)   ARGS="--force" ;;
+          ARGS=()
+          case "${MODE:-draft}" in
+            brief)   ARGS+=(--brief) ;;
+            dry-run) ARGS+=(--dry-run) ;;
+            survey)  ARGS+=(--survey) ;;
           esac
-          if [ -n "${{ inputs.date }}" ]; then
-            ARGS="$ARGS --date ${{ inputs.date }}"
-          fi
-          npm run generate:on-this-day -- $ARGS
+          if [ -n "$DAY" ]; then ARGS+=(--date "$DAY"); fi
+          npm run -s generate:on-this-day -- "${ARGS[@]}" | tee run.log
+          {
+            echo '### On This Day:' "${MODE:-draft}"
+            echo
+            echo '```'
+            cat run.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit
-        if: always() && inputs.mode != 'dry-run' && inputs.mode != 'survey'
+        if: inputs.save && inputs.mode == 'draft'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/on-this-day.json public/og/on-this-day 2>/dev/null || true
+          if [ -e data/social-drafts ]; then git add data/social-drafts; fi
           if git diff --staged --quiet; then
-            echo "Nothing published today."
+            echo "No draft was written."
           else
-            git commit -m "content: on this day [automated]"
-            # --autostash: a job step can leave tracked files dirty that this
-            # step does not stage — e.g. data/cache/musicbrainz-tracks.json,
-            # rewritten by the song->album resolver on any run that fetches a new
-            # release-group. Without it the rebase aborts and the commit above is
-            # never pushed — work is lost *after* it succeeded (#315).
+            git commit -m "content: social drafts [automated]"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

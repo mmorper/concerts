@@ -7,25 +7,30 @@ name: Story Proposals
 #   write    drafts a note from one saved idea, or from every accepted idea
 #            with no draft, and has a second model judge it
 #            (scripts/liner-notes/write.ts). Up to seven model calls a note.
+#   social   drafts the social post (caption, card line) for one drafted note,
+#            or for every passed note with no social draft, and has a second
+#            model judge it (scripts/liner-notes/write-social.ts). Up to six
+#            model calls a post.
 #   leads    prints what "propose" would be given. No model call.
 #
 # Nothing here publishes or posts. Output is printed in the log and the run
-# summary, and is committed (data/story-proposals.json, data/note-drafts/) only
-# when "save" is ticked.
+# summary, and is committed (data/story-proposals.json, data/note-drafts/,
+# data/social-drafts/) only when "save" is ticked.
 
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'propose: ask for ideas. write: draft a note. leads: print the leads, no model call.'
+        description: 'propose: ask for ideas. write: draft a note. social: draft a note''s social post. leads: print the leads, no model call.'
         type: choice
         default: propose
         options:
           - propose
           - write
+          - social
           - leads
       proposal:
-        description: 'write only: the id of the idea to draft. Empty drafts every accepted idea with no draft.'
+        description: 'write and social: the id of the idea. Empty takes every accepted idea with no note draft (write), or every passed note with no social draft (social).'
         type: string
         default: ''
       save:
@@ -71,6 +76,12 @@ jobs:
               else
                 npm run -s write:note | tee run.log
               fi ;;
+            social)
+              if [ -n "$PROPOSAL" ]; then
+                npm run -s write:social -- --id "$PROPOSAL" | tee run.log
+              else
+                npm run -s write:social | tee run.log
+              fi ;;
             *)
               npm run -s propose:stories | tee run.log
               # The log line above is titles only; the full ideas are in the file.
@@ -90,7 +101,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # One path at a time: "git add" stages nothing at all if any path it is given is missing.
-          for path in data/story-proposals.json data/note-drafts; do
+          for path in data/story-proposals.json data/note-drafts data/social-drafts; do
             if [ -e "$path" ]; then git add "$path"; fi
           done
           if git diff --staged --quiet; then

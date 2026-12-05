@@ -157,7 +157,7 @@ export type ApprovedDraft = NoteDraft & { approvedOn?: string };
 /**
  * Why a story does not go out to social channels. Its social copy would have
  * to be written from the note, and nothing writes that yet; until something
- * does, the hold stops syndication and the social backfill skips a held post.
+ * does, the hold keeps it out of syndication.
  */
 export const STORY_HOLD = "a story the owner approved for the site; its social copy has not been written";
 

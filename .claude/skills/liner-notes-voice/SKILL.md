@@ -3,7 +3,7 @@
 **Purpose:** Reference this skill when writing or reviewing liner notes prose — system prompts, generated copy, or any first-person editorial content in the liner notes feed.
 
 **When to use:**
-- Writing or editing the system prompt in `scripts/liner-notes/generate.ts`
+- Writing or editing a writer or judge prompt (`scripts/liner-notes/write.ts`, `write-social.ts`, `generate.ts`)
 - Reviewing AI-generated prose for voice consistency
 - Writing example posts or test fixtures
 - Deciding whether a cultural reference is allowed
@@ -308,69 +308,64 @@ mis-agreement, and it is already published.
 
 ---
 
-## Social Copy ✨ v7.0
+## Social Copy
 
-Every published note also carries an authored social payload — a `hook`, a
-`caption` and an optional 3–5 `beats` carousel — written by
-`scripts/liner-notes/social.ts` in a **separate API call** from the prose, and
-checked by `checkSocial()` in `voice-check.ts`.
+The text that goes out on social channels: for a Liner Note, and for an On This
+Day post. It is written by the social writer
+(`scripts/liner-notes/write-social.ts`) on the same pattern as a note: a brief
+built in code, a writer model, code gates, a judge on a different model, at most
+two revisions, and a draft saved under `data/social-drafts/`. Nothing in that
+path posts. `docs/LINER_NOTES_PIPELINE.md`, "The social writer", has the detail.
 
-**Authored, never derived.** The social copy is written on purpose, in this
-voice, by the run that writes the note. It is never chopped out of the first
-paragraph. Every RSS-to-social bridge in existence fails there, and Phase 0
-measured what it costs: 28 of the first 57 published headlines follow one of
-five detector templates, and "Caught Once, Never Again" alone accounts for
-nine. A nine-up profile grid of derived copy reads as robotic no matter how it
-is art-directed — the cause is copy, not layout.
+**The Writing Standard at the top of this file governs it in full.** A post is
+written by someone who was at the show, for other people. It is not a pointer
+to the site, not a teaser, and not a line built to be shared. The earlier
+social prompt asked for "the line that earns the click"; the owner stopped the
+posts it produced, and that prompt is deleted.
 
-**The ratchet is tighter than for prose.** A note deleted from the site leaves
-its social copies standing on servers we do not control. Every perishable-claim
-rule above applies here at least as hard, which is why `checkSocial()` reuses
-the same tables rather than restating them.
+**Written on purpose, never derived.** The copy is not chopped out of the note's
+first paragraph and does not restate its headline. Both are gates.
 
 ### The three surfaces
 
-| Field | Budget | Rule |
+| Field | Limit | What it is |
 |---|---|---|
-| `hook` | ≤ 120 chars | The line that earns the click, set large on the card. |
-| `caption` | ≤ 200 chars | The core sentence pair. Ships unchanged on every channel. |
-| `beats[]` | 3–5, ≤ 120 each | One narrative unit per carousel pane. Phase 3 consumes them. |
+| `caption` | ≤ 200 | The text of the post on every channel. One or two sentences in the first person. It is read on its own, so it names the act and says what the post is about. |
+| `hook` | ≤ 120 | One plain sentence set in large type on the card, above the act, venue, city and date. The one thing most worth knowing. |
+| `beats[]` | none, or 3–5, ≤ 120 each | Card lines for a carousel. Only when there are that many separate things to say. Never padded to reach three. |
 
-Budgets are **graphemes**, not characters — a combining accent is one thing a
-reader sees. They live in `scripts/syndication/budgets.ts`, where the caption
-figure is derived from Bluesky's 300-grapheme limit rather than chosen.
+Limits are **graphemes**, not characters, and live in
+`scripts/syndication/budgets.ts`. The caption is also checked against each
+channel's own limit with that channel's link line added (`channelLengths`).
+Over the limit is a gate failure, never a truncation.
 
 ### Rules specific to social copy
 
-- **The hook must not repeat the credit stack.** Artist, song, venue, city and
-  date are rendered as separate furniture on the same card. The hook is the one
-  line that is not already on screen; spending it on a name wastes it.
-- **The hook must not restate the headline.** If it is the headline with
-  different punctuation, it inherits the detector template, and the template is
-  what makes the grid look automated. `checkSocial()` fails this as an error.
-- **Withhold the interpretation, never the identification.** Withholding artist
-  names for an open loop was mocked and rejected: it makes posts unfindable by
-  search, gives a scrolling fan no reason to stop, and on Instagram — where
-  captions carry no clickable link — teases a reveal the reader cannot reach.
-  At 124px, the true phone profile-grid scale, the artist name is the only
-  legible text on a tile.
-- **The caption stands alone.** It travels without the card, so it may name the
-  artist and it carries the first person. The hook sits above a credit stack
-  that supplies the subject, so forcing "I" into 120 characters of display type
-  produces worse copy — first person is a warning there, not an error.
-- **No furniture.** No hashtags, no URLs, no emoji, no "link in bio", no "read
-  more". Tags are generated per channel from entities the record already knows,
-  and the link is appended by the adapter. Authoring any of them is an error.
-- **Facts outrank the note.** When the prompt carries *WHERE THIS SITS IN THE
-  ARCHIVE* lines, claim nothing they do not support. A run of shows is not a
-  period of my life: no "it started with", no "closed it out", no "I never left
-  California". Say where the shows were, never where I lived.
+- **Only shows he was at, and only ones that are over.** On This Day picks and
+  counts from attended shows alone (`attendedShows()` in
+  `scripts/on-this-day/brief.ts`). A show his wife went to without him is never
+  "a time I saw them".
+- **The caption carries the first person.** "I" by default; "we" only at a show
+  marked `both` ("my wife"), or where one of his memories says who he was with.
+- **An On This Day caption says so**, in a sentence, with the right number of
+  years. The gate checks the number.
+- **The caption and the hook say different things.** If the hook is the whole
+  observation, the caption adds a particular from the brief, never a mood.
+- **Name the act.** The card names it too; a sentence that needs the name uses
+  it. Writing around a name ("one room", "the same venue") reads as avoidance.
+- **A venue is a building.** It does not pull, call, hold or keep showing up.
+- **Write about the night, not the record of it.** Nothing about "the archive",
+  "the entry" or "the site".
+- **No furniture.** No hashtags, links, emoji, "link in bio" or "read more".
+  Tags are generated per channel and the link is appended by the adapter.
+- **The ratchet is tighter than for a note.** A note deleted from the site
+  leaves its social copies standing on servers we do not control, so every
+  perishable-claim rule above applies here at least as hard.
 - **Detector tags never publish.** `#full-circle` and `#road-tested` are
-  internal taxonomy: meaningless to a reader and an instant tell. The payload
-  builder never reads `post.tags` at all.
+  internal taxonomy. The payload builder never reads `post.tags`.
 
-A social failure costs a tweet, not a liner note: the post publishes either
-way, and is simply not eligible to syndicate.
+A draft that does not pass is kept as a draft marked not passed. Nothing is
+posted from a draft either way.
 
 ---
 
@@ -399,21 +394,25 @@ Before accepting generated prose, verify:
 - [ ] **No claim that could become false without the post changing** ✨ v5.4
 - [ ] **Album facts cite the data, not a critical verdict** ✨ v5.4
 
-And for the social payload (`checkSocial`) ✨ v7.0:
+And for social copy (`gateSocial` in `write-social.ts`, which also runs `checkSocial`):
 
-- [ ] Hook within 120 graphemes; caption within 200; beats 3–5 within 120 each
-- [ ] Hook does not restate the headline
-- [ ] Hook does not repeat the artist, venue, city or date
-- [ ] No hashtags, URLs, emoji or feed-tool boilerplate in authored copy
-- [ ] Caption reads in first person and stands alone without the card
+- [ ] Hook within 120 graphemes; caption within 200; beats none or 3–5, within 120 each
+- [ ] The caption with its link fits every channel in `CHANNEL_LIMITS`
+- [ ] Every show is one he attended and is over
+- [ ] Caption in the first person; "we" only where the brief says who was there
+- [ ] No memory or feeling the brief does not give; no name or year it does not give
+- [ ] "Room" and "hall" only for a venue marked indoors
+- [ ] Hook does not restate the headline; nothing lifted from the note or a memory
+- [ ] An On This Day caption says it is one, with the right number of years
+- [ ] No hashtags, URLs, emoji, questions, exclamation marks or dashes as punctuation
 - [ ] Every perishable-claim, verdict and Tier 3 rule above still holds
 
 ---
 
 ## Anthropic API Parameters
 
-The model and request settings live in code (`scripts/liner-notes/generate.ts`,
-`social.ts`), not here. This file used to restate them and went stale.
+The model and request settings live in code (`scripts/liner-notes/write.ts`,
+`write-social.ts`, `generate.ts`), not here. This file used to restate them and went stale.
 
 ---
 
@@ -423,4 +422,4 @@ Full voice and generation spec: `docs/specs/future/agentic-liner-notes-v3.md`
 - System prompt design: "Story Generator — Agentic Prose Layer"
 - Cultural context tiers: "Cultural Context Correlation (Era Flavor)"
 
-**Last Updated:** 2026-12-04
+**Last Updated:** 2026-12-05

@@ -189,13 +189,6 @@ concerts.json (source of truth)
         │
         ▼
 ┌─────────────────────────────────────┐
-│  Stage 5b: SOCIAL                   │  scripts/liner-notes/social.ts
-│  Claude API → authored hook,        │  → post.social
-│  caption and carousel beats         │     (separate call from prose)
-└─────────────────────────────────────┘
-        │
-        ▼
-┌─────────────────────────────────────┐
 │  Stage 5c: REFRESH IMAGES           │  scripts/liner-notes/refresh-images.ts
 │  Re-resolve every post's image from │  → repairs published posts
 │  its ref; validate and repair       │     (runs even with 0 new posts)
@@ -218,25 +211,43 @@ concerts.json (source of truth)
 | `public/og/liner-notes/{slug}.png` | Social card per post (1200×630) |
 | `data/syndication-log.json` | Syndication ledger — written by the *separate* syndication stage, not by this pipeline |
 
+This pipeline no longer writes social copy. Stage 5b, which asked a model for a hook, caption and carousel beats and attached them as `post.social`, was removed in December 2026 along with its prompt (`social.ts`) and the back-catalogue command (`backfill:social`). A note this pipeline publishes carries no `social` and is not eligible to syndicate. Social copy is drafted separately: see [The social writer](#the-social-writer).
+
 ---
 
 ## On This Day (v7.0, #333)
 
-The **second content stream**. Liner notes publish once a week
-(`POSTS_PER_RUN = 1`); On This Day fills the gaps with short, dated posts about
-what happened on today's calendar day in a previous year.
+The **second content stream**: short, dated posts about a show the owner was
+at on today's calendar day in an earlier year.
+
+**Since December 2026 this command writes a draft and nothing else.** The text
+is written by [the social writer](#the-social-writer) and saved to
+`data/social-drafts/otd-YYYY-MM-DD.json`. No card is rendered,
+`public/data/on-this-day.json` is not changed, and nothing reaches syndication.
+Turning a draft into a published post is a separate step that does not exist
+yet; the card and payload code below is what it will use.
 
 ```bash
-npm run generate:on-this-day                    # today
+npm run generate:on-this-day                    # today, by the date in California
 npm run generate:on-this-day -- --date 2027-06-30
-npm run generate:on-this-day -- --dry-run       # score and print, no API call
+npm run generate:on-this-day -- --brief         # print what the writer would be given; no model call
+npm run generate:on-this-day -- --dry-run       # score and print, no model call
 npm run generate:on-this-day -- --survey        # a year of supply, no writes
-npm run generate:on-this-day -- --force         # regenerate a day already stored
 ```
 
-Runs **daily** (`.github/workflows/on-this-day.yml`). **Most days produce
-nothing, and that is correct** — 142 of 366 calendar days carry a show, and only
-those scoring above the threshold publish. The spec is explicit that widening
+On GitHub the **On This Day** workflow (`.github/workflows/on-this-day.yml`)
+runs the same command by hand, prints the draft in the run summary and commits
+it only when "save" is ticked. Its schedule is off.
+
+**Only his shows.** `attendedShows()` in `scripts/on-this-day/brief.ts` keeps
+shows that are over and that the owner attended (`attendedBy` of `me` or
+`both`) before anything else runs. Which day hits, the score, and every count
+in the brief ("I have seen them 4 times") are worked out from that list, so a
+show his wife went to without him is never picked and never counted. The supply
+figures below were measured before this filter and are a little high.
+
+**Most days produce nothing, and that is correct** — 142 of 366 calendar days
+carry a show, and only those scoring above the threshold get a draft. The spec is explicit that widening
 the window to "this week in" to manufacture a daily cadence makes every post
 weaker and turns the account into a content mill.
 
@@ -304,12 +315,15 @@ rubric forbids, so that day does not publish.
 | File | Job |
 | ---- | --- |
 | `scripts/on-this-day/detect.ts` | Which days hit, and what an anniversary is worth |
-| `scripts/on-this-day/build.ts` | Cross-linking, URL and image resolution, eligibility |
-| `scripts/on-this-day/card.ts` | The date-forward render |
+| `scripts/on-this-day/build.ts` | Cross-linking, URL and image resolution, eligibility, and the counted lines about the night (`narrativeFacts`) |
+| `scripts/on-this-day/brief.ts` | The attended-shows filter and the brief handed to the social writer |
+| `scripts/on-this-day/card.ts` | The date-forward render (not called by the CLI while it only drafts) |
 | `scripts/on-this-day/types.ts` | The published record and its slug |
 | `scripts/on-this-day/index.ts` | CLI |
 
-Output: `public/data/on-this-day.json` and `public/og/on-this-day/{slug}.png`.
+Output: `data/social-drafts/otd-YYYY-MM-DD.json`. The posts already in
+`public/data/on-this-day.json` were written by the retired prompt and are left
+as they are.
 
 ---
 
@@ -322,7 +336,7 @@ npm run propose:stories            # needs ANTHROPIC_API_KEY
 npm run propose:stories -- --leads # print the leads only; no model call
 ```
 
-On GitHub, the **Story Proposals** workflow (`.github/workflows/story-proposals.yml`) runs these commands, and `write:note` below, with the repository's `ANTHROPIC_API_KEY`. It is started by hand, prints its output in the log and the run summary, and commits `data/story-proposals.json` and `data/note-drafts/` only when "save" is ticked.
+On GitHub, the **Story Proposals** workflow (`.github/workflows/story-proposals.yml`) runs these commands, and `write:note` and `write:social` below, with the repository's `ANTHROPIC_API_KEY`. It is started by hand, prints its output in the log and the run summary, and commits `data/story-proposals.json`, `data/note-drafts/` and `data/social-drafts/` only when "save" is ticked.
 
 1. **Leads** (`scripts/liner-notes/leads.ts`) are counts and coincidences across the whole archive: the same date in different years, acts on many bills, one act playing another's songs, large bills, long gaps, the busiest year, a near-empty month, an act seen again after 25 years, guests the setlist records, and what each show of the last 120 days added (setlist, photos, first visit to a venue). Leads are built only from past shows the owner attended (`attendedBy` of `me` or `both`). With no attendance in `concerts.json` there are no leads.
 2. **Proposals** (`scripts/liner-notes/propose.ts`): a model reads the leads, the headlines already on the site and the ideas already proposed, and returns the few that are stories. Each has a working title, a finding of two or three sentences, the dates it rests on, any overlap with an existing note, at most two questions for the owner, and a list of outside facts to verify before writing. Writer model `claude-fable-5-2`; one retry on `claude-opus-5-5` if the request is declined.
@@ -363,9 +377,37 @@ npm run publish:note -- --id <proposal id>
 4. **The picture** is his own photograph from the newest of those nights that has one (the frame he marked, then the ranked order), with his byline. With no photograph of his it is the venue, then the placeholder. A press shot or album cover is never used.
 5. **Links** go into the archive wherever the note talks about something that has a page. Each act and venue the text names links to its page. Each song the text names links to the setlist of the newest of the note's nights it was played on. The newest three nights with songs on record also get a setlist link under the note. The feed card and the note's own page turn a link's label into a link at its first mention in the text (`src/components/liner-notes/linkifyProse.tsx`), so these read as links in the sentence. When a note has more than six links, the row under it lists only the ones the text does not already carry.
 6. The share card is drawn, the RSS feed is rewritten, the draft is marked `published` and its proposal `written`.
-7. **It stays off social channels.** The post has no social copy and carries a `doNotSyndicate` hold, so the syndication stage refuses it and the social backfill skips it. The image refresh leaves a story's picture alone, and `write:note` will not write over a published note's draft. Sending a story out is a later decision and needs its copy written from the note.
+7. **It stays off social channels.** The post has no social copy and carries a `doNotSyndicate` hold, so the syndication stage refuses it. The image refresh leaves a story's picture alone, and `write:note` will not write over a published note's draft. Sending a story out is a later decision and needs its copy written from the note.
 
 Publishing the same id again replaces the post where it stands and keeps its address, its date and whatever was decided about the hold.
+
+### The social writer
+
+The text that goes out on social channels is written the same way as a note: brief, writer, code gates, a judge on a different model, at most two revisions, and a draft on disk. It replaces the old social prompt (`social.ts`), which is deleted. Nothing here posts, schedules or publishes.
+
+```bash
+npm run write:social -- --id <proposal id>   # the post for one drafted note; needs ANTHROPIC_API_KEY
+npm run write:social                         # every passed note draft with no social draft
+npm run write:social -- --id <id> --brief    # print the brief only; no model call
+npm run generate:on-this-day                 # the On This Day post for today (see above)
+```
+
+On GitHub, the **Story Proposals** workflow runs `write:social` in its `social` mode and the **On This Day** workflow runs the other. Both are started by hand and commit a draft only when "save" is ticked.
+
+It writes three things (`scripts/liner-notes/write-social.ts`): the **caption**, which is the text of the post on every channel; the **hook**, one line set in large type on the card; and **beats**, three to five card lines for a carousel, or none. Most posts have no beats, and the writer is told never to add one to reach three.
+
+1. **The brief.** For a note it is the note writer's own brief (`buildBrief`: the finding, each show with its venue setting and who went, setlists, his memories, verified outside facts) followed by the drafted note. Only a note draft with `passed: true` gets a post. For On This Day it is the one show, how many years ago it was, and the counted lines from `narrativeFacts`. Either kind also shows the writer the captions of the last six passed drafts so that posts do not share an opening; those captions are not a source of facts and the gates do not count them as one.
+2. **The writer** (`claude-fable-5-2`, one retry on `claude-opus-5-5` if declined). Its prompt is the Writing Standard restated for a caption and a card line. It carries no examples of "good hooks".
+3. **Gates** in code reject copy before any judge call:
+   - Length. Hook 120, caption 200, each beat 120, counted in graphemes; beats number none or three to five. Then the caption is measured as each channel will count it once the adapter adds its link line (`channelLengths`), against `CHANNEL_LIMITS` in `scripts/syndication/budgets.ts`: Bluesky in graphemes, Mastodon in its weighted count, X with a link at 23, Instagram in characters. Mastodon and Instagram add tags and do not trim them, so 150 is held back for that line.
+   - Attendance. Every show in the brief must be one he attended and must be over.
+   - The Writing Standard: "I remember" or "I felt" with no memory of that show in the brief, a capitalised name or a year not in the brief, "room" or "hall" for a venue not marked indoors, "we" where the brief does not say who was with him, a caption with no first person, weather, the crowd, a feeling or how something sounded where the brief's own text does not have the word, a short list of critical words ("sloppy", "tired", "boring"), "still" and "ever since", a venue made to act, "the archive", "the setlist" or "my records" cited in place of saying what happened, a dash used as punctuation, formatting, a question or exclamation mark.
+   - For On This Day: a caption that never says it is an anniversary, or "N years ago today" with the wrong N, in digits or words.
+   - Everything `checkSocial()` in `voice-check.ts` already treats as an error: struck-out phrases, claims that go out of date, verdicts on performers, chart and sales figures, a stated age, hashtags, links, emoji, "link in bio", a hook that restates the note's headline, and eight words in a row lifted from the note or from one of his memories.
+4. **The judge** (`claude-opus-5-5` with adaptive thinking) scores 1 to 5 on the same four things as the note judge and lists anything that must change. A draft passes with no must-fix item and every score at 4 or more.
+5. A draft that fails goes back with the reasons, at most twice. The last draft is saved to `data/social-drafts/<id>.json` (`note-<proposal id>` or `otd-YYYY-MM-DD`) with `passed`, the scores, anything unresolved, and `lengths`: the caption with its link as each channel counts it, beside that channel's limit.
+
+The word lists are a coarse net, as in the note writer's gates: they catch the common forms, and anything else invented or critical is the judge's to catch. A refusal is handled without throwing: the writer gets one retry on the fallback model (and throws only if both decline the first draft), a writer refusal on a later revision or a judge refusal saves the draft as not passed. Any other stop reason that is not `end_turn`, from either model, throws. The published notes already in `liner-notes.json` cannot be given new social copy by this writer: it needs the brief a note was written from, and they have none.
 
 ## The interview
 
@@ -385,16 +427,15 @@ Both streams above feed it: `buildPayload()` for liner notes,
 `buildOnThisDayPayload()` for On This Day, into one frozen payload shape.
 
 **Operating it — the kill switch, the channels, the schedule, retraction,
-backfilling the back catalogue, credentials — is documented in
+credentials — is documented in
 [`SYNDICATION.md`](SYNDICATION.md).** Start there; nothing about posting lives
 in this file.
 
-The one thing worth repeating here, because it is a property of *this*
-pipeline's output: the hook, caption and carousel beats are **authored** by
-Stage 4, in the archive's voice, and never derived from the headline or the
-first paragraph of the prose. `checkSocial()` fails a hook that merely restates
-its headline. A post with no authored social copy is ineligible to syndicate
-rather than syndicated badly.
+The one thing worth repeating here: the hook, caption and carousel beats are
+written on purpose by [the social writer](#the-social-writer), and never
+derived from the headline or the first paragraph of the prose. `checkSocial()`
+fails a hook that merely restates its headline. A post with no social copy is
+ineligible to syndicate rather than syndicated badly.
 
 ---
 
@@ -1188,22 +1229,19 @@ Two modules, one Claude call per post:
 
 **Wired in twice, matching the two places a false claim can ship:**
 
-- **Authoring.** `generate.ts`'s prose retry and `social.ts`'s `authorOne` both accept an
-  optional `verifyClaims`/`getFactSheet` (absent skips the check entirely — every existing
-  caller and test is unaffected). A must-fix issue becomes retry feedback, the same way
-  `unsourcedYears` already works in `social.ts`: named, and fed back for a rewrite. Prose gets
-  one extra attempt (`CLAIM_CHECK_ATTEMPTS = 2`, cheaper than social's four); pipeline Stage
+- **Authoring.** `generate.ts`'s prose retry accepts an optional `verifyClaims`/`getFactSheet`
+  (absent skips the check entirely). A must-fix issue becomes retry feedback: named, and fed
+  back for a rewrite. Prose gets one extra attempt (`CLAIM_CHECK_ATTEMPTS = 2`); pipeline Stage
   4b also runs a backstop check on the final prose so the `historical-moment` web-search path
   is covered too, and drops the candidate on a must-fix issue exactly like a `checkVoice` error.
 - **Post time.** `scripts/syndication/run.ts`'s `verifyPayloads()` checks every candidate
   payload — liner notes and On This Day alike — against **today's** data, before drawing or
   posting. A must-fix issue makes the payload ineligible; the run log names the sentence and
   the evidence. **Block and report, never rewrite at post time.**
-- **On This Day authoring** (`scripts/on-this-day/index.ts`) passes the same check into
-  `generateSocial`, with a fact sheet dated to the post's own day and built from the same
-  sources as the post-time check (`loadArchive()`). It was missing until October 2026: On This
-  Day errors were only found at post time, after the copy was committed for its one day, and
-  three posts in a row never went out.
+- **Social copy and On This Day** are no longer claim-checked while they are written. The
+  social writer's judge checks every statement against the brief instead (see
+  [The social writer](#the-social-writer)); the post-time check above still applies to
+  anything that reaches syndication.
 
 **Cached, not re-spent.** `scripts/syndication/claim-cache.ts` keys a verdict on a hash of
 (fact sheet + copy) — not the slug alone — in `data/claim-checks.json`, mirroring the

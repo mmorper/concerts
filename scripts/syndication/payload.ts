@@ -7,7 +7,7 @@
  * - The **text** (`hook`, `beats`, `caption`) is authored by the generation
  *   step and read off `post.social`. This module never writes it, never
  *   truncates prose into it, and refuses to publish a post that does not have
- *   it. See scripts/liner-notes/social.ts.
+ *   it. See scripts/liner-notes/write-social.ts.
  * - Everything else — credit, media, tags, url — is **structured off the
  *   record**. Names on the card are furniture, not prose the generator is
  *   trusted to include.

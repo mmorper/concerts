@@ -17,16 +17,13 @@ import { fileURLToPath } from "url";
 import Anthropic from "@anthropic-ai/sdk";
 
 import { analyze, type AlbumErasSlim, type SongAlbumsSlim } from "./analyze.ts";
-import { checkVoice, formatVoiceIssues, numbersInData } from "./voice-check.ts";
+import { checkVoice, formatVoiceIssues } from "./voice-check.ts";
 import { score } from "./score.ts";
 import { select, buildPosts, fetchSubjectTracks, POSTS_PER_RUN } from "./curate.ts";
 import type { ImageSources } from "./image-refs.ts";
 import { iTunesClient } from "../utils/itunes-client.ts";
 import { refreshPostImages } from "./refresh-images.ts";
-import { generate, detectorFacts, exactSpanLines } from "./generate.ts";
-import { generateSocial, type SocialContext } from "./social.ts";
-import { checkSocial, formatSocialIssues } from "./voice-check.ts";
-import { resolveAnchorConcert } from "../syndication/payload.ts";
+import { generate, exactSpanLines } from "./generate.ts";
 import { buildSetlistIndex, type SetlistIndex } from "./setlists.ts";
 import { buildAliasMap, EMPTY_ALIAS_MAP, type AliasMap } from "./artist-aliases.ts";
 import { buildFactSheet, factSheetSubjectsFor, loadOwnerFacts as parseOwnerFacts, type FactSheetSources, type OwnerFactsMap } from "./fact-sheet.ts";
@@ -365,102 +362,12 @@ export async function run(options: PipelineOptions): Promise<void> {
   // applied after the API calls had already been paid for. Rotation generalizes
   // it into the selection stage with a memory longer than a single post (#231).
 
-  // ── Stage 5b: Author the social payload ──────────────────────────────────
-  //
-  // Authored, never derived (#329). This is a separate API call from prose
-  // generation so that a social failure costs a tweet, not a liner note: the
-  // post is written, validated and published either way, and simply is not
-  // eligible to syndicate without it.
-  //
-  // It runs on the built posts rather than the findings because the credit
-  // stack the hook must NOT repeat is resolved off the post — the same
-  // resolution the payload builder uses, so the hook is written against
-  // exactly the furniture the card will render.
-  console.log("\n📣 Stage 5b: Authoring social payloads...");
-  try {
-    // `buildPosts` sets `id: finding.id`, so the finding a post came from is
-    // recoverable — and it is the only place the detector's own measurements
-    // survive. Social copy is checked against them, not just against whatever
-    // numbers the prose happened to print.
-    const findingById = new Map(clean.map((f) => [f.id, f]));
-
-    const requests = newPosts.map((post) => {
-      const concert = resolveAnchorConcert(post, concerts);
-      const finding = findingById.get(post.id);
-      const context: SocialContext = {
-        artists: post.artists.map((slug) => artistsMetadata[slug]?.name ?? slug),
-        venue: concert ? (venuesMetadata[concert.venueNormalized]?.name ?? concert.venue) : "",
-        city: concert?.city ?? "",
-        date: concert?.date ?? "",
-        song: post.audio?.role === "subject" ? post.audio.trackName : undefined,
-        // The years the detector says this post is about — see knownYears().
-        knownYears: post.years ?? [],
-        // And the counts it measured, so a caption naming the artist count the
-        // prose never printed is evidence rather than a fabrication.
-        knownNumbers: finding ? [...numbersInData(finding)] : [],
-        // Where the finding sits in the archive — the same lines the prose prompt
-        // gets as a caveat, so the two calls cannot be told different things.
-        facts: finding ? detectorFacts(finding) : [],
-        // The claim check (#529), against the same subjects the payload builder
-        // will eventually resolve this post's credit stack against.
-        factSheet: [
-          buildFactSheet(
-            finding ? factSheetSubjectsFor(finding, concerts) : { artists: post.artists, venues: post.venues },
-            factSheetSources
-          ),
-          ...exactSpanLines(finding?.dataPoints as Record<string, unknown> | undefined, "checker"),
-        ].join("\n"),
-      };
-      return { post, context };
-    });
-
-    const authored = await generateSocial(requests, { verifyClaims: verifyClaimsFn });
-    let socialErrors = 0;
-    for (const post of newPosts) {
-      const social = authored.get(post.slug);
-      if (!social) continue;
-      // A venue-subject post is held to the venue rule here too — the weekly run
-      // and the backfill must not be able to publish to different standards.
-      const context = requests.find((r) => r.post.slug === post.slug)?.context;
-      const issues = checkSocial({
-        ...social,
-        headline: post.headline,
-        sourceText: [
-          post.prose ?? "",
-          post.headline,
-          context?.date ?? "",
-          ...(context?.artists ?? []),
-          context?.venue ?? "",
-          ...(context?.knownYears ?? []).map(String),
-        ].join(" "),
-        ...(context?.subject === "venue"
-          ? { venue: { name: context.venue, city: context.city } }
-          : {}),
-        ...(context && context.artists.length > 1
-          ? { bill: { headliner: context.artists[0], support: context.artists.slice(1) } }
-          : {}),
-        ...(post.prose && context
-          ? { derivedFrom: { prose: post.prose, names: [...context.artists, context.venue, context.city] } }
-          : {}),
-      });
-      if (issues.length) console.log(formatSocialIssues(post.slug, issues));
-      // Errors drop the social text, never the post. The note publishes; the
-      // syndication payload is simply not eligible, which the run loop reports.
-      if (issues.some((i) => i.severity === "error")) {
-        socialErrors++;
-        continue;
-      }
-      post.social = social;
-    }
-    const attached = newPosts.filter((p) => p.social).length;
-    console.log(
-      `   ✓ ${attached}/${newPosts.length} post${newPosts.length !== 1 ? "s" : ""} carry social text` +
-        (socialErrors ? ` (${socialErrors} failed voice checks)` : "")
-    );
-  } catch (err) {
-    // Never fail the run over social text — same posture as image refresh.
-    console.warn("   ⚠️  Social authoring skipped:", (err as Error).message);
-  }
+  // Social copy is no longer written here. The old social prompt was retired
+  // with the writing-quality rework: a post's hook and caption are drafted
+  // separately by `npm run write:social` (scripts/liner-notes/write-social.ts),
+  // saved under data/social-drafts/, and nothing in this run attaches them. A
+  // note published by this pipeline carries no `social` and is therefore not
+  // eligible to syndicate.
 
   // ── Stage 5c: Refresh images ─────────────────────────────────────────────
   // Deliberately ahead of the no-new-posts early return: published posts hold
