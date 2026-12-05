@@ -215,7 +215,7 @@ export function gateDraft(draft: Draft, brief: Brief): string[] {
   for (const i of unsourcedRecollection(text, unremembered.length === 0)) {
     problems.push(
       brief.memories.length
-        ? `${i.detail}. The brief has no memory of ${unremembered.join(", ")}; say what he remembers of the other shows without "I remember" or "I felt".`
+        ? `${i.detail}. The brief has no memory of ${unremembered.join(", ")}; tell the shows he does remember without "I remember" or "I felt".`
         : i.detail,
     );
   }

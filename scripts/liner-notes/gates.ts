@@ -69,10 +69,12 @@ const NOT_NAMES = new Set(
     "Monday Tuesday Wednesday Thursday Friday Saturday Sunday GA VIP UK US DC LA " +
     "Everything Everyone Everybody Nothing Nobody Somebody Someone Something Anyone Anything Tonight Today Yesterday " +
     "Dad Mom Mum Grandma Grandpa " +
-    "First Second Third Fourth Fifth Sixth Seventh Eighth Ninth Tenth Eve Day Year Year's Christmas Halloween Thanksgiving " +
-    "Easter Memorial Labor Independence Valentine's " +
+    "First Second Third Fourth Fifth Sixth Seventh Eighth Ninth Tenth Year New Christmas Halloween Thanksgiving " +
+    "Easter Memorial Labor Independence Valentine " +
     "North South East West Northern Southern Eastern Western America American Europe European British English Scottish Irish").split(" "),
 );
+
+const HOLIDAY_BEFORE = /^(?:Christmas|Year['’]s|Valentine['’]s|Memorial|Labor|Independence|Thanksgiving)$/;
 
 // What a person does at the start of a sentence: "Sarah drove us", "Bob and I went".
 // Kept to verbs of doing: "was" and "had" follow ordinary words too ("Parking was a mess").
@@ -106,6 +108,8 @@ export function unknownNames(text: string, known: string[]): GateIssue[] {
       const w = raw.replace(/['’]s$/, "");
       if (!/^\p{Lu}\p{Ll}/u.test(w)) return;
       if (NOT_NAMES.has(w) || knownWords.has(w.toLowerCase())) return;
+      // "Eve" and "Day" are also people's names, so they pass only as part of a holiday.
+      if ((w === "Eve" || w === "Day") && HOLIDAY_BEFORE.test(words[i - 1] ?? "")) return;
       const next = words[1] ?? "";
       if (i === 0 && !(/['’]s$/.test(raw) || AFTER_A_PERSON.test(next) || PLACES_A_PERSON.test(`${next} ${words[2] ?? ""}`))) return;
       found.add(w);
