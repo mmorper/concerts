@@ -209,6 +209,7 @@ describe('the gates on social copy', () => {
     expect(gateSocial({ ...GOOD, caption: '41 years ago today I saw The Band.' }, otdBrief()).join(' ')).toContain('The show was 40 years ago today')
     expect(gateSocial({ ...GOOD, caption: '40 years ago today I saw The Band.' }, otdBrief())).toEqual([])
     expect(gateSocial({ ...GOOD, caption: 'I saw The Band forty years ago tonight.' }, otdBrief())).toEqual([])
+    expect(gateSocial({ ...GOOD, caption: 'Forty-one years ago, today, I saw The Band.' }, otdBrief()).join(' ')).toContain('wrong count')
   })
 
   it('wants an On This Day caption to say it is one', () => {
@@ -227,6 +228,19 @@ describe('the gates on social copy', () => {
     expect(with_('\u{1F3B8}')).toContain('emoji')
     // A title in the brief keeps its own question mark.
     expect(gateSocial({ ...GOOD, caption: 'Forty years ago today I saw The Band play Who Goes There? and Old Song.' }, otdBrief())).toEqual([])
+  })
+
+  it('catches weather, crowd, feeling, criticism and "still" that the brief does not give', () => {
+    const cap = (extra: string, facts: unknown = {}) => gateSocial({ ...GOOD, caption: `Forty years ago today I saw The Band. ${extra}` }, otdBrief(facts)).join(' | ')
+    expect(cap('I loved every minute.')).toContain('a feeling')
+    expect(cap('It was in the pouring rain.')).toContain('the weather')
+    expect(cap('The crowd was huge and it was hot.')).toContain('the crowd')
+    expect(cap('They sounded tired and sloppy.')).toContain('criticism')
+    expect(cap('I still have the ticket.')).toContain('may not be true next year')
+    // His own memory supplies the word, and then it may be used.
+    const rained = { facts: [{ id: 'm', show: '1986-07-31', fact: 'It rained for the first three songs.' }] }
+    expect(cap('It rained for three songs.', rained)).toBe('')
+    expect(cap('Support Act opened and they played Old Song.')).toBe('')
   })
 
   it('catches copy that cites the archive, the setlist or his records', () => {

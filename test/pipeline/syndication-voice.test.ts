@@ -354,7 +354,7 @@ describe("checkSocial — anniversary posts", () => {
 
 // ── Copy chopped out of the paragraph ────────────────────────────────────────
 //
-// The one failure social.ts names in its own header — "It is not chopped out of
+// The one failure the retired social prompt named in its own header — "It is not chopped out of
 // the first paragraph. Every RSS-to-social bridge in existence fails at exactly
 // that" — and the one nothing checked. `derived-copy` compared the hook to the
 // HEADLINE; the prose was never passed in. So it shipped: the Tears For Fears

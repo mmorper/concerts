@@ -801,7 +801,7 @@ const NUMBER_WORD_FOR: Record<number, string> = (() => {
  * The longest run of words a field shares with the prose it was written from.
  *
  * 🔴 THE ONE FAILURE THIS MODULE NAMES IN ITS OWN HEADER AND NEVER CHECKED.
- * `social.ts` opens by saying the copy "is not chopped out of the first
+ * The retired social prompt (`social.ts`) opened by saying the copy "is not chopped out of the first
  * paragraph. Every RSS-to-social bridge in existence fails at exactly that."
  * `derived-copy` then compares the hook to the headline — a different question
  * — so a hook lifted verbatim from the paragraph passed every rule here.
@@ -999,7 +999,7 @@ export function checkSocial(input: SocialCheckInput): VoiceIssue[] {
   if (input.derivedFrom?.prose) {
     const words = (t: string) =>
       t.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
-    // Years too — see the note on masking in social.ts's liftedFromTheNote.
+    // Years too — a band or a date cannot be paraphrased, so sharing one is not lifting.
     const names = new Set(input.derivedFrom.names.flatMap(words));
     const strip = (t: string) => words(t).filter((w) => !names.has(w));
     const prose = strip(input.derivedFrom.prose);

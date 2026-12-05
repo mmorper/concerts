@@ -185,11 +185,38 @@ function numberFrom(phrase: string): number | null {
 /** "N years ago today" (or tonight, or to the day) stated with a number other than the real one. */
 function wrongAnniversary(text: string, age: number): string[] {
   const out: string[] = [];
-  for (const m of text.matchAll(/\b((?:[a-z]+[- ])?[a-z]+|\d+) years? ago (?:today|tonight|to the day|this)/gi)) {
+  for (const m of text.matchAll(/\b((?:[a-z]+[- ])?[a-z]+|\d+) years? ago,? (?:today|tonight|to the day|this)/gi)) {
     const whole = numberFrom(m[1]);
     const n = whole ?? numberFrom(m[1].split(/[-\s]+/).pop()!);
     if (n !== null && n !== age) out.push(m[0]);
   }
+  return out;
+}
+
+// Things only he could know about a night. Each is allowed when the brief's own
+// text has the word (a song called "Purple Rain", a memory that it rained).
+const SUPPLIED_ONLY: Array<[RegExp, string]> = [
+  [/\b(?:rain(?:ed|ing|y)?|pouring|drizzl\w+|storm\w*|snow\w*|wind(?:y)?|fog(?:gy)?|humid|sweltering|freezing|chilly|cold|hot|sunny|sunset|sunburn\w*)\b/i, "the weather"],
+  [/\b(?:the|a|that) (?:\w+ )?(?:crowd|audience) (?:was|were|went|sang|roared|cheered|loved|danced|knew)\b|\b(?:sold[- ]out|packed|half[- ]empty|standing room)\b|\b(?:crowd|everyone|everybody) (?:sang|roared|cheered|danced|went wild)\b/i, "the crowd"],
+  [/\b(?:I|we) (?:\w+ )?(?:loved|adored|hated|enjoyed|was (?:blown away|thrilled|moved|stunned|amazed|floored|hooked|disappointed)|were (?:blown away|thrilled|moved|stunned|amazed|floored|hooked|disappointed)|couldn['’]t believe|got emotional|was in awe)\b|\bblew (?:me|us) away\b|\b(?:my|our) (?:favou?rite|heart)\b/i, "a feeling"],
+  [/\b(?:loud|deafening|ear-?splitting|sweaty|smoky|muddy|dusty)\b|\b(?:sounded|looked|smelled|smelt|tasted) \w+/i, "how it sounded or looked"],
+];
+
+// A verdict against a performer has no brief that allows it.
+const CRITICAL = /\b(?:tired|sloppy|boring|bored|dull|flat|off[- ]key|out of tune|phoned[- ]in|phoning it in|lazy|terrible|awful|bad|worst|weak|mediocre|disappointing|let[- ]?down|past (?:his|her|their) (?:prime|best)|washed[- ]up|forgettable|lifeless|going through the motions)\b/i;
+
+/** Detail the brief does not supply, and criticism or "still", which no brief supplies. */
+export function unsuppliedDetail(text: string, sources: string): string[] {
+  const out: string[] = [];
+  const inSources = (word: string) => sources.toLowerCase().includes(word.toLowerCase());
+  for (const [re, what] of SUPPLIED_ONLY) {
+    const hit = text.match(re);
+    if (hit && !inSources(hit[0])) out.push(`"${hit[0]}" is ${what}, and the brief does not give it. Say only what the brief says.`);
+  }
+  const harsh = text.match(CRITICAL);
+  if (harsh && !inSources(harsh[0])) out.push(`"${harsh[0]}" reads as criticism. Nothing critical of a performer goes out.`);
+  const still = text.match(/\b(?:still|to this day|ever since|never since)\b/i);
+  if (still && !inSources(still[0])) out.push(`"${still[0]}" may not be true next year. Say what happened then.`);
   return out;
 }
 
@@ -254,6 +281,7 @@ export function gateSocial(copy: SocialCopy, brief: SocialBrief): string[] {
   for (const i of unknownNames(text, [sources])) problems.push(i.detail);
   const unremembered = base.shows.filter(s => !base.memories.some(m => m.show === s.date)).map(s => s.date);
   for (const i of unsourcedRecollection(text, unremembered.length === 0)) problems.push(i.detail);
+  problems.push(...unsuppliedDetail(text, sources));
   const company = base.shows.some(s => s.attendedBy === "both") || base.memories.some(m => WE.test(m.fact));
   if (WE.test(text) && !company) problems.push('It says "we", but the brief does not say who else was there. Use "I".');
   if (!/\b(?:I|I'd|I've|I'm|my|me|we|our)\b/.test(copy.caption)) problems.push('The caption is not in the first person. He was there; say "I".');

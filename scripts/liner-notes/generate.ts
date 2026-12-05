@@ -184,7 +184,7 @@ export async function generate(
 // ── Internal helpers ──────────────────────────────────────────────────────────
 
 /**
- * A must-fix claim gets ONE rewrite, not `social.ts`'s four. Prose generation
+ * A must-fix claim gets ONE rewrite, not the four the retired social prompt took. Prose generation
  * is a tuned, validated path already retried nowhere else — every other
  * `validateProse` failure drops the finding on the first miss — so this adds
  * a single bounded chance rather than a full retry loop, keeping the API
