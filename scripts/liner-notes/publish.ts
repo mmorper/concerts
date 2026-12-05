@@ -107,8 +107,8 @@ export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources,
  *   - each act and venue the text names links to its page
  *   - each song the text names links to the setlist of the newest of the
  *     note's nights it was played on
- *   - the newest few nights where the headliner has songs on record each get
- *     a setlist link under the note, whether or not the text names a song
+ *   - the newest few nights the text names, where the headliner has songs on
+ *     record, each get a setlist link under the note
  *
  * At least one link is always made.
  */
@@ -142,7 +142,8 @@ export function buildLinks(text: string, shows: PublishConcert[], songsByDate: M
   const month = (date: string) =>
     new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
   const headlinerHasSongs = (x: PublishConcert) => (songsByDate.get(x.date) ?? []).some(song => song.artist === x.headlinerNormalized);
-  for (const s of newestFirst.filter(headlinerHasSongs).slice(0, MAX_SETLIST_LINKS)) {
+  const toldNewestFirst = nightsTold(text, shows).sort((a, b) => b.date.localeCompare(a.date));
+  for (const s of toldNewestFirst.filter(headlinerHasSongs).slice(0, MAX_SETLIST_LINKS)) {
     links.push({ label: `${s.headliner} setlist, ${month(s.date)}`, url: setlistDeepLink(s.headlinerNormalized, s.date), type: "setlist" });
   }
   if (links.length === 0) {
@@ -150,6 +151,17 @@ export function buildLinks(text: string, shows: PublishConcert[], songsByDate: M
     links.push({ label: s.headliner, url: artistDeepLink(s.headlinerNormalized), type: "artist" });
   }
   return links;
+}
+
+/**
+ * The nights the note actually tells: those whose headliner the text names. A
+ * note about a busy year stands on every show of that year but names a few,
+ * and its picture and setlist links should come from those. With none named,
+ * every night counts.
+ */
+export function nightsTold(text: string, shows: PublishConcert[]): PublishConcert[] {
+  const told = shows.filter(s => text.includes(s.headliner));
+  return told.length ? told : shows;
 }
 
 export type ApprovedDraft = NoteDraft & { approvedOn?: string };
@@ -190,7 +202,7 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
     temporality: "evergreen",
     headline: draft.headline,
     prose: draft.body,
-    image: pickImage(shows, sources, draft.headline),
+    image: pickImage(nightsTold(text, shows), sources, draft.headline),
     doNotSyndicate: previous ? previous.doNotSyndicate : STORY_HOLD,
     artists: uniq(shows.map(s => s.headlinerNormalized)),
     venues: uniq(shows.map(s => s.venueNormalized)),

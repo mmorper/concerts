@@ -117,6 +117,12 @@ describe('pickImage', () => {
     expect(image.credit).toBeTruthy()
   })
 
+  it('is chosen from the nights the note names', () => {
+    const post = buildPost(draft({ body: 'I saw The Band at The Amphitheatre in 1986 and went back there forty years later, to the day.' }), sources({ media: [photo()] }))
+    // The only photograph is of Late Act, whom this text never names.
+    expect(post.image.source).toBe('venue')
+  })
+
   it('never uses a photograph that is not his', () => {
     const image = pickImage(shows, { media: [photo({ source: 'press' })], venuesMetadata: sources().venuesMetadata }, 'h')
     expect(image.source).toBe('venue')
@@ -157,6 +163,11 @@ describe('buildLinks', () => {
 
   it('does not link a one-word song title, which may be an ordinary word', () => {
     expect(buildLinks('The Intro ran long.', shows, songs).map(l => l.label)).not.toContain('Intro')
+  })
+
+  it('makes setlist links for the nights the text names, not every night it stands on', () => {
+    const links = buildLinks('I saw The Band.', shows, songs)
+    expect(links.filter(l => l.label.includes('setlist,')).map(l => l.url)).toEqual([setlistDeepLink('the-band', '1986-07-31')])
   })
 
   it('gives each night with songs its own setlist link, newest first', () => {
