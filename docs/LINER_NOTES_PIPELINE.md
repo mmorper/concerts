@@ -386,7 +386,7 @@ Publishing the same id again replaces the post where it stands and keeps its add
 
 ### The social writer
 
-The text that goes out on social channels is written the same way as a note: brief, writer, code gates, a judge on a different model, at most two revisions, and a draft on disk. It replaces the old social prompt (`social.ts`), which is deleted. Nothing here posts, schedules or publishes.
+The text that goes out on social channels is written the same way as a note: brief, writer, code gates, a judge on a different model, a proofreader that sees only the post (hook, caption and beats, no brief), at most two revisions, and a draft on disk. An On This Day post is short: how long ago, the act, the place and one thing about the night. With no memory on file that one thing is a plain fact the brief states; the writer is told not to work out a count or a rank from a list, and not to close on a clause that only says the owner was there. It replaces the old social prompt (`social.ts`), which is deleted. Nothing here posts, schedules or publishes.
 
 ```bash
 npm run write:social -- --id <proposal id>   # the post for one drafted note; needs ANTHROPIC_API_KEY
@@ -410,7 +410,7 @@ It writes three things (`scripts/liner-notes/write-social.ts`): the **caption**,
 4. **The judge** (`claude-opus-5-5` with adaptive thinking) scores 1 to 5 on the same four things as the note judge and lists anything that must change. A draft passes with no must-fix item and every score at 4 or more.
 5. A draft that fails goes back with the reasons, at most twice. The last draft is saved to `data/social-drafts/<id>.json` (`note-<proposal id>` or `otd-YYYY-MM-DD`) with `passed`, the scores, anything unresolved, and `lengths`: the caption with its link as each channel counts it, beside that channel's limit.
 
-The word lists are a coarse net, as in the note writer's gates: they catch the common forms, and anything else invented or critical is the judge's to catch. A refusal is handled without throwing: the writer gets one retry on the fallback model (and throws only if both decline the first draft), a writer refusal on a later revision or a judge refusal saves the draft as not passed. Any other stop reason that is not `end_turn`, from either model, throws. The published notes already in `liner-notes.json` cannot be given new social copy by this writer: it needs the brief a note was written from, and they have none.
+The word lists are a coarse net, as in the note writer's gates: they catch the common forms, and anything else invented or critical is the judge's to catch. A refusal is handled without throwing: the writer gets one retry on the fallback model (and throws only if both decline the first draft), a writer refusal on a later revision, or a judge or proofreader refusal, saves the draft as not passed. Any other stop reason that is not `end_turn`, from either model, throws. The published notes already in `liner-notes.json` cannot be given new social copy by this writer: it needs the brief a note was written from, and they have none.
 
 ## The interview
 

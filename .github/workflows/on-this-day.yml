@@ -8,7 +8,7 @@ name: On This Day
 # public/data/on-this-day.json is not changed and nothing is posted.
 #
 # Most days produce nothing: a draft is written only for a show the owner was
-# at, on a day that scores above the threshold. Up to six model calls a draft.
+# at, on a day that scores above the threshold. Up to ten model calls a draft.
 
 on:
   # SCHEDULE OFF since 2026-12-04, while the writing-quality rework is in

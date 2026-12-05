@@ -34,19 +34,25 @@ import { todayIn, type LeadConcert, type LeadPhoto, type LeadSetlist } from "./l
 import { PROPOSALS_PATH, type ProposalFile } from "./propose";
 import { checkSocial, venuePersonification } from "./voice-check";
 import {
+  askJson,
   buildBrief,
   DRAFTS_DIR as NOTE_DRAFTS_DIR,
   JUDGE_MODEL,
+  JUDGEMENT_SCHEMA,
   MAX_REVISIONS,
   PASS_SCORE,
   passes,
+  PROOF_SCHEMA,
+  PROOFREADER_MODEL,
   renderBrief,
   WRITER_FALLBACK_MODEL,
   WRITER_MODEL,
   type Brief,
   type BriefSources,
+  type Client,
   type Judgement,
   type NoteDraft,
+  type ProofNote,
 } from "./write";
 
 export const SOCIAL_DRAFTS_DIR = "data/social-drafts";
@@ -132,7 +138,10 @@ The caption and the hook do not say the same thing twice. Neither repeats the no
 
 The two kinds of post
 - For a note: the brief ends with the note. The post tells the same finding briefly, so that someone who never opens the note has still been told something. It does not announce the note or ask anyone to read it.
-- On This Day: the show was on today's date in an earlier year, and the brief says how many years ago. The caption says so in a sentence ("N years ago today"), using the number of years the brief gives, and tells one or two things from the brief about that night. Pick what is most worth telling; do not recite the list.
+- On This Day: the show was on today's date in an earlier year, and the brief says how many years ago. These posts are short. The caption says so in a sentence ("N years ago today"), using the number of years the brief gives, names the act and the place, and adds one thing about that night: something he remembers if the brief has it, otherwise one plain fact the brief states (who opened, a song they played, that it was the first or the only time he saw them). With no memory in the brief, that is the whole post, and it is enough. Do not go looking for a number to make it sound like more.
+- On This Day, counts: use a count only when the brief states that count in those words. Never add up a list, and never work out a rank or a position from one ("the first of twelve acts I saw that year", "my third show at the venue"). A list of other acts or other nights in the brief is background, not a tally to report.
+- On This Day, endings: do not close on a clause that only says he was there ("and I was in the room", "and I was there for it"). The post is his; it already says so.
+- If what he says about a night is that nothing stands out, do not build the post on that and do not mention it. Write the plain version.
 
 He was there
 - He was at every show in the brief. Write as someone who was there, never as a reporter covering an event or a tool reporting on data. Say "I". Say "we" only where the brief says who the others were: a show he went to with his wife ("my wife"), or a memory of his that says who he was with.
@@ -145,6 +154,7 @@ Facts
 
 How it reads
 - Plain sentences that say the thing. Start with the point.
+- Use the words he would use telling a friend about the night. Do not step back and describe the pattern for the reader, and do not dress a plain act in a writer's verb or phrase ("I noticed it as it happened", "it registered", "it struck me", "marked the first time"). If a clause only announces what the next one says, cut it.
 - No line written to be quoted. No closing clause that sums up, reflects or lands a flourish. Stop when the thing is said.
 - No "not X but Y", no lists of three for rhythm, no questions, no addressing the reader, no exclamation marks.
 - No superlatives or verdicts of your own ("legendary", "iconic", "unforgettable"), and nothing critical of any performer.
@@ -320,30 +330,6 @@ export function gateSocial(copy: SocialCopy, brief: SocialBrief): string[] {
 
 // ── Judge ────────────────────────────────────────────────────────────────────
 
-const JUDGEMENT_SCHEMA = {
-  type: "object",
-  properties: {
-    scores: {
-      type: "object",
-      properties: { worthTelling: { type: "integer" }, wasThere: { type: "integer" }, plain: { type: "integer" }, faithful: { type: "integer" } },
-      required: ["worthTelling", "wasThere", "plain", "faithful"],
-      additionalProperties: false,
-    },
-    mustFix: {
-      type: "array",
-      items: {
-        type: "object",
-        properties: { quote: { type: "string" }, problem: { type: "string" } },
-        required: ["quote", "problem"],
-        additionalProperties: false,
-      },
-    },
-    summary: { type: "string" },
-  },
-  required: ["scores", "mustFix", "summary"],
-  additionalProperties: false,
-};
-
 export const SOCIAL_JUDGE_SYSTEM = `You are the editor who decides whether a short social post is fit to go out under one man's name. It is for his personal concert archive: a picture card with a line of large type on it (the hook), a caption beside it, and sometimes a few further card lines (beats). You did not write it. He stopped the earlier posts because they did not read as though a person wrote them for other people, so be hard to please: a post that is merely free of errors is not good enough, and a post that sounds like a brand account fails.
 
 You are given the brief the writer worked from and the draft. The brief is the only source of truth. Check every statement in the draft against it. The list of his recent posts in the brief is there for comparison only and is not a source of facts.
@@ -364,34 +350,53 @@ List under mustFix anything that cannot go out, quoting the words:
 - "room" or "hall" for a venue the brief does not mark as indoors
 - a line that exists only to sound good
 - a sentence copied from the note or from one of his memories
+- a count, a rank or a position the brief does not state in those words, worked out from a list in it ("the first of twelve acts I saw that year")
+- a clause that only says he was there ("and I was in the room"), or wording nobody uses in conversation
 - citing the archive, the setlist, his records or the site in place of saying what happened, or counting the way a database does ("number 1 of 4")
 An empty list means nothing must change. Then give a summary of one or two sentences for the owner.`;
 
-// ── The loop ─────────────────────────────────────────────────────────────────
+/**
+ * The proofreader sees the post and nothing else, as someone scrolling past it
+ * would. The judge reads with the brief beside it and forgives a line that is
+ * true to the brief but says nothing to a stranger.
+ */
+export const SOCIAL_PROOFREADER_SYSTEM = `You are proofreading a short social post before it goes out under one man's name, for his personal concert archive. You have only the post, exactly as someone scrolling past it would: a line of large type on a picture card (the hook), the caption beside it, and sometimes a few further card lines (beats). The card also shows the act, the venue, the city and the date. You cannot check its facts and should not try. Your job is to find the places where a reader would stop and wonder what a sentence means or why it is there.
 
-type Client = Pick<Anthropic, "messages">;
+Test every sentence and clause:
 
-async function askJson<T>(client: Client, params: Record<string, unknown>, label: string): Promise<{ value: T; refused: boolean }> {
-  const message = await client.messages.create({ max_tokens: 16000, ...params } as Anthropic.MessageCreateParamsNonStreaming);
-  if (message.stop_reason === "refusal") return { value: undefined as T, refused: true };
-  if (message.stop_reason !== "end_turn") throw new Error(`${label}: stopped with "${message.stop_reason}", no usable answer`);
-  const text = message.content.flatMap(b => (b.type === "text" ? [b.text] : [])).join("");
-  return { value: JSON.parse(text) as T, refused: false };
+- Can it be understood by someone who knows nothing else about him? Flag anything that leans on something the post does not say.
+- Is every "he", "it", "they", "there" and "that" clear about what it stands for?
+- Does it tell the reader something? Flag a clause that only says he was at the show, or one that restates what the words before it already said.
+- Do the hook and the caption say the same thing twice?
+- Does anything in it contradict anything else in it?
+- Is there a typo, a dropped or doubled word, or a sentence that does not parse?
+
+Do not flag style, word choice, length, or anything you would merely have written differently. Do not ask for more detail or more feeling. A plain sentence that can be understood and says one thing is fine.
+
+List each problem with the exact words quoted from the post and one sentence saying what a reader would trip on. An empty list means the post reads cleanly, and most finished posts should.`;
+
+/** Formats the post the way the proofreader is shown it. */
+export function socialProofText(copy: SocialCopy): string {
+  return [`Hook: ${copy.hook}`, "", `Caption: ${copy.caption}`, ...(copy.beats.length ? ["", "Beats:", ...copy.beats.map((b, i) => `${i + 1}. ${b}`)] : [])].join("\n");
 }
+
+// ── The loop ─────────────────────────────────────────────────────────────────
 
 export interface SocialDraft extends SocialCopy {
   id: string;
   kind: SocialBrief["kind"];
   shows: string[];
   status: "draft";
-  /** True when the gates and the judge were both satisfied. */
+  /** True when the gates, the judge and the proofreader were all satisfied. */
   passed: boolean;
   writtenOn: string;
   writer: string;
   judge: string;
   revisions: number;
   judgement: Judgement | null;
-  /** Gate problems left in the final draft, if any. */
+  /** What the proofreader tripped on in the final draft: empty when it read cleanly, null when it was never proofread. */
+  proof?: ProofNote[] | null;
+  /** Gate and proofreading problems left in the final draft, if any. */
   unresolved: string[];
   /** The caption with its link line as each channel counts it, against that channel's limit. */
   lengths: Record<string, { length: number; limit: number }>;
@@ -414,6 +419,7 @@ export async function writeSocial(id: string, brief: SocialBrief, options: Write
   let model = WRITER_MODEL;
   let copy: SocialCopy = { hook: "", caption: "", beats: [] };
   let judgement: Judgement | null = null;
+  let proof: ProofNote[] | null = null;
   let problems: string[] = [];
   let revisions = 0;
 
@@ -437,6 +443,7 @@ export async function writeSocial(id: string, brief: SocialBrief, options: Write
 
     problems = gateSocial(copy, brief);
     judgement = null;
+    proof = null;
     if (problems.length === 0) {
       const judged = await askJson<Judgement>(
         client,
@@ -454,13 +461,35 @@ export async function writeSocial(id: string, brief: SocialBrief, options: Write
         break;
       }
       judgement = judged.value;
-      if (passes(judgement)) break;
+      if (passes(judgement)) {
+        // Only now, and without the brief: the last reader has what a stranger has.
+        const read = await askJson<{ problems: ProofNote[] }>(
+          client,
+          {
+            model: PROOFREADER_MODEL,
+            thinking: { type: "adaptive" },
+            system: SOCIAL_PROOFREADER_SYSTEM,
+            output_config: { format: { type: "json_schema", schema: PROOF_SCHEMA } },
+            messages: [{ role: "user", content: socialProofText(copy) }],
+          },
+          "Social proofreader",
+        );
+        if (read.refused) {
+          problems = ["The proofreader declined to read this draft, so nobody has proofread it."];
+          break;
+        }
+        proof = read.value.problems;
+        if (proof.length === 0) break;
+      }
     }
     if (attempt === MAX_REVISIONS) break;
 
+    const proofNotes = (proof ?? []).map(f => `"${f.quote}": ${f.problem}`);
     const notes = problems.length
       ? problems
-      : [
+      : proofNotes.length
+        ? ["A proofreader who had only the post, and not the brief, tripped on these. Keep everything else as it is.", ...proofNotes]
+        : [
           ...judgement!.mustFix.map(f => `"${f.quote}": ${f.problem}`),
           ...Object.entries(judgement!.scores).filter(([, s]) => s < PASS_SCORE).map(([k, s]) => `An editor scored "${k}" ${s} of 5.`),
           `The editor's summary: ${judgement!.summary}`,
@@ -480,13 +509,14 @@ export async function writeSocial(id: string, brief: SocialBrief, options: Write
     beats: copy.beats,
     shows: brief.base.shows.map(s => s.date),
     status: "draft",
-    passed: problems.length === 0 && judgement !== null && passes(judgement),
+    passed: problems.length === 0 && judgement !== null && passes(judgement) && proof !== null && proof.length === 0,
     writtenOn: brief.base.today,
     writer: model,
     judge: JUDGE_MODEL,
     revisions,
     judgement,
-    unresolved: problems,
+    proof,
+    unresolved: [...problems, ...(proof ?? []).map(f => `Proofreading: "${f.quote}": ${f.problem}`)],
     lengths: Object.fromEntries((Object.keys(CHANNEL_LIMITS) as Array<keyof ChannelLengths>).map(c => [c, { length: lengths[c], limit: CHANNEL_LIMITS[c] }])),
   };
 }
@@ -525,6 +555,7 @@ export function printSocialDraft(draft: SocialDraft): void {
   console.log(`With the link: ${Object.entries(draft.lengths).map(([c, l]) => `${c} ${l.length}/${l.limit}`).join(", ")}`);
   if (draft.judgement) console.log(`Scores: ${JSON.stringify(draft.judgement.scores)}\nEditor: ${draft.judgement.summary}`);
   for (const f of draft.judgement?.mustFix ?? []) console.log(`Must fix: "${f.quote}": ${f.problem}`);
+  console.log(draft.proof == null ? "Proofread: not reached" : draft.proof.length ? "Proofread: tripped" : "Proofread: clean");
   for (const p of draft.unresolved) console.log(`Unresolved: ${p}`);
 }
 

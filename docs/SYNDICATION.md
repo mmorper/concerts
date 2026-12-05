@@ -423,7 +423,7 @@ diffable, reviewable and greppable.
 | `scripts/syndication/claim-cache.ts` | The claim-check verdict cache — keyed on a hash of (fact sheet + copy), not the slug alone |
 | `scripts/syndication/pause.ts` | The kill switch |
 | `scripts/syndication/run.ts` | Fan-out, jitter, partial-failure resume |
-| `scripts/liner-notes/write-social.ts` | The social writer: brief, writer, length and voice gates, judge. Writes drafts to `data/social-drafts/`; never posts |
+| `scripts/liner-notes/write-social.ts` | The social writer: brief, writer, length and voice gates, judge, proofreader. Writes drafts to `data/social-drafts/`; never posts |
 | `scripts/syndication/handles.ts` | `@artist` / `@venue` lookup; built out of refusals |
 | `scripts/syndication/harvest-handles.ts` | Proposes handles for review. Never a publish path |
 | `scripts/syndication/contact-sheet.ts` | Proofs the queue as a page. Reads only |

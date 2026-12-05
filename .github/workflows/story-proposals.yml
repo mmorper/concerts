@@ -9,8 +9,8 @@ name: Story Proposals
 #            (scripts/liner-notes/write.ts). Up to ten model calls a note.
 #   social   drafts the social post (caption, card line) for one drafted note,
 #            or for every passed note with no social draft, and has a second
-#            model judge it (scripts/liner-notes/write-social.ts). Up to six
-#            model calls a post.
+#            model judge it, then proofread it with no brief (scripts/liner-notes/write-social.ts).
+#            Up to ten model calls a post.
 #   leads    prints what "propose" would be given. No model call.
 #
 # Nothing here publishes or posts. Output is printed in the log and the run

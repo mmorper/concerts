@@ -16,11 +16,13 @@ import {
   writeSocial,
   SOCIAL_WRITER_SYSTEM,
   SOCIAL_JUDGE_SYSTEM,
+  SOCIAL_PROOFREADER_SYSTEM,
+  socialProofText,
   TAG_ALLOWANCE,
   type SocialBrief,
   type SocialCopy,
 } from '../../scripts/liner-notes/write-social'
-import { JUDGE_MODEL, MAX_REVISIONS, WRITER_FALLBACK_MODEL, WRITER_MODEL, type Judgement, type NoteDraft } from '../../scripts/liner-notes/write'
+import { JUDGE_MODEL, MAX_REVISIONS, PROOFREADER_MODEL, WRITER_FALLBACK_MODEL, WRITER_MODEL, type Judgement, type NoteDraft, type ProofNote } from '../../scripts/liner-notes/write'
 import { attendedShows, buildOnThisDayBrief } from '../../scripts/on-this-day/brief'
 import { candidateForDay } from '../../scripts/on-this-day/detect'
 import { BEATS_MAX, CAPTION_MAX, CHANNEL_LIMITS, HOOK_MAX } from '../../scripts/syndication/budgets'
@@ -341,7 +343,8 @@ const judgement = (over: Partial<Judgement> = {}): Judgement => ({
   ...over,
 })
 
-type Reply = { refusal: true } | { cutOff: true } | { copy: SocialCopy } | { judgement: Judgement }
+type Reply = { refusal: true } | { cutOff: true } | { copy: SocialCopy } | { judgement: Judgement } | { proof: ProofNote[] }
+const CLEAN: Reply = { proof: [] }
 
 function fakeClient(replies: Reply[]) {
   const calls: Array<Record<string, any>> = []
@@ -352,7 +355,7 @@ function fakeClient(replies: Reply[]) {
         const reply = replies[calls.length - 1]
         if (!reply) throw new Error(`unexpected call ${calls.length}`)
         if ('refusal' in reply) return { stop_reason: 'refusal', content: [] }
-        const body = 'copy' in reply ? reply.copy : 'judgement' in reply ? reply.judgement : {}
+        const body = 'copy' in reply ? reply.copy : 'judgement' in reply ? reply.judgement : 'proof' in reply ? { problems: reply.proof } : {}
         return { stop_reason: 'cutOff' in reply ? 'max_tokens' : 'end_turn', content: [{ type: 'text', text: JSON.stringify(body) }] }
       },
     },
@@ -362,10 +365,10 @@ function fakeClient(replies: Reply[]) {
 
 describe('writing a social draft', () => {
   it('writes on one model and judges on another, with the request shapes each needs', async () => {
-    const { client, calls } = fakeClient([{ copy: GOOD }, { judgement: judgement() }])
+    const { client, calls } = fakeClient([{ copy: GOOD }, { judgement: judgement() }, CLEAN])
     const draft = await writeSocial('otd-2026-07-31', otdBrief(), { client })
-    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, JUDGE_MODEL])
-    expect([WRITER_MODEL, JUDGE_MODEL]).toEqual(['claude-fable-5-2', 'claude-opus-5-5'])
+    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, JUDGE_MODEL, PROOFREADER_MODEL])
+    expect([WRITER_MODEL, JUDGE_MODEL, PROOFREADER_MODEL]).toEqual(['claude-fable-5-2', 'claude-opus-5-5', 'claude-opus-5-5'])
     expect(calls[0].thinking).toBeUndefined()
     expect(calls[0].system).toBe(SOCIAL_WRITER_SYSTEM)
     expect(calls[0].output_config.format.type).toBe('json_schema')
@@ -380,9 +383,9 @@ describe('writing a social draft', () => {
 
   it('does not spend a judge call on copy the gates reject, and tells the writer why', async () => {
     const over = { ...GOOD, caption: `Forty years ago today I saw The Band. ${'It was a long time ago. '.repeat(10)}` }
-    const { client, calls } = fakeClient([{ copy: over }, { copy: GOOD }, { judgement: judgement() }])
+    const { client, calls } = fakeClient([{ copy: over }, { copy: GOOD }, { judgement: judgement() }, CLEAN])
     const draft = await writeSocial('otd-2026-07-31', otdBrief(), { client })
-    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, WRITER_MODEL, JUDGE_MODEL])
+    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, WRITER_MODEL, JUDGE_MODEL, PROOFREADER_MODEL])
     expect(calls[1].messages).toHaveLength(3)
     expect(calls[1].messages[2].content).toContain(`the limit is ${CAPTION_MAX}`)
     expect(draft).toMatchObject({ passed: true, revisions: 1 })
@@ -390,7 +393,7 @@ describe('writing a social draft', () => {
 
   it("sends the judge's objections back for a rewrite", async () => {
     const poor = judgement({ scores: { worthTelling: 4, wasThere: 5, plain: 2, faithful: 5 }, mustFix: [{ quote: 'The first of', problem: 'reads as a slogan' }], summary: 'The hook is a slogan.' })
-    const { client, calls } = fakeClient([{ copy: GOOD }, { judgement: poor }, { copy: GOOD }, { judgement: judgement() }])
+    const { client, calls } = fakeClient([{ copy: GOOD }, { judgement: poor }, { copy: GOOD }, { judgement: judgement() }, CLEAN])
     const draft = await writeSocial('otd-2026-07-31', otdBrief(), { client })
     const feedback = calls[2].messages[2].content
     expect(feedback).toContain('"The first of": reads as a slogan')
@@ -421,9 +424,9 @@ describe('writing a social draft', () => {
   })
 
   it('tries the second writer once when the first declines, and stays on it', async () => {
-    const { client, calls } = fakeClient([{ refusal: true }, { copy: GOOD }, { judgement: judgement() }])
+    const { client, calls } = fakeClient([{ refusal: true }, { copy: GOOD }, { judgement: judgement() }, CLEAN])
     const draft = await writeSocial('otd-2026-07-31', otdBrief(), { client })
-    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, WRITER_FALLBACK_MODEL, JUDGE_MODEL])
+    expect(calls.map(c => c.model)).toEqual([WRITER_MODEL, WRITER_FALLBACK_MODEL, JUDGE_MODEL, PROOFREADER_MODEL])
     expect(WRITER_FALLBACK_MODEL).toBe('claude-opus-5-5')
     expect(draft.writer).toBe(WRITER_FALLBACK_MODEL)
   })
@@ -443,6 +446,37 @@ describe('writing a social draft', () => {
     const draft = await writeSocial('x', otdBrief(), { client })
     expect(draft).toMatchObject({ passed: false, judgement: null })
     expect(draft.unresolved.join(' ')).toContain('nobody has checked it')
+  })
+
+  it('has a proofreader read the post cold, and sends what it trips on back to the writer', async () => {
+    const tripped: Reply = { proof: [{ quote: 'and I was in the room', problem: 'It only says he was there.' }] }
+    const { client, calls } = fakeClient([{ copy: GOOD }, { judgement: judgement() }, tripped, { copy: GOOD }, { judgement: judgement() }, CLEAN])
+    const draft = await writeSocial('otd-2026-07-31', otdBrief(), { client })
+    expect(draft).toMatchObject({ passed: true, revisions: 1, proof: [] })
+    // The proofreader has the post and nothing else: no brief, no memories, no recent posts.
+    expect(calls[2].system).toBe(SOCIAL_PROOFREADER_SYSTEM)
+    expect(calls[2].messages).toEqual([{ role: 'user', content: socialProofText(GOOD) }])
+    expect(calls[3].messages.at(-1).content).toContain('and I was in the room')
+  })
+
+  it('does not pass a post the proofreader still trips on, or declined to read', async () => {
+    const tripped: Reply = { proof: [{ quote: 'x', problem: 'unclear' }] }
+    const replies: Reply[] = []
+    for (let i = 0; i <= MAX_REVISIONS; i++) replies.push({ copy: GOOD }, { judgement: judgement() }, tripped)
+    const stuck = await writeSocial('x', otdBrief(), { client: fakeClient(replies).client })
+    expect(stuck.passed).toBe(false)
+    expect(stuck.unresolved.join(' ')).toContain('Proofreading: "x": unclear')
+    const declined = await writeSocial('x', otdBrief(), { client: fakeClient([{ copy: GOOD }, { judgement: judgement() }, { refusal: true }]).client })
+    expect(declined).toMatchObject({ passed: false, proof: null })
+    expect(declined.unresolved.join(' ')).toContain('nobody has proofread it')
+  })
+
+  it('tells the writer and the judge that an On This Day post states no worked-out count and no "I was there" ending', () => {
+    for (const prompt of [SOCIAL_WRITER_SYSTEM, SOCIAL_JUDGE_SYSTEM]) {
+      expect(prompt).toContain('the first of twelve acts I saw that year')
+      expect(prompt).toContain('and I was in the room')
+    }
+    expect(SOCIAL_WRITER_SYSTEM).toContain('With no memory in the brief, that is the whole post')
   })
 
   it('throws on any other stop reason, from the writer or the judge', async () => {
