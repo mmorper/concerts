@@ -118,15 +118,14 @@ export function MapStep() {
               </ol>
             )}
             <div className="font-sans px-2 pb-1" style={{ fontSize: 12, color: 'var(--hiw-ink-3)' }}>
-              The closest venues I’ve been to, on a real street map
+              The nearest other venues in the archive, on a street map
             </div>
           </div>
         </div>
       )}
 
       <figcaption id="map-cap" className="hiw-figcaption px-4 sm:px-6 pb-5 pt-4">
-        Nothing here is drawn by hand. Each numbered pin is another venue from the archive, placed using the location
-        Google sent back.
+        Each numbered pin is another venue from the archive, placed at the location Google sent back.
       </figcaption>
     </figure>
   )

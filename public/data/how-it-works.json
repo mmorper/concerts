@@ -18,7 +18,7 @@
       "dek": "A few words in a spreadsheet become four decades of live music: maps, photos, setlists and sound.",
       "share": {
         "title": "How the Archive Is Built | Morperhaus Concert Archives",
-        "description": "Follow one real row of the spreadsheet as it becomes a pin on a street map, a band photo, song previews and the songs played that night. How {concerts} rows in a spreadsheet become {years} years of live music.",
+        "description": "Follow one real row of the spreadsheet as it becomes a pin on a street map, a band photo, song previews and the songs played that night. The archive has {concerts} rows like it, from {years} years of live music.",
         "image": "/og/how-it-works/the-archive.jpg",
         "card": "rendered",
         "subtitle": "A few words in a spreadsheet become forty years of live music."
@@ -28,10 +28,10 @@
       "id": "now-spinning",
       "path": "/how-it-works/now-spinning",
       "title": "Now Spinning",
-      "dek": "Play a record, and the TV shows where I heard it live. Here’s how.",
+      "dek": "Play a record, and the TV shows the concerts in my archive where that song was played.",
       "share": {
         "title": "How Now Spinning Works | Morperhaus Concert Archives",
-        "description": "Put a record on, and seconds later the TV knows the song and the concerts where it was heard live. How a Raspberry Pi, a Shazam fingerprint and forty years of setlists make it happen.",
+        "description": "Put a record on, and shortly afterwards the TV shows the song and the concerts where it was played live. A Raspberry Pi listens to the turntable, Shazam names the song, and the archive looks it up in its setlists.",
         "image": "/og/how-it-works/now-spinning.jpg",
         "card": "photo"
       }

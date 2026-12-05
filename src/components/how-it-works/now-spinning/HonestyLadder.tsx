@@ -30,7 +30,7 @@ const RUNGS: Record<RungId, { q: string; rule: string }> = {
   },
   seen: {
     q: 'I saw this band, but this song isn’t on their setlists.',
-    rule: 'Choose the words carefully. It depends on what the setlists can prove:',
+    rule: 'The wording depends on what the setlists can show:',
   },
   'cover-of-this': {
     q: 'I never saw this band, but I heard someone else play this song.',
@@ -253,7 +253,7 @@ export function HonestyLadder() {
       <figcaption id="ladder-cap" className="hiw-figcaption px-4 sm:px-6 pb-5" aria-live="polite">
         {settled
           ? hit?.rung === 'unknown' && EXAMPLES[sel].expect !== 'unknown'
-            ? 'The archive didn’t answer just now, so the screen would show only the song. That’s the first rule doing its job.'
+            ? 'The archive didn’t answer just now, so the screen would show only the song, as the first rule says.'
             : 'This is a live answer. The page just ran the same lookup as the TV, on the same archive.'
           : 'Asking the archive…'}
       </figcaption>

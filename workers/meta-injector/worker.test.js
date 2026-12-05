@@ -432,10 +432,10 @@ describe('meta-injector worker', () => {
     it('describes the How It Works landing page as the section, and the cascade as its chapter', async () => {
       const landing = await headOf('/how-it-works')
       expect(landing).toContain('<title>How It Works | Morperhaus Concert Archives</title>')
-      expect(landing).not.toContain('rows in a spreadsheet become')
+      expect(landing).not.toContain('one real row of the spreadsheet')
       const cascade = await headOf('/how-it-works/the-archive')
       expect(cascade).toContain('<title>How the Archive Is Built | Morperhaus Concert Archives</title>')
-      expect(cascade).toContain('rows in a spreadsheet become')
+      expect(cascade).toContain('one real row of the spreadsheet')
     })
 
     it.each([howItWorks.landing, ...howItWorks.chapters].map((p) => [p.path, p]))(
