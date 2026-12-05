@@ -173,6 +173,147 @@
       }
     },
     {
+      "id": "story-eight-acts-from-one-2003-bill-that-turn-up-on-other-nights",
+      "slug": "the-cure-s-fifteen-act-day-at-hyundai-pavilion",
+      "category": "personal",
+      "temporality": "evergreen",
+      "headline": "The Cure's fifteen-act day at Hyundai Pavilion",
+      "prose": "The Cure headlined a fifteen-act day at Hyundai Pavilion in San Bernardino in September 2003, and eight of the fourteen acts under them are ones I saw on other nights too: Berlin, Bow Wow Wow, Dramarama, Duran Duran, Echo and the Bunnymen, The English Beat, The Psychedelic Furs and Violent Femmes. My wife and I went, and the ones I was there for were The Cure, The English Beat, Echo and the Bunnymen and Duran Duran. We sat on the lawn through a long, hot day and stayed for all fifteen.\n\nI have seen The English Beat ten times, every one of them with my wife. The first was less than a month before that day, when they opened for The Human League at The Grove of Anaheim, and the tenth was at the Pacific Amphitheatre in July 2024.\n\nNo other big bill I have been to had as many acts that I saw on other nights too. The next most was five, at Huntington State Beach in October 2018, when Bad Religion, The Offspring, Pennywise, Rancid and The Interrupters all played under Social Distortion.",
+      "image": {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcZko4EQeQX9n-3i0WixED9wJTqmNxaQ1jd5ofNHRRceuKWWJDpeaw8OF6pxRD9flfG3RFE_XdsUGD3nGXrtZj-V1NaQLFQUmBbj37_1xDJAc2Tc4ZH806ylSsAMHEQijpbPT_R3w=s4800-h1200",
+        "alt": "Hyundai Pavilion",
+        "source": "venue",
+        "ref": "hyundai-pavilion"
+      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
+      "artists": [
+        "the-human-league",
+        "the-cure",
+        "social-distortion",
+        "the-english-beat"
+      ],
+      "venues": [
+        "the-grove-of-anaheim",
+        "hyundai-pavilion",
+        "huntington-state-beach",
+        "pacific-amphitheatre"
+      ],
+      "years": [
+        2003,
+        2018,
+        2024
+      ],
+      "tags": [
+        "#story"
+      ],
+      "deepLinks": [
+        {
+          "label": "The Cure",
+          "url": "/?scene=artists&artist=the-cure",
+          "type": "artist"
+        },
+        {
+          "label": "Hyundai Pavilion",
+          "url": "/?scene=venues&venue=hyundai-pavilion",
+          "type": "venue"
+        },
+        {
+          "label": "Berlin",
+          "url": "/?scene=artists&artist=berlin",
+          "type": "artist"
+        },
+        {
+          "label": "Bow Wow Wow",
+          "url": "/?scene=artists&artist=bow-wow-wow",
+          "type": "artist"
+        },
+        {
+          "label": "Dramarama",
+          "url": "/?scene=artists&artist=dramarama",
+          "type": "artist"
+        },
+        {
+          "label": "Duran Duran",
+          "url": "/?scene=artists&artist=duran-duran",
+          "type": "artist"
+        },
+        {
+          "label": "Echo and the Bunnymen",
+          "url": "/?scene=artists&artist=echo-and-the-bunnymen",
+          "type": "artist"
+        },
+        {
+          "label": "The English Beat",
+          "url": "/?scene=artists&artist=the-english-beat",
+          "type": "artist"
+        },
+        {
+          "label": "The Psychedelic Furs",
+          "url": "/?scene=artists&artist=the-psychedelic-furs",
+          "type": "artist"
+        },
+        {
+          "label": "Violent Femmes",
+          "url": "/?scene=artists&artist=violent-femmes",
+          "type": "artist"
+        },
+        {
+          "label": "The Human League",
+          "url": "/?scene=artists&artist=the-human-league",
+          "type": "artist"
+        },
+        {
+          "label": "The Grove of Anaheim",
+          "url": "/?scene=venues&venue=the-grove-of-anaheim",
+          "type": "venue"
+        },
+        {
+          "label": "Pacific Amphitheatre",
+          "url": "/?scene=venues&venue=pacific-amphitheatre",
+          "type": "venue"
+        },
+        {
+          "label": "Huntington State Beach",
+          "url": "/?scene=venues&venue=huntington-state-beach",
+          "type": "venue"
+        },
+        {
+          "label": "Bad Religion",
+          "url": "/?scene=artists&artist=bad-religion",
+          "type": "artist"
+        },
+        {
+          "label": "The Offspring",
+          "url": "/?scene=artists&artist=the-offspring",
+          "type": "artist"
+        },
+        {
+          "label": "Pennywise",
+          "url": "/?scene=artists&artist=pennywise",
+          "type": "artist"
+        },
+        {
+          "label": "The Cure setlist, September 2003",
+          "url": "/?scene=artists&artist=the-cure&show=2003-09-20",
+          "type": "setlist"
+        },
+        {
+          "label": "Social Distortion setlist, October 2018",
+          "url": "/?scene=artists&artist=social-distortion&show=2018-10-28",
+          "type": "setlist"
+        },
+        {
+          "label": "The Human League setlist, August 2003",
+          "url": "/?scene=artists&artist=the-human-league&show=2003-08-24",
+          "type": "setlist"
+        }
+      ],
+      "relatedSlugs": [],
+      "score": 36.8,
+      "detector": "story",
+      "publishedAt": "2026-10-30T12:00:00.000Z"
+    },
+    {
       "id": "guest-bridge-gwen-stefani-brian-setzer-you-re-the-boss",
       "slug": "gwen-stefani-walked-on-for-the-brian-setzer-orchestra",
       "category": "cultural",
@@ -879,6 +1020,102 @@
       "detector": "venue-loyalty",
       "publishedAt": "2026-07-06T12:07:53.758Z",
       "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
+    },
+    {
+      "id": "story-colin-hay-played-men-at-work-songs-then-men-at-work-played-c",
+      "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
+      "category": "personal",
+      "temporality": "evergreen",
+      "headline": "Colin Hay and Men At Work playing each other's songs",
+      "prose": "My wife and I saw Colin Hay for the first time in October 2017, at the Lincoln Theatre in Washington. Along with his own songs he played three Men At Work songs: Who Can It Be Now?, Down Under and Overkill. I was really impressed by him. He's a charismatic, entertaining performer.\n\nAlmost six years later we saw Men At Work at the Peacock Theater in Los Angeles, on a bill with UB40 and Smash Mouth. Early in their set they played two of Colin Hay's solo songs, Come Tumblin' Down and Can't Take This Town. I definitely remember that. He had played Come Tumblin' Down in Washington too. Men At Work also played the same three songs of theirs that he had, so I heard four songs on both nights.",
+      "image": {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLec9CoRJJbDSJiEw6UFs1J86k2oVoPZNoAZgMviAHjsd1Udj022yyq4MxgKecMveA7GR6rsuGLXzOBrGxYfDsUtRepQMz7Q1NqsQ2UP66VucQCIU-HA6L-kvkGjaTlkFgCRtDJq7A=s4800-h1200",
+        "alt": "Peacock Theater",
+        "source": "venue",
+        "ref": "peacock-theater"
+      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
+      "artists": [
+        "colin-hay",
+        "ub40"
+      ],
+      "venues": [
+        "lincoln-theatre",
+        "peacock-theater"
+      ],
+      "years": [
+        2017,
+        2023
+      ],
+      "tags": [
+        "#story"
+      ],
+      "deepLinks": [
+        {
+          "label": "Colin Hay",
+          "url": "/?scene=artists&artist=colin-hay",
+          "type": "artist"
+        },
+        {
+          "label": "Men At Work",
+          "url": "/?scene=artists&artist=men-at-work",
+          "type": "artist"
+        },
+        {
+          "label": "Lincoln Theatre",
+          "url": "/?scene=venues&venue=lincoln-theatre",
+          "type": "venue"
+        },
+        {
+          "label": "Who Can It Be Now?",
+          "url": "/?scene=artists&artist=men-at-work&show=2023-07-21",
+          "type": "setlist"
+        },
+        {
+          "label": "Down Under",
+          "url": "/?scene=artists&artist=men-at-work&show=2023-07-21",
+          "type": "setlist"
+        },
+        {
+          "label": "Peacock Theater",
+          "url": "/?scene=venues&venue=peacock-theater",
+          "type": "venue"
+        },
+        {
+          "label": "UB40",
+          "url": "/?scene=artists&artist=ub40",
+          "type": "artist"
+        },
+        {
+          "label": "Smash Mouth",
+          "url": "/?scene=artists&artist=smash-mouth",
+          "type": "artist"
+        },
+        {
+          "label": "Come Tumblin' Down",
+          "url": "/?scene=artists&artist=men-at-work&show=2023-07-21",
+          "type": "setlist"
+        },
+        {
+          "label": "Can't Take This Town",
+          "url": "/?scene=artists&artist=men-at-work&show=2023-07-21",
+          "type": "setlist"
+        },
+        {
+          "label": "Men At Work setlist, July 2023",
+          "url": "/?scene=artists&artist=men-at-work&show=2023-07-21",
+          "type": "setlist"
+        },
+        {
+          "label": "Colin Hay setlist, October 2017",
+          "url": "/?scene=artists&artist=colin-hay&show=2017-10-21",
+          "type": "setlist"
+        }
+      ],
+      "relatedSlugs": [],
+      "score": 36.8,
+      "detector": "story",
+      "publishedAt": "2026-06-17T12:00:00.000Z"
     },
     {
       "id": "story-three-gaps-of-about-two-years-and-the-busiest-year-after-the",
@@ -1939,7 +2176,7 @@
     }
   ],
   "metadata": {
-    "totalPosts": 20,
+    "totalPosts": 22,
     "totalGenerated": 107,
     "averageScore": 36.8,
     "lastPipelineRun": "2026-12-02T06:07:31.267Z",

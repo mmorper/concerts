@@ -6,7 +6,7 @@
     "2017-10-21",
     "2023-07-21"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": true,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -24,5 +24,6 @@
   },
   "proof": [],
   "unresolved": [],
-  "ownerNote": "Edited by hand on the owner's word, 2026-12-05: he said two phrasings did not read as a person's words (a sentence describing the pattern, and a stiff way of saying he noticed). Both replaced with plain statements close to what he said."
+  "ownerNote": "Edited by hand on the owner's word, 2026-12-05: he said two phrasings did not read as a person's words (a sentence describing the pattern, and a stiff way of saying he noticed). Both replaced with plain statements close to what he said.",
+  "approvedOn": "2026-12-05"
 }

@@ -78,9 +78,16 @@ function slugFor(headline: string, taken: Set<string>): string {
  */
 export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources, "media" | "venuesMetadata">, headline: string): PostImage {
   const newestFirst = [...shows].sort((a, b) => b.date.localeCompare(a.date));
+  // When the headline names acts on these bills, the note is about them, and a
+  // frame of someone else who played that night is the wrong picture: a note
+  // about the opener does not run under the headliner's photograph.
+  const subjects = new Set(
+    shows.flatMap(s => [s.headliner, ...(s.openers ?? [])]).filter(name => headline.includes(name)).map(name => normalizeArtistName(name)),
+  );
   for (const show of newestFirst) {
     const frames = sources.media
       .filter(a => a.kind === "image" && a.url && a.date === show.date && a.source === "personal")
+      .filter(a => subjects.size === 0 || subjects.has(a.artistNormalized ?? show.headlinerNormalized))
       .sort(
         (a, b) =>
           // The headliner's frames before anyone else's on the bill.
@@ -103,7 +110,10 @@ export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources,
       };
     }
   }
-  for (const show of newestFirst) {
+  // The venue the headline names, then a night one of its acts played, then the newest.
+  const rank = (s: PublishConcert) =>
+    headline.includes(s.venue) ? 0 : [s.headliner, ...(s.openers ?? [])].some(name => subjects.has(normalizeArtistName(name))) ? 1 : 2;
+  for (const show of [...newestFirst].sort((a, b) => rank(a) - rank(b))) {
     const url = getVenueImageUrl(show.venueNormalized, { venuesMetadata: sources.venuesMetadata } as ImageSources);
     if (url) return { url, alt: show.venue, source: "venue", ref: show.venueNormalized };
   }
@@ -136,6 +146,7 @@ export function buildLinks(text: string, shows: PublishConcert[], songsByDate: M
   const newestFirst = [...shows].sort((a, b) => b.date.localeCompare(a.date));
   for (const s of shows) {
     add(s.headliner, artistDeepLink(s.headlinerNormalized), "artist");
+    for (const opener of s.openers ?? []) add(opener, artistDeepLink(normalizeArtistName(opener)), "artist");
     add(s.venue, venueDeepLink(s.venueNormalized), "venue");
   }
   for (const s of newestFirst) {
@@ -151,10 +162,27 @@ export function buildLinks(text: string, shows: PublishConcert[], songsByDate: M
 
   const month = (date: string) =>
     new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
-  const headlinerHasSongs = (x: PublishConcert) => (songsByDate.get(x.date) ?? []).some(song => song.artist === x.headlinerNormalized);
-  const toldNewestFirst = nightsTold(text, shows).sort((a, b) => b.date.localeCompare(a.date));
-  for (const s of toldNewestFirst.filter(headlinerHasSongs).slice(0, MAX_SETLIST_LINKS)) {
-    links.push({ label: `${s.headliner} setlist, ${month(s.date)}`, url: setlistDeepLink(s.headlinerNormalized, s.date), type: "setlist" });
+  // Whose set the link under the note opens: the act on that bill the note
+  // talks about most, among those with songs on record. That is the headliner
+  // unless the note is about someone lower down.
+  const mentions = (name: string) => text.split(name).length - 1;
+  const setOf = (x: PublishConcert): { name: string; slug: string } | undefined => {
+    const withSongs = new Set((songsByDate.get(x.date) ?? []).map(song => song.artist));
+    return [x.headliner, ...(x.openers ?? [])]
+      .map((name, i) => ({ name, slug: i === 0 ? x.headlinerNormalized : normalizeArtistName(name), said: mentions(name), i }))
+      .filter(a => withSongs.has(a.slug))
+      .sort((a, b) => b.said - a.said || a.i - b.i)[0];
+  };
+  // The night the headline is about goes first: the share card takes its show
+  // from the first setlist link, and a note headed by one night must not be
+  // carded with another.
+  const headline = text.split("\n")[0];
+  const inHeadline = (x: PublishConcert) =>
+    Number(headline.includes(x.venue)) + Number([x.headliner, ...(x.openers ?? [])].some(name => headline.includes(name)));
+  const toldNewestFirst = nightsTold(text, shows).sort((a, b) => inHeadline(b) - inHeadline(a) || b.date.localeCompare(a.date));
+  for (const s of toldNewestFirst.filter(x => setOf(x)).slice(0, MAX_SETLIST_LINKS)) {
+    const act = setOf(s)!;
+    links.push({ label: `${act.name} setlist, ${month(s.date)}`, url: setlistDeepLink(act.slug, s.date), type: "setlist" });
   }
   if (links.length === 0) {
     const s = shows[shows.length - 1];
