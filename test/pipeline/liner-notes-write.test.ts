@@ -409,3 +409,33 @@ describe('who she was to him on the night', () => {
     expect(companionOn('2003-09-20')).toBe('I went with my wife')
   })
 })
+
+describe('what a note on the site has already told', () => {
+  it('lists story notes that tell a remembered night, and leaves out other notes and the note itself', async () => {
+    const { alreadyTold } = await import('../../scripts/liner-notes/write')
+    const proposal = { id: 'new-idea', shows: ['2003-09-20'] } as any
+    const memories = [{ id: 'm', show: '2003-09-20', fact: 'We sat on the lawn.' }]
+    const note = (id: string, detector: string, show: string) => ({ id, headline: `H ${id}`, prose: 'We sat on the lawn all day.', detector, deepLinks: [{ url: `/?scene=artists&artist=x&show=${show}` }] })
+    const told = alreadyTold(proposal, memories, [
+      note('story-older', 'story', '2003-09-20'),
+      note('story-new-idea', 'story', '2003-09-20'),
+      note('story-elsewhere', 'story', '1999-01-01'),
+      note('venue-thing', 'venue-ghost', '2003-09-20'),
+    ])
+    expect(told).toEqual([{ headline: 'H story-older', body: 'We sat on the lawn all day.' }])
+  })
+
+  it('shows them in the brief and stops a draft that repeats their words', async () => {
+    const { gateDraft, renderBrief, WRITER_SYSTEM, JUDGE_SYSTEM } = await import('../../scripts/liner-notes/write')
+    const brief: any = {
+      today: '2026-12-05', title: 'T', finding: 'F', otherNights: [], memories: [], checked: [],
+      shows: [{ date: '2003-09-20', weekday: 'Saturday', headliner: 'The Band', openers: [], venue: 'The Pavilion', cityState: 'Devore, California', setting: 'outdoor', attendedBy: 'me', setlists: [], photos: 0 }],
+      told: [{ headline: 'An older note', body: 'I stayed until the very last of the fifteen acts had finished playing that evening.' }],
+    }
+    expect(renderBrief(brief)).toContain('- "An older note": I stayed until')
+    const draft = { headline: 'A new note', body: 'I saw The Band in 2003. I stayed until the very last of the fifteen acts had finished playing that evening. Then I went home and thought about what else there was to say here.' }
+    expect(gateDraft(draft, brief).join(' ')).toContain('already in a note on the site')
+    expect(WRITER_SYSTEM).toContain('A memory he has told there is told')
+    expect(JUDGE_SYSTEM).toContain('a note already on the site tells')
+  })
+})

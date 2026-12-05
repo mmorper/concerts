@@ -166,7 +166,7 @@
         "Lee Rocker's role in Stray Cats, and whether he was in the Stray Cats lineups on the two Stray Cats bills in the archive",
         "Who wrote Rock This Town"
       ],
-      "status": "proposed",
+      "status": "declined",
       "proposedOn": "2026-12-05"
     },
     {
@@ -186,7 +186,78 @@
       "toCheck": [
         "The time difference between Maryland and Glasgow, if the note counts hours between the two shows"
       ],
-      "status": "proposed",
+      "status": "declined",
+      "proposedOn": "2026-12-05"
+    },
+    {
+      "id": "terri-nunn-walking-on-with-devo-after-five-berlin-bills",
+      "title": "Terri Nunn walking on with Devo, after five Berlin bills",
+      "finding": "Terri Nunn joined Devo at YouTube Theatre on 2023-11-16 for Beautiful World. Berlin has been on five bills I was at, three as headliner and two lower down, from 2003-09-20 to 2022-08-18. The first of those was the fifteen-act Cure bill at Hyundai Pavilion.",
+      "shows": [
+        "2003-09-20",
+        "2007-06-02",
+        "2008-11-28",
+        "2014-05-02",
+        "2022-08-18",
+        "2023-11-16"
+      ],
+      "overlap": "Gwen Stefani Walked On for The Brian Setzer Orchestra is the same kind of note about a different guest. Eight acts from one 2003 bill mentions Berlin but not the Devo night. This one links a guest spot to five earlier bills.",
+      "questions": [
+        "Did you know she was going to come out with Devo, or was it a surprise?",
+        "Which of the five Berlin nights do you remember best?"
+      ],
+      "toCheck": [
+        "That Terri Nunn is the singer of Berlin and sang with them on the Berlin nights in the archive.",
+        "Whether Berlin was also on the bill at YouTube Theatre on 2023-11-16; the leads do not say.",
+        "That Beautiful World is a Devo song."
+      ],
+      "status": "written",
+      "proposedOn": "2026-12-05"
+    },
+    {
+      "id": "four-acts-from-1985-and-1986-that-i-did-not-see-again-for-ov",
+      "title": "Four acts from 1985 and 1986 that I did not see again for over thirty years",
+      "finding": "I saw New Order on 1985-08-23, Thompson Twins on 1985-11-02, Blancmange on 1986-02-15 and The Alarm on 1986-04-12, all within eight months. I did not see any of them again for 32 to 40 years. The Alarm came back on 2018-05-12, New Order on 2022-10-07, and Thompson Twins and Blancmange together on 2026-09-16.",
+      "shows": [
+        "1985-08-23",
+        "1985-11-02",
+        "1986-02-15",
+        "1986-04-12",
+        "2018-05-12",
+        "2022-10-07",
+        "2026-09-16"
+      ],
+      "overlap": "The Thompson Twins and Blancmange in Glasgow note covers two of the four. This adds New Order and The Alarm, and is about the four starting in the same eight months.",
+      "questions": [
+        "Did you go to the later shows because you had seen these acts in the 1980s, or for other reasons?",
+        "Was anyone with you at both an early show and its return?"
+      ],
+      "toCheck": [
+        "Whether each act toured the United States between the two dates, or was inactive for part of that time.",
+        "Whether the lineups at the later shows were the same as in 1985 and 1986."
+      ],
+      "status": "declined",
+      "proposedOn": "2026-12-05"
+    },
+    {
+      "id": "the-english-beat-on-ten-bills-half-of-them-under-someone-els",
+      "title": "The English Beat on ten bills, half of them under someone else's name",
+      "finding": "The English Beat has been on ten bills I was at, from 2003-08-24 to 2024-07-26. They headlined five and were lower down on the other five. One of the ten was the fifteen-act Cure bill at Hyundai Pavilion on 2003-09-20.",
+      "shows": [
+        "2003-08-24",
+        "2003-09-20",
+        "2024-07-26"
+      ],
+      "overlap": "Eight acts from one 2003 bill mentions The English Beat's place on the Cure bill. Crowded House: From Opener to Headliner is a similar idea for another act. This one is about ten bills over 21 years, split evenly between headlining and supporting. The leads give only three of the ten dates, so the other seven need pulling from the archive.",
+      "questions": [
+        "On the five nights they were lower down, were you there for The English Beat or for the headliner?",
+        "Is there one of the ten you remember better than the rest?"
+      ],
+      "toCheck": [
+        "Whether the act billed as The English Beat had the same lineup across 2003 to 2024; more than one version of the band has toured.",
+        "That the band is known as The Beat outside North America, if the note mentions the name."
+      ],
+      "status": "written",
       "proposedOn": "2026-12-05"
     }
   ]

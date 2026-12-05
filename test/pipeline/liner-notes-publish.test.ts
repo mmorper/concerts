@@ -331,4 +331,16 @@ describe('links for a note about an act lower on the bill', () => {
     const footer = buildLinks('I saw Late Act at The Amphitheatre with Support Act.', shows, songs).filter(l => l.label.includes(' setlist, '))
     expect(footer.map(l => l.label)).toEqual(['Late Act setlist, July 2026'])
   })
+
+  it('makes no setlist link when the act the note is about has no songs on record', () => {
+    const onlyHeadliner = new Map([['2026-07-31', [{ name: 'Old Song', artist: 'late-act' }]]])
+    const text = 'Support Act played under Late Act at The Amphitheatre. It was the third time I had seen Support Act.'
+    expect(buildLinks(text, shows, onlyHeadliner).filter(l => l.type === 'setlist')).toEqual([])
+  })
+
+  it('takes the act the headline names as the one the note is about, however often the headliner comes up', () => {
+    const onlyHeadliner = new Map([['2026-07-31', [{ name: 'Old Song', artist: 'late-act' }]]])
+    const text = 'Support Act, under other bands\nThey played under Late Act at The Amphitheatre, and Late Act were on the same stage a year later.'
+    expect(buildLinks(text, shows, onlyHeadliner).filter(l => l.type === 'setlist')).toEqual([])
+  })
 })

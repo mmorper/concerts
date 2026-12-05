@@ -1,0 +1,41 @@
+{
+  "id": "the-english-beat-on-ten-bills-half-of-them-under-someone-els",
+  "headline": "The English Beat, headlining and under other bands",
+  "body": "The English Beat are probably the band my wife and I most like going to see, and five of the ten times we have seen them it was somebody else's show. It never takes much to get us out to see Dave Wakeling. They played under The Human League, under The Cure on the fifteen-act day at Hyundai Pavilion, and later under Squeeze, The Aquabats! and X.\n\nWe had been seeing them for five years before we saw them headline, at The Coach House in San Juan Capistrano in 2008. The fifth time we saw them headline was in 2024 at the Pacific Amphitheatre in Costa Mesa, on the same stage where they had played under The Aquabats! in 2021 and under X in 2023.",
+  "shows": [
+    "2003-08-24",
+    "2003-09-20",
+    "2008-09-06",
+    "2012-04-27",
+    "2021-08-14",
+    "2023-07-30",
+    "2024-07-26"
+  ],
+  "status": "published",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every count and date checks out against the full list: ten English Beat bills, all with your wife, five headlined (first in 2008 at The Coach House, fifth in 2024 at the Pacific Amphitheatre), and the five support slots are named correctly. The note is short and plain, uses its one memory in your own sense, and names the Hyundai Pavilion day only in a clause, so it can go up as it stands."
+  },
+  "proof": [
+    {
+      "quote": "under The Aquabats! in 2021 and under X the summer before",
+      "problem": "Coming right after \"in 2021\", \"the summer before\" could mean 2020 or the summer before the 2024 show, so the reader can't tell when the X show was."
+    }
+  ],
+  "unresolved": [
+    "Proofreading: \"under The Aquabats! in 2021 and under X the summer before\": Coming right after \"in 2021\", \"the summer before\" could mean 2020 or the summer before the 2024 show, so the reader can't tell when the X show was."
+  ],
+  "ownerNote": "Edited by hand, 2026-12-05: the proofreader's one point fixed (which summer the X show was), and a sentence about Dave Wakeling added at the owner's request, in his meaning. Approved by the owner with that addition.",
+  "approvedOn": "2026-12-05"
+}

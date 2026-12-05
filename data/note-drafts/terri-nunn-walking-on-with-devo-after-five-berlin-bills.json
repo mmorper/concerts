@@ -1,0 +1,40 @@
+{
+  "id": "terri-nunn-walking-on-with-devo-after-five-berlin-bills",
+  "headline": "Terri Nunn coming out with Devo",
+  "body": "Terri Nunn of Berlin came out with Devo to sing Beautiful World at YouTube Theatre in November 2023. I was there with my wife, and I had no idea Terri Nunn would walk on. I had seen Berlin five times by then, three of them headlining shows, going back to the fifteen-act Cure day at Hyundai Pavilion in 2003.\n\nAlmost fifteen years before the Devo night she had walked out on the tables at The Coach House, a place where the crowd sits at long, narrow tables and nobody is allowed up to stand or dance. I was at that one with my wife and some friends from high school.\n\nMy wife and I also saw Berlin at Rams Head Center Stage in Maryland in 2014 and liked that show. Terri Nunn comes from Orange County, same as us, so the night reminded us of home.",
+  "shows": [
+    "2003-09-20",
+    "2007-06-02",
+    "2008-11-28",
+    "2014-05-02",
+    "2022-08-18",
+    "2023-11-16"
+  ],
+  "status": "published",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every count, date and gap checks out against the brief: five Berlin bills, three as headliner, and almost fifteen years from The Coach House to the Devo night. The memories stay within what you gave, and the Cure day is only named, not retold. It reads plainly as your own and can go up as it stands; the only possible tightening is the Maryland paragraph, which adds a third night without adding much to the Devo surprise."
+  },
+  "proof": [
+    {
+      "quote": "I was there with my wife and had no idea she was coming.",
+      "problem": "Because \"my wife\" is the nearest woman mentioned, \"she\" could be read as the wife rather than Terri Nunn."
+    }
+  ],
+  "unresolved": [
+    "Proofreading: \"I was there with my wife and had no idea she was coming.\": Because \"my wife\" is the nearest woman mentioned, \"she\" could be read as the wife rather than Terri Nunn."
+  ],
+  "ownerNote": "Edited by hand, 2026-12-05, to fix the one thing the proofreader tripped on (\"she\" could be read as his wife). Approved by the owner as shown to him.",
+  "approvedOn": "2026-12-05"
+}

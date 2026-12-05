@@ -82,6 +82,106 @@
       "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
+      "id": "story-the-english-beat-on-ten-bills-half-of-them-under-someone-els",
+      "slug": "the-english-beat-headlining-and-under-other-bands",
+      "category": "personal",
+      "temporality": "evergreen",
+      "headline": "The English Beat, headlining and under other bands",
+      "prose": "The English Beat are probably the band my wife and I most like going to see, and five of the ten times we have seen them it was somebody else's show. It never takes much to get us out to see Dave Wakeling. They played under The Human League, under The Cure on the fifteen-act day at Hyundai Pavilion, and later under Squeeze, The Aquabats! and X.\n\nWe had been seeing them for five years before we saw them headline, at The Coach House in San Juan Capistrano in 2008. The fifth time we saw them headline was in 2024 at the Pacific Amphitheatre in Costa Mesa, on the same stage where they had played under The Aquabats! in 2021 and under X in 2023.",
+      "image": {
+        "url": "/images/shows/2023-07-30-the-english-beat-01.jpg",
+        "alt": "The English Beat at Pacific Amphitheatre",
+        "source": "show",
+        "ref": "the-english-beat",
+        "credit": "Mike Morper · 30 July 2023",
+        "shotOn": "2023-07-30",
+        "crop": {
+          "h": 0.7502,
+          "w": 0.8,
+          "x": 0.1292,
+          "y": 0.0637
+        }
+      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
+      "artists": [
+        "the-english-beat",
+        "the-human-league",
+        "the-cure",
+        "squeeze",
+        "the-aquabats",
+        "x"
+      ],
+      "venues": [
+        "the-grove-of-anaheim",
+        "hyundai-pavilion",
+        "the-coach-house",
+        "rams-head-live-baltimore",
+        "pacific-amphitheatre"
+      ],
+      "years": [
+        2003,
+        2008,
+        2012,
+        2021,
+        2023,
+        2024
+      ],
+      "tags": [
+        "#story"
+      ],
+      "deepLinks": [
+        {
+          "label": "The English Beat",
+          "url": "/?scene=artists&artist=the-english-beat",
+          "type": "artist"
+        },
+        {
+          "label": "The Human League",
+          "url": "/?scene=artists&artist=the-human-league",
+          "type": "artist"
+        },
+        {
+          "label": "The Cure",
+          "url": "/?scene=artists&artist=the-cure",
+          "type": "artist"
+        },
+        {
+          "label": "Hyundai Pavilion",
+          "url": "/?scene=venues&venue=hyundai-pavilion",
+          "type": "venue"
+        },
+        {
+          "label": "Squeeze",
+          "url": "/?scene=artists&artist=squeeze",
+          "type": "artist"
+        },
+        {
+          "label": "The Aquabats!",
+          "url": "/?scene=artists&artist=the-aquabats",
+          "type": "artist"
+        },
+        {
+          "label": "X",
+          "url": "/?scene=artists&artist=x",
+          "type": "artist"
+        },
+        {
+          "label": "The Coach House",
+          "url": "/?scene=venues&venue=the-coach-house",
+          "type": "venue"
+        },
+        {
+          "label": "Pacific Amphitheatre",
+          "url": "/?scene=venues&venue=pacific-amphitheatre",
+          "type": "venue"
+        }
+      ],
+      "relatedSlugs": [],
+      "score": 36.8,
+      "detector": "story",
+      "publishedAt": "2026-11-19T12:00:00.000Z"
+    },
+    {
       "id": "opener-to-headliner-crowded-house",
       "slug": "crowded-house-from-opener-to-headliner",
       "category": "cultural",
@@ -313,11 +413,6 @@
         {
           "label": "Social Distortion setlist, October 2018",
           "url": "/?scene=artists&artist=social-distortion&show=2018-10-28",
-          "type": "setlist"
-        },
-        {
-          "label": "The Human League setlist, August 2003",
-          "url": "/?scene=artists&artist=the-human-league&show=2003-08-24",
           "type": "setlist"
         }
       ],
@@ -862,6 +957,102 @@
       "detector": "full-circle",
       "publishedAt": "2026-08-10T09:25:37.420Z",
       "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
+    },
+    {
+      "id": "story-terri-nunn-walking-on-with-devo-after-five-berlin-bills",
+      "slug": "terri-nunn-coming-out-with-devo",
+      "category": "personal",
+      "temporality": "evergreen",
+      "headline": "Terri Nunn coming out with Devo",
+      "prose": "Terri Nunn of Berlin came out with Devo to sing Beautiful World at YouTube Theatre in November 2023. I was there with my wife, and I had no idea Terri Nunn would walk on. I had seen Berlin five times by then, three of them headlining shows, going back to the fifteen-act Cure day at Hyundai Pavilion in 2003.\n\nAlmost fifteen years before the Devo night she had walked out on the tables at The Coach House, a place where the crowd sits at long, narrow tables and nobody is allowed up to stand or dance. I was at that one with my wife and some friends from high school.\n\nMy wife and I also saw Berlin at Rams Head Center Stage in Maryland in 2014 and liked that show. Terri Nunn comes from Orange County, same as us, so the night reminded us of home.",
+      "image": {
+        "url": "/images/shows/2023-11-16-devo-04.jpg",
+        "alt": "Devo at YouTube Theatre",
+        "source": "show",
+        "ref": "devo",
+        "credit": "Mike Morper · 16 November 2023",
+        "shotOn": "2023-11-16",
+        "crop": {
+          "h": 0.8334,
+          "w": 0.5003,
+          "x": 0.3044,
+          "y": 0.1666
+        }
+      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
+      "artists": [
+        "devo",
+        "berlin"
+      ],
+      "venues": [
+        "hyundai-pavilion",
+        "the-coach-house",
+        "rams-head-center-stage",
+        "pacific-amphitheatre",
+        "youtube-theatre"
+      ],
+      "years": [
+        2003,
+        2007,
+        2008,
+        2014,
+        2022,
+        2023
+      ],
+      "tags": [
+        "#story"
+      ],
+      "deepLinks": [
+        {
+          "label": "Devo",
+          "url": "/?scene=artists&artist=devo",
+          "type": "artist"
+        },
+        {
+          "label": "Berlin",
+          "url": "/?scene=artists&artist=berlin",
+          "type": "artist"
+        },
+        {
+          "label": "Beautiful World",
+          "url": "/?scene=artists&artist=devo&show=2023-11-16",
+          "type": "setlist"
+        },
+        {
+          "label": "YouTube Theatre",
+          "url": "/?scene=venues&venue=youtube-theatre",
+          "type": "venue"
+        },
+        {
+          "label": "Hyundai Pavilion",
+          "url": "/?scene=venues&venue=hyundai-pavilion",
+          "type": "venue"
+        },
+        {
+          "label": "The Coach House",
+          "url": "/?scene=venues&venue=the-coach-house",
+          "type": "venue"
+        },
+        {
+          "label": "Rams Head Center Stage",
+          "url": "/?scene=venues&venue=rams-head-center-stage",
+          "type": "venue"
+        },
+        {
+          "label": "Devo setlist, November 2023",
+          "url": "/?scene=artists&artist=devo&show=2023-11-16",
+          "type": "setlist"
+        },
+        {
+          "label": "Berlin setlist, May 2014",
+          "url": "/?scene=artists&artist=berlin&show=2014-05-02",
+          "type": "setlist"
+        }
+      ],
+      "relatedSlugs": [],
+      "score": 36.8,
+      "detector": "story",
+      "publishedAt": "2026-08-09T12:00:00.000Z"
     },
     {
       "id": "venue-loyalty-pacific-amphitheatre",
@@ -2195,7 +2386,7 @@
     }
   ],
   "metadata": {
-    "totalPosts": 22,
+    "totalPosts": 24,
     "totalGenerated": 107,
     "averageScore": 36.8,
     "lastPipelineRun": "2026-12-02T06:07:31.267Z",

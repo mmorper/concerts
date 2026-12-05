@@ -82,6 +82,8 @@ export interface Brief {
    */
   otherNights: OtherNight[];
   memories: OwnerFact[];
+  /** Notes already on the site that tell one of these nights. The new note does not tell it again. */
+  told?: Array<{ headline: string; body: string }>;
   /** Facts from outside the archive that have been verified. Unverified ones are not passed on. */
   checked: string[];
 }
@@ -95,6 +97,30 @@ export interface BriefSources {
   settingOf?: (venueNormalized: string) => VenueSetting;
   /** Which billings are one act, and which acts share a member. Without it only exact names match. */
   aliases?: AliasMap;
+  /** Notes on the site, so a new note does not tell again what one of them tells. */
+  published?: PublishedNote[];
+}
+
+/** As much of a published note as the brief needs. */
+export interface PublishedNote {
+  id: string;
+  headline: string;
+  prose: string;
+  detector?: string;
+  deepLinks?: Array<{ url: string }>;
+}
+
+/**
+ * Story notes on the site that tell one of the nights he has a memory of. His
+ * memory of a night is told once: three drafts in a row retold the same day on
+ * a lawn because each brief carried it as if new.
+ */
+export function alreadyTold(proposal: Proposal, memories: OwnerFact[], published: PublishedNote[]): Array<{ headline: string; body: string }> {
+  const remembered = new Set(memories.map(m => m.show));
+  return published
+    .filter(n => n.detector === "story" && n.id !== `story-${proposal.id}`)
+    .filter(n => (n.deepLinks ?? []).some(l => [...remembered].some(d => l.url.includes(`show=${d}`))))
+    .map(n => ({ headline: n.headline, body: n.prose }));
 }
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -159,13 +185,16 @@ export function buildBrief(proposal: Proposal, sources: BriefSources): Brief {
       photos: sources.photos.filter(p => p.date === date && p.source === "personal").length,
     };
   });
+  const memories = memoriesOf(loadOwnerFacts(sources.ownerFacts), proposal.shows);
+  const told = alreadyTold(proposal, memories, sources.published ?? []);
   return {
     today: sources.today,
     title: proposal.title,
     finding: proposal.finding,
     shows,
     otherNights: otherNightsOf(proposal, sources),
-    memories: memoriesOf(loadOwnerFacts(sources.ownerFacts), proposal.shows),
+    memories,
+    ...(told.length ? { told } : {}),
     checked: proposal.checked ?? [],
   };
 }
@@ -208,6 +237,13 @@ export function renderBrief(brief: Brief): string {
       lines.push(`- (${s.date}) Nothing. I have not been asked about this show, so the note states no memory, feeling or impression of it.`);
     }
   } else lines.push("- Nothing. I have not been asked about these shows, so the note states no memory, feeling or impression.");
+  if (brief.told?.length) {
+    lines.push(
+      "",
+      "Notes already on the site that tell some of these nights. A reader may have read them. Do not tell again what they tell: none of their memories, details or sentences. If this note needs one of those nights, name it in a clause and go on to what is new here:",
+    );
+    for (const t of brief.told) lines.push(`- "${t.headline}": ${t.body.replace(/\s*\n+\s*/g, " ")}`);
+  }
   lines.push("", "Verified facts from outside the archive:");
   lines.push(...(brief.checked.length ? brief.checked.map(c => `- ${c}`) : ["- None."]));
   return lines.join("\n");
@@ -234,6 +270,7 @@ You are given a brief. It is everything you know. Write the note as him, in the 
 What a note is
 - It is built on the finding in the brief: something the record of his shows turns up, such as a pattern across years or a connection between two nights. The note makes that finding clear to a reader who has never heard of the bands.
 - He was at every show in the brief. Write as someone who was there, never as a reporter covering an event. Say "I". Say "we" only where the brief says who the others were: a show he went to with his wife ("my wife"; for a show the brief says was before they married she is "my girlfriend" or "my girlfriend, now my wife", and never "my wife at the time"), or a memory of his that says who he was with.
+- If the brief lists notes already on the site, a reader may have read them. A memory he has told there is told: do not tell it again here, however good it is, and do not borrow that note's details to fill this one out. Naming the night in a clause is enough ("the fifteen-act day at Hyundai Pavilion"). This note earns its place with what those notes do not say.
 - If the brief gives things he remembers, use them where they belong, in his meaning and without embroidering them. The note is still about the finding; it is not a retelling of what he remembers. Tell what he remembers in your own words and more briefly than he gave it, keeping the particulars that make it his: who he met (a performer by name; anyone else as "my neighbor", "a friend"), how he got there, what went wrong. Leave out only what has nothing to do with the finding or the night. Do not copy his sentences. If the brief gives no memories, state none: no feelings, no weather, no crowd, no "I remember", no impression of how anything looked or sounded.
 
 Facts
@@ -325,6 +362,12 @@ export function gateDraft(draft: Draft, brief: Brief): string[] {
     brief.shows.flatMap(s => [s.headliner, ...s.openers, s.venue, s.cityState]),
   );
   if (copied) problems.push(`"${copied}…" is copied from what he said. Retell it in fewer words of your own, or leave it out.`);
+  const retold = copiedRun(
+    draft.body,
+    (brief.told ?? []).map(t => t.body),
+    brief.shows.flatMap(s => [s.headliner, ...s.openers, s.venue, s.cityState]),
+  );
+  if (retold) problems.push(`"${retold}…" is already in a note on the site. Do not tell that part again; say what is new here.`);
   const WE = /\b[Ww]e\b|\b[Oo]ur\b|\b[Uu]s\b/;
   const company = brief.shows.some(s => s.attendedBy === "both") || brief.memories.some(m => WE.test(m.fact));
   if (WE.test(text) && !company) {
@@ -395,6 +438,7 @@ List under mustFix anything that cannot be published, quoting the words:
 - a sentence that describes the pattern instead of telling what happened ("this time the borrowing went the other way"), or wording nobody uses in conversation ("I noticed it as it happened")
 - a fact attributed to his archive, his records, a setlist or data ("the setlist has", "my archive credits") instead of simply stated
 - a memory from the brief copied out sentence for sentence
+- a memory or detail that a note already on the site tells (the brief lists them), told again here beyond a clause naming the night
 An empty list means nothing must change. Then give a summary of one or two sentences for the owner.`;
 
 export function passes(j: Judgement): boolean {
@@ -640,6 +684,7 @@ async function main() {
     setlists: readJson<{ entries: LeadSetlist[] }>(data("setlists-cache.json"), { entries: [] }).entries,
     photos: readJson<{ assets: LeadPhoto[] }>(data("media-index.json"), { assets: [] }).assets,
     ownerFacts: readJson<unknown>(join(root, "data/owner-facts.json"), {}),
+    published: readJson<{ posts: PublishedNote[] }>(data("liner-notes.json"), { posts: [] }).posts,
     today: todayIn(),
     aliases: buildAliasMap(readJson<unknown>(join(root, "data/artist-aliases.json"), {})),
   };
