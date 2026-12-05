@@ -21,24 +21,24 @@ const RUNGS: Record<RungId, { q: string; rule: string }> = {
     rule: 'Show the song and nothing else. Don’t guess.',
   },
   heard: {
-    q: 'I saw this band play this song.',
+    q: 'We saw this band play this song.',
     rule: 'Say how many times, and list the concerts. Opening acts count too.',
   },
   'seen-cover': {
-    q: 'I saw this band, but I heard someone else play this song.',
+    q: 'We saw this band, but we heard someone else play this song.',
     rule: 'Say who played it.',
   },
   seen: {
-    q: 'I saw this band, but this song isn’t on their setlists.',
+    q: 'We saw this band, but this song isn’t on their setlists.',
     rule: 'The wording depends on what the setlists can show:',
   },
   'cover-of-this': {
-    q: 'I never saw this band, but I heard someone else play this song.',
+    q: 'We never saw this band, but we heard someone else play this song.',
     rule: 'Say who played it, and when.',
   },
   covers: {
-    q: 'I never saw this band, but I heard other bands play some of their songs.',
-    rule: 'Say how many of their songs I’ve heard that way.',
+    q: 'We never saw this band, but we heard other bands play some of their songs.',
+    rule: 'Say how many of their songs we’ve heard that way.',
   },
   none: {
     q: 'None of the above.',

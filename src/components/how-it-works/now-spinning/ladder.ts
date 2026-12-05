@@ -7,6 +7,7 @@
  * written for this page.
  */
 import { lookup, unknownTrack, type Loader } from '../../../../workers/now-spinning/src/identify'
+import type { LookupOptions } from '../../../../workers/now-spinning/src/identify'
 import type { Track, TrackInput } from '../../../../workers/now-spinning/src/types'
 
 export type RungId = 'unknown' | 'heard' | 'seen-cover' | 'seen' | 'cover-of-this' | 'covers' | 'none'
@@ -96,9 +97,13 @@ export function siteLoader(base = '/data/now-spinning/'): Loader {
   }
 }
 
-export async function ask(input: TrackInput, load: Loader): Promise<Track> {
+/**
+ * No names are passed: they are the Worker's secrets and this page is public, so the answer here
+ * says "one of us" where the TV at home says a name.
+ */
+export async function ask(input: TrackInput, load: Loader, opts: LookupOptions = {}): Promise<Track> {
   try {
-    return await lookup(input, load)
+    return await lookup(input, load, opts)
   } catch {
     return unknownTrack(input)
   }

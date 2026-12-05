@@ -24,14 +24,18 @@ export interface Memory {
   /** The tidied title and act name the archive compares. */
   titleKey: string
   actKey: string
-  /** Every night the act was seen, oldest first. */
+  /** Every night the act was seen, oldest first. Shows that haven't happened yet are left out, as on the TV. */
   nights: MemoryNight[]
   /** The TV's answer for the same song. */
   track: Track
 }
 
-export async function memoryOf(input: { artist: string; title: string }, load: Loader): Promise<Memory | null> {
-  const [track, manifest] = await Promise.all([ask(input, load), load('manifest.json') as Promise<Manifest | null>])
+export async function memoryOf(
+  input: { artist: string; title: string },
+  load: Loader,
+  today = new Date().toISOString().slice(0, 10),
+): Promise<Memory | null> {
+  const [track, manifest] = await Promise.all([ask(input, load, { today }), load('manifest.json') as Promise<Manifest | null>])
   if (!manifest || track.screen === 'unknown') return null
   const actKey = actKeysFor(input.artist).find((k) => manifest.acts[k])
   if (!actKey) return null
@@ -45,7 +49,10 @@ export async function memoryOf(input: { artist: string; title: string }, load: L
   return {
     titleKey: foldSongTitle(input.title),
     actKey,
-    nights: act.nights.map((n, i) => ({ date: n.d, venue: n.venue, hasSetlist: n.setlist, heard: heardOn.has(i) })),
+    // The index lists upcoming shows too; the TV counts a show once its date has passed.
+    nights: act.nights
+      .map((n, i) => ({ date: n.d, venue: n.venue, hasSetlist: n.setlist, heard: heardOn.has(i) }))
+      .filter((n) => n.date < today),
     track,
   }
 }
