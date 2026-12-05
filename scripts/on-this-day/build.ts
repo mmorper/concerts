@@ -255,7 +255,7 @@ export function narrativeFacts(
   );
 
   if (byArtist.length === 1) {
-    facts.push(`This is the ONLY time I have seen ${show.headliner}. Once, and never again.`);
+    facts.push(`I have seen ${show.headliner} once: this show.`);
   } else {
     const index = byArtist.findIndex((c) => c.date === show.date);
     const asOpener = [...openedOn];
@@ -279,18 +279,18 @@ export function narrativeFacts(
       facts.push(
         `${byArtist.length - asOpener.length} of those ${byArtist.length} were headline sets. ` +
           `Exactly ${asOpener.length} was not: ${bills.join(", ")}. ` +
-          `THIS post is about ${show.date}, where ${show.headliner} headlined.`
+          `On ${show.date} ${show.headliner} headlined.`
       );
     }
     if (index === 0) {
       const next = byArtist[1];
       const gap = Number(next.date.slice(0, 4)) - year;
       facts.push(
-        `It was the FIRST time. I did not see them again until ${next.date.slice(0, 4)}` +
-          (gap >= 5 ? ` — ${gap} years later.` : ".")
+        `It was the first time. I next saw them in ${next.date.slice(0, 4)}` +
+          (gap >= 5 ? `, ${gap} years later.` : ".")
       );
     } else if (index === byArtist.length - 1) {
-      facts.push(`It is the most recent time I have seen them, and the last so far.`);
+      facts.push(`It is the most recent time I have seen them.`);
     }
     // A long silence on either side is the most reliably interesting shape here.
     // The forward gap is skipped on a first show because the branch above has
@@ -339,14 +339,13 @@ export function narrativeFacts(
       );
     }
   }
-  if (thisShow?.genre) facts.push(`Filed under ${thisShow.genre}.`);
 
   // ── The room ───────────────────────────────────────────────────────────────
   const atVenue = concerts.filter((c) => c.venueNormalized === show.venueNormalized);
   if (atVenue.length > 1) {
     facts.push(`I have been to ${show.venue} ${atVenue.length} times in all.`);
   } else {
-    facts.push(`This is the only show I have ever seen at ${show.venue}.`);
+    facts.push(`It is the one show I have been to at ${show.venue}.`);
   }
 
   // ── The year around it ─────────────────────────────────────────────────────

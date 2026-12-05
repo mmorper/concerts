@@ -39,7 +39,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const MODEL_SITES = [
   { file: "scripts/generate-narrations.ts", constant: "MODEL" },
   { file: "scripts/liner-notes/generate.ts", constant: "MODEL" },
-  { file: "scripts/liner-notes/social.ts", constant: "MODEL" },
   { file: "workers/ask-chat/src/agent-loop.ts", constant: "ANTHROPIC_MODEL" },
   { file: "workers/mcp-server/src/tools.ts", constant: "ANTHROPIC_MODEL" },
 ] as const;

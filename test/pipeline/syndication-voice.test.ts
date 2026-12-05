@@ -11,7 +11,6 @@
 
 import { describe, it, expect } from "vitest";
 import { checkSocial } from "../../scripts/liner-notes/voice-check.ts";
-import { validateSocialShape } from "../../scripts/liner-notes/social.ts";
 import { CAPTION_MAX, HOOK_MAX } from "../../scripts/syndication/budgets.ts";
 
 const clean = {
@@ -106,23 +105,6 @@ describe("checkSocial", () => {
     const issues = checkSocial({ ...clean, caption: "The band played for two hours." });
     expect(issues.map((i) => i.rule)).toContain("person");
     expect(errors(issues)).not.toContain("person");
-  });
-});
-
-describe("validateSocialShape", () => {
-  it("accepts a well-formed response", () => {
-    expect(validateSocialShape({ hook: "A hook.", caption: "A caption." })).toEqual([]);
-  });
-
-  it("rejects a carousel that Phase 3 could not ship", () => {
-    expect(validateSocialShape({ hook: "h", caption: "c", beats: ["a", "b"] })).toEqual([
-      "2 beats (want 3–5)",
-    ]);
-  });
-
-  it("rejects over-budget copy so the retry rewrites rather than truncates", () => {
-    const issues = validateSocialShape({ hook: "x".repeat(HOOK_MAX + 5), caption: "c" });
-    expect(issues.join()).toMatch(/hook is 125 chars/);
   });
 });
 

@@ -902,8 +902,8 @@ export function checkSocial(input: SocialCheckInput): VoiceIssue[] {
   if (!hook) push("error", "empty", "no hook");
   if (!caption) push("error", "empty", "no caption");
 
-  // An error rather than a warning, and safe to make one: `generateSocial`
-  // retries up to MAX_ATTEMPTS and feeds the issue back, so this buys a rewrite.
+  // An error rather than a warning, and safe to make one: the social writer
+  // (write-social.ts) feeds the issue back, so this buys a rewrite.
   // The identical rule is only a WARNING on prose (`checkVoice`), because that
   // path does not retry — an error there drops the candidate and, on a targeted
   // repair run with no reserve, publishes nothing at all.

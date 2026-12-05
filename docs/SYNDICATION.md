@@ -229,7 +229,7 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 
 | Time | Workflow | What it does |
 |---|---|---|
-| 07:00 daily | On This Day | Scores today; publishes if it clears the bar. **Most days: nothing.** |
+| 07:00 daily | On This Day | Scores today; writes a **draft** if it clears the bar (it no longer publishes). **Most days: nothing.** |
 | 08:00 Mondays | Liner Notes | Writes the weekly note |
 | 10:00 daily | **Syndicate** | The only step that posts to a platform |
 
@@ -254,9 +254,9 @@ npm run syndicate -- --channels bluesky  # restrict the fan-out
 npm run syndicate -- --backlog 1         # opt-in drip of one archived note
 npm run syndicate -- --limit 2 --no-jitter
 
-npm run generate:on-this-day             # today's anniversary post
+npm run generate:on-this-day             # draft today's On This Day post (writes a file, posts nothing)
 npm run generate:on-this-day -- --survey # a year of supply, no writes
-npm run backfill:social                  # author social copy for old notes
+npm run write:social                     # draft the social post for each passed note draft
 ```
 
 **A dry run does not prove the credentials work** — it never calls a platform.
@@ -306,30 +306,31 @@ This writes a `skipped` row for every existing post × channel pair, so the back
 catalogue is suppressed rather than posted. Already done — `data/syndication-log.json`
 carries 228 seeded rows.
 
-### Backfilling the back catalogue
+### Social copy is drafted, never attached
 
-The 57 notes published before this stage existed carry no `post.social`, so
-they are permanently ineligible to syndicate and `--backlog` has nothing to
-draw on. `npm run backfill:social` authors copy for them through the **same**
-path a new note gets — `generateSocial()` then `checkSocial()` — one API call
-each.
+Since December 2026 no command writes social copy into `liner-notes.json` or
+`on-this-day.json`. The old prompt and `npm run backfill:social` are deleted.
+The hook, caption and beats are written by the social writer
+(`scripts/liner-notes/write-social.ts`), which saves a draft under
+`data/social-drafts/` and stops:
 
 ```bash
-npm run backfill:social -- --dry-run     # list what would be authored
-npm run backfill:social -- --limit 5     # author five, then stop
-npm run backfill:social                  # author every remaining note
-npm run backfill:social -- --slug <slug> # one note
-npm run backfill:social -- --force       # re-author notes that already have copy
+npm run write:social -- --id <proposal id>   # the post for one drafted note
+npm run write:social                         # every passed note draft with no social draft
+npm run generate:on-this-day                 # today's On This Day draft
 ```
 
-Resumable: a re-run skips whatever already has copy, so the batch can be done
-in chunks or picked up after a failure. `liner-notes.json` is written once at
-the end — a crash loses that run's API calls, never leaves the file
-half-written.
+Each draft records whether it passed, the judge's scores, and the caption's
+length on every channel beside that channel's limit. How it is written and
+what the gates check is in `LINER_NOTES_PIPELINE.md`, "The social writer".
 
-**Do not shortcut this by deriving copy from the headline.** See *Authored,
-never derived* below — `checkSocial()`'s `derived-copy` rule means the backfill
-cannot take that shortcut even by accident.
+Nothing reads `data/social-drafts/` yet. Syndication still builds its payloads
+from `post.social` on a published note or On This Day post, so until a publish
+step copies a passed draft across, a new draft cannot be posted even with the
+kill switch off. The `social` copy already on published posts was written by
+the old prompt and is still there, and syndication reads it. That is a reason
+to leave the switch engaged until that copy has been replaced or those posts
+are marked `doNotSyndicate`.
 
 ---
 
@@ -366,7 +367,7 @@ No adapter branches on it.
 ### Authored, never derived
 
 The hook, caption and carousel beats are written **on purpose**, in the
-archive's voice, by the generation step — not chopped out of the first
+archive's voice, by the social writer (`write-social.ts`) — not chopped out of the first
 paragraph of the prose. Every RSS-to-social bridge fails here, and it is the
 single most visible tell that an account is automated.
 
@@ -415,11 +416,11 @@ diffable, reviewable and greppable.
 | `scripts/syndication/claim-cache.ts` | The claim-check verdict cache — keyed on a hash of (fact sheet + copy), not the slug alone |
 | `scripts/syndication/pause.ts` | The kill switch |
 | `scripts/syndication/run.ts` | Fan-out, jitter, partial-failure resume |
-| `scripts/liner-notes/backfill-social.ts` | Back-catalogue social copy: selection and application |
+| `scripts/liner-notes/write-social.ts` | The social writer: brief, writer, length and voice gates, judge. Writes drafts to `data/social-drafts/`; never posts |
 | `scripts/syndication/handles.ts` | `@artist` / `@venue` lookup; built out of refusals |
 | `scripts/syndication/harvest-handles.ts` | Proposes handles for review. Never a publish path |
 | `scripts/syndication/contact-sheet.ts` | Proofs the queue as a page. Reads only |
-| `scripts/on-this-day/` | The second stream — detection, scoring, card, CLI |
+| `scripts/on-this-day/` | The second stream — detection, scoring, brief, card, CLI (draft only) |
 | `scripts/liner-notes/fact-sheet.ts` | The claim check's deterministic evidence — every show a post's subjects played |
 | `scripts/liner-notes/verify-claims.ts` | The claim check's judgment — one Sonnet 5 call per post, block-and-report only |
 
@@ -574,7 +575,7 @@ checks for "no credentials configured" lines.
 | A post is `eligible: false` | The run log gives the reason. Usually no authored social copy, or no publishable media. |
 | `⏭ some-slug: claim check: "..." — ...` | A must-fix claim-check issue (#529) blocked the payload. The run log names the sentence and the evidence; fix the note at the source and re-run. |
 | `⚠ some-slug: claim check failed: ...` | The verifier itself failed (bad API response, malformed JSON) — the post is held, not published unchecked. Usually transient; re-run. |
-| On This Day published nothing | Expected on most days. `--survey` shows the year's supply. |
+| On This Day wrote no draft | Expected on most days. `--survey` shows the year's supply. It never publishes: see *Social copy is drafted* above. |
 
 ---
 
