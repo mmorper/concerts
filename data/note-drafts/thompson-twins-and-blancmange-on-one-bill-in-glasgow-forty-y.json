@@ -1,7 +1,7 @@
 {
   "id": "thompson-twins-and-blancmange-on-one-bill-in-glasgow-forty-y",
-  "headline": "Thompson Twins and Blancmange on one bill in Glasgow, forty years on",
-  "body": "I saw Thompson Twins at Irvine Meadows in November 1985, with OMD, and Blancmange in Irvine the following February, on separate nights. Forty years on, both played the same bill at the Pavilion Theatre in Glasgow on September 16, 2026, my first show there. My wife and I had seen Danny Elfman at The Fillmore Silver Spring in Maryland two nights before and came over from Washington, D.C. for this one.\n\nAs a teenager I counted Thompson Twins among my favorite bands, so catching them in the UK, near home for them, was a treat. We arrived to find firefighters at the door and smoke drifting from the theater, which made us laugh after coming that far. It was only stage smoke.",
+  "headline": "Thompson Twins and Blancmange on one bill in Glasgow, forty years after Irvine",
+  "body": "I saw Thompson Twins at Irvine Meadows on November 2, 1985, with OMD, and Blancmange at Crawford Hall in Irvine on February 15, 1986. Those were separate nights about three and a half months apart. On September 16, 2026, forty years after each of them, I saw the two bands on one bill at the Pavilion Theatre in Glasgow, my first show there.\n\nThompson Twins were one of my favorite bands as a teenager, and seeing them in the UK, close to their home turf, was a treat. A couple of weeks before the show I realized the tickets I had bought were VIP tickets, so my wife and I got to meet Tom Bailey before the show.\n\nWe made it a round trip from Washington, D.C. We flew to D.C. on the Sunday and saw Danny Elfman at The Fillmore Silver Spring on the Monday night, a small show in the style of Oingo Boingo and not his orchestral music. I worked on the Tuesday, we took a red-eye to Edinburgh that afternoon, landed Wednesday morning, took a car to Glasgow, rested a couple of hours and went to the show. When we got to the theater the fire brigade was out front answering an alarm, and smoke was coming out of the building. After everything it took to get there, we thought that was pretty funny. It turned out to be theatrical smoke and everything was fine.",
   "shows": [
     "1985-11-02",
     "1986-02-15",
@@ -10,19 +10,20 @@
   ],
   "status": "draft",
   "passed": true,
-  "writtenOn": "2026-12-05",
+  "writtenOn": "2026-12-04",
   "writer": "claude-fable-5-2",
   "judge": "claude-opus-5-5",
-  "revisions": 2,
+  "revisions": 0,
   "judgement": {
     "scores": {
       "worthTelling": 4,
-      "wasThere": 4,
+      "wasThere": 5,
       "plain": 4,
-      "faithful": 4
+      "faithful": 5
     },
     "mustFix": [],
-    "summary": "This is accurate and reads as his own account. The finding comes first and the fire-brigade memory is told briefly in his sense, without spelling out the trip leg by leg. Two optional tidy-ups: \"near home for them\" is clumsy, and \"smoke drifting\" goes slightly past the brief's \"smoke coming out\", though neither blocks publication."
+    "summary": "Publishable as it stands: every fact, including the roughly three-and-a-half-month gap and the forty years, matches the brief, and the memories are your own words with nothing added. The Glasgow part says little about Blancmange beyond the opening, but nothing in it is wrong or invented."
   },
-  "unresolved": []
+  "unresolved": [],
+  "ownerNote": "The owner read this draft and a shorter redraft (2026-12-05) and chose this one."
 }
