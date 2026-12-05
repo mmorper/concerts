@@ -201,6 +201,12 @@ describe('pickImage', () => {
     expect(post.image.source).toBe('venue')
   })
 
+  it('passes over a frame another note already runs under, when the night has another', () => {
+    const media = [photo({ url: '/hero.jpg', hero: true, order: 1 }), photo({ url: '/b.jpg', order: 2 })]
+    expect(pickImage(shows, { media, venuesMetadata: {} }, 'h', new Set(['/hero.jpg'])).url).toBe('/b.jpg')
+    expect(pickImage(shows, { media: [media[0]], venuesMetadata: {} }, 'h', new Set(['/hero.jpg'])).url).toBe('/hero.jpg')
+  })
+
   it('prefers the headliner over a marked frame of another act on the bill', () => {
     const image = pickImage(shows, { media: [photo({ url: '/support-hero.jpg', artistNormalized: 'support-act', hero: true, order: 1 }), photo({ url: '/headliner.jpg', order: 9 })], venuesMetadata: {} }, 'h')
     expect(image.url).toBe('/headliner.jpg')

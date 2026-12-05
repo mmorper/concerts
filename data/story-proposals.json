@@ -283,7 +283,7 @@
       "toCheck": [
         "Whether Pacific Amphitheatre in 2026 is on the same site as the 1986 venue"
       ],
-      "status": "accepted",
+      "status": "written",
       "proposedOn": "2026-12-05"
     },
     {
@@ -304,7 +304,7 @@
         "Whether Marc Almond is Soft Cell's singer and was on stage with them at Hollywood Bowl",
         "Whether Heaven 17's founders were in The Human League when Being Boiled was written and recorded"
       ],
-      "status": "accepted",
+      "status": "written",
       "proposedOn": "2026-12-05",
       "checked": [
         "Marc Almond is the singer of Soft Cell.",
@@ -329,7 +329,7 @@
         "What each of the two events was called",
         "Whether the two events were run by the same organiser or were unrelated"
       ],
-      "status": "accepted",
+      "status": "written",
       "proposedOn": "2026-12-05"
     }
   ]

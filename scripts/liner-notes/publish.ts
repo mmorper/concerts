@@ -98,7 +98,13 @@ export function actsNamed(text: string, shows: PublishConcert[]): Array<{ name: 
  * frame he marked, then the ranked order. Failing
  * that, a photograph of the venue of the newest night.
  */
-export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources, "media" | "venuesMetadata">, headline: string): PostImage {
+export function pickImage(
+  shows: PublishConcert[],
+  sources: Pick<PublishSources, "media" | "venuesMetadata">,
+  headline: string,
+  /** Pictures other notes already run under. A night with several frames gives this note one of the others. */
+  used: ReadonlySet<string> = new Set(),
+): PostImage {
   const newestFirst = [...shows].sort((a, b) => b.date.localeCompare(a.date));
   // When the headline names acts on these bills, the note is about them, and a
   // frame of someone else who played that night is the wrong picture: a note
@@ -110,6 +116,8 @@ export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources,
       .filter(a => subjects.size === 0 || subjects.has(a.artistNormalized ?? show.headlinerNormalized))
       .sort(
         (a, b) =>
+          // A frame no other note has, so two notes about one night do not share a picture.
+          Number(used.has(a.url!)) - Number(used.has(b.url!)) ||
           // The headliner's frames before anyone else's on the bill.
           Number(b.artistNormalized === show.headlinerNormalized) - Number(a.artistNormalized === show.headlinerNormalized) ||
           Number(Boolean(b.signature)) - Number(Boolean(a.signature)) ||
@@ -278,7 +286,7 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
     temporality: "evergreen",
     headline: draft.headline,
     prose: draft.body,
-    image: pickImage(nightsTold(text, shows), sources, draft.headline),
+    image: pickImage(nightsTold(text, shows), sources, draft.headline, new Set(sources.existingPosts.filter(p => p.id !== id).map(p => p.image.url))),
     doNotSyndicate: previous ? previous.doNotSyndicate : STORY_HOLD,
     artists: named.length ? named : uniq(shows.map(s => s.headlinerNormalized)),
     venues: uniq(shows.map(s => s.venueNormalized)),

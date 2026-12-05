@@ -13,7 +13,7 @@
     "2024-11-16",
     "2026-07-31"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": false,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -40,5 +40,6 @@
   },
   "proof": null,
   "unresolved": [],
-  "ownerNote": "Edited by hand after the last revision to fix the editor's two points (how he found out, and the Saturdays line) and to trim the 1991 bill as the editor suggested."
+  "ownerNote": "Edited by hand after the last revision to fix the editor's two points (how he found out, and the Saturdays line) and to trim the 1991 bill as the editor suggested.",
+  "approvedOn": "2026-12-05"
 }

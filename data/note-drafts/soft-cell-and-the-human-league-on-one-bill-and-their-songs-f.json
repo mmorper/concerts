@@ -7,7 +7,7 @@
     "2022-10-01",
     "2026-06-04"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": false,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -30,5 +30,6 @@
   },
   "proof": null,
   "unresolved": [],
-  "ownerNote": "Rewritten by hand on the owner's direction, 2026-12-05: less about Soft Cell, built on the Heaven 17 and Human League connection. The 2003 night was added from the archive (Being Boiled is in that set)."
+  "ownerNote": "Rewritten by hand on the owner's direction, 2026-12-05: less about Soft Cell, built on the Heaven 17 and Human League connection. The 2003 night was added from the archive (Being Boiled is in that set).",
+  "approvedOn": "2026-12-05"
 }
