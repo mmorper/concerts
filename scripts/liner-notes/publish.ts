@@ -209,7 +209,7 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
   const id = `${STORY_DETECTOR}-${draft.id}`;
   const previous = sources.existingPosts.find(p => p.id === id);
   // Two notes on one day read as a machine emptying a queue. One a day at most.
-  const day = on ?? (previous?.publishedAt ?? sources.now).slice(0, 10);
+  const day = on ?? previous?.publishedAt.slice(0, 10) ?? sources.today;
   const sameDay = sources.existingPosts.find(p => p.id !== id && p.publishedAt.slice(0, 10) === day);
   if (sameDay) throw new Error(`"${draft.id}" cannot be dated ${day}: "${sameDay.headline}" already has that day. Give another with --date`);
   const taken = new Set(sources.existingPosts.filter(p => p.id !== id).map(p => p.slug));

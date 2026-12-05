@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   buildBrief,
   renderBrief,
+  otherNightsOf,
   gateDraft,
   writeNote,
   passes,
@@ -17,6 +18,7 @@ import {
   type Judgement,
   type ProofNote,
 } from '../../scripts/liner-notes/write'
+import { buildAliasMap } from '../../scripts/liner-notes/artist-aliases'
 import type { Proposal } from '../../scripts/liner-notes/propose'
 import type { LeadConcert, LeadSetlist } from '../../scripts/liner-notes/leads'
 
@@ -122,7 +124,7 @@ describe('the gates on a draft', () => {
   })
 
   it('catches a name that opens a sentence, and lets a holiday through', () => {
-    expect(gateDraft({ ...GOOD, body: `${GOOD.body} Dave was there too.` }, brief()).join(' ')).toContain('"Dave"')
+    expect(gateDraft({ ...GOOD, body: `${GOOD.body} Zebulon was there too.` }, brief()).join(' ')).toContain('"Zebulon"')
     expect(gateDraft({ ...GOOD, body: `${GOOD.body} My friend Eve came too.` }, brief()).join(' ')).toContain('"Eve"')
     expect(gateDraft({ ...GOOD, body: `${GOOD.body} My friend Valentine came too.` }, brief()).join(' ')).toContain('"Valentine"')
     expect(gateDraft({ ...GOOD, body: `${GOOD.body} The one before it was on New Year's Eve, and another on Valentine's Day.` }, brief())).toEqual([])
@@ -341,5 +343,49 @@ describe('writing a note', () => {
       expect(PROOFREADER_SYSTEM).toContain('Does it belong to what the paragraph is about?')
       expect(PROOFREADER_SYSTEM).toContain('You cannot check its facts')
     })
+  })
+})
+
+describe('the other nights that bear on a note', () => {
+  const night = (date: string, headliner: string, over: Partial<LeadConcert> = {}): LeadConcert =>
+    ({ date, headliner, venue: 'The Racetrack', venueNormalized: 'the-racetrack', cityState: 'Tijuana, Mexico', attendedBy: 'me', ...over })
+  const aliases = buildAliasMap({
+    sameAct: [{ canonical: 'the-band', billings: ['the-band', 'the-band-orchestra'] }],
+    sharesMember: [{ acts: ['the-band', 'side-project'], who: 'A Member' }],
+  })
+  const all = [
+    ...concerts,
+    night('1990-05-01', 'The Band'),
+    night('1995-05-01', 'The Band Orchestra', { attendedBy: 'both' }),
+    night('2001-05-01', 'Side Project'),
+    night('2003-05-01', 'Someone Else', { openers: ['Support Act'] }),
+    night('2005-05-01', 'Unrelated Act'),
+    night('2027-05-01', 'The Band'),
+  ]
+  const from = (withAliases: boolean) => otherNightsOf(proposal(), { ...sources(), concerts: all, aliases: withAliases ? aliases : undefined })
+
+  it('lists every attended night by an act on the bills, under any of its names, and by an act sharing a member', () => {
+    expect(from(true).map(n => n.date)).toEqual(['1990-05-01', '1995-05-01', '2001-05-01', '2003-05-01'])
+  })
+
+  it('leaves out the nights the note is about, nights he was not at, and nights still to come', () => {
+    const dates = from(true).map(n => n.date)
+    expect(dates).not.toContain('1986-07-31')
+    expect(dates).not.toContain('1987-06-30')
+    expect(dates).not.toContain('2027-05-01')
+    expect(dates).not.toContain('2005-05-01')
+  })
+
+  it('matches exact names only when there is no alias map', () => {
+    expect(from(false).map(n => n.date)).toEqual(['1990-05-01', '2003-05-01'])
+  })
+
+  it('puts them in the brief as nights to count against, so their years and names clear the gates', () => {
+    const b = buildBrief(proposal(), { ...sources(), concerts: all, aliases })
+    const text = renderBrief(b)
+    expect(text).toContain('any count, first, last or gap it states must be right against this whole list')
+    expect(text).toContain('- 1995-05-01: The Band Orchestra. The Racetrack, Tijuana, Mexico. I went with my wife.')
+    expect(gateDraft({ ...GOOD, body: `${GOOD.body} I saw The Band Orchestra in 1995 too.` }, b).join(' ')).not.toContain('1995')
+    expect(renderBrief(brief())).not.toContain('Every other night')
   })
 })
