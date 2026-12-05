@@ -239,7 +239,7 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 | 07:00 daily | On This Day | Scores today; writes a **draft** if it clears the bar (it no longer publishes). **Most days: nothing.** |
 | 08:00 Mondays | Liner Notes | Writes the weekly note |
 | 10:00 daily | **Syndicate** | Posts what is new. The only workflow that posts to a platform |
-| Hourly, 15:00–05:00 | **Syndicate** (drip runs) | Sends one archived note if the spacing plan says one is due. Most runs send nothing |
+| Hourly, 15:00–05:00 UTC | **Syndicate** (drip runs) | Sends one archived note if the spacing plan says one is due. Most runs send nothing |
 
 The gaps matter: a post's permalink, card and RSS entry must all be committed
 and deployed before anything points at them. A social post that lands before
@@ -652,8 +652,8 @@ counted in America/Los_Angeles.
 - **Never a Monday.** The weekly note has that day.
 - **No weekday beat.** A note does not use the weekday that either of the last
   two notes used.
-- **A different time each time.** Between 08:00 and 21:00, never in the same
-  hour as the note before it and never on a five-minute mark.
+- **A different time each time.** Planned between 08:00 and 21:00, never in
+  the same hour as the note before it and never on a five-minute mark.
 - **No randomness at run time.** The gap and the time come from the note's
   slug, and the starting point comes from the ledger. Running it twice gives
   the same answer, and `test/pipeline/syndication-drip.test.ts` pins the rules
@@ -661,7 +661,9 @@ counted in America/Los_Angeles.
 
 The plan gives the earliest moment a note may leave. It goes on the first drip
 run at or after that moment. Those runs are hourly, at a different minute each
-hour, so the real time is a few minutes to an hour later than planned. A run
+hour, so the real time is a few minutes to an hour later than planned, and a
+note planned for late evening can leave shortly after 21:00. The runs are set
+in UTC, so their local hour moves by one at each clock change. A run
 that is not yet due logs `next backlog note: <slug>, not before <time>` and
 makes no claim-check call.
 

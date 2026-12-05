@@ -49,6 +49,8 @@ export interface DripState {
   now: Date;
   /** When the last liner note of any kind reached a channel. */
   lastNoteAt?: Date;
+  /** The local day of the liner note before that one, on an earlier day. */
+  earlierNoteDay?: string;
   /** Local days on which anything at all has been posted. */
   postedDays: Set<string>;
 }
@@ -148,7 +150,9 @@ export function planDrip(queue: DripItem[], state: DripState): DripSlot[] {
   let previousHour = last ? Math.floor(last.minute / 60) : undefined;
   const taken = new Set(state.postedDays);
   // The weekdays of the last two notes. Landing on either again starts a beat.
-  const recent: number[] = last ? [weekday(last.day)] : [];
+  const recent: number[] = [];
+  if (last && state.earlierNoteDay) recent.push(weekday(state.earlierNoteDay));
+  if (last) recent.push(weekday(last.day));
 
   const free = (day: string) => weekday(day) !== MONDAY && !taken.has(day) && !recent.includes(weekday(day));
 
@@ -194,14 +198,18 @@ export function planDrip(queue: DripItem[], state: DripState): DripSlot[] {
 /** What the plan needs to know from the ledger. On This Day counts for the day, not the gap. */
 export function dripState(ledger: SyndicationLedger, now: Date): DripState {
   const postedDays = new Set<string>();
-  let lastNoteAt: Date | undefined;
+  const noteTimes: Date[] = [];
   for (const entry of ledger.entries) {
     if (entry.status !== "posted" || !entry.postedAt) continue;
     const at = new Date(entry.postedAt);
     postedDays.add(localTime(at).day);
-    if (!entry.slug.startsWith("otd-") && (!lastNoteAt || at > lastNoteAt)) lastNoteAt = at;
+    if (!entry.slug.startsWith("otd-")) noteTimes.push(at);
   }
-  return { now, lastNoteAt, postedDays };
+  noteTimes.sort((a, b) => b.getTime() - a.getTime());
+  const lastNoteAt = noteTimes[0];
+  const lastDay = lastNoteAt && localTime(lastNoteAt).day;
+  const earlierNoteDay = noteTimes.map((at) => localTime(at).day).find((day) => day !== lastDay);
+  return { now, lastNoteAt, earlierNoteDay, postedDays };
 }
 
 // ── A post and the shows it is about ─────────────────────────────────────────

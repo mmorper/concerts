@@ -118,6 +118,27 @@ describe("the drip plan", () => {
     const state = dripState(ledger, now);
     expect([...state.postedDays].sort()).toEqual(["2027-03-03", "2027-03-05"]);
     expect(state.lastNoteAt?.toISOString()).toBe("2027-03-04T03:00:00.000Z");
+    expect(state.earlierNoteDay).toBeUndefined();
+  });
+
+  it("keeps off the weekdays of the last two notes in the ledger, whatever the slug", () => {
+    const posted = (slug: string, postedAt: string) =>
+      ({ slug, platform: "bluesky" as Channel, status: "posted" as const, uri: slug, postedAt });
+    const ledger: SyndicationLedger = {
+      version: 1,
+      updatedAt: "",
+      entries: [
+        posted("a-tuesday-note", "2027-03-02T20:00:00.000Z"),
+        posted("a-tuesday-note", "2027-03-02T20:04:00.000Z"),
+        posted("a-friday-note", "2027-03-05T22:10:00.000Z"),
+      ],
+    };
+    const state = dripState(ledger, now);
+    expect(state.earlierNoteDay).toBe("2027-03-02");
+    for (const item of queue) {
+      const [slot] = planDrip([item], state);
+      expect([1, 2, 5]).not.toContain(weekday(slot.day));
+    }
   });
 });
 
@@ -312,6 +333,27 @@ describe("a drip run", () => {
 
     // Eight days on, late in the local evening (a Wednesday, since the last
     // note took Tuesday), any gap of two to five has passed.
+    await run(options({ adapters: [bluesky], now: new Date("2027-03-18T04:10:00.000Z") }));
+    expect(bluesky.posted).toEqual(["oldest"]);
+  });
+});
+
+describe("a drip run and the weekdays already used", () => {
+  it("waits a day rather than reuse the weekday of the note before last", async () => {
+    const posted = (slug: string, postedAt: string) =>
+      ({ slug, platform: "bluesky" as Channel, status: "posted" as const, uri: slug, postedAt });
+    writeLedger([
+      seeded("oldest"),
+      posted("a-tuesday-note", "2027-03-02T20:00:00.000Z"),
+      posted("a-friday-note", "2027-03-05T22:10:00.000Z"),
+    ]);
+    const bluesky = new SpyAdapter("bluesky");
+
+    // Late on a Tuesday, long overdue. Tuesday was used two notes ago.
+    await run(options({ adapters: [bluesky], now: new Date("2027-03-17T04:10:00.000Z") }));
+    expect(bluesky.posted).toEqual([]);
+
+    // Late on the Wednesday.
     await run(options({ adapters: [bluesky], now: new Date("2027-03-18T04:10:00.000Z") }));
     expect(bluesky.posted).toEqual(["oldest"]);
   });
