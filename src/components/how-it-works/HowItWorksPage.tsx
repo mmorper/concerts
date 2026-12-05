@@ -77,8 +77,8 @@ export function HowItWorksPage() {
           title="How It Works"
           subtitle={
             <>
-              The machinery behind the archive, for the curious. Every chapter tells the story first. When you want
-              the engineering, open the panels marked <em>Under the hood</em>.
+              How the parts of this site work. Each chapter reads straight through in plain terms, and the
+              engineering is in panels marked <em>Under the hood</em> for anyone who wants it.
             </>
           }
         />

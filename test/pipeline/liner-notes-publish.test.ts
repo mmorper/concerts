@@ -1,0 +1,197 @@
+import { describe, it, expect } from 'vitest'
+import {
+  buildPost,
+  buildLinks,
+  pickImage,
+  withPost,
+  STORY_HOLD,
+  type ApprovedDraft,
+  type PublishConcert,
+  type PublishSources,
+} from '../../scripts/liner-notes/publish'
+import { buildPayload } from '../../scripts/syndication/payload'
+import type { LinerNotesData, LinerNotesPost } from '../../src/types/liner-notes'
+import { artistDeepLink, setlistDeepLink, venueDeepLink } from '../../src/utils/deepLinks'
+
+const concerts: PublishConcert[] = [
+  { date: '1986-07-31', headliner: 'The Band', headlinerNormalized: 'the-band', venue: 'The Amphitheatre', venueNormalized: 'the-amphitheatre', cityState: 'Costa Mesa, California', attendedBy: 'me' },
+  { date: '2026-07-31', headliner: 'Late Act', headlinerNormalized: 'late-act', venue: 'The Amphitheatre', venueNormalized: 'the-amphitheatre', cityState: 'Costa Mesa, California', attendedBy: 'both' },
+  { date: '1987-06-30', headliner: 'The Band', headlinerNormalized: 'the-band', venue: 'The Racetrack', venueNormalized: 'the-racetrack', cityState: 'Tijuana, Mexico', attendedBy: 'wife' },
+  { date: '2027-03-01', headliner: 'Next Act', headlinerNormalized: 'next-act', venue: 'The Racetrack', venueNormalized: 'the-racetrack', cityState: 'Tijuana, Mexico', attendedBy: 'me' },
+]
+
+const photo = (over: Partial<PublishSources['media'][number]> = {}): PublishSources['media'][number] => ({
+  kind: 'image', url: '/images/shows/late-act/a.jpg', date: '2026-07-31', artist: 'Late Act', artistNormalized: 'late-act', order: 1, source: 'personal', ...over,
+})
+
+const existing = (over: Partial<LinerNotesPost> = {}): LinerNotesPost => ({
+  id: 'venue-loyalty-x', slug: 'same-stage-forty-years-on', category: 'personal', temporality: 'evergreen',
+  headline: 'An older note', prose: 'Older.', image: { url: '/x.jpg', alt: 'x', source: 'venue' },
+  artists: [], venues: [], years: [2020], tags: [], deepLinks: [], relatedSlugs: [], score: 40, detector: 'venue-loyalty',
+  publishedAt: '2026-01-01T00:00:00.000Z', ...over,
+})
+
+const sources = (over: Partial<PublishSources> = {}): PublishSources => ({
+  concerts,
+  media: [],
+  venuesMetadata: { 'the-amphitheatre': { name: 'The Amphitheatre', manualPhotos: ['/images/venues/the-amphitheatre.jpg'] } },
+  songsByDate: new Map([['2026-07-31', [{ name: 'Old Song', artist: 'late-act' }, { name: 'Intro', artist: 'late-act' }]]]),
+  existingPosts: [],
+  today: '2026-12-05',
+  now: '2026-12-05T18:00:00.000Z',
+  ...over,
+})
+
+const draft = (over: Partial<ApprovedDraft> = {}): ApprovedDraft => ({
+  id: 'same-stage',
+  headline: 'Same stage, forty years on',
+  body: 'I saw The Band at The Amphitheatre in 1986.\n\nForty years later to the day I was back for Late Act.',
+  shows: ['1986-07-31', '2026-07-31'],
+  status: 'draft', passed: true, writtenOn: '2026-12-05', writer: 'w', judge: 'j', revisions: 0, judgement: null, unresolved: [],
+  approvedOn: '2026-12-05',
+  ...over,
+} as ApprovedDraft)
+
+describe('buildPost: what may be published', () => {
+  it('refuses a draft the owner has not approved, even one the judge passed', () => {
+    expect(() => buildPost(draft({ approvedOn: undefined, passed: true }), sources())).toThrow(/not approved/)
+  })
+
+  it('refuses a note that stands on a show he was not at', () => {
+    expect(() => buildPost(draft({ shows: ['1986-07-31', '1987-06-30'] }), sources())).toThrow(/1987-06-30/)
+  })
+
+  it('refuses a note that stands on a show that has not happened', () => {
+    expect(() => buildPost(draft({ shows: ['2027-03-01'] }), sources())).toThrow(/not happened/)
+  })
+
+  it('refuses a show the archive does not have, and a note on no show', () => {
+    expect(() => buildPost(draft({ shows: ['1999-01-01'] }), sources())).toThrow(/not in the archive/)
+    expect(() => buildPost(draft({ shows: [] }), sources())).toThrow(/no show/)
+  })
+})
+
+describe('buildPost: the post', () => {
+  it('carries the note as written, paragraphs included', () => {
+    const post = buildPost(draft(), sources())
+    expect(post.headline).toBe('Same stage, forty years on')
+    expect(post.prose).toContain('\n\n')
+    expect(post.id).toBe('story-same-stage')
+    expect(post.detector).toBe('story')
+    expect(post.artists).toEqual(['the-band', 'late-act'])
+    expect(post.venues).toEqual(['the-amphitheatre'])
+    expect(post.years).toEqual([1986, 2026])
+    expect(post.publishedAt).toBe('2026-12-05T18:00:00.000Z')
+  })
+
+  it('cannot go out to social channels', () => {
+    const post = buildPost(draft(), sources())
+    expect(post.social).toBeUndefined()
+    expect(post.doNotSyndicate).toBe(STORY_HOLD)
+    const payload = buildPayload(post, { concerts: concerts as never, artistsMetadata: {}, venuesMetadata: {}, today: '2026-12-05' } as never)
+    expect(payload.eligible).toBe(false)
+  })
+
+  it('takes a slug no other note has', () => {
+    const post = buildPost(draft(), sources({ existingPosts: [existing()] }))
+    expect(post.slug).toBe('same-stage-forty-years-on-2')
+  })
+
+  it('keeps its address, date and hold decision when published again', () => {
+    const first = buildPost(draft(), sources())
+    const released = { ...first, doNotSyndicate: undefined }
+    const again = buildPost(draft({ headline: 'A better headline' }), sources({ existingPosts: [released], now: '2027-01-01T00:00:00.000Z' }))
+    expect(again.slug).toBe(first.slug)
+    expect(again.publishedAt).toBe(first.publishedAt)
+    expect(again.headline).toBe('A better headline')
+    expect(again.doNotSyndicate).toBeUndefined()
+  })
+})
+
+describe('pickImage', () => {
+  const shows = concerts.slice(0, 2)
+
+  it('uses his own photograph of the newest night that has one, with his byline', () => {
+    const image = pickImage(shows, { media: [photo({ url: '/b.jpg', order: 2 }), photo({ url: '/hero.jpg', order: 3, hero: true })], venuesMetadata: {} }, 'h')
+    expect(image).toMatchObject({ url: '/hero.jpg', source: 'show', shotOn: '2026-07-31', ref: 'late-act' })
+    expect(image.credit).toBeTruthy()
+  })
+
+  it('never uses a photograph that is not his', () => {
+    const image = pickImage(shows, { media: [photo({ source: 'press' })], venuesMetadata: sources().venuesMetadata }, 'h')
+    expect(image.source).toBe('venue')
+  })
+
+  it('falls back to the venue, then to the placeholder', () => {
+    expect(pickImage(shows, { media: [], venuesMetadata: sources().venuesMetadata }, 'h')).toMatchObject({ source: 'venue', ref: 'the-amphitheatre' })
+    expect(pickImage(shows, { media: [], venuesMetadata: {} }, 'h').source).toBe('placeholder')
+  })
+})
+
+describe('buildLinks', () => {
+  const shows = concerts.slice(0, 2)
+  const song = (name: string, artist: string) => ({ name, artist })
+  const songs = new Map([['2026-07-31', [song('Old Song', 'late-act'), song('Intro', 'late-act')]], ['1986-07-31', [song('Old Song', 'the-band')]]])
+
+  it('links what the text names, in the order it names them, then the setlists', () => {
+    const links = buildLinks('Late Act played The Amphitheatre, where I once saw The Band.', shows, new Map([['2026-07-31', [song('Old Song', 'late-act')]]]))
+    expect(links.map(l => l.url)).toEqual([
+      artistDeepLink('late-act'),
+      venueDeepLink('the-amphitheatre'),
+      artistDeepLink('the-band'),
+      setlistDeepLink('late-act', '2026-07-31'),
+    ])
+    expect(links[3].label).toBe('Late Act setlist, July 2026')
+  })
+
+  it('links a song the text names to the newest night it was played', () => {
+    const links = buildLinks('They closed with Old Song.', shows, songs)
+    expect(links[0]).toEqual({ label: 'Old Song', url: setlistDeepLink('late-act', '2026-07-31'), type: 'setlist' })
+  })
+
+  it('links an opener\'s song to the opener\'s set, not the headliner\'s', () => {
+    const bill = new Map([['2026-07-31', [song('Support Song', 'support-act')]]])
+    const links = buildLinks('Support Act played Support Song.', shows, bill)
+    expect(links).toEqual([{ label: 'Support Song', url: setlistDeepLink('support-act', '2026-07-31'), type: 'setlist' }])
+  })
+
+  it('does not link a one-word song title, which may be an ordinary word', () => {
+    expect(buildLinks('The Intro ran long.', shows, songs).map(l => l.label)).not.toContain('Intro')
+  })
+
+  it('gives each night with songs its own setlist link, newest first', () => {
+    const links = buildLinks('Nothing named.', shows, songs)
+    expect(links.map(l => l.url)).toEqual([setlistDeepLink('late-act', '2026-07-31'), setlistDeepLink('the-band', '1986-07-31')])
+  })
+
+  it('makes no setlist link for a night with no songs on record', () => {
+    expect(buildLinks('The Band', shows, new Map()).map(l => l.type)).toEqual(['artist'])
+  })
+
+  it('always makes at least one link', () => {
+    expect(buildLinks('Nothing named here.', shows, new Map())).toHaveLength(1)
+  })
+})
+
+describe('withPost', () => {
+  const data: LinerNotesData = {
+    generatedAt: 'g', dataHash: 'h', posts: [existing()],
+    metadata: { totalPosts: 1, totalGenerated: 9, averageScore: 40, lastPipelineRun: 'l', concertsAnalyzed: 3, feedUrl: 'f' },
+  }
+
+  it('puts a new note first and counts it', () => {
+    const post = buildPost(draft(), sources({ existingPosts: data.posts }))
+    const next = withPost(data, post)
+    expect(next.posts.map(p => p.id)).toEqual(['story-same-stage', 'venue-loyalty-x'])
+    expect(next.metadata.totalPosts).toBe(2)
+    expect(next.metadata.totalGenerated).toBe(9)
+  })
+
+  it('replaces a republished note where it stands', () => {
+    const post = buildPost(draft(), sources())
+    const once = withPost(data, post)
+    const twice = withPost(once, { ...post, headline: 'Changed' })
+    expect(twice.posts).toHaveLength(2)
+    expect(twice.posts[0].headline).toBe('Changed')
+  })
+})

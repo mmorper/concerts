@@ -1,7 +1,7 @@
 {
   "id": "three-gaps-of-about-two-years-and-the-busiest-year-after-the",
-  "headline": "Three gaps of about two years",
-  "body": "Three times in my record I went about two years without a show. The first gap is 726 days. My wife and I saw Big Audio Dynamite at The Galaxy Theatre on October 30, 1995, and the next show I went to was Jimmy Buffett at Irvine Meadows on October 25, 1997.\n\nThe second is the longest, 764 days, and it has Brian Setzer on both sides. My wife and I saw his ’68 Comeback Special at The Coach House on November 17, 2000, and the next show we went to was The Brian Setzer Orchestra at Universal Amphitheater on December 21, 2002. Lee Rocker joined Setzer for Rock This Town, the final song in the setlist I have for that 2000 night.\n\nThe third gap starts with Lee Rocker himself. My wife and I saw him at The Coach House on October 6, 2019, nearly nineteen years after that night with Setzer at the same venue. Then came 678 days until we saw The Aquabats! with The English Beat at Pacific Amphitheatre on August 14, 2021. 2022, the first full year after that gap ended, has 13 shows, the most of any year. My wife and I were at the Hollywood Bowl for New Order on October 7 of that year and back there three weeks later for Danny Elfman.",
+  "headline": "Three long gaps, and the busy year after the third",
+  "body": "Three times I have gone about two years without seeing a show, and each time there was a reason.\n\nThe first stretch ran from Big Audio Dynamite at The Galaxy Theatre in October 1995 to Jimmy Buffett at Irvine Meadows in October 1997. My wife and I were newly married when it began, and buying a house in 1997 left nothing over for tickets.\n\nThe second was the longest, a little over two years, and it has Brian Setzer on both sides. My wife and I saw his ’68 Comeback Special at The Coach House in November 2000, and the next show we saw was The Brian Setzer Orchestra at Universal Amphitheater in December 2002. Our first kid was born right as that stretch began, and concerts dropped down the list. Lee Rocker came out for Rock This Town at the end of that Coach House night. I don't remember it.\n\nLee Rocker was also the show before the third gap, at The Coach House in October 2019. Then Covid shut everything down. The next show was The Aquabats! at Pacific Amphitheatre in August 2021, almost two years later. After going that long without live music I was hungry for it, and I think that is why I went to 13 shows in 2022, the most of any year. Tears For Fears, Joe Jackson, Gorillaz, New Order and Danny Elfman were among them.",
   "shows": [
     "1995-10-30",
     "1997-10-25",
@@ -18,20 +18,20 @@
     "2022-11-16"
   ],
   "status": "draft",
-  "passed": false,
-  "writtenOn": "2026-12-04",
+  "passed": true,
+  "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
   "judge": "claude-opus-5-5",
   "revisions": 2,
   "judgement": {
     "scores": {
-      "worthTelling": 3,
-      "wasThere": 3,
+      "worthTelling": 4,
+      "wasThere": 4,
       "plain": 4,
-      "faithful": 5
+      "faithful": 4
     },
     "mustFix": [],
-    "summary": "Every fact checks out against the brief, including the three gap counts, 'nearly nineteen years' and 'three weeks later', and nothing is invented, so nothing must change. Still, it needs work: it reads like a list of dates more than something said to a friend, the 2022 point gets one flat sentence, and the Hollywood Bowl line at the end feels picked at random and doesn't earn its place."
+    "summary": "Publishable as it stands: the dates, gaps and 2022 count check out against the brief, and each gap's reason follows his own memories without copying them. Optional polish: the Lee Rocker aside interrupts the second gap and would sit better right after the Coach House sentence, and \"hungry for it\" is a shade stronger than his \"I wanted to see and hear live music again.\""
   },
   "unresolved": []
 }

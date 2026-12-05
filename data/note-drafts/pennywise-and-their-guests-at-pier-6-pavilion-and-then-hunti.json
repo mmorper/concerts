@@ -1,26 +1,26 @@
 {
   "id": "pennywise-and-their-guests-at-pier-6-pavilion-and-then-hunti",
-  "headline": "Pennywise and their guests, Baltimore and Huntington Beach",
-  "body": "At two shows my wife and I went to, a little over four years apart, Pennywise had guests join them for a cover. The second time the guests were The Vandals and the cover was a Vandals song.\n\nOn July 30, 2014 we were at Pier 6 Pavilion in Baltimore, where The Offspring headlined a bill with Pennywise, The Vandals and Bad Religion. Midway through their set Pennywise played Minor Threat, the Minor Threat song, and Brian Baker joined them for it.\n\nOn October 28, 2018 we were at Huntington State Beach in California for a 15-act day headlined by Social Distortion, with The Offspring and Pennywise both playing. The Vandals weren't on the bill that day. They joined Pennywise for Urban Struggle, their own song.",
+  "headline": "Pennywise and their guests, Pier 6 Pavilion and Huntington State Beach",
+  "body": "Pennywise had guests join them for a cover at two shows I went to, four years apart.\n\nOn July 30, 2014 my wife and I were at Pier 6 Pavilion in Baltimore, where The Offspring headlined a bill with Pennywise, The Vandals and Bad Religion. During the Pennywise set, Brian Baker joined them for Minor Threat, a Minor Threat cover.\n\nOn October 28, 2018 we were at Huntington State Beach in California for a fifteen-act bill headlined by Social Distortion, with The Offspring and Pennywise both on it again. I had gone for Social Distortion, Rancid and The Interrupters. I have no memory of The Vandals coming out during the Pennywise set, but the setlist has them joining for Urban Struggle, a song credited to The Vandals.",
   "shows": [
     "2014-07-30",
     "2018-10-28"
   ],
   "status": "draft",
-  "passed": true,
-  "writtenOn": "2026-12-04",
+  "passed": false,
+  "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
   "judge": "claude-opus-5-5",
-  "revisions": 1,
+  "revisions": 2,
   "judgement": {
     "scores": {
-      "worthTelling": 4,
+      "worthTelling": 3,
       "wasThere": 4,
       "plain": 4,
       "faithful": 5
     },
     "mustFix": [],
-    "summary": "Every fact checks against the brief: the dates, the gap of about four years and three months, the 15 acts, The Vandals missing from the 2018 bill, and Brian Baker on Minor Threat. It adds no memories, and its plain 'we were at' voice suits a brief that has none, so it can go up as it stands."
+    "summary": "Every fact checks out against the brief: the dates, the four years, the fifteen acts, the bills, both guest spots and both memories. The note still misses its own point. In 2014 The Vandals were on the bill but did not join Pennywise; in 2018 they were not on the bill and did join them. Saying that plainly, and untangling the clumsy 'Minor Threat, a Minor Threat cover', would give a reader who doesn't know these bands a reason to care."
   },
   "unresolved": []
 }

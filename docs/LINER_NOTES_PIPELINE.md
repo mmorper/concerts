@@ -356,11 +356,30 @@ npm run write:note -- --id <id> --brief    # print the brief only; no model call
 
 1. **The brief** (`buildBrief` in `scripts/liner-notes/write.ts`) is everything the writer may use: the finding; each show's bill, venue, indoors or outdoors, whether the owner's wife was with him, the setlists on file and the count of his photos; what he has said he remembers of those shows (`data/owner-facts.json` rows with a `show`); and outside facts listed under the proposal's `checked`. Facts under `toCheck` are unverified and are not passed on.
 2. **The writer** (`claude-fable-5-2`, one retry on `claude-opus-5-5` if declined) returns a headline and a body. Its prompt is the Writing Standard restated as instructions; it carries no tone words and no category formulas.
-3. **Gates** in code reject a draft before any judge call: a show the owner did not attend, "I remember" or "I felt" where a show in the brief has no interview behind it, a year or a capitalised name not in the brief, "room" or "hall" for a venue not marked indoors, "we" where the brief does not say who was with him, ten words in a row copied from one of his memories, a dash used as punctuation, formatting, or a body under 20 or over 450 words. The gates are a coarse net: they cannot tell whether a memory matches what he said, and a name that opens a sentence can get past them. Both are the judge's to catch.
+3. **Gates** in code reject a draft before any judge call: a show the owner did not attend, "I remember" or "I felt" where a show in the brief has no interview behind it, a year or a capitalised name not in the brief, "room" or "hall" for a venue not marked indoors, "we" where the brief does not say who was with him, ten words in a row copied from one of his memories, a mention of the archive, a setlist or "my records" as the source of a fact, a dash used as punctuation, formatting, or a body under 20 or over 450 words. The gates are a coarse net: they cannot tell whether a memory matches what he said, and a name that opens a sentence can get past them. Both are the judge's to catch.
 4. **The judge** (`claude-opus-5-5`, a different model from the writer) scores the draft 1 to 5 on four things: worth telling, reads as someone who was there, plain sentences, faithful to the brief. It lists anything that must change. A draft passes with no must-fix item and every score at 4 or more.
 5. A draft that fails goes back to the writer with the reasons, at most twice. The last draft is saved to `data/note-drafts/<id>.json` with `passed`, the scores, the judge's summary and anything unresolved. The unnamed run skips any proposal that already has a draft file, passed or not; run a failed one again with `--id`.
 
-Publishing a draft into `public/data/liner-notes.json` is a separate step that does not exist yet. The older weekly writer (`generate.ts`) is unchanged and its schedule is off.
+The older weekly writer (`generate.ts`) is unchanged and its schedule is off.
+
+## Publishing a note
+
+One draft the owner has approved becomes a Liner Note on the site. Nothing is posted to a social channel.
+
+```bash
+npm run publish:note -- --id <proposal id> --dry-run   # print the post; write nothing
+npm run publish:note -- --id <proposal id>
+```
+
+1. **Approval is the owner's.** `publish.ts` refuses a draft with no `approvedOn` date. That field is added to `data/note-drafts/<id>.json` by hand, on his word, with the date he gave it. A draft the judge passed is not approved, and a draft the judge failed can be approved if he chooses it.
+2. It checks again that every show the note stands on is in the archive, has happened, and was one he attended.
+3. **The post** goes first in `public/data/liner-notes.json` with id `story-<proposal id>` and detector `story`. The headline and body are the draft's, unchanged; paragraph breaks are kept and the site renders them.
+4. **The picture** is his own photograph from the newest of those nights that has one (the frame he marked, then the ranked order), with his byline. With no photograph of his it is the venue, then the placeholder. A press shot or album cover is never used.
+5. **Links** go into the archive wherever the note talks about something that has a page. Each act and venue the text names links to its page. Each song the text names links to the setlist of the newest of the note's nights it was played on. The newest three nights with songs on record also get a setlist link under the note. The feed card and the note's own page turn a link's label into a link at its first mention in the text (`src/components/liner-notes/linkifyProse.tsx`), so these read as links in the sentence. When a note has more than six links, the row under it lists only the ones the text does not already carry.
+6. The share card is drawn, the RSS feed is rewritten, the draft is marked `published` and its proposal `written`.
+7. **It stays off social channels.** The post has no social copy and carries a `doNotSyndicate` hold, so the syndication stage refuses it. The image refresh leaves a story's picture alone, and `write:note` will not write over a published note's draft. Sending a story out is a later decision and needs its copy written from the note.
+
+Publishing the same id again replaces the post where it stands and keeps its address, its date and whatever was decided about the hold.
 
 ### The social writer
 

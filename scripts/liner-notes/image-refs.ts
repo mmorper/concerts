@@ -325,6 +325,13 @@ export function postNightOf(post: Pick<LinerNotesPost, "deepLinks">): string | u
  * array, so `artists[0]` is whoever sorts first — on both Universal Amphitheater posts that
  * is Howard Jones, photographed in 2024 at a venue demolished years earlier.
  */
+/**
+ * A note written from a story proposal and published by `publish.ts` on the
+ * owner's approval. Its picture was chosen from the nights it is about, so the
+ * later upgrade steps leave it alone.
+ */
+export const STORY_DETECTOR = "story";
+
 export const VENUE_SUBJECT_DETECTORS = new Set([
   "venue-loyalty",
   "venue-ghost",

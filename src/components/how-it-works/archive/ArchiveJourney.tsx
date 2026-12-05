@@ -1,5 +1,5 @@
 /**
- * The whole journey: from a row in the spreadsheet to the page you're reading.
+ * The weekly update: from a row in the spreadsheet to the page you're reading.
  *
  * Two zones, because the archive does its heavy work ahead of time: once a week, a build reads
  * the spreadsheet, asks the outside services about every band, venue and night, and writes the
@@ -119,7 +119,7 @@ interface Step {
 }
 
 const STEPS: Step[] = [
-  { nodes: ['sheet'], ms: 1700, caption: 'It starts with my spreadsheet: one row for every concert I’ve been to.' },
+  { nodes: ['sheet'], ms: 1700, caption: 'It starts with my spreadsheet, which has one row per concert.' },
   { nodes: ['build'], edges: ['rows'], ms: 1800, caption: 'Every Monday morning, an automatic update reads every row.' },
   {
     nodes: ['services'],
