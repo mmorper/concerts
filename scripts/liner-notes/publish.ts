@@ -381,6 +381,18 @@ async function main() {
   const { generateRss } = await import("./rss.ts");
   const cards = await generateOgImages([post], { force: [post.slug] });
   generateRss(next.posts);
+  // The plain card above is the fallback. A story's card is drawn in the house
+  // style, the same wide split the social cards use.
+  try {
+    const { renderStoryCard } = await import("./story-card.ts");
+    await renderStoryCard(post, {
+      concerts: readJson<{ concerts: never[] }>(data("concerts.json")).concerts,
+      artistsMetadata: readJson(data("artists-metadata.json")),
+      venuesMetadata: readJson(data("venues-metadata.json")),
+    });
+  } catch (err) {
+    console.log(`The share card is the plain one, not the house style: ${(err as Error).message}`);
+  }
 
   console.log(`Published "${post.headline}" at /liner-notes/${post.slug}`);
   console.log(`Picture: ${post.image.source}${post.image.credit ? `, ${post.image.credit}` : ""}`);
