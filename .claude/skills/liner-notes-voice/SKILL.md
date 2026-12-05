@@ -35,7 +35,7 @@ cut it. A week with nothing worth saying publishes nothing.
    the data or the outside record turns up (a pattern across shows, a setlist oddity,
    what happened to the band or the venue next). It is not a paraphrase of an
    interview. Some notes need no interview at all.
-5. **No names.** Performers are named. Everyone else is "my wife", "my neighbor",
+5. **No names.** Performers are named. Everyone else is "my wife" ("my girlfriend" for a show before they married in 1995), "my neighbor",
    "a friend", "the kids".
 6. **No criticism of performers.** Say what was good, or say nothing. No rankings of
    who was worse, no verdicts on records or careers.

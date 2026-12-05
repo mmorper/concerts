@@ -170,10 +170,24 @@ export function buildBrief(proposal: Proposal, sources: BriefSources): Brief {
   };
 }
 
+/** The year the owner and his wife married. Before it she was his girlfriend. */
+export const MARRIED_YEAR = 1995;
+
+/**
+ * How a show they went to together says who she was to him then. The month of
+ * the wedding is not on file, so a show in that year says only "my wife".
+ */
+export function companionOn(date: string): string {
+  const year = Number(date.slice(0, 4));
+  if (year < MARRIED_YEAR) return `I went with my girlfriend, who is now my wife (we married in ${MARRIED_YEAR})`;
+  if (year === MARRIED_YEAR) return `I went with my wife (we married in ${MARRIED_YEAR}; whether before or after this show is not on file, so call her "my wife" and do not say "girlfriend", "newly married" or anything else about it)`;
+  return "I went with my wife";
+}
+
 export function renderBrief(brief: Brief): string {
   const lines = [`Today is ${brief.today}.`, "", `Working title: ${brief.title}`, `The finding: ${brief.finding}`, "", "The shows:"];
   for (const s of brief.shows) {
-    const who = s.attendedBy === "both" ? "I went with my wife" : "I went";
+    const who = s.attendedBy === "both" ? companionOn(s.date) : "I went";
     const where = s.setting === "indoor" ? "indoors" : s.setting === "outdoor" ? "outdoors" : "indoors or outdoors not known";
     lines.push(
       `- ${s.weekday} ${s.date}: ${s.headliner}${s.openers.length ? `, with ${s.openers.join(", ")}` : ""}. ${s.venue}, ${s.cityState} (${where}). ${who}. ${s.photos} of my own photos.`,
@@ -184,7 +198,7 @@ export function renderBrief(brief: Brief): string {
   if (brief.otherNights.length) {
     lines.push("", "Every other night I saw one of these acts, under any name it has used, or an act that shares a member with one. The note is not about these nights and need not mention them, but any count, first, last or gap it states must be right against this whole list:");
     for (const n of brief.otherNights) {
-      const who = n.attendedBy === "both" ? "I went with my wife" : "I went";
+      const who = n.attendedBy === "both" ? companionOn(n.date) : "I went";
       lines.push(`- ${n.date}: ${n.headliner}${n.openers.length ? `, with ${n.openers.join(", ")}` : ""}. ${n.venue}, ${n.cityState}. ${who}.`);
     }
   }
@@ -220,7 +234,7 @@ You are given a brief. It is everything you know. Write the note as him, in the 
 
 What a note is
 - It is built on the finding in the brief: something the record of his shows turns up, such as a pattern across years or a connection between two nights. The note makes that finding clear to a reader who has never heard of the bands.
-- He was at every show in the brief. Write as someone who was there, never as a reporter covering an event. Say "I". Say "we" only where the brief says who the others were: a show he went to with his wife ("my wife"), or a memory of his that says who he was with.
+- He was at every show in the brief. Write as someone who was there, never as a reporter covering an event. Say "I". Say "we" only where the brief says who the others were: a show he went to with his wife ("my wife"; for a show the brief says was before they married she is "my girlfriend" or "my girlfriend, now my wife", and never "my wife at the time"), or a memory of his that says who he was with.
 - If the brief gives things he remembers, use them where they belong, in his meaning and without embroidering them. The note is still about the finding; it is not a retelling of what he remembers. Tell what he remembers in your own words and more briefly than he gave it, keeping the particulars that make it his: who he met (a performer by name; anyone else as "my neighbor", "a friend"), how he got there, what went wrong. Leave out only what has nothing to do with the finding or the night. Do not copy his sentences. If the brief gives no memories, state none: no feelings, no weather, no crowd, no "I remember", no impression of how anything looked or sounded.
 
 Facts
@@ -236,7 +250,7 @@ How it reads
 - No sentence written to be quoted. No closing line that sums up or reflects on what the note just said; stop when the story is told.
 - No "not X but Y" constructions, no lists of three for rhythm, no questions put to the reader, no addressing the reader.
 - No superlatives or verdicts of your own ("legendary", "iconic", "unforgettable"), and nothing critical of any performer. If one of his memories praises a performer, you may give that as his opinion, in his word.
-- Name performers. Name no one else: other people are "my wife", "my neighbor", "a friend", "the kids".
+- Name performers. Name no one else: other people are "my wife", "my girlfriend", "my neighbor", "a friend", "the kids".
 - Call a venue by its name, or "the venue" or "the stage". Use "room" or "hall" only for a venue the brief marks as indoors.
 - Nothing that could be untrue next year: no "still", "to this day", "has never since", "the last time".
 - Length follows the story. Two or three sentences is a fine note, and most run under 250 words. Use paragraphs only if there is more than one thing to tell. Never pad, and cut any sentence the note reads as well without.
