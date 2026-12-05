@@ -8,7 +8,7 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "Same date, same venue, years apart",
-      "prose": "On July 31, 1986, I saw The Art of Noise at Pacific Amphitheatre in Costa Mesa. On July 31, 2026, my wife and I were at Pacific Amphitheatre for Nile Rodgers, forty years to the day. I had no idea while we were there. I only found out afterwards, and I think it's great.\n\nIt has happened once more, at Universal Amphitheater in Los Angeles. On December 21, 1991, I was there with my girlfriend, now my wife, for Siouxsie and the Banshees. Eleven years later to the day she and I were there for The Brian Setzer Orchestra, with Richard Cheese.\n\nI have seen Joe Jackson four times, and two of those were on June 10. My wife and I saw him at Wolftrap in Virginia in 2017 and at the Orpheum Theatre in Los Angeles in 2022. He played Is She Really Going Out With Him? and Steppin' Out both nights.\n\nNovember 16 is pure coincidence. Three years in a row my wife and I were at a show that night: Foals at the Hollywood Palladium in 2022, the night Terri Nunn came out with Devo at YouTube Theatre in 2023, and Cold War Kids at The Observatory in Santa Ana in 2024.",
+      "prose": "On July 31, 1986, I saw The Art of Noise at Pacific Amphitheatre in Costa Mesa. On July 31, 2026, my wife and I were at Pacific Amphitheatre for Nile Rodgers, forty years to the day. I had no idea while we were there. I only found out afterwards, and I think it's great.\n\nIt has happened twice more. One was at Universal Amphitheater in Los Angeles. On December 21, 1991, I was there with my girlfriend, now my wife, for Siouxsie and the Banshees. Eleven years later to the day she and I were there for The Brian Setzer Orchestra, with Richard Cheese.\n\nI have seen Joe Jackson four times, and two of those were on June 10. My wife and I saw him at Wolftrap in Virginia in 2017 and at the Orpheum Theatre in Los Angeles in 2022. He played Is She Really Going Out With Him? and Steppin' Out both nights. The Wolftrap night was the other match: we had seen The Go-Go's there on June 10, 2011.\n\nNovember 16 is pure coincidence. Three years in a row my wife and I were at a show that night: Foals at the Hollywood Palladium in 2022, the night Terri Nunn came out with Devo at YouTube Theatre in 2023, and Cold War Kids at The Observatory in Santa Ana in 2024.",
       "image": {
         "url": "/images/shows/2026-07-31-nile-rodgers-04.jpg",
         "alt": "Nile Rodgers at Pacific Amphitheatre",
@@ -31,6 +31,7 @@
         "the-brian-setzer-orchestra",
         "richard-cheese",
         "joe-jackson",
+        "the-go-go-s",
         "foals",
         "devo",
         "cold-war-kids"
@@ -48,6 +49,7 @@
         1986,
         1991,
         2002,
+        2011,
         2017,
         2022,
         2023,
@@ -119,6 +121,11 @@
           "type": "setlist"
         },
         {
+          "label": "The Go-Go's",
+          "url": "/?scene=artists&artist=the-go-go-s",
+          "type": "artist"
+        },
+        {
           "label": "Foals",
           "url": "/?scene=artists&artist=foals",
           "type": "artist"
@@ -137,11 +144,6 @@
           "label": "YouTube Theatre",
           "url": "/?scene=venues&venue=youtube-theatre",
           "type": "venue"
-        },
-        {
-          "label": "Cold War Kids",
-          "url": "/?scene=artists&artist=cold-war-kids",
-          "type": "artist"
         },
         {
           "label": "Nile Rodgers setlist, July 2026",
@@ -163,7 +165,7 @@
       "score": 36.8,
       "detector": "story",
       "publishedAt": "2026-12-02T12:00:00.000Z",
-      "factsAsOf": "2026-12-05T23:15:16.731Z"
+      "factsAsOf": "2026-12-05T23:23:56.801Z"
     },
     {
       "id": "longevity-depeche-mode",
@@ -1398,7 +1400,7 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "Being Boiled, from The Human League and from Heaven 17",
-      "prose": "Heaven 17 closed with Being Boiled at The Observatory in Santa Ana in October 2022. I knew it as a Human League song, of course. The Human League released it as their first single in 1978, when Martyn Ware and Ian Craig Marsh were in the band, and Ware co-wrote it. The two of them left in 1980 and formed Heaven 17.\n\nI have heard The Human League play it twice. The first time was at The Grove of Anaheim in August 2003, with my wife. The second was at the Hollywood Bowl in June 2026, on a bill with Alison Moyet and Soft Cell.\n\nMy wife and I had gone to the Bowl for The Human League and Alison Moyet. Both were outstanding, and I'd make a real effort to see either one again. Our seats were at the foot of the stage, and I took a lot of pictures.",
+      "prose": "Heaven 17 closed with Being Boiled at The Observatory in Santa Ana in October 2022. I knew it as a Human League song, of course. The Human League released it as their first single in 1978, when Martyn Ware and Ian Craig Marsh were in the band, and Ware co-wrote it. The two of them left in 1980 and formed Heaven 17.\n\nI heard The Human League play it at The Grove of Anaheim in August 2003, with my wife, and again at the Hollywood Bowl in June 2026, on a bill with Alison Moyet and Soft Cell.\n\nMy wife and I had gone to the Bowl for The Human League and Alison Moyet. Both were outstanding, and I'd make a real effort to see either one again. Our seats were at the foot of the stage, and I took a lot of pictures.",
       "image": {
         "url": "/images/shows/2026-06-04-the-human-league-10.jpg",
         "alt": "The Human League at Hollywood Bowl",
@@ -1493,7 +1495,8 @@
       "relatedSlugs": [],
       "score": 36.8,
       "detector": "story",
-      "publishedAt": "2026-06-27T12:00:00.000Z"
+      "publishedAt": "2026-06-27T12:00:00.000Z",
+      "factsAsOf": "2026-12-05T23:23:59.020Z"
     },
     {
       "id": "story-colin-hay-played-men-at-work-songs-then-men-at-work-played-c",
