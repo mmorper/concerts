@@ -1,5 +1,5 @@
 /**
- * The Memory: how a song name from Shazam becomes "you've heard this one live 5 times".
+ * The Memory: how a song name from Shazam becomes the count the TV shows.
  *
  * 1. What Shazam sends: the title as its catalogue spells it.
  * 2. Tidy it up: version labels go, and both names fold to plain keys (the same rules the
