@@ -182,22 +182,25 @@ export function buildLinks(text: string, shows: PublishConcert[], songsByDate: M
   const month = (date: string) =>
     new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
   // Whose set the link under the note opens: the act on that bill the note
-  // talks about most, among those with songs on record. That is the headliner
-  // unless the note is about someone lower down.
+  // is about. An act the headline names comes first, then the one the text
+  // names most; that is the headliner unless the note is about someone lower
+  // down. If that act has no songs on record the night gets no link: a
+  // note about a support act must not send the reader to the headliner's set
+  // because it happens to be the one on file.
   const mentions = (name: string) => text.split(name).length - 1;
+  const heading = text.split("\n")[0];
   const setOf = (x: PublishConcert): { name: string; slug: string } | undefined => {
     const withSongs = new Set((songsByDate.get(x.date) ?? []).map(song => song.artist));
-    return billOf(x)
-      .map((act, i) => ({ ...act, said: mentions(act.name), i }))
-      .filter(a => withSongs.has(a.slug))
-      .sort((a, b) => b.said - a.said || a.i - b.i)[0];
+    const about = billOf(x)
+      .map((act, i) => ({ ...act, headed: Number(heading.includes(act.name)), said: mentions(act.name), i }))
+      .sort((a, b) => b.headed - a.headed || b.said - a.said || a.i - b.i)[0];
+    return about && withSongs.has(about.slug) ? about : undefined;
   };
   // The night the headline is about goes first: the share card takes its show
   // from the first setlist link, and a note headed by one night must not be
   // carded with another.
-  const headline = text.split("\n")[0];
   const inHeadline = (x: PublishConcert) =>
-    Number(headline.includes(x.venue)) + Number(actsNamed(headline, [x]).length > 0);
+    Number(heading.includes(x.venue)) + Number(actsNamed(heading, [x]).length > 0);
   const toldNewestFirst = nightsTold(text, shows).sort((a, b) => inHeadline(b) - inHeadline(a) || b.date.localeCompare(a.date));
   for (const s of toldNewestFirst.filter(x => setOf(x)).slice(0, MAX_SETLIST_LINKS)) {
     const act = setOf(s)!;

@@ -174,21 +174,6 @@
           "label": "Pacific Amphitheatre",
           "url": "/?scene=venues&venue=pacific-amphitheatre",
           "type": "venue"
-        },
-        {
-          "label": "X setlist, July 2023",
-          "url": "/?scene=artists&artist=x&show=2023-07-30",
-          "type": "setlist"
-        },
-        {
-          "label": "The Aquabats! setlist, August 2021",
-          "url": "/?scene=artists&artist=the-aquabats&show=2021-08-14",
-          "type": "setlist"
-        },
-        {
-          "label": "Squeeze setlist, April 2012",
-          "url": "/?scene=artists&artist=squeeze&show=2012-04-27",
-          "type": "setlist"
         }
       ],
       "relatedSlugs": [],
@@ -428,11 +413,6 @@
         {
           "label": "Social Distortion setlist, October 2018",
           "url": "/?scene=artists&artist=social-distortion&show=2018-10-28",
-          "type": "setlist"
-        },
-        {
-          "label": "The Human League setlist, August 2003",
-          "url": "/?scene=artists&artist=the-human-league&show=2003-08-24",
           "type": "setlist"
         }
       ],
