@@ -20,6 +20,7 @@ import { existsSync, readFileSync, writeFileSync } from "fs";
 import { join } from "path";
 import type { DeepLink, LinerNotesData, LinerNotesPost, PostImage } from "../../src/types/liner-notes.ts";
 import { artistDeepLink, setlistDeepLink, venueDeepLink } from "../../src/utils/deepLinks.ts";
+import { normalizeArtistName } from "../../src/utils/normalize.ts";
 import { notAttended } from "./gates";
 import { PLACEHOLDER_IMAGE_URL, STORY_DETECTOR, getVenueImageUrl, showByline, type ImageSources, type MediaIndexAsset } from "./image-refs.ts";
 import { todayIn, type LeadConcert } from "./leads";
@@ -30,17 +31,25 @@ export { STORY_DETECTOR };
 export const MAX_DEEP_LINKS = 20;
 /** Most nights that get a setlist link of their own under the note. */
 export const MAX_SETLIST_LINKS = 3;
+/** Most links made for things the text names; past this the last-named are left out. */
+export const MAX_NAMED_LINKS = MAX_DEEP_LINKS - MAX_SETLIST_LINKS;
 
 export interface PublishConcert extends LeadConcert {
   headlinerNormalized: string;
+}
+
+export interface PlayedSong {
+  name: string;
+  /** Normalized name of the act whose set it was in: the headliner or an opener. */
+  artist: string;
 }
 
 export interface PublishSources {
   concerts: PublishConcert[];
   media: Array<MediaIndexAsset & { source?: string }>;
   venuesMetadata: ImageSources["venuesMetadata"];
-  /** Song titles on record for each date. A night with none gets no setlist link. */
-  songsByDate: Map<string, string[]>;
+  /** Songs on record for each date, each with the act that played it. A night with none gets no setlist link. */
+  songsByDate: Map<string, PlayedSong[]>;
   existingPosts: LinerNotesPost[];
   /** YYYY-MM-DD in California. */
   today: string;
@@ -98,12 +107,12 @@ export function pickImage(shows: PublishConcert[], sources: Pick<PublishSources,
  *   - each act and venue the text names links to its page
  *   - each song the text names links to the setlist of the newest of the
  *     note's nights it was played on
- *   - the newest few nights with songs on record each get a setlist link
- *     under the note, whether or not the text names a song
+ *   - the newest few nights where the headliner has songs on record each get
+ *     a setlist link under the note, whether or not the text names a song
  *
  * At least one link is always made.
  */
-export function buildLinks(text: string, shows: PublishConcert[], songsByDate: Map<string, string[]>): DeepLink[] {
+export function buildLinks(text: string, shows: PublishConcert[], songsByDate: Map<string, PlayedSong[]>): DeepLink[] {
   const named: Array<{ at: number; link: DeepLink }> = [];
   const seen = new Set<string>();
   const labels = new Set<string>();
@@ -122,15 +131,18 @@ export function buildLinks(text: string, shows: PublishConcert[], songsByDate: M
   for (const s of newestFirst) {
     for (const song of songsByDate.get(s.date) ?? []) {
       // A one-word title is too easily an ordinary word in the sentence.
-      if (song.trim().split(/\s+/).length < 2) continue;
-      add(song, setlistDeepLink(s.headlinerNormalized, s.date), "setlist");
+      if (song.name.trim().split(/\s+/).length < 2) continue;
+      // The link opens the set of the act that played it, which on a shared
+      // bill is not always the headliner's.
+      add(song.name, setlistDeepLink(song.artist, s.date), "setlist");
     }
   }
-  const links = named.sort((a, b) => a.at - b.at).map(n => n.link).slice(0, MAX_DEEP_LINKS - MAX_SETLIST_LINKS);
+  const links = named.sort((a, b) => a.at - b.at).map(n => n.link).slice(0, MAX_NAMED_LINKS);
 
   const month = (date: string) =>
     new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
-  for (const s of newestFirst.filter(x => (songsByDate.get(x.date) ?? []).length > 0).slice(0, MAX_SETLIST_LINKS)) {
+  const headlinerHasSongs = (x: PublishConcert) => (songsByDate.get(x.date) ?? []).some(song => song.artist === x.headlinerNormalized);
+  for (const s of newestFirst.filter(headlinerHasSongs).slice(0, MAX_SETLIST_LINKS)) {
     links.push({ label: `${s.headliner} setlist, ${month(s.date)}`, url: setlistDeepLink(s.headlinerNormalized, s.date), type: "setlist" });
   }
   if (links.length === 0) {
@@ -230,10 +242,11 @@ async function main() {
 
   const feedPath = data("liner-notes.json");
   const feed = readJson<LinerNotesData>(feedPath);
-  const setlists = readJson<{ entries: Array<{ date: string; setlist?: { sets?: { set?: Array<{ song?: Array<{ name?: string }> }> } } | null }> }>(data("setlists-cache.json")).entries;
-  const songsByDate = new Map<string, string[]>();
+  const setlists = readJson<{ entries: Array<{ date: string; artistName: string; setlist?: { sets?: { set?: Array<{ song?: Array<{ name?: string }> }> } } | null }> }>(data("setlists-cache.json")).entries;
+  const songsByDate = new Map<string, PlayedSong[]>();
   for (const entry of setlists) {
-    const songs = (entry.setlist?.sets?.set ?? []).flatMap(set => set.song ?? []).map(x => x.name ?? "").filter(Boolean);
+    const artist = normalizeArtistName(entry.artistName);
+    const songs = (entry.setlist?.sets?.set ?? []).flatMap(set => set.song ?? []).filter(x => x.name).map(x => ({ name: x.name!, artist }));
     if (songs.length) songsByDate.set(entry.date, [...(songsByDate.get(entry.date) ?? []), ...songs]);
   }
   const post = buildPost(draft, {
@@ -270,6 +283,8 @@ async function main() {
 
   console.log(`Published "${post.headline}" at /liner-notes/${post.slug}`);
   console.log(`Picture: ${post.image.source}${post.image.credit ? `, ${post.image.credit}` : ""}`);
+  const dropped = post.deepLinks.filter(l => !l.label.includes(" setlist, ")).length >= MAX_NAMED_LINKS;
+  if (dropped) console.log(`The note reached the limit of ${MAX_NAMED_LINKS} links for things it names; anything named after that has none.`);
   if (cards.fellBack.length) console.log("The share card has no picture behind it: the image could not be fetched.");
 }
 

@@ -35,7 +35,7 @@ const sources = (over: Partial<PublishSources> = {}): PublishSources => ({
   concerts,
   media: [],
   venuesMetadata: { 'the-amphitheatre': { name: 'The Amphitheatre', manualPhotos: ['/images/venues/the-amphitheatre.jpg'] } },
-  songsByDate: new Map([['2026-07-31', ['Old Song', 'Intro']]]),
+  songsByDate: new Map([['2026-07-31', [{ name: 'Old Song', artist: 'late-act' }, { name: 'Intro', artist: 'late-act' }]]]),
   existingPosts: [],
   today: '2026-12-05',
   now: '2026-12-05T18:00:00.000Z',
@@ -130,10 +130,11 @@ describe('pickImage', () => {
 
 describe('buildLinks', () => {
   const shows = concerts.slice(0, 2)
-  const songs = new Map([['2026-07-31', ['Old Song', 'Intro']], ['1986-07-31', ['Old Song']]])
+  const song = (name: string, artist: string) => ({ name, artist })
+  const songs = new Map([['2026-07-31', [song('Old Song', 'late-act'), song('Intro', 'late-act')]], ['1986-07-31', [song('Old Song', 'the-band')]]])
 
   it('links what the text names, in the order it names them, then the setlists', () => {
-    const links = buildLinks('Late Act played The Amphitheatre, where I once saw The Band.', shows, new Map([['2026-07-31', ['Old Song']]]))
+    const links = buildLinks('Late Act played The Amphitheatre, where I once saw The Band.', shows, new Map([['2026-07-31', [song('Old Song', 'late-act')]]]))
     expect(links.map(l => l.url)).toEqual([
       artistDeepLink('late-act'),
       venueDeepLink('the-amphitheatre'),
@@ -146,6 +147,12 @@ describe('buildLinks', () => {
   it('links a song the text names to the newest night it was played', () => {
     const links = buildLinks('They closed with Old Song.', shows, songs)
     expect(links[0]).toEqual({ label: 'Old Song', url: setlistDeepLink('late-act', '2026-07-31'), type: 'setlist' })
+  })
+
+  it('links an opener\'s song to the opener\'s set, not the headliner\'s', () => {
+    const bill = new Map([['2026-07-31', [song('Support Song', 'support-act')]]])
+    const links = buildLinks('Support Act played Support Song.', shows, bill)
+    expect(links).toEqual([{ label: 'Support Song', url: setlistDeepLink('support-act', '2026-07-31'), type: 'setlist' }])
   })
 
   it('does not link a one-word song title, which may be an ordinary word', () => {
