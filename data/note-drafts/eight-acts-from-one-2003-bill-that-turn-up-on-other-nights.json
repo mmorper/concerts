@@ -1,0 +1,29 @@
+{
+  "id": "eight-acts-from-one-2003-bill-that-turn-up-on-other-nights",
+  "headline": "The 2003 Cure bill at Hyundai Pavilion and the eight bands I saw on other nights",
+  "body": "The Cure headlined a fifteen-act day at Hyundai Pavilion in San Bernardino in September 2003, and eight of the acts under them are ones I saw on other nights as well. I went with my wife. Four names had brought me out: The Cure, Duran Duran, Echo and the Bunnymen and The English Beat.\n\nThree of the eight I had already seen when I walked in. Echo and the Bunnymen went back furthest, to Irvine Meadows in 1984, nineteen years before. I had seen Violent Femmes with my wife at the Hollywood Palladium in 1995, and The English Beat for the first time only the month before, opening for The Human League at The Grove of Anaheim. The other five came around afterward: Bow Wow Wow in 2006, Berlin in 2007, Duran Duran and The Psychedelic Furs in 2008, and Dramarama not until May 2018, at Huntington State Beach on a bill headed by The Human League.\n\nI was back on that beach in October 2018 for Social Distortion, and that bill is the nearest to the Cure one, with five acts I saw elsewhere. None of the other big bills I have been to has as many as eight.\n\nThe English Beat came around most of all. Counting the Grove and Hyundai Pavilion, they were on ten bills I went to, up through July 2024, when they headlined Pacific Amphitheatre.",
+  "shows": [
+    "2003-08-24",
+    "2003-09-20",
+    "2018-10-28",
+    "2024-07-26"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 3,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact checks out against the brief, including the nineteen-year gap, the order of firsts and The English Beat's ten bills through July 2024, and nothing is invented. It is publishable, but the second paragraph reads like a dated list more than something a person would say, and 'came around' is used twice, so a light pass would help."
+  },
+  "proof": null,
+  "unresolved": []
+}
