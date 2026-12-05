@@ -224,21 +224,22 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 > ⏸ **Paused since 2026-12-04** for the writing-quality rework. The kill switch
 > is engaged, and the On This Day and Liner Notes schedules are commented out in
 > their workflow files so no new copy is written in the meantime. Both still
-> run by hand. To restart: uncomment the two `schedule:` blocks, then resume the
+> run by hand. The hourly drip schedule in `syndicate.yml` is commented out
+> too. To restart: uncomment those three `schedule:` blocks, then resume the
 > switch. The table below is the normal schedule.
 >
-> **Before restarting, the backlog must be spaced.** The owner's rule
-> (2026-12-05): nothing on the site or a channel may look like a queue being
-> emptied. Rewritten posts waiting to go out leave one at a time, on days and
-> at hours that vary, never several in a day and never on a fixed weekly beat.
-> The drip below sends one a day at the same hour, which is not yet that; it
-> needs changing before the switch is resumed.
+> The owner's rule (2026-12-05): nothing on the site or a channel may look
+> like a queue being emptied. Posts waiting to go out leave one at a time, on
+> days and at hours that vary, never several in a day and never on a fixed
+> weekly beat. The drip now works that way; see
+> [The back-catalogue drip](#the-back-catalogue-drip) below.
 
 | Time | Workflow | What it does |
 |---|---|---|
 | 07:00 daily | On This Day | Scores today; writes a **draft** if it clears the bar (it no longer publishes). **Most days: nothing.** |
 | 08:00 Mondays | Liner Notes | Writes the weekly note |
-| 10:00 daily | **Syndicate** | The only step that posts to a platform |
+| 10:00 daily | **Syndicate** | Posts what is new. The only workflow that posts to a platform |
+| Hourly, 15:00–05:00 | **Syndicate** (drip runs) | Sends one archived note if the spacing plan says one is due. Most runs send nothing |
 
 The gaps matter: a post's permalink, card and RSS entry must all be committed
 and deployed before anything points at them. A social post that lands before
@@ -258,7 +259,8 @@ npm run syndicate -- --retract <slug>    # unpublish from every channel
 npm run syndicate -- --correct <slug>    # replace live posts with the corrected copy
 npm run syndicate -- --seed-ledger       # suppress the back catalogue (once)
 npm run syndicate -- --channels bluesky  # restrict the fan-out
-npm run syndicate -- --backlog 1         # opt-in drip of one archived note
+npm run syndicate -- --drip              # one archived note, if the spacing plan says it is due
+npm run syndicate -- --backlog 1         # one archived note now, ignoring the spacing
 npm run syndicate -- --limit 2 --no-jitter
 
 npm run generate:on-this-day             # draft today's On This Day post (writes a file, posts nothing)
@@ -334,10 +336,10 @@ what the gates check is in `LINER_NOTES_PIPELINE.md`, "The social writer".
 Nothing reads `data/social-drafts/` yet. Syndication still builds its payloads
 from `post.social` on a published note or On This Day post, so until a publish
 step copies a passed draft across, a new draft cannot be posted even with the
-kill switch off. The `social` copy already on published posts was written by
-the old prompt and is still there, and syndication reads it. That is a reason
-to leave the switch engaged until that copy has been replaced or those posts
-are marked `doNotSyndicate`.
+kill switch off. The `social` copy already on eight published notes was
+written by the old prompt and is still there. Those eight are marked
+`doNotSyndicate`, so no run can send or re-send them. When a note's hook,
+caption and beats have been rewritten, remove its `doNotSyndicate` line.
 
 ---
 
@@ -615,67 +617,81 @@ obvious from the code.
 
 ## How much a run posts
 
-**The ceiling is `3 + backlog`, per channel.** Not `backlog`.
+**The 10:00 run posts at most 3 per channel.** Liner notes and On This Day
+share that cap. It never sends an archived note.
 
-`run.ts` caps the normal queue at 3 and liner notes and On This Day *share* that
-cap; the drip is added on top. So the scheduled `DEFAULT_BACKLOG: "1"` means up
-to four posts per channel in a run, not one. The first live drip made this
-concrete: `--backlog 2` posted five — two archived notes and three anniversaries
-that were already due.
+**A drip run posts at most 1.** It runs with `--limit 0 --drip`, so it leaves
+the normal queue alone and sends one archived note or nothing.
 
-That arithmetic is why the scheduled default is 1 and not 3. Raising it raises
-the ceiling by the same amount on every run, including days that already have a
-full normal queue.
+**By hand, the ceiling is `3 + backlog`.** `-f backlog=N` on a dispatch (or
+`--backlog N` on a machine) sends N archived notes at once on top of the normal
+queue, and ignores the spacing below. `--backlog 2` once posted five: two
+archived notes and three anniversaries that were already due. It is there for
+a deliberate one-off, not for routine use.
 
-**A blocked note does not stop the drip.** The live run takes the drip apart
-from the rest: it lines up `backlog` + 3 spares, oldest first, and claim-checks
-them in order until `backlog` pass. Only a note that passes is un-seeded. Before
-this, the drip took exactly one note before the check, and a note the check
-blocked (Irvine Meadows, "nine years" for nineteen) stopped it dead for days in
+**A blocked note does not stop the drip.** A drip run lines up the oldest
+archived note and 3 spares and claim-checks them in order until one passes.
+Only a note that passes is un-seeded. Before this, a note the check blocked
+(Irvine Meadows, "nine years" for nineteen) stopped the drip for days in
 October 2026.
 
 **On This Day expires.** Its copy says "today", so a post whose day has passed
 (`otd-YYYY-MM-DD` before today, UTC) is skipped as expired rather than retried.
 
-**Mondays do not drip.** The weekly liner note publishes then, and the drip
-landing on top of it buries the thing it exists to support.
+## The back-catalogue drip
 
-**A dispatch always wins.** `-f backlog=N` is honoured exactly, including 0. The
-default applies only to cron, and the workflow branches on `github.event_name`
-rather than on whether the input looks empty — `backlog` carries a dispatch
-default of `'0'`, and relying on how Actions fills the inputs context under cron
-is the kind of assumption whose failure is a drip that silently never drips.
+Archived notes that have never been posted go out one at a time, oldest first.
+The plan for when is in `scripts/syndication/drip.ts`. Days and hours are
+counted in America/Los_Angeles.
 
-## The back-catalogue drip — live since #453
+- **Two to five days apart.** The gap is counted from the last liner note that
+  reached a channel, whether that was the weekly note or a dripped one.
+- **Never two posts in one day.** A day on which anything has already been
+  posted, On This Day included, is skipped. A drip run that finds a new note
+  to post sends nothing.
+- **Never a Monday.** The weekly note has that day.
+- **No weekday beat.** A note does not use the weekday that either of the last
+  two notes used.
+- **A different time each time.** Between 08:00 and 21:00, never in the same
+  hour as the note before it and never on a five-minute mark.
+- **No randomness at run time.** The gap and the time come from the note's
+  slug, and the starting point comes from the ledger. Running it twice gives
+  the same answer, and `test/pipeline/syndication-drip.test.ts` pins the rules
+  above.
 
-**It is switched on.** `DEFAULT_BACKLOG: "1"` in `syndicate.yml`, every scheduled
-run except Mondays. This section said "decided, not yet done" for two weeks after
-it shipped; it is a record of a live mechanism now.
+The plan gives the earliest moment a note may leave. It goes on the first drip
+run at or after that moment. Those runs are hourly, at a different minute each
+hour, so the real time is a few minutes to an hour later than planned. A run
+that is not yet due logs `next backlog note: <slug>, not before <time>` and
+makes no claim-check call.
 
-**The taper was decided and deliberately not built.** The plan below was daily for
-~3 weeks then 2 a week. The code is a flat `1` with no taper, and that is the
-decision rather than an omission: at one a day the queue empties in about eight
-weeks, which is the front-load-then-stop shape the reasoning below argues for.
-A taper would add a second schedule to maintain in order to arrive at the same
-place. **If you change `DEFAULT_BACKLOG`, change this paragraph.**
+If posting has been off for a while, the next note is not sent late for a past
+day. It is planned for the first allowed day from today.
 
-The reasoning is worth keeping, because the obvious read is wrong in both
-directions. Six a week clears the archive in 10 weeks; one a week takes 57. The
-argument for going slow is **not** volume — 8 posts a week is unremarkable, and
-repetition is a non-issue (at 6/week only 2 weeks in 10 contain a repeated
-artist). The argument is that neither Bluesky nor Mastodon amplifies anything:
-reach is followers × time, so spending a finite, non-renewable archive into a
-brand-new account with no followers is spending it at the worst exchange rate
-available.
+**A note waits for its shows.** A note is never sent on or before the date of a
+show it is about, and never while the note's own date (`publishedAt`) is
+earlier than such a show. The shows are the nights it links a setlist for, plus
+any show in one of its years by one of its artists or at one of its venues.
+This applies to every liner note, not only the drip. In the drip, a waiting
+note gives its turn to the next one. The fix for a note dated too early is to
+correct its date on the site; nothing moves a date back to make a post fit.
 
-The argument for going fast is real too: a profile with five posts on it does
-not convert a visitor into a follower. Hence front-load, then taper — buy the
-depth, then stop spending.
+**A held note is not in the drip.** Any note with `doNotSyndicate` is skipped,
+for as long as the line is there.
 
-Automate it rather than dispatching by hand. A drip that needs someone to
-remember runs twice and stops. That is why it is one line in the workflow rather
-than a habit, and why Mondays are excluded in code — the fresh liner note
-publishes then and the drip must not land on top of it.
+**The drip schedule is separate from the 10:00 run.** If the hourly `cron`
+lines in `syndicate.yml` are commented out, the drip does not run and nothing
+else changes.
+
+### Why it is slow
+
+Neither Bluesky nor Mastodon amplifies anything: reach is followers × time, so
+spending a finite archive quickly into an account with few followers gets the
+least out of it. A profile with only a handful of posts does not win a follower
+either, which was the case for the faster daily drip that ran from #453 until
+the December 2026 pause. The owner's rule above settles it: a slower drip that
+reads as a person posting is worth more than a full profile that reads as a
+machine.
 
 ## Is it still posting?
 

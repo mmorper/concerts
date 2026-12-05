@@ -78,9 +78,10 @@ const note = (slug: string, publishedAt: string, hook: string) => ({
 });
 
 const posts = [
-  note("oldest-blocked", "2001-01-01T00:00:00.000Z", "A false hook."),
-  note("second", "2001-02-01T00:00:00.000Z", "A true hook."),
-  note("third", "2001-03-01T00:00:00.000Z", "Another true hook."),
+  // Dated after the fixture show (2001-06-04): a note dated before a show it is about is held.
+  note("oldest-blocked", "2001-07-01T00:00:00.000Z", "A false hook."),
+  note("second", "2001-08-01T00:00:00.000Z", "A true hook."),
+  note("third", "2001-09-01T00:00:00.000Z", "Another true hook."),
 ];
 
 // Blocks only the note whose hook is false — the claim check doing its job.
