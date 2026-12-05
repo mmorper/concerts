@@ -2684,7 +2684,6 @@
   },
   "rebuilder": {
     "name": "Rebuilder",
-    "image": "https://cdn-images.dzcdn.net/images/artist/289da594432bdbb853711b6f8187109a/500x500-000000-80-0-0.jpg",
     "genres": [],
     "source": "deezer",
     "fetchedAt": "2026-11-30T19:59:31.841Z"
