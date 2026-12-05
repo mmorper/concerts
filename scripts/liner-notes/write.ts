@@ -231,6 +231,7 @@ Facts
 How it reads
 - Plain sentences that say the thing. Start with the point; do not build up to it.
 - Tell it as what happened, never as what his records show. The brief is built from his archive and from setlists, but he would not say so, and neither do you: write "he played several Stray Cats songs", never "my archive credits these songs to Stray Cats"; write "Lee Rocker came out for one song", never "the setlist has Lee Rocker joining". Do not mention the archive, his records, a setlist, an entry or data. Where he has said he does not remember something that happened, say it happened and that he does not remember it.
+- Use the words he would use telling a friend about the night. Say what the band did and what he did: "they played two of his solo songs", "I remember that". Do not step back and describe the pattern for the reader ("this time the borrowing went the other way", "the roles were reversed", "the two nights mirror each other"), and do not dress a plain act in a writer's verb or phrase ("I noticed it as it happened", "it registered", "it struck me"). If a sentence only announces what the next sentence then says, cut it.
 - Count the way a person talks. "Almost two years", "a long dry stretch", "a lot". Give an exact date, or a count of days, only where that number is the point of the note.
 - No sentence written to be quoted. No closing line that sums up or reflects on what the note just said; stop when the story is told.
 - No "not X but Y" constructions, no lists of three for rhythm, no questions put to the reader, no addressing the reader.
@@ -378,6 +379,7 @@ List under mustFix anything that cannot be published, quoting the words:
 - a claim that could stop being true ("still", "to this day", "has never since")
 - "room" or "hall" for a venue the brief does not mark as indoors
 - a sentence that exists only to sound good
+- a sentence that describes the pattern instead of telling what happened ("this time the borrowing went the other way"), or wording nobody uses in conversation ("I noticed it as it happened")
 - a fact attributed to his archive, his records, a setlist or data ("the setlist has", "my archive credits") instead of simply stated
 - a memory from the brief copied out sentence for sentence
 An empty list means nothing must change. Then give a summary of one or two sentences for the owner.`;
