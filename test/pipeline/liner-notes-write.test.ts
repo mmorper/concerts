@@ -155,6 +155,14 @@ describe('the gates on a draft', () => {
     expect(gateDraft({ ...GOOD, body: 'I saw The Band at The Amphitheatre on July 31, 1986, my first show in the US after a year away from it.' }, alone)).toEqual([])
   })
 
+  it('catches a note that cites his records instead of saying what happened', () => {
+    for (const phrase of ['My archive has Late Act there in 2026.', 'The setlist has Old Song in it.', 'By my records that is forty years.']) {
+      expect(gateDraft({ ...GOOD, body: `${GOOD.body} ${phrase}` }, brief()).join(' ')).toContain('would not cite his records')
+    }
+    // "record" alone is also an album, so it passes.
+    expect(gateDraft({ ...GOOD, body: `${GOOD.body} They played the whole record.` }, brief()).join(' ')).not.toContain('cite his records')
+  })
+
   it('catches dashes, formatting and a body that is too short or too long', () => {
     expect(gateDraft({ ...GOOD, body: `${GOOD.body} Forty years — to the day.` }, brief()).join(' ')).toContain('dash')
     expect(gateDraft({ ...GOOD, body: `${GOOD.body} **Forty** years.` }, brief()).join(' ')).toContain('formatting')

@@ -11,7 +11,8 @@ import type { LinerNotesPost, LinerNotesData } from '../../types/liner-notes'
 import { CATEGORY_ACCENT_COLORS, CATEGORY_LABELS, handleImageError } from './constants'
 import { LinerNoteMiniPlayer } from './LinerNoteMiniPlayer'
 import { PageNav } from './PageNav'
-import { splitEmphasis, stripEmphasis } from '../../utils/prose'
+import { stripEmphasis } from '../../utils/prose'
+import { linkifyProse, footerLinks } from './linkifyProse'
 
 const SITE_URL = 'https://concerts.morperhaus.org'
 const RELATED_THRESHOLD = 30
@@ -194,11 +195,11 @@ export function LinerNotePermalink() {
               // invalid CSS, so the whole declaration was dropped and phones
               // rendered the prose at line-height: normal.
               lineHeight: 1.7,
+              // A story can run to more than one paragraph.
+              whiteSpace: 'pre-line',
             }}
           >
-            {splitEmphasis(post.prose).map((run, i) =>
-              run.emphasis ? <em key={i}>{run.text}</em> : run.text
-            )}
+            {linkifyProse(post.prose, post.deepLinks, accentColor)}
           </p>
 
           {/* MiniPlayer */}
@@ -209,9 +210,9 @@ export function LinerNotePermalink() {
           )}
 
           {/* Deep links */}
-          {post.deepLinks.length > 0 && (
+          {footerLinks(post).length > 0 && (
             <div className="flex flex-wrap gap-1 mb-8">
-              {post.deepLinks.map((link, i) => (
+              {footerLinks(post).map((link, i) => (
                 <span key={link.url} className="font-sans text-sm font-medium">
                   {i > 0 && <span className="text-gray-400 mx-1">·</span>}
                   <Link
