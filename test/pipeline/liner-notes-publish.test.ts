@@ -160,6 +160,23 @@ describe('pickImage', () => {
     expect(image.url).toBe('/headliner.jpg')
   })
 
+  it('does not run a note about the opener under the headliner\'s photograph', () => {
+    const bill = shows.map(s => (s.date === '2026-07-31' ? { ...s, openers: ['Support Act'] } : s))
+    const media = [photo({ url: '/headliner.jpg' }), photo({ url: '/support.jpg', artistNormalized: 'support-act', order: 5 })]
+    expect(pickImage(bill, { media, venuesMetadata: {} }, 'Support Act came back').url).toBe('/support.jpg')
+    // With only the headliner photographed, the venue is the honest picture.
+    expect(pickImage(bill, { media: [photo()], venuesMetadata: sources().venuesMetadata }, 'Support Act came back')).toMatchObject({ source: 'venue' })
+    // A headline that names no act leaves the choice as it was.
+    expect(pickImage(bill, { media: [photo({ url: '/headliner.jpg' })], venuesMetadata: {} }, 'Forty years on').url).toBe('/headliner.jpg')
+  })
+
+  it('falls back to the venue the headline names before the newest night\'s', () => {
+    const two = [concerts[0], { ...concerts[1], venue: 'The Other Place', venueNormalized: 'the-other-place' }]
+    const venuesMetadata = { ...sources().venuesMetadata, 'the-other-place': (sources().venuesMetadata as Record<string, unknown>)['the-amphitheatre'] } as never
+    expect(pickImage(two, { media: [], venuesMetadata }, 'A day at The Amphitheatre')).toMatchObject({ source: 'venue', ref: 'the-amphitheatre' })
+    expect(pickImage(two, { media: [], venuesMetadata }, 'Forty years on')).toMatchObject({ source: 'venue', ref: 'the-other-place' })
+  })
+
   it('never uses a photograph that is not his', () => {
     const image = pickImage(shows, { media: [photo({ source: 'press' })], venuesMetadata: sources().venuesMetadata }, 'h')
     expect(image.source).toBe('venue')
@@ -248,5 +265,24 @@ describe('withPost', () => {
     const twice = withPost(once, { ...post, headline: 'Changed' })
     expect(twice.posts).toHaveLength(2)
     expect(twice.posts[0].headline).toBe('Changed')
+  })
+})
+
+describe('links for a note about an act lower on the bill', () => {
+  const shows = concerts.slice(0, 2).map(s => (s.date === '2026-07-31' ? { ...s, openers: ['Support Act'] } : s))
+  const songs = new Map([['2026-07-31', [{ name: 'Old Song', artist: 'late-act' }, { name: 'Their Song', artist: 'support-act' }]]])
+
+  it('links an opener the text names, and opens that act\'s set under the note', () => {
+    const text = 'Support Act opened for Late Act at The Amphitheatre, and Support Act played Their Song.'
+    const links = buildLinks(text, shows, songs)
+    expect(links).toContainEqual(expect.objectContaining({ label: 'Support Act', type: 'artist' }))
+    const footer = links.filter(l => l.label.includes(' setlist, '))
+    expect(footer.map(l => l.label)).toEqual(['Support Act setlist, July 2026'])
+    expect(footer[0].url).toContain('artist=support-act')
+  })
+
+  it('keeps the headliner\'s set when the note is about the headliner', () => {
+    const footer = buildLinks('I saw Late Act at The Amphitheatre with Support Act.', shows, songs).filter(l => l.label.includes(' setlist, '))
+    expect(footer.map(l => l.label)).toEqual(['Late Act setlist, July 2026'])
   })
 })

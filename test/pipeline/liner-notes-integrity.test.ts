@@ -12,6 +12,7 @@
  *       reached album art further down the chain.
  */
 
+import { normalizeArtistName } from '../../src/utils/normalize'
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'fs'
 import { join } from 'path'
@@ -285,13 +286,15 @@ describe('generateUpTo — one API call per published post (#231)', () => {
 // ── Setlist deep links ──────────────────────────────────────────────────────
 
 describe('setlist deep links (#198 wiring)', () => {
-  const concerts: Array<{ date: string; headlinerNormalized: string }> =
+  const concerts: Array<{ date: string; headlinerNormalized: string; openers?: string[] }> =
     JSON.parse(readFileSync(join(DATA, 'concerts.json'), 'utf8')).concerts
 
+  // Everyone on the bill: a story about an opener links to the opener's own set.
   const nightsByDate = new Map<string, Set<string>>()
   for (const c of concerts) {
     if (!nightsByDate.has(c.date)) nightsByDate.set(c.date, new Set())
     nightsByDate.get(c.date)!.add(c.headlinerNormalized)
+    for (const opener of c.openers ?? []) nightsByDate.get(c.date)!.add(normalizeArtistName(opener))
   }
 
   const datesWithSongs = (() => {
@@ -317,14 +320,14 @@ describe('setlist deep links (#198 wiring)', () => {
     expect(setlistLinks.length).toBeGreaterThan(0)
   })
 
-  it('every setlist link pairs an artist with a night they actually headlined', () => {
+  it('every setlist link pairs an artist with a night they actually played', () => {
     const bad = setlistLinks
       .map(({ post, link }) => {
         const m = link!.url.match(/artist=([^&]+)&show=(\d{4}-\d{2}-\d{2})/)
         if (!m) return `${post.slug}: malformed ${link!.url}`
         const [, artist, date] = m
         const played = nightsByDate.get(date)?.has(decodeURIComponent(artist))
-        return played ? null : `${post.slug}: ${artist} did not headline ${date}`
+        return played ? null : `${post.slug}: ${artist} did not play ${date}`
       })
       .filter(Boolean)
 

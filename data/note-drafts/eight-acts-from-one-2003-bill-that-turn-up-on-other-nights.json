@@ -1,0 +1,31 @@
+{
+  "id": "eight-acts-from-one-2003-bill-that-turn-up-on-other-nights",
+  "headline": "The Cure's fifteen-act day at Hyundai Pavilion",
+  "body": "The Cure headlined a fifteen-act day at Hyundai Pavilion in San Bernardino in September 2003, and eight of the fourteen acts under them are ones I saw on other nights too: Berlin, Bow Wow Wow, Dramarama, Duran Duran, Echo and the Bunnymen, The English Beat, The Psychedelic Furs and Violent Femmes. My wife and I went, and the ones I was there for were The Cure, The English Beat, Echo and the Bunnymen and Duran Duran. We sat on the lawn through a long, hot day and stayed for all fifteen.\n\nI have seen The English Beat ten times, every one of them with my wife. The first was less than a month before that day, when they opened for The Human League at The Grove of Anaheim, and the tenth was at the Pacific Amphitheatre in July 2024.\n\nNo other big bill I have been to had as many acts that I saw on other nights too. The next most was five, at Huntington State Beach in October 2018, when Bad Religion, The Offspring, Pennywise, Rancid and The Interrupters all played under Social Distortion.",
+  "shows": [
+    "2003-08-24",
+    "2003-09-20",
+    "2018-10-28",
+    "2024-07-26"
+  ],
+  "status": "published",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "The note is accurate against the brief and the full list of other nights: ten English Beat bills, all with your wife, and the five acts under Social Distortion at Huntington. The lawn memory keeps it personal without adding anything, and it can be published as it stands, though a headline that names the eight-act finding would draw a reader in better."
+  },
+  "proof": [],
+  "unresolved": [],
+  "ownerNote": "Edited by hand on the owner's word, 2026-12-05: 'we' sat on the lawn.",
+  "approvedOn": "2026-12-05"
+}

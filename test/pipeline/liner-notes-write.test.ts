@@ -389,3 +389,12 @@ describe('the other nights that bear on a note', () => {
     expect(renderBrief(brief())).not.toContain('Every other night')
   })
 })
+
+describe('the words he would use', () => {
+  it('tells the writer and the judge to say what happened, not describe the pattern', async () => {
+    const { WRITER_SYSTEM } = await import('../../scripts/liner-notes/write')
+    expect(WRITER_SYSTEM).toContain('Do not step back and describe the pattern for the reader')
+    expect(WRITER_SYSTEM).toContain('"I noticed it as it happened"')
+    expect(JUDGE_SYSTEM).toContain('a sentence that describes the pattern instead of telling what happened')
+  })
+})
