@@ -380,7 +380,7 @@ npm run publish:note -- --id <proposal id>
 6. The share card is drawn, the RSS feed is rewritten, the draft is marked `published` and its proposal `written`.
 7. **It stays off social channels.** The post has no social copy and carries a `doNotSyndicate` hold, so the syndication stage refuses it. The image refresh leaves a story's picture alone, and `write:note` will not write over a published note's draft. Sending a story out is a later decision and needs its copy written from the note.
 
-**The date.** A note is dated the day it is published unless `--date YYYY-MM-DD` places it earlier, which the owner uses so that notes written together are spread through the feed. The date may not be before the newest show the note stands on, and may not be in the future. The feed is kept newest first by that date.
+**The date.** A note is dated the day it is published unless `--date YYYY-MM-DD` places it earlier, which the owner uses so that notes written together are spread through the feed. The date may not be before the newest show the note stands on, and may not be in the future. The feed is kept newest first by that date. No two notes share a day: `publish.ts` refuses a date another note already has, today included, so several notes approved together cannot all land at once. When placing a batch, vary the weekday and the spacing too; a note every Monday is as much a tell as five in one afternoon.
 
 Publishing the same id again replaces the post where it stands and keeps its address, its date and whatever was decided about the hold.
 

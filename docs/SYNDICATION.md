@@ -226,6 +226,13 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 > their workflow files so no new copy is written in the meantime. Both still
 > run by hand. To restart: uncomment the two `schedule:` blocks, then resume the
 > switch. The table below is the normal schedule.
+>
+> **Before restarting, the backlog must be spaced.** The owner's rule
+> (2026-12-05): nothing on the site or a channel may look like a queue being
+> emptied. Rewritten posts waiting to go out leave one at a time, on days and
+> at hours that vary, never several in a day and never on a fixed weekly beat.
+> The drip below sends one a day at the same hour, which is not yet that; it
+> needs changing before the switch is resumed.
 
 | Time | Workflow | What it does |
 |---|---|---|

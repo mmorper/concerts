@@ -124,6 +124,14 @@ describe('buildPost: the date a note carries', () => {
     expect(() => buildPost(draft(), sources({ publishOn: 'last spring' }))).toThrow(/not a date/)
   })
 
+  it('will not put two notes on one day, dated or not', () => {
+    const other = { ...buildPost(draft(), sources({ publishOn: '2026-09-21' })), id: 'story-other', slug: 'other' }
+    expect(() => buildPost(draft(), sources({ existingPosts: [other], publishOn: '2026-09-21' }))).toThrow(/already has that day/)
+    expect(buildPost(draft(), sources({ existingPosts: [other], publishOn: '2026-09-22' })).publishedAt).toContain('2026-09-22')
+    const today = { ...other, publishedAt: '2026-12-05T09:00:00.000Z' }
+    expect(() => buildPost(draft(), sources({ existingPosts: [today] }))).toThrow(/already has that day/)
+  })
+
   it('moves an already published note when he gives a new date', () => {
     const first = buildPost(draft(), sources())
     const moved = buildPost(draft(), sources({ existingPosts: [first], publishOn: '2026-09-21' }))
