@@ -46,6 +46,17 @@ export function storyCardPayload(post: LinerNotesPost, sources: PayloadSources):
       ...(region ? { region } : {}),
       date: night.date,
     };
+  } else {
+    // A venue picture has no night of its own, so the card names the night the
+    // payload settled on. Its act line is that night's bill, narrowed to who
+    // the headline names: every act the note mentions, set beside one night's
+    // place and month, would put acts on a bill they never played.
+    const anchor = sources.concerts.find(c => c.date === credit.date);
+    if (anchor) {
+      const bill = [anchor.headliner, ...(anchor.openers ?? [])];
+      const headed = bill.filter(name => post.headline.includes(name));
+      credit = { ...credit, artists: headed.length ? headed : [anchor.headliner] };
+    }
   }
   return { ...payload, hook: post.headline, credit };
 }

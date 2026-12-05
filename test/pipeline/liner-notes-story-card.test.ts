@@ -28,4 +28,14 @@ describe('the house-style share card for a story note', () => {
       expect(credit.artists, post.slug).toHaveLength(1)
     }
   })
+
+  it('puts no act on the card that was not on the bill of the night it names', () => {
+    for (const post of stories) {
+      const { credit } = storyCardPayload(post, sources)
+      const night = sources.concerts.find((c: { date: string }) => c.date === credit.date)
+      // The act line is set in capitals, so a display name's own casing ("DEVO") is not a difference.
+      const bill = [night.headliner, ...(night.openers ?? [])].map((n: string) => n.toLowerCase())
+      for (const act of credit.artists) expect(bill, `${post.slug}: ${act}`).toContain(act.toLowerCase())
+    }
+  })
 })
