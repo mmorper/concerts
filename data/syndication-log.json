@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T23:59:33.256Z",
+  "updatedAt": "2026-12-05T00:00:21.517Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -475,21 +475,23 @@
     {
       "slug": "irvine-meadows-16-shows-before-it-was-demolished",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3mxmf5vxymf2d",
       "rkey": "3mxmf5vxymf2d",
       "postedAt": "2026-10-11T16:07:38.474Z",
       "tier": 2,
-      "source": "venue-archival"
+      "source": "venue-archival",
+      "retractedAt": "2026-12-05T00:00:21.035Z"
     },
     {
       "slug": "irvine-meadows-16-shows-before-it-was-demolished",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117423145293226883",
       "postedAt": "2026-10-11T16:10:05.311Z",
       "tier": 2,
-      "source": "venue-archival"
+      "source": "venue-archival",
+      "retractedAt": "2026-12-05T00:00:21.517Z"
     },
     {
       "slug": "irvine-meadows-16-shows-over-3-decades",
