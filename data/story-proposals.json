@@ -259,6 +259,71 @@
       ],
       "status": "written",
       "proposedOn": "2026-12-05"
+    },
+    {
+      "id": "same-date-same-venue-years-apart",
+      "title": "Same date, same venue, years apart",
+      "finding": "Twice I've been at the same venue on the same calendar date: Pacific Amphitheatre on July 31, for The Art of Noise in 1986 and Nile Rodgers in 2026, and Universal Amphitheater on December 21, for Siouxsie and the Banshees in 1991 and The Brian Setzer Orchestra in 2002. I've also seen Joe Jackson on June 10 twice, in 2017 and 2022, and been at a show on November 16 three years running, from 2022 to 2024.",
+      "shows": [
+        "1986-07-31",
+        "1991-12-21",
+        "2002-12-21",
+        "2017-06-10",
+        "2022-06-10",
+        "2022-11-16",
+        "2023-11-16",
+        "2024-11-16",
+        "2026-07-31"
+      ],
+      "overlap": "The Pacific Amphitheatre and Universal Amphitheater notes count shows per venue, and the \"Notorious\" and Terri Nunn notes cover two of these nights. This one is only about calendar dates repeating.",
+      "questions": [
+        "On July 31, 2026, did you know it was forty years to the day since The Art of Noise at Pacific Amphitheatre?",
+        "Is there a reason November 16 keeps coming up, or is it chance?"
+      ],
+      "toCheck": [
+        "Whether Pacific Amphitheatre in 2026 is on the same site as the 1986 venue"
+      ],
+      "status": "proposed",
+      "proposedOn": "2026-12-05"
+    },
+    {
+      "id": "soft-cell-and-the-human-league-on-one-bill-and-their-songs-f",
+      "title": "Soft Cell and The Human League on one bill, and their songs from Marc Almond and Heaven 17",
+      "finding": "I've heard Marc Almond play two Soft Cell songs, Heat and Bedsitter, and Heaven 17 play Being Boiled, which is credited to The Human League. Soft Cell and The Human League were both on the bill at Hollywood Bowl on 2026-06-04. The leads don't give the dates of the Marc Almond and Heaven 17 sets, so those two shows are missing from the list.",
+      "shows": [
+        "2026-06-04"
+      ],
+      "overlap": "Same kind of connection as the Colin Hay and Men At Work note, but with different acts and both bands on a single bill.",
+      "questions": [
+        "When Heaven 17 played Being Boiled, did you already know it as a Human League song?",
+        "Did you go to the Hollywood Bowl bill for Soft Cell, for The Human League, or for both?"
+      ],
+      "toCheck": [
+        "Whether Marc Almond is Soft Cell's singer and was on stage with them at Hollywood Bowl",
+        "Whether Heaven 17's founders were in The Human League when Being Boiled was written and recorded"
+      ],
+      "status": "proposed",
+      "proposedOn": "2026-12-05"
+    },
+    {
+      "id": "two-big-bills-at-huntington-state-beach-in-2018",
+      "title": "Two big bills at Huntington State Beach in 2018",
+      "finding": "In 2018 I was at Huntington State Beach for two large bills: nine acts under The Human League on 2018-05-12 and fifteen under Social Distortion on 2018-10-28. Three acts from the first (The Alarm, Dramarama, When In Rome) and five from the second (Bad Religion, The Offspring, Pennywise, Rancid, The Interrupters) are ones I've seen on other nights.",
+      "shows": [
+        "2018-05-12",
+        "2018-10-28"
+      ],
+      "overlap": "The Pennywise note and the Social Distortion note use the October bill, and the note on four acts from 1985 and 1986 uses The Alarm from the May bill. This one pairs the two beach bills, in the way the 2003 Hyundai Pavilion note treats one bill.",
+      "questions": [
+        "Did you go to both beach bills with the same people?",
+        "Which of the two days do you remember better?"
+      ],
+      "toCheck": [
+        "What each of the two events was called",
+        "Whether the two events were run by the same organiser or were unrelated"
+      ],
+      "status": "proposed",
+      "proposedOn": "2026-12-05"
     }
   ]
 }
