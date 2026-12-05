@@ -10,7 +10,7 @@
     "2022-08-18",
     "2023-11-16"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": false,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -35,5 +35,6 @@
   "unresolved": [
     "Proofreading: \"I was there with my wife and had no idea she was coming.\": Because \"my wife\" is the nearest woman mentioned, \"she\" could be read as the wife rather than Terri Nunn."
   ],
-  "ownerNote": "Edited by hand, 2026-12-05, to fix the one thing the proofreader tripped on (\"she\" could be read as his wife). Not yet approved by the owner."
+  "ownerNote": "Edited by hand, 2026-12-05, to fix the one thing the proofreader tripped on (\"she\" could be read as his wife). Approved by the owner as shown to him.",
+  "approvedOn": "2026-12-05"
 }
