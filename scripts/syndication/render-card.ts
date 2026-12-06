@@ -169,7 +169,9 @@ function fullBleed(v: TemplateVals): string {
     <div id="hook" style="font-family:'Playfair Display',Georgia,serif;font-size:${v.hookSize}px;line-height:1.05;letter-spacing:-0.028em;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,0.55);text-wrap:pretty;">${escapeHtml(v.hook)}</div>
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:32px;">
       <span style="font-size:29px;font-weight:500;line-height:1.42;min-width:0;color:#9b90bd;">${v.meta}</span>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;">
+      <!-- Anchored to the bottom corner, not to the first line beside it: next to a list of
+           four shows a baseline-aligned wordmark floated halfway up the card. -->
+      <div style="display:flex;flex-direction:column;align-items:flex-end;align-self:flex-end;flex-shrink:0;">
         <span style="font-size:26px;font-weight:600;line-height:1.1;color:#6d6390;">concerts.</span>
         <span style="font-size:26px;font-weight:700;line-height:1.1;color:#9b90bd;">morperhaus</span>
         <span style="font-size:26px;font-weight:600;line-height:1.1;color:#6d6390;">.org</span>
