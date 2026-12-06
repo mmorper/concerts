@@ -312,6 +312,39 @@ function queueLines(desk: PostingDesk | null, nowMs: number): string[] {
   ];
 }
 
+/** Under this many days from the week's end to the last planned post, the email asks for more. */
+export const REFILL_DAYS = 28;
+
+/**
+ * A reminder to start more notes, with how to start them, once the queue is short.
+ *
+ * Every note on the site joins the posting queue when its social post is approved, so one
+ * number answers for both: how far ahead the last planned post is. Nothing is said while the
+ * desk is missing or stale, because the planned days can't be trusted then.
+ */
+function refillLines(desk: PostingDesk | null, nowMs: number): string[] {
+  if (desk === null) return [];
+  const written = desk.generatedAt ? Date.parse(desk.generatedAt) : NaN;
+  if (nowMs - written > DESK_STALE_MS) return [];
+  const last = desk.queue[desk.queue.length - 1];
+  // Whole calendar days: the planned day is a date, and the week ends on a UTC midnight.
+  const daysLeft = last ? Math.round((Date.parse(`${last.day}T00:00:00Z`) - nowMs) / DAY_MS) : 0;
+  if (last && daysLeft >= REFILL_DAYS) return [];
+  const drafts = desk.waiting.filter((w) => w.kind !== "on-this-day").length;
+  return [
+    "TIME TO ADD MORE",
+    last
+      ? `- The last queued note is planned for ${shortDay(last.day)}, ${daysLeft < 0 ? "which has passed" : daysLeft === 0 ? "which is today" : `${plural(daysLeft, "day")} away`}. After it, nothing more goes out to the channels until new notes are approved.`
+      : "- Nothing is queued, so nothing more goes out to the channels until new notes are approved.",
+    ...(drafts ? [`- ${plural(drafts, "draft")} above ${drafts === 1 ? "is" : "are"} waiting on you. Approving ${drafts === 1 ? "it" : "them"} is the quickest way to add to the queue.`] : []),
+    "To start more:",
+    "1. For new story ideas from the archive: on GitHub, open Actions, then Story Proposals, then Run workflow. Leave the mode on \"propose\", tick \"save\", and run it.",
+    "2. Open a Claude Code session on the concerts repository and type /interview. It puts the open ideas and their questions to you in one batch.",
+    "3. Answer what you remember. The notes are drafted from your answers and come back to you to approve.",
+    "You can skip step 1 if you have an idea of your own: say it in the session.",
+  ];
+}
+
 // ──────────────────────────── audience ─────────────────────────────
 
 export function median(xs: number[]): number {
@@ -570,6 +603,7 @@ export function composeWeekly(input: WeeklyInput): { subject: string; text: stri
     waitingLines(input.desk),
     comingUpLines(input.comingUp, input.desk),
     queueLines(input.desk, input.week.endMs),
+    refillLines(input.desk, input.week.endMs),
     askedLines(input.asked),
     wentOutLines(input.wentOut, input.audience?.social),
     audienceLines(input.audience),
