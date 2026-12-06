@@ -25,8 +25,8 @@ export const CHANNELS = ["bluesky", "mastodon", "instagram", "x"] as const;
 export type Channel = (typeof CHANNELS)[number];
 
 /**
- * The channels with adapters today. Instagram (#334) is implemented but inert until its
- * credentials exist — an adapter without them is left out of selection, see `run.ts`.
+ * The channels with adapters today. An adapter whose credentials are missing is left out of
+ * selection, see `run.ts`.
  * X is #335.
  */
 export const IMPLEMENTED_CHANNELS: readonly Channel[] = ["bluesky", "mastodon", "instagram"];

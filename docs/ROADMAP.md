@@ -206,7 +206,7 @@ Click-to-filter year cards, animated genre treemap with timeline slider, mobile-
 
 ### Social Syndication — Liner Notes & On This Day (v6.5.0)
 
-**Status**: In Progress — Bluesky and Mastodon live since v6.1.0; Instagram wired, awaiting credentials
+**Status**: In Progress — Bluesky and Mastodon live since v6.1.0; Instagram live since 2026-12-06
 **Spec**: [global-social-syndication.md](specs/future/global-social-syndication.md)
 **Decisions**: [Phase 0 — Decisions](specs/future/mocks-social-syndication/DECISIONS.md)
 
@@ -217,7 +217,7 @@ Carries liner notes off the site and onto Bluesky, Mastodon, Instagram and X und
 **Shipped so far**: Bluesky and Mastodon streams (see [SYNDICATION.md](SYNDICATION.md)).
 Phase 0 creative investigation is closed — eleven decisions recorded, including the
 per-channel media matrix, measured text budgets, the imagery rubric and the provenance
-disclosure rule. Instagram (L2 carousel) is built and awaits credentials (#334); X is unbuilt; L3 video
+disclosure rule. Instagram is live since 2026-12-06 with a single 4:5 card (carousels wait on #366); X is unbuilt; L3 video
 is gated on #89.
 ### How It Works — Interactive Thumbnails (#88)
 

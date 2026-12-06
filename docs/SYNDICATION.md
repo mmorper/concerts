@@ -855,7 +855,7 @@ when posting stops and nobody remembers why.
 | X adapter (#335) | The 4:5 render target (#342) |
 | The 630×630 wide-card composition | #342 — Phase 1 posts the existing OG card |
 | YouTube Shorts + TikTok | L3 video and #100 |
-| `@artist` mentions on X and Instagram | Not tracked by an open issue for Instagram; #335 for X. Bluesky ships now; that is where the coverage is — 170 of 257 artists on X and 143 on Instagram, against 21 on Bluesky. See *Naming the account* below |
+| `@artist` mentions on X and Instagram | Instagram: no open issue yet (#334, which listed it, is closed). X: #335. Bluesky ships now; that is where the coverage is — 170 of 257 artists on X and 143 on Instagram, against 21 on Bluesky. See *Naming the account* below |
 
 ---
 
