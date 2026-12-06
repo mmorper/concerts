@@ -682,6 +682,52 @@
           "label": "Wikipedia: Low-Life"
         }
       ]
+    },
+    {
+      "id": "vince-clarke-on-nights-he-was-and-was-not-on-stage",
+      "title": "Vince Clarke, on nights he was and was not on stage",
+      "finding": "Vince Clarke was on stage at two of my shows: Erasure at Irvine Meadows on 1990-06-15 and Yaz at Pacific Amphitheatre on 2008-07-24. His songs were played at six more. Depeche Mode played Just Can't Get Enough at all four of my Depeche Mode shows, from 1985 to 2023, and Alison Moyet sang Only You, Don't Go and Situation both times I saw her, in 2017 and 2026.",
+      "shows": [
+        "1985-03-31",
+        "1988-06-18",
+        "1990-06-15",
+        "2005-11-22",
+        "2008-07-24",
+        "2017-09-11",
+        "2023-03-28",
+        "2026-06-04"
+      ],
+      "overlap": "The Depeche Mode note tells the Rose Bowl show and the 2026 Hollywood Bowl bill has its own note. This one is about one songwriter across all of them, which neither tells. The owner's own idea (2026-12-06).",
+      "questions": [
+        "Do you remember anything of Erasure at Irvine Meadows in 1990?",
+        "Do you remember anything of Yaz at Pacific Amphitheatre in 2008?",
+        "When did you work out that the same person was behind all three bands?"
+      ],
+      "toCheck": [],
+      "status": "proposed",
+      "proposedOn": "2026-12-06",
+      "checked": [
+        {
+          "fact": "Vince Clarke founded Depeche Mode and wrote most of their first album, Speak & Spell (1981), including Just Can't Get Enough, New Life, Photographic and Puppets. He left the band at the end of 1981.",
+          "source": "https://en.wikipedia.org/wiki/Vince_Clarke",
+          "label": "Wikipedia: Vince Clarke"
+        },
+        {
+          "fact": "Clarke then formed Yazoo with the singer Alison Moyet. In the United States the duo was called Yaz. They made two albums and split in 1983. Clarke wrote Only You and Don't Go; he and Moyet wrote Situation together.",
+          "source": "https://en.wikipedia.org/wiki/Yazoo_(band)",
+          "label": "Wikipedia: Yazoo"
+        },
+        {
+          "fact": "Clarke formed Erasure with the singer Andy Bell in 1985.",
+          "source": "https://en.wikipedia.org/wiki/Erasure",
+          "label": "Wikipedia: Erasure"
+        },
+        {
+          "fact": "Yazoo reunited in 2008 for the Reconnected tour, their first shows together in 25 years. The 2008-07-24 show was on that tour.",
+          "source": "https://en.wikipedia.org/wiki/Yazoo_(band)",
+          "label": "Wikipedia: Yazoo"
+        }
+      ]
     }
   ]
 }
