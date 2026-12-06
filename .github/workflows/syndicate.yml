@@ -29,14 +29,11 @@ on:
     # note, and only when scripts/syndication/drip.ts says one is due, so most
     # of them send nothing.
     #
-    # Commented out while posting is paused, like the On This Day and Liner
-    # Notes schedules. Uncomment when the owner restarts posting. Left
-    # commented, the drip never runs and nothing else changes.
-    # - cron: '7 15,20,1 * * *'
-    # - cron: '23 16,21,2 * * *'
-    # - cron: '38 17,22,3 * * *'
-    # - cron: '52 18,23,4 * * *'
-    # - cron: '14 19,0,5 * * *'
+    - cron: '7 15,20,1 * * *'
+    - cron: '23 16,21,2 * * *'
+    - cron: '38 17,22,3 * * *'
+    - cron: '52 18,23,4 * * *'
+    - cron: '14 19,0,5 * * *'
   workflow_dispatch:
     inputs:
       mode:
