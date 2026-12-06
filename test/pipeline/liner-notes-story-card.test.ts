@@ -29,6 +29,19 @@ describe('the house-style share card for a story note', () => {
     }
   })
 
+  it('names a night at the pictured venue when the picture is of a venue', () => {
+    const venuePictures = stories.filter(p => p.image.source === 'venue' && p.image.ref)
+    expect(venuePictures.length).toBeGreaterThan(0)
+    for (const post of venuePictures) {
+      const there = sources.concerts.some((c: { venueNormalized: string; date: string }) =>
+        c.venueNormalized === post.image.ref && post.years.includes(Number(c.date.slice(0, 4))))
+      if (!there) continue
+      const { credit } = storyCardPayload(post, sources)
+      const night = sources.concerts.find((c: { date: string }) => c.date === credit.date)
+      expect(night.venueNormalized, post.slug).toBe(post.image.ref)
+    }
+  })
+
   it('puts no act on the card that was not on the bill of the night it names', () => {
     for (const post of stories) {
       const { credit } = storyCardPayload(post, sources)

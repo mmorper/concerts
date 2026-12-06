@@ -205,6 +205,8 @@ export interface LinerNotesPost {
   deepLinks: DeepLink[];
   /** Slugs of related posts (0–2) */
   relatedSlugs: string[];
+  /** Addresses of older notes this one replaced. /liner-notes/<old> opens this note. */
+  formerSlugs?: string[];
 
   // Metadata
   score: number;

@@ -1,0 +1,40 @@
+{
+  "id": "gwen-stefani-walking-on-with-the-brian-setzer-orchestra",
+  "headline": "Gwen Stefani at the Greek with The Brian Setzer Orchestra",
+  "body": "At the Greek Theatre in August 1998, Gwen Stefani came out with The Brian Setzer Orchestra for You're the Boss, and I thought it was cool. My wife was with me that night. She had seen Stefani's band, No Doubt, at Disneyland in 1988, a show I was not at.",
+  "shows": [
+    "1998-08-08"
+  ],
+  "status": "published",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 4,
+      "plain": 3,
+      "faithful": 4
+    },
+    "mustFix": [
+      {
+        "quote": "The Brian Setzer Orchestra had a guest for You're the Boss at the Greek Theatre in August 1998. It was Gwen Stefani,",
+        "problem": "This holds back the name to build up to a reveal. Say it straight: Gwen Stefani came out with the Brian Setzer Orchestra for You're the Boss."
+      },
+      {
+        "quote": "She was on for that one song.",
+        "problem": "It repeats what the first sentence already says and adds nothing. It also reads more into the setlist than the brief states. Cut it."
+      }
+    ],
+    "summary": "The facts check out against the brief and the voice is his, but the opening holds back the name to build a reveal and one sentence is filler. Tighten it so the point comes straight: Stefani walking on, and his wife having seen No Doubt at Disneyland ten years earlier."
+  },
+  "proof": null,
+  "unresolved": [],
+  "ownerNote": "Edited by hand after the last revision, on the editor's points and the owner's own corrections of 2026-12-06.",
+  "approvedOn": "2026-12-06",
+  "replaces": [
+    "gwen-stefani-walked-on-for-the-brian-setzer-orchestra"
+  ]
+}

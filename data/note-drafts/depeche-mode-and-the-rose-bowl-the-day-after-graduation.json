@@ -1,0 +1,34 @@
+{
+  "id": "depeche-mode-and-the-rose-bowl-the-day-after-graduation",
+  "headline": "Depeche Mode four times, and the Rose Bowl in 1988",
+  "body": "I spent my first day out of high school at the Rose Bowl watching Depeche Mode, me and 100,000 friends. That was June 1988, and the show was recorded for the live album *101*. Thomas Dolby, Wire and OMD played before them. Of the four times I have seen Depeche Mode, that is the one I single out.\n\nThe other three were Irvine Meadows in 1985, Staples Center in 2005 and the Kia Forum in 2023, which I went to with my wife. They played Just Can't Get Enough and Everything Counts all four nights.",
+  "shows": [
+    "1985-03-31",
+    "1988-06-18",
+    "2005-11-22",
+    "2023-03-28"
+  ],
+  "status": "published",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "This is a short, plain note that checks out against the brief. The dates, venues, support acts, the 101 recording and the two songs played all four nights are all correct, and the only memory is his own, retold in fresh words. It could be published as it stands; the one thing it leaves out is that the 1990 Dodger Stadium show was his wife's, which the owner may want added if he wants that cleared up on the page."
+  },
+  "proof": [],
+  "unresolved": [],
+  "approvedOn": "2026-12-06",
+  "replaces": [
+    "depeche-mode-38-years-of-shows-2"
+  ],
+  "ownerNote": "One line changed by hand after the first approval, on the reviewer's finding: the crowd figure is given in his words. The owner approved the changed note on 2026-12-06."
+}

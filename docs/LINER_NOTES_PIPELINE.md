@@ -369,6 +369,15 @@ npm run write:note -- --id <id> --brief    # print the brief only; no model call
 
 The older weekly writer (`generate.ts`) is unchanged and its schedule is off.
 
+### A note that replaces older ones
+
+A draft may carry `replaces`: the slugs of older notes it takes the place of.
+When it is published those notes leave the feed with their cards, the new post
+records them as `formerSlugs`, and `/liner-notes/<old slug>` opens the new note,
+so a link already out in the world still lands somewhere. A note that pointed
+at an old one in `relatedSlugs` points at the new one. The new note may take
+the date of a note it replaces.
+
 ## Publishing a note
 
 One draft the owner has approved becomes a Liner Note on the site. Nothing is posted to a social channel.
@@ -397,6 +406,11 @@ It refuses a draft with no `approvedOn`, one written for another note, and a hoo
 **The date.** A note is dated the day it is published unless `--date YYYY-MM-DD` places it earlier, which the owner uses so that notes written together are spread through the feed. The date may not be before the newest show the note stands on, and may not be in the future. The feed is kept newest first by that date. No two notes share a day: `publish.ts` refuses a date another note already has, today included, so several notes approved together cannot all land at once. When placing a batch, vary the weekday and the spacing too; a note every Monday is as much a tell as five in one afternoon.
 
 Publishing the same id again replaces the post where it stands and keeps its address, its date and whatever was decided about the hold.
+
+`--social` refuses a note the syndication ledger has no row for on every
+channel. Seed first
+(`npm run syndicate -- --seed-ledger`): an unseeded note with no hold is new to
+the 10:00 run and would be posted at once.
 
 ### The social writer
 

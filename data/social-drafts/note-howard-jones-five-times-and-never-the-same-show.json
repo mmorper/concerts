@@ -1,0 +1,50 @@
+{
+  "id": "note-howard-jones-five-times-and-never-the-same-show",
+  "kind": "note",
+  "hook": "I have seen Howard Jones five times, and he comes out with new arrangements of his songs each time.",
+  "caption": "I first saw Howard Jones at Irvine Meadows in 1985. My wife came to every one after that, including YouTube Theatre in 2024, when ABC and Haircut 100 were on the bill.",
+  "beats": [],
+  "shows": [
+    "1985-06-04",
+    "2006-02-02",
+    "2012-07-05",
+    "2016-09-03",
+    "2024-08-20"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 1,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Accurate and plainly told. The hook carries his own point about the rearrangements without copying the note, and the caption names the act, the first show, his wife's part and the 2024 bill. It could go out as it stands, though the caption reads a little like a list."
+  },
+  "proof": [],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 183,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 357,
+      "limit": 500
+    },
+    "x": {
+      "length": 191,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 346,
+      "limit": 2200
+    }
+  }
+}

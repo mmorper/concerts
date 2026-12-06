@@ -1,0 +1,63 @@
+{
+  "id": "note-irvine-meadows-my-first-venue",
+  "kind": "note",
+  "hook": "At my first concert, Adam Ant at Irvine Meadows in 1984, I watched him strip and climb into a water tank on the stage.",
+  "caption": "I was a seventh grader when I started going to Irvine Meadows. I saw eight shows there in 1984 and 1985, and in 2003 my wife and I went for Peter Gabriel.",
+  "beats": [
+    "My neighbor and I saw Adam Ant at Irvine Meadows in April 1984, and it was so cold that everybody had a jacket on.",
+    "I was maybe ten rows from the stage in 1984 when Echo and the Bunnymen started with just a cellist playing Never Stop.",
+    "I saw Jimmy Buffett at Irvine Meadows in 1991, 1995 and 1997, and my wife came with me in 1995.",
+    "Irvine Meadows was a special venue to me, with a lawn as well as seats, and its closing made me sad."
+  ],
+  "shows": [
+    "1984-04-27",
+    "1984-05-12",
+    "1984-08-13",
+    "1984-09-08",
+    "1985-03-31",
+    "1985-06-04",
+    "1985-08-23",
+    "1985-11-02",
+    "1990-06-15",
+    "1991-06-21",
+    "1995-10-14",
+    "1997-10-25",
+    "2003-06-08"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 5,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact and memory checks against the brief. The hook leads with the water tank and the beats add his own details (the cold, the cellist, ten rows back), so it reads as his. Two small improvements, neither required: beat 1 restates the hook's Adam Ant, Irvine Meadows and 1984 before getting to the cold, and the caption could give the thirteen-show total."
+  },
+  "proof": [],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 170,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 344,
+      "limit": 500
+    },
+    "x": {
+      "length": 178,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 333,
+      "limit": 2200
+    }
+  }
+}

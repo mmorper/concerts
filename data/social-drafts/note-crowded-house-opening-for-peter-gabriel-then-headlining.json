@@ -1,0 +1,47 @@
+{
+  "id": "note-crowded-house-opening-for-peter-gabriel-then-headlining",
+  "kind": "note",
+  "hook": "Crowded House closed their set in Carson in 1993 with When You Come, and opened with it at The Wiltern in 2023.",
+  "caption": "I saw Crowded House play nine songs on the Peter Gabriel bill in Carson in 1993. When my wife and I saw them headline The Wiltern in 2023, they played five of the nine again.",
+  "beats": [],
+  "shows": [
+    "1993-09-18",
+    "2023-05-09"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 0,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 5,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact checks out against the brief: nine songs in Carson, five of them repeated at The Wiltern, When You Come closing in 1993 and opening in 2023, and his wife with him only at the 2023 show. The hook is a good detail but reads a little like reporting; the caption's 'I' and 'my wife and I' carry the first person, and the post can go out as it stands."
+  },
+  "proof": [],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 190,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 364,
+      "limit": 500
+    },
+    "x": {
+      "length": 198,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 353,
+      "limit": 2200
+    }
+  }
+}

@@ -264,6 +264,33 @@ describe('meta-injector worker', () => {
       expect(body).not.toMatch(/<title>Morperhaus Concert Archives<\/title>/)
     })
 
+    it('answers at the address of an older note the post replaced, with the new note\'s own card', async () => {
+      const data = {
+        posts: [
+          {
+            slug: 'my-post',
+            formerSlugs: ['an-older-post'],
+            headline: 'A Very Specific Headline',
+            prose: 'Some prose about the show.',
+            image: { url: 'https://cdn.test/x.jpg', alt: 'x', source: 'venue' },
+            category: 'personal',
+            publishedAt: '2026-07-01T00:00:00.000Z',
+          },
+        ],
+      }
+      vi.mocked(fetch).mockImplementation(async (input) => {
+        const url = String(input?.url ?? input)
+        if (url.includes('/data/')) return new Response(JSON.stringify(data), { status: 200 })
+        return htmlResponse(PAGE)
+      })
+
+      const body = await (await worker.fetch(req('/liner-notes/an-older-post'), {}, ctx)).text()
+
+      expect(body).toContain('A Very Specific Headline')
+      expect(body).toContain('/og/liner-notes/my-post.png')
+      expect(body).not.toContain('/og/liner-notes/an-older-post.png')
+    })
+
     it('gives a person the same permalink head as a bot', async () => {
       const data = {
         posts: [

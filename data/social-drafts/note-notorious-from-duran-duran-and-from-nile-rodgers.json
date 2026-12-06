@@ -1,0 +1,47 @@
+{
+  "id": "note-notorious-from-duran-duran-and-from-nile-rodgers",
+  "kind": "note",
+  "hook": "Nile Rodgers played Chic, Madonna, David Bowie and Daft Punk songs in July, and it was an outstanding show.",
+  "caption": "I heard Duran Duran play Notorious at the Nokia Center in Los Angeles in 2008, with my wife. Eighteen years later we saw Nile Rodgers, who produced it, play it at Pacific Amphitheatre in Costa Mesa.",
+  "beats": [],
+  "shows": [
+    "2008-05-04",
+    "2026-07-31"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Everything in it checks out against the brief: 2008 to 2026 is eighteen years, his wife was at both shows, and 'outstanding' is his own word. The weak spot is the hook. It lists the acts whose songs Nile Rodgers played and never mentions Notorious, so the large type misses the actual finding and the post needs a hook that tells the Notorious link before it goes out."
+  },
+  "proof": null,
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 214,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 388,
+      "limit": 500
+    },
+    "x": {
+      "length": 222,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 377,
+      "limit": 2200
+    }
+  }
+}

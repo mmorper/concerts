@@ -17,7 +17,7 @@
  *       npm run publish:note -- --id <proposal id> --dry-run   (prints the post; writes nothing)
  *       npm run publish:note -- --id <proposal id> --date YYYY-MM-DD   (dates the note earlier than today)
  */
-import { existsSync, readFileSync, writeFileSync } from "fs";
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from "fs";
 import { join } from "path";
 import type { DeepLink, LinerNotesData, LinerNotesPost, PostImage } from "../../src/types/liner-notes.ts";
 import { artistDeepLink, setlistDeepLink, venueDeepLink } from "../../src/utils/deepLinks.ts";
@@ -29,6 +29,7 @@ import { PROPOSALS_PATH, type ProposalFile } from "./propose";
 import { DRAFTS_DIR, type NoteDraft } from "./write";
 import { CAPTION_MAX, HOOK_MAX } from "../syndication/budgets.ts";
 import { graphemeLength } from "../syndication/text.ts";
+import { IMPLEMENTED_CHANNELS } from "../syndication/types.ts";
 
 export { STORY_DETECTOR };
 export const MAX_DEEP_LINKS = 20;
@@ -240,7 +241,11 @@ export function nightsTold(text: string, shows: PublishConcert[]): PublishConcer
   return told.length ? told : shows;
 }
 
-export type ApprovedDraft = NoteDraft & { approvedOn?: string };
+/**
+ * `replaces` names the slugs of older notes this one takes the place of. They
+ * leave the feed when it is published, and their addresses open this note.
+ */
+export type ApprovedDraft = NoteDraft & { approvedOn?: string; replaces?: string[] };
 
 /**
  * Why a story does not go out to social channels when it is first published:
@@ -276,7 +281,8 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
   const previous = sources.existingPosts.find(p => p.id === id);
   // Two notes on one day read as a machine emptying a queue. One a day at most.
   const day = on ?? previous?.publishedAt.slice(0, 10) ?? sources.today;
-  const sameDay = sources.existingPosts.find(p => p.id !== id && p.publishedAt.slice(0, 10) === day);
+  const former = previous?.formerSlugs ?? draft.replaces ?? [];
+  const sameDay = sources.existingPosts.find(p => p.id !== id && !former.includes(p.slug) && p.publishedAt.slice(0, 10) === day);
   if (sameDay) throw new Error(`"${draft.id}" cannot be dated ${day}: "${sameDay.headline}" already has that day. Give another with --date`);
   const taken = new Set(sources.existingPosts.filter(p => p.id !== id).map(p => p.slug));
   const text = `${draft.headline}\n${draft.body}`;
@@ -302,6 +308,7 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
     tags: ["#story"],
     deepLinks: buildLinks(text, shows, sources.songsByDate),
     relatedSlugs: previous?.relatedSlugs ?? [],
+    ...(former.length ? { formerSlugs: former } : {}),
     // Detector scores rank automatic findings against each other. A story the
     // owner approved was not ranked; it takes the feed's average so it moves
     // nothing.
@@ -350,6 +357,19 @@ export function withSocial(post: LinerNotesPost, draft: ApprovedSocial, now: str
   };
 }
 
+/**
+ * A note may lose its hold only once the syndication ledger knows it. A note
+ * with no row there is new to the 10:00 run, which would post it at once, up
+ * to three in a run. Seeded, it waits its turn in the spaced drip.
+ */
+export function assertSeeded(slug: string, ledger: { entries?: Array<{ slug: string; platform?: string }> }): void {
+  const seeded = new Set((ledger.entries ?? []).filter(e => e.slug === slug).map(e => e.platform));
+  const missing = IMPLEMENTED_CHANNELS.filter(c => !seeded.has(c));
+  if (missing.length) {
+    throw new Error(`"${slug}" has no row in data/syndication-log.json for ${missing.join(", ")}. Seed it first (npm run syndicate -- --seed-ledger), so it leaves through the spaced drip and is not posted at once`);
+  }
+}
+
 function averageScore(posts: LinerNotesPost[]): number {
   if (posts.length === 0) return 0;
   return Math.round((posts.reduce((sum, p) => sum + p.score, 0) / posts.length) * 10) / 10;
@@ -357,8 +377,15 @@ function averageScore(posts: LinerNotesPost[]): number {
 
 /** The feed with the post in it, newest first by the date each note carries. */
 export function withPost(data: LinerNotesData, post: LinerNotesPost): LinerNotesData {
-  const at = data.posts.findIndex(p => p.id === post.id);
-  const merged = at >= 0 ? data.posts.map(p => (p.id === post.id ? post : p)) : [post, ...data.posts];
+  // The notes it replaces leave the feed, and a note that pointed at one of them points here.
+  const former = new Set(post.formerSlugs ?? []);
+  const kept = data.posts
+    .filter(p => !former.has(p.slug))
+    .map(p => (p.relatedSlugs.some(s => former.has(s))
+      ? { ...p, relatedSlugs: [...new Set(p.relatedSlugs.map(s => (former.has(s) ? post.slug : s)))].filter(s => s !== p.slug) }
+      : p));
+  const at = kept.findIndex(p => p.id === post.id);
+  const merged = at >= 0 ? kept.map(p => (p.id === post.id ? post : p)) : [post, ...kept];
   // A stable sort: notes that share a moment keep the order they had.
   const posts = [...merged].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return {
@@ -389,6 +416,7 @@ async function main() {
     if (!post) throw new Error(`"${id}" is not published yet. Publish the note first.`);
     const socialPath = join(root, "data/social-drafts", `note-${id}.json`);
     if (!existsSync(socialPath)) throw new Error(`No social draft for "${id}". Write it with: npm run write:social -- --id ${id}`);
+    assertSeeded(post.slug, readJson<{ entries?: Array<{ slug: string; platform?: string }> }>(join(root, "data/syndication-log.json")));
     const next = withSocial(post, readJson<ApprovedSocial>(socialPath), new Date().toISOString());
     writeFileSync(feedPath, JSON.stringify(withPost(feed, next), null, 2) + "\n");
     console.log(`"${post.headline}" has its social post and is no longer held. Nothing was posted.`);
@@ -438,6 +466,10 @@ async function main() {
   const { generateOgImages } = await import("./og-image.ts");
   const { generateRss } = await import("./rss.ts");
   const cards = await generateOgImages([post], { force: [post.slug] });
+  for (const old of post.formerSlugs ?? []) {
+    const card = join(root, "public/og/liner-notes", `${old}.png`);
+    if (existsSync(card)) unlinkSync(card);
+  }
   generateRss(next.posts);
   // The plain card above is the fallback. A story's card is drawn in the house
   // style, the same wide split the social cards use.

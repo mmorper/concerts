@@ -6,6 +6,7 @@ import {
   pickImage,
   withPost,
   withSocial,
+  assertSeeded,
   STORY_HOLD,
   type ApprovedDraft,
   type PublishConcert,
@@ -106,6 +107,35 @@ describe('buildPost: the post', () => {
     expect(again.publishedAt).toBe(first.publishedAt)
     expect(again.headline).toBe('A better headline')
     expect(again.doNotSyndicate).toBeUndefined()
+  })
+})
+
+describe('a note that replaces older ones', () => {
+  const old = existing({ slug: 'an-older-note', publishedAt: '2026-12-05T00:00:00.000Z' })
+  const neighbour = existing({ id: 'venue-loyalty-y', slug: 'a-neighbour', relatedSlugs: ['an-older-note', 'something-else'] })
+
+  it('records the addresses it took over, and may take the day of a note it replaces', () => {
+    const post = buildPost(draft({ replaces: ['an-older-note'] }), sources({ existingPosts: [old] }))
+    expect(post.formerSlugs).toEqual(['an-older-note'])
+    expect(post.slug).toBe('same-stage-forty-years-on')
+    expect(() => buildPost(draft(), sources({ existingPosts: [old] }))).toThrow(/already has that day/)
+  })
+
+  it('takes the older notes out of the feed and repoints links to them', () => {
+    const post = buildPost(draft({ replaces: ['an-older-note'] }), sources({ existingPosts: [old, neighbour] }))
+    const feed = withPost({ posts: [old, neighbour], metadata: {} } as never, post)
+    expect(feed.posts.map(p => p.slug).sort()).toEqual(['a-neighbour', 'same-stage-forty-years-on'])
+    expect(feed.posts.find(p => p.slug === 'a-neighbour')!.relatedSlugs).toEqual(['same-stage-forty-years-on', 'something-else'])
+  })
+
+  it('keeps those addresses when published again', () => {
+    const first = buildPost(draft({ replaces: ['an-older-note'] }), sources({ existingPosts: [old] }))
+    const again = buildPost(draft(), sources({ existingPosts: [first] }))
+    expect(again.formerSlugs).toEqual(['an-older-note'])
+  })
+
+  it('has no such field when it replaces nothing', () => {
+    expect(buildPost(draft(), sources())).not.toHaveProperty('formerSlugs')
   })
 })
 
@@ -364,6 +394,20 @@ describe('links for a note about an act lower on the bill', () => {
     const onlyHeadliner = new Map([['2026-07-31', [{ name: 'Old Song', artist: 'late-act' }]]])
     const text = 'Support Act, under other bands\nThey played under Late Act at The Amphitheatre, and Late Act were on the same stage a year later.'
     expect(buildLinks(text, shows, onlyHeadliner).filter(l => l.type === 'setlist')).toEqual([])
+  })
+})
+
+describe('assertSeeded', () => {
+  const rows = (slug: string, ...platforms: string[]) => ({ entries: platforms.map(platform => ({ slug, platform })) })
+
+  it('lets a note lose its hold only when the ledger has a row for it on every channel', () => {
+    expect(() => assertSeeded('a-note', rows('a-note', 'bluesky', 'mastodon', 'instagram'))).not.toThrow()
+    expect(() => assertSeeded('a-note', rows('another', 'bluesky', 'mastodon', 'instagram'))).toThrow(/Seed it first/)
+    expect(() => assertSeeded('a-note', {})).toThrow(/Seed it first/)
+  })
+
+  it('refuses a note seeded on one channel only, and names the channels it is missing from', () => {
+    expect(() => assertSeeded('a-note', rows('a-note', 'bluesky'))).toThrow(/for mastodon, instagram\. Seed it first/)
   })
 })
 

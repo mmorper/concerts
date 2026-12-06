@@ -1,0 +1,63 @@
+{
+  "id": "note-garbage-six-times-and-the-9-30-club",
+  "kind": "note",
+  "hook": "Garbage at the 9:30 Club in 2015 is the show I would choose out of the six times I have seen them.",
+  "caption": "My wife and I saw Garbage at the 9:30 Club in 2015, and the energy in that small club was awesome. They covered Kick My Ass by Vic Chesnutt and The Butterfly Collector by The Jam.",
+  "beats": [],
+  "shows": [
+    "2005-07-27",
+    "2013-03-24",
+    "2015-10-28",
+    "2017-08-03",
+    "2019-05-16",
+    "2022-06-04"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 5,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact checks out against the brief: the pick, the six shows, his wife being there, the small club, his own word \"awesome\" for the energy, and both covers. It can go out as it is, though the caption's opening \"My wife and I saw … at the 9:30 Club\" sits close to a recent English Beat post, and the hook reads a little stiffly."
+  },
+  "proof": [
+    {
+      "quote": "is the show I would choose out of the six times I have seen them",
+      "problem": "The hook never says what he would choose the show for (to relive, as his favourite, to recommend), so the claim is left hanging."
+    },
+    {
+      "quote": "My wife and I saw Garbage at the 9:30 Club in 2015",
+      "problem": "The caption opens by repeating the act, venue and year the hook has just given, so the reader gets the same information twice."
+    }
+  ],
+  "unresolved": [
+    "Proofreading: \"is the show I would choose out of the six times I have seen them\": The hook never says what he would choose the show for (to relive, as his favourite, to recommend), so the claim is left hanging.",
+    "Proofreading: \"My wife and I saw Garbage at the 9:30 Club in 2015\": The caption opens by repeating the act, venue and year the hook has just given, so the reader gets the same information twice."
+  ],
+  "lengths": {
+    "bluesky": {
+      "length": 195,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 369,
+      "limit": 500
+    },
+    "x": {
+      "length": 203,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 358,
+      "limit": 2200
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "social-distortion-from-the-quad-at-cal-state-fullerton",
+  "headline": "Social Distortion, from the quad at Cal State Fullerton to The Belasco",
+  "body": "I have seen Social Distortion eight times. The first was in September 1990, a free show in the quad at Cal State Fullerton while I was going to school there. I only knew a few of their songs, and Story of My Life and Ball and Chain had not made them big yet. They are a Fullerton band and I was born in Fullerton, so it was cool to see them there.\n\nThe eighth was at The Belasco in Los Angeles in December 2024, thirty-four years later, and my wife came with me. They played Story of My Life and Ball and Chain that night. They also played four songs that came out later on the album *Born to Kill*: Tonight, Over You, The Way Things Were and the title track.",
+  "shows": [
+    "1990-09-13",
+    "2005-03-23",
+    "2010-10-26",
+    "2012-11-06",
+    "2015-08-25",
+    "2018-10-28",
+    "2022-12-08",
+    "2024-12-06"
+  ],
+  "status": "published",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 4
+    },
+    "mustFix": [
+      {
+        "quote": "Those four came out after that show on the album *Born to Kill*.",
+        "problem": "This repeats \"four songs that had not come out yet\" from the sentence before. Fold the album name into that sentence (\"four songs that came out later on Born to Kill\") and cut this one. The note ends on a restatement as it stands."
+      }
+    ],
+    "summary": "Accurate and in his voice: eight shows, thirty-four years, and the 1990 memory kept to what he said, with a good callback to Story of My Life and Ball and Chain at The Belasco. The last sentence only repeats the one before it, so merge the album name into the earlier sentence and the note can go up."
+  },
+  "proof": null,
+  "unresolved": [],
+  "ownerNote": "Edited by hand after the last revision, on the editor's points and the owner's own corrections of 2026-12-06.",
+  "approvedOn": "2026-12-06",
+  "replaces": [
+    "social-distortion-1-4-years-before-born-to-kill",
+    "social-distortion-34-years-of-shows"
+  ]
+}

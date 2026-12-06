@@ -1,0 +1,52 @@
+{
+  "id": "irvine-meadows-my-first-venue",
+  "headline": "Irvine Meadows, where I saw my first shows",
+  "body": "I saw thirteen shows at Irvine Meadows, and eight of them were in 1984 and 1985. The first, Adam Ant in April 1984, was my first concert anywhere. I was in seventh grade, and my neighbor's older brother took the two of us. It was cold, and the whole crowd had jackets on. Adam Ant had a clear, cube-shaped tank of water on the stage, and at some point he stripped and got in.\n\nSeven more followed by the end of 1985: Thompson Twins twice, Billy Idol, Echo and the Bunnymen, Depeche Mode, Howard Jones and New Order.\n\nThe other five were Erasure in 1990, Jimmy Buffett in 1991, 1995 and 1997, and Peter Gabriel in June 2003. My wife came to the 1995 Buffett show and to Peter Gabriel, and she saw three other shows there that I did not go to.\n\nIrvine Meadows had seats and a lawn, and so many great artists played there. It was a special place, and I was sad when it closed. Metal bleachers in a parking lot at the Great Park are no match for it.",
+  "shows": [
+    "1984-04-27",
+    "1984-05-12",
+    "1984-08-13",
+    "1984-09-08",
+    "1985-03-31",
+    "1985-06-04",
+    "1985-08-23",
+    "1985-11-02",
+    "1990-06-15",
+    "1991-06-21",
+    "1995-10-14",
+    "1997-10-25",
+    "2003-06-08"
+  ],
+  "status": "published",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 4,
+      "plain": 3,
+      "faithful": 4
+    },
+    "mustFix": [
+      {
+        "quote": "We were newly married and bought a house in 1997, and we had nothing left over for concerts. More than five years went by between the 1997 Buffett show and Peter Gabriel.",
+        "problem": "The reason comes before the gap it explains, so on first reading it seems to explain why his wife came along. 'Newly married' also sits next to 1997, although the brief has them marrying in 1995. Name the gap first, then give the reason, and keep the marriage and the house purchase as separate facts."
+      },
+      {
+        "quote": "Adam Ant had a clear cube of a water tank on the stage",
+        "problem": "Nobody talks like this. Say 'a clear, cube-shaped water tank' or 'a clear glass cube full of water'."
+      }
+    ],
+    "summary": "The counts, dates and memories all check out against the brief, and the Adam Ant and Bunnymen paragraphs read like a man who was there. The middle two paragraphs are mostly roll call, and the gap paragraph needs reordering so the marriage and house explain the five-year wait instead of sitting before it."
+  },
+  "proof": null,
+  "unresolved": [],
+  "ownerNote": "Edited by hand after the last revision, on the editor's points and the owner's own corrections of 2026-12-06.",
+  "approvedOn": "2026-12-06",
+  "replaces": [
+    "irvine-meadows-16-shows-before-it-was-demolished"
+  ]
+}

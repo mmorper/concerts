@@ -1,0 +1,53 @@
+{
+  "id": "note-social-distortion-from-the-quad-at-cal-state-fullerton",
+  "kind": "note",
+  "hook": "I was a student at Cal State Fullerton in 1990 when Social Distortion, a Fullerton band, played the quad for free.",
+  "caption": "Social Distortion had not broken through with Ball and Chain and Story of My Life when I first saw them. My wife and I heard both at The Belasco in 2024, 34 years later, my eighth time seeing them.",
+  "beats": [],
+  "shows": [
+    "1990-09-13",
+    "2005-03-23",
+    "2010-10-26",
+    "2012-11-06",
+    "2015-08-25",
+    "2018-10-28",
+    "2022-12-08",
+    "2024-12-06"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 5,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact checks out against the brief: the free quad show, the Fullerton band, both songs played at The Belasco, 34 years and the eighth time, with his wife. It can go out as it stands. If he wants one change, the caption could name the 1990 quad show itself so it does not lean on the hook, or swap the pile-up at the end of the last sentence for the four Born to Kill songs, which are the note's actual finding."
+  },
+  "proof": [],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 213,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 387,
+      "limit": 500
+    },
+    "x": {
+      "length": 221,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 376,
+      "limit": 2200
+    }
+  }
+}

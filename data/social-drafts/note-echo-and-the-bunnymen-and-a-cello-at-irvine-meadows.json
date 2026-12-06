@@ -1,0 +1,53 @@
+{
+  "id": "note-echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
+  "kind": "note",
+  "hook": "I watched Echo and the Bunnymen at Irvine Meadows in 1984 from near the tenth row, and I thought they were amazing.",
+  "caption": "The first time I saw Echo and the Bunnymen, in 1984, the show started with a cellist alone on stage playing Never Stop. I saw them twice more, on the Cure bill in 2003 and in Washington in 2010.",
+  "beats": [],
+  "shows": [
+    "1984-09-08",
+    "2003-09-20",
+    "2010-04-30"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 4
+    },
+    "mustFix": [
+      {
+        "quote": "I watched Echo and the Bunnymen at Irvine Meadows in 1984 from near the tenth row, and I thought they were amazing.",
+        "problem": "This is close to a copy of the note's sentence \"I watched from around the tenth row, and I thought the whole show was amazing.\" It also moves his word from the show to the band. He said the show was amazing, and the hook makes it praise of the performers. Rewrite it in fresh words, keep \"amazing\" on the show, and better still put the cello opening on the card, since that is the story."
+      }
+    ],
+    "summary": "The caption is accurate and plain, and it tells the cello opening and the two later shows correctly. The hook nearly copies the note, shifts \"amazing\" from the show to the band, and leaves the cello off the card, so it needs rewriting before this goes out."
+  },
+  "proof": null,
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 210,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 384,
+      "limit": 500
+    },
+    "x": {
+      "length": 218,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 373,
+      "limit": 2200
+    }
+  }
+}

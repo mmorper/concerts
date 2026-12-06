@@ -1,0 +1,51 @@
+{
+  "id": "note-gwen-stefani-walking-on-with-the-brian-setzer-orchestra",
+  "kind": "note",
+  "hook": "Gwen Stefani walked on to do You're the Boss with The Brian Setzer Orchestra, and that was cool.",
+  "caption": "My wife was with me at the Greek Theatre in 1998 when The Brian Setzer Orchestra had Gwen Stefani as a guest. In 1988 she saw No Doubt, Stefani's band, play Disneyland without me.",
+  "beats": [],
+  "shows": [
+    "1998-08-08"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 4
+    },
+    "mustFix": [
+      {
+        "quote": "Gwen Stefani walked on to do You're the Boss with The Brian Setzer Orchestra, and that was cool.",
+        "problem": "This is his memory almost word for word (\"Gwen Stefani walking on with The Brian Setzer Orchestra. That was cool.\") with the song added. Keep his word \"cool\" if you like, but rewrite the line in fresh wording, and make it say something the caption does not."
+      }
+    ],
+    "summary": "Every fact checks out against the brief, and the No Doubt detail is a good second beat. The hook lifts his memory nearly verbatim and overlaps the caption's first sentence. Rework the hook, and consider moving the song into the caption so the caption can stand on its own."
+  },
+  "proof": null,
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 195,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 369,
+      "limit": 500
+    },
+    "x": {
+      "length": 203,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 358,
+      "limit": 2200
+    }
+  }
+}
