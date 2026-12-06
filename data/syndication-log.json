@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T00:02:01.647Z",
+  "updatedAt": "2026-12-06T01:05:08.199Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -40,6 +40,12 @@
           "replacedAt": "2026-09-10T23:07:55.517Z"
         }
       ]
+    },
+    {
+      "slug": "3-concerts-in-12-days",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "3-concerts-in-12-days",
@@ -103,6 +109,24 @@
       "seededAt": "2026-08-22T04:22:15.524Z"
     },
     {
+      "slug": "being-boiled-from-the-human-league-and-from-heaven-17",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "being-boiled-from-the-human-league-and-from-heaven-17",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "being-boiled-from-the-human-league-and-from-heaven-17",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
       "slug": "billy-idol-caught-once-never-again",
       "platform": "bluesky",
       "status": "retracted",
@@ -148,6 +172,24 @@
       "seededAt": "2026-08-22T04:22:15.524Z"
     },
     {
+      "slug": "brian-setzer-under-four-act-names",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "brian-setzer-under-four-act-names",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "brian-setzer-under-four-act-names",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
       "slug": "bruce-springsteen-caught-once-never-again",
       "platform": "bluesky",
       "status": "retracted",
@@ -167,6 +209,24 @@
       "tier": 2,
       "source": "artist-deezer",
       "retractedAt": "2026-12-04T22:43:31.448Z"
+    },
+    {
+      "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "concert-150-my-150th-show",
@@ -198,6 +258,12 @@
       "postedAt": "2026-09-11T14:01:32.244Z",
       "tier": 1,
       "source": "personal"
+    },
+    {
+      "slug": "crowded-house-from-opener-to-headliner",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "crowded-house-from-opener-to-headliner",
@@ -242,6 +308,12 @@
     },
     {
       "slug": "depeche-mode-38-years-of-shows-2",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "depeche-mode-38-years-of-shows-2",
       "platform": "mastodon",
       "status": "retracted",
       "uri": "117320876802257954",
@@ -280,6 +352,12 @@
       "postedAt": "2026-10-17T13:27:14.908Z",
       "tier": 2,
       "source": "artist-deezer"
+    },
+    {
+      "slug": "echo-and-the-bunnymen-26-years-between-shows",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "echo-and-the-bunnymen-26-years-between-shows",
@@ -352,6 +430,12 @@
     },
     {
       "slug": "garbage-17-songs-from-the-album-that-shares-their-name-live",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "garbage-17-songs-from-the-album-that-shares-their-name-live",
       "platform": "mastodon",
       "status": "posted",
       "uri": "117249260123730410",
@@ -403,6 +487,12 @@
     },
     {
       "slug": "gwen-stefani-walked-on-for-the-brian-setzer-orchestra",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "gwen-stefani-walked-on-for-the-brian-setzer-orchestra",
       "platform": "mastodon",
       "status": "retracted",
       "uri": "117508145933775010",
@@ -421,6 +511,12 @@
       "tier": 2,
       "source": "venue-places",
       "retractedAt": "2026-12-04T23:58:58.472Z"
+    },
+    {
+      "slug": "house-of-blues-anaheim-6-shows-over-3-decades-2",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "house-of-blues-anaheim-6-shows-over-3-decades-2",
@@ -466,6 +562,12 @@
     },
     {
       "slug": "howard-jones-39-years-of-shows",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "howard-jones-39-years-of-shows",
       "platform": "mastodon",
       "status": "retracted",
       "uri": "117297991072244980",
@@ -484,6 +586,12 @@
       "tier": 2,
       "source": "venue-archival",
       "retractedAt": "2026-12-05T00:00:21.035Z"
+    },
+    {
+      "slug": "irvine-meadows-16-shows-before-it-was-demolished",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "irvine-meadows-16-shows-before-it-was-demolished",
@@ -725,6 +833,12 @@
     },
     {
       "slug": "my-west-coast-chapter-26-concerts-over-11-years",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "my-west-coast-chapter-26-concerts-over-11-years",
       "platform": "mastodon",
       "status": "retracted",
       "uri": "117249238746515206",
@@ -819,6 +933,12 @@
     },
     {
       "slug": "notorious-nile-rodgers-and-duran-duran-39-years-apart",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "notorious-nile-rodgers-and-duran-duran-39-years-apart",
       "platform": "mastodon",
       "status": "retracted",
       "uri": "117701155480357373",
@@ -882,6 +1002,12 @@
     },
     {
       "slug": "otd-2026-08-23",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-08-23",
       "platform": "mastodon",
       "status": "retracted",
       "uri": "117224320727515253",
@@ -899,6 +1025,12 @@
       "postedAt": "2026-09-06T13:22:43.241Z",
       "tier": 2,
       "source": "artist-audiodb"
+    },
+    {
+      "slug": "otd-2026-08-24",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "otd-2026-08-24",
@@ -921,6 +1053,12 @@
     },
     {
       "slug": "otd-2026-08-26",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-08-26",
       "platform": "mastodon",
       "status": "posted",
       "uri": "117224320508389077",
@@ -937,6 +1075,12 @@
       "postedAt": "2026-09-05T19:41:54.317Z",
       "tier": 2,
       "source": "artist-audiodb"
+    },
+    {
+      "slug": "otd-2026-08-29",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "otd-2026-08-29",
@@ -960,6 +1104,12 @@
     },
     {
       "slug": "otd-2026-08-30",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-08-30",
       "platform": "mastodon",
       "status": "retracted",
       "uri": "117220140803263545",
@@ -977,6 +1127,12 @@
       "postedAt": "2026-09-05T19:41:49.317Z",
       "tier": 2,
       "source": "artist-audiodb"
+    },
+    {
+      "slug": "otd-2026-08-31",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "otd-2026-08-31",
@@ -1000,6 +1156,12 @@
     },
     {
       "slug": "otd-2026-09-03",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-09-03",
       "platform": "mastodon",
       "status": "retracted",
       "uri": "117220101724689793",
@@ -1020,12 +1182,36 @@
     },
     {
       "slug": "otd-2026-09-13",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-09-13",
       "platform": "mastodon",
       "status": "posted",
       "uri": "117281224238775893",
       "postedAt": "2026-09-16T14:37:42.206Z",
       "tier": 2,
       "source": "artist-audiodb"
+    },
+    {
+      "slug": "otd-2026-09-18",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-09-18",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-09-18",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "otd-2026-09-19",
@@ -1040,6 +1226,12 @@
     },
     {
       "slug": "otd-2026-09-19",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-09-19",
       "platform": "mastodon",
       "status": "retracted",
       "uri": "117315142951981047",
@@ -1047,6 +1239,24 @@
       "tier": 2,
       "source": "artist-audiodb",
       "retractedAt": "2026-12-04T23:07:41.627Z"
+    },
+    {
+      "slug": "otd-2026-09-20",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-09-20",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-09-20",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "otd-2026-09-24",
@@ -1060,12 +1270,54 @@
     },
     {
       "slug": "otd-2026-09-24",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-09-24",
       "platform": "mastodon",
       "status": "posted",
       "uri": "117326528513237025",
       "postedAt": "2026-09-24T14:39:10.176Z",
       "tier": 2,
       "source": "artist-audiodb"
+    },
+    {
+      "slug": "otd-2026-09-25",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-09-25",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-09-25",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-10-04",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-10-04",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-10-04",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "otd-2026-10-08",
@@ -1076,6 +1328,12 @@
       "postedAt": "2026-10-08T17:10:38.496Z",
       "tier": 2,
       "source": "artist-deezer"
+    },
+    {
+      "slug": "otd-2026-10-08",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "otd-2026-10-08",
@@ -1098,6 +1356,12 @@
     },
     {
       "slug": "otd-2026-10-13",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-10-13",
       "platform": "mastodon",
       "status": "posted",
       "uri": "117434745529428966",
@@ -1117,12 +1381,36 @@
     },
     {
       "slug": "otd-2026-10-14",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-10-14",
       "platform": "mastodon",
       "status": "posted",
       "uri": "117439841529200570",
       "postedAt": "2026-10-14T14:56:09.795Z",
       "tier": 2,
       "source": "artist-deezer"
+    },
+    {
+      "slug": "otd-2026-10-29",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-10-29",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-10-29",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "otd-2026-10-30",
@@ -1136,12 +1424,54 @@
     },
     {
       "slug": "otd-2026-10-30",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-10-30",
       "platform": "mastodon",
       "status": "posted",
       "uri": "117530823249239534",
       "postedAt": "2026-10-30T16:34:00.521Z",
       "tier": 2,
       "source": "artist-deezer"
+    },
+    {
+      "slug": "otd-2026-11-03",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-11-03",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-11-03",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-11-04",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-11-04",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-11-04",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "otd-2026-11-10",
@@ -1152,6 +1482,12 @@
       "postedAt": "2026-11-10T17:28:12.538Z",
       "tier": 2,
       "source": "artist-deezer"
+    },
+    {
+      "slug": "otd-2026-11-10",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "otd-2026-11-10",
@@ -1174,6 +1510,12 @@
     },
     {
       "slug": "otd-2026-11-17",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "otd-2026-11-17",
       "platform": "mastodon",
       "status": "posted",
       "uri": "117633307180925616",
@@ -1191,6 +1533,12 @@
       "tier": 2,
       "source": "venue-places",
       "retractedAt": "2026-12-04T23:58:17.299Z"
+    },
+    {
+      "slug": "pacific-amphitheatre-16-shows-over-5-decades-2",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "pacific-amphitheatre-16-shows-over-5-decades-2",
@@ -1243,6 +1591,24 @@
       "tier": 2,
       "source": "artist-deezer",
       "retractedAt": "2026-12-04T22:56:12.729Z"
+    },
+    {
+      "slug": "same-date-same-venue-years-apart",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "same-date-same-venue-years-apart",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "same-date-same-venue-years-apart",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "siouxsie-and-the-banshees-days-after-achtung-baby-dropped",
@@ -1322,6 +1688,12 @@
       "postedAt": "2026-09-17T14:38:43.932Z",
       "tier": 1,
       "source": "personal"
+    },
+    {
+      "slug": "social-distortion-34-years-of-shows",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "social-distortion-34-years-of-shows",
@@ -1483,6 +1855,24 @@
       "retractedAt": "2026-12-04T23:00:44.062Z"
     },
     {
+      "slug": "terri-nunn-coming-out-with-devo",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "terri-nunn-coming-out-with-devo",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "terri-nunn-coming-out-with-devo",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
       "slug": "the-alarm-caught-once-never-again",
       "platform": "bluesky",
       "status": "seeded",
@@ -1600,6 +1990,42 @@
       "retractedAt": "2026-12-04T23:01:24.043Z"
     },
     {
+      "slug": "the-cure-s-fifteen-act-day-at-hyundai-pavilion",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "the-cure-s-fifteen-act-day-at-hyundai-pavilion",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "the-cure-s-fifteen-act-day-at-hyundai-pavilion",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "the-english-beat-headlining-and-under-other-bands",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "the-english-beat-headlining-and-under-other-bands",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "the-english-beat-headlining-and-under-other-bands",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
       "slug": "the-human-league-8-more-2018-festival-bill",
       "platform": "bluesky",
       "status": "retracted",
@@ -1632,6 +2058,12 @@
     },
     {
       "slug": "the-smithereens-21-years-between-shows",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "the-smithereens-21-years-between-shows",
       "platform": "mastodon",
       "status": "posted",
       "uri": "117360883524467441",
@@ -1659,6 +2091,24 @@
       "tier": 2,
       "source": "album-itunes",
       "retractedAt": "2026-12-04T23:03:02.809Z"
+    },
+    {
+      "slug": "thompson-twins-and-blancmange-on-one-bill-in-glasgow-forty-years-after-irvine",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "thompson-twins-and-blancmange-on-one-bill-in-glasgow-forty-years-after-irvine",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "thompson-twins-and-blancmange-on-one-bill-in-glasgow-forty-years-after-irvine",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "thompson-twins-in-1984-the-year-of-1984-los-angeles-summer-olympics",
@@ -1703,6 +2153,42 @@
       "retractedAt": "2026-12-04T23:04:32.339Z"
     },
     {
+      "slug": "three-long-gaps-and-the-busy-year-after-the-third",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "three-long-gaps-and-the-busy-year-after-the-third",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "three-long-gaps-and-the-busy-year-after-the-third",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "two-big-bills-at-huntington-state-beach-in-2018",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "two-big-bills-at-huntington-state-beach-in-2018",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
+      "slug": "two-big-bills-at-huntington-state-beach-in-2018",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
+    },
+    {
       "slug": "ub40-35-years-between-shows",
       "platform": "bluesky",
       "status": "seeded",
@@ -1736,6 +2222,12 @@
       "tier": 2,
       "source": "venue-archival",
       "retractedAt": "2026-12-04T23:59:32.657Z"
+    },
+    {
+      "slug": "universal-amphitheater-5-shows-before-it-was-demolished",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T01:05:08.198Z"
     },
     {
       "slug": "universal-amphitheater-5-shows-before-it-was-demolished",

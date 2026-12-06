@@ -221,12 +221,17 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 
 ### Schedule (UTC)
 
-> ⏸ **Paused since 2026-12-04** for the writing-quality rework. The kill switch
-> is engaged, and the On This Day and Liner Notes schedules are commented out in
-> their workflow files so no new copy is written in the meantime. Both still
-> run by hand. The hourly drip schedule in `syndicate.yml` is commented out
-> too. To restart: uncomment those three `schedule:` blocks, then resume the
-> switch. The table below is the normal schedule.
+> ▶ **Posting resumed 2026-12-06** after the writing-quality rework. The kill
+> switch is off and the hourly drip schedule in `syndicate.yml` is back on. The
+> On This Day and Liner Notes schedules stay commented out in their workflow
+> files: both wrote copy with no owner approval, and copy now goes out only
+> after the owner has approved it. Both still run by hand.
+>
+> A newly published note is seeded into the ledger (`--seed-ledger`) so it
+> leaves through the spaced drip, not the 10:00 run, which would send up to
+> three at once. An approved On This Day post is put on file on its day after
+> the 10:00 run has passed, so it is sent by dispatching **Syndicate** by hand
+> once the site has deployed.
 >
 > The owner's rule (2026-12-05): nothing on the site or a channel may look
 > like a queue being emptied. Posts waiting to go out leave one at a time, on
