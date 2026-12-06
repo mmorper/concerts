@@ -327,14 +327,15 @@ function refillLines(desk: PostingDesk | null, nowMs: number): string[] {
   const written = desk.generatedAt ? Date.parse(desk.generatedAt) : NaN;
   if (nowMs - written > DESK_STALE_MS) return [];
   const last = desk.queue[desk.queue.length - 1];
-  const daysLeft = last ? Math.ceil((Date.parse(`${last.day}T12:00:00Z`) - nowMs) / DAY_MS) : 0;
+  // Whole calendar days: the planned day is a date, and the week ends on a UTC midnight.
+  const daysLeft = last ? Math.round((Date.parse(`${last.day}T00:00:00Z`) - nowMs) / DAY_MS) : 0;
   if (last && daysLeft >= REFILL_DAYS) return [];
   const drafts = desk.waiting.filter((w) => w.kind !== "on-this-day").length;
   return [
     "TIME TO ADD MORE",
     last
-      ? `- The last queued note is planned for ${shortDay(last.day)}, ${daysLeft <= 0 ? "which has come" : `${plural(daysLeft, "day")} away`}. After it, nothing new goes on the site or out to the channels.`
-      : "- Nothing is queued, so nothing new is going on the site or out to the channels.",
+      ? `- The last queued note is planned for ${shortDay(last.day)}, ${daysLeft < 0 ? "which has passed" : daysLeft === 0 ? "which is today" : `${plural(daysLeft, "day")} away`}. After it, nothing more goes out to the channels until new notes are approved.`
+      : "- Nothing is queued, so nothing more goes out to the channels until new notes are approved.",
     ...(drafts ? [`- ${plural(drafts, "draft")} above ${drafts === 1 ? "is" : "are"} waiting on you. Approving ${drafts === 1 ? "it" : "them"} is the quickest way to add to the queue.`] : []),
     "To start more:",
     "1. For new story ideas from the archive: on GitHub, open Actions, then Story Proposals, then Run workflow. Leave the mode on \"propose\", tick \"save\", and run it.",

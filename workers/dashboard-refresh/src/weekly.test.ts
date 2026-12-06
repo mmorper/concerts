@@ -332,7 +332,7 @@ describe("composeWeekly", () => {
         "2 notes on the site are held from posting.",
         "",
         "TIME TO ADD MORE",
-        "- The last queued note is planned for Tue 15 Dec, 9 days away. After it, nothing new goes on the site or out to the channels.",
+        "- The last queued note is planned for Tue 15 Dec, 8 days away. After it, nothing more goes out to the channels until new notes are approved.",
         "- 2 drafts above are waiting on you. Approving them is the quickest way to add to the queue.",
         "To start more:",
         '1. For new story ideas from the archive: on GitHub, open Actions, then Story Proposals, then Run workflow. Leave the mode on "propose", tick "save", and run it.',
@@ -379,7 +379,7 @@ describe("composeWeekly", () => {
     const { text } = composeWeekly(quiet);
     expect(text).not.toMatch(/WAITING ON YOU|COMING UP|WHAT PEOPLE ASKED|WHAT WENT OUT|STILL OPEN|Top |Spike/);
     // An empty queue is news, so that section stays.
-    expect(text).toMatch(/^IN THE QUEUE\n- Nothing is waiting to post\.\n\nTIME TO ADD MORE\n- Nothing is queued, so nothing new is going on the site or out to the channels\.\nTo start more:\n1\. [^]*?\n\nAUDIENCE\n- 141 visitors/);
+    expect(text).toMatch(/^IN THE QUEUE\n- Nothing is waiting to post\.\n\nTIME TO ADD MORE\n- Nothing is queued, so nothing more goes out to the channels until new notes are approved\.\nTo start more:\n1\. [^]*?\n\nAUDIENCE\n- 141 visitors/);
     expect(text).toMatch(/Dashboard: /);
   });
 
@@ -653,8 +653,11 @@ describe("the posting desk in the email", () => {
 
   it("asks for more only when the last planned post is under four weeks off", () => {
     const at = (day: string) => composeWeekly({ ...fullInput(), desk: desk({ queue: [{ headline: "Note 1", day }] }) }).text;
-    expect(at("2027-01-02")).toContain("TIME TO ADD MORE\n- The last queued note is planned for Sat 2 Jan, 27 days away.");
-    expect(at("2027-01-03")).not.toContain("TIME TO ADD MORE");
+    expect(at("2027-01-03")).toContain("TIME TO ADD MORE\n- The last queued note is planned for Sun 3 Jan, 27 days away.");
+    expect(at("2026-12-08")).toContain("Tue 8 Dec, 1 day away.");
+    expect(at("2026-12-07")).toContain("Mon 7 Dec, which is today.");
+    expect(at("2026-12-06")).toContain("Sun 6 Dec, which has passed.");
+    expect(at("2027-01-04")).not.toContain("TIME TO ADD MORE");
     // One draft waiting is named in the singular; an On This Day draft adds nothing to the queue.
     const one = desk({ queue: [], waiting: [{ kind: "note", label: "A note" }, { kind: "on-this-day", label: "2026-12-12" }] });
     expect(composeWeekly({ ...fullInput(), desk: one }).text).toContain("- 1 draft above is waiting on you. Approving it is the quickest way to add to the queue.");
