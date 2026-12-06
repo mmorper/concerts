@@ -88,6 +88,10 @@ Monday to Sunday just ended. Built in `workers/dashboard-refresh/src/weekly.ts`.
 - **In the queue:** the notes cleared to post and the day each is planned for (Pacific), the first
   four by name. A planned day can move when something else posts. It also counts the notes on the
   site that are held from posting, and says so when the queue is empty.
+- **Time to add more:** shown only when the queue is empty or its last planned post is under 4 weeks
+  away (`REFILL_DAYS`). It says when the queue runs out, points at any drafts waiting on you, and
+  gives the steps to start more: run Story Proposals for ideas, then `/interview` in a session.
+  Left out while the queue is long enough, and while the queue file is missing or stale.
 - **What people asked:** Ask questions this week and last, up to 5 of the week's questions (most-asked
   first), and what Ask couldn't answer.
 - **What went out:** liner notes that reached a channel that week, On This Day posts published
