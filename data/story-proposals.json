@@ -557,6 +557,79 @@
       "toCheck": [],
       "status": "written",
       "proposedOn": "2026-12-06"
+    },
+    {
+      "id": "the-one-other-song-i-knew-at-springsteen",
+      "title": "The one other song I knew at Springsteen",
+      "finding": "Bruce Springsteen played 30 songs at the Los Angeles Memorial Coliseum on 1985-09-29. One of them was War, a cover he had only just added to the show.",
+      "shows": [
+        "1985-09-29"
+      ],
+      "overlap": "None. No note on the site tells this night.",
+      "questions": [],
+      "toCheck": [],
+      "status": "accepted",
+      "proposedOn": "2026-12-06",
+      "checked": [
+        "The 1985-09-29 show was the second of four at the Los Angeles Memorial Coliseum (September 27, 29, 30 and October 2) that ended the Born in the U.S.A. Tour.",
+        "Springsteen first played War at these Coliseum shows. It was not in the set earlier in the tour.",
+        "War was a number one single in the United States for Edwin Starr in 1970.",
+        "Frankie Goes to Hollywood recorded War as the B-side of the 12-inch single of Two Tribes, released 4 June 1984.",
+        "The live recording of War on Springsteen's 1986 box set Live/1975-85 was made at the Coliseum on 1985-09-30, the night after this show."
+      ]
+    },
+    {
+      "id": "run-dmc-and-the-beastie-boys-a-week-into-their-tour",
+      "title": "Run DMC and the Beastie Boys, a week into their tour",
+      "finding": "I saw Run DMC with the Beastie Boys at Pacific Amphitheatre on 1987-06-20. It is the only time I have seen either of them.",
+      "shows": [
+        "1987-06-20"
+      ],
+      "overlap": "The Pacific Amphitheatre note lists the venue's shows as a whole; it does not tell this night.",
+      "questions": [],
+      "toCheck": [],
+      "status": "accepted",
+      "proposedOn": "2026-12-06",
+      "checked": [
+        "Run-DMC and the Beastie Boys toured the United States together in 1987 as the Together Forever Tour. It began in Honolulu on 13 June 1987 and ended in Philadelphia on 16 August 1987.",
+        "The Beastie Boys' album Licensed to Ill reached number one on the Billboard 200 on the chart dated 1987-03-07, the first rap album to do so."
+      ]
+    },
+    {
+      "id": "billy-idol-the-summer-of-his-first-top-ten-single",
+      "title": "Billy Idol, the summer of his first top ten single",
+      "finding": "I saw Billy Idol at Irvine Meadows on 1984-08-13, my third concert.",
+      "shows": [
+        "1984-08-13"
+      ],
+      "overlap": "The Irvine Meadows note names this show in passing as one of my first; it tells nothing of the night.",
+      "questions": [],
+      "toCheck": [],
+      "status": "accepted",
+      "proposedOn": "2026-12-06",
+      "checked": [
+        "Billy Idol's Eyes Without a Face peaked at number four on the Billboard Hot 100 on the chart dated 1984-07-14, a month before this show. It was his first top ten single in the United States.",
+        "Eyes Without a Face, Rebel Yell and Blue Highway are on the album Rebel Yell, released in November 1983. White Wedding and Dancing With Myself are earlier songs.",
+        "Mony Mony is a Tommy James and the Shondells song. Billy Idol recorded it in 1981."
+      ]
+    },
+    {
+      "id": "the-song-new-order-closed-with",
+      "title": "The song New Order closed with",
+      "finding": "New Order ended their set at Irvine Meadows on 1985-08-23 with Love Will Tear Us Apart, the last of 14 songs.",
+      "shows": [
+        "1985-08-23"
+      ],
+      "overlap": "The Irvine Meadows note names this show in passing; the note on long gaps names New Order. Neither tells this night.",
+      "questions": [],
+      "toCheck": [],
+      "status": "accepted",
+      "proposedOn": "2026-12-06",
+      "checked": [
+        "Love Will Tear Us Apart is a Joy Division song. Joy Division's singer, Ian Curtis, died in May 1980, and the single was released weeks later. The other three members carried on as New Order.",
+        "This night was not the first time New Order played Love Will Tear Us Apart. They closed with it in Melbourne on 17 May 1985, three months earlier, and setlist.fm lists a performance in 1983.",
+        "New Order's album Low-Life was released on 13 May 1985. Seven of the 14 songs in this setlist are from it."
+      ]
     }
   ]
 }
