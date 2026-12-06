@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T03:01:32.459Z",
+  "updatedAt": "2026-12-06T05:13:27.099Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -1038,6 +1038,24 @@
       "retractedAt": "2026-12-04T22:53:16.531Z"
     },
     {
+      "slug": "new-order-closed-with-love-will-tear-us-apart-at-irvine-meadows",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T05:13:27.098Z"
+    },
+    {
+      "slug": "new-order-closed-with-love-will-tear-us-apart-at-irvine-meadows",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T05:13:27.098Z"
+    },
+    {
+      "slug": "new-order-closed-with-love-will-tear-us-apart-at-irvine-meadows",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T05:13:27.098Z"
+    },
+    {
       "slug": "no-doubt-caught-once-never-again",
       "platform": "bluesky",
       "status": "retracted",
@@ -1752,6 +1770,24 @@
       "retractedAt": "2026-12-04T22:55:38.629Z"
     },
     {
+      "slug": "run-dmc-and-the-beastie-boys-a-week-into-their-tour",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T05:13:27.098Z"
+    },
+    {
+      "slug": "run-dmc-and-the-beastie-boys-a-week-into-their-tour",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T05:13:27.098Z"
+    },
+    {
+      "slug": "run-dmc-and-the-beastie-boys-a-week-into-their-tour",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T05:13:27.098Z"
+    },
+    {
       "slug": "run-dmc-caught-once-never-again",
       "platform": "bluesky",
       "status": "retracted",
@@ -2245,6 +2281,24 @@
       "retractedAt": "2026-12-04T23:02:20.183Z"
     },
     {
+      "slug": "the-one-other-song-i-knew-at-springsteen",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T05:13:27.098Z"
+    },
+    {
+      "slug": "the-one-other-song-i-knew-at-springsteen",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T05:13:27.098Z"
+    },
+    {
+      "slug": "the-one-other-song-i-knew-at-springsteen",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T05:13:27.098Z"
+    },
+    {
       "slug": "the-smithereens-21-years-between-shows",
       "platform": "bluesky",
       "status": "posted",
@@ -2472,6 +2526,24 @@
         }
       ],
       "retractedAt": "2026-12-04T23:05:23.281Z"
+    },
+    {
+      "slug": "vince-clarke-on-stage-twice-and-his-songs-on-seven-other-nights",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T05:13:27.098Z"
+    },
+    {
+      "slug": "vince-clarke-on-stage-twice-and-his-songs-on-seven-other-nights",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T05:13:27.098Z"
+    },
+    {
+      "slug": "vince-clarke-on-stage-twice-and-his-songs-on-seven-other-nights",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T05:13:27.098Z"
     },
     {
       "slug": "wham-caught-once-never-again",
