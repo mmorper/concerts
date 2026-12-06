@@ -294,6 +294,7 @@ jobs:
           git add data/syndication-log.json 2>/dev/null || true
           git add data/claim-checks.json 2>/dev/null || true
           git add public/data/syndication-health.json 2>/dev/null || true
+          git add public/data/posting-desk.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Ledger unchanged."
           else

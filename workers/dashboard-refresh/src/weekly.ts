@@ -121,8 +121,8 @@ export interface UpcomingShow {
 
 /**
  * Concerts whose month and day fall in the next 7 days (tomorrow to a week out). The counts are the
- * owner's own photos and videos for that date. This only names candidates: On This Day scores and
- * writes the post that morning, and may pick another show or none.
+ * owner's own photos and videos for that date. This only names the shows. An On This Day post goes
+ * out for a day only when the owner has approved one (see `PostingDesk.onThisDayReady`).
  */
 export function comingUp(concerts: ConcertLite[], assets: MediaAssetLite[] | null, nowMs: number): UpcomingShow[] {
   const today = dayMs(isoDay(nowMs));
@@ -198,11 +198,19 @@ export interface WentOutItem {
   at: string;
 }
 
-/** New posts whose `publishedAt` falls in the week. The back-catalogue drip to social isn't here. */
+/**
+ * What reached the channels in the week.
+ *
+ * A liner note leaves through the spaced queue, days or weeks after the date it carries on the site,
+ * so its day comes from the posting desk (when a channel first accepted it). Without the desk it
+ * falls back to the site's own date, which misses every queued note. On This Day is published on its
+ * day, so its `publishedAt` is already the day it went out.
+ */
 export function wentOut(
   liner: Array<{ headline?: string; publishedAt?: string }>,
   otd: Array<{ artist?: string; showDate?: string; publishedAt?: string }>,
   week: Week,
+  desk: PostingDesk | null = null,
 ): WentOutItem[] {
   const start = dayMs(week.dates[0]);
   const inWeek = (at?: string) => {
@@ -210,8 +218,12 @@ export function wentOut(
     return t >= start && t < week.endMs;
   };
   const out: WentOutItem[] = [];
-  for (const p of liner) {
-    if (p.headline && inWeek(p.publishedAt)) out.push({ kind: "Liner note", label: p.headline, at: p.publishedAt! });
+  if (desk) {
+    for (const p of desk.posted) if (inWeek(p.at)) out.push({ kind: "Liner note", label: p.headline, at: p.at });
+  } else {
+    for (const p of liner) {
+      if (p.headline && inWeek(p.publishedAt)) out.push({ kind: "Liner note", label: p.headline, at: p.publishedAt! });
+    }
   }
   for (const p of otd) {
     if (p.artist && inWeek(p.publishedAt)) {
@@ -220,6 +232,84 @@ export function wentOut(
     }
   }
   return out.sort((a, b) => a.at.localeCompare(b.at));
+}
+
+// ──────────────────────────── the posting desk ─────────────────────────────
+
+/** `public/data/posting-desk.json`, written by the syndicate job (scripts/syndication/desk.ts). */
+export interface PostingDesk {
+  /** When the syndicate job last wrote the file. It is not rewritten while posting is paused. */
+  generatedAt?: string;
+  /** Notes cleared to post, in order, each with its planned day (Pacific). */
+  queue: Array<{ headline: string; day: string }>;
+  /** Notes on the site that have never been posted and are not cleared to be. */
+  heldOnSite: number;
+  /** Drafts the owner hasn't approved. For On This Day the label is the day (ISO). */
+  waiting: Array<{ kind: "note" | "social" | "on-this-day"; label: string }>;
+  /** Days with an approved On This Day post not yet published. */
+  onThisDayReady: string[];
+  /** Liner notes that reached a channel in the last two weeks. */
+  posted: Array<{ headline: string; at: string }>;
+}
+
+/** The fields the email reads, with a missing list read as empty. Anything else is not a desk. */
+export function readDesk(raw: unknown): PostingDesk | null {
+  if (!raw || typeof raw !== "object") return null;
+  const d = raw as Partial<PostingDesk>;
+  if (!Array.isArray(d.queue)) return null;
+  return {
+    generatedAt: typeof d.generatedAt === "string" ? d.generatedAt : undefined,
+    queue: d.queue,
+    heldOnSite: typeof d.heldOnSite === "number" ? d.heldOnSite : 0,
+    waiting: Array.isArray(d.waiting) ? d.waiting : [],
+    onThisDayReady: Array.isArray(d.onThisDayReady) ? d.onThisDayReady : [],
+    posted: Array.isArray(d.posted) ? d.posted : [],
+  };
+}
+
+const WAITING_LABEL = { note: "Note to read", social: "Social post to read, for", "on-this-day": "On This Day post to read, for" } as const;
+
+function waitingLines(desk: PostingDesk | null): string[] {
+  if (desk === null || desk.waiting.length === 0) return [];
+  return [
+    "WAITING ON YOU",
+    ...desk.waiting.map((w) => `- ${WAITING_LABEL[w.kind]}${w.kind === "note" ? ":" : ""} ${w.kind === "on-this-day" ? shortDay(w.label) : oneLine(w.label)}`),
+    "Nothing here goes out until you approve it.",
+  ];
+}
+
+/** How many queued notes the email names before it counts the rest. */
+const QUEUE_SHOWN = 4;
+
+/** A desk older than this was not rewritten by the daily run: posting is paused, or the job is down. */
+const DESK_STALE_MS = 2 * DAY_MS;
+
+function queueLines(desk: PostingDesk | null, nowMs: number): string[] {
+  if (desk === null) return ["IN THE QUEUE", "- The queue didn't load this week."];
+  const held = desk.heldOnSite
+    ? [`${plural(desk.heldOnSite, "note")} on the site ${desk.heldOnSite === 1 ? "is" : "are"} held from posting.`]
+    : [];
+  const written = desk.generatedAt ? Date.parse(desk.generatedAt) : NaN;
+  if (nowMs - written > DESK_STALE_MS) {
+    // The planned days were worked out then, and some may have passed with nothing sent.
+    return [
+      `IN THE QUEUE  (as of ${shortDay(desk.generatedAt!)})`,
+      `- ${plural(desk.queue.length, "note")} waiting. The planned days are out of date, so they aren't listed.`,
+      "Posting may be paused: the queue hasn't been updated since then.",
+      ...held,
+    ];
+  }
+  if (desk.queue.length === 0) return ["IN THE QUEUE", "- Nothing is waiting to post.", ...held];
+  const shown = desk.queue.slice(0, QUEUE_SHOWN);
+  const rest = desk.queue.length - shown.length;
+  const last = desk.queue[desk.queue.length - 1];
+  return [
+    `IN THE QUEUE  (${plural(desk.queue.length, "note")})`,
+    ...shown.map((q) => `- ${shortDay(q.day)}: ${oneLine(q.headline)}`),
+    ...(rest > 0 ? [`- and ${rest} more. The last is planned for ${shortDay(last.day)}.`] : []),
+    "Planned days can move when something else posts.",
+    ...held,
+  ];
 }
 
 // ──────────────────────────── audience ─────────────────────────────
@@ -376,6 +466,8 @@ export interface WeeklyInput {
   wentOut: WentOutItem[] | null;
   /** null: GA isn't configured, or didn't answer. */
   audience: Audience | null;
+  /** null: posting-desk.json didn't load. */
+  desk: PostingDesk | null;
   open: OpenAlert[];
 }
 
@@ -390,7 +482,22 @@ export function changeVsAverage(current: number, baseline28: number): string | n
   return `${pct > 0 ? "up" : "down"} ${Math.abs(pct)}% on the 4-week average`;
 }
 
-function comingUpLines(shows: UpcomingShow[] | null): string[] {
+/** Which of the coming days have an approved On This Day post. null: the posting desk didn't load. */
+function onThisDayLine(shows: UpcomingShow[], desk: PostingDesk | null): string[] {
+  if (desk === null) return [];
+  const days = [...new Set(shows.map((s) => s.onDay))];
+  const ready = days.filter((d) => desk.onThisDayReady.includes(d));
+  const drafted = days.filter((d) => desk.waiting.some((w) => w.kind === "on-this-day" && w.label === d));
+  const lines: string[] = [];
+  if (ready.length) lines.push(`On This Day: approved and ready for ${list(ready.map(shortDay))}.`);
+  if (drafted.length) lines.push(`On This Day: a draft for ${list(drafted.map(shortDay))} needs your approval.`);
+  if (!ready.length && !drafted.length) lines.push("On This Day: no post is approved for these days, so none will go out.");
+  return lines;
+}
+
+const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+
+function comingUpLines(shows: UpcomingShow[] | null, desk: PostingDesk | null): string[] {
   if (shows === null) return ["COMING UP", "- The concert list didn't load this week."];
   if (shows.length === 0) return [];
   const media = (s: UpcomingShow) => {
@@ -401,7 +508,7 @@ function comingUpLines(shows: UpcomingShow[] | null): string[] {
   return [
     "COMING UP",
     ...shows.map((s) => `- ${shortDay(s.onDay)}: ${s.headliner}, ${s.showDate.slice(0, 4)}${s.venue ? `, ${s.venue}` : ""}.${media(s)}`),
-    "On This Day writes each post that morning. It may pick another show, or skip the day.",
+    ...onThisDayLine(shows, desk),
     "A show with your photos gets your photo on the card.",
   ];
 }
@@ -460,7 +567,9 @@ function openLines(open: OpenAlert[]): string[] {
 
 export function composeWeekly(input: WeeklyInput): { subject: string; text: string } {
   const sections = [
-    comingUpLines(input.comingUp),
+    waitingLines(input.desk),
+    comingUpLines(input.comingUp, input.desk),
+    queueLines(input.desk, input.week.endMs),
     askedLines(input.asked),
     wentOutLines(input.wentOut, input.audience?.social),
     audienceLines(input.audience),
@@ -517,11 +626,12 @@ export async function runWeekly(
   };
 
   // The data files, the Ask query and KV first, together. None of them is GA.
-  const [concerts, media, liner, otd, askRows, open] = await Promise.all([
+  const [concerts, media, liner, otd, deskRaw, askRows, open] = await Promise.all([
     getJson<{ concerts?: Array<ConcertLite & { openers?: string[] }> }>("concerts").catch(warn("concerts.json")),
     getJson<{ assets?: MediaAssetLite[] }>("media-index").catch(warn("media-index.json")),
     getJson<{ posts?: Array<{ headline?: string; publishedAt?: string }> }>("liner-notes").catch(warn("liner-notes.json")),
     getJson<{ posts?: Array<{ artist?: string; showDate?: string; publishedAt?: string }> }>("on-this-day").catch(warn("on-this-day.json")),
+    getJson<unknown>("posting-desk").catch(warn("posting-desk.json")),
     aeSql<{ day: string; q: string; outcome: string; kind: string; n: string }>(
       env,
       `SELECT blob1 AS day, blob2 AS q, blob4 AS outcome, blob3 AS kind, SUM(_sample_interval) AS n
@@ -544,6 +654,8 @@ export async function runWeekly(
     for (const n of [c.headliner, c.venue, ...(c.openers ?? [])]) if (n) names.add(n.toLowerCase());
   }
 
+  const desk = readDesk(deskRaw);
+
   const { subject, text } = composeWeekly({
     week,
     comingUp: concerts ? comingUp(concerts.concerts ?? [], media ? (media.assets ?? []) : null, nowMs) : null,
@@ -554,8 +666,9 @@ export async function runWeekly(
           week,
         )
       : null,
-    wentOut: liner && otd ? wentOut(liner.posts ?? [], otd.posts ?? [], week) : null,
+    wentOut: liner && otd ? wentOut(liner.posts ?? [], otd.posts ?? [], week, desk) : null,
     audience,
+    desk,
     open,
   });
   const sent = await sendOwnerEmail(env, subject, text);

@@ -713,6 +713,26 @@ the December 2026 pause. The owner's rule above settles it: a slower drip that
 reads as a person posting is worth more than a full profile that reads as a
 machine.
 
+## What is queued, and what is waiting on the owner?
+
+`public/data/posting-desk.json`, rewritten by every completed run
+(`scripts/syndication/desk.ts`). It is not rewritten while posting is paused,
+because the run is skipped; the email says so once the file is two days old. The Monday email reads it
+(`docs/DASHBOARD_OPERATIONS.md`, "The weekly report"). It holds:
+
+- `queue`: the notes cleared to post, in drip order, each with its planned day.
+  The plan moves when anything else posts. It plans the whole backlog, where the
+  live run plans only the note at the front: if that note is waiting on a show
+  still to come, the run holds everything behind it too (#788).
+- `heldOnSite`: notes on the site that have never been posted and are not
+  cleared to be.
+- `waiting`: drafts the owner has not approved, by headline. The owner chose to
+  let these headlines be public before approval (2026-12-06). The text of a
+  draft is never written here, and neither is the headline of a draft that
+  failed its checks.
+- `onThisDayReady`: days with an approved On This Day post still to publish.
+- `posted`: liner notes that reached a channel in the last 14 days.
+
 ## Is it still posting?
 
 `public/data/syndication-health.json`, rewritten by every completed run and shown
