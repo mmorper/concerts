@@ -1,0 +1,47 @@
+{
+  "id": "otd-2026-12-21",
+  "kind": "on-this-day",
+  "hook": "I saw Siouxsie and the Banshees in 1991 and The Brian Setzer Orchestra in 2002, both on December 21.",
+  "caption": "35 years ago today my girlfriend and I saw Siouxsie and the Banshees, with Ian McCulloch, School of Fish, The Smithereens and The Wonder Stuff. 24 years ago today we saw The Brian Setzer Orchestra.",
+  "beats": [],
+  "shows": [
+    "1991-12-21",
+    "2002-12-21"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-21",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact checks out against the brief, and nothing is invented. Still, it reads like a list, and the hook is built much like the recent Mike Ness/Head and the Heart post. Naming Universal Amphitheater for both nights, and saying the girlfriend became his wife (so the 2002 \"we\" is clear), would give a friend more to hear."
+  },
+  "proof": null,
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 226,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 400,
+      "limit": 500
+    },
+    "x": {
+      "length": 221,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 389,
+      "limit": 2200
+    }
+  }
+}
