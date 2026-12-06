@@ -10,10 +10,11 @@
       "headline": "The one other song I knew at Springsteen",
       "prose": "I went to see Bruce Springsteen at the Los Angeles Memorial Coliseum on September 29, 1985, with a friend and his parents. Springsteen played 30 songs and I knew two of them. One was Born in the U.S.A., which opened the show. The other was War, and I knew it from Frankie Goes to Hollywood, who had put their version on the Two Tribes 12-inch the year before. I liked them more than I liked Springsteen then.\n\nWar was new to his show. He had not played it earlier on the Born in the U.S.A. Tour, and he started doing it at the four Coliseum nights that ended the tour. This was the second of them. The version on his box set *Live/1975-85* was recorded there the next night.",
       "image": {
-        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLe87N4uk-7HyVkhX5uJjSOCx_Rpz8WSl7vuMyJoAxwhku5xxgXrtXgDL2pza-ohp5s7S2RNOWlEhU7z08Mw_YXblBPRtFP5eH5668QOd_9g9-vX8e1HXCN-fqTDWX9JEu3PCCsCm6u7aIU0=s4800-h1200",
-        "alt": "Los Angeles Memorial Coliseum",
+        "url": "/images/venues/losangelesmemorialcoliseum-1.jpg",
+        "alt": "The entrance to the Los Angeles Memorial Coliseum",
         "source": "venue",
-        "ref": "los-angeles-memorial-coliseum"
+        "ref": "los-angeles-memorial-coliseum",
+        "credit": "Stephanie Kemna · CC BY-SA 3.0"
       },
       "artists": [
         "bruce-springsteen"
@@ -62,6 +63,10 @@
         {
           "label": "Wikipedia: Live 1975–85",
           "url": "https://en.wikipedia.org/wiki/Live_1975%E2%80%9385"
+        },
+        {
+          "label": "Photo: Stephanie Kemna, CC BY-SA 3.0, Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:L.A._Memorial_Coliseum_Entrance.JPG"
         }
       ],
       "score": 36.6,
