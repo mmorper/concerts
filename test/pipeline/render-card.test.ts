@@ -267,6 +267,28 @@ describe('the byline pill', () => {
   })
 })
 
+describe('a card for a day with several shows', () => {
+  it('leads with the date', async () => {
+    const { monthDay } = await import('../../scripts/syndication/render-card')
+    expect(monthDay('2026-06-04')).toBe('June 4')
+    expect(monthDay('1986-12-21')).toBe('December 21')
+  })
+
+  it('lists a row a show, marks the year the picture is from, and escapes names', async () => {
+    const { dayRows } = await import('../../scripts/syndication/render-card')
+    const html = dayRows([
+      { year: 1985, artist: 'Howard Jones', venue: 'Irvine Meadows' },
+      { year: 2026, artist: 'Hall & Oates', venue: 'Hollywood Bowl' },
+    ], 2026)
+    expect(html).toContain('color:inherit;">1985<')
+    expect(html).toContain('color:#fff;">2026<')
+    expect(html).toContain('Hall &amp; Oates')
+    expect(html.indexOf('Howard Jones')).toBeLessThan(html.indexOf('Hollywood Bowl'))
+    // A long name is cut, never wrapped, so the rows keep their count.
+    expect(html.match(/text-overflow:ellipsis/g)).toHaveLength(4)
+  })
+})
+
 describe('yearsAgo', () => {
   it('is the anniversary eyebrow', async () => {
     const { yearsAgo } = await import('../../scripts/syndication/render-card')

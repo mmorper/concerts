@@ -8,7 +8,7 @@
  */
 
 import { describe, it, expect } from "vitest";
-import { buildOnThisDayPayload, LINK_TEXT, onThisDayAlt } from "../../scripts/syndication/payload.ts";
+import { buildOnThisDayPayload, LINK_TEXT, onThisDayAlt, onThisDayListAlt } from "../../scripts/syndication/payload.ts";
 import { composeBlueskyText } from "../../scripts/syndication/adapters/bluesky.ts";
 import { composeMastodonStatus } from "../../scripts/syndication/adapters/mastodon.ts";
 import { CAPTION_MAX, HOOK_MAX } from "../../scripts/syndication/budgets.ts";
@@ -198,6 +198,37 @@ describe("buildOnThisDayPayload", () => {
   it("falls back to the credit alone when there is no authored hook", () => {
     const alt = onThisDayAlt({ ...post(), social: undefined });
     expect(alt).toBe("40 years ago today: Oingo Boingo at Caliente Racetrack, Tijuana, 30 June 1987.");
+  });
+});
+
+describe("a day with several shows", () => {
+  const also = [
+    { showDate: "2019-06-30", age: 8, artist: "Third Act", artistNormalized: "third-act", venue: "Third Room", city: "Anaheim" },
+    { showDate: "1975-06-30", age: 52, artist: "First Act", artistNormalized: "first-act", venue: "First Room", city: "Irvine" },
+  ];
+
+  it("lists every show oldest first, and keeps the credit on the night the picture is from", () => {
+    const payload = buildOnThisDayPayload(post({ also }));
+    expect(payload.eligible).toBe(true);
+    expect(payload.credit.day).toEqual([
+      { year: 1975, artist: "First Act", venue: "First Room" },
+      { year: 1987, artist: "Oingo Boingo", venue: "Caliente Racetrack" },
+      { year: 2019, artist: "Third Act", venue: "Third Room" },
+    ]);
+    expect(payload.credit).toMatchObject({ date: "1987-06-30", venue: "Caliente Racetrack", artists: ["Oingo Boingo"] });
+    expect(payload.refs.artists).toEqual(["oingo-boingo", "third-act", "first-act"]);
+  });
+
+  it("describes the card: the date, then each show", () => {
+    const payload = buildOnThisDayPayload(post({ also }));
+    expect(payload.media[0].alt).toBe(
+      "On this day, June 30: First Act at First Room in 1975; Oingo Boingo at Caliente Racetrack in 1987; Third Act at Third Room in 2019."
+    );
+    expect(onThisDayListAlt("2022-01-05", [{ year: 2022, artist: "A", venue: "B" }])).toBe("On this day, January 5: A at B in 2022.");
+  });
+
+  it("is absent on a one-show day", () => {
+    expect(buildOnThisDayPayload(post()).credit.day).toBeUndefined();
   });
 });
 

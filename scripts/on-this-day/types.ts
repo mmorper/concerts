@@ -58,10 +58,27 @@ export interface OnThisDayPost {
   /** Set when `url` is a liner note rather than a deep link. */
   linerNoteSlug?: string;
 
+  /**
+   * The other shows the owner was at on this calendar day, oldest first. Set only on a day
+   * with more than one. The fields above are the show the card's picture comes from; the
+   * card lists that show and these together.
+   */
+  also?: OnThisDayAlso[];
+
   /** The post's hook, caption and beats. Existing rows came from the retired social prompt; new copy is drafted by write-social.ts. */
   social?: PostSocial;
 
   publishedAt: string;
+}
+
+/** One of the other shows on a day with several. */
+export interface OnThisDayAlso {
+  showDate: string;
+  age: number;
+  artist: string;
+  artistNormalized: string;
+  venue: string;
+  city: string;
 }
 
 export interface OnThisDayData {

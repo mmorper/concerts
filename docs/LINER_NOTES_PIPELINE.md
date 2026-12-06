@@ -257,7 +257,7 @@ weaker and turns the account into a content mill.
 |---|---|
 | Calendar days with a show | 142 of 366 (38.8%) |
 | Single-show days | 117 |
-| Multi-show days | 28 — **deferred**, see below |
+| Multi-show days | 28 — one post for the date, see below |
 | Publishable in a rolling year | ~73 (≈1.4/week) |
 
 `--survey` reprints this whenever the archive grows.
@@ -274,16 +274,22 @@ the anniversary deserves a post. None of those six axes measures that.
 — "a one-off show from 7 years ago scores lowest and should usually not publish"
 — scores 6, so the threshold is 7.
 
-### Multi-show days are deferred, not dropped
+### A day with several shows
 
-DECISIONS.md §10: a date with four shows has no single subject, so no tier-1 or
-tier-2 image can be routed to it and it falls to tier 3 by construction. **Tier
-3 artwork does not exist yet** — `/images/generative/` and `/images/material/`
-are paths the classifier recognises and nothing writes to.
+A date with two to four shows gets one post about the date. Until late 2026 these days were
+held, because a card had one subject and such a day has none. The card now leads with the date
+("June 4") under an "On this day" pill and lists each show: year, act, venue.
 
-Those 28 days are scored and reported with a reason rather than silently
-skipped, so they light up with no scoring change once the artwork lands. Nine of
-a typical year's 28 round-anniversary days are among them.
+- **The picture** comes from one night, chosen by `focusDay` in `build.ts`: the most recent
+  night the owner photographed; with none, the oldest night whose act has a picture; with no
+  picture at all the day does not publish, as on a one-show day. That night's year is set in
+  white in the list, and the byline on the owner's frame carries its date.
+- **The record** (`on-this-day.json`) keeps that night in the fields a one-show post uses and
+  the other nights in `also`. The link goes to the pictured night.
+- **The text** is written from a brief that lists every show with its number of years. The
+  writer says he was at a show on the date in each of those years and names the acts; it does
+  not rank the nights. The gates accept any of the day's counts of years and no other.
+- An act posted recently does not hold such a day back: the post is about the date.
 
 ### Cross-linking, and why it is strict
 
@@ -317,7 +323,7 @@ rubric forbids, so that day does not publish.
 | `scripts/on-this-day/detect.ts` | Which days hit, and what an anniversary is worth |
 | `scripts/on-this-day/build.ts` | Cross-linking, URL and image resolution, eligibility, and the counted lines about the night (`narrativeFacts`) |
 | `scripts/on-this-day/brief.ts` | The attended-shows filter and the brief handed to the social writer |
-| `scripts/on-this-day/card.ts` | The date-forward render (not called by the CLI while it only drafts) |
+| `scripts/on-this-day/card.ts` | The card kept in the repo for a published post: the house-style wide card, drawn by `--publish` |
 | `scripts/on-this-day/types.ts` | The published record and its slug |
 | `scripts/on-this-day/index.ts` | CLI |
 

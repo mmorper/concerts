@@ -168,7 +168,7 @@ function fullBleed(v: TemplateVals): string {
     </div>
     <div id="hook" style="font-family:'Playfair Display',Georgia,serif;font-size:${v.hookSize}px;line-height:1.05;letter-spacing:-0.028em;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,0.55);text-wrap:pretty;">${escapeHtml(v.hook)}</div>
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:32px;">
-      <span style="font-size:29px;font-weight:500;line-height:1.42;color:#9b90bd;">${v.meta}</span>
+      <span style="font-size:29px;font-weight:500;line-height:1.42;min-width:0;color:#9b90bd;">${v.meta}</span>
       <div style="display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;">
         <span style="font-size:26px;font-weight:600;line-height:1.1;color:#6d6390;">concerts.</span>
         <span style="font-size:26px;font-weight:700;line-height:1.1;color:#9b90bd;">morperhaus</span>
@@ -212,6 +212,32 @@ export function yearsAgo(age: number | undefined): string {
   return `${age} year${age === 1 ? "" : "s"} ago today`;
 }
 
+/** "February 15": the display line of a card for a day with several shows. */
+export function monthDay(iso: string): string {
+  const [, m, d] = iso.split("-").map(Number);
+  return `${MONTHS[(m ?? 1) - 1]} ${d}`;
+}
+
+/**
+ * The shows of a day with several, as the card's meta block: one row a show, oldest first.
+ *
+ * Sizes are in em so the one block serves both layouts, whose meta lines are set at different
+ * sizes. The year of the night the picture is from is white and the others are not: on a card
+ * that lists four nights under one photograph, that is what says which night it shows. A name
+ * too long for the column is cut with an ellipsis and never wraps, so four rows are always
+ * four rows.
+ */
+export function dayRows(day: NonNullable<SyndicationPayload["credit"]["day"]>, pictured: number): string {
+  const line = "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";
+  const rows = day.map((s) => `
+    <span style="font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3;color:${s.year === pictured ? "#fff" : "inherit"};">${s.year}</span>
+    <span style="min-width:0;display:flex;flex-direction:column;">
+      <span style="font-size:1.05em;font-weight:600;line-height:1.3;color:#f1eefa;${line}">${escapeHtml(s.artist)}</span>
+      <span style="font-size:0.86em;line-height:1.3;${line}">${escapeHtml(s.venue)}</span>
+    </span>`);
+  return `<span id="day" style="display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:0.8em;row-gap:0.5em;">${rows.join("")}</span>`;
+}
+
 export function monthYear(iso: string): string {
   const [y, m] = iso.split("-").map(Number);
   return `${MONTHS[(m ?? 1) - 1]} ${y}`;
@@ -248,7 +274,7 @@ function wideSplit(v: TemplateVals): string {
         <span id="acts" style="font-size:24px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#fff;background:${v.pill};padding:8px 18px;border-radius:999px;white-space:nowrap;">${escapeHtml(v.acts)}</span>
       </div>` : ""}
       <div id="hook" style="font-family:'Playfair Display',Georgia,serif;font-size:${v.hookSize}px;line-height:1.06;letter-spacing:-0.025em;color:#fff;text-wrap:pretty;">${escapeHtml(v.hook)}</div>
-      <span style="font-size:21px;font-weight:500;line-height:1.44;color:#8a80ab;">${v.meta}</span>
+      <span style="font-size:21px;font-weight:500;line-height:1.44;min-width:0;color:#8a80ab;">${v.meta}</span>
       <div style="display:flex;justify-content:flex-end;">
         <div style="display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;">
           <span style="font-size:18px;font-weight:600;line-height:1.1;color:#5d5480;">concerts.</span>
@@ -494,13 +520,16 @@ export async function renderCard(
      line says who, and the meta says who else and where. Liner notes keep the hook: their
      caption and hook are two different sentences. */
   const anniversary = payload.kind === "on-this-day";
-  const hook = anniversary ? credit.artists[0] ?? payload.hook : payload.hook;
+  /* A day with several shows has no one act to lead with. It leads with the date and lists
+     the shows where a one-show card says who else and where. */
+  const day = anniversary ? credit.day : undefined;
+  const hook = day ? monthDay(credit.date) : anniversary ? credit.artists[0] ?? payload.hook : payload.hook;
 
   /* Tier 1 ONLY, and the payload already decided. The absence on tier 2 is what makes the
      archive's own photography visibly outrank a press shot (PROVENANCE.md). */
   const byline = card.byline ?? "";
   const openers = credit.artists.slice(1);
-  const metaLines = [
+  const metaLines = day ? dayRows(day, Number(credit.date.slice(0, 4))) : [
     anniversary && openers.length ? `with ${escapeHtml(joinNames(openers))}` : undefined,
     credit.song ? `&ldquo;${escapeHtml(credit.song)}&rdquo;` : undefined,
     `${escapeHtml(credit.venue)} &middot; ${escapeHtml(credit.region ? `${credit.city}, ${credit.region}` : credit.city)}`,
@@ -509,7 +538,9 @@ export async function renderCard(
 
   /* The act in the frame leads the act line. `credit.artists` is billing order, and the
      payload's first entry is the post's lead — the one the byline is about. */
-  let acts = anniversary
+  let acts = day
+    ? "On this day"
+    : anniversary
     ? yearsAgo(credit.age)
     : actLine(credit.artists, credit.artists[0], credit.artists.length);
   const pill = ACT_PILL[payload.category ?? ""] ?? ACT_PILL_FALLBACK;

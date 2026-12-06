@@ -520,6 +520,8 @@ export interface NoteDraft extends Draft {
   /** True when the gates, the judge and the proofreader were all satisfied. */
   passed: boolean;
   writtenOn: string;
+  /** The day the owner approved the draft. Set by hand on his word, never by a model. */
+  approvedOn?: string;
   writer: string;
   judge: string;
   revisions: number;

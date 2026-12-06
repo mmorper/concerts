@@ -72,7 +72,12 @@ export interface SocialBrief {
   /** kind "note": the drafted note the post points to. */
   note?: { headline: string; body: string };
   /** kind "on-this-day": years since the show, and counted lines about that night. */
-  anniversary?: { age: number; facts: string[] };
+  anniversary?: {
+    age: number;
+    facts: string[];
+    /** The other shows he was at on this date in other years, on a date with more than one. `age` and `facts` are then the night the card's picture is from. */
+    others?: Array<{ age: number; date: string; headliner: string; venue: string }>;
+  };
   /** The words of the link the channel adapter appends; they count against the channel's limit. */
   linkText: string;
   /** Captions of earlier drafts. Shown to the writer; never a source of facts. */
@@ -85,7 +90,21 @@ export function renderSocialSources(brief: SocialBrief): string {
   if (brief.note) {
     lines.push("", "The note this post goes out with. It is already written and checked, and the post links to it:", `Headline: ${brief.note.headline}`, "", brief.note.body);
   }
-  if (brief.anniversary) {
+  if (brief.anniversary?.others?.length) {
+    const years = (n: number) => `${n} ${n === 1 ? "year" : "years"} ago today`;
+    const lead = brief.base.shows.find(s => !brief.anniversary!.others!.some(o => o.date === s.date));
+    const nights = [
+      ...(lead ? [{ age: brief.anniversary.age, date: lead.date, headliner: lead.headliner, venue: lead.venue }] : []),
+      ...brief.anniversary.others,
+    ].sort((a, b) => a.date.localeCompare(b.date));
+    lines.push(
+      "",
+      `This is an On This Day post for a date I was at a show on in ${nights.length} different years. The card lists them all:`,
+      ...nights.map(n => `- ${years(n.age)}, on ${n.date}: ${n.headliner} at ${n.venue}`),
+      `The picture on the card is from ${lead?.date ?? "one of them"}. What my record of shows says about that night, counting only shows I was at:`,
+      ...(brief.anniversary.facts.length ? brief.anniversary.facts.map(f => `- ${f}`) : ["- Nothing beyond the show itself."]),
+    );
+  } else if (brief.anniversary) {
     lines.push(
       "",
       `This is an On This Day post. The show was ${brief.anniversary.age} ${brief.anniversary.age === 1 ? "year" : "years"} ago today.`,
@@ -141,6 +160,7 @@ The two kinds of post
 - On This Day: the show was on today's date in an earlier year, and the brief says how many years ago. These posts are short. The caption says so in a sentence ("N years ago today"), using the number of years the brief gives, names the act and the place, and adds one thing about that night: something he remembers if the brief has it, otherwise one plain fact the brief states (who opened, a song they played, that it was the first or the only time he saw them). With no memory in the brief, that is the whole post, and it is enough. Do not go looking for a number to make it sound like more, and prefer a fact about the act or the bill to a tally of visits to the venue.
 - On This Day, the hook: when there is a memory, the hook can carry it. When there is none, the hook is simply the anniversary ("Twenty years ago today I saw The Band at The Venue.") and the caption says it again in its own sentence and adds the one fact. That much overlap between the card and the caption is expected in this kind of post; do not invent a second fact to avoid it.
 - On This Day, counts: use a count only when the brief states that count in those words. Never add up a list, and never work out a rank or a position from one ("the first of twelve acts I saw that year", "my third show at the venue"). A list of other acts or other nights in the brief is background, not a tally to report.
+- On This Day, a date with several shows: the brief says so and lists each show with its number of years. The post is about the date. The caption says he was at a show on today's date in each of those years and names each act with its year, in a sentence or two, and the hook says the same more briefly, or carries a memory if the brief has one. Nothing else is needed. Do not rank the nights, do not say which he liked more, and do not draw a meaning from the date coming up again.
 - On This Day, endings: do not close on a clause that only says he was there ("and I was in the room", "and I was there for it"). The post is his; it already says so.
 
 He was there
@@ -193,12 +213,12 @@ function numberFrom(phrase: string): number | null {
 }
 
 /** "N years ago today" (or tonight, or to the day) stated with a number other than the real one. */
-function wrongAnniversary(text: string, age: number): string[] {
+function wrongAnniversary(text: string, ages: number[]): string[] {
   const out: string[] = [];
   for (const m of text.matchAll(/\b((?:[a-z]+[- ])?[a-z]+|\d+) years? ago,? (?:today|tonight|to the day|this)/gi)) {
     const whole = numberFrom(m[1]);
     const n = whole ?? numberFrom(m[1].split(/[-\s]+/).pop()!);
-    if (n !== null && n !== age) out.push(m[0]);
+    if (n !== null && !ages.includes(n)) out.push(m[0]);
   }
   return out;
 }
@@ -298,8 +318,9 @@ export function gateSocial(copy: SocialCopy, brief: SocialBrief): string[] {
   if (!/\b(?:I|I'd|I've|I'm|my|me|we|our)\b/.test(copy.caption)) problems.push('The caption is not in the first person. He was there; say "I".');
 
   if (brief.anniversary) {
-    for (const wrong of wrongAnniversary(text, brief.anniversary.age)) {
-      problems.push(`"${wrong}" is the wrong count. The show was ${brief.anniversary.age} years ago today.`);
+    const ages = [brief.anniversary.age, ...(brief.anniversary.others ?? []).map(o => o.age)];
+    for (const wrong of wrongAnniversary(text, ages)) {
+      problems.push(`"${wrong}" is the wrong count. ${ages.length > 1 ? `The shows were ${ages.sort((a, b) => b - a).join(", ")} years ago today.` : `The show was ${ages[0]} years ago today.`}`);
     }
   }
 
@@ -336,7 +357,7 @@ You are given the brief the writer worked from and the draft. The brief is the o
 
 Score each of these from 1 to 5. A 4 means you would post it as it stands; a 3 means it needs work.
 
-- worthTelling: would someone who goes to a lot of concerts say this to a friend, and would the friend be glad to hear it? Does the caption stand on its own, naming the act and saying what happened? Mark down a hook and caption that say the same thing twice (except an On This Day post with no memory in the brief, where the hook is rightly just the anniversary and the caption repeats it and adds one fact), a post that teases instead of telling, beats that pad, and a post that opens or runs like one of his recent posts.
+- worthTelling: would someone who goes to a lot of concerts say this to a friend, and would the friend be glad to hear it? Does the caption stand on its own, naming the act and saying what happened? Mark down a hook and caption that say the same thing twice (except an On This Day post with no memory in the brief, where the hook is rightly just the anniversary and the caption repeats it and adds one fact, and one for a date with several shows, where both rightly name the shows), a post that teases instead of telling, beats that pad, and a post that opens or runs like one of his recent posts.
 - wasThere: does it read as someone who was at these shows, and never as coverage of an event, a summary of data or an account run by a tool? Is it "I", with "we" only where the brief says who was with him (his wife, or the people in one of his memories)?
 - plain: are the sentences plain and direct? Mark down any line written to be quoted, a closing clause that sums up or lands a flourish, "not X but Y", threes for rhythm, questions, addressing the reader, superlatives, marketing warmth, or a hook that is a slogan or a teaser.
 - faithful: is every fact in the brief, with the arithmetic right? For an On This Day post, is the number of years the one the brief gives? Is every memory or feeling one the brief gives, in the same meaning and not enlarged? With no memory of a show in the brief there must be none in the draft.

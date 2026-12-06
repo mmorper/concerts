@@ -24,8 +24,9 @@ export function checkDraft(draft: ApprovedSocialDraft, built: BuiltPost["post"],
   if (!draft.approvedOn) throw new Error(`"${draft.id}" has no approvedOn: the owner has not approved this draft`);
   if (day !== today) throw new Error(`"${draft.id}" says "today" about ${day}, and today is ${today}`);
   if (built.slug !== draft.id) throw new Error(`"${draft.id}" does not match the post for this day (${built.slug})`);
-  if (draft.shows.length !== 1 || draft.shows[0] !== built.showDate) {
-    throw new Error(`"${draft.id}" was written about ${draft.shows.join(", ") || "no show"}, but the show for this day is ${built.showDate}`);
+  const shows = [built.showDate, ...(built.also ?? []).map(s => s.showDate)].sort();
+  if ([...draft.shows].sort().join() !== shows.join()) {
+    throw new Error(`"${draft.id}" was written about ${draft.shows.join(", ") || "no show"}, but ${shows.length > 1 ? "the shows" : "the show"} for this day ${shows.length > 1 ? "are" : "is"} ${shows.join(", ")}`);
   }
   if (!draft.hook.trim() || !draft.caption.trim()) throw new Error(`"${draft.id}" has no hook or no caption`);
 }

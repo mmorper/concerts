@@ -17,7 +17,7 @@ import {
 import { classifyImageUrl } from "../syndication/provenance.ts";
 import { getShowAsset, type MediaIndexAsset } from "../liner-notes/image-refs.ts";
 import { SITE_URL } from "../syndication/payload.ts";
-import { otdSlug, type OnThisDayPost } from "./types.ts";
+import { otdSlug, type OnThisDayAlso, type OnThisDayPost } from "./types.ts";
 import type { OnThisDayCandidate } from "./detect.ts";
 import type { LinerNotesPost } from "../../src/types/liner-notes.ts";
 import type { Concert } from "../../src/types/concert.ts";
@@ -127,8 +127,8 @@ export function resolveUrl(
 /**
  * The image the card composites over.
  *
- * Single-show days only, so the subject is unambiguous and tier 2 routes by
- * subject exactly as the rubric says: an artist post takes the artist. Venue
+ * One show (`focusDay` has already chosen it on a day with several), so the subject
+ * is unambiguous and tier 2 routes by subject exactly as the rubric says: an artist post takes the artist. Venue
  * photos are deliberately not reached for — #315 has 65 of 67 dead, and the
  * spec says not to design a tier-2 venue path around them until it closes.
  */
@@ -381,6 +381,31 @@ export function narrativeFacts(
   return facts;
 }
 
+/**
+ * On a day with several shows, the one the post is built around, as a candidate of its own.
+ *
+ * The card needs one picture, the link one destination and the counted lines one night. The
+ * choice is the most recent night the owner photographed, since his own frame beats any
+ * sourced one; with none, the oldest night whose act has a picture; with none of those, the
+ * oldest night. Every function in this file reads `shows[0]`, so the answer is handed back
+ * as a one-show candidate and nothing else here has to know the day had more.
+ *
+ * A one-show day comes back as it went in.
+ */
+export function focusDay(
+  candidate: OnThisDayCandidate,
+  sources: BuildSources
+): { lead: OnThisDayCandidate; others: Array<{ show: Concert; age: number }> } {
+  if (candidate.shows.length <= 1) return { lead: candidate, others: [] };
+  const nights = candidate.shows.map((show, i) => ({ show, age: candidate.ages[i] }));
+  const single = (n: (typeof nights)[number]): OnThisDayCandidate => ({ ...candidate, shows: [n.show], ages: [n.age] });
+  const lead =
+    [...nights].reverse().find((n) => resolveNightPhoto(single(n), sources)) ??
+    nights.find((n) => resolveImage(single(n), sources)) ??
+    nights[0];
+  return { lead: single(lead), others: nights.filter((n) => n !== lead) };
+}
+
 export interface BuiltPost {
   post: Omit<OnThisDayPost, "cardPath" | "social" | "publishedAt">;
   /** Why it cannot publish, if it cannot. Never sent to a platform. */
@@ -394,8 +419,17 @@ export interface BuiltPost {
  * a day that cannot publish should still appear in the run log saying why,
  * the same posture `buildPayload` takes in Phase 1.
  */
-export function buildPost(candidate: OnThisDayCandidate, sources: BuildSources): BuiltPost {
+export function buildPost(day: OnThisDayCandidate, sources: BuildSources): BuiltPost {
+  const { lead: candidate, others } = focusDay(day, sources);
   const show = candidate.shows[0];
+  const also: OnThisDayAlso[] = others.map(({ show: other, age }) => ({
+    showDate: other.date,
+    age,
+    artist: sources.artistsMetadata[other.headlinerNormalized]?.name ?? other.headliner,
+    artistNormalized: other.headlinerNormalized,
+    venue: sources.venuesMetadata[other.venueNormalized]?.name ?? other.venue,
+    city: sources.venuesMetadata[other.venueNormalized]?.city ?? other.city,
+  }));
   const artist = sources.artistsMetadata[show.headlinerNormalized]?.name ?? show.headliner;
   const venueMeta = sources.venuesMetadata[show.venueNormalized];
 
@@ -429,6 +463,7 @@ export function buildPost(candidate: OnThisDayCandidate, sources: BuildSources):
     source: provenance?.source ?? "artist-audiodb",
     url,
     ...(linerNoteSlug ? { linerNoteSlug } : {}),
+    ...(also.length ? { also } : {}),
   } satisfies BuiltPost["post"];
 
   // Never bare type. An artist with no image cannot produce a card that

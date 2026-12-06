@@ -9,7 +9,7 @@ import { buildBrief, type BriefSources } from "../liner-notes/write";
 import type { SocialBrief } from "../liner-notes/write-social";
 import { LINK_TEXT } from "../syndication/payload";
 import { ownerAttended } from "../utils/attendance";
-import { narrativeFacts, type BuildSources } from "./build";
+import { focusDay, narrativeFacts, type BuildSources } from "./build";
 import type { OnThisDayCandidate } from "./detect";
 import type { Concert } from "../../src/types/concert";
 
@@ -32,15 +32,22 @@ export interface OnThisDayBriefSources {
   recent?: string[];
 }
 
-export function buildOnThisDayBrief(candidate: OnThisDayCandidate, sources: OnThisDayBriefSources): SocialBrief {
+export function buildOnThisDayBrief(day: OnThisDayCandidate, sources: OnThisDayBriefSources): SocialBrief {
+  // On a date with several shows the counted lines are about the night the card's picture
+  // is from, and the brief carries every show so a memory of any of them can be used.
+  const { lead: candidate, others } = focusDay(day, sources.build);
   const show = candidate.shows[0];
   const age = candidate.ages[0];
+  const years = (n: number) => `${n} ${n === 1 ? "year" : "years"}`;
+  const finding = others.length
+    ? `I was at a show on today's date in ${day.shows.length} different years: ${day.shows.map((s, i) => `${s.headliner} at ${s.venue} on ${s.date}, ${years(day.ages[i])} ago`).join("; ")}.`
+    : `${years(age)} ago today, on ${show.date}, I saw ${show.headliner} at ${show.venue}.`;
   const base = buildBrief(
     {
       id: `otd-${candidate.publishYear}-${candidate.day}`,
       title: "On this day",
-      finding: `${age} ${age === 1 ? "year" : "years"} ago today, on ${show.date}, I saw ${show.headliner} at ${show.venue}.`,
-      shows: [show.date],
+      finding,
+      shows: day.shows.map(s => s.date),
       overlap: "",
       questions: [],
       toCheck: [],
@@ -52,7 +59,11 @@ export function buildOnThisDayBrief(candidate: OnThisDayCandidate, sources: OnTh
   return {
     kind: "on-this-day",
     base,
-    anniversary: { age, facts: narrativeFacts(candidate, { ...sources.build, setlists: undefined }) },
+    anniversary: {
+      age,
+      facts: narrativeFacts(candidate, { ...sources.build, setlists: undefined }),
+      ...(others.length ? { others: others.map(o => ({ age: o.age, date: o.show.date, headliner: o.show.headliner, venue: o.show.venue })) } : {}),
+    },
     linkText: sources.ownPhoto ? LINK_TEXT.onThisDayPhoto : LINK_TEXT.onThisDay,
     recent: sources.recent ?? [],
   };
