@@ -681,6 +681,11 @@
           "type": "artist"
         },
         {
+          "label": "New Life",
+          "url": "/?scene=artists&artist=depeche-mode&show=1985-03-31",
+          "type": "setlist"
+        },
+        {
           "label": "Don't Go",
           "url": "/?scene=artists&artist=alison-moyet&show=2026-06-04",
           "type": "setlist"
@@ -699,11 +704,6 @@
           "label": "Hollywood Bowl",
           "url": "/?scene=venues&venue=hollywood-bowl",
           "type": "venue"
-        },
-        {
-          "label": "New Life",
-          "url": "/?scene=artists&artist=depeche-mode&show=1985-03-31",
-          "type": "setlist"
         },
         {
           "label": "Just Can't Get Enough",
