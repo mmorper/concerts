@@ -315,6 +315,8 @@ describe('a post for a drafted note', () => {
 
   it('is not written for a note that has not passed, or has no proposal behind it', () => {
     expect(() => buildNoteSocialBrief(note({ passed: false }), [proposal], noteSources)).toThrow('has not passed')
+    // Edited by hand and approved by the owner: ready, though the judge never saw the last edit.
+    expect(buildNoteSocialBrief(note({ passed: false, approvedOn: '2026-12-05' }), [proposal], noteSources).kind).toBe('note')
     expect(() => buildNoteSocialBrief(note({ id: 'other' }), [proposal], noteSources)).toThrow('No proposal "other"')
   })
 

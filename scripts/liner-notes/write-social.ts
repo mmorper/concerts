@@ -561,9 +561,13 @@ export function printSocialDraft(draft: SocialDraft): void {
 
 // ── CLI: posts for drafted notes ─────────────────────────────────────────────
 
-/** The brief for a post about a drafted note. The note must have passed its own gates and judge. */
+/**
+ * The brief for a post about a drafted note. The note must be ready: either it passed its own
+ * gates and judge, or the owner approved it. A note he edited by hand after the judge is
+ * approved without being judged again, and it is as ready as one that passed.
+ */
 export function buildNoteSocialBrief(note: NoteDraft, proposals: ProposalFile["proposals"], sources: BriefSources, recent: string[] = []): SocialBrief {
-  if (!note.passed) throw new Error(`The note "${note.id}" has not passed; a post is not written for a note that is not ready`);
+  if (!note.passed && !note.approvedOn) throw new Error(`The note "${note.id}" has not passed; a post is not written for a note that is not ready`);
   const proposal = proposals.find(p => p.id === note.id);
   if (!proposal) throw new Error(`No proposal "${note.id}" in ${PROPOSALS_PATH}`);
   return {
@@ -589,8 +593,8 @@ async function main() {
     .map(f => readJson<NoteDraft>(join(notesDir, f), null as never));
   const socialId = (n: NoteDraft) => `note-${n.id}`;
 
-  // Named: that note. Unnamed: every passed note with no social draft yet.
-  const chosen = id ? notes.filter(n => n.id === id) : notes.filter(n => n.passed && !existsSync(join(root, SOCIAL_DRAFTS_DIR, `${socialId(n)}.json`)));
+  // Named: that note. Unnamed: every passed or approved note with no social draft yet.
+  const chosen = id ? notes.filter(n => n.id === id) : notes.filter(n => (n.passed || n.approvedOn) && !existsSync(join(root, SOCIAL_DRAFTS_DIR, `${socialId(n)}.json`)));
   if (id && chosen.length === 0) throw new Error(`No note draft "${id}" in ${NOTE_DRAFTS_DIR}`);
   if (chosen.length === 0) {
     console.log("No passed note is waiting for a social draft.");
