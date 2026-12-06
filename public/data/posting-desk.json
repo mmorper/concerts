@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T05:13:27.355Z",
+  "generatedAt": "2026-12-06T10:31:08.664Z",
   "zone": "America/Los_Angeles",
   "queue": [
     {
@@ -89,42 +89,46 @@
       "day": "2027-01-31"
     },
     {
+      "slug": "vince-clarke-on-stage-twice-and-his-songs-on-seven-other-nights",
+      "headline": "Vince Clarke on stage twice, and his songs on seven other nights",
+      "day": "2027-02-02"
+    },
+    {
       "slug": "the-english-beat-headlining-and-under-other-bands",
       "headline": "The English Beat, headlining and under other bands",
-      "day": "2027-02-04"
+      "day": "2027-02-06"
     },
     {
       "slug": "depeche-mode-four-times-and-the-rose-bowl-in-1988",
       "headline": "Depeche Mode four times, and the Rose Bowl in 1988",
-      "day": "2027-02-06"
+      "day": "2027-02-10"
+    },
+    {
+      "slug": "run-dmc-and-the-beastie-boys-a-week-into-their-tour",
+      "headline": "Run DMC and the Beastie Boys, a week into their tour",
+      "day": "2027-02-12"
+    },
+    {
+      "slug": "new-order-closed-with-love-will-tear-us-apart-at-irvine-meadows",
+      "headline": "New Order closed with Love Will Tear Us Apart at Irvine Meadows",
+      "day": "2027-02-14"
     },
     {
       "slug": "same-date-same-venue-years-apart",
       "headline": "Same date, same venue, years apart",
-      "day": "2027-02-09"
+      "day": "2027-02-16"
+    },
+    {
+      "slug": "the-one-other-song-i-knew-at-springsteen",
+      "headline": "The one other song I knew at Springsteen",
+      "day": "2027-02-20"
     }
   ],
-  "heldOnSite": 5,
+  "heldOnSite": 1,
   "waiting": [
     {
       "kind": "note",
       "label": "a draft that did not pass its checks"
-    },
-    {
-      "kind": "social",
-      "label": "Run DMC and the Beastie Boys, a week into their tour"
-    },
-    {
-      "kind": "social",
-      "label": "The one other song I knew at Springsteen"
-    },
-    {
-      "kind": "social",
-      "label": "New Order closed with Love Will Tear Us Apart at Irvine Meadows"
-    },
-    {
-      "kind": "social",
-      "label": "Vince Clarke on stage twice, and his songs on seven other nights"
     }
   ],
   "onThisDayReady": [
