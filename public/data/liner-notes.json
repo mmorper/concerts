@@ -23,7 +23,6 @@
           "h": 0.9992
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "the-art-of-noise",
         "nile-rodgers",
@@ -165,7 +164,18 @@
       "score": 36.8,
       "detector": "story",
       "publishedAt": "2026-12-02T12:00:00.000Z",
-      "factsAsOf": "2026-12-05T23:28:13.180Z"
+      "factsAsOf": "2026-12-05T23:28:13.180Z",
+      "social": {
+        "hook": "I was back at the same venue on the same date, and I didn't know it until afterwards.",
+        "caption": "My wife and I saw Nile Rodgers at Pacific Amphitheatre on July 31, forty years to the day after I saw The Art of Noise there.",
+        "beats": [
+          "On December 21, 1991 my girlfriend, now my wife, and I saw Siouxsie and the Banshees at Universal Amphitheater.",
+          "Eleven years later, on December 21, 2002, my wife and I saw The Brian Setzer Orchestra at Universal Amphitheater.",
+          "I saw Joe Jackson on June 10 in 2017 and on June 10 in 2022, and he played Steppin' Out both times.",
+          "November 16 was Foals in 2022, Devo in 2023 and Cold War Kids in 2024, all with my wife, and none of it was planned."
+        ],
+        "authoredAt": "2026-12-06T00:55:44.234Z"
+      }
     },
     {
       "id": "longevity-depeche-mode",
@@ -267,7 +277,6 @@
           "y": 0.0637
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "the-english-beat",
         "the-human-league",
@@ -344,7 +353,12 @@
       "relatedSlugs": [],
       "score": 36.8,
       "detector": "story",
-      "publishedAt": "2026-11-19T12:00:00.000Z"
+      "publishedAt": "2026-11-19T12:00:00.000Z",
+      "social": {
+        "hook": "I have seen The English Beat ten times, and on five of those nights another band was the headliner.",
+        "caption": "There's probably no band my wife and I like seeing more than The English Beat. In 2024 they headlined Pacific Amphitheatre, where we had seen them play under The Aquabats! and under X.",
+        "authoredAt": "2026-12-06T00:55:46.032Z"
+      }
     },
     {
       "id": "opener-to-headliner-crowded-house",
@@ -451,7 +465,6 @@
         "source": "venue",
         "ref": "hyundai-pavilion"
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "the-cure",
         "berlin",
@@ -584,7 +597,12 @@
       "relatedSlugs": [],
       "score": 36.8,
       "detector": "story",
-      "publishedAt": "2026-10-30T12:00:00.000Z"
+      "publishedAt": "2026-10-30T12:00:00.000Z",
+      "social": {
+        "hook": "My wife and I sat on the lawn at Hyundai Pavilion for all fifteen acts, on a long, hot day.",
+        "caption": "Fourteen acts played with The Cure in September 2003, and I have seen eight of them on other nights too. One of them, The English Beat, I have seen ten times, always with my wife.",
+        "authoredAt": "2026-12-06T00:55:43.099Z"
+      }
     },
     {
       "id": "guest-bridge-gwen-stefani-brian-setzer-you-re-the-boss",
@@ -689,7 +707,6 @@
           "h": 0.9375
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "thompson-twins",
         "blancmange",
@@ -760,7 +777,12 @@
       "relatedSlugs": [],
       "score": 36.8,
       "detector": "story",
-      "publishedAt": "2026-09-19T12:00:00.000Z"
+      "publishedAt": "2026-09-19T12:00:00.000Z",
+      "social": {
+        "hook": "I saw Thompson Twins in 1985 and Blancmange in 1986, on separate nights in Irvine, and forty years later on one bill.",
+        "caption": "My wife and I took a red-eye from D.C. to see Thompson Twins and Blancmange in Glasgow. The fire brigade was out front when we arrived, for what turned out to be theatrical smoke.",
+        "authoredAt": "2026-12-06T00:55:46.579Z"
+      }
     },
     {
       "id": "most-witnessed-album-garbage-garbage",
@@ -1144,7 +1166,6 @@
           "y": 0.1666
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "devo",
         "berlin"
@@ -1217,7 +1238,12 @@
       "relatedSlugs": [],
       "score": 36.8,
       "detector": "story",
-      "publishedAt": "2026-08-09T12:00:00.000Z"
+      "publishedAt": "2026-08-09T12:00:00.000Z",
+      "social": {
+        "hook": "Terri Nunn of Berlin walked on to sing Beautiful World with Devo, and I did not know she was coming.",
+        "caption": "I had seen Berlin five times before Terri Nunn sang with Devo in 2023. At The Coach House in 2008, where nobody was allowed to stand or dance, she walked out on the tables.",
+        "authoredAt": "2026-12-06T00:55:45.469Z"
+      }
     },
     {
       "id": "venue-loyalty-pacific-amphitheatre",
@@ -1415,7 +1441,6 @@
           "h": 0.9375
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "the-human-league",
         "heaven-17",
@@ -1496,7 +1521,12 @@
       "score": 36.8,
       "detector": "story",
       "publishedAt": "2026-06-27T12:00:00.000Z",
-      "factsAsOf": "2026-12-05T23:23:59.020Z"
+      "factsAsOf": "2026-12-05T23:23:59.020Z",
+      "social": {
+        "hook": "Being Boiled is a Human League song, and I've also heard it from Heaven 17, formed by two men who left them.",
+        "caption": "Heaven 17 closed with Being Boiled in Santa Ana in 2022. My wife and I heard The Human League play it in Anaheim in 2003, and from the foot of the stage at the Hollywood Bowl in 2026.",
+        "authoredAt": "2026-12-06T00:55:44.808Z"
+      }
     },
     {
       "id": "story-colin-hay-played-men-at-work-songs-then-men-at-work-played-c",
@@ -1511,7 +1541,6 @@
         "source": "venue",
         "ref": "peacock-theater"
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "colin-hay",
         "men-at-work",
@@ -1594,7 +1623,12 @@
       "relatedSlugs": [],
       "score": 36.8,
       "detector": "story",
-      "publishedAt": "2026-06-17T12:00:00.000Z"
+      "publishedAt": "2026-06-17T12:00:00.000Z",
+      "social": {
+        "hook": "Colin Hay, the singer of Men At Work, played their songs on his own in 2017. In 2023 the band played two of his.",
+        "caption": "When my wife and I saw Men At Work in Los Angeles in 2023, I noticed two Colin Hay solo songs in their set. He had sung one of them, Come Tumblin' Down, when we saw him in Washington in 2017.",
+        "authoredAt": "2026-12-06T00:55:42.438Z"
+      }
     },
     {
       "id": "story-three-gaps-of-about-two-years-and-the-busiest-year-after-the",
@@ -1617,7 +1651,6 @@
           "h": 0.6665
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "big-audio-dynamite",
         "jimmy-buffett",
@@ -1749,7 +1782,12 @@
       "relatedSlugs": [],
       "score": 36.8,
       "detector": "story",
-      "publishedAt": "2026-05-28T12:00:00.000Z"
+      "publishedAt": "2026-05-28T12:00:00.000Z",
+      "social": {
+        "hook": "Buying a house, a new baby and Covid each kept me away from shows for about two years.",
+        "caption": "After Covid kept me from live music for almost two years, I saw 13 shows in 2022, more than in any other year. Tears For Fears and New Order were two of them.",
+        "authoredAt": "2026-12-06T00:55:47.098Z"
+      }
     },
     {
       "id": "story-two-big-bills-at-huntington-state-beach-in-2018",
@@ -1772,7 +1810,6 @@
           "y": 0.0679
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "the-human-league",
         "social-distortion",
@@ -1902,7 +1939,12 @@
       "score": 36.8,
       "detector": "story",
       "publishedAt": "2026-04-22T12:00:00.000Z",
-      "factsAsOf": "2026-12-05T23:17:04.021Z"
+      "factsAsOf": "2026-12-05T23:17:04.021Z",
+      "social": {
+        "hook": "Two of The Reflexx, a cover band that played the Human League day at the beach, went to my high school.",
+        "caption": "I saw two big bills at Huntington State Beach in 2018: an 80s day in May with The Human League on top, and a two-day punk show in October with Social Distortion headlining. My wife came to that one.",
+        "authoredAt": "2026-12-06T00:55:47.630Z"
+      }
     },
     {
       "id": "story-following-brian-setzer-through-four-act-names",
@@ -1925,7 +1967,6 @@
           "h": 0.8625
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "brian-setzer",
         "the-brian-setzer-orchestra",
@@ -2047,7 +2088,12 @@
       "relatedSlugs": [],
       "score": 36.8,
       "detector": "story",
-      "publishedAt": "2026-04-07T12:00:00.000Z"
+      "publishedAt": "2026-04-07T12:00:00.000Z",
+      "social": {
+        "hook": "I have seen Brian Setzer under four different act names, and my wife was with me every time.",
+        "caption": "The Brian Setzer Orchestra, the ’68 Comeback Special, the Nashvillians and Brian Setzer on his own. I've seen Stray Cats twice as well, and they played Rock This Town both times.",
+        "authoredAt": "2026-12-06T00:55:43.657Z"
+      }
     },
     {
       "id": "drought-comeback-echo-and-the-bunnymen",

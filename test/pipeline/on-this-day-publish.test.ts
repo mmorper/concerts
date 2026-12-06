@@ -45,9 +45,9 @@ describe('publishing an On This Day draft', () => {
     expect(() => checkDraft(draft(), built, '2027-02-10')).not.toThrow()
   })
 
-  it('refuses a draft the owner has not approved, or that did not pass', () => {
+  it('refuses a draft the owner has not approved, and takes his approval of one edited by hand', () => {
     expect(() => checkDraft(draft({ approvedOn: undefined }), built, '2027-02-10')).toThrow('the owner has not approved')
-    expect(() => checkDraft(draft({ passed: false }), built, '2027-02-10')).toThrow('has not passed')
+    expect(() => checkDraft(draft({ passed: false }), built, '2027-02-10')).not.toThrow()
   })
 
   it('refuses any day but its own, because the copy says "today"', () => {
