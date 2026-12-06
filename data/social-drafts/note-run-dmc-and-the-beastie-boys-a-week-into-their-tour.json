@@ -1,0 +1,46 @@
+{
+  "id": "note-run-dmc-and-the-beastie-boys-a-week-into-their-tour",
+  "kind": "note",
+  "hook": "The Beastie Boys had a great deal of beer on stage with them, and they sprayed plenty of what they didn't drink.",
+  "caption": "Run DMC and the Beastie Boys started their Together Forever Tour in Honolulu on June 13, 1987. Seven days later I saw them at Pacific Amphitheatre in Costa Mesa.",
+  "beats": [],
+  "shows": [
+    "1987-06-20"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 4
+    },
+    "mustFix": [],
+    "summary": "Accurate and postable: the tour dates and the seven-day gap check out, and the hook keeps to his beer memory. Two optional tweaks: \"a great deal of beer\" is stiffer than talk, and the caption opens on tour logistics rather than on him being there, so it would read more like a person if it led with \"I saw them\" and ended with the tour fact."
+  },
+  "proof": [],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 177,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 351,
+      "limit": 500
+    },
+    "x": {
+      "length": 185,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 340,
+      "limit": 2200
+    }
+  }
+}
