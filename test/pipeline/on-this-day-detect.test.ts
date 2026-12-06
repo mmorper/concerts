@@ -138,17 +138,15 @@ describe("candidateForDay", () => {
     expect(candidateForDay([concert("1990-07-04", "A")], NOW)).toBeUndefined();
   });
 
-  it("defers a multi-show day rather than dropping it", () => {
-    // DECISIONS.md §10: a date with several shows has no single subject, so no
-    // tier-1 or tier-2 image routes to it. Scored and reported, not silently
-    // lost, so it lights up when tier-3 artwork lands.
+  it("publishes a day with several shows, and does not hold it for a recent act", () => {
+    // These days were held until they had a card. The card now lists every show on the
+    // date, so the day publishes, and it is about the date rather than any one act.
     const shows = [concert("1986-06-04", "A"), concert("2001-06-04", "B")];
-    const candidate = candidateForDay(shows, NOW)!;
+    const candidate = candidateForDay(shows, NOW, { recentArtists: new Set(["a"]) })!;
 
     expect(candidate.shows).toHaveLength(2);
-    expect(candidate.score).toBeGreaterThan(0);
-    expect(candidate.deferred).toMatch(/no single subject/);
-    expect(isPublishable(candidate)).toBe(false);
+    expect(candidate.deferred).toBeUndefined();
+    expect(isPublishable(candidate)).toBe(true);
   });
 
   it("defers an artist posted recently rather than repeating the feed", () => {

@@ -1,0 +1,47 @@
+{
+  "id": "otd-2027-02-11",
+  "kind": "on-this-day",
+  "hook": "Twenty-nine years ago today I saw Pat DiNizio at The Coach House.",
+  "caption": "My wife and I saw Pat DiNizio at The Coach House in San Juan Capistrano 29 years ago today.",
+  "beats": [],
+  "shows": [
+    "1998-02-11"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2027-02-11",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 5,
+      "plain": 5,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact checks out against the brief: once, The Coach House, 1998, his wife, a Wednesday, 29 years, and it reads plainly as his own account. The weak spot is the hook: leading with 'seen him once' at The Coach House closely echoes the recent Tubes post ('the only time I have seen them'), so open on the anniversary instead."
+  },
+  "proof": null,
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 141,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 315,
+      "limit": 500
+    },
+    "x": {
+      "length": 136,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 304,
+      "limit": 2200
+    }
+  },
+  "approvedOn": "2026-12-05"
+}

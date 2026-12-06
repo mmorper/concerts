@@ -1,0 +1,48 @@
+{
+  "id": "otd-2027-02-15",
+  "kind": "on-this-day",
+  "hook": "I saw Blancmange on this date in 1986 and Umphrey's McGee on this date in 2024.",
+  "caption": "41 years ago today I saw Blancmange for the first time, at Crawford Hall in Irvine. Three years ago today I was at 9:30 Club in Washington for Umphrey's McGee.",
+  "beats": [],
+  "shows": [
+    "1986-02-15",
+    "2024-02-15"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2027-02-15",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact checks out against the brief, and the post sounds like a person, but it is thin. The hook runs much like his recent 'On this date I saw…' post. The caption only restates the two shows, when it could add the one telling fact the brief gives: he did not see Blancmange again until 2026, 40 years later. 'Today is 41 years since' would also read more naturally as 'It has been 41 years since'."
+  },
+  "proof": null,
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 190,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 364,
+      "limit": 500
+    },
+    "x": {
+      "length": 185,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 353,
+      "limit": 2200
+    }
+  },
+  "approvedOn": "2026-12-05"
+}

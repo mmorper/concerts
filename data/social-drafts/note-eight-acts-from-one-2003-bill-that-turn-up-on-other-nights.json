@@ -1,0 +1,50 @@
+{
+  "id": "note-eight-acts-from-one-2003-bill-that-turn-up-on-other-nights",
+  "kind": "note",
+  "hook": "My wife and I sat on the lawn at Hyundai Pavilion for all fifteen acts, on a long, hot day.",
+  "caption": "Fourteen acts played with The Cure in September 2003, and I have seen eight of them on other nights too. One of them, The English Beat, I have seen ten times, always with my wife.",
+  "beats": [],
+  "shows": [
+    "2003-08-24",
+    "2003-09-20",
+    "2018-10-28",
+    "2024-07-26"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 0,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 5,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact checks out against the brief: fourteen acts under The Cure, eight seen on other nights, and The English Beat ten times, all with your wife. It reads like you. One small point: the hook folds two memories into 'sat on the lawn for all fifteen acts', and the brief only says you stayed for all fifteen and sat on the lawn. 'Stayed for all fifteen acts' would be the safer wording, but the post can go out as it is."
+  },
+  "proof": [],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 195,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 369,
+      "limit": 500
+    },
+    "x": {
+      "length": 203,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 358,
+      "limit": 2200
+    }
+  },
+  "approvedOn": "2026-12-05"
+}

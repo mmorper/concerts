@@ -45,14 +45,20 @@ describe('publishing an On This Day draft', () => {
     expect(() => checkDraft(draft(), built, '2027-02-10')).not.toThrow()
   })
 
-  it('refuses a draft the owner has not approved, or that did not pass', () => {
+  it('refuses a draft the owner has not approved, and takes his approval of one edited by hand', () => {
     expect(() => checkDraft(draft({ approvedOn: undefined }), built, '2027-02-10')).toThrow('the owner has not approved')
-    expect(() => checkDraft(draft({ passed: false }), built, '2027-02-10')).toThrow('has not passed')
+    expect(() => checkDraft(draft({ passed: false }), built, '2027-02-10')).not.toThrow()
   })
 
   it('refuses any day but its own, because the copy says "today"', () => {
     expect(() => checkDraft(draft(), built, '2027-02-09')).toThrow('today is 2027-02-09')
     expect(() => checkDraft(draft(), built, '2027-02-11')).toThrow('today is 2027-02-11')
+  })
+
+  it('wants a draft for a day with several shows to be about all of them', () => {
+    const several = { ...built, also: [{ showDate: '1991-02-10', age: 36, artist: 'Other Act', artistNormalized: 'other-act', venue: 'Other Room', city: 'Irvine' }] }
+    expect(() => checkDraft(draft({ shows: ['2007-02-10', '1991-02-10'] }), several, '2027-02-10')).not.toThrow()
+    expect(() => checkDraft(draft(), several, '2027-02-10')).toThrow('the shows for this day are 1991-02-10, 2007-02-10')
   })
 
   it('refuses a draft written about a different show, and a draft of another kind', () => {

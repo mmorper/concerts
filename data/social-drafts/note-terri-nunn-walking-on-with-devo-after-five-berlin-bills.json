@@ -1,0 +1,52 @@
+{
+  "id": "note-terri-nunn-walking-on-with-devo-after-five-berlin-bills",
+  "kind": "note",
+  "hook": "Terri Nunn of Berlin walked on to sing Beautiful World with Devo, and I did not know she was coming.",
+  "caption": "I had seen Berlin five times before Terri Nunn sang with Devo in 2023. At The Coach House in 2008, where nobody was allowed to stand or dance, she walked out on the tables.",
+  "beats": [],
+  "shows": [
+    "2003-09-20",
+    "2007-06-02",
+    "2008-11-28",
+    "2014-05-02",
+    "2022-08-18",
+    "2023-11-16"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 0,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Accurate and plain. The hook carries the surprise of Terri Nunn walking on with Devo, and the caption adds the five earlier Berlin shows and the Coach House night without repeating the hook. Every fact and memory matches the brief, so it can go out as is."
+  },
+  "proof": [],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 188,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 362,
+      "limit": 500
+    },
+    "x": {
+      "length": 196,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 351,
+      "limit": 2200
+    }
+  },
+  "approvedOn": "2026-12-05"
+}

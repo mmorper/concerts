@@ -41,8 +41,8 @@ export const ROUND_YEARS = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] as const;
  *
  * The resulting yield is ~75 posts a year from the 114 single-show days in a
  * rolling year — close to the spec's "145 slots and only ~100 need filling",
- * with the shortfall being exactly the 28 multi-show days deferred pending
- * tier-3 artwork. Re-check this number if the archive grows substantially;
+ * with the shortfall then being the multi-show days, which had no card until
+ * late 2026 and now publish too. Re-check this number if the archive grows substantially;
  * `scripts/on-this-day/index.ts --survey` prints the distribution.
  */
 export const PUBLISH_THRESHOLD = 7;
@@ -74,12 +74,10 @@ export interface OnThisDayCandidate {
   /**
    * Why this candidate cannot publish yet, if it cannot.
    *
-   * Multi-show days are the whole of this today. DECISIONS.md §10 found the
-   * structural reason: a date with four shows has no single subject, so no
-   * tier-1 or tier-2 image can be routed to it and it falls to tier 3 by
-   * construction — and tier 3 artwork does not exist yet. Rather than drop
-   * these days, they are scored and reported as deferred, so they light up
-   * with no scoring change once the artwork lands.
+   * A day with several shows used to be held here for want of a card. It now has
+   * one: the picture comes from one of the nights and the card lists them all
+   * (`focusDay` in build.ts picks the night). What is left is an act posted too
+   * recently to post again.
    */
   deferred?: string;
 }
@@ -226,15 +224,10 @@ export function candidateForDay(
 
   const candidate: OnThisDayCandidate = { ...base, score, reasons };
 
-  // Multi-show days are held back, not dropped. See OnThisDayCandidate.deferred.
-  if (shows.length > 1) {
-    candidate.deferred = `${shows.length} shows on this date — no single subject, needs tier-3 artwork`;
-    return candidate;
-  }
-
   // Don't post the same artist twice in quick succession. The archive is
-  // 257 artists deep; there is no reason for the feed to repeat one.
-  if (options.recentArtists?.has(shows[0].headlinerNormalized)) {
+  // 257 artists deep; there is no reason for the feed to repeat one. A day with
+  // several shows is about the date, not one act, so it is not held for this.
+  if (shows.length === 1 && options.recentArtists?.has(shows[0].headlinerNormalized)) {
     candidate.deferred = `${shows[0].headliner} was posted recently`;
   }
 

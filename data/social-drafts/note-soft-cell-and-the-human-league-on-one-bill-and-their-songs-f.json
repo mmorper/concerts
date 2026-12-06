@@ -1,0 +1,58 @@
+{
+  "id": "note-soft-cell-and-the-human-league-on-one-bill-and-their-songs-f",
+  "kind": "note",
+  "hook": "Being Boiled is a Human League song, and I've also heard it from Heaven 17, formed by two men who left them.",
+  "caption": "Heaven 17 closed with Being Boiled in Santa Ana in 2022. My wife and I heard The Human League play it in Anaheim in 2003, and from the foot of the stage at the Hollywood Bowl in 2026.",
+  "beats": [],
+  "shows": [
+    "2003-08-24",
+    "2022-10-01",
+    "2026-06-04"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 5,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact checks out against the brief: Heaven 17 closed with Being Boiled, the nineteen-year gap from Anaheim in August 2003 is right, and the Ware detail matches. It reads like a person telling a friend and can go out. The one weak point is that the caption opens \"My wife and I\" just as a recent post did, so changing that opening would help."
+  },
+  "proof": [
+    {
+      "quote": "at the Hollywood Bowl in June 2026",
+      "problem": "The hook places this Human League performance nineteen years before 2022, around 2003, so a June 2026 date contradicts it and would even fall after the 2022 Heaven 17 set."
+    },
+    {
+      "quote": "in Anaheim",
+      "problem": "The hook says he heard The Human League play it in Anaheim, but the caption places that performance at the Hollywood Bowl, which is not in Anaheim."
+    }
+  ],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 196,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 370,
+      "limit": 500
+    },
+    "x": {
+      "length": 204,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 359,
+      "limit": 2200
+    }
+  },
+  "approvedOn": "2026-12-05"
+}

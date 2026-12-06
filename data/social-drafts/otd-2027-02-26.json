@@ -1,0 +1,52 @@
+{
+  "id": "otd-2027-02-26",
+  "kind": "on-this-day",
+  "hook": "I saw Adam Ant for the second time 34 years ago today, at The Coach House.",
+  "caption": "I went with my girlfriend, now my wife, to see Adam Ant 34 years ago today. I had seen him once before, at Irvine Meadows in 1984.",
+  "beats": [],
+  "shows": [
+    "1993-02-26"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2027-02-26",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [
+      {
+        "quote": "Adam Ant was at The Coach House in San Juan Capistrano 34 years ago today",
+        "problem": "This copies the shape and wording of his recent Tubes post (\"The Tubes played The Coach House in San Juan Capistrano 20 years ago today\"). The brief says not to open the same way or reuse that wording. It also repeats the hook almost word for word. Start the caption differently, for example with the 1984 Irvine Meadows show or with going with his future wife."
+      }
+    ],
+    "summary": "Every fact checks out: second time, 34 years, married two years later, the 1984 Irvine Meadows show. The caption needs a new opening, because it nearly copies his recent Tubes post and repeats the hook."
+  },
+  "proof": null,
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 210,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 384,
+      "limit": 500
+    },
+    "x": {
+      "length": 205,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 373,
+      "limit": 2200
+    }
+  },
+  "approvedOn": "2026-12-05"
+}

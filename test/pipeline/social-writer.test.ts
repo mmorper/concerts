@@ -90,6 +90,41 @@ const GOOD: SocialCopy = {
   beats: [],
 }
 
+describe('On This Day on a date with several shows', () => {
+  const two = [...all, concert({ date: '2019-07-31', headliner: 'Second Act', venue: 'The Club', attendedBy: 'both' })]
+  const brief = (): SocialBrief => {
+    const mine = attendedShows(two, TODAY)
+    return buildOnThisDayBrief(candidateForDay(mine, new Date(`${TODAY}T12:00:00Z`))!, {
+      build: { artistsMetadata: {}, venuesMetadata: {}, linerNotes: [], concerts: mine, datesWithSetlists: new Set() },
+      brief: { concerts: mine, setlists, photos: [], ownerFacts: {}, today: TODAY, settingOf: () => 'outdoor' },
+      ownPhoto: false,
+    })
+  }
+
+  it('tells the writer every show and how long ago each was', () => {
+    const b = brief()
+    expect(b.base.shows.map(s => s.date)).toEqual(['1986-07-31', '2019-07-31'])
+    expect(b.anniversary).toMatchObject({ age: 40, others: [{ age: 7, date: '2019-07-31', headliner: 'Second Act', venue: 'The Club' }] })
+    const text = renderSocialBrief(b)
+    expect(text).toContain('a date I was at a show on in 2 different years')
+    expect(text).toContain('- 40 years ago today, on 1986-07-31: The Band at The Amphitheatre')
+    expect(text).toContain('- 7 years ago today, on 2019-07-31: Second Act at The Club')
+    expect(text).toContain('The picture on the card is from 1986-07-31.')
+    expect(text).not.toContain('The show was 40 years ago today.')
+  })
+
+  it('accepts either count of years and no other', () => {
+    const copy = (caption: string) => ({ hook: 'I was at a show on July 31 in 1986 and again in 2019.', caption, beats: [] })
+    expect(gateSocial(copy('Forty years ago today I saw The Band, and seven years ago today my wife and I saw Second Act.'), brief())).toEqual([])
+    expect(gateSocial(copy('Forty years ago today I saw The Band, and eight years ago today I saw Second Act.'), brief()).join(' ')).toContain('The shows were 40, 7 years ago today')
+  })
+
+  it('has a rule for it in both prompts', () => {
+    expect(SOCIAL_WRITER_SYSTEM).toContain('a date with several shows')
+    expect(SOCIAL_JUDGE_SYSTEM).toContain('a date with several shows')
+  })
+})
+
 describe('which shows On This Day may draw on', () => {
   it('keeps only past shows he was at', () => {
     expect(attendedShows(all, TODAY).map(c => c.date)).toEqual(['1986-07-31', '1999-03-02'])
@@ -315,6 +350,8 @@ describe('a post for a drafted note', () => {
 
   it('is not written for a note that has not passed, or has no proposal behind it', () => {
     expect(() => buildNoteSocialBrief(note({ passed: false }), [proposal], noteSources)).toThrow('has not passed')
+    // Edited by hand and approved by the owner: ready, though the judge never saw the last edit.
+    expect(buildNoteSocialBrief(note({ passed: false, approvedOn: '2026-12-05' }), [proposal], noteSources).kind).toBe('note')
     expect(() => buildNoteSocialBrief(note({ id: 'other' }), [proposal], noteSources)).toThrow('No proposal "other"')
   })
 
