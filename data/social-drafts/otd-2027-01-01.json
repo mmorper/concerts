@@ -1,8 +1,8 @@
 {
   "id": "otd-2027-01-01",
   "kind": "on-this-day",
-  "hook": "MGM National Harbor was so new that Duran Duran played either the first show there or the second.",
-  "caption": "Ten years ago today I saw Duran Duran at MGM National Harbor with my wife. The sound mix in the hall was way off and it disappointed me, through no fault of the band.",
+  "hook": "MGM National Harbor had just opened, and Duran Duran played either the first show there or the second.",
+  "caption": "Ten years ago today my wife and I saw Duran Duran at MGM National Harbor. The sound mix was way off that night, which disappointed me, and it was no fault of the band.",
   "beats": [],
   "shows": [
     "2017-01-01"
@@ -15,9 +15,7 @@
   "revisions": 2,
   "judgement": null,
   "proof": null,
-  "unresolved": [
-    "\"MGM National Harbor with my\": a venue is a building and does not act. Give the verb to a person."
-  ],
+  "unresolved": [],
   "lengths": {
     "bluesky": {
       "length": 195,
