@@ -1,0 +1,48 @@
+{
+  "id": "otd-2026-12-09",
+  "kind": "on-this-day",
+  "hook": "I saw Mike Ness eighteen years ago today, The Head and the Heart twelve years ago and Gary Numan nine years ago.",
+  "caption": "On this date I saw Mike Ness at The Coach House in 2008 and The Head and the Heart at DAR Constitution Hall in 2014. In 2017 my wife and I saw Gary Numan at 9:30 Club.",
+  "beats": [],
+  "shows": [
+    "2008-12-09",
+    "2014-12-09",
+    "2017-12-09"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2026-12-09",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 5,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every act, venue, year and anniversary count matches the brief, and the wife appears only at the Gary Numan show, where the brief puts her. It invents no memory and reads as a plain first-person note, so it can go out as written, though it is a little bare."
+  },
+  "proof": [],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 195,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 369,
+      "limit": 500
+    },
+    "x": {
+      "length": 191,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 358,
+      "limit": 2200
+    }
+  }
+}

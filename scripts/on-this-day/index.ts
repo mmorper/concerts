@@ -33,7 +33,7 @@ import { fileURLToPath } from "url";
 import { todayIn, type LeadPhoto, type LeadSetlist } from "../liner-notes/leads.ts";
 import { printSocialDraft, recentCaptions, renderSocialBrief, saveSocialDraft, writeSocial } from "../liner-notes/write-social.ts";
 import { buildPost, type BuildSources } from "./build.ts";
-import { renderCard } from "./card.ts";
+import { cardPath, renderCard } from "./card.ts";
 import { checkDraft, toPost, withPost, type ApprovedSocialDraft } from "./publish.ts";
 import { attendedShows, buildOnThisDayBrief } from "./brief.ts";
 import { calendarDay, candidateForDay, isPublishable, PUBLISH_THRESHOLD } from "./detect.ts";
@@ -108,7 +108,7 @@ function survey(concerts: Concert[], from: Date): void {
   console.log(`📅 Next 365 days from ${from.toISOString().slice(0, 10)}\n`);
   console.log(`   days with a hit:   ${hit}`);
   console.log(`   publishable:       ${publishable}  (${(publishable / 52).toFixed(1)}/week)`);
-  console.log(`   deferred:          ${deferred}  (multi-show — needs tier-3 artwork)`);
+  console.log(`   deferred:          ${deferred}  (an act posted too recently)`);
   console.log(`   below threshold:   ${below}  (< ${PUBLISH_THRESHOLD})\n`);
 }
 
@@ -175,6 +175,7 @@ async function main(): Promise<void> {
   }
 
   console.log(`\n   → ${built.post.artist} · ${built.post.age} years · ${built.post.venue}`);
+  for (const other of built.post.also ?? []) console.log(`     also ${other.artist} · ${other.age} years · ${other.venue}`);
   console.log(`     ${built.post.linerNoteSlug ? `cross-linked to liner note ${built.post.linerNoteSlug}` : built.post.url}`);
 
   if (dryRun) {
@@ -187,16 +188,12 @@ async function main(): Promise<void> {
     if (!existsSync(draftPath)) throw new Error(`No draft for ${built.post.slug}. Draft it, and have the owner approve it, first.`);
     const draft = JSON.parse(readFileSync(draftPath, "utf8")) as ApprovedSocialDraft;
     checkDraft(draft, built.post, realToday);
-    const card = await renderCard(
-      built.post.slug,
-      { date: built.post.showDate, age: built.post.age, artist: built.post.artist, venue: built.post.venue, city: built.post.city, imageUrl: built.post.imageUrl, crop: built.post.crop },
-      { force: true },
-    );
-    // A card on a solid ground is bare type. The image resolved but could not be fetched, so the day does not publish.
-    if (card.usedFallback) throw new Error("The card's picture could not be fetched; a card of bare type is not published.");
     const now = new Date().toISOString();
-    writeFileSync(STORE, JSON.stringify(withPost(store, toPost(draft, built.post, card.path, now), now), null, 2) + "\n");
-    console.log(`\n✅ ${built.post.slug} is on file with its card (${card.path}). Nothing was posted.\n`);
+    const post = toPost(draft, built.post, cardPath(built.post.slug), now);
+    // Drawn before the store is written: if the picture cannot be fetched the card throws, and the day does not publish.
+    await renderCard(post, concerts);
+    writeFileSync(STORE, JSON.stringify(withPost(store, post, now), null, 2) + "\n");
+    console.log(`\n✅ ${built.post.slug} is on file with its card (${post.cardPath}). Nothing was posted.\n`);
     return;
   }
 

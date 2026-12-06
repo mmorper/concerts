@@ -527,6 +527,13 @@ export function buildOnThisDayPayload(
     ...(region ? { region } : {}),
     date: post.showDate,
     age: post.age,
+    ...(post.also?.length
+      ? {
+          day: [{ showDate: post.showDate, artist: post.artist, venue: post.venue }, ...post.also]
+            .sort((a, b) => a.showDate.localeCompare(b.showDate))
+            .map((s) => ({ year: Number(s.showDate.slice(0, 4)), artist: s.artist, venue: s.venue })),
+        }
+      : {}),
   };
 
   const social = post.social;
@@ -565,7 +572,7 @@ export function buildOnThisDayPayload(
       aspect: "4:5",
       path: cardPath(post.slug),
       sourceUrl: post.imageUrl,
-      alt: onThisDayAlt(lead, billed, region),
+      alt: credit.day ? onThisDayListAlt(post.showDate, credit.day) : onThisDayAlt(lead, billed, region),
       tier: post.tier,
       source: post.source,
       // Tier 1 only, for the reason the liner-note path gives: the absence is the point.
@@ -594,6 +601,7 @@ export function buildOnThisDayPayload(
         ...(inFrame ? [inFrame.slug] : []),
         post.artistNormalized,
         ...openers.map(normalizeArtistName),
+        ...(post.also ?? []).map((s) => s.artistNormalized),
       ],
       venue: post.venueNormalized,
     },
@@ -631,6 +639,12 @@ export function onThisDayAlt(post: OnThisDayPost, openers: string[] = [], region
     `${post.age} years ago today: ${post.artist}${bill} at ${post.venue}, ${place}, ` +
     `${formatDate(post.showDate)}.`
   );
+}
+
+/** The alt text for a day with several shows: the date, then each show in the order the card lists them. */
+export function onThisDayListAlt(showDate: string, day: NonNullable<PayloadCredit["day"]>): string {
+  const [dayOfMonth, month] = formatDate(showDate).split(" ");
+  return `On this day, ${month} ${dayOfMonth}: ${day.map((s) => `${s.artist} at ${s.venue} in ${s.year}`).join("; ")}.`;
 }
 
 /** "A", "A and B", "A, B and C". */

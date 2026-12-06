@@ -787,7 +787,6 @@ when posting stops and nobody remembers why.
 |---|---|
 | Instagram + X adapters (#334, #335) | The 4:5 render target (#342) |
 | The 630×630 wide-card composition | #342 — Phase 1 posts the existing OG card |
-| Multi-show On This Day days | Tier-3 artwork — 28 days a year deferred |
 | YouTube Shorts + TikTok | L3 video and #100 |
 | `@artist` mentions on X and Instagram | #334/#335. Bluesky ships now; that is where the coverage is — 170 of 257 artists on X and 143 on Instagram, against 21 on Bluesky. See *Naming the account* below |
 

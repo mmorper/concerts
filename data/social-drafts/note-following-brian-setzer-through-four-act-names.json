@@ -1,0 +1,56 @@
+{
+  "id": "note-following-brian-setzer-through-four-act-names",
+  "kind": "note",
+  "hook": "I have seen Brian Setzer under four different act names, and my wife was with me every time.",
+  "caption": "The Brian Setzer Orchestra, the ’68 Comeback Special, the Nashvillians and Brian Setzer on his own. I've seen Stray Cats twice as well, and they played Rock This Town both times.",
+  "beats": [],
+  "shows": [
+    "1995-03-26",
+    "1998-08-08",
+    "2000-11-17",
+    "2002-12-21",
+    "2007-11-16",
+    "2008-07-22",
+    "2017-11-25",
+    "2018-05-19",
+    "2018-08-17",
+    "2019-10-06",
+    "2024-02-27"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 3,
+      "plain": 4,
+      "faithful": 4
+    },
+    "mustFix": [],
+    "summary": "The facts check out. The hook states the Lee Rocker walk-on outright, while his own memory says only that the setlist has it and it's possible, so 'apparently' or 'the setlist says' would keep it honest. The caption reads like two tallies placed side by side: it never names the Setzer acts or says why the 2019 return to The Coach House matters, so it needs one plain sentence that ties the Stray Cats songs to the Setzer shows before it goes out."
+  },
+  "proof": null,
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 206,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 380,
+      "limit": 500
+    },
+    "x": {
+      "length": 214,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 369,
+      "limit": 2200
+    }
+  }
+}

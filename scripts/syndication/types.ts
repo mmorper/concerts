@@ -154,6 +154,13 @@ export interface PayloadCredit {
    * the payload alone, so it rides here rather than being re-derived from the slug.
    */
   age?: number;
+  /**
+   * Every show on the day, oldest first: On This Day, and only on a day with more than one.
+   *
+   * The card then lists the day instead of leading with one act. The fields above still
+   * describe one show, the one the picture is from, and it is in this list as well.
+   */
+  day?: Array<{ year: number; artist: string; venue: string }>;
 }
 
 /**

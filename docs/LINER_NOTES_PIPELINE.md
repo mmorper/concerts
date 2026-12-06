@@ -257,7 +257,7 @@ weaker and turns the account into a content mill.
 |---|---|
 | Calendar days with a show | 142 of 366 (38.8%) |
 | Single-show days | 117 |
-| Multi-show days | 28 — **deferred**, see below |
+| Multi-show days | 28 — one post for the date, see below |
 | Publishable in a rolling year | ~73 (≈1.4/week) |
 
 `--survey` reprints this whenever the archive grows.
@@ -274,16 +274,22 @@ the anniversary deserves a post. None of those six axes measures that.
 — "a one-off show from 7 years ago scores lowest and should usually not publish"
 — scores 6, so the threshold is 7.
 
-### Multi-show days are deferred, not dropped
+### A day with several shows
 
-DECISIONS.md §10: a date with four shows has no single subject, so no tier-1 or
-tier-2 image can be routed to it and it falls to tier 3 by construction. **Tier
-3 artwork does not exist yet** — `/images/generative/` and `/images/material/`
-are paths the classifier recognises and nothing writes to.
+A date with two to four shows gets one post about the date. Until late 2026 these days were
+held, because a card had one subject and such a day has none. The card now leads with the date
+("June 4") under an "On this day" pill and lists each show: year, act, venue.
 
-Those 28 days are scored and reported with a reason rather than silently
-skipped, so they light up with no scoring change once the artwork lands. Nine of
-a typical year's 28 round-anniversary days are among them.
+- **The picture** comes from one night, chosen by `focusDay` in `build.ts`: the most recent
+  night the owner photographed; with none, the oldest night whose act has a picture; with no
+  picture at all the day does not publish, as on a one-show day. That night's year is set in
+  white in the list, and the byline on the owner's frame carries its date.
+- **The record** (`on-this-day.json`) keeps that night in the fields a one-show post uses and
+  the other nights in `also`. The link goes to the pictured night.
+- **The text** is written from a brief that lists every show with its number of years. The
+  writer says he was at a show on the date in each of those years and names the acts; it does
+  not rank the nights. The gates accept any of the day's counts of years and no other.
+- An act posted recently does not hold such a day back: the post is about the date.
 
 ### Cross-linking, and why it is strict
 
@@ -317,7 +323,7 @@ rubric forbids, so that day does not publish.
 | `scripts/on-this-day/detect.ts` | Which days hit, and what an anniversary is worth |
 | `scripts/on-this-day/build.ts` | Cross-linking, URL and image resolution, eligibility, and the counted lines about the night (`narrativeFacts`) |
 | `scripts/on-this-day/brief.ts` | The attended-shows filter and the brief handed to the social writer |
-| `scripts/on-this-day/card.ts` | The date-forward render (not called by the CLI while it only drafts) |
+| `scripts/on-this-day/card.ts` | The card kept in the repo for a published post: the house-style wide card, drawn by `--publish` |
 | `scripts/on-this-day/types.ts` | The published record and its slug |
 | `scripts/on-this-day/index.ts` | CLI |
 
@@ -378,7 +384,15 @@ npm run publish:note -- --id <proposal id>
 4. **The picture** is his own photograph from the newest night the text names that has one (the headliner before the rest of the bill, then the frame he marked, then the ranked order), with his byline. When the headline names acts on those bills, only a photograph of one of them will do: a note about the opener does not run under the headliner's picture. With no such photograph it is the venue (the one the headline names, if it names one), then the placeholder. A press shot or album cover is never used.
 5. **Links** go into the archive wherever the note talks about something that has a page. Each act and venue the text names links to its page, openers included. Each song the text names links to the setlist of the newest of the note's nights it was played on. The newest three nights the text names, with songs on record, also get a setlist link under the note, to the set of the act on that bill the note is about: one the headline names, otherwise the one the text names most. If that act has no songs on record the night gets no setlist link: a note about a support act never links to the headliner's set in its place. (A note can stand on more nights than it names, as one about a busy year does; the picture and these links come from the ones it names.) The feed card and the note's own page turn a link's label into a link at its first mention in the text (`src/components/liner-notes/linkifyProse.tsx`), so these read as links in the sentence. When a note has more than six links, the row under it lists only the ones the text does not already carry.
 6. The share card is drawn in the house style, the wide split the social cards use (`scripts/liner-notes/story-card.ts`: the photograph with its credit on the left; the act, the headline, the place and the month of the photographed night on the right), the RSS feed is rewritten, the draft is marked `published` and its proposal `written`.
-7. **It stays off social channels.** The post has no social copy and carries a `doNotSyndicate` hold, so the syndication stage refuses it. The image refresh leaves a story's picture alone, and `write:note` will not write over a published note's draft. Sending a story out is a later decision and needs its copy written from the note.
+7. **It stays off social channels.** The post has no social copy and carries a `doNotSyndicate` hold, so the syndication stage refuses it. The image refresh leaves a story's picture alone, and `write:note` will not write over a published note's draft.
+
+**Giving a published note its social post.** The post is drafted by the social writer below into `data/social-drafts/note-<id>.json`. When the owner approves it, `approvedOn` is added to that file by hand, on his word, and this puts the hook and caption on the note and lifts the story hold:
+
+```bash
+npm run publish:note -- --id <proposal id> --social
+```
+
+It refuses a draft with no `approvedOn`, one written for another note, and a hook or caption over its limit. A hold placed for any other reason stays. It posts nothing: syndication decides what goes out, and sends nothing while it is paused (`docs/SYNDICATION.md`). Publishing the note again later keeps the post it was given.
 
 **The date.** A note is dated the day it is published unless `--date YYYY-MM-DD` places it earlier, which the owner uses so that notes written together are spread through the feed. The date may not be before the newest show the note stands on, and may not be in the future. The feed is kept newest first by that date. No two notes share a day: `publish.ts` refuses a date another note already has, today included, so several notes approved together cannot all land at once. When placing a batch, vary the weekday and the spacing too; a note every Monday is as much a tell as five in one afternoon.
 
@@ -390,7 +404,7 @@ The text that goes out on social channels is written the same way as a note: bri
 
 ```bash
 npm run write:social -- --id <proposal id>   # the post for one drafted note; needs ANTHROPIC_API_KEY
-npm run write:social                         # every passed note draft with no social draft
+npm run write:social                         # every passed or approved note draft with no social draft
 npm run write:social -- --id <id> --brief    # print the brief only; no model call
 npm run generate:on-this-day                 # the On This Day post for today (see above)
 ```

@@ -55,6 +55,12 @@ describe('publishing an On This Day draft', () => {
     expect(() => checkDraft(draft(), built, '2027-02-11')).toThrow('today is 2027-02-11')
   })
 
+  it('wants a draft for a day with several shows to be about all of them', () => {
+    const several = { ...built, also: [{ showDate: '1991-02-10', age: 36, artist: 'Other Act', artistNormalized: 'other-act', venue: 'Other Room', city: 'Irvine' }] }
+    expect(() => checkDraft(draft({ shows: ['2007-02-10', '1991-02-10'] }), several, '2027-02-10')).not.toThrow()
+    expect(() => checkDraft(draft(), several, '2027-02-10')).toThrow('the shows for this day are 1991-02-10, 2007-02-10')
+  })
+
   it('refuses a draft written about a different show, and a draft of another kind', () => {
     expect(() => checkDraft(draft({ shows: ['1999-02-10'] }), built, '2027-02-10')).toThrow('the show for this day is 2007-02-10')
     expect(() => checkDraft(draft({ kind: 'note' }), built, '2027-02-10')).toThrow('not an On This Day draft')

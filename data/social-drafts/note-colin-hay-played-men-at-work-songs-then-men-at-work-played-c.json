@@ -1,0 +1,52 @@
+{
+  "id": "note-colin-hay-played-men-at-work-songs-then-men-at-work-played-c",
+  "kind": "note",
+  "hook": "Colin Hay, the singer of Men At Work, played their songs on his own in 2017. In 2023 the band played two of his.",
+  "caption": "When my wife and I saw Men At Work in Los Angeles in 2023, I noticed two Colin Hay solo songs in their set. He had sung one of them, Come Tumblin' Down, when we saw him in Washington in 2017.",
+  "beats": [],
+  "shows": [
+    "2017-10-21",
+    "2023-07-21"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 5,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Accurate and plainly told, with the wife and the noticing both taken from the brief and the shared song, Come Tumblin' Down, giving the caption something the hook doesn't say. It could go out as is; naming Can't Take This Town and the three Men At Work songs from 2017 would make the caption stand more fully on its own."
+  },
+  "proof": [
+    {
+      "quote": "Colin Hay played Men At Work songs when I saw him in 2017, and in 2023 Men At Work played his solo songs.",
+      "problem": "The swap only makes sense if the reader already knows Colin Hay is Men At Work's singer, which the post never says, so an unfamiliar reader won't see why it is notable."
+    }
+  ],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 207,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 381,
+      "limit": 500
+    },
+    "x": {
+      "length": 215,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 370,
+      "limit": 2200
+    }
+  }
+}

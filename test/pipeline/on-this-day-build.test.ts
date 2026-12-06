@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect } from "vitest";
-import { buildPost, findCoveringNote, resolveUrl, type BuildSources } from "../../scripts/on-this-day/build.ts";
+import { buildPost, findCoveringNote, focusDay, resolveUrl, type BuildSources } from "../../scripts/on-this-day/build.ts";
 import { candidateForDay } from "../../scripts/on-this-day/detect.ts";
 import { SITE_URL } from "../../scripts/syndication/payload.ts";
 import type { MediaIndexAsset } from "../../scripts/liner-notes/image-refs.ts";
@@ -293,5 +293,59 @@ describe("the owner's photograph", () => {
     expect(post.url).toContain("artist=oingo-boingo&show=1987-06-30&photo=marquee-01");
     expect(post.photographedOpener).toBeUndefined();
     expect(post.tier).toBe(1);
+  });
+});
+
+describe("a day with several shows", () => {
+  const night = (date: string, headliner: string, venue: string): Concert => ({
+    ...SHOW,
+    id: date,
+    date,
+    year: Number(date.slice(0, 4)),
+    headliner,
+    headlinerNormalized: headliner.toLowerCase().replace(/ /g, "-"),
+    venue,
+    venueNormalized: venue.toLowerCase().replace(/ /g, "-"),
+  }) as Concert;
+  const NIGHTS = [night("1987-06-30", "Oingo Boingo", "Caliente Racetrack"), night("2005-06-30", "Second Act", "Second Room"), night("2019-06-30", "Third Act", "Third Room")];
+  const day = () => candidateForDay(NIGHTS, NOW)!;
+  const meta = {
+    "oingo-boingo": { name: "Oingo Boingo", image: "https://r2.theaudiodb.com/ob.jpg" },
+    "second-act": { name: "Second Act", image: "https://r2.theaudiodb.com/second.jpg" },
+    "third-act": { name: "Third Act" },
+  };
+  const frame = (date: string, slug: string): MediaIndexAsset => ({
+    kind: "image", url: `/images/shows/${date}-${slug}-01.jpg`, date, artist: slug, artistNormalized: slug, order: 1, crop: { x: 0, y: 0, w: 1, h: 1 },
+  });
+
+  it("is built around the most recent night the owner photographed, and lists the others", () => {
+    const src = sources({ artistsMetadata: meta, mediaIndex: { assets: [frame("1987-06-30", "oingo-boingo"), frame("2005-06-30", "second-act")] } });
+    const { post, ineligible } = buildPost(day(), src);
+    expect(ineligible).toBeUndefined();
+    expect(post).toMatchObject({ slug: "otd-2027-06-30", showDate: "2005-06-30", age: 22, artist: "Second Act", tier: 1 });
+    expect(post.also).toEqual([
+      { showDate: "1987-06-30", age: 40, artist: "Oingo Boingo", artistNormalized: "oingo-boingo", venue: "Caliente Racetrack", city: "Tijuana" },
+      { showDate: "2019-06-30", age: 8, artist: "Third Act", artistNormalized: "third-act", venue: "Third Room", city: "Tijuana" },
+    ]);
+  });
+
+  it("with no photograph of his own, takes the oldest night whose act has a picture", () => {
+    const { post } = buildPost(day(), sources({ artistsMetadata: meta }));
+    expect(post.showDate).toBe("1987-06-30");
+    expect(post.tier).toBe(2);
+    expect(post.also?.map((s) => s.showDate)).toEqual(["2005-06-30", "2019-06-30"]);
+    // No picture for the oldest night: the next one that has one.
+    const noFirst = { ...meta, "oingo-boingo": { name: "Oingo Boingo" } };
+    expect(buildPost(day(), sources({ artistsMetadata: noFirst })).post.showDate).toBe("2005-06-30");
+  });
+
+  it("does not publish as bare type when no night has a picture", () => {
+    expect(buildPost(day(), sources({ artistsMetadata: {} })).ineligible).toMatch(/bare type/);
+  });
+
+  it("leaves a one-show day exactly as it was", () => {
+    const one = candidate();
+    expect(focusDay(one, sources())).toEqual({ lead: one, others: [] });
+    expect(buildPost(one, sources()).post.also).toBeUndefined();
   });
 });
