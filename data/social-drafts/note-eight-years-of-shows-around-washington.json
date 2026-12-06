@@ -1,0 +1,67 @@
+{
+  "id": "note-eight-years-of-shows-around-washington",
+  "kind": "note",
+  "hook": "The 9:30 Club is small and sounds great, and I went to 11 shows there between February 2010 and December 2017.",
+  "caption": "Work took me to the Washington area, and for almost eight years all 48 shows I saw were in Washington, Maryland and Virginia. I have seen Garbage six times and would pick the 9:30 Club in 2015.",
+  "beats": [],
+  "shows": [
+    "2010-02-22",
+    "2010-10-26",
+    "2011-04-26",
+    "2012-11-06",
+    "2013-03-10",
+    "2013-03-22",
+    "2014-04-04",
+    "2015-06-10",
+    "2015-10-28",
+    "2017-06-06",
+    "2017-12-09",
+    "2018-09-21",
+    "2024-02-15"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 4,
+      "plain": 3,
+      "faithful": 4
+    },
+    "mustFix": [
+      {
+        "quote": "The 9:30 Club is small and sounds great",
+        "problem": "This is lifted almost word for word from his Garbage memory (\"The 9:30 Club is small, it sounds great\"). It is also bolted onto a show count it has nothing to do with, so the hook reads stitched together. Give the hook one plain fact of its own, such as the 11 club shows or the run from The English Beat to Gary Numan."
+      },
+      {
+        "quote": "would pick the 9:30 Club in 2015",
+        "problem": "He saw two shows at the 9:30 Club in 2015, Royal Blood in June and Garbage in October, so this is unclear. It also reads as though he is picking a venue rather than a night. Say the Garbage show at the 9:30 Club in October 2015."
+      }
+    ],
+    "summary": "The facts check out: 48 shows, 11 at the 9:30 Club, six Garbage shows, and the move for work. But the hook reuses his own memory almost verbatim. The caption never names the shows that start and end the run (The English Beat with Fishbone, Gary Numan), so it does not say what happened on its own. Rework the hook and name the bookend shows before posting."
+  },
+  "proof": null,
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 209,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 383,
+      "limit": 500
+    },
+    "x": {
+      "length": 217,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 372,
+      "limit": 2200
+    }
+  }
+}

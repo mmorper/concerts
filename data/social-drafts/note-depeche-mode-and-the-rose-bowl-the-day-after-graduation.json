@@ -1,0 +1,42 @@
+{
+  "id": "note-depeche-mode-and-the-rose-bowl-the-day-after-graduation",
+  "kind": "note",
+  "hook": "I saw Depeche Mode at the Rose Bowl the day after my high school graduation, the show recorded for the album 101.",
+  "caption": "I have seen Depeche Mode four times, starting at Irvine Meadows in 1985. The 1988 show had Thomas Dolby, Wire and OMD on the bill, and 100,000 people were there.",
+  "beats": [],
+  "shows": [
+    "1985-03-31",
+    "1988-06-18",
+    "2005-11-22",
+    "2023-03-28"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": null,
+  "proof": null,
+  "unresolved": [
+    "\"the Rose Bowl the day after my\": a venue is a building and does not act. Give the verb to a person."
+  ],
+  "lengths": {
+    "bluesky": {
+      "length": 177,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 351,
+      "limit": 500
+    },
+    "x": {
+      "length": 185,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 340,
+      "limit": 2200
+    }
+  }
+}

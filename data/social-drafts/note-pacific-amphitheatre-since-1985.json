@@ -1,0 +1,74 @@
+{
+  "id": "note-pacific-amphitheatre-since-1985",
+  "kind": "note",
+  "hook": "Between July 1985 and July 2026 I went to fifteen shows at Pacific Amphitheatre in Costa Mesa.",
+  "caption": "I saw Nile Rodgers at Pacific Amphitheatre on July 31, 2026. I found out afterwards that I had seen The Art of Noise there forty years earlier to the day.",
+  "beats": [
+    "At Pacific Amphitheatre in July 1985, Tears For Fears said they had never played a larger show.",
+    "My girlfriend, now my wife, and I had our first date seeing Sting with Squeeze at Pacific Amphitheatre in 1991.",
+    "Between October 1991 and July 2005, when my wife and I saw Garbage, I saw no shows at Pacific Amphitheatre.",
+    "My wife and I saw Stray Cats at Pacific Amphitheatre in July 2008 and again in August 2018."
+  ],
+  "shows": [
+    "1985-07-10",
+    "1986-07-16",
+    "1986-07-31",
+    "1987-06-20",
+    "1991-10-04",
+    "2005-07-27",
+    "2008-07-22",
+    "2008-07-24",
+    "2018-08-17",
+    "2021-08-14",
+    "2022-08-01",
+    "2022-08-18",
+    "2023-07-30",
+    "2024-07-26",
+    "2026-07-31"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 3,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [
+      {
+        "quote": "My girlfriend, now my wife, and I had our first date seeing Sting with Squeeze at Pacific Amphitheatre in 1991.",
+        "problem": "Nobody talks like this. The stacked subject and \"had our first date seeing\" read as an entry from his records. Something like \"Our first date was Sting with Squeeze there in 1991\" says the same thing plainly."
+      },
+      {
+        "quote": "Between October 1991 and July 2005, when my wife and I saw Garbage, I saw no shows at Pacific Amphitheatre.",
+        "problem": "This only reports a gap in the dates, like a database noting an absence. It also names the venue in full for the fourth line running, so the beats read like a list of records rather than something he is telling a friend."
+      }
+    ],
+    "summary": "Every fact checks out, including the forty-years-to-the-day link and the gap, and the caption is a good thing to tell someone. The hook is just a count, and the beats repeat \"at Pacific Amphitheatre\" so often that they read like data. Cut the gap beat, and use the Tears For Fears crew photo instead of only the crowd-size line."
+  },
+  "proof": null,
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 170,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 344,
+      "limit": 500
+    },
+    "x": {
+      "length": 178,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 333,
+      "limit": 2200
+    }
+  }
+}
