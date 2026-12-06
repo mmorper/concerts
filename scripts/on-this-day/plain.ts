@@ -46,10 +46,10 @@ const yearsAgo = (age: number) => (age === 1 ? "a year ago today" : `${inWords(a
 const TAKES_THE = new Set([
   "9-30-club", "arizona-veterans-memorial-coliseum", "bethesda-jazz-and-blues-club", "birchmere", "caliente-racetrack",
   "carpenter-performing-arts-center", "dolby-theatre", "greek-theatre", "hard-rock-cafe", "hollywood-bowl", "hollywood-palladium",
-  "howard-theater", "hyundai-pavilion", "kia-forum", "lincoln-theatre", "long-beach-arena", "los-angeles-memorial-coliseum",
+  "howard-theater", "kia-forum", "lincoln-theatre", "long-beach-arena", "los-angeles-memorial-coliseum",
   "mesa-amphitheatre", "mgm-music-hall-at-fenway", "national-museum-of-african-american-history-and-culture", "nokia-center",
-  "oc-fair-event-center", "olympic-velodrome", "orpheum-theatre", "pacific-amphitheatre", "paradise-rock-club", "pavilion-theatre",
-  "peacock-theater", "sixth-i-synagogue", "theatre-at-the-ace-hotel", "universal-amphitheater", "warner-theatre", "youtube-theatre",
+  "oc-fair-event-center", "olympic-velodrome", "orpheum-theatre", "paradise-rock-club", "pavilion-theatre",
+  "theatre-at-the-ace-hotel", "warner-theatre",
 ]);
 
 /** The venue as it is said mid-sentence: "the Hollywood Bowl", "The Coach House", "Irvine Meadows". */
