@@ -1360,12 +1360,18 @@ async function injectLinerNotesPostMeta(html, slug, origin, ctx) {
       return html;
     }
     const feedData = await feedResponse.json();
-    const post = feedData.posts && feedData.posts.find(p => p.slug === slug);
+    // A note that replaced an older one answers at the older address too, and
+    // the page it describes is the note's own: its address and its card.
+    const post = feedData.posts && (
+      feedData.posts.find(p => p.slug === slug) ||
+      feedData.posts.find(p => Array.isArray(p.formerSlugs) && p.formerSlugs.includes(slug))
+    );
 
     if (!post) {
       console.warn(`Liner note not found: ${slug}`);
       return html;
     }
+    slug = post.slug;
 
     const title = `${post.headline} | Liner Notes — Morperhaus`;
     // Truncate prose to ~160 chars for description

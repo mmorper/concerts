@@ -183,7 +183,7 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "Depeche Mode four times, and the Rose Bowl in 1988",
-      "prose": "I spent my first day out of high school at the Rose Bowl in a crowd of 100,000, watching Depeche Mode. That was June 1988, and the show was recorded for the live album *101*. Thomas Dolby, Wire and OMD played before them. Of the four times I have seen Depeche Mode, that is the one I single out.\n\nThe other three were Irvine Meadows in 1985, Staples Center in 2005 and the Kia Forum in 2023, which I went to with my wife. They played Just Can't Get Enough and Everything Counts all four nights.",
+      "prose": "I spent my first day out of high school at the Rose Bowl watching Depeche Mode, me and 100,000 friends. That was June 1988, and the show was recorded for the live album *101*. Thomas Dolby, Wire and OMD played before them. Of the four times I have seen Depeche Mode, that is the one I single out.\n\nThe other three were Irvine Meadows in 1985, Staples Center in 2005 and the Kia Forum in 2023, which I went to with my wife. They played Just Can't Get Enough and Everything Counts all four nights.",
       "image": {
         "url": "/images/shows/2023-03-28-depeche-mode-01.jpg",
         "alt": "Depeche Mode at Kia Forum",
@@ -288,7 +288,8 @@
       ],
       "score": 36.5,
       "detector": "story",
-      "publishedAt": "2026-11-23T12:00:00.000Z"
+      "publishedAt": "2026-11-23T12:00:00.000Z",
+      "factsAsOf": "2026-12-06T02:25:51.312Z"
     },
     {
       "id": "story-the-english-beat-on-ten-bills-half-of-them-under-someone-els",
