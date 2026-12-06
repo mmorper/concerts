@@ -1,0 +1,64 @@
+{
+  "id": "note-same-date-same-venue-years-apart",
+  "kind": "note",
+  "hook": "I found out after the show that I'd been at Pacific Amphitheatre on the same date in 1986, and I think that's great.",
+  "caption": "My wife and I saw Nile Rodgers at Pacific Amphitheatre on July 31, forty years to the day after I saw The Art of Noise there.",
+  "beats": [
+    "On December 21, 1991 my girlfriend, now my wife, and I saw Siouxsie and the Banshees at Universal Amphitheater.",
+    "Eleven years later, on December 21, 2002, my wife and I saw The Brian Setzer Orchestra at Universal Amphitheater.",
+    "I saw Joe Jackson on June 10 in 2017 and on June 10 in 2022, and he played Steppin' Out both times.",
+    "November 16 was Foals in 2022, Devo in 2023 and Cold War Kids in 2024, all with my wife, and none of it was planned."
+  ],
+  "shows": [
+    "1986-07-31",
+    "1991-12-21",
+    "2002-12-21",
+    "2017-06-10",
+    "2022-06-10",
+    "2022-11-16",
+    "2023-11-16",
+    "2024-11-16",
+    "2026-07-31"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 4,
+      "plain": 3,
+      "faithful": 4
+    },
+    "mustFix": [
+      {
+        "quote": "I found out after the show that I'd been at Pacific Amphitheatre on the same date in 1986, and I think that's great.",
+        "problem": "This lifts his memory almost word for word (\"I only found out afterwards, and I think it is great\"), and the note says the same thing (\"I only found out afterwards, and I think it's great\"). It is also a full sentence rather than a line of large type, and it repeats the caption's fact about the same venue and date. Write a short hook in fresh words that keeps the meaning."
+      }
+    ],
+    "summary": "The facts check out. It leaves out the note's unsupported Go-Go's line, and the arithmetic, setlist detail and who was there are all correct. The hook is a near-copy of his memory and overlaps the caption, and the beats read like a list of dates. They should be loosened so they sound like a person telling a friend."
+  },
+  "proof": null,
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 141,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 315,
+      "limit": 500
+    },
+    "x": {
+      "length": 149,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 304,
+      "limit": 2200
+    }
+  }
+}
