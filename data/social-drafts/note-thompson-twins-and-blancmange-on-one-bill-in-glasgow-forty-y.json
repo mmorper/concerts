@@ -1,0 +1,49 @@
+{
+  "id": "note-thompson-twins-and-blancmange-on-one-bill-in-glasgow-forty-y",
+  "kind": "note",
+  "hook": "I saw Thompson Twins in 1985 and Blancmange in 1986, on separate nights in Irvine, and forty years later on one bill.",
+  "caption": "My wife and I took a red-eye from D.C. to see Thompson Twins and Blancmange in Glasgow. The fire brigade was out front when we arrived, for what turned out to be theatrical smoke.",
+  "beats": [],
+  "shows": [
+    "1985-11-02",
+    "1986-02-15",
+    "2026-09-14",
+    "2026-09-16"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 0,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Accurate, first-person and plain. The hook gives the forty-year arc, and the caption gives the red-eye trip and the theatrical-smoke arrival, both from his own memories, with 'we' backed by the brief. It can go out as is, though the hook's last clause ('and forty years later on one bill') is a little clipped and would read more naturally with 'saw them' added."
+  },
+  "proof": [],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 195,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 369,
+      "limit": 500
+    },
+    "x": {
+      "length": 203,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 358,
+      "limit": 2200
+    }
+  }
+}

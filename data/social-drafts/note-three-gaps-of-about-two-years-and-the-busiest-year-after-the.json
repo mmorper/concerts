@@ -1,0 +1,51 @@
+{
+  "id": "note-three-gaps-of-about-two-years-and-the-busiest-year-after-the",
+  "kind": "note",
+  "hook": "Buying a house, a new baby and Covid each kept me away from shows for about two years.",
+  "caption": "Covid meant almost two years without a show, and I think that is why I went to 13 in 2022, the most of any year. Tears For Fears and New Order were two of them.",
+  "beats": [],
+  "shows": [
+    "1995-10-30",
+    "1997-10-25",
+    "2000-11-17",
+    "2002-12-21",
+    "2019-10-06",
+    "2021-08-14",
+    "2022-06-04",
+    "2022-06-10",
+    "2022-08-18",
+    "2022-09-25",
+    "2022-10-07",
+    "2022-10-28",
+    "2022-11-16"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": null,
+  "proof": null,
+  "unresolved": [
+    "caption: 10 words lifted from the note — \"and i think that is why i went to 13\". Authored, never derived."
+  ],
+  "lengths": {
+    "bluesky": {
+      "length": 176,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 350,
+      "limit": 500
+    },
+    "x": {
+      "length": 184,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 339,
+      "limit": 2200
+    }
+  }
+}
