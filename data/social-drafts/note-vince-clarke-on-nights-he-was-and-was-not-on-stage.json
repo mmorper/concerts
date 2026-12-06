@@ -8,7 +8,7 @@
     "I saw Vince Clarke with Erasure at Irvine Meadows in 1990, on a stage of big mushroom shapes like Alice in Wonderland.",
     "My wife and I watched a reel-to-reel turn alone on stage before Yaz in 2008, as if the intro came off its tape.",
     "My wife and I had seats against the stage at the Hollywood Bowl in 2026 when Alison Moyet sang Only You and Don't Go.",
-    "My wife and I flew to Scotland in 2026 to see Thompson Twins in Glasgow, and Blancmange covered Just Can't Get Enough."
+    "My wife and I flew to Glasgow in 2026 to see Thompson Twins, and Blancmange covered Just Can't Get Enough."
   ],
   "shows": [
     "1985-03-31",
@@ -29,9 +29,7 @@
   "revisions": 2,
   "judgement": null,
   "proof": null,
-  "unresolved": [
-    "\"Scotland\" is not a known act, venue, place or title — a person's name?"
-  ],
+  "unresolved": [],
   "lengths": {
     "bluesky": {
       "length": 180,
@@ -49,5 +47,6 @@
       "length": 343,
       "limit": 2200
     }
-  }
+  },
+  "ownerNote": "The writer's last beat named a country the gate did not recognise; that beat was reworded by hand to name the city. Hook and caption are the writer's. Not re-judged. Awaits the owner's read."
 }
