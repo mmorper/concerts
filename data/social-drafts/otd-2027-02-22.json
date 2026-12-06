@@ -1,0 +1,46 @@
+{
+  "id": "otd-2027-02-22",
+  "kind": "on-this-day",
+  "hook": "I saw The English Beat at 9:30 Club seventeen years ago today.",
+  "caption": "My wife and I were at 9:30 Club in Washington 17 years ago today for The English Beat. Fishbone opened and played Banned in D.C., a Bad Brains cover.",
+  "beats": [],
+  "shows": [
+    "2010-02-22"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2027-02-22",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 5,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Accurate and plain. The hook gives the anniversary, and the caption adds a real detail: Fishbone covering Banned in D.C. in D.C. It could go out as it stands. If you want to touch it, add that H.R. sang on the cover, which the brief gives and which is the most interesting fact here."
+  },
+  "proof": [],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 178,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 352,
+      "limit": 500
+    },
+    "x": {
+      "length": 173,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 341,
+      "limit": 2200
+    }
+  }
+}
