@@ -396,37 +396,31 @@
       }
     },
     {
-      "id": "opener-to-headliner-crowded-house",
-      "slug": "crowded-house-from-opener-to-headliner",
-      "category": "cultural",
+      "id": "story-crowded-house-opening-for-peter-gabriel-then-headlining",
+      "slug": "crowded-house-in-carson-in-1993-and-at-the-wiltern-in-2023",
+      "category": "personal",
       "temporality": "evergreen",
-      "headline": "Crowded House: From Opener to Headliner",
-      "prose": "I caught Crowded House on September 18, 1993 at the Olympic Velodrome in Carson, opening for Peter Gabriel. Almost 29 years and 8 months later, I watched them headline The Wiltern in Los Angeles. Five songs were in both sets: \"When You Come,\" \"Fall at Your Feet,\" \"Private Universe,\" \"Don't Dream It's Over,\" and \"Weather With You.\"",
+      "headline": "Crowded House in Carson in 1993 and at The Wiltern in 2023",
+      "prose": "I first saw Crowded House in September 1993, when they were one of a dozen acts on an all-day outdoor bill at the Olympic Velodrome in Carson. I was there the whole day. Peter Gabriel was the headliner and the one I had come for, but Crowded House were a band I liked a lot back then, and I'm glad I saw them. They played nine songs.\n\nAlmost thirty years later, in May 2023, my wife and I saw them headline The Wiltern, with Liam Finn also on the bill. They played twenty-six songs, and five of the nine I had heard in Carson were among them: Fall at Your Feet, Private Universe, Weather With You, Don't Dream It's Over and When You Come. When You Come was the song they finished with in Carson, and it was the one they opened with at The Wiltern.",
       "image": {
-        "url": "/images/shows/2023-05-09-crowded-house-02.jpg",
-        "alt": "Crowded House",
+        "url": "/images/shows/2023-05-09-crowded-house-01.jpg",
+        "alt": "Crowded House at The Wiltern",
         "source": "show",
         "ref": "crowded-house",
         "credit": "Mike Morper · 9 May 2023",
         "shotOn": "2023-05-09",
         "crop": {
-          "h": 0.8435,
-          "w": 0.9,
-          "x": 0.1,
-          "y": 0.1252
+          "h": 0.9345,
+          "w": 0.713,
+          "x": 0.1355,
+          "y": 0
         }
       },
-      "audio": {
-        "trackName": "Don't Dream It's Over",
-        "artistName": "Crowded House",
-        "albumName": "Crowded House",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6d/07/2b/6d072b60-4bec-c854-5267-575e2ccc1a91/mzaf_4354817901169615291.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/91/42/09/91420918-380f-c05a-3225-78b27c792774/13UAEIM58114.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/dont-dream-its-over/1440822690?i=1440823110&uo=4",
-        "source": "itunes"
-      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
-        "crowded-house"
+        "crowded-house",
+        "peter-gabriel",
+        "liam-finn"
       ],
       "venues": [
         "olympic-velodrome",
@@ -437,9 +431,7 @@
         2023
       ],
       "tags": [
-        "#opener-to-headliner",
-        "#career-arc",
-        "#same-song"
+        "#story"
       ],
       "deepLinks": [
         {
@@ -448,44 +440,68 @@
           "type": "artist"
         },
         {
-          "label": "Olympic Velodrome",
-          "url": "/?scene=venues&venue=olympic-velodrome",
-          "type": "venue"
-        },
-        {
           "label": "The Wiltern",
           "url": "/?scene=venues&venue=the-wiltern",
           "type": "venue"
         },
         {
-          "label": "May 9, 2023",
+          "label": "Olympic Velodrome",
+          "url": "/?scene=venues&venue=olympic-velodrome",
+          "type": "venue"
+        },
+        {
+          "label": "Peter Gabriel",
+          "url": "/?scene=artists&artist=peter-gabriel",
+          "type": "artist"
+        },
+        {
+          "label": "Liam Finn",
+          "url": "/?scene=artists&artist=liam-finn",
+          "type": "artist"
+        },
+        {
+          "label": "Fall at Your Feet",
           "url": "/?scene=artists&artist=crowded-house&show=2023-05-09",
           "type": "setlist"
         },
         {
-          "label": "1993",
-          "url": "/?scene=timeline&year=1993",
-          "type": "timeline"
+          "label": "Private Universe",
+          "url": "/?scene=artists&artist=crowded-house&show=2023-05-09",
+          "type": "setlist"
+        },
+        {
+          "label": "Weather With You",
+          "url": "/?scene=artists&artist=crowded-house&show=2023-05-09",
+          "type": "setlist"
+        },
+        {
+          "label": "Don't Dream It's Over",
+          "url": "/?scene=artists&artist=crowded-house&show=2023-05-09",
+          "type": "setlist"
+        },
+        {
+          "label": "When You Come",
+          "url": "/?scene=artists&artist=crowded-house&show=2023-05-09",
+          "type": "setlist"
+        },
+        {
+          "label": "Crowded House setlist, May 2023",
+          "url": "/?scene=artists&artist=crowded-house&show=2023-05-09",
+          "type": "setlist"
+        },
+        {
+          "label": "Crowded House setlist, September 1993",
+          "url": "/?scene=artists&artist=crowded-house&show=1993-09-18",
+          "type": "setlist"
         }
       ],
       "relatedSlugs": [],
-      "score": 30,
-      "detector": "opener-to-headliner",
-      "publishedAt": "2026-11-09T22:44:52.542Z",
-      "factsAsOf": "2026-11-09T22:44:52.543Z",
-      "social": {
-        "hook": "I once watched Crowded House open for Peter Gabriel. They had no idea what was coming.",
-        "caption": "That was 1993, one set, nothing to suggest a headline slot. Almost 30 years later, five of the same songs turned up in their own show at The Wiltern.",
-        "beats": [
-          "September 18, 1993: Crowded House opens for Peter Gabriel at the Olympic Velodrome in Carson.",
-          "One setlist, one night, no sign of what it would become.",
-          "Almost 30 years later, they headline The Wiltern in Los Angeles.",
-          "Five songs crossed the gap, among them 'Don't Dream It's Over' and 'Weather With You'.",
-          "Same songs, a room that existed just for them this time."
-        ],
-        "authoredAt": "2026-11-09T22:44:52.546Z"
-      },
-      "doNotSyndicate": "Social copy is in the old voice (written before the 2026-12 rework). Held until the hook, caption and beats are rewritten."
+      "formerSlugs": [
+        "crowded-house-from-opener-to-headliner"
+      ],
+      "score": 36.6,
+      "detector": "story",
+      "publishedAt": "2026-11-09T12:00:00.000Z"
     },
     {
       "id": "story-eight-acts-from-one-2003-bill-that-turn-up-on-other-nights",
@@ -794,15 +810,143 @@
       }
     },
     {
-      "id": "most-witnessed-album-garbage-garbage",
-      "slug": "garbage-17-songs-from-the-album-that-shares-their-name-live",
+      "id": "story-pacific-amphitheatre-since-1985",
+      "slug": "forty-one-years-at-pacific-amphitheatre",
       "category": "personal",
       "temporality": "evergreen",
-      "headline": "Garbage — 17 Songs From The Album That Shares Their Name, Live",
-      "prose": "I have seen Garbage perform 17 different songs tied to their debut album across 6 shows, from 2005 to 2022. \"Only Happy When It Rains\" and \"Stupid Girl\" turned up at all six shows and \"Vow\" at five. The 9:30 Club show in October 2015 came right around the album's 20th anniversary remaster.",
+      "headline": "Forty-one years at Pacific Amphitheatre",
+      "prose": "I first went to Pacific Amphitheatre in Costa Mesa in July 1985, to see Tears For Fears, and I was there in July 2026 for Nile Rodgers. That makes fifteen shows over forty-one years. It has been a constant for me, and if anything about it is different, all I can come up with is the goats on the hillside where the lawn seats were.\n\nPartway through that first show, Tears For Fears stopped to tell us it was the biggest crowd they had ever played for. Then they brought their whole crew out on stage for a photo with all of us in the background. That same week their album *Songs from the Big Chair* went to number one on the Billboard chart.\n\nI went four times between 1985 and 1987. In October 1991 I saw Sting with Squeeze with the woman who is now my wife. It was our first date. After that I did not go back for almost fourteen years. My wife and I returned in July 2005 for Garbage. She has been with me for nine of the fifteen and has been to two more there without me.\n\nIn July 2008 we saw Stray Cats and then Yaz two nights later, and we did not go again until we saw Stray Cats ten years after that. Three more years passed before The Aquabats! in August 2021. From 2021 through 2026 I was at Pacific Amphitheatre six times.\n\nThe sixth was Nile Rodgers, on the night that turned out to be forty years to the day after The Art of Noise.",
+      "image": {
+        "url": "/images/shows/2026-07-31-nile-rodgers-06.jpg",
+        "alt": "Nile Rodgers at Pacific Amphitheatre",
+        "source": "show",
+        "ref": "nile-rodgers",
+        "credit": "Mike Morper · 31 July 2026",
+        "shotOn": "2026-07-31",
+        "crop": {
+          "x": 0.2397,
+          "y": 0,
+          "w": 0.4996,
+          "h": 0.832
+        }
+      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
+      "artists": [
+        "tears-for-fears",
+        "nile-rodgers",
+        "sting",
+        "squeeze",
+        "garbage",
+        "stray-cats",
+        "yaz",
+        "the-aquabats",
+        "the-art-of-noise"
+      ],
+      "venues": [
+        "pacific-amphitheatre"
+      ],
+      "years": [
+        1985,
+        1986,
+        1987,
+        1991,
+        2005,
+        2008,
+        2018,
+        2021,
+        2022,
+        2023,
+        2024,
+        2026
+      ],
+      "tags": [
+        "#story"
+      ],
+      "deepLinks": [
+        {
+          "label": "Pacific Amphitheatre",
+          "url": "/?scene=venues&venue=pacific-amphitheatre",
+          "type": "venue"
+        },
+        {
+          "label": "Tears For Fears",
+          "url": "/?scene=artists&artist=tears-for-fears",
+          "type": "artist"
+        },
+        {
+          "label": "Nile Rodgers",
+          "url": "/?scene=artists&artist=nile-rodgers",
+          "type": "artist"
+        },
+        {
+          "label": "Sting",
+          "url": "/?scene=artists&artist=sting",
+          "type": "artist"
+        },
+        {
+          "label": "Squeeze",
+          "url": "/?scene=artists&artist=squeeze",
+          "type": "artist"
+        },
+        {
+          "label": "Garbage",
+          "url": "/?scene=artists&artist=garbage",
+          "type": "artist"
+        },
+        {
+          "label": "Stray Cats",
+          "url": "/?scene=artists&artist=stray-cats",
+          "type": "artist"
+        },
+        {
+          "label": "Yaz",
+          "url": "/?scene=artists&artist=yaz",
+          "type": "artist"
+        },
+        {
+          "label": "The Aquabats!",
+          "url": "/?scene=artists&artist=the-aquabats",
+          "type": "artist"
+        },
+        {
+          "label": "The Art of Noise",
+          "url": "/?scene=artists&artist=the-art-of-noise",
+          "type": "artist"
+        },
+        {
+          "label": "Nile Rodgers setlist, July 2026",
+          "url": "/?scene=artists&artist=nile-rodgers&show=2026-07-31",
+          "type": "setlist"
+        },
+        {
+          "label": "The Aquabats! setlist, August 2021",
+          "url": "/?scene=artists&artist=the-aquabats&show=2021-08-14",
+          "type": "setlist"
+        },
+        {
+          "label": "Stray Cats setlist, August 2018",
+          "url": "/?scene=artists&artist=stray-cats&show=2018-08-17",
+          "type": "setlist"
+        }
+      ],
+      "relatedSlugs": [],
+      "formerSlugs": [
+        "pacific-amphitheatre-16-shows-over-5-decades-2"
+      ],
+      "score": 36.7,
+      "detector": "story",
+      "publishedAt": "2026-09-08T12:00:00.000Z"
+    },
+    {
+      "id": "story-garbage-six-times-and-the-9-30-club",
+      "slug": "garbage-six-times-and-the-night-at-the-9-30-club",
+      "category": "personal",
+      "temporality": "evergreen",
+      "headline": "Garbage six times, and the night at the 9:30 Club",
+      "prose": "I have seen Garbage six times, and at every one of them they played Stupid Girl, Only Happy When It Rains, Cherry Lips (Go Baby Go!) and Push It. They played Vow at the first five too, but not at the Kia Forum in 2022, where their set was twelve songs.\n\nMy wife and I first saw them at Pacific Amphitheatre in July 2005, and the Forum was almost seventeen years later. She was with me every time except the Shrine Auditorium in 2019. Four of the six were Garbage's own shows. At Wolftrap in 2017 they played with Blondie, and at the Forum they were on with Tears For Fears.\n\nIf I had to pick one, it would be the 9:30 Club in 2015. It's a small club that sounds great, and that night was awesome. They played twenty-two songs, and fourteen of them I did not hear at any of the other five shows, including covers of The Jam's The Butterfly Collector and Vic Chesnutt's Kick My Ass.",
       "image": {
         "url": "/images/shows/2019-05-16-garbage-02.jpg",
-        "alt": "Garbage",
+        "alt": "Garbage at The Shrine Auditorium",
         "source": "show",
         "ref": "garbage",
         "credit": "Mike Morper · 16 May 2019",
@@ -814,33 +958,30 @@
           "h": 0.8997
         }
       },
-      "audio": {
-        "trackName": "Only Happy When It Rains",
-        "artistName": "Garbage",
-        "albumName": "Garbage (20th Anniversary Edition) [2015 Remaster]",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/75/ad/d5/75add5f0-b359-6686-0a28-19da67e689b3/mzaf_9626845392030467520.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/81/8e/64/818e6487-df77-bb60-7245-7f87c40d6f2d/00602547364890.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/only-happy-when-it-rains/1440827138?i=1440827326&uo=4",
-        "source": "itunes"
-      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
-        "garbage"
+        "garbage",
+        "blondie",
+        "tears-for-fears"
       ],
       "venues": [
         "pacific-amphitheatre",
         "the-fillmore-silver-spring",
         "9-30-club",
-        "the-shrine-auditorium"
+        "wolftrap",
+        "the-shrine-auditorium",
+        "kia-forum"
       ],
       "years": [
         2005,
         2013,
         2015,
-        2019
+        2017,
+        2019,
+        2022
       ],
       "tags": [
-        "#most-witnessed",
-        "#album-eras"
+        "#story"
       ],
       "deepLinks": [
         {
@@ -849,44 +990,88 @@
           "type": "artist"
         },
         {
+          "label": "9:30 Club",
+          "url": "/?scene=venues&venue=9-30-club",
+          "type": "venue"
+        },
+        {
+          "label": "Stupid Girl",
+          "url": "/?scene=artists&artist=garbage&show=2022-06-04",
+          "type": "setlist"
+        },
+        {
+          "label": "Only Happy When It Rains",
+          "url": "/?scene=artists&artist=garbage&show=2022-06-04",
+          "type": "setlist"
+        },
+        {
+          "label": "Cherry Lips (Go Baby Go!)",
+          "url": "/?scene=artists&artist=garbage&show=2022-06-04",
+          "type": "setlist"
+        },
+        {
+          "label": "Push It",
+          "url": "/?scene=artists&artist=garbage&show=2022-06-04",
+          "type": "setlist"
+        },
+        {
+          "label": "Kia Forum",
+          "url": "/?scene=venues&venue=kia-forum",
+          "type": "venue"
+        },
+        {
           "label": "Pacific Amphitheatre",
           "url": "/?scene=venues&venue=pacific-amphitheatre",
           "type": "venue"
         },
         {
-          "label": "The Fillmore Silver Spring",
-          "url": "/?scene=venues&venue=the-fillmore-silver-spring",
+          "label": "Wolftrap",
+          "url": "/?scene=venues&venue=wolftrap",
           "type": "venue"
         },
         {
-          "label": "October 28, 2015",
+          "label": "Blondie",
+          "url": "/?scene=artists&artist=blondie",
+          "type": "artist"
+        },
+        {
+          "label": "Tears For Fears",
+          "url": "/?scene=artists&artist=tears-for-fears",
+          "type": "artist"
+        },
+        {
+          "label": "The Butterfly Collector",
           "url": "/?scene=artists&artist=garbage&show=2015-10-28",
           "type": "setlist"
         },
         {
-          "label": "2005",
-          "url": "/?scene=timeline&year=2005",
-          "type": "timeline"
+          "label": "Kick My Ass",
+          "url": "/?scene=artists&artist=garbage&show=2015-10-28",
+          "type": "setlist"
+        },
+        {
+          "label": "Garbage setlist, October 2015",
+          "url": "/?scene=artists&artist=garbage&show=2015-10-28",
+          "type": "setlist"
+        },
+        {
+          "label": "Garbage setlist, June 2022",
+          "url": "/?scene=artists&artist=garbage&show=2022-06-04",
+          "type": "setlist"
+        },
+        {
+          "label": "Garbage setlist, May 2019",
+          "url": "/?scene=artists&artist=garbage&show=2019-05-16",
+          "type": "setlist"
         }
       ],
-      "relatedSlugs": [
-        "pacific-amphitheatre-16-shows-over-5-decades-2"
+      "relatedSlugs": [],
+      "formerSlugs": [
+        "garbage-17-songs-from-the-album-that-shares-their-name-live"
       ],
-      "score": 42,
-      "detector": "most-witnessed-album",
-      "publishedAt": "2026-08-31T15:58:11.645Z",
-      "social": {
-        "hook": "Six shows, 17 debut songs — and they play every one like it's still an argument.",
-        "caption": "Garbage have played 17 different songs from their debut across the six shows I've seen, 2005 to 2022. The 9:30 Club night landed right at the album's 20th anniversary remaster.",
-        "beats": [
-          "17 songs from one debut album, across six shows, 2005 to 2022.",
-          "Most bands retire the deep cuts. Garbage still played 'Supervixen' in 2013 and 2015.",
-          "The 9:30 Club show hit right at the debut's 20th anniversary remaster.",
-          "Some bands make peace with their catalog. Garbage performs it like a defense."
-        ],
-        "authoredAt": "2026-09-01T00:32:31.413Z"
-      },
-      "doNotSyndicate": "Social copy is in the old voice (written before the 2026-12 rework). Held until the hook, caption and beats are rewritten."
+      "score": 36.9,
+      "detector": "story",
+      "publishedAt": "2026-08-31T12:00:00.000Z"
     },
     {
       "id": "streak-2023-07-18-3shows",
@@ -967,7 +1152,7 @@
         }
       ],
       "relatedSlugs": [
-        "pacific-amphitheatre-16-shows-over-5-decades-2"
+        "forty-one-years-at-pacific-amphitheatre"
       ],
       "score": 30,
       "detector": "concert-streak",
@@ -1284,104 +1469,6 @@
         "caption": "I had seen Berlin five times before Terri Nunn sang with Devo in 2023. At The Coach House in 2008, where nobody was allowed to stand or dance, she walked out on the tables.",
         "authoredAt": "2026-12-06T00:55:45.469Z"
       }
-    },
-    {
-      "id": "venue-loyalty-pacific-amphitheatre",
-      "slug": "pacific-amphitheatre-16-shows-over-5-decades-2",
-      "category": "personal",
-      "temporality": "evergreen",
-      "headline": "Pacific Amphitheatre: 15 Shows Over 5 Decades",
-      "prose": "I've been to Pacific Amphitheatre fifteen times: the first was Tears For Fears on July 10, 1985, and the fifteenth was Nile Rodgers on July 31, 2026. In between came Run-DMC, Sting, the Art of Noise and the Beach Boys, thirteen artists in all.",
-      "image": {
-        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLc5VrrwsIPzvYcHN6RrJpAv-OarPG5rDDODEwx30ArYqLdm2f7Gl6s_N9j1-hcLYNHZicMLkFu61n_WUf77Dz-ndOcKJOYt4cD4bkevtb01LI1LAXi3LHf2pqxHlu-fFSUNvEd7hg=s4800-h1200",
-        "alt": "Pacific Amphitheatre",
-        "source": "venue",
-        "ref": "pacific-amphitheatre"
-      },
-      "audio": {
-        "trackName": "Everybody Wants to Rule the World",
-        "artistName": "Tears For Fears",
-        "albumName": "Songs from the Big Chair",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ed/23/1f/ed231f7c-78cb-3b4d-f312-fc6b7ec09063/mzaf_14579022326895349191.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/74/41/43/744143ae-afad-8380-106e-1c1bc48922e4/14UMGIM34762.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/everybody-wants-to-rule-the-world/1440813508?i=1440813515&uo=4",
-        "source": "itunes"
-      },
-      "artists": [
-        "tears-for-fears",
-        "beach-boys",
-        "the-art-of-noise",
-        "run-dmc",
-        "sting",
-        "garbage",
-        "stray-cats",
-        "yaz",
-        "the-aquabats",
-        "x",
-        "culture-club",
-        "the-english-beat",
-        "nile-rodgers"
-      ],
-      "venues": [
-        "pacific-amphitheatre"
-      ],
-      "years": [
-        1985,
-        1986,
-        1986,
-        1987,
-        1991,
-        2005,
-        2008,
-        2008,
-        2018,
-        2021,
-        2022,
-        2022,
-        2023,
-        2024,
-        2026
-      ],
-      "tags": [
-        "#venue-loyalty",
-        "#home-venue"
-      ],
-      "deepLinks": [
-        {
-          "label": "Tears for Fears",
-          "url": "/?scene=artists&artist=tears-for-fears",
-          "type": "artist"
-        },
-        {
-          "label": "The Beach Boys",
-          "url": "/?scene=artists&artist=beach-boys",
-          "type": "artist"
-        },
-        {
-          "label": "Art of Noise",
-          "url": "/?scene=artists&artist=the-art-of-noise",
-          "type": "artist"
-        },
-        {
-          "label": "Pacific Amphitheatre",
-          "url": "/?scene=venues&venue=pacific-amphitheatre",
-          "type": "venue"
-        },
-        {
-          "label": "1985",
-          "url": "/?scene=timeline&year=1985",
-          "type": "timeline"
-        }
-      ],
-      "relatedSlugs": [
-        "garbage-17-songs-from-the-album-that-shares-their-name-live",
-        "3-concerts-in-12-days"
-      ],
-      "score": 39,
-      "detector": "venue-loyalty",
-      "publishedAt": "2026-07-20T10:55:39.484Z",
-      "factsAsOf": "2026-09-07T02:16:36.400Z",
-      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "story-soft-cell-and-the-human-league-on-one-bill-and-their-songs-f",

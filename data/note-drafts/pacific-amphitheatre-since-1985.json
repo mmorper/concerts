@@ -19,7 +19,7 @@
     "2024-07-26",
     "2026-07-31"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": false,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -45,5 +45,6 @@
   "ownerNote": "Edited by hand after the last revision, on the editor's points and the owner's own corrections of 2026-12-06.",
   "replaces": [
     "pacific-amphitheatre-16-shows-over-5-decades-2"
-  ]
+  ],
+  "approvedOn": "2026-12-06"
 }

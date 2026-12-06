@@ -3281,7 +3281,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://concerts.morperhaus.org/liner-notes/crowded-house-from-opener-to-headliner</loc>
+    <loc>https://concerts.morperhaus.org/liner-notes/crowded-house-in-carson-in-1993-and-at-the-wiltern-in-2023</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -3305,7 +3305,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://concerts.morperhaus.org/liner-notes/garbage-17-songs-from-the-album-that-shares-their-name-live</loc>
+    <loc>https://concerts.morperhaus.org/liner-notes/forty-one-years-at-pacific-amphitheatre</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://concerts.morperhaus.org/liner-notes/garbage-six-times-and-the-night-at-the-9-30-club</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -3330,12 +3336,6 @@
   </url>
   <url>
     <loc>https://concerts.morperhaus.org/liner-notes/terri-nunn-coming-out-with-devo</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://concerts.morperhaus.org/liner-notes/pacific-amphitheatre-16-shows-over-5-decades-2</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

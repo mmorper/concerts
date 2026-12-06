@@ -6,7 +6,7 @@
     "1993-09-18",
     "2023-05-09"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": true,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -27,5 +27,6 @@
   "ownerNote": "Edited by hand after the last revision, on the editor's points and the owner's own corrections of 2026-12-06.",
   "replaces": [
     "crowded-house-from-opener-to-headliner"
-  ]
+  ],
+  "approvedOn": "2026-12-06"
 }
