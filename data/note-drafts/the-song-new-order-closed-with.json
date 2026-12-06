@@ -1,0 +1,26 @@
+{
+  "id": "the-song-new-order-closed-with",
+  "headline": "New Order closed with Love Will Tear Us Apart at Irvine Meadows",
+  "body": "I saw New Order at Irvine Meadows in August 1985, and the last song they played was Love Will Tear Us Apart. That one goes back to when they were Joy Division, before their singer Ian Curtis died in 1980 and the other three carried on as New Order. They had a new album, *Low-Life*, out since May, and half the set that night came from it.\n\nWhat I heard back then, if I have it right, was that they had never played the song as New Order until that night. That was wrong. They had closed with it in Melbourne that May, three months before I saw them, and they had played it in 1983 as well.",
+  "shows": [
+    "1985-08-23"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact checks against the brief: 7 of 14 songs from Low-Life, Melbourne on 17 May three months earlier, and the 1983 performance. The note tells the story of a rumour heard at the time and later found wrong in plain words, without enlarging the memory, and can go up as it stands."
+  },
+  "proof": [],
+  "unresolved": []
+}
