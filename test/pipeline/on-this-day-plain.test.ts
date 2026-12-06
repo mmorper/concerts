@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { inWords, plainSocial } from '../../scripts/on-this-day/plain'
+import { inWords, plainSocial, venueName } from '../../scripts/on-this-day/plain'
 import { autoPost, type ApprovedSocialDraft } from '../../scripts/on-this-day/publish'
 import { attendedShows } from '../../scripts/on-this-day/brief'
 import { buildPost, type BuildSources, type BuiltPost } from '../../scripts/on-this-day/build'
@@ -69,8 +69,32 @@ describe('the plain On This Day post', () => {
     const at = (age: number) => plainSocial(built({ age, showDate: `${2027 - age}-02-10` }), concerts, NOW).caption
     expect(at(20)).toMatch(/^Twenty years ago today I saw The Band/)
     expect(at(21)).toMatch(/^On this day in 2006 I saw The Band/)
-    expect(at(22)).toMatch(/^I saw The Band for the first of three times twenty-two years ago today, at/)
+    expect(at(22)).toBe('Twenty-two years ago today I saw The Band at The Venue in Costa Mesa, the first of three times.')
     expect(at(20)).toBe(at(20))
+  })
+
+  it('turns the sentence round for a single sighting in the third shape, and drops the count past the tenth time', () => {
+    const once = plainSocial(built({ age: 22, showDate: '2005-02-10' }), [show('2005-02-10', 'The Band')], NOW)
+    expect(once.caption).toBe('I have seen The Band once, at The Venue in Costa Mesa, twenty-two years ago today.')
+    const many = Array.from({ length: 12 }, (_, i) => show(`${1990 + i}-02-10`, 'The Band'))
+    const eleventh = plainSocial(built({ age: 27, showDate: '2000-02-10' }), many, NOW)
+    expect(eleventh.caption).toBe('On this day in 2000 I saw The Band at The Venue in Costa Mesa.')
+  })
+
+  it('says "the" before a venue that is spoken with it, in the caption, the hook and a list', () => {
+    const bowl = { venue: 'Hollywood Bowl', venueNormalized: 'hollywood-bowl', city: 'Los Angeles' }
+    const post = plainSocial(built(bowl), [show('2007-02-10', 'The Band')], NOW)
+    expect(post.hook).toBe('The Band at the Hollywood Bowl, twenty years ago today.')
+    expect(post.caption).toBe('Twenty years ago today I saw The Band for the only time, at the Hollywood Bowl in Los Angeles.')
+    expect(venueName('9:30 Club')).toBe('the 9:30 Club')
+    expect(venueName('The Coach House')).toBe('The Coach House')
+    expect(venueName('Dodger Stadium')).toBe('Dodger Stadium')
+    const listed = plainSocial(
+      built({ also: [{ showDate: '1986-02-10', age: 41, artist: 'An Older Act', artistNormalized: 'an-older-act', venue: '9:30 Club', city: 'Washington' }] }),
+      [show('2007-02-10', 'The Band')],
+      NOW,
+    )
+    expect(listed.caption).toContain('An Older Act at the 9:30 Club in 1986')
   })
 
   it('names up to three openers and counts a longer bill', () => {
@@ -91,7 +115,7 @@ describe('the plain On This Day post', () => {
       [show('2007-02-10', 'The Band'), show('1986-02-10', 'An Older Act')],
       NOW,
     )
-    expect(post.hook).toBe('Two shows on this day, 1986 to 2007.')
+    expect(post.hook).toBe('On this day: two shows, 1986 to 2007.')
     expect(post.caption).toBe('On this day I saw An Older Act at The Hall in 1986 and The Band at The Venue in 2007.')
   })
 
@@ -169,8 +193,22 @@ describe('the plain post across the real archive', () => {
       }
     }
     expect(captions.length).toBeGreaterThan(50)
-    // No opening shape carries more than half the year.
-    const shapes = [/^On this day in \d{4} I saw/, /^I saw/, /years? ago today I saw/].map(re => captions.filter(c => re.test(c)).length)
-    for (const n of shapes) expect(n).toBeLessThan(captions.length / 2)
+    // No one sentence shape carries the year: each of the three is used, and none by more than half.
+    const single = captions.filter(c => !c.startsWith('On this day I saw'))
+    const shapes = [
+      single.filter(c => /^On this day in \d{4} I saw/.test(c)).length,
+      single.filter(c => /ago today I saw .+ for the /.test(c)).length,
+      single.filter(c => /^I have seen .+ once,|, the [a-z]+ (of [a-z-]+ times|and most recent time)\./.test(c)).length,
+    ]
+    for (const n of shapes) {
+      expect(n).toBeGreaterThan(5)
+      expect(n).toBeLessThan(single.length / 2)
+    }
+    // Every venue the list says takes "the" is a real venue, so a renamed one cannot go stale unnoticed.
+    const venues = Object.keys(read<Record<string, unknown>>('venues-metadata.json'))
+    const plainSource = readFileSync(join(__dirname, '../../scripts/on-this-day/plain.ts'), 'utf8')
+    const listed = plainSource.slice(plainSource.indexOf('TAKES_THE = new Set(['), plainSource.indexOf(']);')).match(/"[a-z0-9-]+"/g) ?? []
+    expect(listed.length).toBeGreaterThan(20)
+    for (const slug of listed) expect(venues, slug).toContain(slug.replace(/"/g, ''))
   })
 })

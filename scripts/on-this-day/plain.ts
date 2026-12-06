@@ -17,7 +17,7 @@
  */
 import { CAPTION_MAX, HOOK_MAX } from "../syndication/budgets.ts";
 import { graphemeLength } from "../syndication/text.ts";
-import { normalizeArtistName } from "../../src/utils/normalize.ts";
+import { normalizeArtistName, normalizeVenueName } from "../../src/utils/normalize.ts";
 import type { PostSocial } from "../../src/types/liner-notes.ts";
 import type { Concert } from "../../src/types/concert.ts";
 import type { BuiltPost } from "./build.ts";
@@ -37,9 +37,30 @@ const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : xs.length === 2 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 const yearsAgo = (age: number) => (age === 1 ? "a year ago today" : `${inWords(age)} years ago today`);
 
+/**
+ * Venues that are spoken with "the": "at the 9:30 Club", "at the Hollywood Bowl". Nobody says "I
+ * saw them at 9:30 Club". It is a list, not a rule on the last word, because the same word goes
+ * both ways: the Greek Theatre, but Dodger Stadium and Crawford Hall. A venue not listed is named
+ * as it is filed; a name that already starts with "The" needs nothing.
+ */
+const TAKES_THE = new Set([
+  "9-30-club", "arizona-veterans-memorial-coliseum", "bethesda-jazz-and-blues-club", "birchmere", "caliente-racetrack",
+  "carpenter-performing-arts-center", "dolby-theatre", "greek-theatre", "hard-rock-cafe", "hollywood-bowl", "hollywood-palladium",
+  "howard-theater", "hyundai-pavilion", "kia-forum", "lincoln-theatre", "long-beach-arena", "los-angeles-memorial-coliseum",
+  "mesa-amphitheatre", "mgm-music-hall-at-fenway", "national-museum-of-african-american-history-and-culture", "nokia-center",
+  "oc-fair-event-center", "olympic-velodrome", "orpheum-theatre", "pacific-amphitheatre", "paradise-rock-club", "pavilion-theatre",
+  "peacock-theater", "sixth-i-synagogue", "theatre-at-the-ace-hotel", "universal-amphitheater", "warner-theatre", "youtube-theatre",
+]);
+
+/** The venue as it is said mid-sentence: "the Hollywood Bowl", "The Coach House", "Irvine Meadows". */
+export function venueName(venue: string): string {
+  return TAKES_THE.has(normalizeVenueName(venue)) ? `the ${venue}` : venue;
+}
+
 /** "Irvine Meadows" needs no "in Irvine" after it. */
 function place(venue: string, city: string): string {
-  return !city || venue.toLowerCase().includes(city.toLowerCase()) ? venue : `${venue} in ${city}`;
+  const named = venueName(venue);
+  return !city || venue.toLowerCase().includes(city.toLowerCase()) ? named : `${named} in ${city}`;
 }
 
 /** Every night the owner saw this act, as headliner or on the bill, oldest first. */
@@ -49,20 +70,17 @@ function nightsSeen(slug: string, concerts: Concert[]): Concert[] {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
-/**
- * Where this night sits among the times the owner has seen the act: "for the only time",
- * "for the first of four times", "for the third and most recent time". Never a judgement, only a
- * count, and nothing at all when the count cannot be put in words.
- */
-function countPhrase(post: BuiltPost["post"], concerts: Concert[]): string {
+/** Where this night sits among the times the owner has seen the act. Never a judgement, only a count. */
+function standing(post: BuiltPost["post"], concerts: Concert[]): { only: boolean; phrase: string } | undefined {
   const nights = nightsSeen(post.artistNormalized, concerts);
   const index = nights.findIndex((c) => c.date === post.showDate);
   const n = nights.length;
   const nth = ORDINALS[index + 1];
-  if (index === -1 || !nth) return "";
-  if (n === 1) return " for the only time";
-  if (index === n - 1) return ` for the ${nth} and most recent time`;
-  return ` for the ${nth} of ${inWords(n)} times`;
+  // Past the tenth time the count is left out: the sentence then says only what happened that night.
+  if (index === -1 || !nth) return undefined;
+  if (n === 1) return { only: true, phrase: "the only time" };
+  if (index === n - 1) return { only: false, phrase: `the ${nth} and most recent time` };
+  return { only: false, phrase: `the ${nth} of ${inWords(n)} times` };
 }
 
 function openerLine(openers: string[]): string | undefined {
@@ -74,14 +92,16 @@ function openerLine(openers: string[]): string | undefined {
 function opening(post: BuiltPost["post"], concerts: Concert[]): string {
   const where = place(post.venue, post.city);
   const year = post.showDate.slice(0, 4);
-  const seen = `I saw ${post.artist}${countPhrase(post, concerts)}`;
-  // With a count the place is set off by a comma; without one it follows the name directly.
-  const at = seen.endsWith(post.artist) ? ` at ${where}` : `, at ${where}`;
+  const ago = yearsAgo(post.age);
+  const count = standing(post, concerts);
   // The shape turns on the date, so neighbouring posts differ and a day never changes its words.
   const shape = (post.age + Number(post.day.slice(3))) % 3;
-  if (shape === 0) return `${capital(yearsAgo(post.age))} ${seen}${at}.`;
-  if (shape === 1) return `On this day in ${year} ${seen}${at}.`;
-  return `${seen} ${yearsAgo(post.age)}${at}.`;
+  if (!count) return shape === 1 ? `On this day in ${year} I saw ${post.artist} at ${where}.` : `${capital(ago)} I saw ${post.artist} at ${where}.`;
+  if (shape === 0) return `${capital(ago)} I saw ${post.artist} for ${count.phrase}, at ${where}.`;
+  if (shape === 1) return `On this day in ${year} I saw ${post.artist} for ${count.phrase}, at ${where}.`;
+  // The third shape puts the count last. For a single sighting it turns the sentence round.
+  if (count.only) return `I have seen ${post.artist} once, at ${where}, ${ago}.`;
+  return `${capital(ago)} I saw ${post.artist} at ${where}, ${count.phrase}.`;
 }
 
 /** The longest run of whole sentences, in order, that fits the caption budget. The first always stays. */
@@ -106,15 +126,15 @@ export function plainSocial(post: BuiltPost["post"], concerts: Concert[], now: s
     const nights = [{ showDate: post.showDate, artist: post.artist, venue: post.venue, city: post.city }, ...also].sort((a, b) =>
       a.showDate.localeCompare(b.showDate),
     );
-    const each = nights.map((n) => `${n.artist} at ${n.venue} in ${n.showDate.slice(0, 4)}`);
+    const each = nights.map((n) => `${n.artist} at ${venueName(n.venue)} in ${n.showDate.slice(0, 4)}`);
     const caption = `On this day I saw ${list(each)}.`;
-    const hook = `${capital(inWords(nights.length))} shows on this day, ${nights[0].showDate.slice(0, 4)} to ${nights[nights.length - 1].showDate.slice(0, 4)}.`;
+    const hook = `On this day: ${inWords(nights.length)} shows, ${nights[0].showDate.slice(0, 4)} to ${nights[nights.length - 1].showDate.slice(0, 4)}.`;
     return checked({ hook, caption, authoredAt: now });
   }
 
   const show = concerts.find((c) => c.date === post.showDate && c.headlinerNormalized === post.artistNormalized);
   const sentences = [opening(post, concerts), openerLine(show?.openers ?? [])].filter((s): s is string => Boolean(s));
-  const hook = `${post.artist} at ${post.venue}, ${yearsAgo(post.age)}.`;
+  const hook = `${post.artist} at ${venueName(post.venue)}, ${yearsAgo(post.age)}.`;
   return checked({ hook, caption: fit(sentences), authoredAt: now });
 }
 

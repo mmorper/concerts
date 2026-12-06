@@ -205,6 +205,8 @@ async function main(): Promise<void> {
     const draft = existsSync(draftPath) ? (JSON.parse(readFileSync(draftPath, "utf8")) as ApprovedSocialDraft) : undefined;
     const { post, words, unused } = autoPost(built.post, concerts, draft, realToday, cardPath(built.post.slug), now);
     if (unused) console.log(`\n   The draft on file is not used: ${unused}`);
+    // A draft he approved that cannot be used is worth more than a log line: he expects his own words that day.
+    if (unused && draft?.approvedOn) console.log(`::warning title=On This Day::The approved draft for ${realToday} was not used, and the plain post went out in its place: ${unused}`);
     // Drawn before the store is written: if the picture cannot be fetched the card throws, and the day does not publish.
     await renderCard(post, concerts);
     writeFileSync(STORE, JSON.stringify(withPost(store, post, now), null, 2) + "\n");
