@@ -539,16 +539,29 @@ describe('the retired social prompt', () => {
     expect(readFileSync(join(root, 'package.json'), 'utf8')).not.toContain('backfill:social')
   })
 
-  it('leaves On This Day with no way to post, and one way to publish: the approved draft, behind --publish', () => {
+  it('leaves On This Day with no way to post, and two ways to publish: --publish behind an approved draft, and --auto with no model call', () => {
     const cli = readFileSync(join(root, 'scripts/on-this-day/index.ts'), 'utf8')
     expect(cli).toContain('saveSocialDraft')
     expect(cli).not.toMatch(/syndication\/run/)
-    // The card and the store are written in one place, after checkDraft has let the draft through.
-    const publish = cli.slice(cli.indexOf('if (flag("publish"))'))
-    const rest = cli.slice(0, cli.indexOf('if (flag("publish"))'))
-    expect(rest).not.toMatch(/writeFileSync\(|renderCard\(/)
+    const autoAt = cli.indexOf('if (flag("auto"))')
+    const publishAt = cli.indexOf('if (flag("publish"))')
+    expect(autoAt).toBeGreaterThan(-1)
+    expect(publishAt).toBeGreaterThan(autoAt)
+    // Nothing is drawn or written before the two publishing branches.
+    expect(cli.slice(0, autoAt)).not.toMatch(/writeFileSync\(|renderCard\(/)
+    // --auto: the words come from autoPost (approved draft or the plain post), never from the writer.
+    const auto = cli.slice(autoAt, publishAt)
+    expect(auto).not.toMatch(/writeSocial\(|ANTHROPIC_API_KEY/)
+    expect(auto.indexOf('autoPost(')).toBeGreaterThan(-1)
+    expect(auto.indexOf('autoPost(')).toBeLessThan(auto.indexOf('renderCard('))
+    expect(auto.match(/writeFileSync\(/g)).toHaveLength(1)
+    // --publish: the card and the store are written after checkDraft has let the draft through.
+    const publish = cli.slice(publishAt)
     expect(publish.indexOf('checkDraft(')).toBeGreaterThan(-1)
     expect(publish.indexOf('checkDraft(')).toBeLessThan(publish.indexOf('renderCard('))
     expect(publish.match(/writeFileSync\(/g)).toHaveLength(1)
+    // The plain writer itself imports no model client and no writer.
+    const plain = readFileSync(join(root, 'scripts/on-this-day/plain.ts'), 'utf8')
+    expect(plain).not.toMatch(/anthropic|write-social|fetch\(/i)
   })
 })
