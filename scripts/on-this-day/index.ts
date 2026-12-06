@@ -16,11 +16,13 @@
  *   npm run generate:on-this-day -- --dry-run       # score and print; no model call, no file
  *   npm run generate:on-this-day -- --survey        # a year of supply, no writes
  *   npm run generate:on-this-day -- --publish       # put today's APPROVED draft on file: card and on-this-day.json
+ *   npm run generate:on-this-day -- --plain         # print the plain post for the day; no model call, no file
+ *   npm run generate:on-this-day -- --auto          # the scheduled run: today's post on file, approved draft if there is one, else the plain post
  *
  * Most days produce nothing, and that is correct: a post is drafted only for a
  * show the owner was at, on a day that scores above the threshold.
  *
- * Requires ANTHROPIC_API_KEY, except for --brief, --dry-run, --survey and --publish.
+ * Requires ANTHROPIC_API_KEY, except for --brief, --dry-run, --survey, --publish, --plain and --auto.
  */
 
 import { config } from "dotenv";
@@ -34,7 +36,8 @@ import { todayIn, type LeadPhoto, type LeadSetlist } from "../liner-notes/leads.
 import { printSocialDraft, recentCaptions, renderSocialBrief, saveSocialDraft, writeSocial } from "../liner-notes/write-social.ts";
 import { buildPost, type BuildSources } from "./build.ts";
 import { cardPath, renderCard } from "./card.ts";
-import { checkDraft, toPost, withPost, type ApprovedSocialDraft } from "./publish.ts";
+import { plainSocial } from "./plain.ts";
+import { autoPost, checkDraft, toPost, withPost, type ApprovedSocialDraft } from "./publish.ts";
 import { attendedShows, buildOnThisDayBrief } from "./brief.ts";
 import { calendarDay, candidateForDay, isPublishable, PUBLISH_THRESHOLD } from "./detect.ts";
 import { otdSlug, type OnThisDayData } from "./types.ts";
@@ -180,6 +183,32 @@ async function main(): Promise<void> {
 
   if (dryRun) {
     console.log("\n✅ --dry-run: stopping before the brief and the model call.\n");
+    return;
+  }
+
+  if (flag("plain")) {
+    const plain = plainSocial(built.post, concerts, new Date().toISOString());
+    console.log(`\nThe plain post for this day (no model call, nothing written):\n\n   ${plain.hook}\n   ${plain.caption}\n`);
+    return;
+  }
+
+  if (flag("auto")) {
+    // The scheduled run. An approved draft of the owner's goes out as he approved it;
+    // any other day gets the plain post, written from the archive's records with no model call.
+    if (todayIso !== realToday) throw new Error(`--auto publishes today's post (${realToday}); it takes no other --date`);
+    if (store.posts.some((p) => p.slug === built.post.slug)) {
+      console.log(`\n✅ ${built.post.slug} is already on file. Nothing to do.\n`);
+      return;
+    }
+    const now = new Date().toISOString();
+    const draftPath = join(ROOT, "data/social-drafts", `${built.post.slug}.json`);
+    const draft = existsSync(draftPath) ? (JSON.parse(readFileSync(draftPath, "utf8")) as ApprovedSocialDraft) : undefined;
+    const { post, words, unused } = autoPost(built.post, concerts, draft, realToday, cardPath(built.post.slug), now);
+    if (unused) console.log(`\n   The draft on file is not used: ${unused}`);
+    // Drawn before the store is written: if the picture cannot be fetched the card throws, and the day does not publish.
+    await renderCard(post, concerts);
+    writeFileSync(STORE, JSON.stringify(withPost(store, post, now), null, 2) + "\n");
+    console.log(`\n✅ ${built.post.slug} is on file with its card, using ${words === "approved" ? "the owner's approved post" : "the plain post"}:\n\n   ${post.social?.hook}\n   ${post.social?.caption}\n\nNothing was posted; the next Syndicate run sends it.\n`);
     return;
   }
 

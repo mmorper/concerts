@@ -322,7 +322,7 @@ describe("composeWeekly", () => {
         "COMING UP",
         "- Wed 9 Dec: Depeche Mode, 1988, Rose Bowl. Photos: none",
         "- Sat 12 Dec: The Cure, 1992, Great Western Forum. Photos: 4, videos: 1",
-        "On This Day: approved and ready for Wed 9 Dec.",
+        "On This Day: your approved post goes out on Wed 9 Dec.",
         "A show with your photos gets your photo on the card.",
         "",
         "IN THE QUEUE  (2 notes)",
@@ -629,12 +629,12 @@ describe("scheduled() and ?alert=weekly", () => {
 describe("the posting desk in the email", () => {
   const desk = (over: Partial<PostingDesk> = {}): PostingDesk => ({ queue: [], heldOnSite: 0, waiting: [], onThisDayReady: [], posted: [], ...over });
 
-  it("says when no On This Day post is approved for the days ahead, and when one is only drafted", () => {
+  it("says the plain On This Day post goes out on its own, and when a draft is waiting", () => {
     expect(composeWeekly({ ...fullInput(), desk: desk() }).text).toContain(
-      "On This Day: no post is approved for these days, so none will go out.",
+      "On This Day: the plain post goes out on its own on the days that qualify.",
     );
     const drafted = desk({ waiting: [{ kind: "on-this-day", label: "2026-12-12" }] });
-    expect(composeWeekly({ ...fullInput(), desk: drafted }).text).toContain("On This Day: a draft for Sat 12 Dec needs your approval.");
+    expect(composeWeekly({ ...fullInput(), desk: drafted }).text).toContain("On This Day: a draft for Sat 12 Dec is waiting. If you don't approve it, the plain post goes out that day.");
   });
 
   it("says the queue is empty, and leaves the approval section out when nothing is waiting", () => {

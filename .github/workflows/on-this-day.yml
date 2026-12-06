@@ -1,26 +1,30 @@
 name: On This Day
 
-# The second content stream (#333). Since the writing-quality rework this
-# workflow writes a DRAFT and nothing else: the text for today's post is
-# written by the social writer (scripts/liner-notes/write-social.ts), checked
-# by code gates and judged by a second model, then saved under
-# data/social-drafts/ for the owner to read. No card is rendered,
-# public/data/on-this-day.json is not changed and nothing is posted.
+# The second content stream (#333). Three ways it runs:
 #
-# The one exception is mode "publish", run by hand: it takes the draft the
-# owner approved for today, renders its card and adds the row to
-# on-this-day.json (scripts/on-this-day/publish.ts). It makes no model call and
-# posts nothing; syndication is a separate workflow behind the kill switch.
+#   auto     the daily schedule. Puts today's post on file when the day qualifies:
+#            a show the owner was at, on a day that scores above the threshold.
+#            The words are the owner's approved draft for the day if there is
+#            one. Otherwise they are the plain post, written by code from the
+#            archive's records (scripts/on-this-day/plain.ts): no model call,
+#            no memory, nothing the data does not hold. Renders the card,
+#            adds the row to public/data/on-this-day.json and commits.
+#   draft    by hand. Has the social writer draft a fuller post for a day
+#            (scripts/liner-notes/write-social.ts), judged by a second model,
+#            saved under data/social-drafts/ for the owner to read. Once he
+#            approves it, auto uses it on its day. Up to ten model calls.
+#   publish  by hand. Puts today's APPROVED draft on file; refuses without one.
 #
-# Most days produce nothing: a draft is written only for a show the owner was
-# at, on a day that scores above the threshold. Up to ten model calls a draft.
+# Nothing here posts. Syndication is a separate workflow behind the kill
+# switch: its 10:00 UTC run sends the day's post. Most days produce nothing.
 
 on:
-  # SCHEDULE OFF since 2026-12-04, while the writing-quality rework is in
-  # progress. Manual runs still work. Turning a schedule back on is the owner's
-  # decision; a scheduled run only writes drafts.
-  # schedule:
-  #   - cron: '0 7 * * *'
+  # 08:12 UTC is just after midnight in California all year (00:12 PST, 01:12
+  # PDT), so "today" there is the day the post is about, and it is on file and
+  # deployed well before Syndicate's 10:00 UTC run. Back on since 2026-12-06,
+  # on the owner's word, now that an unattended run writes no model copy.
+  schedule:
+    - cron: '12 8 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -28,11 +32,13 @@ on:
         type: string
         default: ''
       mode:
-        description: 'draft: write a draft. publish: put the approved draft for today on file (card and on-this-day.json; posts nothing). brief: print what the writer would be given. dry-run: score only. survey: a year of supply.'
+        description: 'auto: put the post for today on file, the approved draft or else the plain post (no model call). plain: print the plain post for a day, no files. draft: write a draft. publish: put the approved draft for today on file (card and on-this-day.json; posts nothing). brief: print what the writer would be given. dry-run: score only. survey: a year of supply.'
         type: choice
         default: draft
         options:
           - draft
+          - auto      # what the schedule runs: approved draft if there is one, else the plain post
+          - plain     # print the plain post for the day, no model call, no files
           - publish   # today's approved draft becomes a card and a row; no model call
           - brief     # print the brief, no model call, no files
           - dry-run   # score and print, no model call, no files
@@ -65,21 +71,28 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The card is drawn in a browser. Only the modes that draw one need it.
+      - name: Install the browser the card renderer needs
+        if: github.event_name == 'schedule' || inputs.mode == 'auto' || inputs.mode == 'publish'
+        run: npx puppeteer browsers install chrome
+
       - name: Draft
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ github.event_name == 'schedule' && 'auto' || inputs.mode }}
           DAY: ${{ inputs.date }}
         run: |
           set -euo pipefail
           ARGS=()
           case "${MODE:-draft}" in
+            auto)    ARGS+=(--auto) ;;
+            plain)   ARGS+=(--plain) ;;
             publish) ARGS+=(--publish) ;;
             brief)   ARGS+=(--brief) ;;
             dry-run) ARGS+=(--dry-run) ;;
             survey)  ARGS+=(--survey) ;;
           esac
-          if [ -n "$DAY" ] && [ "${MODE:-draft}" != "publish" ]; then ARGS+=(--date "$DAY"); fi
+          if [ -n "$DAY" ] && [ "${MODE:-draft}" != "publish" ] && [ "${MODE:-draft}" != "auto" ]; then ARGS+=(--date "$DAY"); fi
           npm run -s generate:on-this-day -- "${ARGS[@]}" | tee run.log
           {
             echo '### On This Day:' "${MODE:-draft}"
@@ -90,13 +103,13 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit
-        if: inputs.save && (inputs.mode == 'draft' || inputs.mode == 'publish')
+        if: github.event_name == 'schedule' || (inputs.save && (inputs.mode == 'draft' || inputs.mode == 'publish' || inputs.mode == 'auto'))
         env:
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ github.event_name == 'schedule' && 'auto' || inputs.mode }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ "$MODE" = "publish" ]; then
+          if [ "$MODE" = "publish" ] || [ "$MODE" = "auto" ]; then
             git add public/data/on-this-day.json public/og/on-this-day
             MSG="content: On This Day post on file [automated]"
           else

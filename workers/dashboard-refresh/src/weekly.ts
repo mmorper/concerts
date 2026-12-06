@@ -522,9 +522,11 @@ function onThisDayLine(shows: UpcomingShow[], desk: PostingDesk | null): string[
   const ready = days.filter((d) => desk.onThisDayReady.includes(d));
   const drafted = days.filter((d) => desk.waiting.some((w) => w.kind === "on-this-day" && w.label === d));
   const lines: string[] = [];
-  if (ready.length) lines.push(`On This Day: approved and ready for ${list(ready.map(shortDay))}.`);
-  if (drafted.length) lines.push(`On This Day: a draft for ${list(drafted.map(shortDay))} needs your approval.`);
-  if (!ready.length && !drafted.length) lines.push("On This Day: no post is approved for these days, so none will go out.");
+  // A day that qualifies posts on its own, in plain words from the archive's records. An approved
+  // post of the owner's goes out in its place, so a draft he has not read is worth a line.
+  if (ready.length) lines.push(`On This Day: your approved post goes out on ${list(ready.map(shortDay))}.`);
+  if (drafted.length) lines.push(`On This Day: a draft for ${list(drafted.map(shortDay))} is waiting. If you don't approve it, the plain post goes out that day.`);
+  if (!ready.length && !drafted.length) lines.push("On This Day: the plain post goes out on its own on the days that qualify.");
   return lines;
 }
 
