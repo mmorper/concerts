@@ -1,0 +1,56 @@
+{
+  "id": "note-following-brian-setzer-through-four-act-names",
+  "kind": "note",
+  "hook": "Lee Rocker joined Brian Setzer for Rock This Town at The Coach House in 2000, and I don't remember it.",
+  "caption": "I've heard Brian Setzer play Rock This Town with three acts, and Stray Cats played it both times I saw them. I've also been to three Lee Rocker shows, one of them at The Coach House in 2019.",
+  "beats": [],
+  "shows": [
+    "1995-03-26",
+    "1998-08-08",
+    "2000-11-17",
+    "2002-12-21",
+    "2007-11-16",
+    "2008-07-22",
+    "2017-11-25",
+    "2018-05-19",
+    "2018-08-17",
+    "2019-10-06",
+    "2024-02-27"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 3,
+      "plain": 4,
+      "faithful": 4
+    },
+    "mustFix": [],
+    "summary": "The facts check out. The hook states the Lee Rocker walk-on outright, while his own memory says only that the setlist has it and it's possible, so 'apparently' or 'the setlist says' would keep it honest. The caption reads like two tallies placed side by side: it never names the Setzer acts or says why the 2019 return to The Coach House matters, so it needs one plain sentence that ties the Stray Cats songs to the Setzer shows before it goes out."
+  },
+  "proof": null,
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 206,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 380,
+      "limit": 500
+    },
+    "x": {
+      "length": 214,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 369,
+      "limit": 2200
+    }
+  }
+}

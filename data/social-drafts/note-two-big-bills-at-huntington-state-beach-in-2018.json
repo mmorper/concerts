@@ -1,0 +1,60 @@
+{
+  "id": "note-two-big-bills-at-huntington-state-beach-in-2018",
+  "kind": "note",
+  "hook": "The Reflexx, a cover band from the area, played at the Human League show in May 2018 and they were incredible.",
+  "caption": "I went to Huntington State Beach twice in 2018. May was an 80s day with The Human League, and in October I went with my wife to a two-day punk show under Social Distortion, and it was awesome.",
+  "beats": [],
+  "shows": [
+    "2018-05-12",
+    "2018-10-28"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 4,
+      "plain": 3,
+      "faithful": 4
+    },
+    "mustFix": [
+      {
+        "quote": "The Reflexx, a cover band from the area, played at the Human League show in May 2018 and they were incredible.",
+        "problem": "This is close to a copy of his memory (\"A local cover band, The Reflexx, played and they were incredible\"). Rewrite it in fresh words, and give the part a friend would want to hear: two of them went to his high school."
+      },
+      {
+        "quote": "and in October I went with my wife to a two-day punk show under Social Distortion, and it was awesome.",
+        "problem": "\"it was awesome\" is lifted from his memory. The sentence also runs on with stacked \"and\" clauses. \"a punk show under Social Distortion\" is wording nobody uses in conversation."
+      },
+      {
+        "quote": "I went to Huntington State Beach twice in 2018.",
+        "problem": "The brief says he went to two big bills there in 2018. It does not say he went to the beach only twice that year. Say \"two big shows\" instead."
+      }
+    ],
+    "summary": "The Reflexx is a good thing to lead with, but the hook nearly copies his memory and leaves out the high-school link that makes it worth telling. The caption is a run-on that borrows \"awesome\" and never ties back to the hook. It needs another pass before it goes out."
+  },
+  "proof": null,
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 208,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 382,
+      "limit": 500
+    },
+    "x": {
+      "length": 216,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 371,
+      "limit": 2200
+    }
+  }
+}

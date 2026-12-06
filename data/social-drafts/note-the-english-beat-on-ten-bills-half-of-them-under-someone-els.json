@@ -1,0 +1,41 @@
+{
+  "id": "note-the-english-beat-on-ten-bills-half-of-them-under-someone-els",
+  "kind": "note",
+  "hook": "I have seen The English Beat ten times, and on five of those nights another band was the headliner.",
+  "caption": "There is probably no band my wife and I like seeing more than The English Beat. In 2003 we sat on the lawn through a fifteen-act Cure day at Hyundai Pavilion, where they were one of four acts I went for.",
+  "beats": [],
+  "shows": [
+    "2003-08-24",
+    "2003-09-20",
+    "2024-07-26"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": null,
+  "proof": null,
+  "unresolved": [
+    "The caption is 203 characters; the limit is 200. Say less."
+  ],
+  "lengths": {
+    "bluesky": {
+      "length": 219,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 393,
+      "limit": 500
+    },
+    "x": {
+      "length": 227,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 382,
+      "limit": 2200
+    }
+  }
+}
