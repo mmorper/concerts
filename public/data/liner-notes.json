@@ -949,14 +949,14 @@
       "publishedAt": "2026-09-08T12:00:00.000Z",
       "social": {
         "hook": "Between July 1985 and July 2026 I went to fifteen shows at Pacific Amphitheatre in Costa Mesa.",
-        "caption": "I saw Nile Rodgers at Pacific Amphitheatre on July 31, 2026. I found out afterwards that I had seen The Art of Noise there forty years earlier to the day.",
+        "caption": "My first show there was Tears For Fears in 1985 and the latest was Nile Rodgers in 2026. My wife was with me for nine of the fifteen.",
         "beats": [
           "In July 1985 Tears For Fears said it was the largest show they had ever played, and brought their crew out for a photo.",
           "Our first date was Sting with Squeeze, there, in October 1991. She is now my wife.",
           "My wife and I saw Stray Cats there in July 2008 and again in August 2018.",
           "There are goats now on the hillside where the lawn seats used to be."
         ],
-        "authoredAt": "2026-12-06T03:02:09.031Z"
+        "authoredAt": "2026-12-06T03:13:41.349Z"
       }
     },
     {
@@ -2269,6 +2269,7 @@
         "source": "venue",
         "ref": "irvine-meadows"
       },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "adam-ant",
         "thompson-twins",
@@ -2374,18 +2375,7 @@
       ],
       "score": 36.6,
       "detector": "story",
-      "publishedAt": "2026-02-24T12:00:00.000Z",
-      "social": {
-        "hook": "At my first concert, Adam Ant at Irvine Meadows in 1984, I watched him strip and climb into a water tank on the stage.",
-        "caption": "I was a seventh grader when I started going to Irvine Meadows. I saw eight shows there in 1984 and 1985, and in 2003 my wife and I went for Peter Gabriel.",
-        "beats": [
-          "My neighbor and I saw Adam Ant at Irvine Meadows in April 1984, and it was so cold that everybody had a jacket on.",
-          "I was maybe ten rows from the stage in 1984 when Echo and the Bunnymen started with just a cellist playing Never Stop.",
-          "I saw Jimmy Buffett at Irvine Meadows in 1991, 1995 and 1997, and my wife came with me in 1995.",
-          "Irvine Meadows was a special venue to me, with a lawn as well as seats, and its closing made me sad."
-        ],
-        "authoredAt": "2026-12-06T03:02:09.501Z"
-      }
+      "publishedAt": "2026-02-24T12:00:00.000Z"
     },
     {
       "id": "drought-comeback-the-smithereens",
