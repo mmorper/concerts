@@ -196,7 +196,7 @@ Two homes each, no prod store: nothing in the Workers or the client bundle ever 
 | `INSTAGRAM_USER_ID` | CI | Instagram adapter | The professional account's id: Graph API Explorer → `me/accounts?fields=instagram_business_account`. Not secret, kept with its token. |
 | `INSTAGRAM_ACCESS_TOKEN` | CI | Instagram adapter | Meta Business **system-user** token, expiration *Never*. Business settings → Users → System users → Generate new token. Steps: `docs/specs/future/global-instagram-syndication.md` §"Account setup". |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | CI | `scripts/syndication/host.ts` | Set 2026-12-06 for the `concerts-syndication` bucket (#601). Cloudflare R2 API token, **Object Read & Write scoped to the one bucket**. Instagram fetches cards by URL, so they are hosted here briefly. |
-| `R2_BUCKET`, `R2_PUBLIC_URL` | CI | `scripts/syndication/host.ts` | **Not set yet.** `concerts-syndication` and its public r2.dev URL. Configuration rather than secrets; kept together. |
+| `R2_BUCKET`, `R2_PUBLIC_URL` | CI | `scripts/syndication/host.ts` | Set 2026-12-06 (#601): `concerts-syndication` and its public r2.dev URL. Configuration rather than secrets; kept together. |
 
 `BLUESKY_SERVICE` overrides the PDS host (default `https://bsky.social`) and is
 configuration, not a secret — set it only when pointing at a different service.
