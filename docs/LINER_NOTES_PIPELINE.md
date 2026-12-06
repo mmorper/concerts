@@ -233,11 +233,16 @@ npm run generate:on-this-day -- --date 2027-06-30
 npm run generate:on-this-day -- --brief         # print what the writer would be given; no model call
 npm run generate:on-this-day -- --dry-run       # score and print, no model call
 npm run generate:on-this-day -- --survey        # a year of supply, no writes
+npm run generate:on-this-day -- --plain         # print the plain post for the day; no model call
+npm run generate:on-this-day -- --auto          # the scheduled run: today's post on file
 ```
 
 On GitHub the **On This Day** workflow (`.github/workflows/on-this-day.yml`)
 runs the same command by hand, prints the draft in the run summary and commits
-it only when "save" is ticked. Its schedule is off.
+it only when "save" is ticked. Its daily schedule runs `--auto`, which calls no
+model: it publishes the owner's approved draft for the day, or else the plain
+post written by code (`scripts/on-this-day/plain.ts`; see `SYNDICATION.md`,
+"The plain On This Day post").
 
 **Only his shows.** `attendedShows()` in `scripts/on-this-day/brief.ts` keeps
 shows that are over and that the owner attended (`attendedBy` of `me` or

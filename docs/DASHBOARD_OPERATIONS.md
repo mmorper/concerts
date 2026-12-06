@@ -85,7 +85,8 @@ Monday to Sunday just ended. Built in `workers/dashboard-refresh/src/weekly.ts`.
 - **Waiting on you:** every draft you haven't approved, by headline: notes, a note's social post,
   and On This Day posts (by day). Left out when nothing is waiting.
 - **Coming up:** shows whose date falls in the next 7 days, with your photo and video counts, and
-  whether an On This Day post is approved for any of those days. None goes out without one.
+  whether an On This Day post of yours is approved or waiting for any of those days. Without one, the
+  plain post goes out on its own on the days that qualify.
 - **In the queue:** the notes cleared to post and the day each is planned for (Pacific), the first
   four by name. A planned day can move when something else posts. It also counts the notes on the
   site that are held from posting, and says so when the queue is empty.

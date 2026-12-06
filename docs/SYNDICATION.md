@@ -223,18 +223,25 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 
 > ▶ **Posting resumed 2026-12-06** after the writing-quality rework. The kill
 > switch is off and the hourly drip schedule in `syndicate.yml` is back on. The
-> On This Day and Liner Notes schedules stay commented out in their workflow
-> files: both wrote copy with no owner approval, and copy now goes out only
-> after the owner has approved it. Both still run by hand.
+> Liner Notes schedule stays commented out in its workflow file: it wrote copy
+> with no owner approval, and a note now goes out only after the owner has
+> approved it. It still runs by hand.
+>
+> **On This Day runs on its own again** (2026-12-06, on the owner's word). Its
+> daily run calls no model: on a day that qualifies it publishes the owner's
+> approved draft if there is one, and otherwise the plain post, which code
+> writes from the archive's records. See
+> [The plain On This Day post](#the-plain-on-this-day-post).
 >
 > A newly published note is seeded into the ledger (`--seed-ledger`) so it
 > leaves through the spaced drip, not the 10:00 run, which would send up to
-> three at once. An approved On This Day post is put on file on its day after
-> the 10:00 run has passed, so it is sent by dispatching **Syndicate** by hand
-> once the site has deployed. Dispatch it before 08:00 Pacific, when the drip
-> window opens: the drip skips a day that already has a post, but a dispatch
-> does not look for a dripped note, so the other order puts two posts in one
-> day. Later than that, check the ledger for a post that day first.
+> three at once. The day's On This Day post is put on file by the 08:12 run
+> and sent by the 10:00 run. One put on file by hand after 10:00 is sent by
+> dispatching **Syndicate** by hand once the site has deployed. Dispatch it
+> before 08:00 Pacific, when the drip window opens: the drip skips a day that
+> already has a post, but a dispatch does not look for a dripped note, so the
+> other order puts two posts in one day. Later than that, check the ledger for
+> a post that day first.
 >
 > X is not an enabled channel and most posts have no `x` row in the ledger.
 > Run `--seed-ledger --channels x` before X is ever turned on, or every post
@@ -248,7 +255,7 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 
 | Time | Workflow | What it does |
 |---|---|---|
-| 07:00 daily | On This Day | Scores today; writes a **draft** if it clears the bar. A draft is put on file only by the separate `publish` mode, on its day, after the owner has approved it. **Most days: nothing.** |
+| 08:12 daily | On This Day | Scores today (the date in California). If it clears the bar, puts the day's post on file with its card: the owner's approved draft, or else the plain post. No model call. **Most days: nothing.** |
 | 08:00 Mondays | Liner Notes | Writes the weekly note |
 | 10:00 daily | **Syndicate** | Posts what is new. The only workflow that posts to a platform |
 | Hourly, 15:00–05:00 UTC | **Syndicate** (drip runs) | Sends one archived note if the spacing plan says one is due. Most runs send nothing |
@@ -278,6 +285,8 @@ npm run syndicate -- --limit 2 --no-jitter
 npm run generate:on-this-day             # draft today's On This Day post (writes a file, posts nothing)
 npm run generate:on-this-day -- --survey # a year of supply, no writes
 npm run generate:on-this-day -- --publish # today's approved draft becomes a card and a row in on-this-day.json; posts nothing
+npm run generate:on-this-day -- --plain  # print the plain post for the day; no model call, no file
+npm run generate:on-this-day -- --auto   # what the schedule runs: approved draft if there is one, else the plain post
 npm run write:social                     # draft the social post for each passed note draft
 ```
 
@@ -347,8 +356,9 @@ length on every channel beside that channel's limit. How it is written and
 what the gates check is in `LINER_NOTES_PIPELINE.md`, "The social writer".
 
 Syndication builds its payloads from `post.social` on a published note or On
-This Day post, never from `data/social-drafts/`. One step copies a draft across,
-and only for On This Day: `generate:on-this-day -- --publish`
+This Day post, never from `data/social-drafts/`. A draft is copied across only
+for On This Day, by `--auto` on the schedule or by hand with
+`generate:on-this-day -- --publish`
 (`scripts/on-this-day/publish.ts`). It refuses unless the draft passed its
 checks, carries `approvedOn` (set by hand on the owner's word, never by a
 model), is about the show the archive has for that day, and today is that day:
@@ -447,7 +457,7 @@ diffable, reviewable and greppable.
 | `scripts/syndication/handles.ts` | `@artist` / `@venue` lookup; built out of refusals |
 | `scripts/syndication/harvest-handles.ts` | Proposes handles for review. Never a publish path |
 | `scripts/syndication/contact-sheet.ts` | Proofs the queue as a page. Reads only |
-| `scripts/on-this-day/` | The second stream — detection, scoring, brief, card, CLI (draft only) |
+| `scripts/on-this-day/` | The second stream — detection, scoring, the plain post, brief, card, CLI |
 | `scripts/liner-notes/fact-sheet.ts` | The claim check's deterministic evidence — every show a post's subjects played |
 | `scripts/liner-notes/verify-claims.ts` | The claim check's judgment — one Sonnet 5 call per post, block-and-report only |
 
@@ -602,7 +612,8 @@ checks for "no credentials configured" lines.
 | A post is `eligible: false` | The run log gives the reason. Usually no authored social copy, or no publishable media. |
 | `⏭ some-slug: claim check: "..." — ...` | A must-fix claim-check issue (#529) blocked the payload. The run log names the sentence and the evidence; fix the note at the source and re-run. |
 | `⚠ some-slug: claim check failed: ...` | The verifier itself failed (bad API response, malformed JSON) — the post is held, not published unchecked. Usually transient; re-run. |
-| On This Day wrote no draft | Expected on most days. `--survey` shows the year's supply. Drafting never publishes: see *Social copy is drafted* above. |
+| On This Day published nothing | Expected on most days. `--survey` shows the year's supply, and `--plain --date YYYY-MM-DD` prints what a day would say. |
+| An On This Day post never reached a channel | It expires at the end of its day. If the 08:12 run was late and missed the 10:00 Syndicate run, dispatch Syndicate by hand that day (see the schedule note above). |
 
 ---
 
@@ -655,6 +666,31 @@ October 2026.
 
 **On This Day expires.** Its copy says "today", so a post whose day has passed
 (`otd-YYYY-MM-DD` before today, UTC) is skipped as expired rather than retried.
+
+## The plain On This Day post
+
+`scripts/on-this-day/plain.ts`. On a day that qualifies and has no approved
+draft, the scheduled run publishes words that code fills in from
+`concerts.json`. No model is called and no memory is used.
+
+- **What it says.** How long ago, the act, the venue and city, where the night
+  falls among the times the owner has seen the act ("for the only time", "for
+  the first of four times", "for the third and most recent time"), and who
+  opened. A bill with more than three openers is counted, not listed. A day
+  with several shows lists them, oldest first, and says no more.
+- **Three opening shapes**, chosen by the date so that neighbouring posts
+  differ and a day never changes its words. Nothing is random.
+- **Only the owner's shows.** Every count comes from `attendedShows()`.
+- **It cannot go over.** The opener sentence is dropped before the caption
+  passes its budget; a first sentence that is itself too long publishes
+  nothing.
+- **An approved draft wins.** To give a day more than the plain words, run the
+  workflow in `draft` mode for that date ahead of time and have the owner
+  approve the draft (`approvedOn`). A draft he has not approved is never sent:
+  the plain post goes out in its place.
+
+The post still goes through the claim check and the imagery rules in
+Syndicate like any other.
 
 ## The back-catalogue drip
 

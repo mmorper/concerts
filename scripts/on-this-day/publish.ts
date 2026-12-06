@@ -7,11 +7,16 @@
  * day. The copy says "today", so a post entered early would go out early and
  * one entered late can only be wrong.
  *
+ * The scheduled run does not need an approved draft: without one it publishes the plain post,
+ * which is written by code from the archive's records (`autoPost`).
+ *
  * Nothing here posts. Syndication reads the store, and only when it is not paused.
  */
 import type { SocialDraft } from "../liner-notes/write-social.ts";
 import type { BuiltPost } from "./build.ts";
+import { plainSocial } from "./plain.ts";
 import type { OnThisDayData, OnThisDayPost } from "./types.ts";
+import type { Concert } from "../../src/types/concert.ts";
 
 export type ApprovedSocialDraft = SocialDraft & { approvedOn?: string };
 
@@ -47,6 +52,35 @@ export function toPost(draft: ApprovedSocialDraft, built: BuiltPost["post"], car
     },
     publishedAt: now,
   };
+}
+
+/**
+ * The post the scheduled run puts on file for today.
+ *
+ * The owner's approved draft for the day goes out as he approved it. Any other day gets the
+ * plain post (plain.ts). A draft that is on file but may not be used (not approved, or written
+ * about another show) is left alone and its reason returned, so the run log says why the
+ * plain words went out.
+ */
+export function autoPost(
+  built: BuiltPost["post"],
+  concerts: Concert[],
+  draft: ApprovedSocialDraft | undefined,
+  today: string,
+  cardPath: string,
+  now: string,
+): { post: OnThisDayPost; words: "approved" | "plain"; unused?: string } {
+  let unused: string | undefined;
+  if (draft) {
+    try {
+      checkDraft(draft, built, today);
+      return { post: toPost(draft, built, cardPath, now), words: "approved" };
+    } catch (err) {
+      unused = (err as Error).message;
+    }
+  }
+  const post: OnThisDayPost = { ...built, cardPath, social: plainSocial(built, concerts, now), publishedAt: now };
+  return { post, words: "plain", ...(unused ? { unused } : {}) };
 }
 
 /** The store with this post first, as the file keeps its newest row, replacing an earlier row for the same day. */

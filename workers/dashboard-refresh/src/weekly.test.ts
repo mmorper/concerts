@@ -323,8 +323,8 @@ describe("composeWeekly", () => {
         "COMING UP",
         "- Wed 9 Dec: Depeche Mode, 1988, Rose Bowl. Photos: none",
         "- Sat 12 Dec: The Cure, 1992, Great Western Forum. Photos: 4, videos: 1",
-        "On This Day: approved and ready for Wed 9 Dec.",
-        "On This Day: no post for Sat 12 Dec, so none will go out that day.",
+        "On This Day: your approved post goes out on Wed 9 Dec.",
+        "On This Day: for Sat 12 Dec, the plain post goes out on its own if the day qualifies.",
         "A show with your photos gets your photo on the card.",
         "",
         "IN THE QUEUE  (2 notes)",
@@ -631,27 +631,29 @@ describe("scheduled() and ?alert=weekly", () => {
 describe("the posting desk in the email", () => {
   const desk = (over: Partial<PostingDesk> = {}): PostingDesk => ({ queue: [], heldOnSite: 0, waiting: [], onThisDayReady: [], posted: [], ...over });
 
-  it("says when no On This Day post is approved for the days ahead, and when one is only drafted", () => {
+  it("says the plain On This Day post goes out on its own, and when a draft is waiting", () => {
     expect(composeWeekly({ ...fullInput(), desk: desk() }).text).toContain(
-      "On This Day: no post is approved for these days, so none will go out.",
+      "On This Day: the plain post goes out on its own on the days that qualify.",
     );
     const drafted = desk({ waiting: [{ kind: "on-this-day", label: "2026-12-12" }] });
-    expect(composeWeekly({ ...fullInput(), desk: drafted }).text).toContain("On This Day: a draft for Sat 12 Dec needs your approval.");
+    expect(composeWeekly({ ...fullInput(), desk: drafted }).text).toContain("On This Day: a draft for Sat 12 Dec is waiting. If you don't approve it, the plain post goes out that day.");
   });
 
-  it("names a day with no On This Day post when another day has one", () => {
+  it("names the days without an approved post or a draft when another day has one", () => {
     // 6 Dec 2026: 9 Dec was approved, 8 Dec had nothing, and the email said only "ready for Wed 9 Dec".
     const both = desk({ onThisDayReady: ["2026-12-09"], waiting: [{ kind: "on-this-day", label: "2026-12-12" }] });
     const text = composeWeekly({ ...fullInput(), desk: both }).text;
-    expect(text).toContain("On This Day: approved and ready for Wed 9 Dec.\nOn This Day: a draft for Sat 12 Dec needs your approval.\nA show");
-    expect(text).not.toContain("no post for");
+    expect(text).toContain(
+      "On This Day: your approved post goes out on Wed 9 Dec.\nOn This Day: a draft for Sat 12 Dec is waiting. If you don't approve it, the plain post goes out that day.\nA show",
+    );
+    expect(text).not.toContain("if the day qualifies");
     const twoShows = [
       { onDay: "2026-12-08", showDate: "2022-12-08", headliner: "Social Distortion", venue: "House of Blues Anaheim", photos: 1, videos: 0 },
       { onDay: "2026-12-09", showDate: "2017-12-09", headliner: "Gary Numan", venue: "9:30 Club", photos: 1, videos: 1 },
       { onDay: "2026-12-10", showDate: "1990-12-10", headliner: "Someone", venue: "Somewhere", photos: 0, videos: 0 },
     ];
     expect(composeWeekly({ ...fullInput(), comingUp: twoShows, desk: desk({ onThisDayReady: ["2026-12-09"] }) }).text).toContain(
-      "On This Day: no post for Tue 8 Dec and Thu 10 Dec, so none will go out those days.",
+      "On This Day: for Tue 8 Dec and Thu 10 Dec, the plain post goes out on its own if the day qualifies.",
     );
   });
 
