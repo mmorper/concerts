@@ -578,13 +578,8 @@
         },
         {
           "fact": "Springsteen first played War at these Coliseum shows. It was not in the set earlier in the tour.",
-          "source": "https://en.wikipedia.org/wiki/Live_1975%E2%80%9385",
-          "label": "Wikipedia: Live 1975–85"
-        },
-        {
-          "fact": "War was a number one single in the United States for Edwin Starr in 1970.",
-          "source": "https://en.wikipedia.org/wiki/War_(The_Temptations_song)",
-          "label": "Wikipedia: War (song)"
+          "source": "https://en.wikipedia.org/wiki/Born_in_the_U.S.A._Tour",
+          "label": "Wikipedia: Born in the U.S.A. Tour"
         },
         {
           "fact": "Frankie Goes to Hollywood recorded War as the B-side of the 12-inch single of Two Tribes, released 4 June 1984.",
@@ -667,14 +662,19 @@
       "proposedOn": "2026-12-06",
       "checked": [
         {
-          "fact": "Love Will Tear Us Apart is a Joy Division song. Joy Division's singer, Ian Curtis, died in May 1980, and the single was released weeks later. The other three members carried on as New Order.",
+          "fact": "Love Will Tear Us Apart is a Joy Division song. Joy Division's singer, Ian Curtis, died in May 1980. The other three members carried on as New Order.",
           "source": "https://en.wikipedia.org/wiki/Love_Will_Tear_Us_Apart",
           "label": "Wikipedia: Love Will Tear Us Apart"
         },
         {
-          "fact": "This night was not the first time New Order played Love Will Tear Us Apart. They closed with it in Melbourne on 17 May 1985, three months earlier, and setlist.fm lists a performance in 1983.",
+          "fact": "This night was not the first time New Order played Love Will Tear Us Apart. They closed with it in Melbourne on 17 May 1985, three months earlier.",
           "source": "https://app.neworderonline.com/live/concert/1985-05-17-the-powerhouse",
           "label": "New Order Online: Melbourne, 17 May 1985"
+        },
+        {
+          "fact": "setlist.fm lists New Order playing Love Will Tear Us Apart in 1983.",
+          "source": "https://www.setlist.fm/stats/songs/new-order-63d6b237.html?songid=33d60871",
+          "label": "setlist.fm: New Order, Love Will Tear Us Apart"
         },
         {
           "fact": "New Order's album Low-Life was released on 13 May 1985. Seven of the 14 songs in this setlist are from it.",
