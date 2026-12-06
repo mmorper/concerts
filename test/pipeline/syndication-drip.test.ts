@@ -371,7 +371,7 @@ describe("notes whose social copy is still in the old voice", () => {
     // by hand. Until then every note that carries copy must carry a hold.
     const cutoff = "2026-12-04";
     const oldVoice = archive.posts.filter((p) => p.social && (p.social.authoredAt ?? "") < cutoff);
-    expect(oldVoice.length).toBe(8);
+    // No count is pinned: the number falls as old notes are retired or rewritten.
     expect(oldVoice.filter((p) => !p.doNotSyndicate).map((p) => p.slug)).toEqual([]);
   });
 });

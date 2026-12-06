@@ -677,9 +677,7 @@
           "type": "timeline"
         }
       ],
-      "relatedSlugs": [
-        "the-brian-setzer-orchestra-a-jazz-blues-outlier-in-a-rock-electronic-reggae-arch"
-      ],
+      "relatedSlugs": [],
       "score": 29,
       "detector": "guest-bridge",
       "publishedAt": "2026-10-12T17:31:25.657Z",
@@ -1043,8 +1041,7 @@
         }
       ],
       "relatedSlugs": [
-        "social-distortion-34-years-of-shows",
-        "house-of-blues-anaheim-6-shows-over-3-decades-2"
+        "social-distortion-34-years-of-shows"
       ],
       "score": 31,
       "detector": "road-tested",
@@ -1341,83 +1338,6 @@
       "detector": "venue-loyalty",
       "publishedAt": "2026-07-20T10:55:39.484Z",
       "factsAsOf": "2026-09-07T02:16:36.400Z",
-      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
-    },
-    {
-      "id": "venue-loyalty-house-of-blues-anaheim",
-      "slug": "house-of-blues-anaheim-6-shows-over-3-decades-2",
-      "category": "personal",
-      "temporality": "evergreen",
-      "headline": "House of Blues Anaheim: 5 Shows Over 3 Decades",
-      "prose": "My first show at House of Blues Anaheim was Joe Jackson in August 2003. I saw five shows there under that name across three decades; the fifth was Social Distortion in December 2022, with Streetlight Manifesto, Future Islands, and Royal Blood in between.",
-      "image": {
-        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLduAG0vllXBdHMUvxONAtLbPRpnL0qeL-LalxDVAtl3hHJTbvSElVys3MrZWHbMalxsHISojE8ab2Fz-OVYGoI6by2P_nJU5vcIX_7IMm1dTSgTk8ZkoRSs-No8GE1IWDO7dgDIcw=s4800-h1200",
-        "alt": "House of Blues Anaheim",
-        "source": "venue",
-        "ref": "house-of-blues-anaheim"
-      },
-      "audio": {
-        "trackName": "Steppin' Out",
-        "artistName": "Joe Jackson",
-        "albumName": "Night and Day",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7f/b8/85/7fb88577-a301-beab-da78-c5f20a39f9a8/mzaf_6319136707027446662.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/23/74/62/23746272-49a1-fd05-d64f-9c5235b024b3/00075021333420.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/steppin-out/1440641327?i=1440641332&uo=4",
-        "source": "itunes"
-      },
-      "artists": [
-        "joe-jackson",
-        "streetlight-manifesto",
-        "future-islands",
-        "royal-blood",
-        "social-distortion"
-      ],
-      "venues": [
-        "house-of-blues-anaheim"
-      ],
-      "years": [
-        2003,
-        2019,
-        2021,
-        2022,
-        2022
-      ],
-      "tags": [
-        "#venue-loyalty"
-      ],
-      "deepLinks": [
-        {
-          "label": "Joe Jackson",
-          "url": "/?scene=artists&artist=joe-jackson",
-          "type": "artist"
-        },
-        {
-          "label": "Streetlight Manifesto",
-          "url": "/?scene=artists&artist=streetlight-manifesto",
-          "type": "artist"
-        },
-        {
-          "label": "Future Islands",
-          "url": "/?scene=artists&artist=future-islands",
-          "type": "artist"
-        },
-        {
-          "label": "House of Blues Anaheim",
-          "url": "/?scene=venues&venue=house-of-blues-anaheim",
-          "type": "venue"
-        },
-        {
-          "label": "2003",
-          "url": "/?scene=timeline&year=2003",
-          "type": "timeline"
-        }
-      ],
-      "relatedSlugs": [
-        "social-distortion-34-years-of-shows"
-      ],
-      "score": 36,
-      "detector": "venue-loyalty",
-      "publishedAt": "2026-07-06T12:07:53.758Z",
       "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
@@ -2173,164 +2093,6 @@
         "authoredAt": "2026-08-31T20:52:06.985Z"
       },
       "doNotSyndicate": "Social copy is in the old voice (written before the 2026-12 rework). Held until the hook, caption and beats are rewritten."
-    },
-    {
-      "id": "genre-outlier-the-brian-setzer-orchestra",
-      "slug": "the-brian-setzer-orchestra-a-jazz-blues-outlier-in-a-rock-electronic-reggae-arch",
-      "category": "deep-cut",
-      "temporality": "evergreen",
-      "headline": "The Brian Setzer Orchestra: A Jazz/Blues Outlier in a Rock / Electronic / Reggae Archive",
-      "prose": "The Brian Setzer Orchestra is one of the few swing and blues acts in an archive that's 86% rock, electronic, and reggae. I saw them four times across 22 years: Hard Rock Cafe in Newport Beach in 1995, the Greek Theatre in 1998, Universal Amphitheater in 2002, and the Warner Theatre in DC in 2017.",
-      "image": {
-        "url": "/images/shows/2017-11-25-the-brian-setzer-orchestra-01.jpg",
-        "alt": "The Brian Setzer Orchestra",
-        "source": "show",
-        "ref": "the-brian-setzer-orchestra",
-        "credit": "Mike Morper · 25 November 2017",
-        "shotOn": "2017-11-25",
-        "crop": {
-          "h": 0.9168,
-          "w": 0.5512,
-          "x": 0.0855,
-          "y": 0
-        }
-      },
-      "audio": {
-        "trackName": "Jump, Jive an' Wail",
-        "artistName": "The Brian Setzer Orchestra",
-        "albumName": "The Dirty Boogie",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/7f/c5/43/7fc543bf-ee41-b3aa-81da-edbaf7995403/mzaf_7474708702167455145.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/1c/32/96/1c32968d-aadc-3eeb-552c-5604f7ccb3ea/00606949018320.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/jump-jive-an-wail/1440903312?i=1440903436&uo=4",
-        "source": "itunes"
-      },
-      "artists": [
-        "the-brian-setzer-orchestra"
-      ],
-      "venues": [
-        "hard-rock-cafe",
-        "universal-amphitheater",
-        "warner-theatre"
-      ],
-      "years": [
-        1995,
-        2002,
-        2017
-      ],
-      "tags": [
-        "#genre-outlier",
-        "#jazz-blues"
-      ],
-      "deepLinks": [
-        {
-          "label": "The Brian Setzer Orchestra",
-          "url": "/?scene=artists&artist=the-brian-setzer-orchestra",
-          "type": "artist"
-        },
-        {
-          "label": "Hard Rock Cafe",
-          "url": "/?scene=venues&venue=hard-rock-cafe",
-          "type": "venue"
-        },
-        {
-          "label": "Universal Amphitheater",
-          "url": "/?scene=venues&venue=universal-amphitheater",
-          "type": "venue"
-        },
-        {
-          "label": "1995",
-          "url": "/?scene=timeline&year=1995",
-          "type": "timeline"
-        }
-      ],
-      "relatedSlugs": [
-        "universal-amphitheater-5-shows-before-it-was-demolished",
-        "my-west-coast-chapter-26-concerts-over-11-years"
-      ],
-      "score": 40,
-      "detector": "genre-outlier",
-      "publishedAt": "2026-03-08T23:08:41.464Z",
-      "social": {
-        "hook": "Four Brian Setzer Orchestra shows in 22 years, in an archive that runs mostly on rock, electronic and reggae.",
-        "caption": "The Brian Setzer Orchestra is my most-seen swing act. Four shows, three decades, zero plan — a persistent outlier when 86% of my shows are rock, electronic or reggae.",
-        "beats": [
-          "Swing and blues are a sliver of my concert history, and most of that sliver is Brian Setzer.",
-          "Yet I saw The Brian Setzer Orchestra four times across 22 years — 1995, 1998, 2002, 2017.",
-          "The Greek Theatre in 1998 was the 'Dirty Boogie' era. By 2017 it was Christmas tours in DC.",
-          "86% of my shows are rock, electronic, or reggae. BSO's four nights are a small slice of the rest.",
-          "Sometimes what doesn't fit the pattern is the most honest thing in the record."
-        ],
-        "authoredAt": "2026-09-01T00:39:14.396Z"
-      },
-      "doNotSyndicate": "Show counts are out of date: the archive now holds 7 Brian Setzer Orchestra shows (1995–2024); this note says 4, ending in 2017. Rewrite on the site before it can syndicate (backlog claim sweep, 2026-10-11). Its social copy is also in the old voice and must be rewritten first (2026-12-05)."
-    },
-    {
-      "id": "venue-ghost-universal-amphitheater",
-      "slug": "universal-amphitheater-5-shows-before-it-was-demolished",
-      "category": "deep-cut",
-      "temporality": "evergreen",
-      "headline": "Universal Amphitheater: 4 Shows Before It Was Demolished",
-      "prose": "I saw four shows at the Universal Amphitheater across 14 years. Siouxsie and the Banshees opened my history there in December 1991, Tears For Fears and The Brian Setzer Orchestra came in between, and Tears For Fears closed it in November 2005. The building has since been demolished, so that November night is the last one I'll ever have there.",
-      "image": {
-        "url": "/images/venues/universalamphitheater-1.jpg",
-        "alt": "Universal Amphitheater",
-        "source": "venue",
-        "ref": "universal-amphitheater"
-      },
-      "audio": {
-        "trackName": "No One Is To Blame",
-        "artistName": "Howard Jones",
-        "albumName": "Action Replay",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fc/24/df/fc24dfce-89ca-8034-674c-cd7cb4817223/mzaf_7174615373798508312.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b4/30/b7/b430b70f-1cc8-b120-1217-6ada0096fe7a/5037300817439.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/no-one-is-to-blame/1764332125?i=1764332265&uo=4",
-        "source": "itunes"
-      },
-      "artists": [
-        "siouxsie-and-the-banshees",
-        "tears-for-fears",
-        "the-brian-setzer-orchestra"
-      ],
-      "venues": [
-        "universal-amphitheater"
-      ],
-      "years": [
-        1991,
-        1993,
-        2002,
-        2005
-      ],
-      "tags": [
-        "#venue-ghost",
-        "#demolished"
-      ],
-      "deepLinks": [
-        {
-          "label": "Siouxsie and the Banshees",
-          "url": "/?scene=artists&artist=siouxsie-and-the-banshees",
-          "type": "artist"
-        },
-        {
-          "label": "Tears for Fears",
-          "url": "/?scene=artists&artist=tears-for-fears",
-          "type": "artist"
-        },
-        {
-          "label": "Universal Amphitheater",
-          "url": "/?scene=venues&venue=universal-amphitheater",
-          "type": "venue"
-        },
-        {
-          "label": "1991",
-          "url": "/?scene=timeline&year=1991",
-          "type": "timeline"
-        }
-      ],
-      "relatedSlugs": [],
-      "score": 41,
-      "detector": "venue-ghost",
-      "publishedAt": "2026-03-03T05:36:00.000Z",
-      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
     },
     {
       "id": "venue-ghost-irvine-meadows",
