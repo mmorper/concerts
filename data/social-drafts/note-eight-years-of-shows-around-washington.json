@@ -1,8 +1,8 @@
 {
   "id": "note-eight-years-of-shows-around-washington",
   "kind": "note",
-  "hook": "The 9:30 Club is small and sounds great, and I went to 11 shows there between February 2010 and December 2017.",
-  "caption": "Work took me to the Washington area, and for almost eight years all 48 shows I saw were in Washington, Maryland and Virginia. I have seen Garbage six times and would pick the 9:30 Club in 2015.",
+  "hook": "For almost eight years every show I saw, 48 of them, was in Washington, Maryland or Virginia.",
+  "caption": "Work took me to the Washington area. I went to 11 shows at the 9:30 Club, and the Garbage show there in October 2015 is the one I would pick of the six times I have seen them.",
   "beats": [],
   "shows": [
     "2010-02-22",
@@ -63,5 +63,7 @@
       "length": 372,
       "limit": 2200
     }
-  }
+  },
+  "ownerNote": "Edited by hand before the owner read it, 2026-12-06, and approved by him as edited. Not re-run through the automated checks.",
+  "approvedOn": "2026-12-06"
 }
