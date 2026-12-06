@@ -29,7 +29,8 @@ Nothing blocks the page if a source fails — that section shows "pending" and t
 ## Daily refresh (the cron)
 
 - Schedule: **`0 6 * * *`** (06:00 UTC), defined in `workers/dashboard-refresh/wrangler.toml`.
-  The same file has a second cron, **`0 16 * * 1`**, for the weekly report (see "Owner email").
+  The same file has a second cron, **`0 16 * * MON`**, for the weekly report (see "Owner email").
+  Write the weekday as `MON`, never `1`: Cloudflare counts 1 = Sunday.
   `scheduled()` tells them apart by `event.cron`.
 - A snapshot older than **26h** shows a **stale** badge on the Overview.
 
