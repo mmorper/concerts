@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T18:41:07.197Z",
+  "updatedAt": "2026-12-06T20:15:29.356Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -118,6 +118,52 @@
           "severity": "review",
           "evidence": "No setlist is on record for the 2010-04-30 Black Cat show (only the 2003-09-20 setlist is documented), so claiming specific Porcupine songs were played that night is unsupported.",
           "replacement": "The songs still sounded urgent."
+        }
+      ]
+    },
+    {
+      "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
+      "hash": "e488d99f9c7532fc",
+      "checkedAt": "2026-12-06T20:15:29.356Z",
+      "issues": [
+        {
+          "field": "Hook",
+          "sentence": "The first time I saw Echo and the Bunnymen, in 1984, the show opened with a cellist alone on stage playing Never Stop.",
+          "kind": "personal-invented",
+          "severity": "review",
+          "evidence": "No setlist is on record for the 1984-09-08 show; the only setlist on record is for 2003-09-20, and it contains no song called 'Never Stop' nor mention of a cellist.",
+          "replacement": "The first time I saw Echo and the Bunnymen, in 1984, I had no idea it would be the first of three nights with them over the decades."
+        },
+        {
+          "field": "Caption",
+          "sentence": "I was about ten rows back at Irvine Meadows.",
+          "kind": "personal-invented",
+          "severity": "review",
+          "evidence": "Fact sheet lists crowd size/seating position as NOT IN THE DATA and not covered by owner-confirmed personal facts.",
+          "replacement": "I stood somewhere in that huge Irvine Meadows crowd."
+        }
+      ]
+    },
+    {
+      "slug": "eight-years-of-shows-around-washington",
+      "hash": "0f62d98b64bdd32d",
+      "checkedAt": "2026-12-06T20:15:14.709Z",
+      "issues": [
+        {
+          "field": "hook",
+          "sentence": "For almost eight years every show I saw, 48 of them, was in Washington, Maryland or Virginia.",
+          "kind": "contradicted",
+          "severity": "must-fix",
+          "evidence": "Shows by state: DC (34) + Maryland (15) + Virginia (6) = 55, not 48.",
+          "replacement": "For years, every show I saw was in Washington, Maryland or Virginia."
+        },
+        {
+          "field": "caption",
+          "sentence": "I went to 11 shows at the 9:30 Club, and the Garbage show there in October 2015 is the one I would pick of the six times I have seen them.",
+          "kind": "contradicted",
+          "severity": "must-fix",
+          "evidence": "EVERY SHOW AT 9:30 Club lists 13 shows, not 11.",
+          "replacement": "I went to 13 shows at the 9:30 Club, and the Garbage show there in October 2015 is the one I would pick of the six times I have seen them."
         }
       ]
     },

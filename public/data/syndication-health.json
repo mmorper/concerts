@@ -1,32 +1,33 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T18:29:23.841Z",
-  "lastRunAt": "2026-12-06T18:29:23.841Z",
+  "generatedAt": "2026-12-06T20:21:24.139Z",
+  "lastRunAt": "2026-12-06T20:21:24.139Z",
   "paused": false,
   "ledger": {
     "total": 313,
-    "posted": 36,
-    "seeded": 175,
+    "posted": 39,
+    "seeded": 172,
     "retracted": 102
   },
   "channels": [
     {
       "channel": "bluesky",
-      "lastSuccessAt": "2026-11-17T18:56:47.273Z",
-      "postedCount": 18,
+      "lastSuccessAt": "2026-12-06T20:15:34.512Z",
+      "postedCount": 19,
       "consecutiveFailures": 0
     },
     {
       "channel": "mastodon",
-      "lastSuccessAt": "2026-11-17T18:57:01.217Z",
-      "postedCount": 18,
+      "lastSuccessAt": "2026-12-06T20:18:34.510Z",
+      "postedCount": 19,
       "consecutiveFailures": 0
     },
     {
       "channel": "instagram",
-      "postedCount": 0,
+      "lastSuccessAt": "2026-12-06T20:21:24.136Z",
+      "postedCount": 1,
       "consecutiveFailures": 0
     }
   ],
-  "consecutiveBlockedRuns": 2
+  "consecutiveBlockedRuns": 0
 }

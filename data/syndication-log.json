@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T05:13:27.099Z",
+  "updatedAt": "2026-12-06T20:21:24.136Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -407,20 +407,30 @@
     {
       "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
       "platform": "bluesky",
-      "status": "seeded",
-      "seededAt": "2026-12-06T03:01:32.458Z"
+      "status": "posted",
+      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n3zn4s57tq2s",
+      "rkey": "3n3zn4s57tq2s",
+      "postedAt": "2026-12-06T20:15:34.512Z",
+      "tier": 2,
+      "source": "venue-archival"
     },
     {
       "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
       "platform": "instagram",
-      "status": "seeded",
-      "seededAt": "2026-12-06T03:01:32.458Z"
+      "status": "posted",
+      "uri": "18114722909266244",
+      "postedAt": "2026-12-06T20:21:24.136Z",
+      "tier": 2,
+      "source": "venue-archival"
     },
     {
       "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
       "platform": "mastodon",
-      "status": "seeded",
-      "seededAt": "2026-12-06T03:01:32.458Z"
+      "status": "posted",
+      "uri": "117741211755265615",
+      "postedAt": "2026-12-06T20:18:34.510Z",
+      "tier": 2,
+      "source": "venue-archival"
     },
     {
       "slug": "eight-years-of-shows-around-washington",
