@@ -5,7 +5,7 @@
   "shows": [
     "1998-08-08"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": false,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -33,5 +33,8 @@
   "proof": null,
   "unresolved": [],
   "ownerNote": "Edited by hand after the last revision, on the editor's points and the owner's own corrections of 2026-12-06.",
-  "approvedOn": "2026-12-06"
+  "approvedOn": "2026-12-06",
+  "replaces": [
+    "gwen-stefani-walked-on-for-the-brian-setzer-orchestra"
+  ]
 }

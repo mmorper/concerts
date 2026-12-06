@@ -178,15 +178,15 @@
       }
     },
     {
-      "id": "longevity-depeche-mode",
-      "slug": "depeche-mode-38-years-of-shows-2",
+      "id": "story-depeche-mode-and-the-rose-bowl-the-day-after-graduation",
+      "slug": "depeche-mode-four-times-and-the-rose-bowl-in-1988",
       "category": "personal",
       "temporality": "evergreen",
-      "headline": "Depeche Mode: 38 Years of Shows",
-      "prose": "I saw Depeche Mode first at Irvine Meadows in 1985, and the fourth time was at the Kia Forum in Inglewood, almost 38 years later in March 2023. Four shows, four different venues, and \"Everything Counts\" was played at every one.",
+      "headline": "Depeche Mode four times, and the Rose Bowl in 1988",
+      "prose": "I spent my first day out of high school at the Rose Bowl in a crowd of 100,000, watching Depeche Mode. That was June 1988, and the show was recorded for the live album *101*. Thomas Dolby, Wire and OMD played before them. Of the four times I have seen Depeche Mode, that is the one I single out.\n\nThe other three were Irvine Meadows in 1985, Staples Center in 2005 and the Kia Forum in 2023, which I went to with my wife. They played Just Can't Get Enough and Everything Counts all four nights.",
       "image": {
         "url": "/images/shows/2023-03-28-depeche-mode-01.jpg",
-        "alt": "Depeche Mode",
+        "alt": "Depeche Mode at Kia Forum",
         "source": "show",
         "ref": "depeche-mode",
         "credit": "Mike Morper · 28 March 2023",
@@ -198,17 +198,12 @@
           "y": 0
         }
       },
-      "audio": {
-        "trackName": "Enjoy the Silence",
-        "artistName": "Depeche Mode",
-        "albumName": "Violator (Deluxe)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/35/c7/2835c757-1235-6c93-66ca-49333342ffe1/mzaf_9241866861716136460.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/5c/0e/66/5c0e66c0-d383-5641-3ec0-4bdb629c49ad/886445705119.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/enjoy-the-silence/1174246686?i=1174246889&uo=4",
-        "source": "itunes"
-      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
-        "depeche-mode"
+        "depeche-mode",
+        "thomas-dolby",
+        "wire",
+        "omd"
       ],
       "venues": [
         "irvine-meadows",
@@ -223,9 +218,7 @@
         2023
       ],
       "tags": [
-        "#artist-longevity",
-        "#multi-decade",
-        "#never-left"
+        "#story"
       ],
       "deepLinks": [
         {
@@ -234,27 +227,68 @@
           "type": "artist"
         },
         {
+          "label": "Thomas Dolby",
+          "url": "/?scene=artists&artist=thomas-dolby",
+          "type": "artist"
+        },
+        {
+          "label": "Wire",
+          "url": "/?scene=artists&artist=wire",
+          "type": "artist"
+        },
+        {
+          "label": "OMD",
+          "url": "/?scene=artists&artist=omd",
+          "type": "artist"
+        },
+        {
           "label": "Irvine Meadows",
           "url": "/?scene=venues&venue=irvine-meadows",
           "type": "venue"
         },
         {
-          "label": "The Rose Bowl",
-          "url": "/?scene=venues&venue=the-rose-bowl",
+          "label": "Staples Center",
+          "url": "/?scene=venues&venue=staples-center",
           "type": "venue"
         },
         {
-          "label": "1985",
-          "url": "/?scene=timeline&year=1985",
-          "type": "timeline"
+          "label": "Kia Forum",
+          "url": "/?scene=venues&venue=kia-forum",
+          "type": "venue"
+        },
+        {
+          "label": "Just Can't Get Enough",
+          "url": "/?scene=artists&artist=depeche-mode&show=2023-03-28",
+          "type": "setlist"
+        },
+        {
+          "label": "Everything Counts",
+          "url": "/?scene=artists&artist=depeche-mode&show=2023-03-28",
+          "type": "setlist"
+        },
+        {
+          "label": "Depeche Mode setlist, March 2023",
+          "url": "/?scene=artists&artist=depeche-mode&show=2023-03-28",
+          "type": "setlist"
+        },
+        {
+          "label": "Depeche Mode setlist, November 2005",
+          "url": "/?scene=artists&artist=depeche-mode&show=2005-11-22",
+          "type": "setlist"
+        },
+        {
+          "label": "Depeche Mode setlist, June 1988",
+          "url": "/?scene=artists&artist=depeche-mode&show=1988-06-18",
+          "type": "setlist"
         }
       ],
       "relatedSlugs": [],
-      "score": 41,
-      "detector": "artist-longevity",
-      "publishedAt": "2026-11-23T19:58:10.235Z",
-      "factsAsOf": "2026-11-23T19:58:10.236Z",
-      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
+      "formerSlugs": [
+        "depeche-mode-38-years-of-shows-2"
+      ],
+      "score": 36.5,
+      "detector": "story",
+      "publishedAt": "2026-11-23T12:00:00.000Z"
     },
     {
       "id": "story-the-english-beat-on-ten-bills-half-of-them-under-someone-els",
@@ -605,39 +639,21 @@
       }
     },
     {
-      "id": "guest-bridge-gwen-stefani-brian-setzer-you-re-the-boss",
-      "slug": "gwen-stefani-walked-on-for-the-brian-setzer-orchestra",
-      "category": "cultural",
+      "id": "story-gwen-stefani-walking-on-with-the-brian-setzer-orchestra",
+      "slug": "gwen-stefani-at-the-greek-with-the-brian-setzer-orchestra",
+      "category": "personal",
       "temporality": "evergreen",
-      "headline": "Gwen Stefani Walked On for The Brian Setzer Orchestra",
-      "prose": "On August 8, 1998 at the Greek Theatre, Gwen Stefani walked on with The Brian Setzer Orchestra for \"You're the Boss.\" My wife had seen her ten years earlier, with No Doubt at Disneyland in 1988.",
+      "headline": "Gwen Stefani at the Greek with The Brian Setzer Orchestra",
+      "prose": "At the Greek Theatre in August 1998, Gwen Stefani came out with The Brian Setzer Orchestra for You're the Boss, and I thought it was cool. My wife was with me that night. She had seen Stefani's band, No Doubt, at Disneyland in 1988, a show I was not at.",
       "image": {
-        "url": "/images/shows/2017-11-25-the-brian-setzer-orchestra-01.jpg",
-        "alt": "The Brian Setzer Orchestra",
-        "source": "show",
-        "ref": "the-brian-setzer-orchestra",
-        "credit": "Mike Morper · 25 November 2017",
-        "shotOn": "2017-11-25",
-        "crop": {
-          "h": 0.9168,
-          "w": 0.5512,
-          "x": 0.0855,
-          "y": 0
-        }
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdH6LRAjXjDrEfBc235rByQodrIR1VtKAQBfiDAwyT8WOsgZUA3izZJmc-gbsWx3jIGyoZIzO9IqfcElAqMTY_bW4ph6TcTSu94zsB1gSFpf3FiDTFa15ou7tHjma-Q7mGeCR9g=s4800-h1200",
+        "alt": "Greek Theatre",
+        "source": "venue",
+        "ref": "greek-theatre"
       },
-      "audio": {
-        "trackName": "You're the Boss",
-        "artistName": "The Brian Setzer Orchestra",
-        "albumName": "The Dirty Boogie",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/59/69/ae/5969aeb9-2864-cb34-b144-b844ca65a71d/mzaf_271781668496872672.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/1c/32/96/1c32968d-aadc-3eeb-552c-5604f7ccb3ea/00606949018320.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/youre-the-boss/1440903312?i=1440903442&uo=4",
-        "source": "itunes",
-        "role": "subject"
-      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
-        "the-brian-setzer-orchestra",
-        "gwen-stefani"
+        "the-brian-setzer-orchestra"
       ],
       "venues": [
         "greek-theatre"
@@ -646,9 +662,7 @@
         1998
       ],
       "tags": [
-        "#guest-bridge",
-        "#walk-on",
-        "#shares-member"
+        "#story"
       ],
       "deepLinks": [
         {
@@ -657,32 +671,28 @@
           "type": "artist"
         },
         {
-          "label": "Gwen Stefani",
-          "url": "/?scene=artists&artist=gwen-stefani",
-          "type": "artist"
-        },
-        {
           "label": "Greek Theatre",
           "url": "/?scene=venues&venue=greek-theatre",
           "type": "venue"
         },
         {
-          "label": "August 8, 1998",
+          "label": "You're the Boss",
           "url": "/?scene=artists&artist=the-brian-setzer-orchestra&show=1998-08-08",
           "type": "setlist"
         },
         {
-          "label": "1998",
-          "url": "/?scene=timeline&year=1998",
-          "type": "timeline"
+          "label": "The Brian Setzer Orchestra setlist, August 1998",
+          "url": "/?scene=artists&artist=the-brian-setzer-orchestra&show=1998-08-08",
+          "type": "setlist"
         }
       ],
       "relatedSlugs": [],
-      "score": 29,
-      "detector": "guest-bridge",
-      "publishedAt": "2026-10-12T17:31:25.657Z",
-      "factsAsOf": "2026-10-12T17:31:25.659Z",
-      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
+      "formerSlugs": [
+        "gwen-stefani-walked-on-for-the-brian-setzer-orchestra"
+      ],
+      "score": 36.3,
+      "detector": "story",
+      "publishedAt": "2026-10-12T12:00:00.000Z"
     },
     {
       "id": "story-thompson-twins-and-blancmange-on-one-bill-in-glasgow-forty-y",
@@ -975,48 +985,51 @@
       "doNotSyndicate": "Social copy is in the old voice (written before the 2026-12 rework). Held until the hook, caption and beats are rewritten."
     },
     {
-      "id": "road-tested-social-distortion-2024-12-05",
-      "slug": "social-distortion-1-4-years-before-born-to-kill",
-      "category": "cultural",
+      "id": "story-social-distortion-from-the-quad-at-cal-state-fullerton",
+      "slug": "social-distortion-from-the-quad-at-cal-state-fullerton-to-the-belasco",
+      "category": "personal",
       "temporality": "evergreen",
-      "headline": "Social Distortion — 1.4 Years Before Born to Kill",
-      "prose": "At The Belasco in Los Angeles on December 6, 2024, I heard four tracks from *Born to Kill* 518 days before the record came out: \"Tonight,\" \"Over You,\" \"The Way Things Were,\" and the title track, in an 18-song set.",
+      "headline": "Social Distortion, from the quad at Cal State Fullerton to The Belasco",
+      "prose": "I have seen Social Distortion eight times. The first was in September 1990, a free show in the quad at Cal State Fullerton while I was going to school there. I only knew a few of their songs, and Story of My Life and Ball and Chain had not made them big yet. They are a Fullerton band and I was born in Fullerton, so it was cool to see them there.\n\nThe eighth was at The Belasco in Los Angeles in December 2024, thirty-four years later, and my wife came with me. They played Story of My Life and Ball and Chain that night. They also played four songs that came out later on the album *Born to Kill*: Tonight, Over You, The Way Things Were and the title track.",
       "image": {
-        "url": "/images/shows/2024-12-06-social-distortion-02.jpg",
-        "alt": "Social Distortion",
+        "url": "/images/shows/2024-12-06-social-distortion-03.jpg",
+        "alt": "Social Distortion at The Belasco",
         "source": "show",
         "ref": "social-distortion",
         "credit": "Mike Morper · 6 December 2024",
         "shotOn": "2024-12-06",
         "crop": {
-          "h": 1,
-          "w": 0.5039,
-          "x": 0.3058,
-          "y": 0
+          "h": 0.8333,
+          "w": 0.5,
+          "x": 0.2296,
+          "y": 0.1667
         }
       },
-      "audio": {
-        "trackName": "Born to Kill",
-        "artistName": "Social Distortion",
-        "albumName": "Born to Kill",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/27/d8/e3/27d8e3bb-592a-a1be-91ac-3fa750127321/mzaf_1810468630697880797.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b6/b1/40/b6b140b8-c3fe-eeae-a73f-7500c5b1f3db/0045778736867.png/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/born-to-kill/1873280355?i=1873280357&uo=4",
-        "source": "itunes",
-        "role": "subject"
-      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "social-distortion"
       ],
       "venues": [
+        "cal-state-fullerton",
+        "hard-rock-hotel-las-vegas",
+        "9-30-club",
+        "the-fillmore-silver-spring",
+        "huntington-state-beach",
+        "house-of-blues-anaheim",
         "the-belasco"
       ],
       "years": [
+        1990,
+        2005,
+        2010,
+        2012,
+        2015,
+        2018,
+        2022,
         2024
       ],
       "tags": [
-        "#road-tested",
-        "#before-the-record"
+        "#story"
       ],
       "deepLinks": [
         {
@@ -1025,100 +1038,122 @@
           "type": "artist"
         },
         {
+          "label": "Cal State Fullerton",
+          "url": "/?scene=venues&venue=cal-state-fullerton",
+          "type": "venue"
+        },
+        {
           "label": "The Belasco",
           "url": "/?scene=venues&venue=the-belasco",
           "type": "venue"
         },
         {
-          "label": "December 6, 2024",
+          "label": "Story of My Life",
           "url": "/?scene=artists&artist=social-distortion&show=2024-12-06",
           "type": "setlist"
         },
         {
-          "label": "2024",
-          "url": "/?scene=timeline&year=2024",
-          "type": "timeline"
+          "label": "Ball and Chain",
+          "url": "/?scene=artists&artist=social-distortion&show=2024-12-06",
+          "type": "setlist"
+        },
+        {
+          "label": "Born to Kill",
+          "url": "/?scene=artists&artist=social-distortion&show=2024-12-06",
+          "type": "setlist"
+        },
+        {
+          "label": "Over You",
+          "url": "/?scene=artists&artist=social-distortion&show=2024-12-06",
+          "type": "setlist"
+        },
+        {
+          "label": "The Way Things Were",
+          "url": "/?scene=artists&artist=social-distortion&show=2024-12-06",
+          "type": "setlist"
+        },
+        {
+          "label": "Social Distortion setlist, December 2024",
+          "url": "/?scene=artists&artist=social-distortion&show=2024-12-06",
+          "type": "setlist"
+        },
+        {
+          "label": "Social Distortion setlist, December 2022",
+          "url": "/?scene=artists&artist=social-distortion&show=2022-12-08",
+          "type": "setlist"
+        },
+        {
+          "label": "Social Distortion setlist, October 2018",
+          "url": "/?scene=artists&artist=social-distortion&show=2018-10-28",
+          "type": "setlist"
         }
       ],
-      "relatedSlugs": [
+      "relatedSlugs": [],
+      "formerSlugs": [
+        "social-distortion-1-4-years-before-born-to-kill",
         "social-distortion-34-years-of-shows"
       ],
-      "score": 31,
-      "detector": "road-tested",
-      "publishedAt": "2026-08-17T08:46:30.786Z",
-      "social": {
-        "hook": "Four songs from an album that wouldn't exist for another 518 days.",
-        "caption": "Social Distortion dropped 'Tonight,' 'Over You,' 'The Way Things Were,' and 'Born to Kill' into an 18-song set at The Belasco. The crowd had no idea they were the test.",
-        "beats": [
-          "December 6, 2024. Social Distortion. An 18-song set at The Belasco in Los Angeles.",
-          "Four of those songs had no release date, no label announcement, no album behind them.",
-          "'Tonight,' 'Over You,' 'The Way Things Were,' and 'Born to Kill' — played like they'd been in the set for years.",
-          "Born to Kill wouldn't be in anyone's hands for another 518 days.",
-          "A band formed in 1978 doesn't audition new material. They road-test it. We were the test."
-        ],
-        "authoredAt": "2026-09-01T00:34:08.425Z"
-      },
-      "doNotSyndicate": "Social copy is in the old voice (written before the 2026-12 rework). Held until the hook, caption and beats are rewritten."
+      "score": 36.6,
+      "detector": "story",
+      "publishedAt": "2026-08-17T12:00:00.000Z"
     },
     {
-      "id": "full-circle-notorious-nile-rodgers-duran-duran",
-      "slug": "notorious-nile-rodgers-and-duran-duran-39-years-apart",
-      "category": "cultural",
+      "id": "story-notorious-from-duran-duran-and-from-nile-rodgers",
+      "slug": "notorious-from-duran-duran-and-from-nile-rodgers",
+      "category": "personal",
       "temporality": "evergreen",
-      "headline": "\"Notorious\": Duran Duran, Then Nile Rodgers",
-      "prose": "Duran Duran wrote \"Notorious\" and Nile Rodgers produced it. I heard Duran Duran play it in 2003 and again at the Nokia Center in Los Angeles in 2008. In July 2026 I heard Rodgers play it at the Pacific Amphitheatre.",
+      "headline": "Notorious, from Duran Duran and from Nile Rodgers",
+      "prose": "Nile Rodgers produced Duran Duran's Notorious, and I have heard both of them play it. My wife and I saw Duran Duran at the Nokia Center in Los Angeles in May 2008, and they played it late in the set, between Tempted and Girls on Film.\n\nEighteen years later we were at Pacific Amphitheatre in Costa Mesa for Nile Rodgers. It was an outstanding show. He played songs by Chic, Diana Ross, Sister Sledge, Madonna, David Bowie and Daft Punk, and that was only part of the catalog he went through. About halfway through, right after Lost in Music, he played Notorious. He has been behind a lot of talented performers, and I already knew Duran Duran were among them.",
       "image": {
-        "url": "/images/shows/2026-07-31-nile-rodgers-06.jpg",
-        "alt": "Nile Rodgers",
+        "url": "/images/shows/2026-07-31-nile-rodgers-05.jpg",
+        "alt": "Nile Rodgers at Pacific Amphitheatre",
         "source": "show",
         "ref": "nile-rodgers",
         "credit": "Mike Morper · 31 July 2026",
         "shotOn": "2026-07-31",
         "crop": {
-          "x": 0.2397,
+          "x": 0.0486,
           "y": 0,
-          "w": 0.4996,
-          "h": 0.832
+          "w": 0.75,
+          "h": 0.7029
         }
       },
-      "audio": {
-        "trackName": "Notorious",
-        "artistName": "Duran Duran",
-        "albumName": "Notorious (Deluxe Edition)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/e9/1d/ce/e91dce3b-8066-5c58-f15f-ba2f30f583ec/mzaf_11055301800655526648.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Features114/v4/49/26/42/492642df-7519-ce37-15bc-d029ff0af1a1/dj.wjnirksf.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/notorious/693606394?i=693606402&uo=4",
-        "source": "itunes",
-        "role": "subject"
-      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
-        "nile-rodgers",
-        "duran-duran"
+        "duran-duran",
+        "nile-rodgers"
       ],
       "venues": [
-        "pacific-amphitheatre",
         "nokia-center",
-        "hyundai-pavilion"
+        "pacific-amphitheatre"
       ],
       "years": [
-        2003,
         2008,
         2026
       ],
       "tags": [
-        "#full-circle",
-        "#cover"
+        "#story"
       ],
       "deepLinks": [
+        {
+          "label": "Duran Duran",
+          "url": "/?scene=artists&artist=duran-duran",
+          "type": "artist"
+        },
         {
           "label": "Nile Rodgers",
           "url": "/?scene=artists&artist=nile-rodgers",
           "type": "artist"
         },
         {
-          "label": "Duran Duran",
-          "url": "/?scene=artists&artist=duran-duran",
-          "type": "artist"
+          "label": "Nokia Center",
+          "url": "/?scene=venues&venue=nokia-center",
+          "type": "venue"
+        },
+        {
+          "label": "Girls on Film",
+          "url": "/?scene=artists&artist=duran-duran&show=2008-05-04",
+          "type": "setlist"
         },
         {
           "label": "Pacific Amphitheatre",
@@ -1126,21 +1161,28 @@
           "type": "venue"
         },
         {
-          "label": "July 31, 2026",
+          "label": "Lost in Music",
           "url": "/?scene=artists&artist=nile-rodgers&show=2026-07-31",
           "type": "setlist"
         },
         {
-          "label": "2003",
-          "url": "/?scene=timeline&year=2003",
-          "type": "timeline"
+          "label": "Nile Rodgers setlist, July 2026",
+          "url": "/?scene=artists&artist=nile-rodgers&show=2026-07-31",
+          "type": "setlist"
+        },
+        {
+          "label": "Duran Duran setlist, May 2008",
+          "url": "/?scene=artists&artist=duran-duran&show=2008-05-04",
+          "type": "setlist"
         }
       ],
       "relatedSlugs": [],
-      "score": 34,
-      "detector": "full-circle",
-      "publishedAt": "2026-08-10T09:25:37.420Z",
-      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
+      "formerSlugs": [
+        "notorious-nile-rodgers-and-duran-duran-39-years-apart"
+      ],
+      "score": 36.5,
+      "detector": "story",
+      "publishedAt": "2026-08-10T12:00:00.000Z"
     },
     {
       "id": "story-terri-nunn-walking-on-with-devo-after-five-berlin-bills",
@@ -2016,45 +2058,40 @@
       }
     },
     {
-      "id": "drought-comeback-echo-and-the-bunnymen",
-      "slug": "echo-and-the-bunnymen-26-years-between-shows",
+      "id": "story-echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
+      "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
       "category": "personal",
       "temporality": "evergreen",
-      "headline": "Echo and the Bunnymen: 26 Years Between Headline Shows",
-      "prose": "I caught Echo and the Bunnymen at Irvine Meadows in 1984. I saw them again 19 years later as one of The Cure's openers in 2003, but it took 26 years to see them headline again, at The Black Cat in D.C. in 2010.",
+      "headline": "Echo and the Bunnymen, and a cello at Irvine Meadows",
+      "prose": "My first Echo and the Bunnymen show was at Irvine Meadows in September 1984, and it opened with a cellist alone at center stage. With no band beside him, he played Never Stop. I watched from around the tenth row, and I thought the whole show was amazing.\n\nI saw them twice more. Nineteen years later they were one of the fifteen acts on the Cure's day at Hyundai Pavilion, and Never Stop was not in their set. Then in April 2010 I saw them at The Black Cat in Washington, with Hatcham Social and Kelley Stoltz on the bill.",
       "image": {
-        "url": "https://r2.theaudiodb.com/images/media/artist/thumb/22zdag1638977527.jpg",
-        "alt": "Echo & The Bunnymen",
-        "source": "artist",
-        "ref": "echo-and-the-bunnymen"
+        "url": "/images/venues/irvinemeadows-1.jpg",
+        "alt": "Irvine Meadows",
+        "source": "venue",
+        "ref": "irvine-meadows"
       },
-      "audio": {
-        "trackName": "Lips Like Sugar",
-        "artistName": "Echo and the Bunnymen",
-        "albumName": "Echo & the Bunnymen (Bonus Tracks Edition) [2004 Remaster]",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3c/c1/91/3cc191c2-d459-e596-afc3-0ec61582eb03/mzaf_7599854564460017285.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Features4/v4/fd/ad/1c/fdad1c4a-8878-3f2f-0b31-ec0e5d61d96c/dj.yzybcgmc.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/lips-like-sugar/31740074?i=31740091&uo=4",
-        "source": "itunes"
-      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
-        "echo-and-the-bunnymen"
+        "echo-and-the-bunnymen",
+        "hatcham-social",
+        "kelley-stoltz"
       ],
       "venues": [
         "irvine-meadows",
+        "hyundai-pavilion",
         "the-black-cat"
       ],
       "years": [
         1984,
+        2003,
         2010
       ],
       "tags": [
-        "#drought",
-        "#comeback"
+        "#story"
       ],
       "deepLinks": [
         {
-          "label": "Echo & The Bunnymen",
+          "label": "Echo and the Bunnymen",
           "url": "/?scene=artists&artist=echo-and-the-bunnymen",
           "type": "artist"
         },
@@ -2064,58 +2101,49 @@
           "type": "venue"
         },
         {
+          "label": "Hyundai Pavilion",
+          "url": "/?scene=venues&venue=hyundai-pavilion",
+          "type": "venue"
+        },
+        {
           "label": "The Black Cat",
           "url": "/?scene=venues&venue=the-black-cat",
           "type": "venue"
         },
         {
-          "label": "1984",
-          "url": "/?scene=timeline&year=1984",
-          "type": "timeline"
+          "label": "Hatcham Social",
+          "url": "/?scene=artists&artist=hatcham-social",
+          "type": "artist"
+        },
+        {
+          "label": "Kelley Stoltz",
+          "url": "/?scene=artists&artist=kelley-stoltz",
+          "type": "artist"
         }
       ],
-      "relatedSlugs": [
-        "irvine-meadows-16-shows-before-it-was-demolished"
+      "relatedSlugs": [],
+      "formerSlugs": [
+        "echo-and-the-bunnymen-26-years-between-shows"
       ],
-      "score": 41,
-      "detector": "drought-comeback",
-      "publishedAt": "2026-03-08T23:15:48.360Z",
-      "social": {
-        "hook": "Echo and the Bunnymen headlined for me in 1984 and 2010. In 2003 they opened for The Cure.",
-        "caption": "The 1984 show was an amphitheater in California, 2003 a slot on The Cure's bill, 2010 The Black Cat in D.C. The voice had weathered; the songs hadn't moved.",
-        "beats": [
-          "Irvine Meadows, 1984. Post-punk that still felt like it was inventing itself.",
-          "Then 19 years until I saw them again, opening for The Cure in 2003.",
-          "The Black Cat, Washington D.C., 2010. A club, not an amphitheater.",
-          "McCulloch's voice had aged. The songs from Porcupine had not.",
-          "Some bands stay on your internal soundtrack whether you show up or not."
-        ],
-        "authoredAt": "2026-08-31T20:52:06.985Z"
-      },
-      "doNotSyndicate": "Social copy is in the old voice (written before the 2026-12 rework). Held until the hook, caption and beats are rewritten."
+      "score": 36.8,
+      "detector": "story",
+      "publishedAt": "2026-03-08T12:00:00.000Z",
+      "factsAsOf": "2026-12-06T02:12:35.249Z"
     },
     {
-      "id": "venue-ghost-irvine-meadows",
-      "slug": "irvine-meadows-16-shows-before-it-was-demolished",
-      "category": "deep-cut",
+      "id": "story-irvine-meadows-my-first-venue",
+      "slug": "irvine-meadows-where-i-saw-my-first-shows",
+      "category": "personal",
       "temporality": "evergreen",
-      "headline": "Irvine Meadows: 13 Shows Before It Was Demolished",
-      "prose": "I saw 13 shows at Irvine Meadows between 1984 and 2003, from Adam Ant in April 1984 to Peter Gabriel in June 2003, before the venue was demolished in 2016. Ten different headliners, heavy on new wave and post-punk: Thompson Twins, Billy Idol, Echo and the Bunnymen, Depeche Mode. It's housing now.",
+      "headline": "Irvine Meadows, where I saw my first shows",
+      "prose": "I saw thirteen shows at Irvine Meadows, and eight of them were in 1984 and 1985. The first, Adam Ant in April 1984, was my first concert anywhere. I was in seventh grade, and my neighbor's older brother took the two of us. It was cold, and the whole crowd had jackets on. Adam Ant had a clear, cube-shaped tank of water on the stage, and at some point he stripped and got in.\n\nSeven more followed by the end of 1985: Thompson Twins twice, Billy Idol, Echo and the Bunnymen, Depeche Mode, Howard Jones and New Order.\n\nThe other five were Erasure in 1990, Jimmy Buffett in 1991, 1995 and 1997, and Peter Gabriel in June 2003. My wife came to the 1995 Buffett show and to Peter Gabriel, and she saw three other shows there that I did not go to.\n\nIrvine Meadows had seats and a lawn, and so many great artists played there. It was a special place, and I was sad when it closed. Metal bleachers in a parking lot at the Great Park are no match for it.",
       "image": {
         "url": "/images/venues/irvinemeadows-1.jpg",
         "alt": "Irvine Meadows",
         "source": "venue",
         "ref": "irvine-meadows"
       },
-      "audio": {
-        "trackName": "Goody Two Shoes",
-        "artistName": "Adam Ant",
-        "albumName": "The Essential Adam Ant",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/15/4f/be/154fbe11-e98b-d65e-e933-fb03516b2dfc/mzaf_3769504448482768076.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/09/de/b4/09deb44c-e956-6d43-e4cf-840784faf7d7/mzi.ogdifckc.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/goody-two-shoes/391324319?i=391324334&uo=4",
-        "source": "itunes"
-      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "adam-ant",
         "thompson-twins",
@@ -2133,12 +2161,6 @@
       ],
       "years": [
         1984,
-        1984,
-        1984,
-        1984,
-        1985,
-        1985,
-        1985,
         1985,
         1990,
         1991,
@@ -2147,10 +2169,14 @@
         2003
       ],
       "tags": [
-        "#venue-ghost",
-        "#demolished"
+        "#story"
       ],
       "deepLinks": [
+        {
+          "label": "Irvine Meadows",
+          "url": "/?scene=venues&venue=irvine-meadows",
+          "type": "venue"
+        },
         {
           "label": "Adam Ant",
           "url": "/?scene=artists&artist=adam-ant",
@@ -2167,21 +2193,63 @@
           "type": "artist"
         },
         {
-          "label": "Irvine Meadows",
-          "url": "/?scene=venues&venue=irvine-meadows",
-          "type": "venue"
+          "label": "Echo and the Bunnymen",
+          "url": "/?scene=artists&artist=echo-and-the-bunnymen",
+          "type": "artist"
         },
         {
-          "label": "1984",
-          "url": "/?scene=timeline&year=1984",
-          "type": "timeline"
+          "label": "Depeche Mode",
+          "url": "/?scene=artists&artist=depeche-mode",
+          "type": "artist"
+        },
+        {
+          "label": "Howard Jones",
+          "url": "/?scene=artists&artist=howard-jones",
+          "type": "artist"
+        },
+        {
+          "label": "New Order",
+          "url": "/?scene=artists&artist=new-order",
+          "type": "artist"
+        },
+        {
+          "label": "Erasure",
+          "url": "/?scene=artists&artist=erasure",
+          "type": "artist"
+        },
+        {
+          "label": "Jimmy Buffett",
+          "url": "/?scene=artists&artist=jimmy-buffett",
+          "type": "artist"
+        },
+        {
+          "label": "Peter Gabriel",
+          "url": "/?scene=artists&artist=peter-gabriel",
+          "type": "artist"
+        },
+        {
+          "label": "Peter Gabriel setlist, June 2003",
+          "url": "/?scene=artists&artist=peter-gabriel&show=2003-06-08",
+          "type": "setlist"
+        },
+        {
+          "label": "Jimmy Buffett setlist, October 1997",
+          "url": "/?scene=artists&artist=jimmy-buffett&show=1997-10-25",
+          "type": "setlist"
+        },
+        {
+          "label": "Jimmy Buffett setlist, June 1991",
+          "url": "/?scene=artists&artist=jimmy-buffett&show=1991-06-21",
+          "type": "setlist"
         }
       ],
       "relatedSlugs": [],
-      "score": 39,
-      "detector": "venue-ghost",
-      "publishedAt": "2026-02-24T20:00:00.000Z",
-      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
+      "formerSlugs": [
+        "irvine-meadows-16-shows-before-it-was-demolished"
+      ],
+      "score": 36.6,
+      "detector": "story",
+      "publishedAt": "2026-02-24T12:00:00.000Z"
     },
     {
       "id": "drought-comeback-the-smithereens",
@@ -2245,8 +2313,8 @@
         }
       ],
       "relatedSlugs": [
-        "howard-jones-39-years-of-shows",
-        "my-west-coast-chapter-26-concerts-over-11-years"
+        "five-howard-jones-shows-1985-to-2024",
+        "eight-years-of-shows-around-washington"
       ],
       "score": 41,
       "detector": "drought-comeback",
@@ -2266,37 +2334,31 @@
       "doNotSyndicate": "Social copy is in the old voice (written before the 2026-12 rework). Held until the hook, caption and beats are rewritten."
     },
     {
-      "id": "longevity-howard-jones",
-      "slug": "howard-jones-39-years-of-shows",
+      "id": "story-howard-jones-five-times-and-never-the-same-show",
+      "slug": "five-howard-jones-shows-1985-to-2024",
       "category": "personal",
       "temporality": "evergreen",
-      "headline": "Howard Jones: 39 Years of Shows",
-      "prose": "I first caught Howard Jones at Irvine Meadows in 1985, in his \"Dream Into Action\" era. I saw him five times across 39 years; the fifth was at the YouTube Theatre in Inglewood in August 2024.",
+      "headline": "Five Howard Jones shows, 1985 to 2024",
+      "prose": "I have seen Howard Jones five times. The first was at Irvine Meadows in June 1985. After that came The Coach House in 2006, the Howard Theater and The Hamilton Live in Washington in 2012 and 2016, and YouTube Theatre in Inglewood in August 2024, where he shared the bill with ABC and Haircut 100. That last one was thirty-nine years after the first.\n\nMy wife was with me for all but the first. She also saw him at the Universal Amphitheater in 1989, and I was not at that one.\n\nHe rearranges his songs for each show, so it is a different experience each time. He has reinvented himself along the way, and he is consistently outstanding.",
       "image": {
-        "url": "/images/shows/2012-07-05-howard-jones-01.jpg",
-        "alt": "Howard Jones",
+        "url": "/images/shows/2024-08-20-howard-jones-03.jpg",
+        "alt": "Howard Jones at YouTube Theatre",
         "source": "show",
         "ref": "howard-jones",
-        "credit": "Mike Morper · 5 July 2012",
-        "shotOn": "2012-07-05",
+        "credit": "Mike Morper · 20 August 2024",
+        "shotOn": "2024-08-20",
         "crop": {
           "x": 0,
-          "y": 0,
-          "w": 0.8,
-          "h": 1
+          "y": 0.0856,
+          "w": 1,
+          "h": 0.7034
         }
       },
-      "audio": {
-        "trackName": "No One Is To Blame",
-        "artistName": "Howard Jones",
-        "albumName": "Action Replay",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fc/24/df/fc24dfce-89ca-8034-674c-cd7cb4817223/mzaf_7174615373798508312.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b4/30/b7/b430b70f-1cc8-b120-1217-6ada0096fe7a/5037300817439.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/no-one-is-to-blame/1764332125?i=1764332265&uo=4",
-        "source": "itunes"
-      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
-        "howard-jones"
+        "howard-jones",
+        "abc",
+        "haircut-100"
       ],
       "venues": [
         "irvine-meadows",
@@ -2313,8 +2375,7 @@
         2024
       ],
       "tags": [
-        "#artist-longevity",
-        "#multi-decade"
+        "#story"
       ],
       "deepLinks": [
         {
@@ -2328,271 +2389,105 @@
           "type": "venue"
         },
         {
-          "label": "1985",
-          "url": "/?scene=timeline&year=1985",
-          "type": "timeline"
-        }
-      ],
-      "relatedSlugs": [
-        "depeche-mode-38-years-of-shows-2"
-      ],
-      "score": 39,
-      "detector": "artist-longevity",
-      "publishedAt": "2026-01-28T02:24:00.000Z",
-      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
-    },
-    {
-      "id": "longevity-social-distortion",
-      "slug": "social-distortion-34-years-of-shows",
-      "category": "personal",
-      "temporality": "evergreen",
-      "headline": "Social Distortion: 34 Years of Shows",
-      "prose": "I first caught Social Distortion at Cal State Fullerton in 1990, less than six months after their self-titled album came out. Eight shows across 34 years; the eighth was in December 2024 at The Belasco.",
-      "image": {
-        "url": "/images/shows/2024-12-06-social-distortion-02.jpg",
-        "alt": "Social Distortion",
-        "source": "show",
-        "ref": "social-distortion",
-        "credit": "Mike Morper · 6 December 2024",
-        "shotOn": "2024-12-06",
-        "crop": {
-          "h": 1,
-          "w": 0.5039,
-          "x": 0.3058,
-          "y": 0
-        }
-      },
-      "audio": {
-        "trackName": "Ball and Chain",
-        "artistName": "Social Distortion",
-        "albumName": "Social Distortion",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/06/ba/12/06ba12b1-5067-7e82-194c-5eae9ee98577/mzaf_8457712484241926193.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d2/8f/e3/d28fe3a5-f99f-227c-263f-1485756de8eb/mzi.goczaxyx.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/ball-and-chain/197984051?i=197986000&uo=4",
-        "source": "itunes"
-      },
-      "artists": [
-        "social-distortion"
-      ],
-      "venues": [
-        "cal-state-fullerton",
-        "hard-rock-hotel-las-vegas",
-        "9-30-club",
-        "the-fillmore-silver-spring",
-        "huntington-state-beach",
-        "house-of-blues-anaheim",
-        "the-belasco"
-      ],
-      "years": [
-        1990,
-        2005,
-        2010,
-        2012,
-        2015,
-        2018,
-        2022,
-        2024
-      ],
-      "tags": [
-        "#artist-longevity",
-        "#multi-decade"
-      ],
-      "deepLinks": [
+          "label": "The Coach House",
+          "url": "/?scene=venues&venue=the-coach-house",
+          "type": "venue"
+        },
         {
-          "label": "Social Distortion",
-          "url": "/?scene=artists&artist=social-distortion",
+          "label": "Howard Theater",
+          "url": "/?scene=venues&venue=howard-theater",
+          "type": "venue"
+        },
+        {
+          "label": "The Hamilton Live",
+          "url": "/?scene=venues&venue=the-hamilton-live",
+          "type": "venue"
+        },
+        {
+          "label": "YouTube Theatre",
+          "url": "/?scene=venues&venue=youtube-theatre",
+          "type": "venue"
+        },
+        {
+          "label": "ABC",
+          "url": "/?scene=artists&artist=abc",
           "type": "artist"
         },
         {
-          "label": "Cal State Fullerton",
-          "url": "/?scene=venues&venue=cal-state-fullerton",
-          "type": "venue"
+          "label": "Haircut 100",
+          "url": "/?scene=artists&artist=haircut-100",
+          "type": "artist"
         },
         {
-          "label": "Hard Rock Hotel Las Vegas",
-          "url": "/?scene=venues&venue=hard-rock-hotel-las-vegas",
-          "type": "venue"
-        },
-        {
-          "label": "1990",
-          "url": "/?scene=timeline&year=1990",
-          "type": "timeline"
+          "label": "Howard Jones setlist, August 2024",
+          "url": "/?scene=artists&artist=howard-jones&show=2024-08-20",
+          "type": "setlist"
         }
       ],
-      "relatedSlugs": [
-        "depeche-mode-38-years-of-shows-2"
+      "relatedSlugs": [],
+      "formerSlugs": [
+        "howard-jones-39-years-of-shows"
       ],
-      "score": 39,
-      "detector": "artist-longevity",
-      "publishedAt": "2026-01-23T20:00:00.000Z",
-      "social": {
-        "hook": "Eight shows in 34 years, and Mike Ness never once softened the edges.",
-        "caption": "I first saw Social Distortion in 1990, when their self-titled album was not yet six months old. The Belasco in December 2024 hit with the same raw honesty as that first night.",
-        "beats": [
-          "Cal State Fullerton, September 1990. The self-titled record had been out for 170 days.",
-          "White Light White Heat White Trash came out six years later. I already knew every instinct behind it.",
-          "Eight shows across 34 years — not a fanatic's count, but every one felt like a reckoning.",
-          "The Belasco, December 2024. Same punk rock anthems. Same refusal to sand anything down.",
-          "Some bands evolve. Social D just keeps getting more exactly themselves."
-        ],
-        "authoredAt": "2026-08-31T20:57:59.003Z"
-      },
-      "doNotSyndicate": "Social copy is in the old voice (written before the 2026-12 rework). Held until the hook, caption and beats are rewritten."
+      "score": 36.6,
+      "detector": "story",
+      "publishedAt": "2026-01-28T12:00:00.000Z"
     },
     {
-      "id": "geographic-d-c-area-2009",
-      "slug": "my-west-coast-chapter-26-concerts-over-11-years",
+      "id": "story-eight-years-of-shows-around-washington",
+      "slug": "eight-years-of-shows-around-washington",
       "category": "personal",
       "temporality": "evergreen",
-      "headline": "48 Shows in a Row in the D.C. Area, 2010–2017",
-      "prose": "For my first 25 years of shows, California was nearly the whole map: 55 of the first 59, starting with Adam Ant at Irvine Meadows in 1984. Then, from The English Beat at the 9:30 Club in February 2010 to Gary Numan at the same club in December 2017, I saw 48 shows in a row in D.C., Maryland and Virginia, 11 of them at the 9:30 Club. Between Brian Setzer at Doheny in May 2009 and The Human League at Huntington State Beach in May 2018, I didn't see a single show in California. After that, 50 of the next 56 shows were back in California. Echo and the Bunnymen were one of the bands I saw on both coasts, Irvine Meadows in 1984 and The Black Cat in 2010 — the same band, a whole country apart.",
+      "headline": "Eight years of shows around Washington",
+      "prose": "From The English Beat with Fishbone at the 9:30 Club in February 2010 to Gary Numan at the same club in December 2017, every show I saw was in Washington, Maryland or Virginia. A job had taken me there. That was 48 shows in almost eight years, and 11 of them were at the 9:30 Club, which I loved and still do.\n\nGarbage played there in October 2015, and of the six times I have seen them, that is the night I would pick.\n\nI have been back to the 9:30 Club twice since: Gary Numan in September 2018 and Umphrey's McGee in February 2024.",
       "image": {
-        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLc-AW2eY262n_yTNT-FZBtNv0L2kTizQrHQBtFURKIBbaVdx26WhX4mRU8fbNEuif6UGK2yEGtreAedvsYznZZRu0iQO7a-yJ_ub4w661FqdjOBirOiCJfmJNpy4lWaV_A2BRzNvEPiUYJT=s4800-h1200",
-        "alt": "9:30 Club",
-        "source": "venue",
-        "ref": "9-30-club"
+        "url": "/images/shows/2017-12-09-gary-numan-02.jpg",
+        "alt": "Gary Numan at 9:30 Club",
+        "source": "show",
+        "ref": "gary-numan",
+        "credit": "Mike Morper · 9 December 2017",
+        "shotOn": "2017-12-09",
+        "crop": {
+          "x": 0,
+          "y": 0.2767,
+          "w": 0.68,
+          "h": 0.6375
+        }
       },
-      "audio": {
-        "trackName": "3 am",
-        "artistName": "Rob Thomas",
-        "albumName": "iTunes Originals: Rob Thomas",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/76/fd/a1/76fda1ce-80b6-a4d0-fb2f-810622e11a90/mzaf_2031119371240149834.plus.aac.p.m4a",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/88/c6/c1/88c6c1d0-2951-fc56-0006-89cf36d6b3bb/mzi.kavhkzgu.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/3-am/107631792?i=107631503&uo=4",
-        "source": "itunes"
-      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "the-english-beat",
-        "echo-and-the-bunnymen",
-        "social-distortion",
-        "bad-religion",
-        "the-dollyrots",
-        "the-go-go-s",
-        "squeeze",
-        "red-hot-chili-peppers",
-        "the-cult",
-        "howard-jones",
-        "joe-jackson",
-        "dropkick-murphys",
-        "garbage",
-        "the-smithereens",
-        "rancid",
+        "fishbone",
         "gary-numan",
-        "kraftwerk",
-        "berlin",
-        "snarky-puppy",
-        "the-offspring",
-        "streetlight-manifesto",
-        "the-head-and-the-heart",
-        "royal-blood",
-        "foo-fighters",
-        "dirty-heads",
-        "prophets-of-rage",
-        "the-roots",
-        "duran-duran",
-        "midnight-oil",
-        "the-skints",
-        "blondie",
-        "alison-moyet",
-        "bat-fangs",
-        "colin-hay",
-        "the-brian-setzer-orchestra"
+        "garbage",
+        "umphrey-s-mcgee"
       ],
       "venues": [
-        "eaglebank-arena",
-        "9-30-club",
-        "the-black-cat",
-        "the-ballroom",
-        "wolftrap",
-        "rams-head-live-baltimore",
-        "capitol-one-arena",
-        "the-fillmore-silver-spring",
-        "howard-theater",
-        "the-strathmore",
-        "the-hamilton-live",
-        "rams-head-center-stage",
-        "pier-6-pavilion",
-        "dar-constitution-hall",
-        "rfk-stadium",
-        "bethesda-jazz-and-blues-club",
-        "birchmere",
-        "national-museum-of-african-american-history-and-culture",
-        "mgm-national-harbor",
-        "dc9-nightclub",
-        "sixth-i-synagogue",
-        "the-anthem",
-        "lincoln-theatre",
-        "warner-theatre"
+        "9-30-club"
       ],
       "years": [
         2010,
-        2010,
-        2010,
-        2011,
-        2011,
         2011,
         2012,
-        2012,
-        2012,
-        2012,
-        2012,
-        2012,
-        2013,
-        2013,
-        2013,
-        2013,
-        2013,
         2013,
         2014,
-        2014,
-        2014,
-        2014,
-        2014,
-        2014,
         2015,
-        2015,
-        2015,
-        2015,
-        2015,
-        2015,
-        2016,
-        2016,
-        2016,
-        2016,
-        2016,
-        2016,
         2017,
-        2017,
-        2017,
-        2017,
-        2017,
-        2017,
-        2017,
-        2017,
-        2017,
-        2017,
-        2017,
-        2017
+        2018,
+        2024
       ],
       "tags": [
-        "#geographic",
-        "#two-coasts"
+        "#story"
       ],
       "deepLinks": [
         {
-          "label": "The Beat",
+          "label": "The English Beat",
           "url": "/?scene=artists&artist=the-english-beat",
           "type": "artist"
         },
         {
-          "label": "Echo & The Bunnymen",
-          "url": "/?scene=artists&artist=echo-and-the-bunnymen",
+          "label": "Fishbone",
+          "url": "/?scene=artists&artist=fishbone",
           "type": "artist"
-        },
-        {
-          "label": "EagleBank Arena",
-          "url": "/?scene=venues&venue=eaglebank-arena",
-          "type": "venue"
         },
         {
           "label": "9:30 Club",
@@ -2600,25 +2495,49 @@
           "type": "venue"
         },
         {
-          "label": "2010",
-          "url": "/?scene=timeline&year=2010",
-          "type": "timeline"
+          "label": "Gary Numan",
+          "url": "/?scene=artists&artist=gary-numan",
+          "type": "artist"
+        },
+        {
+          "label": "Garbage",
+          "url": "/?scene=artists&artist=garbage",
+          "type": "artist"
+        },
+        {
+          "label": "Umphrey's McGee",
+          "url": "/?scene=artists&artist=umphrey-s-mcgee",
+          "type": "artist"
+        },
+        {
+          "label": "Umphrey's McGee setlist, February 2024",
+          "url": "/?scene=artists&artist=umphrey-s-mcgee&show=2024-02-15",
+          "type": "setlist"
+        },
+        {
+          "label": "Gary Numan setlist, September 2018",
+          "url": "/?scene=artists&artist=gary-numan&show=2018-09-21",
+          "type": "setlist"
+        },
+        {
+          "label": "Gary Numan setlist, December 2017",
+          "url": "/?scene=artists&artist=gary-numan&show=2017-12-09",
+          "type": "setlist"
         }
       ],
-      "relatedSlugs": [
-        "garbage-17-songs-from-the-album-that-shares-their-name-live"
+      "relatedSlugs": [],
+      "formerSlugs": [
+        "my-west-coast-chapter-26-concerts-over-11-years"
       ],
-      "score": 33,
-      "detector": "geographic-chapter",
-      "publishedAt": "2026-01-15T07:12:00.000Z",
-      "factsAsOf": "2026-09-10T22:35:10.565Z",
-      "doNotSyndicate": "Social copy removed and posts retracted 2026-12-04: the copy counted shows the owner did not attend. A retracted note is not re-posted without a change to the syndication ledger."
+      "score": 36.5,
+      "detector": "story",
+      "publishedAt": "2026-01-15T12:00:00.000Z"
     }
   ],
   "metadata": {
-    "totalPosts": 27,
+    "totalPosts": 23,
     "totalGenerated": 107,
-    "averageScore": 36.8,
+    "averageScore": 36.6,
     "lastPipelineRun": "2026-12-02T06:07:31.267Z",
     "concertsAnalyzed": 184,
     "feedUrl": "/liner-notes.xml"

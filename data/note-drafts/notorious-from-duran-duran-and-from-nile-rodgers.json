@@ -6,7 +6,7 @@
     "2008-05-04",
     "2026-07-31"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": true,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -24,5 +24,8 @@
   },
   "proof": [],
   "unresolved": [],
-  "approvedOn": "2026-12-06"
+  "approvedOn": "2026-12-06",
+  "replaces": [
+    "notorious-nile-rodgers-and-duran-duran-39-years-apart"
+  ]
 }

@@ -8,7 +8,7 @@
     "2005-11-22",
     "2023-03-28"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": true,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -26,5 +26,8 @@
   },
   "proof": [],
   "unresolved": [],
-  "approvedOn": "2026-12-06"
+  "approvedOn": "2026-12-06",
+  "replaces": [
+    "depeche-mode-38-years-of-shows-2"
+  ]
 }

@@ -369,6 +369,15 @@ npm run write:note -- --id <id> --brief    # print the brief only; no model call
 
 The older weekly writer (`generate.ts`) is unchanged and its schedule is off.
 
+### A note that replaces older ones
+
+A draft may carry `replaces`: the slugs of older notes it takes the place of.
+When it is published those notes leave the feed with their cards, the new post
+records them as `formerSlugs`, and `/liner-notes/<old slug>` opens the new note,
+so a link already out in the world still lands somewhere. A note that pointed
+at an old one in `relatedSlugs` points at the new one. The new note may take
+the date of a note it replaces.
+
 ## Publishing a note
 
 One draft the owner has approved becomes a Liner Note on the site. Nothing is posted to a social channel.

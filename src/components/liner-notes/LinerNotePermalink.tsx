@@ -33,7 +33,11 @@ export function LinerNotePermalink() {
         return res.json()
       })
       .then((data: LinerNotesData) => {
-        const found = data.posts.find((p) => p.slug === slug) ?? null
+        const found =
+          data.posts.find((p) => p.slug === slug) ??
+          // A note that replaced an older one answers at the older address too.
+          data.posts.find((p) => slug !== undefined && p.formerSlugs?.includes(slug)) ??
+          null
         if (!found) {
           setNotFound(true)
         } else {

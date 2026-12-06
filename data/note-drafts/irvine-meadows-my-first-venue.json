@@ -17,7 +17,7 @@
     "1997-10-25",
     "2003-06-08"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": false,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -45,5 +45,8 @@
   "proof": null,
   "unresolved": [],
   "ownerNote": "Edited by hand after the last revision, on the editor's points and the owner's own corrections of 2026-12-06.",
-  "approvedOn": "2026-12-06"
+  "approvedOn": "2026-12-06",
+  "replaces": [
+    "irvine-meadows-16-shows-before-it-was-demolished"
+  ]
 }

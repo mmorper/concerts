@@ -12,7 +12,7 @@
     "2022-12-08",
     "2024-12-06"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": false,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -36,5 +36,9 @@
   "proof": null,
   "unresolved": [],
   "ownerNote": "Edited by hand after the last revision, on the editor's points and the owner's own corrections of 2026-12-06.",
-  "approvedOn": "2026-12-06"
+  "approvedOn": "2026-12-06",
+  "replaces": [
+    "social-distortion-1-4-years-before-born-to-kill",
+    "social-distortion-34-years-of-shows"
+  ]
 }

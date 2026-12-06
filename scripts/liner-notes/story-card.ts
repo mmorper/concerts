@@ -51,10 +51,29 @@ export function storyCardPayload(post: LinerNotesPost, sources: PayloadSources):
     // payload settled on. Its act line is that night's bill, narrowed to who
     // the headline names: every act the note mentions, set beside one night's
     // place and month, would put acts on a bill they never played.
-    const anchor = sources.concerts.find(c => c.date === credit.date);
+    //
+    // When the picture is of a venue and the payload's night was somewhere
+    // else, the card would name one place under a photograph of another. It
+    // then takes a night of the note's at the pictured venue: one whose bill
+    // the headline names if there is one, otherwise the newest.
+    const billOf = (c: PayloadSources["concerts"][number]) => [c.headliner, ...(c.openers ?? [])];
+    let anchor = sources.concerts.find(c => c.date === credit.date);
+    const pictured = post.image?.source === "venue" ? post.image.ref : undefined;
+    if (pictured && anchor && anchor.venueNormalized !== pictured) {
+      const there = sources.concerts
+        .filter(c => c.venueNormalized === pictured && post.years.includes(Number(c.date.slice(0, 4))))
+        .sort((a, b) => b.date.localeCompare(a.date));
+      const night = there.find(c => billOf(c).some(name => post.headline.includes(name))) ?? there[0];
+      if (night) {
+        const venue = sources.venuesMetadata[night.venueNormalized];
+        const region = regionLabel(venue?.state ?? night.state).label || undefined;
+        const { region: _r, ...rest } = credit;
+        credit = { ...rest, venue: venue?.name ?? night.venue, city: venue?.city ?? night.city, ...(region ? { region } : {}), date: night.date };
+        anchor = night;
+      }
+    }
     if (anchor) {
-      const bill = [anchor.headliner, ...(anchor.openers ?? [])];
-      const headed = bill.filter(name => post.headline.includes(name));
+      const headed = billOf(anchor).filter(name => post.headline.includes(name));
       credit = { ...credit, artists: headed.length ? headed : [anchor.headliner] };
     }
   }

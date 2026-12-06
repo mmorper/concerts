@@ -17,7 +17,7 @@
  *       npm run publish:note -- --id <proposal id> --dry-run   (prints the post; writes nothing)
  *       npm run publish:note -- --id <proposal id> --date YYYY-MM-DD   (dates the note earlier than today)
  */
-import { existsSync, readFileSync, writeFileSync } from "fs";
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from "fs";
 import { join } from "path";
 import type { DeepLink, LinerNotesData, LinerNotesPost, PostImage } from "../../src/types/liner-notes.ts";
 import { artistDeepLink, setlistDeepLink, venueDeepLink } from "../../src/utils/deepLinks.ts";
@@ -240,7 +240,11 @@ export function nightsTold(text: string, shows: PublishConcert[]): PublishConcer
   return told.length ? told : shows;
 }
 
-export type ApprovedDraft = NoteDraft & { approvedOn?: string };
+/**
+ * `replaces` names the slugs of older notes this one takes the place of. They
+ * leave the feed when it is published, and their addresses open this note.
+ */
+export type ApprovedDraft = NoteDraft & { approvedOn?: string; replaces?: string[] };
 
 /**
  * Why a story does not go out to social channels when it is first published:
@@ -276,7 +280,8 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
   const previous = sources.existingPosts.find(p => p.id === id);
   // Two notes on one day read as a machine emptying a queue. One a day at most.
   const day = on ?? previous?.publishedAt.slice(0, 10) ?? sources.today;
-  const sameDay = sources.existingPosts.find(p => p.id !== id && p.publishedAt.slice(0, 10) === day);
+  const former = previous?.formerSlugs ?? draft.replaces ?? [];
+  const sameDay = sources.existingPosts.find(p => p.id !== id && !former.includes(p.slug) && p.publishedAt.slice(0, 10) === day);
   if (sameDay) throw new Error(`"${draft.id}" cannot be dated ${day}: "${sameDay.headline}" already has that day. Give another with --date`);
   const taken = new Set(sources.existingPosts.filter(p => p.id !== id).map(p => p.slug));
   const text = `${draft.headline}\n${draft.body}`;
@@ -302,6 +307,7 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
     tags: ["#story"],
     deepLinks: buildLinks(text, shows, sources.songsByDate),
     relatedSlugs: previous?.relatedSlugs ?? [],
+    ...(former.length ? { formerSlugs: former } : {}),
     // Detector scores rank automatic findings against each other. A story the
     // owner approved was not ranked; it takes the feed's average so it moves
     // nothing.
@@ -357,8 +363,15 @@ function averageScore(posts: LinerNotesPost[]): number {
 
 /** The feed with the post in it, newest first by the date each note carries. */
 export function withPost(data: LinerNotesData, post: LinerNotesPost): LinerNotesData {
-  const at = data.posts.findIndex(p => p.id === post.id);
-  const merged = at >= 0 ? data.posts.map(p => (p.id === post.id ? post : p)) : [post, ...data.posts];
+  // The notes it replaces leave the feed, and a note that pointed at one of them points here.
+  const former = new Set(post.formerSlugs ?? []);
+  const kept = data.posts
+    .filter(p => !former.has(p.slug))
+    .map(p => (p.relatedSlugs.some(s => former.has(s))
+      ? { ...p, relatedSlugs: [...new Set(p.relatedSlugs.map(s => (former.has(s) ? post.slug : s)))].filter(s => s !== p.slug) }
+      : p));
+  const at = kept.findIndex(p => p.id === post.id);
+  const merged = at >= 0 ? kept.map(p => (p.id === post.id ? post : p)) : [post, ...kept];
   // A stable sort: notes that share a moment keep the order they had.
   const posts = [...merged].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return {
@@ -438,6 +451,10 @@ async function main() {
   const { generateOgImages } = await import("./og-image.ts");
   const { generateRss } = await import("./rss.ts");
   const cards = await generateOgImages([post], { force: [post.slug] });
+  for (const old of post.formerSlugs ?? []) {
+    const card = join(root, "public/og/liner-notes", `${old}.png`);
+    if (existsSync(card)) unlinkSync(card);
+  }
   generateRss(next.posts);
   // The plain card above is the fallback. A story's card is drawn in the house
   // style, the same wide split the social cards use.

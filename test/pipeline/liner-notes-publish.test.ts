@@ -109,6 +109,35 @@ describe('buildPost: the post', () => {
   })
 })
 
+describe('a note that replaces older ones', () => {
+  const old = existing({ slug: 'an-older-note', publishedAt: '2026-12-05T00:00:00.000Z' })
+  const neighbour = existing({ id: 'venue-loyalty-y', slug: 'a-neighbour', relatedSlugs: ['an-older-note', 'something-else'] })
+
+  it('records the addresses it took over, and may take the day of a note it replaces', () => {
+    const post = buildPost(draft({ replaces: ['an-older-note'] }), sources({ existingPosts: [old] }))
+    expect(post.formerSlugs).toEqual(['an-older-note'])
+    expect(post.slug).toBe('same-stage-forty-years-on')
+    expect(() => buildPost(draft(), sources({ existingPosts: [old] }))).toThrow(/already has that day/)
+  })
+
+  it('takes the older notes out of the feed and repoints links to them', () => {
+    const post = buildPost(draft({ replaces: ['an-older-note'] }), sources({ existingPosts: [old, neighbour] }))
+    const feed = withPost({ posts: [old, neighbour], metadata: {} } as never, post)
+    expect(feed.posts.map(p => p.slug).sort()).toEqual(['a-neighbour', 'same-stage-forty-years-on'])
+    expect(feed.posts.find(p => p.slug === 'a-neighbour')!.relatedSlugs).toEqual(['same-stage-forty-years-on', 'something-else'])
+  })
+
+  it('keeps those addresses when published again', () => {
+    const first = buildPost(draft({ replaces: ['an-older-note'] }), sources({ existingPosts: [old] }))
+    const again = buildPost(draft(), sources({ existingPosts: [first] }))
+    expect(again.formerSlugs).toEqual(['an-older-note'])
+  })
+
+  it('has no such field when it replaces nothing', () => {
+    expect(buildPost(draft(), sources())).not.toHaveProperty('formerSlugs')
+  })
+})
+
 describe('buildPost: the artists a note is filed under', () => {
   // A second night where the act the note is about played under someone else.
   const bill: PublishConcert[] = [

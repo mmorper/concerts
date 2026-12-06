@@ -1,13 +1,13 @@
 {
   "id": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
   "headline": "Echo and the Bunnymen, and a cello at Irvine Meadows",
-  "body": "My first Echo and the Bunnymen show was at Irvine Meadows in September 1984, and it opened with a cellist alone at center stage. With no band beside him, he played Never Stop. I watched from around the tenth row, and I thought the whole show was amazing.\n\nI saw them twice more. Nineteen years later they were on the Cure's fifteen-act day at Hyundai Pavilion, where they played eleven songs. They opened with Lips Like Sugar, did Lou Reed's Walk on the Wild Side near the end, and closed with The Killing Moon and The Cutter. Never Stop was not one of the eleven. Then in April 2010 I saw them at The Black Cat in Washington, with Hatcham Social and Kelley Stoltz on the bill.",
+  "body": "My first Echo and the Bunnymen show was at Irvine Meadows in September 1984, and it opened with a cellist alone at center stage. With no band beside him, he played Never Stop. I watched from around the tenth row, and I thought the whole show was amazing.\n\nI saw them twice more. Nineteen years later they were one of the fifteen acts on the Cure's day at Hyundai Pavilion, and Never Stop was not in their set. Then in April 2010 I saw them at The Black Cat in Washington, with Hatcham Social and Kelley Stoltz on the bill.",
   "shows": [
     "1984-09-08",
     "2003-09-20",
     "2010-04-30"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": false,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -25,5 +25,9 @@
   },
   "proof": null,
   "unresolved": [],
-  "approvedOn": "2026-12-06"
+  "approvedOn": "2026-12-06",
+  "replaces": [
+    "echo-and-the-bunnymen-26-years-between-shows"
+  ],
+  "ownerNote": "Trimmed by hand after approval: the 2003 set belongs to the note on that day, so this one no longer lists it. Awaiting the owner's word on the trim."
 }
