@@ -231,7 +231,14 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 > leaves through the spaced drip, not the 10:00 run, which would send up to
 > three at once. An approved On This Day post is put on file on its day after
 > the 10:00 run has passed, so it is sent by dispatching **Syndicate** by hand
-> once the site has deployed.
+> once the site has deployed. Dispatch it before 08:00 Pacific, when the drip
+> window opens: the drip skips a day that already has a post, but a dispatch
+> does not look for a dripped note, so the other order puts two posts in one
+> day. Later than that, check the ledger for a post that day first.
+>
+> X is not an enabled channel and most posts have no `x` row in the ledger.
+> Run `--seed-ledger --channels x` before X is ever turned on, or every post
+> is new to it at once.
 >
 > The owner's rule (2026-12-05): nothing on the site or a channel may look
 > like a queue being emptied. Posts waiting to go out leave one at a time, on
