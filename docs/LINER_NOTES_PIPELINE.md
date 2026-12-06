@@ -407,6 +407,10 @@ It refuses a draft with no `approvedOn`, one written for another note, and a hoo
 
 Publishing the same id again replaces the post where it stands and keeps its address, its date and whatever was decided about the hold.
 
+`--social` refuses a note the syndication ledger has no row for. Seed first
+(`npm run syndicate -- --seed-ledger`): an unseeded note with no hold is new to
+the 10:00 run and would be posted at once.
+
 ### The social writer
 
 The text that goes out on social channels is written the same way as a note: brief, writer, code gates, a judge on a different model, a proofreader that sees only the post (hook, caption and beats, no brief), at most two revisions, and a draft on disk. An On This Day post is short: how long ago, the act, the place and one thing about the night. With no memory on file that one thing is a plain fact the brief states; the writer is told not to work out a count or a rank from a list, and not to close on a clause that only says the owner was there. It replaces the old social prompt (`social.ts`), which is deleted. Nothing here posts, schedules or publishes.

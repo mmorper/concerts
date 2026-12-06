@@ -6,6 +6,7 @@ import {
   pickImage,
   withPost,
   withSocial,
+  assertSeeded,
   STORY_HOLD,
   type ApprovedDraft,
   type PublishConcert,
@@ -393,6 +394,14 @@ describe('links for a note about an act lower on the bill', () => {
     const onlyHeadliner = new Map([['2026-07-31', [{ name: 'Old Song', artist: 'late-act' }]]])
     const text = 'Support Act, under other bands\nThey played under Late Act at The Amphitheatre, and Late Act were on the same stage a year later.'
     expect(buildLinks(text, shows, onlyHeadliner).filter(l => l.type === 'setlist')).toEqual([])
+  })
+})
+
+describe('assertSeeded', () => {
+  it('lets a note lose its hold only when the ledger has a row for it', () => {
+    expect(() => assertSeeded('a-note', { entries: [{ slug: 'a-note' }] })).not.toThrow()
+    expect(() => assertSeeded('a-note', { entries: [{ slug: 'another' }] })).toThrow(/Seed it first/)
+    expect(() => assertSeeded('a-note', {})).toThrow(/Seed it first/)
   })
 })
 

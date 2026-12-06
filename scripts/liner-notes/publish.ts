@@ -356,6 +356,17 @@ export function withSocial(post: LinerNotesPost, draft: ApprovedSocial, now: str
   };
 }
 
+/**
+ * A note may lose its hold only once the syndication ledger knows it. A note
+ * with no row there is new to the 10:00 run, which would post it at once, up
+ * to three in a run. Seeded, it waits its turn in the spaced drip.
+ */
+export function assertSeeded(slug: string, ledger: { entries?: Array<{ slug: string }> }): void {
+  if (!(ledger.entries ?? []).some(e => e.slug === slug)) {
+    throw new Error(`"${slug}" has no row in data/syndication-log.json. Seed it first (npm run syndicate -- --seed-ledger), so it leaves through the spaced drip and is not posted at once`);
+  }
+}
+
 function averageScore(posts: LinerNotesPost[]): number {
   if (posts.length === 0) return 0;
   return Math.round((posts.reduce((sum, p) => sum + p.score, 0) / posts.length) * 10) / 10;
@@ -402,6 +413,7 @@ async function main() {
     if (!post) throw new Error(`"${id}" is not published yet. Publish the note first.`);
     const socialPath = join(root, "data/social-drafts", `note-${id}.json`);
     if (!existsSync(socialPath)) throw new Error(`No social draft for "${id}". Write it with: npm run write:social -- --id ${id}`);
+    assertSeeded(post.slug, readJson<{ entries?: Array<{ slug: string }> }>(join(root, "data/syndication-log.json")));
     const next = withSocial(post, readJson<ApprovedSocial>(socialPath), new Date().toISOString());
     writeFileSync(feedPath, JSON.stringify(withPost(feed, next), null, 2) + "\n");
     console.log(`"${post.headline}" has its social post and is no longer held. Nothing was posted.`);
