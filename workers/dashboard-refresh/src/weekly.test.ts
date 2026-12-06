@@ -11,12 +11,14 @@ import {
   runWeekly,
   spikeGaRequests,
   topItems,
+  readDesk,
   weekOf,
   weeklyGaRequests,
   wentOut,
   withSpikeDetail,
   type Audience,
   type AskRow,
+  type PostingDesk,
   type WeeklyInput,
 } from "./weekly.js";
 import type { GaReport } from "./index.js";
@@ -286,6 +288,20 @@ function fullInput(): WeeklyInput {
       { kind: "On This Day", label: "Pet Shop Boys, 1991", at: "2026-12-03T14:00:00Z" },
     ],
     audience: { ...audienceFromReports(gaReports(), WEEK), spikes: [{ date: "2026-12-04", sessions: 195, normal: 15, topPage: "/how-it-works/now-spinning", topSource: "reddit.com" }] } as Audience,
+    desk: {
+      queue: [
+        { headline: "Garbage six times", day: "2026-12-11" },
+        { headline: "Forty-one years at one venue", day: "2026-12-15" },
+      ],
+      heldOnSite: 2,
+      waiting: [
+        { kind: "note", label: "A new note" },
+        { kind: "social", label: "Howard Jones five times" },
+        { kind: "on-this-day", label: "2026-12-21" },
+      ],
+      onThisDayReady: ["2026-12-09"],
+      posted: [],
+    },
     open: [{ source: "syndication", key: "syndication:bluesky:failing", text: "bluesky: 3 failed runs in a row: 401", since: "2026-12-01T09:00:00Z" }],
   };
 }
@@ -296,11 +312,23 @@ describe("composeWeekly", () => {
     expect(subject).toBe("Morperhaus Concerts: week of 30 Nov");
     expect(text).toBe(
       [
+        "WAITING ON YOU",
+        "- Note to read: A new note",
+        "- Social post to read, for Howard Jones five times",
+        "- On This Day post to read, for Mon 21 Dec",
+        "Nothing here goes out until you approve it.",
+        "",
         "COMING UP",
         "- Wed 9 Dec: Depeche Mode, 1988, Rose Bowl. Photos: none",
         "- Sat 12 Dec: The Cure, 1992, Great Western Forum. Photos: 4, videos: 1",
-        "On This Day writes each post that morning. It may pick another show, or skip the day.",
+        "On This Day: approved and ready for Wed 9 Dec.",
         "A show with your photos gets your photo on the card.",
+        "",
+        "IN THE QUEUE  (2 notes)",
+        "- Fri 11 Dec: Garbage six times",
+        "- Tue 15 Dec: Forty-one years at one venue",
+        "Planned days can move when something else posts.",
+        "2 notes on the site have no approved social post yet.",
         "",
         "WHAT PEOPLE ASKED  (9 questions, last week 4)",
         '- "how many times have i seen the cure"  ×3',
@@ -335,11 +363,13 @@ describe("composeWeekly", () => {
       asked: { thisWeek: 0, lastWeek: 0, top: [], unanswered: [] },
       wentOut: [],
       audience: { ...fullInput().audience!, spikes: [], sources: [], pages: [], artists: [], social: {} },
+      desk: { queue: [], heldOnSite: 0, waiting: [], onThisDayReady: [], posted: [] },
       open: [],
     };
     const { text } = composeWeekly(quiet);
-    expect(text).not.toMatch(/COMING UP|WHAT PEOPLE ASKED|WHAT WENT OUT|STILL OPEN|Top |Spike/);
-    expect(text).toMatch(/^AUDIENCE\n- 141 visitors/);
+    expect(text).not.toMatch(/WAITING ON YOU|COMING UP|WHAT PEOPLE ASKED|WHAT WENT OUT|STILL OPEN|Top |Spike/);
+    // An empty queue is news, so that section stays.
+    expect(text).toMatch(/^IN THE QUEUE\n- Nothing is waiting to post\.\n\nAUDIENCE\n- 141 visitors/);
     expect(text).toMatch(/Dashboard: /);
   });
 
@@ -583,5 +613,51 @@ describe("scheduled() and ?alert=weekly", () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     const res = await worker.fetch(new Request("https://w.test/?key=rk&alert=weekly"), baseEnv(fakeKv()));
     expect(res.status).toBe(502);
+  });
+});
+
+describe("the posting desk in the email", () => {
+  const desk = (over: Partial<PostingDesk> = {}): PostingDesk => ({ queue: [], heldOnSite: 0, waiting: [], onThisDayReady: [], posted: [], ...over });
+
+  it("says when no On This Day post is approved for the days ahead, and when one is only drafted", () => {
+    expect(composeWeekly({ ...fullInput(), desk: desk() }).text).toContain(
+      "On This Day: no post is approved for these days, so none will go out.",
+    );
+    const drafted = desk({ waiting: [{ kind: "on-this-day", label: "2026-12-12" }] });
+    expect(composeWeekly({ ...fullInput(), desk: drafted }).text).toContain("On This Day: a draft for Sat 12 Dec needs your approval.");
+  });
+
+  it("says the queue is empty, and leaves the approval section out when nothing is waiting", () => {
+    const { text } = composeWeekly({ ...fullInput(), desk: desk() });
+    expect(text).toContain("IN THE QUEUE\n- Nothing is waiting to post.");
+    expect(text).not.toContain("WAITING ON YOU");
+  });
+
+  it("names the first four queued notes and counts the rest", () => {
+    const queue = ["11", "15", "19", "24", "29", "31"].map((d, i) => ({ headline: `Note ${i + 1}`, day: `2026-12-${d}` }));
+    const { text } = composeWeekly({ ...fullInput(), desk: desk({ queue }) });
+    expect(text).toContain("IN THE QUEUE  (6 notes)");
+    expect(text).toContain("- Thu 24 Dec: Note 4\n- and 2 more. The last is planned for Thu 31 Dec.");
+    expect(text).not.toContain("Note 5");
+  });
+
+  it("says so when the desk didn't load, and makes no claim about On This Day", () => {
+    const { text } = composeWeekly({ ...fullInput(), desk: null });
+    expect(text).toContain("IN THE QUEUE\n- The queue didn't load this week.");
+    expect(text).not.toMatch(/^On This Day:/m);
+    expect(text).not.toContain("WAITING ON YOU");
+  });
+
+  it("reads a desk file, and refuses anything that isn't one", () => {
+    expect(readDesk({ queue: [] })).toEqual(desk());
+    expect(readDesk(null)).toBeNull();
+    expect(readDesk({ version: 1 })).toBeNull();
+  });
+
+  it("takes a liner note's day from when it reached a channel, not from the date on the site", () => {
+    const liner = [{ headline: "Dated long ago", publishedAt: "2026-01-15T00:00:00Z" }, { headline: "Dated this week, still queued", publishedAt: "2026-12-02T00:00:00Z" }];
+    const posted = [{ headline: "Dated long ago", at: "2026-12-04T19:07:00Z" }, { headline: "Last month", at: "2026-11-20T19:07:00Z" }];
+    expect(wentOut(liner, [], WEEK, desk({ posted }))).toEqual([{ kind: "Liner note", label: "Dated long ago", at: "2026-12-04T19:07:00Z" }]);
+    expect(wentOut(liner, [], WEEK).map((x) => x.label)).toEqual(["Dated this week, still queued"]);
   });
 });

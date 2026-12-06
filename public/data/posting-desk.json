@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-06T02:45:31.907Z",
+  "zone": "America/Los_Angeles",
+  "queue": [
+    {
+      "slug": "brian-setzer-under-four-act-names",
+      "headline": "Brian Setzer under four act names",
+      "day": "2026-12-06"
+    },
+    {
+      "slug": "two-big-bills-at-huntington-state-beach-in-2018",
+      "headline": "Two big bills at Huntington State Beach in 2018",
+      "day": "2026-12-11"
+    },
+    {
+      "slug": "three-long-gaps-and-the-busy-year-after-the-third",
+      "headline": "Three long gaps, and the busy year after the third",
+      "day": "2026-12-15"
+    },
+    {
+      "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
+      "headline": "Colin Hay and Men At Work playing each other's songs",
+      "day": "2026-12-19"
+    },
+    {
+      "slug": "being-boiled-from-the-human-league-and-from-heaven-17",
+      "headline": "Being Boiled, from The Human League and from Heaven 17",
+      "day": "2026-12-24"
+    },
+    {
+      "slug": "terri-nunn-coming-out-with-devo",
+      "headline": "Terri Nunn coming out with Devo",
+      "day": "2026-12-29"
+    },
+    {
+      "slug": "thompson-twins-and-blancmange-on-one-bill-in-glasgow-forty-years-after-irvine",
+      "headline": "Thompson Twins and Blancmange on one bill in Glasgow, forty years after Irvine",
+      "day": "2027-01-02"
+    },
+    {
+      "slug": "the-cure-s-fifteen-act-day-at-hyundai-pavilion",
+      "headline": "The Cure's fifteen-act day at Hyundai Pavilion",
+      "day": "2027-01-07"
+    },
+    {
+      "slug": "the-english-beat-headlining-and-under-other-bands",
+      "headline": "The English Beat, headlining and under other bands",
+      "day": "2027-01-10"
+    },
+    {
+      "slug": "same-date-same-venue-years-apart",
+      "headline": "Same date, same venue, years apart",
+      "day": "2027-01-12"
+    }
+  ],
+  "heldOnSite": 2,
+  "waiting": [],
+  "onThisDayReady": [
+    "2026-12-09",
+    "2026-12-21",
+    "2027-01-01",
+    "2027-02-04",
+    "2027-02-10",
+    "2027-02-11",
+    "2027-02-15",
+    "2027-02-22",
+    "2027-02-26"
+  ],
+  "posted": []
+}

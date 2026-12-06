@@ -22,13 +22,15 @@
 import { config } from "dotenv";
 config({ override: true });
 
-import { existsSync, readFileSync, writeFileSync } from "fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "fs";
 import { join } from "path";
 
-import { run, DEFAULT_OPTIONS, type RunOptions, type RunSummary } from "./run.ts";
+import { run, loadArchive, DEFAULT_OPTIONS, type RunOptions, type RunSummary } from "./run.ts";
+import { deriveDesk, type DraftLite } from "./desk.ts";
+import { latestShowOf } from "./drip.ts";
 import { deriveHealth, reportHealthAlerts, type SyndicationHealth } from "./health.ts";
 import { loadLedger } from "./ledger.ts";
-import { ROOT } from "./payload.ts";
+import { ROOT, buildPayload } from "./payload.ts";
 import { CHANNELS, type Channel } from "./types.ts";
 import { pause, pauseChannel, resume, resumeChannel, readPause, PAUSE_PATH } from "./pause.ts";
 
@@ -254,6 +256,45 @@ async function writeHealth(options: RunOptions, summary: RunSummary): Promise<vo
   });
 }
 
+/** Every draft in a folder. One unreadable file is skipped, not fatal. */
+function readDrafts(dir: string): DraftLite[] {
+  const path = join(ROOT, dir);
+  if (!existsSync(path)) return [];
+  const out: DraftLite[] = [];
+  for (const name of readdirSync(path).filter((n) => n.endsWith(".json")).sort()) {
+    try {
+      const d = JSON.parse(readFileSync(join(path, name), "utf8")) as DraftLite;
+      if (typeof d.id === "string") out.push(d);
+    } catch {
+      console.warn(`   ⚠️  unreadable draft skipped: ${dir}/${name}`);
+    }
+  }
+  return out;
+}
+
+/** Write `public/data/posting-desk.json`: the queue, the drafts awaiting approval, what went out. */
+function writeDesk(): void {
+  const deskPath = join(ROOT, "public/data/posting-desk.json");
+  const { posts, sources, onThisDay } = loadArchive();
+  const cardSources = {
+    ...sources,
+    // Cards are drawn at post time, so a missing one says nothing here (as in the run's own selection).
+    cardExists: (p: string) => (p.startsWith(".renditions/") ? true : existsSync(join(ROOT, p))),
+  };
+  const desk = deriveDesk({
+    posts,
+    ledger: loadLedger(),
+    eligible: (post) => buildPayload(post, cardSources).eligible,
+    latestShow: (post) => latestShowOf(post, sources.concerts),
+    noteDrafts: readDrafts("data/note-drafts"),
+    socialDrafts: readDrafts("data/social-drafts"),
+    publishedOnThisDay: onThisDay.map((p) => p.slug),
+    now: new Date(),
+  });
+  writeFileSync(deskPath, JSON.stringify(desk, null, 2) + "\n");
+  console.log(`   ✓ posting desk written: ${desk.queue.length} queued, ${desk.waiting.length} awaiting approval`);
+}
+
 run(options)
   .then(async (summary) => {
     // Health is written on EVERY completed run, including a dry run's sibling
@@ -267,6 +308,11 @@ run(options)
         // Never fail a run over its own telemetry. A posted note is the point;
         // the health file is how we find out later.
         console.warn("   ⚠️  health file not written:", (e as Error).message);
+      }
+      try {
+        writeDesk();
+      } catch (e) {
+        console.warn("   ⚠️  posting desk not written:", (e as Error).message);
       }
     }
 
