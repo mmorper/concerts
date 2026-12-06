@@ -612,9 +612,9 @@
         "shotOn": "2026-06-04",
         "crop": {
           "x": 0,
-          "y": 0.05,
+          "y": 0,
           "w": 1,
-          "h": 0.75
+          "h": 0.9372
         }
       },
       "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
@@ -687,12 +687,12 @@
         },
         {
           "label": "Don't Go",
-          "url": "/?scene=artists&artist=alison-moyet&show=2026-06-04",
+          "url": "/?scene=artists&artist=yaz&show=2008-07-24",
           "type": "setlist"
         },
         {
           "label": "Only You",
-          "url": "/?scene=artists&artist=alison-moyet&show=2026-06-04",
+          "url": "/?scene=artists&artist=yaz&show=2008-07-24",
           "type": "setlist"
         },
         {
@@ -707,7 +707,7 @@
         },
         {
           "label": "Just Can't Get Enough",
-          "url": "/?scene=artists&artist=blancmange&show=2026-09-16",
+          "url": "/?scene=artists&artist=depeche-mode&show=1985-03-31",
           "type": "setlist"
         },
         {
