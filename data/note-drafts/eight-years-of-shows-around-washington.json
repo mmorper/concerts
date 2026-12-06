@@ -1,0 +1,47 @@
+{
+  "id": "eight-years-of-shows-around-washington",
+  "headline": "Eight years of shows around Washington",
+  "body": "From The English Beat with Fishbone at the 9:30 Club in February 2010 to Gary Numan at the same club in December 2017, every show I saw was in Washington, Maryland or Virginia. A job had taken me there. That was 48 shows in almost eight years, and 11 of them were at the 9:30 Club, which I loved.\n\nI saw Social Distortion, Bad Religion and Royal Blood there twice each, and Dropkick Murphys and Kraftwerk once. Garbage played there in October 2015, and I would take that night over any other time I have seen them. It is a small room with great sound, and there was a lot of energy that night.\n\nLater I moved home to California. I went back to the 9:30 Club in February 2024 for Umphrey's McGee, and before that I had seen Gary Numan there once more, in September 2018.",
+  "shows": [
+    "2010-02-22",
+    "2010-10-26",
+    "2011-04-26",
+    "2012-11-06",
+    "2013-03-10",
+    "2013-03-22",
+    "2014-04-04",
+    "2015-06-10",
+    "2015-10-28",
+    "2017-06-06",
+    "2017-12-09",
+    "2018-09-21",
+    "2024-02-15"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 3,
+      "plain": 4,
+      "faithful": 3
+    },
+    "mustFix": [
+      {
+        "quote": "Later I moved home to California. I went back to the 9:30 Club in February 2024 for Umphrey's McGee, and before that I had seen Gary Numan there once more, in September 2018.",
+        "problem": "Placed after 'moved home', the September 2018 Gary Numan show reads as a return trip from California. The brief never says when he moved, and it only says he has been back since. The order is also tangled: 2024 first, then 'before that' 2018. Tell the two nights in date order and drop the claim about when he moved."
+      },
+      {
+        "quote": "I saw Social Distortion, Bad Religion and Royal Blood there twice each, and Dropkick Murphys and Kraftwerk once.",
+        "problem": "This tallies acts instead of telling anything about being there. It is a summary of data with no particular to it, so it should be cut or replaced with something that happened."
+      }
+    ],
+    "summary": "The counts check out (48 shows, 11 at the 9:30 Club), and the Garbage paragraph uses his own words fairly. The middle reads like a tally, though, and the ending implies he had already moved when he saw the 2018 Gary Numan show, which the brief does not say."
+  },
+  "proof": null,
+  "unresolved": []
+}

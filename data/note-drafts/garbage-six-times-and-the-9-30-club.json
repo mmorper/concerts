@@ -1,0 +1,40 @@
+{
+  "id": "garbage-six-times-and-the-9-30-club",
+  "headline": "Garbage six times, and the night at the 9:30 Club",
+  "body": "I have seen Garbage six times, and at every one of them they played Stupid Girl, Only Happy When It Rains, Cherry Lips (Go Baby Go!) and Push It. Vow just missed. They played it at the first five and left it out at the Kia Forum in 2022, where they were on with Tears For Fears and played twelve songs.\n\nMy wife and I first saw them at Pacific Amphitheatre in July 2005, and the Forum was almost seventeen years later. She was with me every time except the Shrine Auditorium in 2019. Four of the six were Garbage's own shows. The other was Wolftrap in 2017, where they played with Blondie.\n\nThe one I would pick is the 9:30 Club in 2015. It is a small club with great sound, and the energy that night was awesome. They played twenty-two songs, and fourteen of them I did not hear at any of the other five shows, including covers of The Jam's The Butterfly Collector and Vic Chesnutt's Kick My Ass.",
+  "shows": [
+    "2005-07-27",
+    "2013-03-24",
+    "2015-10-28",
+    "2017-08-03",
+    "2019-05-16",
+    "2022-06-04"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 3,
+      "plain": 4,
+      "faithful": 3
+    },
+    "mustFix": [
+      {
+        "quote": "Four of the six were Garbage's own shows. The other was Wolftrap in 2017, where they played with Blondie.",
+        "problem": "Six minus four leaves two, not one. Wolftrap with Blondie and the Kia Forum with Tears For Fears were both not Garbage's own shows. As written it says Wolftrap was the only one. Say 'the other two' and name both, or cut the Forum from the first paragraph and put it here."
+      },
+      {
+        "quote": "The one I would pick is the 9:30 Club in 2015. It is a small club with great sound, and the energy that night was awesome.",
+        "problem": "This copies his memory almost sentence for sentence ('this is the one I would pick'; 'small, it sounds great, and the energy was awesome'). Keep his meaning and his word 'awesome', but tell it in a fresh sentence that ties it to what he heard that night."
+      }
+    ],
+    "summary": "The song counts all check out: the four songs at every show, Vow at the first five, twelve songs at the Forum, twenty-two at the 9:30 Club with fourteen heard at no other show. But the note wrongly says only one of the six shows wasn't Garbage's own when there were two, and the 9:30 Club paragraph restates his memory almost word for word. The first two paragraphs also read more like a tally than a man telling a friend about his nights."
+  },
+  "proof": null,
+  "unresolved": []
+}

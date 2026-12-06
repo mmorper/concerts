@@ -1,0 +1,51 @@
+{
+  "id": "howard-jones-five-times-and-never-the-same-show",
+  "headline": "Five Howard Jones shows, 1985 to 2024",
+  "body": "Howard Jones rearranges his songs for every show, so none of the five times I have seen him was like another. The first was at Irvine Meadows in June 1985 and the fifth was at YouTube Theatre in Inglewood in August 2024, thirty-nine years later. My wife was with me for all but the first. She also saw him at the Universal Amphitheater in 1989, and I was not at that one. He has remade himself, and I have found him outstanding every time.\n\nAt YouTube Theatre he shared the bill with ABC and Haircut 100. He opened with Pearl in the Shell, closed with Things Can Only Get Better, and partway through played Kajagoogoo's Too Shy.",
+  "shows": [
+    "1985-06-04",
+    "2006-02-02",
+    "2012-07-05",
+    "2016-09-03",
+    "2024-08-20"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 3,
+      "wasThere": 3,
+      "plain": 4,
+      "faithful": 3
+    },
+    "mustFix": [
+      {
+        "quote": "I have found him outstanding every time.",
+        "problem": "His only memory comes from the 2024 show. He says 'consistently outstanding' there, but the brief says the note states no impression of the 1985, 2006, 2012 and 2016 shows. 'Every time' attaches a judgment to four nights he has not been asked about. It also works as a summing-up closer for the paragraph."
+      },
+      {
+        "quote": "so none of the five times I have seen him was like another",
+        "problem": "This enlarges the memory into a claim about each of the five nights, including ones the brief says carry no memory. His words are that the rearranging makes it 'a different experience each time'. Keep it as his general view rather than a verdict on each listed show."
+      },
+      {
+        "quote": "He has remade himself, and I have found him outstanding every time.",
+        "problem": "This lifts the memory almost clause for clause ('He reinvented himself... consistently outstanding'). Use it in his voice without copying it out."
+      },
+      {
+        "quote": "The first was at Irvine Meadows in June 1985 and the fifth was at YouTube Theatre in Inglewood in August 2024",
+        "problem": "The finding names The Coach House (2006) and the two Washington shows (2012 Howard Theater, 2016 The Hamilton Live). The draft drops all three, so 'five times' is never accounted for."
+      },
+      {
+        "quote": "He opened with Pearl in the Shell, closed with Things Can Only Get Better, and partway through played Kajagoogoo's Too Shy.",
+        "problem": "This reads as a setlist summary. Nothing ties it to the point about rearrangement or makes it something he would tell a friend. It is the only setlist on file, so no comparison is possible. Either say plainly that 2024 is the only night with a setlist, or give the songs a reason to be here."
+      }
+    ],
+    "summary": "The facts check out: thirty-nine years, his wife at every show but the first, and the 1989 show correctly given as hers. But the note spreads his single 2024 impression over all five nights, nearly copies his memory, and leaves out three of the five shows. The second paragraph lists songs without saying why they matter, so it needs another pass before it goes up."
+  },
+  "proof": null,
+  "unresolved": []
+}

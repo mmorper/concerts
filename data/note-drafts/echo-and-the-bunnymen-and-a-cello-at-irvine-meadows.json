@@ -1,0 +1,28 @@
+{
+  "id": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
+  "headline": "Echo and the Bunnymen, and a cello at Irvine Meadows",
+  "body": "My first Echo and the Bunnymen show was at Irvine Meadows in September 1984, and it opened with a cellist alone at center stage. With no band beside him, he played Never Stop. I watched from around the tenth row, and I thought the whole show was amazing.\n\nI saw them twice more. Nineteen years later they were on the Cure's fifteen-act day at Hyundai Pavilion, where they played eleven songs. They opened with Lips Like Sugar, did Lou Reed's Walk on the Wild Side near the end, and closed with The Killing Moon and The Cutter. Never Stop was not one of the eleven. Then in April 2010 I saw them at The Black Cat in Washington, with Hatcham Social and Kelley Stoltz on the bill.",
+  "shows": [
+    "1984-09-08",
+    "2003-09-20",
+    "2010-04-30"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 3,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact checks out against the brief: the 1984 cello opening, nineteen years to 2003, the eleven-song set, three sightings in all, and the Black Cat bill. The note is publishable, but the 2003 paragraph reads more like a setlist recited than a night he was at, and the bare Black Cat line ends it flatly."
+  },
+  "proof": null,
+  "unresolved": []
+}

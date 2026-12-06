@@ -1,0 +1,27 @@
+{
+  "id": "notorious-from-duran-duran-and-from-nile-rodgers",
+  "headline": "Notorious, from Duran Duran and from Nile Rodgers",
+  "body": "Nile Rodgers produced Duran Duran's Notorious, and I have heard both of them play it. My wife and I saw Duran Duran at the Nokia Center in Los Angeles in May 2008, and they played it late in the set, between Tempted and Girls on Film.\n\nEighteen years later we were at Pacific Amphitheatre in Costa Mesa for Nile Rodgers. It was an outstanding show. He played songs by Chic, Diana Ross, Sister Sledge, Madonna, David Bowie and Daft Punk, and that was only part of the catalog he went through. About halfway through, right after Lost in Music, he played Notorious. He has been behind a lot of talented performers, and I already knew Duran Duran were among them.",
+  "shows": [
+    "2008-05-04",
+    "2026-07-31"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 1,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact checks out against the brief: the 2008 Tempted–Notorious–Girls on Film order, the eighteen-year gap, Notorious right after Lost in Music, and all six artists named. The praise and the closing line come from your own memory, and the draft wisely leaves out the forty-years coincidence already told on the site. It is publishable as is, though the six-artist list and \"only part of the catalog he went through\" could be trimmed a little."
+  },
+  "proof": [],
+  "unresolved": []
+}
