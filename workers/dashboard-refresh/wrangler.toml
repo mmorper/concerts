@@ -10,8 +10,10 @@ account_id = "6db8591bbcba4588ae4ef9c3839cd209"
 
 # Daily refresh at 06:00 UTC. The weekly report to the owner, Mondays at 16:00 UTC (8 am Pacific),
 # after the data refresh and liner notes. scheduled() tells them apart by event.cron (src/weekly.ts).
+# Written MON, never 1: Cloudflare counts weekdays 1 = Sunday to 7 = Saturday, so "1" sent the
+# first report on Sunday 6 Dec 2026, a day early.
 [triggers]
-crons = ["0 6 * * *", "0 16 * * 1"]
+crons = ["0 6 * * *", "0 16 * * MON"]
 
 # Shared with the Concerts site's CONCERTS_DASHBOARD binding — same namespace.
 # Create it once:  npx wrangler kv namespace create CONCERTS_DASHBOARD

@@ -28,8 +28,11 @@ import {
   type GaServiceAccount,
 } from "./index.js";
 
-/** The Monday cron in wrangler.toml. `scheduled()` branches on it. */
-export const WEEKLY_CRON = "0 16 * * 1";
+/**
+ * The Monday cron in wrangler.toml. `scheduled()` branches on it, so the two must match exactly.
+ * MON, not 1: Cloudflare counts weekdays 1 = Sunday to 7 = Saturday.
+ */
+export const WEEKLY_CRON = "0 16 * * MON";
 
 const DAY_MS = 86_400_000;
 
@@ -524,7 +527,13 @@ function onThisDayLine(shows: UpcomingShow[], desk: PostingDesk | null): string[
   const lines: string[] = [];
   if (ready.length) lines.push(`On This Day: approved and ready for ${list(ready.map(shortDay))}.`);
   if (drafted.length) lines.push(`On This Day: a draft for ${list(drafted.map(shortDay))} needs your approval.`);
-  if (!ready.length && !drafted.length) lines.push("On This Day: no post is approved for these days, so none will go out.");
+  if (!ready.length && !drafted.length) {
+    lines.push("On This Day: no post is approved for these days, so none will go out.");
+  } else {
+    // A day with neither is named too. Left out, it reads as covered by the lines above.
+    const none = days.filter((d) => !ready.includes(d) && !drafted.includes(d));
+    if (none.length) lines.push(`On This Day: no post for ${list(none.map(shortDay))}, so none will go out ${none.length === 1 ? "that day" : "those days"}.`);
+  }
   return lines;
 }
 
