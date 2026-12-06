@@ -1,0 +1,26 @@
+{
+  "id": "run-dmc-and-the-beastie-boys-a-week-into-their-tour",
+  "headline": "Run DMC and the Beastie Boys, a week into their tour",
+  "body": "I saw Run DMC with the Beastie Boys at Pacific Amphitheatre in Costa Mesa in June 1987. It's the only time I've seen either of them.\n\nThe beer is the part I remember. The Beastie Boys had a lot of it up there with them, and when they weren't drinking it they were spraying it off the stage.\n\nThe two groups were out together that summer on the Together Forever Tour, and the tour was a week old that night. It had opened in Honolulu the Saturday before and went on to finish in Philadelphia in the middle of August. The Beastie Boys started it about three months after *Licensed to Ill* reached number one, the first rap album to do it.",
+  "shows": [
+    "1987-06-20"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "The note is accurate and plain. The tour dates, the week gap from Saturday to Saturday, and the three months since Licensed to Ill all check against the brief, and the beer memory is retold in his own words without being enlarged. The last paragraph leans toward background rather than the night itself, but it is short and every fact in it holds, so this can go up as it stands."
+  },
+  "proof": [],
+  "unresolved": []
+}
