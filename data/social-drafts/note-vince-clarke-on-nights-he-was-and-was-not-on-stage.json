@@ -1,0 +1,66 @@
+{
+  "id": "note-vince-clarke-on-nights-he-was-and-was-not-on-stage",
+  "kind": "note",
+  "hook": "Vince Clarke left Depeche Mode in 1981, and they played his Just Can't Get Enough all four times I saw them.",
+  "caption": "Vince Clarke is New Wave royalty in my book. I saw him play twice, with Erasure in 1990 and Yaz in 2008, and on seven other nights Depeche Mode, Alison Moyet or Blancmange played his songs.",
+  "beats": [
+    "I saw Vince Clarke with Erasure in 1990, and the big mushroom shapes on stage made me think of Alice in Wonderland.",
+    "The Yaz show in 2008 began with a reel-to-reel spinning by itself on stage, and the intro seemed to come from the tape.",
+    "My wife and I saw Yaz in 2008, and the cheering got so loud that a few times Alison Moyet seemed overcome by it.",
+    "My wife and I sat at the stage at the Hollywood Bowl in 2026 when Alison Moyet sang Clarke's Only You and Don't Go."
+  ],
+  "shows": [
+    "1985-03-31",
+    "1988-06-18",
+    "1990-06-15",
+    "2005-11-22",
+    "2008-07-24",
+    "2017-09-11",
+    "2023-03-28",
+    "2026-06-04",
+    "2026-09-16"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Accurate and personal: the Depeche Mode hook is a real finding, the count of seven other nights checks out, and every memory used is one you gave. Optional tidy-up: beats 1 and 3 re-introduce shows already named in the caption and in beat 2, so they read a little padded. It can go out as is."
+  },
+  "proof": [
+    {
+      "quote": "My wife and I sat at the stage at the Hollywood Bowl",
+      "problem": "\"Sat at the stage\" reads as if a word is missing (at the front of the stage? at the side of the stage?), so the reader cannot tell where they were sitting."
+    }
+  ],
+  "unresolved": [
+    "Proofreading: \"My wife and I sat at the stage at the Hollywood Bowl\": \"Sat at the stage\" reads as if a word is missing (at the front of the stage? at the side of the stage?), so the reader cannot tell where they were sitting."
+  ],
+  "lengths": {
+    "bluesky": {
+      "length": 205,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 379,
+      "limit": 500
+    },
+    "x": {
+      "length": 213,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 368,
+      "limit": 2200
+    }
+  }
+}
