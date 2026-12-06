@@ -26,7 +26,7 @@ import { ownerAttended } from "../utils/attendance";
 import { normalizeArtistName } from "../../src/utils/normalize.ts";
 import { EMPTY_ALIAS_MAP, billingsOf, buildAliasMap, canonicalOf, relatedActs, type AliasMap } from "./artist-aliases";
 import { todayIn, type LeadConcert, type LeadSetlist, type LeadPhoto } from "./leads";
-import { PROPOSALS_PATH, type Proposal, type ProposalFile } from "./propose";
+import { PROPOSALS_PATH, factText, type Proposal, type ProposalFile } from "./propose";
 
 export const WRITER_MODEL = "claude-fable-5-2";
 /** Used once if the writer model declines the request. */
@@ -195,7 +195,7 @@ export function buildBrief(proposal: Proposal, sources: BriefSources): Brief {
     otherNights: otherNightsOf(proposal, sources),
     memories,
     ...(told.length ? { told } : {}),
-    checked: proposal.checked ?? [],
+    checked: (proposal.checked ?? []).map(factText),
   };
 }
 

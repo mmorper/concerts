@@ -92,6 +92,12 @@ describe('the brief', () => {
     expect(renderBrief(brief({}, { checked: ['The Band broke up in 1990.'] }))).toContain('- The Band broke up in 1990.')
   })
 
+  it('gives the writer a sourced fact as its sentence, without the link', () => {
+    const text = renderBrief(brief({}, { checked: [{ fact: 'The Band broke up in 1990.', source: 'https://example.org/the-band', label: 'Example: The Band' }] }))
+    expect(text).toContain('- The Band broke up in 1990.')
+    expect(text).not.toContain('example.org')
+  })
+
   it('refuses a proposal that cites a show the archive does not have', () => {
     expect(() => brief({}, { shows: ['2001-01-01'] })).toThrow('2001-01-01')
   })

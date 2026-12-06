@@ -571,11 +571,31 @@
       "status": "accepted",
       "proposedOn": "2026-12-06",
       "checked": [
-        "The 1985-09-29 show was the second of four at the Los Angeles Memorial Coliseum (September 27, 29, 30 and October 2) that ended the Born in the U.S.A. Tour.",
-        "Springsteen first played War at these Coliseum shows. It was not in the set earlier in the tour.",
-        "War was a number one single in the United States for Edwin Starr in 1970.",
-        "Frankie Goes to Hollywood recorded War as the B-side of the 12-inch single of Two Tribes, released 4 June 1984.",
-        "The live recording of War on Springsteen's 1986 box set Live/1975-85 was made at the Coliseum on 1985-09-30, the night after this show."
+        {
+          "fact": "The 1985-09-29 show was the second of four at the Los Angeles Memorial Coliseum (September 27, 29, 30 and October 2) that ended the Born in the U.S.A. Tour.",
+          "source": "https://en.wikipedia.org/wiki/Born_in_the_U.S.A._Tour",
+          "label": "Wikipedia: Born in the U.S.A. Tour"
+        },
+        {
+          "fact": "Springsteen first played War at these Coliseum shows. It was not in the set earlier in the tour.",
+          "source": "https://en.wikipedia.org/wiki/Live_1975%E2%80%9385",
+          "label": "Wikipedia: Live 1975–85"
+        },
+        {
+          "fact": "War was a number one single in the United States for Edwin Starr in 1970.",
+          "source": "https://en.wikipedia.org/wiki/War_(The_Temptations_song)",
+          "label": "Wikipedia: War (song)"
+        },
+        {
+          "fact": "Frankie Goes to Hollywood recorded War as the B-side of the 12-inch single of Two Tribes, released 4 June 1984.",
+          "source": "https://en.wikipedia.org/wiki/Two_Tribes",
+          "label": "Wikipedia: Two Tribes"
+        },
+        {
+          "fact": "The live recording of War on Springsteen's 1986 box set Live/1975-85 was made at the Coliseum on 1985-09-30, the night after this show.",
+          "source": "https://en.wikipedia.org/wiki/Live_1975%E2%80%9385",
+          "label": "Wikipedia: Live 1975–85"
+        }
       ]
     },
     {
@@ -591,8 +611,16 @@
       "status": "accepted",
       "proposedOn": "2026-12-06",
       "checked": [
-        "Run-DMC and the Beastie Boys toured the United States together in 1987 as the Together Forever Tour. It began in Honolulu on 13 June 1987 and ended in Philadelphia on 16 August 1987.",
-        "The Beastie Boys' album Licensed to Ill reached number one on the Billboard 200 on the chart dated 1987-03-07, the first rap album to do so."
+        {
+          "fact": "Run-DMC and the Beastie Boys toured the United States together in 1987 as the Together Forever Tour. It began in Honolulu on 13 June 1987 and ended in Philadelphia on 16 August 1987.",
+          "source": "https://en.wikipedia.org/wiki/Together_Forever_Tour",
+          "label": "Wikipedia: Together Forever Tour"
+        },
+        {
+          "fact": "The Beastie Boys' album Licensed to Ill reached number one on the Billboard 200 on the chart dated 1987-03-07, the first rap album to do so.",
+          "source": "https://en.wikipedia.org/wiki/Licensed_to_Ill",
+          "label": "Wikipedia: Licensed to Ill"
+        }
       ]
     },
     {
@@ -608,9 +636,21 @@
       "status": "accepted",
       "proposedOn": "2026-12-06",
       "checked": [
-        "Billy Idol's Eyes Without a Face peaked at number four on the Billboard Hot 100 on the chart dated 1984-07-14, a month before this show. It was his first top ten single in the United States.",
-        "Eyes Without a Face, Rebel Yell and Blue Highway are on the album Rebel Yell, released in November 1983. White Wedding and Dancing With Myself are earlier songs.",
-        "Mony Mony is a Tommy James and the Shondells song. Billy Idol recorded it in 1981."
+        {
+          "fact": "Billy Idol's Eyes Without a Face peaked at number four on the Billboard Hot 100 on the chart dated 1984-07-14, a month before this show. It was his first top ten single in the United States.",
+          "source": "https://www.billboard.com/charts/hot-100/1984-07-14/",
+          "label": "Billboard Hot 100, July 14, 1984"
+        },
+        {
+          "fact": "Eyes Without a Face, Rebel Yell and Blue Highway are on the album Rebel Yell, released in November 1983. White Wedding and Dancing With Myself are earlier songs.",
+          "source": "https://en.wikipedia.org/wiki/Rebel_Yell_(album)",
+          "label": "Wikipedia: Rebel Yell"
+        },
+        {
+          "fact": "Mony Mony is a Tommy James and the Shondells song. Billy Idol recorded it in 1981.",
+          "source": "https://en.wikipedia.org/wiki/Mony_Mony",
+          "label": "Wikipedia: Mony Mony"
+        }
       ]
     },
     {
@@ -626,9 +666,21 @@
       "status": "accepted",
       "proposedOn": "2026-12-06",
       "checked": [
-        "Love Will Tear Us Apart is a Joy Division song. Joy Division's singer, Ian Curtis, died in May 1980, and the single was released weeks later. The other three members carried on as New Order.",
-        "This night was not the first time New Order played Love Will Tear Us Apart. They closed with it in Melbourne on 17 May 1985, three months earlier, and setlist.fm lists a performance in 1983.",
-        "New Order's album Low-Life was released on 13 May 1985. Seven of the 14 songs in this setlist are from it."
+        {
+          "fact": "Love Will Tear Us Apart is a Joy Division song. Joy Division's singer, Ian Curtis, died in May 1980, and the single was released weeks later. The other three members carried on as New Order.",
+          "source": "https://en.wikipedia.org/wiki/Love_Will_Tear_Us_Apart",
+          "label": "Wikipedia: Love Will Tear Us Apart"
+        },
+        {
+          "fact": "This night was not the first time New Order played Love Will Tear Us Apart. They closed with it in Melbourne on 17 May 1985, three months earlier, and setlist.fm lists a performance in 1983.",
+          "source": "https://app.neworderonline.com/live/concert/1985-05-17-the-powerhouse",
+          "label": "New Order Online: Melbourne, 17 May 1985"
+        },
+        {
+          "fact": "New Order's album Low-Life was released on 13 May 1985. Seven of the 14 songs in this setlist are from it.",
+          "source": "https://en.wikipedia.org/wiki/Low-Life",
+          "label": "Wikipedia: Low-Life"
+        }
       ]
     }
   ]

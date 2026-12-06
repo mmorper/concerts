@@ -297,6 +297,7 @@ See complete list in: `docs/specs/implemented/global-analytics-tracking.md` (lin
 - `liner_notes_nav_clicked`, `how_it_works_nav_clicked`, `whats_playing_nav_clicked`,
   `about_nav_clicked` — A link to that page from the home page: `from_scene`, and `surface: 'menu'`
   when it came from the rail's menu (the phone bar sends no `surface`)
+- `liner_note_source_clicked` — A link in the "Sources" row under a Liner Note: `slug`, `host`
 - `page_nav_clicked` — A link in the secondary pages' header (`PageNav`): `destination`
   (`liner-notes`, `how-it-works`, `whats-playing`, `about`), `current`. Its Ask link sends
   `ask_archive_nav_clicked` with `surface: 'pagenav'` instead

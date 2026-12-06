@@ -14,6 +14,7 @@ import { LinerNoteMiniPlayer } from './LinerNoteMiniPlayer'
 import { useShareLink } from '../../hooks/useShareLink'
 import { absoluteUrl } from '../../utils/deepLinks'
 import { linkifyProse, footerLinks } from './linkifyProse'
+import { NoteSources } from './NoteSources'
 
 interface LinerNoteCardProps {
   post: LinerNotesPost
@@ -108,6 +109,8 @@ export function LinerNoteCard({ post, index }: LinerNoteCardProps) {
           >
             {proseSegments}
           </p>
+
+          <NoteSources sources={post.sources} slug={post.slug} accentColor={accentColor} className="mb-4" />
 
           {/* MiniPlayer */}
           {post.audio && (

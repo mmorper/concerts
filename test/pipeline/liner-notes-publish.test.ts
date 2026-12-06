@@ -434,3 +434,16 @@ describe('withSocial', () => {
     expect(withSocial({ ...post, doNotSyndicate: 'the photo is being replaced' }, social(), 'now').doNotSyndicate).toBe('the photo is being replaced')
   })
 })
+
+describe('sources under a note', () => {
+  const cite = { label: 'Example: The Band', url: 'https://example.org/the-band' }
+
+  it('puts the pages its outside facts were checked on onto the post', () => {
+    expect(buildPost(draft(), sources({ citations: [cite] })).sources).toEqual([cite])
+  })
+
+  it('leaves the field off a note with none', () => {
+    expect(buildPost(draft(), sources())).not.toHaveProperty('sources')
+    expect(buildPost(draft(), sources({ citations: [] }))).not.toHaveProperty('sources')
+  })
+})

@@ -157,6 +157,14 @@ export interface DeepLink {
 
 // ── Post ─────────────────────────────────────────────────────────────────────
 
+/** A page outside the archive that a fact in a note was verified on. */
+export interface PostSource {
+  /** What the link says, e.g. "Billboard Hot 100, July 14, 1984". */
+  label: string;
+  /** https address of the page. */
+  url: string;
+}
+
 export interface LinerNotesPost {
   /** Deterministic ID, e.g. "longevity-social-distortion" */
   id: string;
@@ -192,6 +200,13 @@ export interface LinerNotesPost {
    * reading the queue later needs to know whether it still applies.
    */
   doNotSyndicate?: string;
+
+  /**
+   * Where the note's outside facts come from: a chart, a tour date, a release.
+   * Listed under the text as links. Absent on a note that states nothing from
+   * outside the archive.
+   */
+  sources?: PostSource[];
 
   // Cross-references
   /** Normalized artist names */
