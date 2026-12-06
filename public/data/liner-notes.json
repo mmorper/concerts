@@ -15,7 +15,6 @@
         "source": "venue",
         "ref": "los-angeles-memorial-coliseum"
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "bruce-springsteen"
       ],
@@ -67,7 +66,12 @@
       ],
       "score": 36.6,
       "detector": "story",
-      "publishedAt": "2026-12-05T12:00:00.000Z"
+      "publishedAt": "2026-12-05T12:00:00.000Z",
+      "social": {
+        "hook": "I knew War from Frankie Goes to Hollywood, and Bruce Springsteen had only just started playing it.",
+        "caption": "I saw Bruce Springsteen in Los Angeles in 1985 knowing only two of the songs he played, Born in the U.S.A. and War. The War on his Live/1975-85 box set comes from the next night at the Coliseum.",
+        "authoredAt": "2026-12-06T05:15:33.603Z"
+      }
     },
     {
       "id": "story-same-date-same-venue-years-apart",
@@ -250,14 +254,13 @@
       "category": "personal",
       "temporality": "evergreen",
       "headline": "New Order closed with Love Will Tear Us Apart at Irvine Meadows",
-      "prose": "I saw New Order at Irvine Meadows in August 1985, and the last song they played was Love Will Tear Us Apart. That one goes back to when they were Joy Division, before their singer Ian Curtis died in 1980 and the other three carried on as New Order. They had a new album, *Low-Life*, out since May, and half the set that night came from it.\n\nWhat I heard back then, if I have it right, was that they had never played the song as New Order until that night. That was wrong. They had closed with it in Melbourne that May, three months before I saw them, and they had played it in 1983 as well.",
+      "prose": "I saw New Order at Irvine Meadows in August 1985, and the last song they played was Love Will Tear Us Apart. That one goes back to when they were Joy Division, before their singer Ian Curtis died in 1980 and the other three carried on as New Order. They had a new album, *Low-Life*, out since May, and half the set that night came from it.",
       "image": {
         "url": "/images/venues/irvinemeadows-1.jpg",
         "alt": "Irvine Meadows",
         "source": "venue",
         "ref": "irvine-meadows"
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "new-order"
       ],
@@ -299,21 +302,18 @@
           "url": "https://en.wikipedia.org/wiki/Love_Will_Tear_Us_Apart"
         },
         {
-          "label": "New Order Online: Melbourne, 17 May 1985",
-          "url": "https://app.neworderonline.com/live/concert/1985-05-17-the-powerhouse"
-        },
-        {
-          "label": "setlist.fm: New Order, Love Will Tear Us Apart",
-          "url": "https://www.setlist.fm/stats/songs/new-order-63d6b237.html?songid=33d60871"
-        },
-        {
           "label": "Wikipedia: Low-Life",
           "url": "https://en.wikipedia.org/wiki/Low-Life"
         }
       ],
       "score": 36.6,
       "detector": "story",
-      "publishedAt": "2026-11-30T12:00:00.000Z"
+      "publishedAt": "2026-11-30T12:00:00.000Z",
+      "social": {
+        "hook": "New Order closed with Love Will Tear Us Apart the night I saw them at Irvine Meadows in 1985.",
+        "caption": "It goes back to Joy Division, before Ian Curtis died and the other three carried on as New Order. Their album Low-Life was three months old, and half the set that night came from it.",
+        "authoredAt": "2026-12-06T05:38:58.957Z"
+      }
     },
     {
       "id": "story-run-dmc-and-the-beastie-boys-a-week-into-their-tour",
@@ -328,7 +328,6 @@
         "source": "venue",
         "ref": "pacific-amphitheatre"
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "run-dmc",
         "beastie-boys"
@@ -372,7 +371,12 @@
       ],
       "score": 36.6,
       "detector": "story",
-      "publishedAt": "2026-11-27T12:00:00.000Z"
+      "publishedAt": "2026-11-27T12:00:00.000Z",
+      "social": {
+        "hook": "The Beastie Boys had a great deal of beer on stage with them, and they sprayed plenty of what they didn't drink.",
+        "caption": "Run DMC and the Beastie Boys started their Together Forever Tour in Honolulu on June 13, 1987. Seven days later I saw them at Pacific Amphitheatre in Costa Mesa.",
+        "authoredAt": "2026-12-06T05:15:34.047Z"
+      }
     },
     {
       "id": "story-depeche-mode-and-the-rose-bowl-the-day-after-graduation",
@@ -617,7 +621,6 @@
           "h": 0.9372
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "erasure",
         "yaz",
@@ -758,7 +761,19 @@
       ],
       "score": 36.6,
       "detector": "story",
-      "publishedAt": "2026-11-14T12:00:00.000Z"
+      "publishedAt": "2026-11-14T12:00:00.000Z",
+      "social": {
+        "hook": "Vince Clarke left Depeche Mode in 1981, and they played his Just Can't Get Enough all four times I saw them.",
+        "caption": "My wife and I have heard Alison Moyet sing Vince Clarke's Only You and Don't Go three times. He was on stage with her for one of them, as Yaz in Costa Mesa in 2008.",
+        "beats": [
+          "I had finished high school the day before Depeche Mode played Just Can't Get Enough at the Rose Bowl in 1988.",
+          "I saw Vince Clarke with Erasure at Irvine Meadows in 1990, on a stage of big mushroom shapes like Alice in Wonderland.",
+          "My wife and I watched a reel-to-reel turn alone on stage before Yaz in 2008, as if the intro came off its tape.",
+          "My wife and I had seats against the stage at the Hollywood Bowl in 2026 when Alison Moyet sang Only You and Don't Go.",
+          "My wife and I flew to Glasgow in 2026 to see Thompson Twins, and Blancmange covered Just Can't Get Enough."
+        ],
+        "authoredAt": "2026-12-06T05:38:59.475Z"
+      }
     },
     {
       "id": "story-crowded-house-opening-for-peter-gabriel-then-headlining",

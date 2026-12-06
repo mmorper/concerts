@@ -2,12 +2,13 @@
   "id": "note-vince-clarke-on-nights-he-was-and-was-not-on-stage",
   "kind": "note",
   "hook": "Vince Clarke left Depeche Mode in 1981, and they played his Just Can't Get Enough all four times I saw them.",
-  "caption": "Vince Clarke is New Wave royalty in my book. I saw him play twice, with Erasure in 1990 and Yaz in 2008, and on seven other nights Depeche Mode, Alison Moyet or Blancmange played his songs.",
+  "caption": "My wife and I have heard Alison Moyet sing Vince Clarke's Only You and Don't Go three times. He was on stage with her for one of them, as Yaz in Costa Mesa in 2008.",
   "beats": [
-    "I saw Vince Clarke with Erasure in 1990, and the big mushroom shapes on stage made me think of Alice in Wonderland.",
-    "The Yaz show in 2008 began with a reel-to-reel spinning by itself on stage, and the intro seemed to come from the tape.",
-    "My wife and I saw Yaz in 2008, and the cheering got so loud that a few times Alison Moyet seemed overcome by it.",
-    "My wife and I sat at the stage at the Hollywood Bowl in 2026 when Alison Moyet sang Clarke's Only You and Don't Go."
+    "I had finished high school the day before Depeche Mode played Just Can't Get Enough at the Rose Bowl in 1988.",
+    "I saw Vince Clarke with Erasure at Irvine Meadows in 1990, on a stage of big mushroom shapes like Alice in Wonderland.",
+    "My wife and I watched a reel-to-reel turn alone on stage before Yaz in 2008, as if the intro came off its tape.",
+    "My wife and I had seats against the stage at the Hollywood Bowl in 2026 when Alison Moyet sang Only You and Don't Go.",
+    "My wife and I flew to Glasgow in 2026 to see Thompson Twins, and Blancmange covered Just Can't Get Enough."
   ],
   "shows": [
     "1985-03-31",
@@ -26,41 +27,27 @@
   "writer": "claude-fable-5-2",
   "judge": "claude-opus-5-5",
   "revisions": 2,
-  "judgement": {
-    "scores": {
-      "worthTelling": 4,
-      "wasThere": 4,
-      "plain": 4,
-      "faithful": 5
-    },
-    "mustFix": [],
-    "summary": "Accurate and personal: the Depeche Mode hook is a real finding, the count of seven other nights checks out, and every memory used is one you gave. Optional tidy-up: beats 1 and 3 re-introduce shows already named in the caption and in beat 2, so they read a little padded. It can go out as is."
-  },
-  "proof": [
-    {
-      "quote": "My wife and I sat at the stage at the Hollywood Bowl",
-      "problem": "\"Sat at the stage\" reads as if a word is missing (at the front of the stage? at the side of the stage?), so the reader cannot tell where they were sitting."
-    }
-  ],
-  "unresolved": [
-    "Proofreading: \"My wife and I sat at the stage at the Hollywood Bowl\": \"Sat at the stage\" reads as if a word is missing (at the front of the stage? at the side of the stage?), so the reader cannot tell where they were sitting."
-  ],
+  "judgement": null,
+  "proof": null,
+  "unresolved": [],
   "lengths": {
     "bluesky": {
-      "length": 205,
+      "length": 180,
       "limit": 300
     },
     "mastodon": {
-      "length": 379,
+      "length": 354,
       "limit": 500
     },
     "x": {
-      "length": 213,
+      "length": 188,
       "limit": 280
     },
     "instagram": {
-      "length": 368,
+      "length": 343,
       "limit": 2200
     }
-  }
+  },
+  "ownerNote": "The writer's last beat named a country the gate did not recognise; that beat was reworded by hand to name the city. Hook and caption are the writer's. Not re-judged. The owner read and approved it on 2026-12-06.",
+  "approvedOn": "2026-12-06"
 }

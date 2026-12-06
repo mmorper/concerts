@@ -1,8 +1,8 @@
 {
   "id": "note-the-song-new-order-closed-with",
   "kind": "note",
-  "hook": "New Order played 14 songs at Irvine Meadows, and the last one was a Joy Division song.",
-  "caption": "I believe I heard in 1985 that the night I saw New Order was their first time playing Love Will Tear Us Apart. It was not. They ended a Melbourne show with it that May and played it in 1983.",
+  "hook": "New Order closed with Love Will Tear Us Apart the night I saw them at Irvine Meadows in 1985.",
+  "caption": "It goes back to Joy Division, before Ian Curtis died and the other three carried on as New Order. Their album Low-Life was three months old, and half the set that night came from it.",
   "beats": [],
   "shows": [
     "1985-08-23"
@@ -15,37 +15,43 @@
   "revisions": 2,
   "judgement": {
     "scores": {
-      "worthTelling": 3,
-      "wasThere": 3,
-      "plain": 4,
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 3,
       "faithful": 4
     },
     "mustFix": [
       {
-        "quote": "I believe I heard in 1985 that the night I saw New Order was their first time playing Love Will Tear Us Apart.",
-        "problem": "This lifts his memory almost word for word ('I believe I heard at the time that this was the first night New Order played Love Will Tear Us Apart'). Say it in fresh words, the way he would tell it, e.g. that he was told back then it was the first time they'd done it."
+        "quote": "I believe I heard in 1985 that the night I saw New Order in Irvine was the first time they played Love Will Tear Us Apart.",
+        "problem": "This tracks his memory line almost word for word, including the opening 'I believe I heard'. Say it in fresh words, for example: 'Back then I was told Irvine was the first night they played it.'"
+      },
+      {
+        "quote": "They played it in Melbourne three months earlier and in 1983.",
+        "problem": "Tacking 'and in 1983' on the end reads awkwardly, as if it were a second place. The order is also backwards. Put 1983 first, or split it into two plain clauses."
       }
     ],
-    "summary": "The facts check out, but the caption mostly restates his memory in its own wording. On its own it never says the song closed the set at Irvine Meadows, and the hook leans on the song count rather than the story. Rewrite the caption so it names the venue and the closer and puts the 'I was told it was the first time' part in his own words."
+    "summary": "The facts all hold up, and the correction of his own memory is a good thing to tell a friend. The caption sticks too closely to the wording of his memory and the last sentence is clumsy. Fix those two lines and it can go out."
   },
   "proof": null,
   "unresolved": [],
   "lengths": {
     "bluesky": {
-      "length": 206,
+      "length": 212,
       "limit": 300
     },
     "mastodon": {
-      "length": 380,
+      "length": 386,
       "limit": 500
     },
     "x": {
-      "length": 214,
+      "length": 220,
       "limit": 280
     },
     "instagram": {
-      "length": 369,
+      "length": 375,
       "limit": 2200
     }
-  }
+  },
+  "ownerNote": "Hook and caption written by hand. The owner asked that the post not lean on what he once believed about the song and was wrong about. Not judged by the pipeline. The owner read and approved it on 2026-12-06.",
+  "approvedOn": "2026-12-06"
 }
