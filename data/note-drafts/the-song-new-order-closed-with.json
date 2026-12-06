@@ -5,7 +5,7 @@
   "shows": [
     "1985-08-23"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": true,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -22,5 +22,6 @@
     "summary": "Every fact checks against the brief: 7 of 14 songs from Low-Life, Melbourne on 17 May three months earlier, and the 1983 performance. The note tells the story of a rumour heard at the time and later found wrong in plain words, without enlarging the memory, and can go up as it stands."
   },
   "proof": [],
-  "unresolved": []
+  "unresolved": [],
+  "approvedOn": "2026-12-06"
 }

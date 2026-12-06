@@ -5,7 +5,7 @@
   "shows": [
     "1987-06-20"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": true,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -22,5 +22,6 @@
     "summary": "The note is accurate and plain. The tour dates, the week gap from Saturday to Saturday, and the three months since Licensed to Ill all check against the brief, and the beer memory is retold in his own words without being enlarged. The last paragraph leans toward background rather than the night itself, but it is short and every fact in it holds, so this can go up as it stands."
   },
   "proof": [],
-  "unresolved": []
+  "unresolved": [],
+  "approvedOn": "2026-12-06"
 }

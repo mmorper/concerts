@@ -5,7 +5,7 @@
   "shows": [
     "1985-09-29"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": true,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -22,5 +22,6 @@
     "summary": "Every fact checks against the brief: 30 songs, Born in the U.S.A. as the opener, the Two Tribes 12-inch from June 1984, the second of four Coliseum nights, and the box-set recording the next night. It is ready to publish, though the second paragraph reads more like tour history than something he was there for."
   },
   "proof": [],
-  "unresolved": []
+  "unresolved": [],
+  "approvedOn": "2026-12-06"
 }
