@@ -1,0 +1,46 @@
+{
+  "id": "note-the-one-other-song-i-knew-at-springsteen",
+  "kind": "note",
+  "hook": "I knew War from Frankie Goes to Hollywood, and Bruce Springsteen had only just started playing it.",
+  "caption": "I saw Bruce Springsteen in Los Angeles in 1985 knowing only two of the songs he played, Born in the U.S.A. and War. The War on his Live/1975-85 box set comes from the next night at the Coliseum.",
+  "beats": [],
+  "shows": [
+    "1985-09-29"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 1,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact and the memory check out against the brief, and it reads like him telling a friend. The hook's 'and' joins two separate facts a little loosely, and the caption leans on the hook for the Frankie Goes to Hollywood connection, but it can go out as it stands."
+  },
+  "proof": [],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 210,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 384,
+      "limit": 500
+    },
+    "x": {
+      "length": 218,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 373,
+      "limit": 2200
+    }
+  }
+}

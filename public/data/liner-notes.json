@@ -597,6 +597,170 @@
       }
     },
     {
+      "id": "story-vince-clarke-on-nights-he-was-and-was-not-on-stage",
+      "slug": "vince-clarke-on-stage-twice-and-his-songs-on-seven-other-nights",
+      "category": "personal",
+      "temporality": "evergreen",
+      "headline": "Vince Clarke on stage twice, and his songs on seven other nights",
+      "prose": "I have seen Vince Clarke on stage twice, with Erasure in 1990 and with Yaz in 2008, and I have heard his songs on seven other nights when he was nowhere near the stage. I knew all along that he was the man behind those two bands and early Depeche Mode. I think of him as New Wave royalty.\n\nErasure was at Irvine Meadows in June 1990. The stage was done up like Alice in Wonderland, with giant mushroom shapes on it.\n\nMy wife and I saw Yaz at Pacific Amphitheatre in July 2008, on the reunion tour, the first time Clarke and Alison Moyet had played together in 25 years. Before either of them came out there was a single reel-to-reel tape machine at center stage with the tape turning, as if the intro music was playing off it. The place went wild for the two of them, and now and then Moyet looked as if it was almost too much for her. They ended with Don't Go, Only You and Situation. Clarke wrote the first two and wrote Situation with her.\n\nMoyet sang all three both times we saw her without him, at Sixth & I Synagogue in Washington in 2017 and at the Hollywood Bowl in June 2026.\n\nClarke founded Depeche Mode and wrote most of their first album, *Speak & Spell*. By the time I first saw them, at Irvine Meadows in 1985, he had been gone more than three years, and that night their set still had his songs in it, Puppets, New Life, Photographic and Just Can't Get Enough among them. I heard them play Just Can't Get Enough at all four of my Depeche Mode shows, through the Kia Forum in 2023. In Glasgow in September 2026 I heard it from Blancmange, who covered it on the bill with Thompson Twins.",
+      "image": {
+        "url": "/images/shows/2026-06-04-alison-moyet-03.jpg",
+        "alt": "Alison Moyet at Hollywood Bowl",
+        "source": "show",
+        "ref": "alison-moyet",
+        "credit": "Mike Morper · 4 June 2026",
+        "shotOn": "2026-06-04",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.9372
+        }
+      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
+      "artists": [
+        "erasure",
+        "yaz",
+        "depeche-mode",
+        "alison-moyet",
+        "blancmange",
+        "thompson-twins"
+      ],
+      "venues": [
+        "irvine-meadows",
+        "the-rose-bowl",
+        "staples-center",
+        "pacific-amphitheatre",
+        "sixth-i-synagogue",
+        "kia-forum",
+        "hollywood-bowl",
+        "pavilion-theatre"
+      ],
+      "years": [
+        1985,
+        1988,
+        1990,
+        2005,
+        2008,
+        2017,
+        2023,
+        2026
+      ],
+      "tags": [
+        "#story"
+      ],
+      "deepLinks": [
+        {
+          "label": "Erasure",
+          "url": "/?scene=artists&artist=erasure",
+          "type": "artist"
+        },
+        {
+          "label": "Yaz",
+          "url": "/?scene=artists&artist=yaz",
+          "type": "artist"
+        },
+        {
+          "label": "Depeche Mode",
+          "url": "/?scene=artists&artist=depeche-mode",
+          "type": "artist"
+        },
+        {
+          "label": "Irvine Meadows",
+          "url": "/?scene=venues&venue=irvine-meadows",
+          "type": "venue"
+        },
+        {
+          "label": "Pacific Amphitheatre",
+          "url": "/?scene=venues&venue=pacific-amphitheatre",
+          "type": "venue"
+        },
+        {
+          "label": "Alison Moyet",
+          "url": "/?scene=artists&artist=alison-moyet",
+          "type": "artist"
+        },
+        {
+          "label": "New Life",
+          "url": "/?scene=artists&artist=depeche-mode&show=1985-03-31",
+          "type": "setlist"
+        },
+        {
+          "label": "Don't Go",
+          "url": "/?scene=artists&artist=yaz&show=2008-07-24",
+          "type": "setlist"
+        },
+        {
+          "label": "Only You",
+          "url": "/?scene=artists&artist=yaz&show=2008-07-24",
+          "type": "setlist"
+        },
+        {
+          "label": "Sixth & I Synagogue",
+          "url": "/?scene=venues&venue=sixth-i-synagogue",
+          "type": "venue"
+        },
+        {
+          "label": "Hollywood Bowl",
+          "url": "/?scene=venues&venue=hollywood-bowl",
+          "type": "venue"
+        },
+        {
+          "label": "Just Can't Get Enough",
+          "url": "/?scene=artists&artist=depeche-mode&show=1985-03-31",
+          "type": "setlist"
+        },
+        {
+          "label": "Kia Forum",
+          "url": "/?scene=venues&venue=kia-forum",
+          "type": "venue"
+        },
+        {
+          "label": "Blancmange",
+          "url": "/?scene=artists&artist=blancmange",
+          "type": "artist"
+        },
+        {
+          "label": "Thompson Twins",
+          "url": "/?scene=artists&artist=thompson-twins",
+          "type": "artist"
+        },
+        {
+          "label": "Thompson Twins setlist, September 2026",
+          "url": "/?scene=artists&artist=thompson-twins&show=2026-09-16",
+          "type": "setlist"
+        },
+        {
+          "label": "Depeche Mode setlist, March 2023",
+          "url": "/?scene=artists&artist=depeche-mode&show=2023-03-28",
+          "type": "setlist"
+        },
+        {
+          "label": "Alison Moyet setlist, September 2017",
+          "url": "/?scene=artists&artist=alison-moyet&show=2017-09-11",
+          "type": "setlist"
+        }
+      ],
+      "relatedSlugs": [],
+      "sources": [
+        {
+          "label": "Wikipedia: Vince Clarke",
+          "url": "https://en.wikipedia.org/wiki/Vince_Clarke"
+        },
+        {
+          "label": "Wikipedia: Yazoo",
+          "url": "https://en.wikipedia.org/wiki/Yazoo_(band)"
+        },
+        {
+          "label": "Wikipedia: Erasure",
+          "url": "https://en.wikipedia.org/wiki/Erasure"
+        }
+      ],
+      "score": 36.6,
+      "detector": "story",
+      "publishedAt": "2026-11-14T12:00:00.000Z"
+    },
+    {
       "id": "story-crowded-house-opening-for-peter-gabriel-then-headlining",
       "slug": "crowded-house-in-carson-in-1993-and-at-the-wiltern-in-2023",
       "category": "personal",
@@ -2866,7 +3030,7 @@
     }
   ],
   "metadata": {
-    "totalPosts": 26,
+    "totalPosts": 27,
     "totalGenerated": 107,
     "averageScore": 36.6,
     "lastPipelineRun": "2026-12-02T06:07:31.267Z",
