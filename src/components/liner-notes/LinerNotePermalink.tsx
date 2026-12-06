@@ -13,6 +13,7 @@ import { LinerNoteMiniPlayer } from './LinerNoteMiniPlayer'
 import { PageNav } from './PageNav'
 import { stripEmphasis } from '../../utils/prose'
 import { linkifyProse, footerLinks } from './linkifyProse'
+import { NoteSources } from './NoteSources'
 
 const SITE_URL = 'https://concerts.morperhaus.org'
 const RELATED_THRESHOLD = 30
@@ -205,6 +206,8 @@ export function LinerNotePermalink() {
           >
             {linkifyProse(post.prose, post.deepLinks, accentColor)}
           </p>
+
+          <NoteSources sources={post.sources} slug={post.slug} accentColor={accentColor} className="mb-6" />
 
           {/* MiniPlayer */}
           {post.audio && (

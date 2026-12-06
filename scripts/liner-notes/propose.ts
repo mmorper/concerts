@@ -37,9 +37,47 @@ export interface Proposal {
   /** Facts from outside the archive that must be verified before writing. */
   toCheck: string[];
   /** Outside facts from `toCheck` that someone has since verified, restated plainly. Only these reach the writer. */
-  checked?: string[];
+  checked?: Array<string | CheckedFact>;
   status: "proposed" | "accepted" | "declined" | "written";
   proposedOn: string;
+}
+
+/**
+ * A verified outside fact with the page it was verified on. The writer is given
+ * the fact; the published note lists the page under its text, so a reader can
+ * follow a claim the archive itself cannot vouch for.
+ */
+export interface CheckedFact {
+  fact: string;
+  /** The page that states it. https only. */
+  source: string;
+  /** What the link says, e.g. "Billboard Hot 100, July 14, 1984". */
+  label: string;
+}
+
+/** The sentence a writer is given for a checked fact. The link is not the writer's business. */
+export const factText = (c: string | CheckedFact): string => (typeof c === "string" ? c : c.fact);
+
+/**
+ * The pages a proposal's checked facts rest on, each once, in the order given.
+ * A source that is not a plain https address is refused: this list is printed
+ * on the site as links.
+ */
+export function citationsOf(proposal: Pick<Proposal, "id" | "checked">): Array<{ label: string; url: string }> {
+  const out: Array<{ label: string; url: string }> = [];
+  for (const c of proposal.checked ?? []) {
+    if (typeof c === "string") continue;
+    let url: URL;
+    try {
+      url = new URL(c.source);
+    } catch {
+      throw new Error(`"${proposal.id}": "${c.source}" is not a web address`);
+    }
+    if (url.protocol !== "https:") throw new Error(`"${proposal.id}": a source must be an https address, not ${c.source}`);
+    if (!c.label?.trim()) throw new Error(`"${proposal.id}": the source ${c.source} has no label`);
+    if (!out.some(o => o.url === c.source)) out.push({ label: c.label.trim(), url: c.source });
+  }
+  return out;
 }
 
 export interface ProposalFile {

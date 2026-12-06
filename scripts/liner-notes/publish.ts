@@ -19,13 +19,13 @@
  */
 import { existsSync, readFileSync, unlinkSync, writeFileSync } from "fs";
 import { join } from "path";
-import type { DeepLink, LinerNotesData, LinerNotesPost, PostImage } from "../../src/types/liner-notes.ts";
+import type { DeepLink, LinerNotesData, LinerNotesPost, PostImage, PostSource } from "../../src/types/liner-notes.ts";
 import { artistDeepLink, setlistDeepLink, venueDeepLink } from "../../src/utils/deepLinks.ts";
 import { normalizeArtistName } from "../../src/utils/normalize.ts";
 import { notAttended } from "./gates";
 import { PLACEHOLDER_IMAGE_URL, STORY_DETECTOR, getVenueImageUrl, showByline, type ImageSources, type MediaIndexAsset } from "./image-refs.ts";
 import { todayIn, type LeadConcert } from "./leads";
-import { PROPOSALS_PATH, type ProposalFile } from "./propose";
+import { PROPOSALS_PATH, citationsOf, type ProposalFile } from "./propose";
 import { DRAFTS_DIR, type NoteDraft } from "./write";
 import { CAPTION_MAX, HOOK_MAX } from "../syndication/budgets.ts";
 import { graphemeLength } from "../syndication/text.ts";
@@ -65,6 +65,8 @@ export interface PublishSources {
    * It may not be before the newest show the note stands on, nor in the future.
    */
   publishOn?: string;
+  /** The pages the note's outside facts were verified on, from the proposal (`citationsOf`). */
+  citations?: PostSource[];
 }
 
 function slugFor(headline: string, taken: Set<string>): string {
@@ -309,6 +311,7 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
     deepLinks: buildLinks(text, shows, sources.songsByDate),
     relatedSlugs: previous?.relatedSlugs ?? [],
     ...(former.length ? { formerSlugs: former } : {}),
+    ...(sources.citations?.length ? { sources: sources.citations } : {}),
     // Detector scores rank automatic findings against each other. A story the
     // owner approved was not ranked; it takes the feed's average so it moves
     // nothing.
@@ -435,6 +438,11 @@ async function main() {
     const songs = (entry.setlist?.sets?.set ?? []).flatMap(set => set.song ?? []).filter(x => x.name).map(x => ({ name: x.name!, artist }));
     if (songs.length) songsByDate.set(entry.date, [...(songsByDate.get(entry.date) ?? []), ...songs]);
   }
+  const citationsFor = (proposalId: string): PostSource[] => {
+    const path = join(root, PROPOSALS_PATH);
+    const proposal = existsSync(path) ? readJson<ProposalFile>(path).proposals.find(p => p.id === proposalId) : undefined;
+    return proposal ? citationsOf(proposal) : [];
+  };
   const post = buildPost(draft, {
     concerts: readJson<{ concerts: PublishConcert[] }>(data("concerts.json")).concerts,
     media: readJson<{ assets: PublishSources["media"] }>(data("media-index.json")).assets,
@@ -444,6 +452,7 @@ async function main() {
     today: todayIn(),
     now: new Date().toISOString(),
     publishOn: process.argv.includes("--date") ? process.argv[process.argv.indexOf("--date") + 1] : undefined,
+    citations: citationsFor(id),
   });
 
   if (process.argv.includes("--dry-run")) {

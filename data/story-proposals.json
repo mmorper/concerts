@@ -557,6 +557,174 @@
       "toCheck": [],
       "status": "written",
       "proposedOn": "2026-12-06"
+    },
+    {
+      "id": "the-one-other-song-i-knew-at-springsteen",
+      "title": "The one other song I knew at Springsteen",
+      "finding": "Bruce Springsteen played 30 songs at the Los Angeles Memorial Coliseum on 1985-09-29. One of them was War, a cover he had only just added to the show.",
+      "shows": [
+        "1985-09-29"
+      ],
+      "overlap": "None. No note on the site tells this night.",
+      "questions": [],
+      "toCheck": [],
+      "status": "written",
+      "proposedOn": "2026-12-06",
+      "checked": [
+        {
+          "fact": "The 1985-09-29 show was the second of four at the Los Angeles Memorial Coliseum (September 27, 29, 30 and October 2) that ended the Born in the U.S.A. Tour.",
+          "source": "https://en.wikipedia.org/wiki/Born_in_the_U.S.A._Tour",
+          "label": "Wikipedia: Born in the U.S.A. Tour"
+        },
+        {
+          "fact": "Springsteen first played War at these Coliseum shows. It was not in the set earlier in the tour.",
+          "source": "https://en.wikipedia.org/wiki/Born_in_the_U.S.A._Tour",
+          "label": "Wikipedia: Born in the U.S.A. Tour"
+        },
+        {
+          "fact": "Frankie Goes to Hollywood recorded War as the B-side of the 12-inch single of Two Tribes, released 4 June 1984.",
+          "source": "https://en.wikipedia.org/wiki/Two_Tribes",
+          "label": "Wikipedia: Two Tribes"
+        },
+        {
+          "fact": "The live recording of War on Springsteen's 1986 box set Live/1975-85 was made at the Coliseum on 1985-09-30, the night after this show.",
+          "source": "https://en.wikipedia.org/wiki/Live_1975%E2%80%9385",
+          "label": "Wikipedia: Live 1975–85"
+        }
+      ]
+    },
+    {
+      "id": "run-dmc-and-the-beastie-boys-a-week-into-their-tour",
+      "title": "Run DMC and the Beastie Boys, a week into their tour",
+      "finding": "I saw Run DMC with the Beastie Boys at Pacific Amphitheatre on 1987-06-20. It is the only time I have seen either of them.",
+      "shows": [
+        "1987-06-20"
+      ],
+      "overlap": "The Pacific Amphitheatre note lists the venue's shows as a whole; it does not tell this night.",
+      "questions": [],
+      "toCheck": [],
+      "status": "written",
+      "proposedOn": "2026-12-06",
+      "checked": [
+        {
+          "fact": "Run-DMC and the Beastie Boys toured the United States together in 1987 as the Together Forever Tour. It began in Honolulu on 13 June 1987 and ended in Philadelphia on 16 August 1987.",
+          "source": "https://en.wikipedia.org/wiki/Together_Forever_Tour",
+          "label": "Wikipedia: Together Forever Tour"
+        },
+        {
+          "fact": "The Beastie Boys' album Licensed to Ill reached number one on the Billboard 200 on the chart dated 1987-03-07, the first rap album to do so.",
+          "source": "https://en.wikipedia.org/wiki/Licensed_to_Ill",
+          "label": "Wikipedia: Licensed to Ill"
+        }
+      ]
+    },
+    {
+      "id": "billy-idol-the-summer-of-his-first-top-ten-single",
+      "title": "Billy Idol, the summer of his first top ten single",
+      "finding": "I saw Billy Idol at Irvine Meadows on 1984-08-13, my third concert.",
+      "shows": [
+        "1984-08-13"
+      ],
+      "overlap": "The Irvine Meadows note names this show in passing as one of my first; it tells nothing of the night.",
+      "questions": [],
+      "toCheck": [],
+      "status": "accepted",
+      "proposedOn": "2026-12-06",
+      "checked": [
+        {
+          "fact": "Billy Idol's Eyes Without a Face peaked at number four on the Billboard Hot 100 on the chart dated 1984-07-14, a month before this show. It was his first top ten single in the United States.",
+          "source": "https://www.billboard.com/charts/hot-100/1984-07-14/",
+          "label": "Billboard Hot 100, July 14, 1984"
+        },
+        {
+          "fact": "Eyes Without a Face, Rebel Yell and Blue Highway are on the album Rebel Yell, released in November 1983. White Wedding and Dancing With Myself are earlier songs.",
+          "source": "https://en.wikipedia.org/wiki/Rebel_Yell_(album)",
+          "label": "Wikipedia: Rebel Yell"
+        },
+        {
+          "fact": "Mony Mony is a Tommy James and the Shondells song. Billy Idol recorded it in 1981.",
+          "source": "https://en.wikipedia.org/wiki/Mony_Mony",
+          "label": "Wikipedia: Mony Mony"
+        }
+      ]
+    },
+    {
+      "id": "the-song-new-order-closed-with",
+      "title": "The song New Order closed with",
+      "finding": "New Order ended their set at Irvine Meadows on 1985-08-23 with Love Will Tear Us Apart, the last of 14 songs.",
+      "shows": [
+        "1985-08-23"
+      ],
+      "overlap": "The Irvine Meadows note names this show in passing; the note on long gaps names New Order. Neither tells this night.",
+      "questions": [],
+      "toCheck": [],
+      "status": "written",
+      "proposedOn": "2026-12-06",
+      "checked": [
+        {
+          "fact": "Love Will Tear Us Apart is a Joy Division song. Joy Division's singer, Ian Curtis, died in May 1980. The other three members carried on as New Order.",
+          "source": "https://en.wikipedia.org/wiki/Love_Will_Tear_Us_Apart",
+          "label": "Wikipedia: Love Will Tear Us Apart"
+        },
+        {
+          "fact": "This night was not the first time New Order played Love Will Tear Us Apart. They closed with it in Melbourne on 17 May 1985, three months earlier.",
+          "source": "https://app.neworderonline.com/live/concert/1985-05-17-the-powerhouse",
+          "label": "New Order Online: Melbourne, 17 May 1985"
+        },
+        {
+          "fact": "setlist.fm lists New Order playing Love Will Tear Us Apart in 1983.",
+          "source": "https://www.setlist.fm/stats/songs/new-order-63d6b237.html?songid=33d60871",
+          "label": "setlist.fm: New Order, Love Will Tear Us Apart"
+        },
+        {
+          "fact": "New Order's album Low-Life was released on 13 May 1985. Seven of the 14 songs in this setlist are from it.",
+          "source": "https://en.wikipedia.org/wiki/Low-Life",
+          "label": "Wikipedia: Low-Life"
+        }
+      ]
+    },
+    {
+      "id": "vince-clarke-on-nights-he-was-and-was-not-on-stage",
+      "title": "Vince Clarke, on nights he was and was not on stage",
+      "finding": "Vince Clarke was on stage at two of my shows: Erasure at Irvine Meadows on 1990-06-15 and Yaz at Pacific Amphitheatre on 2008-07-24. His songs were played at seven more. Depeche Mode played Just Can't Get Enough at all four of my Depeche Mode shows, from 1985 to 2023. Blancmange covered it in Glasgow on 2026-09-16. Alison Moyet sang Only You, Don't Go and Situation both times I saw her, in 2017 and 2026.",
+      "shows": [
+        "1985-03-31",
+        "1988-06-18",
+        "1990-06-15",
+        "2005-11-22",
+        "2008-07-24",
+        "2017-09-11",
+        "2023-03-28",
+        "2026-06-04",
+        "2026-09-16"
+      ],
+      "overlap": "The Depeche Mode note tells the Rose Bowl show and the 2026 Hollywood Bowl bill has its own note. This one is about one songwriter across all of them, which neither tells. The owner's own idea (2026-12-06).",
+      "questions": [],
+      "toCheck": [],
+      "status": "accepted",
+      "proposedOn": "2026-12-06",
+      "checked": [
+        {
+          "fact": "Vince Clarke founded Depeche Mode and wrote most of their first album, Speak & Spell (1981), including Just Can't Get Enough, New Life, Photographic and Puppets. He left the band at the end of 1981.",
+          "source": "https://en.wikipedia.org/wiki/Vince_Clarke",
+          "label": "Wikipedia: Vince Clarke"
+        },
+        {
+          "fact": "Clarke then formed Yazoo with the singer Alison Moyet. In the United States the duo was called Yaz. They made two albums and split in 1983. Clarke wrote Only You and Don't Go; he and Moyet wrote Situation together.",
+          "source": "https://en.wikipedia.org/wiki/Yazoo_(band)",
+          "label": "Wikipedia: Yazoo"
+        },
+        {
+          "fact": "Clarke formed Erasure with the singer Andy Bell in 1985.",
+          "source": "https://en.wikipedia.org/wiki/Erasure",
+          "label": "Wikipedia: Erasure"
+        },
+        {
+          "fact": "Yazoo reunited in 2008 for the Reconnected tour, their first shows together in 25 years. The 2008-07-24 show was on that tour.",
+          "source": "https://en.wikipedia.org/wiki/Yazoo_(band)",
+          "label": "Wikipedia: Yazoo"
+        }
+      ]
     }
   ]
 }

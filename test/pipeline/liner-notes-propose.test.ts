@@ -6,6 +6,8 @@ import {
   buildPrompt,
   PROPOSE_MODEL,
   PROPOSE_FALLBACK_MODEL,
+  citationsOf,
+  factText,
 } from '../../scripts/liner-notes/propose'
 
 const TODAY = '2026-12-01'
@@ -193,5 +195,26 @@ describe('story proposals', () => {
     const result = await proposeStories({ ...input, concerts: [], existingNotes: [], earlier: [], client })
     expect(calls).toHaveLength(0)
     expect(result.proposals).toEqual([])
+  })
+})
+
+describe('citationsOf', () => {
+  const fact = (source: string, label = 'A page') => ({ fact: 'A fact.', source, label })
+
+  it('lists each page once, in order, and skips facts with no source', () => {
+    const out = citationsOf({ id: 'p', checked: ['Bare fact.', fact('https://a.example/x', 'A'), fact('https://b.example/y', 'B'), fact('https://a.example/x', 'A again')] })
+    expect(out).toEqual([{ label: 'A', url: 'https://a.example/x' }, { label: 'B', url: 'https://b.example/y' }])
+  })
+
+  it('refuses a source that is not an https address, or has no label', () => {
+    expect(() => citationsOf({ id: 'p', checked: [fact('http://a.example/x')] })).toThrow(/https/)
+    expect(() => citationsOf({ id: 'p', checked: [fact('javascript:alert(1)')] })).toThrow(/https/)
+    expect(() => citationsOf({ id: 'p', checked: [fact('not a link')] })).toThrow(/not a web address/)
+    expect(() => citationsOf({ id: 'p', checked: [fact('https://a.example/x', ' ')] })).toThrow(/no label/)
+  })
+
+  it('reads a sourced fact and a bare one alike', () => {
+    expect(factText('Bare.')).toBe('Bare.')
+    expect(factText(fact('https://a.example/x'))).toBe('A fact.')
   })
 })

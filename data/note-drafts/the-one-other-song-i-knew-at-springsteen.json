@@ -1,0 +1,27 @@
+{
+  "id": "the-one-other-song-i-knew-at-springsteen",
+  "headline": "The one other song I knew at Springsteen",
+  "body": "I went to see Bruce Springsteen at the Los Angeles Memorial Coliseum on September 29, 1985, with a friend and his parents. Springsteen played 30 songs and I knew two of them. One was Born in the U.S.A., which opened the show. The other was War, and I knew it from Frankie Goes to Hollywood, who had put their version on the Two Tribes 12-inch the year before. I liked them more than I liked Springsteen then.\n\nWar was new to his show. He had not played it earlier on the Born in the U.S.A. Tour, and he started doing it at the four Coliseum nights that ended the tour. This was the second of them. The version on his box set *Live/1975-85* was recorded there the next night.",
+  "shows": [
+    "1985-09-29"
+  ],
+  "status": "published",
+  "passed": true,
+  "writtenOn": "2026-12-05",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every fact checks against the brief: 30 songs, Born in the U.S.A. as the opener, the Two Tribes 12-inch from June 1984, the second of four Coliseum nights, and the box-set recording the next night. It is ready to publish, though the second paragraph reads more like tour history than something he was there for."
+  },
+  "proof": [],
+  "unresolved": [],
+  "approvedOn": "2026-12-06"
+}
