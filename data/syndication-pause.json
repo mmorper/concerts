@@ -5,9 +5,10 @@
   "resumedAt": "2026-12-06T01:04:26.104Z",
   "channels": {
     "instagram": {
-      "paused": true,
+      "paused": false,
       "reason": "waiting on back-catalogue seed",
-      "pausedAt": "2026-12-06T20:08:31.140Z"
+      "pausedAt": "2026-12-06T20:08:31.140Z",
+      "resumedAt": "2026-12-06T20:11:49.713Z"
     }
   }
 }
