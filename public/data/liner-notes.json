@@ -15,7 +15,6 @@
         "source": "venue",
         "ref": "los-angeles-memorial-coliseum"
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "bruce-springsteen"
       ],
@@ -67,7 +66,12 @@
       ],
       "score": 36.6,
       "detector": "story",
-      "publishedAt": "2026-12-05T12:00:00.000Z"
+      "publishedAt": "2026-12-05T12:00:00.000Z",
+      "social": {
+        "hook": "I knew War from Frankie Goes to Hollywood, and Bruce Springsteen had only just started playing it.",
+        "caption": "I saw Bruce Springsteen in Los Angeles in 1985 knowing only two of the songs he played, Born in the U.S.A. and War. The War on his Live/1975-85 box set comes from the next night at the Coliseum.",
+        "authoredAt": "2026-12-06T05:15:33.603Z"
+      }
     },
     {
       "id": "story-same-date-same-venue-years-apart",
@@ -328,7 +332,6 @@
         "source": "venue",
         "ref": "pacific-amphitheatre"
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "run-dmc",
         "beastie-boys"
@@ -372,7 +375,12 @@
       ],
       "score": 36.6,
       "detector": "story",
-      "publishedAt": "2026-11-27T12:00:00.000Z"
+      "publishedAt": "2026-11-27T12:00:00.000Z",
+      "social": {
+        "hook": "The Beastie Boys had a great deal of beer on stage with them, and they sprayed plenty of what they didn't drink.",
+        "caption": "Run DMC and the Beastie Boys started their Together Forever Tour in Honolulu on June 13, 1987. Seven days later I saw them at Pacific Amphitheatre in Costa Mesa.",
+        "authoredAt": "2026-12-06T05:15:34.047Z"
+      }
     },
     {
       "id": "story-depeche-mode-and-the-rose-bowl-the-day-after-graduation",

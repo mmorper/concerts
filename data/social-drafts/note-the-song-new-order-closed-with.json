@@ -1,8 +1,8 @@
 {
   "id": "note-the-song-new-order-closed-with",
   "kind": "note",
-  "hook": "The last of 14 songs New Order played was Love Will Tear Us Apart, which they made as Joy Division.",
-  "caption": "I believe I heard in 1985 that the night I saw New Order in Irvine was the first time they played Love Will Tear Us Apart. It was not. They played it in Melbourne three months earlier and in 1983.",
+  "hook": "New Order closed with Love Will Tear Us Apart the night I saw them at Irvine Meadows in 1985.",
+  "caption": "Back then I was told it was the first time they had played it as New Order. It wasn't. They had played it in 1983, and they closed a Melbourne show with it three months before mine.",
   "beats": [],
   "shows": [
     "1985-08-23"
@@ -51,5 +51,6 @@
       "length": 375,
       "limit": 2200
     }
-  }
+  },
+  "ownerNote": "Hook and caption written by hand after the writer's drafts failed the judge twice for repeating his memory word for word. Not judged by the pipeline. Awaits the owner's read."
 }
