@@ -4,10 +4,10 @@
   "hook": "Between July 1985 and July 2026 I went to fifteen shows at Pacific Amphitheatre in Costa Mesa.",
   "caption": "I saw Nile Rodgers at Pacific Amphitheatre on July 31, 2026. I found out afterwards that I had seen The Art of Noise there forty years earlier to the day.",
   "beats": [
-    "At Pacific Amphitheatre in July 1985, Tears For Fears said they had never played a larger show.",
-    "My girlfriend, now my wife, and I had our first date seeing Sting with Squeeze at Pacific Amphitheatre in 1991.",
-    "Between October 1991 and July 2005, when my wife and I saw Garbage, I saw no shows at Pacific Amphitheatre.",
-    "My wife and I saw Stray Cats at Pacific Amphitheatre in July 2008 and again in August 2018."
+    "In July 1985 Tears For Fears said it was the largest show they had ever played, and brought their crew out for a photo.",
+    "Our first date was Sting with Squeeze, there, in October 1991. She is now my wife.",
+    "My wife and I saw Stray Cats there in July 2008 and again in August 2018.",
+    "There are goats now on the hillside where the lawn seats used to be."
   ],
   "shows": [
     "1985-07-10",
@@ -70,5 +70,7 @@
       "length": 333,
       "limit": 2200
     }
-  }
+  },
+  "ownerNote": "Edited by hand before the owner read it, 2026-12-06, and approved by him as edited. Not re-run through the automated checks.",
+  "approvedOn": "2026-12-06"
 }

@@ -198,7 +198,6 @@
           "y": 0
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "depeche-mode",
         "thomas-dolby",
@@ -289,7 +288,12 @@
       "score": 36.5,
       "detector": "story",
       "publishedAt": "2026-11-23T12:00:00.000Z",
-      "factsAsOf": "2026-12-06T02:25:51.312Z"
+      "factsAsOf": "2026-12-06T02:25:51.312Z",
+      "social": {
+        "hook": "I saw Depeche Mode at the Rose Bowl the day after my high school graduation, the show recorded for the album 101.",
+        "caption": "I have seen Depeche Mode four times, starting at Irvine Meadows in 1985. The Rose Bowl show in 1988 had Thomas Dolby, Wire and OMD on the bill.",
+        "authoredAt": "2026-12-06T03:02:05.395Z"
+      }
     },
     {
       "id": "story-the-english-beat-on-ten-bills-half-of-them-under-someone-els",
@@ -416,7 +420,6 @@
           "y": 0
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "crowded-house",
         "peter-gabriel",
@@ -501,7 +504,12 @@
       ],
       "score": 36.6,
       "detector": "story",
-      "publishedAt": "2026-11-09T12:00:00.000Z"
+      "publishedAt": "2026-11-09T12:00:00.000Z",
+      "social": {
+        "hook": "Crowded House closed their set in Carson in 1993 with When You Come, and opened with it at The Wiltern in 2023.",
+        "caption": "I saw Crowded House play nine songs on the Peter Gabriel bill in Carson in 1993. When my wife and I saw them headline The Wiltern in 2023, they played five of the nine again.",
+        "authoredAt": "2026-12-06T03:02:05.842Z"
+      }
     },
     {
       "id": "story-eight-acts-from-one-2003-bill-that-turn-up-on-other-nights",
@@ -668,7 +676,6 @@
         "source": "venue",
         "ref": "greek-theatre"
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "the-brian-setzer-orchestra"
       ],
@@ -709,7 +716,12 @@
       ],
       "score": 36.3,
       "detector": "story",
-      "publishedAt": "2026-10-12T12:00:00.000Z"
+      "publishedAt": "2026-10-12T12:00:00.000Z",
+      "social": {
+        "hook": "Gwen Stefani walked on with The Brian Setzer Orchestra at the Greek Theatre in 1998 and sang You're the Boss.",
+        "caption": "My wife and I were at the Greek that night. Ten years earlier she had seen No Doubt, Stefani's band, at Disneyland without me.",
+        "authoredAt": "2026-12-06T03:02:06.267Z"
+      }
     },
     {
       "id": "story-thompson-twins-and-blancmange-on-one-bill-in-glasgow-forty-y",
@@ -830,7 +842,6 @@
           "h": 0.832
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "tears-for-fears",
         "nile-rodgers",
@@ -935,7 +946,18 @@
       ],
       "score": 36.7,
       "detector": "story",
-      "publishedAt": "2026-09-08T12:00:00.000Z"
+      "publishedAt": "2026-09-08T12:00:00.000Z",
+      "social": {
+        "hook": "Between July 1985 and July 2026 I went to fifteen shows at Pacific Amphitheatre in Costa Mesa.",
+        "caption": "I saw Nile Rodgers at Pacific Amphitheatre on July 31, 2026. I found out afterwards that I had seen The Art of Noise there forty years earlier to the day.",
+        "beats": [
+          "In July 1985 Tears For Fears said it was the largest show they had ever played, and brought their crew out for a photo.",
+          "Our first date was Sting with Squeeze, there, in October 1991. She is now my wife.",
+          "My wife and I saw Stray Cats there in July 2008 and again in August 2018.",
+          "There are goats now on the hillside where the lawn seats used to be."
+        ],
+        "authoredAt": "2026-12-06T03:02:09.031Z"
+      }
     },
     {
       "id": "story-garbage-six-times-and-the-9-30-club",
@@ -958,7 +980,6 @@
           "h": 0.8997
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "garbage",
         "blondie",
@@ -1071,7 +1092,12 @@
       ],
       "score": 36.9,
       "detector": "story",
-      "publishedAt": "2026-08-31T12:00:00.000Z"
+      "publishedAt": "2026-08-31T12:00:00.000Z",
+      "social": {
+        "hook": "Garbage at the 9:30 Club in 2015 is the show I would choose out of the six times I have seen them.",
+        "caption": "My wife and I saw Garbage at the 9:30 Club in 2015, and the energy in that small club was awesome. They covered Kick My Ass by Vic Chesnutt and The Butterfly Collector by The Jam.",
+        "authoredAt": "2026-12-06T03:02:06.714Z"
+      }
     },
     {
       "id": "streak-2023-07-18-3shows",
@@ -1191,7 +1217,6 @@
           "y": 0.1667
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "social-distortion"
       ],
@@ -1281,7 +1306,12 @@
       ],
       "score": 36.6,
       "detector": "story",
-      "publishedAt": "2026-08-17T12:00:00.000Z"
+      "publishedAt": "2026-08-17T12:00:00.000Z",
+      "social": {
+        "hook": "I was a student at Cal State Fullerton in 1990 when Social Distortion, a Fullerton band, played the quad for free.",
+        "caption": "Social Distortion had not broken through with Ball and Chain and Story of My Life when I first saw them. My wife and I heard both at The Belasco in 2024, 34 years later, my eighth time seeing them.",
+        "authoredAt": "2026-12-06T03:02:07.174Z"
+      }
     },
     {
       "id": "story-notorious-from-duran-duran-and-from-nile-rodgers",
@@ -1304,7 +1334,6 @@
           "h": 0.7029
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "duran-duran",
         "nile-rodgers"
@@ -1368,7 +1397,12 @@
       ],
       "score": 36.5,
       "detector": "story",
-      "publishedAt": "2026-08-10T12:00:00.000Z"
+      "publishedAt": "2026-08-10T12:00:00.000Z",
+      "social": {
+        "hook": "Nile Rodgers played Chic, Madonna, David Bowie and Daft Punk songs in July, and it was an outstanding show.",
+        "caption": "I heard Duran Duran play Notorious at the Nokia Center in Los Angeles in 2008, with my wife. Eighteen years later we saw Nile Rodgers, who produced it, play it at Pacific Amphitheatre in Costa Mesa.",
+        "authoredAt": "2026-12-06T03:02:08.489Z"
+      }
     },
     {
       "id": "story-terri-nunn-walking-on-with-devo-after-five-berlin-bills",
@@ -2158,7 +2192,6 @@
         "source": "venue",
         "ref": "irvine-meadows"
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "echo-and-the-bunnymen",
         "hatcham-social",
@@ -2216,7 +2249,12 @@
       "score": 36.8,
       "detector": "story",
       "publishedAt": "2026-03-08T12:00:00.000Z",
-      "factsAsOf": "2026-12-06T02:12:35.249Z"
+      "factsAsOf": "2026-12-06T02:12:35.249Z",
+      "social": {
+        "hook": "The first time I saw Echo and the Bunnymen, in 1984, the show opened with a cellist alone on stage playing Never Stop.",
+        "caption": "I was about ten rows back at Irvine Meadows. I saw them twice more, on the Cure bill in 2003 and in Washington in 2010.",
+        "authoredAt": "2026-12-06T03:02:07.607Z"
+      }
     },
     {
       "id": "story-irvine-meadows-my-first-venue",
@@ -2231,7 +2269,6 @@
         "source": "venue",
         "ref": "irvine-meadows"
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "adam-ant",
         "thompson-twins",
@@ -2337,7 +2374,18 @@
       ],
       "score": 36.6,
       "detector": "story",
-      "publishedAt": "2026-02-24T12:00:00.000Z"
+      "publishedAt": "2026-02-24T12:00:00.000Z",
+      "social": {
+        "hook": "At my first concert, Adam Ant at Irvine Meadows in 1984, I watched him strip and climb into a water tank on the stage.",
+        "caption": "I was a seventh grader when I started going to Irvine Meadows. I saw eight shows there in 1984 and 1985, and in 2003 my wife and I went for Peter Gabriel.",
+        "beats": [
+          "My neighbor and I saw Adam Ant at Irvine Meadows in April 1984, and it was so cold that everybody had a jacket on.",
+          "I was maybe ten rows from the stage in 1984 when Echo and the Bunnymen started with just a cellist playing Never Stop.",
+          "I saw Jimmy Buffett at Irvine Meadows in 1991, 1995 and 1997, and my wife came with me in 1995.",
+          "Irvine Meadows was a special venue to me, with a lawn as well as seats, and its closing made me sad."
+        ],
+        "authoredAt": "2026-12-06T03:02:09.501Z"
+      }
     },
     {
       "id": "drought-comeback-the-smithereens",
@@ -2442,7 +2490,6 @@
           "h": 0.7034
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "howard-jones",
         "abc",
@@ -2518,7 +2565,12 @@
       ],
       "score": 36.6,
       "detector": "story",
-      "publishedAt": "2026-01-28T12:00:00.000Z"
+      "publishedAt": "2026-01-28T12:00:00.000Z",
+      "social": {
+        "hook": "I have seen Howard Jones five times, and he comes out with new arrangements of his songs each time.",
+        "caption": "I first saw Howard Jones at Irvine Meadows in 1985. My wife came to every one after that, including YouTube Theatre in 2024, when ABC and Haircut 100 were on the bill.",
+        "authoredAt": "2026-12-06T03:02:08.043Z"
+      }
     },
     {
       "id": "story-eight-years-of-shows-around-washington",
@@ -2541,7 +2593,6 @@
           "h": 0.6375
         }
       },
-      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
       "artists": [
         "the-english-beat",
         "fishbone",
@@ -2619,7 +2670,12 @@
       ],
       "score": 36.5,
       "detector": "story",
-      "publishedAt": "2026-01-15T12:00:00.000Z"
+      "publishedAt": "2026-01-15T12:00:00.000Z",
+      "social": {
+        "hook": "For almost eight years every show I saw, 48 of them, was in Washington, Maryland or Virginia.",
+        "caption": "Work took me to the Washington area. I went to 11 shows at the 9:30 Club, and the Garbage show there in October 2015 is the one I would pick of the six times I have seen them.",
+        "authoredAt": "2026-12-06T03:02:09.977Z"
+      }
     }
   ],
   "metadata": {

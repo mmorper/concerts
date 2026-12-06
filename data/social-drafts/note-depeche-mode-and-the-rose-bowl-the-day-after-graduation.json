@@ -2,7 +2,7 @@
   "id": "note-depeche-mode-and-the-rose-bowl-the-day-after-graduation",
   "kind": "note",
   "hook": "I saw Depeche Mode at the Rose Bowl the day after my high school graduation, the show recorded for the album 101.",
-  "caption": "I have seen Depeche Mode four times, starting at Irvine Meadows in 1985. The 1988 show had Thomas Dolby, Wire and OMD on the bill, and 100,000 people were there.",
+  "caption": "I have seen Depeche Mode four times, starting at Irvine Meadows in 1985. The Rose Bowl show in 1988 had Thomas Dolby, Wire and OMD on the bill.",
   "beats": [],
   "shows": [
     "1985-03-31",
@@ -38,5 +38,7 @@
       "length": 340,
       "limit": 2200
     }
-  }
+  },
+  "ownerNote": "Edited by hand before the owner read it, 2026-12-06, and approved by him as edited. Not re-run through the automated checks.",
+  "approvedOn": "2026-12-06"
 }
