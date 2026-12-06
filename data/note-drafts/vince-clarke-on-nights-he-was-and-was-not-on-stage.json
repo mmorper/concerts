@@ -1,7 +1,7 @@
 {
   "id": "vince-clarke-on-nights-he-was-and-was-not-on-stage",
   "headline": "Vince Clarke on stage twice, and his songs on seven other nights",
-  "body": "I have seen Vince Clarke on stage twice, with Erasure in 1990 and with Yaz in 2008, and I have heard his songs on seven other nights when he was nowhere near the stage. I knew all along that he was the man behind those two bands and early Depeche Mode. I think of him as New Wave royalty.\n\nErasure was at Irvine Meadows in June 1990. The stage was done up like Alice in Wonderland, with giant mushroom shapes on it.\n\nMy wife and I saw Yaz at Pacific Amphitheatre in July 2008, on the reunion tour, the first time Clarke and Alison Moyet had played together in 25 years. Before either of them came out there was a single reel-to-reel tape machine at center stage with the tape turning, as if the intro music was playing off it. The place went wild for the two of them, and now and then Moyet looked as if it was almost too much for her. They ended with Don't Go, Only You and Situation. Clarke wrote the first two and wrote Situation with her.\n\nMoyet sang all three both times we saw her on her own, at Sixth & I Synagogue in Washington in 2017 and at the Hollywood Bowl in June 2026.\n\nClarke founded Depeche Mode and wrote most of their first album, *Speak & Spell*. By the time I first saw them, at Irvine Meadows in 1985, he had been gone more than three years, and that night their set still had his songs in it, Puppets, New Life, Photographic and Just Can't Get Enough among them. I heard them play Just Can't Get Enough at all four of my Depeche Mode shows, through the Kia Forum in 2023. In Glasgow in September 2026 I heard it from Blancmange, who covered it on the bill with Thompson Twins.",
+  "body": "I have seen Vince Clarke on stage twice, with Erasure in 1990 and with Yaz in 2008, and I have heard his songs on seven other nights when he was nowhere near the stage. I knew all along that he was the man behind those two bands and early Depeche Mode. I think of him as New Wave royalty.\n\nErasure was at Irvine Meadows in June 1990. The stage was done up like Alice in Wonderland, with giant mushroom shapes on it.\n\nMy wife and I saw Yaz at Pacific Amphitheatre in July 2008, on the reunion tour, the first time Clarke and Alison Moyet had played together in 25 years. Before either of them came out there was a single reel-to-reel tape machine at center stage with the tape turning, as if the intro music was playing off it. The place went wild for the two of them, and now and then Moyet looked as if it was almost too much for her. They ended with Don't Go, Only You and Situation. Clarke wrote the first two and wrote Situation with her.\n\nMoyet sang all three both times we saw her without him, at Sixth & I Synagogue in Washington in 2017 and at the Hollywood Bowl in June 2026.\n\nClarke founded Depeche Mode and wrote most of their first album, *Speak & Spell*. By the time I first saw them, at Irvine Meadows in 1985, he had been gone more than three years, and that night their set still had his songs in it, Puppets, New Life, Photographic and Just Can't Get Enough among them. I heard them play Just Can't Get Enough at all four of my Depeche Mode shows, through the Kia Forum in 2023. In Glasgow in September 2026 I heard it from Blancmange, who covered it on the bill with Thompson Twins.",
   "shows": [
     "1985-03-31",
     "1988-06-18",
@@ -13,7 +13,7 @@
     "2026-06-04",
     "2026-09-16"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": true,
   "writtenOn": "2026-12-05",
   "writer": "claude-fable-5-2",
@@ -30,5 +30,6 @@
     "summary": "Every count, date and song checks out against the brief and the full list of nights. The memories are retold in his own terms without being enlarged, and nothing already on the site is told again beyond the four-nights fact the finding needs. It reads plainly and is ready to publish."
   },
   "proof": [],
-  "unresolved": []
+  "unresolved": [],
+  "approvedOn": "2026-12-06"
 }
