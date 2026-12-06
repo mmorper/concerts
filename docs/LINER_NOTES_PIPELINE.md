@@ -384,7 +384,15 @@ npm run publish:note -- --id <proposal id>
 4. **The picture** is his own photograph from the newest night the text names that has one (the headliner before the rest of the bill, then the frame he marked, then the ranked order), with his byline. When the headline names acts on those bills, only a photograph of one of them will do: a note about the opener does not run under the headliner's picture. With no such photograph it is the venue (the one the headline names, if it names one), then the placeholder. A press shot or album cover is never used.
 5. **Links** go into the archive wherever the note talks about something that has a page. Each act and venue the text names links to its page, openers included. Each song the text names links to the setlist of the newest of the note's nights it was played on. The newest three nights the text names, with songs on record, also get a setlist link under the note, to the set of the act on that bill the note is about: one the headline names, otherwise the one the text names most. If that act has no songs on record the night gets no setlist link: a note about a support act never links to the headliner's set in its place. (A note can stand on more nights than it names, as one about a busy year does; the picture and these links come from the ones it names.) The feed card and the note's own page turn a link's label into a link at its first mention in the text (`src/components/liner-notes/linkifyProse.tsx`), so these read as links in the sentence. When a note has more than six links, the row under it lists only the ones the text does not already carry.
 6. The share card is drawn in the house style, the wide split the social cards use (`scripts/liner-notes/story-card.ts`: the photograph with its credit on the left; the act, the headline, the place and the month of the photographed night on the right), the RSS feed is rewritten, the draft is marked `published` and its proposal `written`.
-7. **It stays off social channels.** The post has no social copy and carries a `doNotSyndicate` hold, so the syndication stage refuses it. The image refresh leaves a story's picture alone, and `write:note` will not write over a published note's draft. Sending a story out is a later decision and needs its copy written from the note.
+7. **It stays off social channels.** The post has no social copy and carries a `doNotSyndicate` hold, so the syndication stage refuses it. The image refresh leaves a story's picture alone, and `write:note` will not write over a published note's draft.
+
+**Giving a published note its social post.** The post is drafted by the social writer below into `data/social-drafts/note-<id>.json`. When the owner approves it, `approvedOn` is added to that file by hand, on his word, and this puts the hook and caption on the note and lifts the story hold:
+
+```bash
+npm run publish:note -- --id <proposal id> --social
+```
+
+It refuses a draft with no `approvedOn`, one written for another note, and a hook or caption over its limit. A hold placed for any other reason stays. It posts nothing: syndication decides what goes out, and sends nothing while it is paused (`docs/SYNDICATION.md`). Publishing the note again later keeps the post it was given.
 
 **The date.** A note is dated the day it is published unless `--date YYYY-MM-DD` places it earlier, which the owner uses so that notes written together are spread through the feed. The date may not be before the newest show the note stands on, and may not be in the future. The feed is kept newest first by that date. No two notes share a day: `publish.ts` refuses a date another note already has, today included, so several notes approved together cannot all land at once. When placing a batch, vary the weekday and the spacing too; a note every Monday is as much a tell as five in one afternoon.
 
@@ -396,7 +404,7 @@ The text that goes out on social channels is written the same way as a note: bri
 
 ```bash
 npm run write:social -- --id <proposal id>   # the post for one drafted note; needs ANTHROPIC_API_KEY
-npm run write:social                         # every passed note draft with no social draft
+npm run write:social                         # every passed or approved note draft with no social draft
 npm run write:social -- --id <id> --brief    # print the brief only; no model call
 npm run generate:on-this-day                 # the On This Day post for today (see above)
 ```

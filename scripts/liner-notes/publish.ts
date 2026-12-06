@@ -27,6 +27,8 @@ import { PLACEHOLDER_IMAGE_URL, STORY_DETECTOR, getVenueImageUrl, showByline, ty
 import { todayIn, type LeadConcert } from "./leads";
 import { PROPOSALS_PATH, type ProposalFile } from "./propose";
 import { DRAFTS_DIR, type NoteDraft } from "./write";
+import { CAPTION_MAX, HOOK_MAX } from "../syndication/budgets.ts";
+import { graphemeLength } from "../syndication/text.ts";
 
 export { STORY_DETECTOR };
 export const MAX_DEEP_LINKS = 20;
@@ -241,9 +243,9 @@ export function nightsTold(text: string, shows: PublishConcert[]): PublishConcer
 export type ApprovedDraft = NoteDraft & { approvedOn?: string };
 
 /**
- * Why a story does not go out to social channels. Its social copy would have
- * to be written from the note, and nothing writes that yet; until something
- * does, the hold keeps it out of syndication.
+ * Why a story does not go out to social channels when it is first published:
+ * it has no social copy. `withSocial` lifts this hold when it attaches copy the
+ * owner approved.
  */
 export const STORY_HOLD = "a story the owner approved for the site; its social copy has not been written";
 
@@ -309,6 +311,42 @@ export function buildPost(draft: ApprovedDraft, sources: PublishSources): LinerN
     // the same calendar day in California and in Europe.
     publishedAt: on ? `${on}T12:00:00.000Z` : (previous?.publishedAt ?? sources.now),
     ...(previous ? { factsAsOf: sources.now } : {}),
+    // Republishing a note changes its prose, not the post that was approved for it.
+    ...(previous?.social ? { social: previous.social } : {}),
+  };
+}
+
+/** A note's social draft, as the owner approves it: the same field, set the same way, as on the note. */
+export interface ApprovedSocial {
+  id: string;
+  kind: string;
+  hook: string;
+  caption: string;
+  beats: string[];
+  approvedOn?: string;
+}
+
+/**
+ * The published note with its approved social copy on it, and the story hold lifted.
+ *
+ * The owner's approval is the gate, as it is for the note: a post he edited by hand is
+ * approved without the judge reading it again. A hold placed for any other reason stays.
+ * This writes the copy onto the post and nothing more. Whether anything goes out is
+ * syndication's decision, and it posts nothing while it is paused.
+ */
+export function withSocial(post: LinerNotesPost, draft: ApprovedSocial, now: string): LinerNotesPost {
+  if (draft.kind !== "note" || `${STORY_DETECTOR}-${draft.id.replace(/^note-/, "")}` !== post.id) {
+    throw new Error(`"${draft.id}" is not the social draft for "${post.headline}"`);
+  }
+  if (!draft.approvedOn) throw new Error(`"${draft.id}" has no approvedOn: the owner has not approved this post`);
+  if (!draft.hook.trim() || !draft.caption.trim()) throw new Error(`"${draft.id}" has no hook or no caption`);
+  if (graphemeLength(draft.hook) > HOOK_MAX) throw new Error(`"${draft.id}": the hook is ${graphemeLength(draft.hook)} characters; the limit is ${HOOK_MAX}`);
+  if (graphemeLength(draft.caption) > CAPTION_MAX) throw new Error(`"${draft.id}": the caption is ${graphemeLength(draft.caption)} characters; the limit is ${CAPTION_MAX}`);
+  const { doNotSyndicate, ...rest } = post;
+  return {
+    ...rest,
+    ...(doNotSyndicate && doNotSyndicate !== STORY_HOLD ? { doNotSyndicate } : {}),
+    social: { hook: draft.hook, caption: draft.caption, ...(draft.beats.length ? { beats: draft.beats } : {}), authoredAt: now },
   };
 }
 
@@ -342,6 +380,20 @@ async function main() {
   const at = process.argv.indexOf("--id");
   const id = at > -1 ? process.argv[at + 1] : undefined;
   if (!id) throw new Error("Give the draft to publish: npm run publish:note -- --id <proposal id>");
+
+  // --social: the note is already published; put its approved social post on it.
+  if (process.argv.includes("--social")) {
+    const feedPath = data("liner-notes.json");
+    const feed = readJson<LinerNotesData>(feedPath);
+    const post = feed.posts.find(p => p.id === `${STORY_DETECTOR}-${id}`);
+    if (!post) throw new Error(`"${id}" is not published yet. Publish the note first.`);
+    const socialPath = join(root, "data/social-drafts", `note-${id}.json`);
+    if (!existsSync(socialPath)) throw new Error(`No social draft for "${id}". Write it with: npm run write:social -- --id ${id}`);
+    const next = withSocial(post, readJson<ApprovedSocial>(socialPath), new Date().toISOString());
+    writeFileSync(feedPath, JSON.stringify(withPost(feed, next), null, 2) + "\n");
+    console.log(`"${post.headline}" has its social post and is no longer held. Nothing was posted.`);
+    return;
+  }
   const draftPath = join(root, DRAFTS_DIR, `${id}.json`);
   if (!existsSync(draftPath)) throw new Error(`No draft at ${DRAFTS_DIR}/${id}.json`);
   const draft = readJson<ApprovedDraft>(draftPath);

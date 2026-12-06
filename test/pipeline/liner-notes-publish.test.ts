@@ -5,6 +5,7 @@ import {
   buildLinks,
   pickImage,
   withPost,
+  withSocial,
   STORY_HOLD,
   type ApprovedDraft,
   type PublishConcert,
@@ -363,5 +364,29 @@ describe('links for a note about an act lower on the bill', () => {
     const onlyHeadliner = new Map([['2026-07-31', [{ name: 'Old Song', artist: 'late-act' }]]])
     const text = 'Support Act, under other bands\nThey played under Late Act at The Amphitheatre, and Late Act were on the same stage a year later.'
     expect(buildLinks(text, shows, onlyHeadliner).filter(l => l.type === 'setlist')).toEqual([])
+  })
+})
+
+describe('withSocial', () => {
+  const post = { id: 'story-an-idea', headline: 'A note', doNotSyndicate: STORY_HOLD } as LinerNotesPost
+  const social = (over = {}) => ({ id: 'note-an-idea', kind: 'note', hook: 'A hook.', caption: 'I saw The Band.', beats: [], approvedOn: '2026-12-06', ...over })
+
+  it('puts approved copy on the note and lifts the story hold', () => {
+    const next = withSocial(post, social(), '2026-12-06T00:00:00.000Z')
+    expect(next.social).toEqual({ hook: 'A hook.', caption: 'I saw The Band.', authoredAt: '2026-12-06T00:00:00.000Z' })
+    expect(next.doNotSyndicate).toBeUndefined()
+    expect(withSocial(post, social({ beats: ['One.', 'Two.', 'Three.'] }), 'now').social?.beats).toHaveLength(3)
+  })
+
+  it('refuses copy the owner has not approved, copy for another note, and copy over the limits', () => {
+    expect(() => withSocial(post, social({ approvedOn: undefined }), 'now')).toThrow('the owner has not approved this post')
+    expect(() => withSocial(post, social({ id: 'note-another' }), 'now')).toThrow('is not the social draft for')
+    expect(() => withSocial(post, social({ kind: 'on-this-day' }), 'now')).toThrow('is not the social draft for')
+    expect(() => withSocial(post, social({ hook: 'x'.repeat(121) }), 'now')).toThrow('the hook is 121 characters')
+    expect(() => withSocial(post, social({ caption: ' ' }), 'now')).toThrow('no hook or no caption')
+  })
+
+  it('keeps a hold placed for another reason', () => {
+    expect(withSocial({ ...post, doNotSyndicate: 'the photo is being replaced' }, social(), 'now').doNotSyndicate).toBe('the photo is being replaced')
   })
 })
