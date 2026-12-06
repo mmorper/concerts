@@ -1,0 +1,46 @@
+{
+  "id": "otd-2027-02-10",
+  "kind": "on-this-day",
+  "hook": "I saw The Tubes at The Coach House twenty years ago today.",
+  "caption": "The Tubes played The Coach House in San Juan Capistrano 20 years ago today. It is the only time I have seen them.",
+  "beats": [],
+  "shows": [
+    "2007-02-10"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2027-02-10",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 0,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 5,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "This is a correct, plain On This Day post. The hook gives the anniversary, and the caption names the town and adds the one fact from your record, that this was your only Tubes show, with the 20 years right. It can go out as it stands, though you may want to write the number the same way in both (\"twenty\" in the hook, \"20\" in the caption)."
+  },
+  "proof": [],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 142,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 316,
+      "limit": 500
+    },
+    "x": {
+      "length": 137,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 305,
+      "limit": 2200
+    }
+  }
+}
