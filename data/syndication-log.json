@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T01:05:08.199Z",
+  "updatedAt": "2026-12-06T03:01:32.459Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -275,6 +275,24 @@
       "source": "personal"
     },
     {
+      "slug": "crowded-house-in-carson-in-1993-and-at-the-wiltern-in-2023",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "crowded-house-in-carson-in-1993-and-at-the-wiltern-in-2023",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "crowded-house-in-carson-in-1993-and-at-the-wiltern-in-2023",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
       "slug": "depeche-mode-18-years-between-shows",
       "platform": "bluesky",
       "status": "retracted",
@@ -323,6 +341,24 @@
       "retractedAt": "2026-12-04T23:56:14.524Z"
     },
     {
+      "slug": "depeche-mode-four-times-and-the-rose-bowl-in-1988",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "depeche-mode-four-times-and-the-rose-bowl-in-1988",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "depeche-mode-four-times-and-the-rose-bowl-in-1988",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
       "slug": "duran-duran-21-years-between-shows",
       "platform": "bluesky",
       "status": "retracted",
@@ -369,6 +405,42 @@
       "source": "artist-deezer"
     },
     {
+      "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "eight-years-of-shows-around-washington",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "eight-years-of-shows-around-washington",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "eight-years-of-shows-around-washington",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
       "slug": "erasure-days-before-violator-dropped",
       "platform": "bluesky",
       "status": "retracted",
@@ -390,6 +462,24 @@
       "retractedAt": "2026-12-04T22:46:23.618Z"
     },
     {
+      "slug": "five-howard-jones-shows-1985-to-2024",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "five-howard-jones-shows-1985-to-2024",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "five-howard-jones-shows-1985-to-2024",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
       "slug": "foo-fighters-9-more-2015-festival-bill",
       "platform": "bluesky",
       "status": "retracted",
@@ -409,6 +499,24 @@
       "tier": 1,
       "source": "personal",
       "retractedAt": "2026-12-04T22:47:10.118Z"
+    },
+    {
+      "slug": "forty-one-years-at-pacific-amphitheatre",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "forty-one-years-at-pacific-amphitheatre",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "forty-one-years-at-pacific-amphitheatre",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
     },
     {
       "slug": "garbage-17-songs-from-the-album-that-shares-their-name-live",
@@ -473,6 +581,42 @@
       "platform": "x",
       "status": "seeded",
       "seededAt": "2026-08-22T04:22:15.524Z"
+    },
+    {
+      "slug": "garbage-six-times-and-the-night-at-the-9-30-club",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "garbage-six-times-and-the-night-at-the-9-30-club",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "garbage-six-times-and-the-night-at-the-9-30-club",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "gwen-stefani-at-the-greek-with-the-brian-setzer-orchestra",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "gwen-stefani-at-the-greek-with-the-brian-setzer-orchestra",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "gwen-stefani-at-the-greek-with-the-brian-setzer-orchestra",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
     },
     {
       "slug": "gwen-stefani-walked-on-for-the-brian-setzer-orchestra",
@@ -649,6 +793,24 @@
         }
       ],
       "retractedAt": "2026-12-04T23:22:16.107Z"
+    },
+    {
+      "slug": "irvine-meadows-where-i-saw-my-first-shows",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "irvine-meadows-where-i-saw-my-first-shows",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "irvine-meadows-where-i-saw-my-first-shows",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
     },
     {
       "slug": "july-16-40-years-since-beach-boys",
@@ -919,6 +1081,24 @@
       "platform": "x",
       "status": "seeded",
       "seededAt": "2026-08-22T04:22:15.524Z"
+    },
+    {
+      "slug": "notorious-from-duran-duran-and-from-nile-rodgers",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "notorious-from-duran-duran-and-from-nile-rodgers",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "notorious-from-duran-duran-and-from-nile-rodgers",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
     },
     {
       "slug": "notorious-nile-rodgers-and-duran-duran-39-years-apart",
@@ -1703,6 +1883,24 @@
       "postedAt": "2026-09-17T14:41:57.290Z",
       "tier": 1,
       "source": "personal"
+    },
+    {
+      "slug": "social-distortion-from-the-quad-at-cal-state-fullerton-to-the-belasco",
+      "platform": "bluesky",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "social-distortion-from-the-quad-at-cal-state-fullerton-to-the-belasco",
+      "platform": "instagram",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
+    },
+    {
+      "slug": "social-distortion-from-the-quad-at-cal-state-fullerton-to-the-belasco",
+      "platform": "mastodon",
+      "status": "seeded",
+      "seededAt": "2026-12-06T03:01:32.458Z"
     },
     {
       "slug": "squeeze-from-opener-to-headliner",

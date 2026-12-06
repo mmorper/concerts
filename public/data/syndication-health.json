@@ -1,13 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T00:02:01.649Z",
-  "lastRunAt": "2026-12-05T00:02:01.649Z",
-  "paused": true,
-  "pausedReason": "paused since 2026-12-04 — Writing-quality rework in progress: notes and social copy are being rebuilt so nothing invented or formulaic goes out. Resume only when Mike says so.",
+  "generatedAt": "2026-12-06T03:01:32.462Z",
+  "lastRunAt": "2026-12-06T03:01:32.462Z",
+  "paused": false,
   "ledger": {
-    "total": 186,
+    "total": 301,
     "posted": 36,
-    "seeded": 48,
+    "seeded": 163,
     "retracted": 102
   },
   "channels": [
