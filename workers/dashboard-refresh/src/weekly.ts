@@ -238,6 +238,8 @@ export function wentOut(
 
 /** `public/data/posting-desk.json`, written by the syndicate job (scripts/syndication/desk.ts). */
 export interface PostingDesk {
+  /** When the syndicate job last wrote the file. It is not rewritten while posting is paused. */
+  generatedAt?: string;
   /** Notes cleared to post, in order, each with its planned day (Pacific). */
   queue: Array<{ headline: string; day: string }>;
   /** Notes on the site that have never been posted and are not cleared to be. */
@@ -256,6 +258,7 @@ export function readDesk(raw: unknown): PostingDesk | null {
   const d = raw as Partial<PostingDesk>;
   if (!Array.isArray(d.queue)) return null;
   return {
+    generatedAt: typeof d.generatedAt === "string" ? d.generatedAt : undefined,
     queue: d.queue,
     heldOnSite: typeof d.heldOnSite === "number" ? d.heldOnSite : 0,
     waiting: Array.isArray(d.waiting) ? d.waiting : [],
@@ -278,11 +281,24 @@ function waitingLines(desk: PostingDesk | null): string[] {
 /** How many queued notes the email names before it counts the rest. */
 const QUEUE_SHOWN = 4;
 
-function queueLines(desk: PostingDesk | null): string[] {
+/** A desk older than this was not rewritten by the daily run: posting is paused, or the job is down. */
+const DESK_STALE_MS = 2 * DAY_MS;
+
+function queueLines(desk: PostingDesk | null, nowMs: number): string[] {
   if (desk === null) return ["IN THE QUEUE", "- The queue didn't load this week."];
   const held = desk.heldOnSite
-    ? [`${plural(desk.heldOnSite, "note")} on the site ${desk.heldOnSite === 1 ? "has" : "have"} no approved social post yet.`]
+    ? [`${plural(desk.heldOnSite, "note")} on the site ${desk.heldOnSite === 1 ? "is" : "are"} held from posting.`]
     : [];
+  const written = desk.generatedAt ? Date.parse(desk.generatedAt) : NaN;
+  if (nowMs - written > DESK_STALE_MS) {
+    // The planned days were worked out then, and some may have passed with nothing sent.
+    return [
+      `IN THE QUEUE  (as of ${shortDay(desk.generatedAt!)})`,
+      `- ${plural(desk.queue.length, "note")} waiting. The planned days are out of date, so they aren't listed.`,
+      "Posting may be paused: the queue hasn't been updated since then.",
+      ...held,
+    ];
+  }
   if (desk.queue.length === 0) return ["IN THE QUEUE", "- Nothing is waiting to post.", ...held];
   const shown = desk.queue.slice(0, QUEUE_SHOWN);
   const rest = desk.queue.length - shown.length;
@@ -553,7 +569,7 @@ export function composeWeekly(input: WeeklyInput): { subject: string; text: stri
   const sections = [
     waitingLines(input.desk),
     comingUpLines(input.comingUp, input.desk),
-    queueLines(input.desk),
+    queueLines(input.desk, input.week.endMs),
     askedLines(input.asked),
     wentOutLines(input.wentOut, input.audience?.social),
     audienceLines(input.audience),

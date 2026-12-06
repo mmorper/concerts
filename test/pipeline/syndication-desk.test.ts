@@ -62,7 +62,8 @@ describe('the queue', () => {
 
 describe('waiting on the owner', () => {
   const noteDrafts: DraftLite[] = [
-    { id: 'a-new-note', headline: 'A new note', status: 'draft' },
+    { id: 'a-new-note', headline: 'A new note', status: 'draft', passed: true },
+    { id: 'failed-note', headline: 'A headline that failed the name check', status: 'draft', passed: false },
     { id: 'approved-note', headline: 'Approved', status: 'draft', approvedOn: '2026-12-05' },
     { id: 'published-note', headline: 'Published', status: 'published' },
   ]
@@ -70,6 +71,7 @@ describe('waiting on the owner', () => {
     { id: 'note-on-the-site', kind: 'note' },
     { id: 'note-a-new-note', kind: 'note' },
     { id: 'note-unknown', kind: 'note' },
+    { id: 'note-failed-note', kind: 'note' },
     { id: 'note-done', kind: 'note', approvedOn: '2026-12-05' },
     { id: 'otd-2026-12-05', kind: 'on-this-day' },
     { id: 'otd-2026-12-06', kind: 'on-this-day', approvedOn: '2026-12-01' },
@@ -81,11 +83,20 @@ describe('waiting on the owner', () => {
   it('names every unapproved draft by its headline, and On This Day by its day', () => {
     expect(desk({ posts, noteDrafts, socialDrafts }).waiting).toEqual([
       { kind: 'note', label: 'A new note' },
+      { kind: 'note', label: 'a draft that did not pass its checks' },
       { kind: 'social', label: 'On the site' },
       { kind: 'social', label: 'A new note' },
-      { kind: 'social', label: 'unknown' },
+      { kind: 'social', label: 'a note not yet on the site' },
+      { kind: 'social', label: 'a note not yet on the site' },
       { kind: 'on-this-day', label: '2026-12-21' },
     ])
+  })
+
+  it('never writes a headline that failed its checks, or a draft id, into the file', () => {
+    const text = JSON.stringify(desk({ posts, noteDrafts, socialDrafts }))
+    expect(text).not.toContain('failed the name check')
+    expect(text).not.toContain('failed-note')
+    expect(text).not.toContain('unknown')
   })
 
   it('lists the days with an approved On This Day post still to publish, and drops days that have passed or gone out', () => {

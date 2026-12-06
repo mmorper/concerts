@@ -10,7 +10,14 @@
  * Written to `public/data/posting-desk.json` by the syndicate job, next to the
  * health file and for the same reason: the dashboard Worker reads the archive's
  * files over HTTPS with no token. It carries the HEADLINES of drafts the owner
- * has not approved yet, on his decision (2026-12-06), and never their text.
+ * has not approved yet, on his decision (2026-12-06), and never their text. A
+ * draft that failed its checks is listed without its headline: the name check
+ * covers headlines, so a failed one may hold what must not be public.
+ *
+ * THE QUEUE IS THE PLAN FOR THE WHOLE BACKLOG. The live run plans only the note
+ * at the front (run.ts), so when that note is waiting on a show still to come,
+ * nothing behind it leaves either, while the plan here lets the next note go
+ * first. The two agree whenever no queued note has a show ahead of it (#788).
  */
 
 import type { LinerNotesPost } from "../../src/types/liner-notes.ts";
@@ -66,7 +73,13 @@ export interface DraftLite {
   headline?: string;
   status?: string;
   approvedOn?: string;
+  /** Whether the draft passed its automated checks. */
+  passed?: boolean;
 }
+
+/** What stands in for a headline that has not passed its checks, or is missing. */
+export const UNCHECKED_NOTE = "a draft that did not pass its checks";
+export const UNNAMED_NOTE = "a note not yet on the site";
 
 export function deriveDesk(input: {
   posts: LinerNotesPost[];
@@ -100,13 +113,14 @@ export function deriveDesk(input: {
 
   // ── Waiting on the owner ───────────────────────────────────────────────
   const waiting: DeskWaitingItem[] = [];
+  // A headline is safe to show once its draft has passed its checks, or the note is on the site.
   const noteHeadline = new Map<string, string>();
-  for (const d of input.noteDrafts) if (d.headline) noteHeadline.set(d.id, d.headline);
+  for (const d of input.noteDrafts) if (d.headline && d.passed === true) noteHeadline.set(d.id, d.headline);
   for (const p of posts) if (p.id.startsWith("story-")) noteHeadline.set(p.id.slice("story-".length), p.headline);
 
   for (const d of input.noteDrafts) {
     if (d.approvedOn || d.status === "published") continue;
-    waiting.push({ kind: "note", label: d.headline ?? d.id });
+    waiting.push({ kind: "note", label: d.passed === true && d.headline ? d.headline : UNCHECKED_NOTE });
   }
   const published = new Set(input.publishedOnThisDay);
   const onThisDayReady: string[] = [];
@@ -121,7 +135,7 @@ export function deriveDesk(input: {
     }
     if (d.approvedOn) continue;
     const id = d.id.replace(/^note-/, "");
-    waiting.push({ kind: "social", label: noteHeadline.get(id) ?? id });
+    waiting.push({ kind: "social", label: noteHeadline.get(id) ?? UNNAMED_NOTE });
   }
 
   // ── What went out ──────────────────────────────────────────────────────

@@ -289,6 +289,7 @@ function fullInput(): WeeklyInput {
     ],
     audience: { ...audienceFromReports(gaReports(), WEEK), spikes: [{ date: "2026-12-04", sessions: 195, normal: 15, topPage: "/how-it-works/now-spinning", topSource: "reddit.com" }] } as Audience,
     desk: {
+      generatedAt: new Date(WEEK.endMs + 10 * 3_600_000).toISOString(),
       queue: [
         { headline: "Garbage six times", day: "2026-12-11" },
         { headline: "Forty-one years at one venue", day: "2026-12-15" },
@@ -328,7 +329,7 @@ describe("composeWeekly", () => {
         "- Fri 11 Dec: Garbage six times",
         "- Tue 15 Dec: Forty-one years at one venue",
         "Planned days can move when something else posts.",
-        "2 notes on the site have no approved social post yet.",
+        "2 notes on the site are held from posting.",
         "",
         "WHAT PEOPLE ASKED  (9 questions, last week 4)",
         '- "how many times have i seen the cure"  ×3',
@@ -646,6 +647,15 @@ describe("the posting desk in the email", () => {
     expect(text).toContain("IN THE QUEUE\n- The queue didn't load this week.");
     expect(text).not.toMatch(/^On This Day:/m);
     expect(text).not.toContain("WAITING ON YOU");
+  });
+
+  it("gives a count and no planned days when the file hasn't been rewritten for more than two days", () => {
+    const stale = desk({ generatedAt: new Date(WEEK.endMs - 5 * D).toISOString(), queue: [{ headline: "Note 1", day: "2026-12-03" }], heldOnSite: 1 });
+    const { text } = composeWeekly({ ...fullInput(), desk: stale });
+    expect(text).toMatch(/IN THE QUEUE  \(as of \w{3} \d+ \w{3}\)\n- 1 note waiting\. The planned days are out of date, so they aren't listed\.\nPosting may be paused: the queue hasn't been updated since then\.\n1 note on the site is held from posting\./);
+    expect(text).not.toContain("Note 1");
+    const fresh = desk({ generatedAt: new Date(WEEK.endMs - D).toISOString(), queue: [{ headline: "Note 1", day: "2026-12-08" }] });
+    expect(composeWeekly({ ...fullInput(), desk: fresh }).text).toContain("- Tue 8 Dec: Note 1");
   });
 
   it("reads a desk file, and refuses anything that isn't one", () => {

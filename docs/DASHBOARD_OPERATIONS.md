@@ -87,7 +87,7 @@ Monday to Sunday just ended. Built in `workers/dashboard-refresh/src/weekly.ts`.
   whether an On This Day post is approved for any of those days. None goes out without one.
 - **In the queue:** the notes cleared to post and the day each is planned for (Pacific), the first
   four by name. A planned day can move when something else posts. It also counts the notes on the
-  site with no approved social post, and says so when the queue is empty.
+  site that are held from posting, and says so when the queue is empty.
 - **What people asked:** Ask questions this week and last, up to 5 of the week's questions (most-asked
   first), and what Ask couldn't answer.
 - **What went out:** liner notes that reached a channel that week, On This Day posts published
@@ -100,7 +100,9 @@ Monday to Sunday just ended. Built in `workers/dashboard-refresh/src/weekly.ts`.
 
 The approval, On This Day and queue lines come from `public/data/posting-desk.json`, which the
 syndicate job rewrites on every completed run (`scripts/syndication/desk.ts`). It is as fresh as
-the last run, normally that morning's. If it doesn't load, the report says the queue didn't load
+the last run, normally that morning's. While posting is paused the job doesn't run, so the file
+isn't rewritten: once it is more than two days old the report gives the count, the day it was
+written and "Posting may be paused", and leaves the planned days out. If it doesn't load, the report says the queue didn't load
 and "What went out" falls back to the dates on the site.
 
 A section with nothing in it is left out. A source that fails says so in one line ("GA didn't
