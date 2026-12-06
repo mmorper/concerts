@@ -1,0 +1,46 @@
+{
+  "id": "otd-2027-02-04",
+  "kind": "on-this-day",
+  "hook": "Thirty-two years ago today I saw Violent Femmes at the Hollywood Palladium.",
+  "caption": "32 years ago today I saw Violent Femmes for the first time, at the Hollywood Palladium. I went with my girlfriend, now my wife.",
+  "beats": [],
+  "shows": [
+    "1995-02-04"
+  ],
+  "status": "draft",
+  "passed": true,
+  "writtenOn": "2027-02-04",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 0,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 5,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "This is a clean On This Day post. The hook gives the anniversary, and the caption repeats it and adds two facts from the brief: it was his first time seeing them, and he went with the girlfriend who is now his wife. Every fact checks out, there is no invented memory, and it is fine to post as is."
+  },
+  "proof": [],
+  "unresolved": [],
+  "lengths": {
+    "bluesky": {
+      "length": 156,
+      "limit": 300
+    },
+    "mastodon": {
+      "length": 330,
+      "limit": 500
+    },
+    "x": {
+      "length": 151,
+      "limit": 280
+    },
+    "instagram": {
+      "length": 319,
+      "limit": 2200
+    }
+  }
+}
