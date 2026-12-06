@@ -29,6 +29,7 @@ import { PROPOSALS_PATH, type ProposalFile } from "./propose";
 import { DRAFTS_DIR, type NoteDraft } from "./write";
 import { CAPTION_MAX, HOOK_MAX } from "../syndication/budgets.ts";
 import { graphemeLength } from "../syndication/text.ts";
+import { IMPLEMENTED_CHANNELS } from "../syndication/types.ts";
 
 export { STORY_DETECTOR };
 export const MAX_DEEP_LINKS = 20;
@@ -361,9 +362,11 @@ export function withSocial(post: LinerNotesPost, draft: ApprovedSocial, now: str
  * with no row there is new to the 10:00 run, which would post it at once, up
  * to three in a run. Seeded, it waits its turn in the spaced drip.
  */
-export function assertSeeded(slug: string, ledger: { entries?: Array<{ slug: string }> }): void {
-  if (!(ledger.entries ?? []).some(e => e.slug === slug)) {
-    throw new Error(`"${slug}" has no row in data/syndication-log.json. Seed it first (npm run syndicate -- --seed-ledger), so it leaves through the spaced drip and is not posted at once`);
+export function assertSeeded(slug: string, ledger: { entries?: Array<{ slug: string; platform?: string }> }): void {
+  const seeded = new Set((ledger.entries ?? []).filter(e => e.slug === slug).map(e => e.platform));
+  const missing = IMPLEMENTED_CHANNELS.filter(c => !seeded.has(c));
+  if (missing.length) {
+    throw new Error(`"${slug}" has no row in data/syndication-log.json for ${missing.join(", ")}. Seed it first (npm run syndicate -- --seed-ledger), so it leaves through the spaced drip and is not posted at once`);
   }
 }
 
@@ -413,7 +416,7 @@ async function main() {
     if (!post) throw new Error(`"${id}" is not published yet. Publish the note first.`);
     const socialPath = join(root, "data/social-drafts", `note-${id}.json`);
     if (!existsSync(socialPath)) throw new Error(`No social draft for "${id}". Write it with: npm run write:social -- --id ${id}`);
-    assertSeeded(post.slug, readJson<{ entries?: Array<{ slug: string }> }>(join(root, "data/syndication-log.json")));
+    assertSeeded(post.slug, readJson<{ entries?: Array<{ slug: string; platform?: string }> }>(join(root, "data/syndication-log.json")));
     const next = withSocial(post, readJson<ApprovedSocial>(socialPath), new Date().toISOString());
     writeFileSync(feedPath, JSON.stringify(withPost(feed, next), null, 2) + "\n");
     console.log(`"${post.headline}" has its social post and is no longer held. Nothing was posted.`);

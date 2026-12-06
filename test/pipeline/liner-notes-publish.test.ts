@@ -398,10 +398,16 @@ describe('links for a note about an act lower on the bill', () => {
 })
 
 describe('assertSeeded', () => {
-  it('lets a note lose its hold only when the ledger has a row for it', () => {
-    expect(() => assertSeeded('a-note', { entries: [{ slug: 'a-note' }] })).not.toThrow()
-    expect(() => assertSeeded('a-note', { entries: [{ slug: 'another' }] })).toThrow(/Seed it first/)
+  const rows = (slug: string, ...platforms: string[]) => ({ entries: platforms.map(platform => ({ slug, platform })) })
+
+  it('lets a note lose its hold only when the ledger has a row for it on every channel', () => {
+    expect(() => assertSeeded('a-note', rows('a-note', 'bluesky', 'mastodon', 'instagram'))).not.toThrow()
+    expect(() => assertSeeded('a-note', rows('another', 'bluesky', 'mastodon', 'instagram'))).toThrow(/Seed it first/)
     expect(() => assertSeeded('a-note', {})).toThrow(/Seed it first/)
+  })
+
+  it('refuses a note seeded on one channel only, and names the channels it is missing from', () => {
+    expect(() => assertSeeded('a-note', rows('a-note', 'bluesky'))).toThrow(/for mastodon, instagram\. Seed it first/)
   })
 })
 

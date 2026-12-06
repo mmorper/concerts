@@ -407,7 +407,8 @@ It refuses a draft with no `approvedOn`, one written for another note, and a hoo
 
 Publishing the same id again replaces the post where it stands and keeps its address, its date and whatever was decided about the hold.
 
-`--social` refuses a note the syndication ledger has no row for. Seed first
+`--social` refuses a note the syndication ledger has no row for on every
+channel. Seed first
 (`npm run syndicate -- --seed-ledger`): an unseeded note with no hold is new to
 the 10:00 run and would be posted at once.
 
