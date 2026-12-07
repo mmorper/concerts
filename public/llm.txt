@@ -645,7 +645,7 @@ These facts are updated with each data refresh and can be quoted directly:
 - "First show: Adam Ant (1984)" — Where it all began — Irvine Meadows
 - "California: 123 concerts" — Home base for most concert experiences
 
-**Facts computed:** 2026-12-05T17:14:34.599Z
+**Facts computed:** 2026-12-07T20:35:16.802Z
 **Source:** https://concerts.morperhaus.org/data/facts.json
 **Browse visually:** https://concerts.morperhaus.org/liner-notes
 
@@ -812,6 +812,6 @@ Concert enthusiast since 1984. This archive documents personal attendance histor
 
 ---
 
-**Last Updated:** 2026-12-05
+**Last Updated:** 2026-12-07
 **Version:** v7.0.2
 **Total Content:** 186 concerts | 261 artists | 80 venues | 11,598+ albums | 1984-2027

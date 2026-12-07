@@ -10902,7 +10902,7 @@
   "school-of-fish": {
     "name": "School of Fish",
     "source": "itunes",
-    "fetchedAt": "2026-09-28T15:03:24.886Z",
+    "fetchedAt": "2026-12-07T20:32:11.932Z",
     "resolvedVia": "search",
     "itunesArtistId": 531997,
     "itunesArtistName": "School of Fish",
@@ -10940,12 +10940,12 @@
         "streamingUrl": "https://music.apple.com/us/album/rose-colored-glasses/724470446?i=724471013&uo=4"
       },
       {
-        "name": "Deep End",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d6/5b/34/d65b349d-c134-a214-0aec-65d6a8cf6663/mzaf_17995651430144119525.plus.aac.p.m4a",
-        "durationMs": 293960,
+        "name": "King of the Dollar",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/77/64/28/776428f5-3897-077b-d64e-3f5baeebceaa/mzaf_16328519641548654032.plus.aac.p.m4a",
+        "durationMs": 167600,
         "albumName": "School of Fish",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f8/d5/7e/f8d57e8d-6c7a-8343-bfa9-d04784049810/00077779455751.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/deep-end/724470446?i=724470821&uo=4"
+        "streamingUrl": "https://music.apple.com/us/album/king-of-the-dollar/724470446?i=724470831&uo=4"
       }
     ]
   },
