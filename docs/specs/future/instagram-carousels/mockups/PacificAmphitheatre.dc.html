@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pacific Amphitheatre carousel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.k{font-family:'Source Sans 3',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.h{font-family:'Playfair Display',serif;margin:0}
+.b{font-family:'Source Sans 3',sans-serif}
+.anim{animation:pop 9s ease-out infinite both}
+.anim-line{animation:draw 9s ease-out infinite both}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}6%{opacity:1;transform:scale(1)}85%{opacity:1;transform:scale(1)}95%,100%{opacity:0;transform:scale(1)}}
+@keyframes draw{0%{opacity:0;clip-path:inset(0 100% 0 0)}8%{opacity:1;clip-path:inset(0 0 0 0)}85%{opacity:1}95%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.anim,.anim-line{animation:none}}
+</style>
+</helmet>
+<div style="{{rootStyle}}">
+
+<!-- 1 · Cover -->
+<section style="flex:0 0 432px;width:432px;height:540px;position:relative;overflow:hidden;background:#14111f;scroll-snap-align:start">
+<img src="/_blob/0f21c74bbdad7fb277222917bba8cefa" alt="Nile Rodgers singing and playing guitar at Pacific Amphitheatre, two of his band beside him." style="position:absolute;left:0;top:0;width:432px;height:324px;object-fit:cover">
+<div class="b" style="position:absolute;right:12px;top:300px;font-size:10px;color:#f2ece1;background:#14111fcc;padding:2px 6px">Nile Rodgers, July 2026</div>
+<div style="position:absolute;left:0;right:0;top:324px;bottom:0;padding:20px 32px 0;box-sizing:border-box;display:flex;flex-direction:column;gap:9px">
+<div class="k" style="color:#a78bfa">A place · Pacific Amphitheatre, Costa Mesa</div>
+<h1 class="h" style="font-size:26px;line-height:1.18;font-weight:600;color:#f2ece1">Fifteen shows over forty-one years at one amphitheater.</h1>
+</div>
+<div class="b" style="position:absolute;right:32px;bottom:38px;font-size:11px;font-weight:600;color:#b9b2c9">Swipe →</div>
+<div style="position:absolute;left:32px;right:32px;bottom:20px;height:10px"><div style="position:absolute;left:0;right:0;top:4px;height:1px;background:#3b3450"></div><sc-for list="{{s1}}" as="d" hint-placeholder-count="15"><div style="{{d.style}}"></div></sc-for></div>
+</section>
+
+<!-- 2 · Dot plot -->
+<section style="flex:0 0 432px;width:432px;height:540px;position:relative;overflow:hidden;background:#14111f;scroll-snap-align:start;padding:30px 32px 0;box-sizing:border-box">
+<div class="k" style="color:#a78bfa">Fifteen nights, 1985–2026</div>
+<h2 class="h" style="font-size:24px;line-height:1.2;font-weight:600;color:#f2ece1;margin-top:8px">Four in the first three years. Then one long gap.</h2>
+<div style="position:relative;width:368px;height:282px;margin-top:22px">
+<sc-for list="{{brackets}}" as="br" hint-placeholder-count="2">
+<div class="anim-line" style="{{br.line}}"></div>
+<div class="b anim-line" style="{{br.label}}">{{br.text}}</div>
+</sc-for>
+<sc-for list="{{callouts}}" as="co" hint-placeholder-count="3">
+<div class="anim-line" style="{{co.line}}"></div>
+<div class="b anim-line" style="{{co.box}}"><span style="color:#8d86a0">{{co.year}}</span><br><strong style="color:#f2ece1">{{co.name}}</strong></div>
+</sc-for>
+<sc-for list="{{plot}}" as="p" hint-placeholder-count="15"><div class="anim" style="{{p.style}}"></div></sc-for>
+<div style="position:absolute;left:0;right:0;top:230px;height:1px;background:#4a4358"></div>
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="5"><div class="b" style="{{t.style}}">{{t.label}}</div></sc-for>
+</div>
+<div class="b" style="margin-top:8px;font-size:10px;color:#8d86a0">Source: the archive's own show list, 1985–2026.</div>
+<div class="b" style="position:absolute;right:32px;bottom:38px;font-size:11px;font-weight:600;color:#8d86a0">2 / 5</div>
+<div style="position:absolute;left:32px;right:32px;bottom:20px;height:10px"><div style="position:absolute;left:0;right:0;top:4px;height:1px;background:#3b3450"></div><sc-for list="{{s2}}" as="d" hint-placeholder-count="15"><div style="{{d.style}}"></div></sc-for></div>
+</section>
+
+<!-- 3 · Tears for Fears -->
+<section style="flex:0 0 432px;width:432px;height:540px;position:relative;overflow:hidden;background:#14111f;scroll-snap-align:start">
+<img src="/_blob/f2a7d9a2360cb6ffe2624394f63bbefe" alt="Tears for Fears, Curt Smith and Roland Orzabal, in a mid-1980s portrait, printed as a warm black-and-white duotone." style="position:absolute;left:0;top:0;width:432px;height:432px">
+<div style="position:absolute;left:0;right:0;top:300px;height:38px;background:linear-gradient(to bottom,#14111f00,#14111f)"></div>
+<div class="b" style="position:absolute;right:12px;top:308px;font-size:10px;color:#f2ece1;background:#14111fcc;padding:2px 6px">Press photo, 1980s</div>
+<div style="position:absolute;left:0;right:0;top:338px;bottom:0;background:#14111f;padding:14px 32px 0;box-sizing:border-box;display:flex;flex-direction:column;gap:6px">
+<div class="k" style="color:#a78bfa">Tears for Fears · July 10, 1985</div>
+<p class="h" style="font-size:18.5px;line-height:1.27;color:#f2ece1">My first show here. They stopped mid-set to say it was the biggest crowd they had ever played for, then brought their crew out for a photo with all of us behind them.</p>
+</div>
+<div class="b" style="position:absolute;right:32px;bottom:36px;font-size:11px;font-weight:600;color:#8d86a0">3 / 5</div>
+<div style="position:absolute;left:32px;right:32px;bottom:20px;height:10px"><div style="position:absolute;left:0;right:0;top:4px;height:1px;background:#3b3450"></div><sc-for list="{{s3}}" as="d" hint-placeholder-count="15"><div style="{{d.style}}"></div></sc-for></div>
+</section>
+
+<!-- 4 · First date -->
+<section style="flex:0 0 432px;width:432px;height:540px;position:relative;overflow:hidden;background:#f2ece1;scroll-snap-align:start;padding:30px 32px 0;box-sizing:border-box">
+<div class="k" style="color:#6d28d9">Sting with Squeeze · October 1991</div>
+<p class="h" style="font-size:54px;line-height:1.05;font-weight:600;color:#14111f;margin-top:90px">Our first date.</p>
+<p class="h" style="font-size:24px;line-height:1.3;color:#14111f;margin-top:18px">She is now my wife.</p>
+<div class="b" style="position:absolute;right:32px;bottom:38px;font-size:11px;font-weight:600;color:#7a7263">4 / 5</div>
+<div style="position:absolute;left:32px;right:32px;bottom:20px;height:10px"><div style="position:absolute;left:0;right:0;top:4px;height:1px;background:#cfc7b8"></div><sc-for list="{{s4}}" as="d" hint-placeholder-count="15"><div style="{{d.style}}"></div></sc-for></div>
+</section>
+
+<!-- 5 · Nile Rodgers -->
+<section style="flex:0 0 432px;width:432px;height:540px;position:relative;overflow:hidden;background:#14111f;scroll-snap-align:start">
+<div style="position:absolute;left:32px;right:32px;top:28px;display:flex;justify-content:space-between;align-items:center">
+<div class="k" style="color:#a78bfa">Nile Rodgers · Good Times · July 31, 2026</div>
+</div>
+<video src="/_blob/9fa6ba64276f07b4e4bd4bfba13c49b0" poster="/_blob/d74ac3b88c40beacd31962b0650e9a1a" controls="{{ vidControls }}" loop playsInline preload="metadata" onPlay="{{ vidOn }}" onPause="{{ vidOff }}" aria-label="Video: Nile Rodgers playing Good Times at Pacific Amphitheatre, July 31, 2026, the crowd in front of the stage." style="position:absolute;left:0;top:64px;width:432px;height:243px;object-fit:contain;background:#000"></video>
+<sc-if value="{{ vidIdle }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ playVid }}" aria-label="Play the video with sound" style="position:absolute;left:180px;top:149.5px;width:72px;height:72px;border-radius:50%;border:none;padding:0;cursor:pointer;background:#f2ece1eb;box-shadow:0 2px 14px #14111f80;display:flex;align-items:center;justify-content:center"><span style="display:block;width:0;height:0;margin-left:6px;border-style:solid;border-width:14px 0 14px 23px;border-color:transparent transparent transparent #14111f"></span></button>
+</sc-if>
+<p class="h" style="position:absolute;left:32px;right:32px;top:326px;font-size:22px;line-height:1.28;color:#f2ece1">My fifteenth show here fell forty years to the day after The Art of Noise.</p>
+<div class="b" style="position:absolute;right:32px;bottom:36px;font-size:11px;font-weight:600;color:#8d86a0">5 / 5</div>
+<div style="position:absolute;left:32px;right:32px;bottom:20px;height:10px"><div style="position:absolute;left:0;right:0;top:4px;height:1px;background:#3b3450"></div><sc-for list="{{s7}}" as="d" hint-placeholder-count="15"><div style="{{d.style}}"></div></sc-for></div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["strip","phone"],"default":"strip"},"$preview":{"width":2336,"height":640}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) return;
+    this.timer = setInterval(() => this.setState({ tick: ((this.state?.tick ?? 0) + 1) % 60 }), 110);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const mode = this.props.mode ?? 'strip';
+    const rootStyle = mode === 'phone'
+      ? 'width:432px;height:540px;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;background:#14111f'
+      : 'width:2336px;height:640px;box-sizing:border-box;padding:50px 40px;display:flex;gap:24px;background:#d9d4cb';
+    // [year fraction, with wife]
+    const shows = [
+      [1985.52, 0], [1986.54, 0], [1986.58, 0], [1987.47, 0], [1991.76, 1],
+      [2005.57, 1], [2008.556, 1], [2008.562, 1], [2018.63, 1], [2021.62, 1],
+      [2022.58, 0], [2022.63, 0], [2023.58, 1], [2024.57, 1], [2026.58, 1]
+    ];
+    const X0 = 1984, X1 = 2027.5;
+    const pct = (y) => ((y - X0) / (X1 - X0)) * 100;
+    const strip = (hl, paper) => shows.map(([y], i) => {
+      const lit = hl === 'all' || hl.includes(i);
+      const r = lit ? 4.5 : 3;
+      const c = paper ? (lit ? '#6d28d9' : '#b3aa9a') : (lit ? '#a78bfa' : '#5b5470');
+      return { style: `position:absolute;top:${4.5 - r}px;left:calc(${pct(y)}% - ${r}px);width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:${c}` };
+    });
+    const W = 368, base = 216;
+    const xs = (y) => ((y - X0) / (X1 - X0)) * W;
+    const seen = {};
+    const plot = shows.map(([y, wife], i) => {
+      const yr = Math.floor(y); const n = seen[yr] = (seen[yr] || 0) + 1;
+      const top = base - (n - 1) * 15;
+      const look = 'background:#a78bfa';
+      return { style: `animation-delay:${(0.3 + i * 0.28).toFixed(2)}s;position:absolute;left:${xs(y) - 6}px;top:${top - 6}px;width:12px;height:12px;border-radius:50%;${look}` };
+    });
+    const ticks = [1985, 1995, 2005, 2015, 2025].map((t) => ({
+      label: String(t),
+      style: `position:absolute;top:238px;left:${xs(t + 0.5) - 20}px;width:40px;text-align:center;font-size:11px;color:#8d86a0`
+    }));
+    const bracket = (a, b, text) => {
+      // the bracket never runs past the chart, and its label is clamped inside it, so no text can clip
+      const L = xs(a), R = Math.min(xs(b), W), est = Math.ceil(text.length * 7.4) + 6;
+      const left = Math.max(0, Math.min((L + R) / 2 - est / 2, W - est));
+      const d = a < 2000 ? 4.8 : 5.4;
+      return { text,
+        line: `animation-delay:${d}s;position:absolute;top:170px;left:${L}px;width:${R - L}px;height:8px;border:1px solid #f2ece1;border-bottom:none;box-sizing:border-box`,
+        label: `animation-delay:${d}s;position:absolute;top:148px;left:${left}px;width:${est}px;text-align:center;font-size:12px;font-weight:700;color:#f2ece1;white-space:nowrap` };
+    };
+    const brackets = [bracket(1992.3, 2005.1, 'almost 14 years'), bracket(2021.2, 2027.2, '6 shows, 2021–26')];
+    const callout = (y, top, name, year, d) => ({ name, year,
+      line: `animation-delay:${d}s;position:absolute;left:${xs(y)}px;top:${top + 30}px;width:1px;height:${base - 14 - top - 30}px;background:#5b5470`,
+      box: `animation-delay:${d}s;position:absolute;left:${Math.max(0, xs(y) - 6)}px;top:${top}px;font-size:11.5px;line-height:14px;white-space:nowrap` });
+    const callouts = [callout(1985.52, 20, 'Tears for Fears', '1985', 0.6), callout(1991.76, 84, 'Sting', '1991', 1.7), callout(2005.57, 20, 'Garbage', '2005', 2.0)];
+    // stack a dot one row up when it would touch one already placed (W px wide, 12px dots, 2px air)
+    const rowsLast = [];
+    const lift = (px) => { let r = 0; while (rowsLast[r] !== undefined && px - rowsLast[r] < 14) r++; rowsLast[r] = px; return r; };
+    const big = shows.map(([y, wife], i) => {
+      const n = lift(pct(y) * 3.68) + 1;
+      const look = 'background:#a78bfa';
+      return { style: `animation-delay:${(0.2 + i * 0.12).toFixed(2)}s;position:absolute;top:${3 - (n - 1) * 14}px;left:calc(${pct(y)}% - 6px);width:12px;height:12px;border-radius:50%;${look}` };
+    });
+    const vidIdle = !(this.state && this.state.vidPlaying);
+    const vidControls = !vidIdle;
+    const playVid = (e) => {
+      const v = e.currentTarget.parentElement.querySelector('video');
+      if (v) { v.muted = false; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    };
+    const vidOn = () => this.setState({ vidPlaying: true });
+    const vidOff = () => this.setState({ vidPlaying: false });
+    return {
+      vidIdle, vidControls, playVid, vidOn, vidOff,
+      rootStyle, plot, ticks, brackets, callouts, big,
+      gapN: Math.min(14, Math.floor((this.state?.tick ?? 99) * 14 / 18)),
+      s1: strip([], false), s2: strip('all', false), s3: strip([0], false), s4: strip([4], true),
+      s5: strip([4, 5], false), s6: strip([6, 7, 8], false), s7: strip([14], false), s8: strip('all', false)
+    };
+  }
+}
+</script>
+</body>
+</html>

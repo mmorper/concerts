@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pacific Amphitheatre, swipe view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:496px;height:640px;box-sizing:border-box;padding:32px;background:#d9d4cb;display:flex;flex-direction:column;align-items:center;gap:16px;font-family:'Source Sans 3',sans-serif">
+<div style="width:432px;height:540px;overflow:hidden;box-shadow:0 2px 12px #14111f40">
+<dc-import name="PacificAmphitheatre" mode="phone" hint-size="432px,540px"></dc-import>
+</div>
+<p style="margin:0;font-size:13px;color:#3b3450">Press Play, then swipe or scroll sideways through the slides.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":496,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "historyId": "50985d10-e4c2-465b-8f04-264de0a5d563",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "build.mjs": {
+      "hash": "f9d7660132632fa989e969b5b7eed61460181d76474aff0134c78d4439b7b552",
+      "content": "/root/.cache/hyperframes/history/50985d10-e4c2-465b-8f04-264de0a5d563/blobs/f9/f9d7660132632fa989e969b5b7eed61460181d76474aff0134c78d4439b7b552"
+    },
+    "hyperframes.json": {
+      "hash": "60430047b7e49e9d03fab28f90dc75da3a0fc79900354582df181d7d2efc1509",
+      "content": "/root/.cache/hyperframes/history/50985d10-e4c2-465b-8f04-264de0a5d563/blobs/60/60430047b7e49e9d03fab28f90dc75da3a0fc79900354582df181d7d2efc1509"
+    },
+    "index.html": {
+      "hash": "6542ababab50b4bfbf3dbf2662d355e20d024500e1af76d31db639aa67875701",
+      "content": "/root/.cache/hyperframes/history/50985d10-e4c2-465b-8f04-264de0a5d563/blobs/65/6542ababab50b4bfbf3dbf2662d355e20d024500e1af76d31db639aa67875701"
+    },
+    "template.html.tpl": {
+      "hash": "be2333d0cb7dbedebe6140b69ebd99245af26b31b4d5c5290ecf6ba2682e3939",
+      "content": "/root/.cache/hyperframes/history/50985d10-e4c2-465b-8f04-264de0a5d563/blobs/be/be2333d0cb7dbedebe6140b69ebd99245af26b31b4d5c5290ecf6ba2682e3939"
+    },
+    "vendor/gsap.min.js": {
+      "hash": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+      "content": "/root/.cache/hyperframes/history/50985d10-e4c2-465b-8f04-264de0a5d563/blobs/c1/c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "7c64b34c-cda2-4f23-8d21-ac3b6ba10860",
+      "completedAt": 1796609667148,
+      "output": "/home/user/concerts/docs/specs/future/instagram-carousels/playhead/renders/rock-this-town-playhead.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

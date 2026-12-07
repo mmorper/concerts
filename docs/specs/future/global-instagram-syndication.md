@@ -327,9 +327,9 @@ dashboard, top bar). Using an app for your own business's assets needs no App Re
 
 ## Future Enhancements
 
-- **Carousels (L2).** A liner note's `beats` are a natural 3–5 panel story. Strongest
-  format on the platform; one extra call per post. Separate spec once single-image is
-  stable.
+- **Carousels (L2).** Specced in [`global-instagram-carousels.md`](global-instagram-carousels.md):
+  three to five slides per note, house rules, a hand-posted pilot, and the proposed
+  amendments to #366.
 - Instagram handle mapping for opener mentions.
 - Reels (video) is a different surface and depends on L3 video (#100).
 
