@@ -138,14 +138,15 @@ liner note ──► social writer ──► carousel plan ──► slide rende
 
 ### Where this differs from #366
 
-#366 gates carousels on three conditions. This design keeps the intent and changes two of
-them. Both changes are the owner's call.
+#366 gates carousels on three conditions and sketches the carousel as three panes of evidence
+plus a landing. This design keeps the intent and differs in three places. All three are the
+owner's call.
 
 | #366 says | This design | Why |
 |---|---|---|
 | Only detectors on an opt-in list (`venue-loyalty`, `artist-longevity` …) | Also `story` notes, by owner opt-in | All three examples are interview-based `story` notes, which #366 doesn't classify |
 | A different image for every pane | Every slide carries its own visual: an own photo, an own video, a duotoned press image, or a chart drawn from the record. At most one type-only slide, and only when it is the human beat | The chart is the strongest slide in every example, and #366 doesn't count it as an image |
-| Three panes of evidence plus a landing | No landing slide | The owner found the closing slides low value |
+| The arc: three panes of evidence plus a landing (its reason for the four-night floor) | No landing slide; the floor stays | The owner found the closing slides low value |
 
 #366's floor of four nights holds for all three examples (9, 15 and 9 nights).
 
@@ -169,7 +170,7 @@ Fishnet Stockings right before it (4 of 5). That detector belongs in the liner n
 Before building any of the above, the owner posts the Rock This Town carousel by hand from
 his phone.
 
-**The kit** (sent in the session; regenerable from this folder):
+**The kit** (sent in the session). Slide 2 regenerates from [`instagram-carousels/playhead/`](instagram-carousels/playhead/). Slides 1 and 3 are the mockup's layout over the owner's photos in `public/images/shows/`, cropped to 4:3: the Wiltern photo from y = 896 to the bottom (below the painted face), the Warner Theatre photo from the top. No script for them is committed; Phase 1's renderer replaces it.
 
 | Slide | File | Source |
 |---|---|---|
