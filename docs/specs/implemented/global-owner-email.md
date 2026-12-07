@@ -232,8 +232,10 @@ snapshot being written.
 
 ## The weekly report
 
-Monday at 16:00 UTC (8 am Pacific). Add `"0 16 * * 1"` to `[triggers] crons` and branch on
+Monday at 16:00 UTC (8 am Pacific). Add `"0 16 * * MON"` to `[triggers] crons` and branch on
 `event.cron` in `scheduled()`. That time is after the data refresh (07:00) and liner notes (08:00).
+Write the weekday as `MON`, never `1`: Cloudflare counts 1 = Sunday, which sent the first report on
+Sunday 6 Dec 2026.
 It's always sent, even on a quiet week.
 
 ```

@@ -28,8 +28,11 @@ import {
   type GaServiceAccount,
 } from "./index.js";
 
-/** The Monday cron in wrangler.toml. `scheduled()` branches on it. */
-export const WEEKLY_CRON = "0 16 * * 1";
+/**
+ * The Monday cron in wrangler.toml. `scheduled()` branches on it, so the two must match exactly.
+ * MON, not 1: Cloudflare counts weekdays 1 = Sunday to 7 = Saturday.
+ */
+export const WEEKLY_CRON = "0 16 * * MON";
 
 const DAY_MS = 86_400_000;
 
@@ -526,7 +529,13 @@ function onThisDayLine(shows: UpcomingShow[], desk: PostingDesk | null): string[
   // post of the owner's goes out in its place, so a draft he has not read is worth a line.
   if (ready.length) lines.push(`On This Day: your approved post goes out on ${list(ready.map(shortDay))}.`);
   if (drafted.length) lines.push(`On This Day: a draft for ${list(drafted.map(shortDay))} is waiting. If you don't approve it, the plain post goes out that day.`);
-  if (!ready.length && !drafted.length) lines.push("On This Day: the plain post goes out on its own on the days that qualify.");
+  if (!ready.length && !drafted.length) {
+    lines.push("On This Day: the plain post goes out on its own on the days that qualify.");
+  } else {
+    // The other days are named too. Left out, they read as covered by the lines above.
+    const rest = days.filter((d) => !ready.includes(d) && !drafted.includes(d));
+    if (rest.length) lines.push(`On This Day: for ${list(rest.map(shortDay))}, the plain post goes out on its own if the day qualifies.`);
+  }
   return lines;
 }
 

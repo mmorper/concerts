@@ -23,6 +23,7 @@ import {
 } from "./weekly.js";
 import type { GaReport } from "./index.js";
 import worker from "./index.js";
+import wranglerToml from "../wrangler.toml?raw";
 
 const D = 86_400_000;
 // The Monday cron: Mon 7 Dec 2026, 16:00 UTC. The week covered is Mon 30 Nov to Sun 6 Dec.
@@ -323,6 +324,7 @@ describe("composeWeekly", () => {
         "- Wed 9 Dec: Depeche Mode, 1988, Rose Bowl. Photos: none",
         "- Sat 12 Dec: The Cure, 1992, Great Western Forum. Photos: 4, videos: 1",
         "On This Day: your approved post goes out on Wed 9 Dec.",
+        "On This Day: for Sat 12 Dec, the plain post goes out on its own if the day qualifies.",
         "A show with your photos gets your photo on the card.",
         "",
         "IN THE QUEUE  (2 notes)",
@@ -635,6 +637,30 @@ describe("the posting desk in the email", () => {
     );
     const drafted = desk({ waiting: [{ kind: "on-this-day", label: "2026-12-12" }] });
     expect(composeWeekly({ ...fullInput(), desk: drafted }).text).toContain("On This Day: a draft for Sat 12 Dec is waiting. If you don't approve it, the plain post goes out that day.");
+  });
+
+  it("names the days without an approved post or a draft when another day has one", () => {
+    // 6 Dec 2026: 9 Dec was approved, 8 Dec had nothing, and the email said only "ready for Wed 9 Dec".
+    const both = desk({ onThisDayReady: ["2026-12-09"], waiting: [{ kind: "on-this-day", label: "2026-12-12" }] });
+    const text = composeWeekly({ ...fullInput(), desk: both }).text;
+    expect(text).toContain(
+      "On This Day: your approved post goes out on Wed 9 Dec.\nOn This Day: a draft for Sat 12 Dec is waiting. If you don't approve it, the plain post goes out that day.\nA show",
+    );
+    expect(text).not.toContain("if the day qualifies");
+    const twoShows = [
+      { onDay: "2026-12-08", showDate: "2022-12-08", headliner: "Social Distortion", venue: "House of Blues Anaheim", photos: 1, videos: 0 },
+      { onDay: "2026-12-09", showDate: "2017-12-09", headliner: "Gary Numan", venue: "9:30 Club", photos: 1, videos: 1 },
+      { onDay: "2026-12-10", showDate: "1990-12-10", headliner: "Someone", venue: "Somewhere", photos: 0, videos: 0 },
+    ];
+    expect(composeWeekly({ ...fullInput(), comingUp: twoShows, desk: desk({ onThisDayReady: ["2026-12-09"] }) }).text).toContain(
+      "On This Day: for Tue 8 Dec and Thu 10 Dec, the plain post goes out on its own if the day qualifies.",
+    );
+  });
+
+  it("the weekly cron is in wrangler.toml as written, and names Monday", () => {
+    // Cloudflare counts 1 = Sunday, so a numeric weekday is how the first report went out a day early.
+    expect(wranglerToml).toContain(`"${WEEKLY_CRON}"`);
+    expect(WEEKLY_CRON.split(" ")[4]).toBe("MON");
   });
 
   it("says the queue is empty, and leaves the approval section out when nothing is waiting", () => {
