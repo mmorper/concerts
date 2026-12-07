@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rock This Town carousel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.k{font-family:'Source Sans 3',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.h{font-family:'Playfair Display',serif;margin:0}
+.b{font-family:'Source Sans 3',sans-serif}
+.anim{animation:pop 9s ease-out infinite both}
+.anim-line{animation:draw 9s ease-out infinite both}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}6%{opacity:1;transform:scale(1)}85%{opacity:1;transform:scale(1)}95%,100%{opacity:0;transform:scale(1)}}
+@keyframes draw{0%{opacity:0;clip-path:inset(0 100% 0 0)}8%{opacity:1;clip-path:inset(0 0 0 0)}85%{opacity:1}95%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.anim,.anim-line{animation:none}}
+</style>
+</helmet>
+<div style="{{rootStyle}}">
+
+<!-- 1 · Cover -->
+<section style="flex:0 0 432px;width:432px;height:540px;position:relative;overflow:hidden;background:#14111f;scroll-snap-align:start">
+<img src="/_blob/d99ee7f7a09252e7b5a8779a61dd886e" alt="Brian Setzer alone on stage at The Wiltern with an orange Gretsch, crossed red guitars painted on the backdrop behind him." style="position:absolute;left:0;top:0;width:432px;height:324px">
+<div class="b" style="position:absolute;right:12px;top:300px;font-size:10px;color:#f2ece1;background:#14111fcc;padding:2px 6px">Brian Setzer, The Wiltern, February 2024</div>
+<div style="position:absolute;left:0;right:0;top:324px;bottom:0;padding:20px 32px 0;box-sizing:border-box;display:flex;flex-direction:column;gap:9px">
+<div class="k" style="color:#a78bfa">A song · Rock This Town</div>
+<h1 class="h" style="font-size:25px;line-height:1.18;font-weight:600;color:#f2ece1">Four band names, one guitarist, and the same song at the end every time.</h1>
+</div>
+<div class="b" style="position:absolute;right:32px;bottom:36px;font-size:11px;font-weight:600;color:#b9b2c9">Swipe →</div>
+<div style="position:absolute;left:32px;right:32px;bottom:20px;height:10px"><div style="position:absolute;left:0;right:0;top:4px;height:1px;background:#3b3450"></div><sc-for list="{{s1}}" as="d" hint-placeholder-count="9"><div style="{{d.style}}"></div></sc-for></div>
+</section>
+
+<!-- 2 · Set ribbons: where it fell -->
+<section style="flex:0 0 432px;width:432px;height:540px;position:relative;overflow:hidden;background:#14111f;scroll-snap-align:start;padding:28px 32px 0;box-sizing:border-box">
+<div class="k" style="color:#a78bfa">Five setlists · one bar per song</div>
+<h2 class="h" style="font-size:22px;line-height:1.2;font-weight:600;color:#f2ece1;margin-top:7px">Four times it closed the main set. In 2000 it closed the night.</h2>
+<div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ribbons}}" as="rb" hint-placeholder-count="5">
+<div style="position:relative;height:44px">
+<div class="b" style="position:absolute;left:0;top:0;font-size:11.5px;line-height:14px;color:#b9b2c9;white-space:nowrap;max-width:368px;overflow:hidden;text-overflow:ellipsis"><strong style="color:#f2ece1">{{rb.year}}</strong> · {{rb.act}}</div>
+<div class="anim-line" style="{{rb.wrap}}">
+<sc-for list="{{rb.ticks}}" as="tk" hint-placeholder-count="20"><div style="{{tk.style}}"></div></sc-for>
+</div>
+<div class="b" style="{{rb.noteStyle}}">{{rb.note}}</div>
+</div>
+</sc-for>
+</div>
+<div class="b" style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#b9b2c9;align-items:center">
+<span style="display:flex;gap:6px;align-items:center"><span style="width:6px;height:16px;background:#a78bfa;display:inline-block"></span>Rock This Town</span>
+<span style="display:flex;gap:6px;align-items:center"><span style="width:6px;height:12px;background:#f2ece1;display:inline-block"></span>Fishnet Stockings</span>
+<span style="display:flex;gap:6px;align-items:center"><span style="width:6px;height:12px;border:1px dashed #8d86a0;box-sizing:border-box;display:inline-block"></span>encore</span>
+</div>
+<div class="b" style="position:absolute;right:32px;bottom:36px;font-size:11px;font-weight:600;color:#8d86a0">2 / 3</div>
+<div style="position:absolute;left:32px;right:32px;bottom:20px;height:10px"><div style="position:absolute;left:0;right:0;top:4px;height:1px;background:#3b3450"></div><sc-for list="{{s3}}" as="d" hint-placeholder-count="9"><div style="{{d.style}}"></div></sc-for></div>
+</section>
+
+<!-- 3 · The Christmas act -->
+<section style="flex:0 0 432px;width:432px;height:540px;position:relative;overflow:hidden;background:#14111f;scroll-snap-align:start">
+<img src="/_blob/3a2db497c1e41f4634b8253ce93f5706" alt="The Brian Setzer Orchestra at the Warner Theatre: the bassist in a Santa hat leans into a white upright bass beside Setzer and his orange guitar, the drummer behind them." style="position:absolute;left:0;top:0;width:432px;height:324px">
+<div class="b" style="position:absolute;right:12px;top:300px;font-size:10px;color:#f2ece1;background:#14111fcc;padding:2px 6px">Warner Theatre, Washington, November 2017</div>
+<div style="position:absolute;left:0;right:0;top:324px;bottom:0;padding:20px 32px 0;box-sizing:border-box;display:flex;flex-direction:column;gap:9px">
+<div class="k" style="color:#a78bfa">The Brian Setzer Orchestra · 2017</div>
+<p class="h" style="font-size:19px;line-height:1.28;color:#f2ece1">By then the Orchestra had become his Christmas act. Rock This Town closed the main set, and the encore was The Nutcracker Suite and Jingle Bells.</p>
+</div>
+<div class="b" style="position:absolute;right:32px;bottom:36px;font-size:11px;font-weight:600;color:#8d86a0">3 / 3</div>
+<div style="position:absolute;left:32px;right:32px;bottom:20px;height:10px"><div style="position:absolute;left:0;right:0;top:4px;height:1px;background:#3b3450"></div><sc-for list="{{s5}}" as="d" hint-placeholder-count="9"><div style="{{d.style}}"></div></sc-for></div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["strip","phone"],"default":"strip"},"$preview":{"width":1424,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mode = this.props.mode ?? 'strip';
+    const rootStyle = mode === 'phone'
+      ? 'width:432px;height:540px;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;background:#14111f'
+      : 'width:1424px;height:640px;box-sizing:border-box;padding:50px 40px;display:flex;gap:24px;background:#d9d4cb';
+    // The nine Setzer nights (concerts.json). lane: act name; rtt: Rock This Town in a full setlist
+    const nights = [
+      { y: 1995.23, lane: 0, rtt: false }, { y: 1998.60, lane: 0, rtt: false },
+      { y: 2000.88, lane: 1, rtt: true },  { y: 2002.97, lane: 0, rtt: false },
+      { y: 2008.56, lane: 2, rtt: true },  { y: 2009.37, lane: 3, rtt: false },
+      { y: 2017.90, lane: 0, rtt: true },  { y: 2018.63, lane: 2, rtt: true },
+      { y: 2024.16, lane: 4, rtt: true }
+    ];
+    const X0 = 1994, X1 = 2025.5;
+    const pct = (y) => ((y - X0) / (X1 - X0)) * 100;
+    const strip = (hl) => nights.map((n, i) => {
+      const lit = hl === 'all' || hl.includes(i);
+      const r = lit ? 4.5 : 3;
+      const c = lit ? (n.rtt ? '#a78bfa' : '#f2ece1') : '#5b5470';
+      return { style: `position:absolute;top:${4.5 - r}px;left:calc(${pct(n.y)}% - ${r}px);width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:${c}` };
+    });
+    const paperStrip = (hl) => nights.map((n, i) => {
+      const lit = hl.includes(i); const r = lit ? 4.5 : 3;
+      return { style: `position:absolute;top:${4.5 - r}px;left:calc(${pct(n.y)}% - ${r}px);width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:${lit ? '#6d28d9' : '#b3aa9a'}` };
+    });
+    // Swimlanes
+    const W = 368, xs = (v) => ((v - X0) / (X1 - X0)) * W;
+    const laneNames = ['The Brian Setzer Orchestra', "Brian Setzer '68 Comeback Special", 'Stray Cats', 'Brian Setzer and the Nashvillians', 'Brian Setzer'];
+    const laneTop = (i) => 40 + i * 38;
+    const lanes = laneNames.map((label, i) => ({ label,
+      labelStyle: `position:absolute;left:0;top:${laneTop(i)}px;font-size:11.5px;font-weight:600;color:#b9b2c9;white-space:nowrap`,
+      ruleStyle: `position:absolute;left:0;right:0;top:${laneTop(i) + 23}px;height:1px;background:#2b2540` }));
+    const laneDots = nights.map((n, i) => ({ style: `animation-delay:${(0.3 + i * 0.35).toFixed(2)}s;position:absolute;left:${xs(n.y) - 6.5}px;top:${laneTop(n.lane) + 17}px;width:13px;height:13px;border-radius:50%;box-sizing:border-box;${n.rtt ? 'background:#a78bfa' : 'border:1.5px solid #b9b2c9;background:#14111f'}` }));
+    const laneTicks = [1995, 2005, 2015, 2025].map((t) => ({ label: String(t),
+      style: `position:absolute;top:243px;left:${Math.min(W - 40, Math.max(0, xs(t + 0.5) - 20))}px;width:40px;text-align:center;font-size:11px;color:#8d86a0` }));
+    const gapText = 'more than eight years';
+    const gL = xs(2009.5), gR = xs(2017.8), est = Math.ceil(gapText.length * 6.4) + 6;
+    const gLeft = Math.max(0, Math.min((gL + gR) / 2 - est / 2, W - est));
+    const gap = { text: gapText,
+      line: `animation-delay:4s;position:absolute;top:22px;left:${gL}px;width:${gR - gL}px;height:7px;border:1px solid #f2ece1;border-bottom:none;box-sizing:border-box`,
+      label: `animation-delay:4s;position:absolute;top:2px;left:${gLeft}px;width:${est}px;text-align:center;font-size:11px;font-weight:700;color:#f2ece1;white-space:nowrap` };
+    // Set ribbons, from setlist.fm via setlists-cache.json. main / encore counts; rtt and fishnet are 1-based positions
+    const sets = [
+      { year: '2000', act: "'68 Comeback Special · The Coach House", main: 26, enc: 3, rtt: 29, fish: 0, note: 'last song of the night' },
+      { year: '2008', act: 'Stray Cats · Pacific Amphitheatre', main: 16, enc: 2, rtt: 16, fish: 15, note: 'last of the main set' },
+      { year: '2017', act: 'The Brian Setzer Orchestra · Warner Theatre', main: 17, enc: 2, rtt: 17, fish: 16, note: 'last of the main set' },
+      { year: '2018', act: 'Stray Cats · Pacific Amphitheatre', main: 18, enc: 2, rtt: 18, fish: 17, note: 'last of the main set' },
+      { year: '2024', act: 'Brian Setzer · The Wiltern', main: 16, enc: 1, rtt: 16, fish: 15, note: 'last of the main set' }
+    ];
+    const TW = 8, TG = 4; // bar step and the gap before the encore
+    const ribbons = sets.map((s, r) => {
+      const ticks = [];
+      for (let k = 1; k <= s.main + s.enc; k++) {
+        const enc = k > s.main, x = (k - 1) * TW + (enc ? TG + 4 : 0);
+        const isR = k === s.rtt, isF = k === s.fish;
+        const h = isR ? 20 : 12, top = isR ? 0 : 8;
+        const look = isR ? 'background:#a78bfa' : isF ? 'background:#f2ece1' : enc ? 'border:1px dashed #8d86a0;box-sizing:border-box' : 'background:#4a4358';
+        ticks.push({ style: `position:absolute;left:${x}px;top:${top}px;width:5px;height:${h}px;${look}` });
+      }
+      const end = (s.main + s.enc) * TW + TG + 4;
+      return { year: s.year, act: s.act, note: s.note, ticks,
+        wrap: `animation-delay:${(0.4 + r * 0.6).toFixed(2)}s;position:absolute;left:0;top:18px;width:${end}px;height:20px`,
+        noteStyle: `position:absolute;left:${end + 8}px;top:22px;font-size:10.5px;color:#a78bfa;white-space:nowrap` };
+    });
+    // stack a dot one row up when it would touch one already placed (W px wide, 12px dots, 2px air)
+    const rowsLast = [];
+    const lift = (px) => { let r = 0; while (rowsLast[r] !== undefined && px - rowsLast[r] < 14) r++; rowsLast[r] = px; return r; };
+    const big = nights.map((n, i) => {
+      const k = lift(((n.y - X0) / (X1 - X0)) * 368) + 1;
+      const look = n.rtt ? 'background:#a78bfa' : 'border:1.5px solid #b9b2c9;box-sizing:border-box;background:#14111f';
+      return { style: `animation-delay:${(0.2 + i * 0.15).toFixed(2)}s;position:absolute;top:${3 - (k - 1) * 14}px;left:calc(${pct(n.y)}% - 6px);width:12px;height:12px;border-radius:50%;${look}` };
+    });
+    return {
+      rootStyle, lanes, laneDots, laneTicks, gap, ribbons, big,
+      s1: strip([]), s2: strip('all'), s3: strip([2, 4, 6, 7, 8]), s4: paperStrip([4, 6, 7, 8]),
+      s5: strip([6]), s6: strip([2, 4, 5, 7, 8])
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-06T22:30:00Z"
+ },
+ "title": "Instagram carousel mockups — mini-narratives",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2336,
+   "h": 640,
+   "title": "Vince Clarke — all 5 slides"
+  },
+  "VinceClarkePhone.dc.html": {
+   "x": 2416,
+   "y": 0,
+   "w": 496,
+   "h": 640,
+   "title": "Vince Clarke — swipe it",
+   "is_interactive": true
+  },
+  "PacificAmphitheatre.dc.html": {
+   "x": 0,
+   "y": 1000,
+   "w": 2336,
+   "h": 640,
+   "title": "Pacific Amphitheatre — all 5 slides"
+  },
+  "PacificPhone.dc.html": {
+   "x": 2416,
+   "y": 1000,
+   "w": 496,
+   "h": 640,
+   "title": "Pacific Amphitheatre — swipe it",
+   "is_interactive": true
+  },
+  "RockThisTown.dc.html": {
+   "x": 0,
+   "y": 2000,
+   "w": 1424,
+   "h": 640,
+   "title": "Rock This Town — all 3 slides"
+  },
+  "RockThisTownPhone.dc.html": {
+   "x": 1504,
+   "y": 2000,
+   "w": 496,
+   "h": 640,
+   "title": "Rock This Town — swipe it",
+   "is_interactive": true
+  },
+  "Rules.dc.html": {
+   "x": 4400,
+   "y": 0,
+   "w": 720,
+   "h": 1500,
+   "title": "House rules"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "VinceClarkePhone.dc.html",
+  "PacificAmphitheatre.dc.html",
+  "PacificPhone.dc.html",
+  "RockThisTown.dc.html",
+  "RockThisTownPhone.dc.html",
+  "Rules.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "A thread: one songwriter across nine nights",
+   "kind": "title1",
+   "maxW": 4280
+  },
+  "t2": {
+   "x": 0,
+   "y": 740,
+   "text": "A place: fifteen shows at one amphitheater",
+   "kind": "title1",
+   "maxW": 4280
+  },
+  "t3": {
+   "x": 0,
+   "y": 1740,
+   "text": "A song: one song across many nights",
+   "kind": "title1",
+   "maxW": 4280
+  }
+ },
+ "designSystems": []
+}

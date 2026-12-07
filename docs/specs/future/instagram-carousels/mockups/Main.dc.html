@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vince Clarke carousel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.k{font-family:'Source Sans 3',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.h{font-family:'Playfair Display',serif;margin:0}
+.b{font-family:'Source Sans 3',sans-serif}
+.anim{animation:pop 9s ease-out infinite both}
+.anim-line{animation:draw 9s ease-out infinite both}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}6%{opacity:1;transform:scale(1)}85%{opacity:1;transform:scale(1)}95%,100%{opacity:0;transform:scale(1)}}
+@keyframes draw{0%{opacity:0;clip-path:inset(0 100% 0 0)}8%{opacity:1;clip-path:inset(0 0 0 0)}85%{opacity:1}95%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.anim,.anim-line{animation:none}}
+</style>
+</helmet>
+<div style="{{rootStyle}}">
+
+<!-- 1 · Cover -->
+<section style="flex:0 0 432px;width:432px;height:540px;position:relative;overflow:hidden;background:#14111f;scroll-snap-align:start">
+<img src="/_blob/a778d786dc3ce65f632df60e0e2944d1" alt="The Kia Forum's curved facade at dusk, DEPECHE MODE spelled out in lit letters along its top." style="position:absolute;left:0;top:0;width:432px;height:324px;object-fit:cover">
+<div class="b" style="position:absolute;right:12px;top:300px;font-size:10px;color:#f2ece1;background:#14111fcc;padding:2px 6px">Kia Forum, March 2023</div>
+<div style="position:absolute;left:0;right:0;top:324px;bottom:0;padding:20px 32px 0;box-sizing:border-box;display:flex;flex-direction:column;gap:9px">
+<div class="k" style="color:#a78bfa">A thread · Vince Clarke</div>
+<h1 class="h" style="font-size:25px;line-height:1.18;font-weight:600;color:#f2ece1">I have seen Vince Clarke on stage twice, and heard his songs on seven other nights.</h1>
+</div>
+<div class="b" style="position:absolute;right:32px;bottom:36px;font-size:11px;font-weight:600;color:#b9b2c9">Swipe →</div>
+<div style="position:absolute;left:32px;right:32px;bottom:20px;height:10px"><div style="position:absolute;left:0;right:0;top:4px;height:1px;background:#3b3450"></div><sc-for list="{{s1}}" as="d" hint-placeholder-count="9"><div style="{{d.style}}"></div></sc-for></div>
+</section>
+
+<!-- 2 · Song tracker -->
+<section style="flex:0 0 432px;width:432px;height:540px;position:relative;overflow:hidden;background:#14111f;scroll-snap-align:start;padding:28px 32px 0;box-sizing:border-box">
+<div class="k" style="color:#a78bfa">Nine nights · four of his songs</div>
+<h2 class="h" style="font-size:22px;line-height:1.2;font-weight:600;color:#f2ece1;margin-top:7px">Where his songs turned up, night by night.</h2>
+<div style="margin-top:12px;display:flex;flex-direction:column">
+<sc-for list="{{tracker}}" as="row" hint-placeholder-count="5">
+<div style="height:43px;position:relative">
+<div class="b" style="{{row.labelStyle}}">{{row.label}}</div>
+<div style="position:absolute;left:0;right:0;top:27px;height:1px;background:#2b2540"></div>
+<sc-for list="{{row.cells}}" as="c" hint-placeholder-count="9"><div class="b anim" style="{{c.style}}">{{c.text}}</div></sc-for>
+</div>
+</sc-for>
+</div>
+<div style="position:relative;height:30px;margin-top:2px">
+<sc-for list="{{cols}}" as="col" hint-placeholder-count="9">
+<div class="b" style="{{col.style}}"><span style="font-weight:700;color:#f2ece1">{{col.yr}}</span><br>{{col.band}}</div>
+</sc-for>
+</div>
+<div class="b" style="margin-top:8px;font-size:10.5px;line-height:1.5;color:#b9b2c9">D Depeche Mode · E Erasure · Y Yaz · M Alison Moyet · B Blancmange<br>● played · ○ not in that night's set · – no setlist on record<br><span style="color:#8d86a0">Source: setlist.fm</span></div>
+<div class="b" style="position:absolute;right:32px;bottom:36px;font-size:11px;font-weight:600;color:#8d86a0">2 / 5</div>
+<div style="position:absolute;left:32px;right:32px;bottom:20px;height:10px"><div style="position:absolute;left:0;right:0;top:4px;height:1px;background:#3b3450"></div><sc-for list="{{s2}}" as="d" hint-placeholder-count="9"><div style="{{d.style}}"></div></sc-for></div>
+</section>
+
+<!-- 3 · Setlist -->
+<section style="flex:0 0 432px;width:432px;height:540px;position:relative;overflow:hidden;background:#f2ece1;scroll-snap-align:start;padding:30px 32px 0;box-sizing:border-box">
+<div class="k" style="color:#6d28d9">Depeche Mode · Irvine Meadows · March 31, 1985</div>
+<h2 class="h" style="font-size:21px;line-height:1.22;font-weight:600;color:#14111f;margin-top:8px">He had been gone more than three years. His songs were still in the set.</h2>
+<div class="b" style="margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;font-size:12.5px;line-height:19px;color:#5a5366">
+<div style="display:flex;flex-direction:column">
+<span>Something to Do</span><span>Two Minute Warning</span><span style="color:#6d28d9;font-weight:700">Puppets</span><span>If You Want</span><span>People Are People</span><span>Leave in Silence</span><span style="color:#6d28d9;font-weight:700">New Life</span><span>Shame</span><span>Somebody</span><span>Ice Machine</span>
+</div>
+<div style="display:flex;flex-direction:column">
+<span>Lie to Me</span><span>Blasphemous Rumours</span><span>Told You So</span><span>Master and Servant</span><span style="color:#6d28d9;font-weight:700">Photographic</span><span>Everything Counts</span>
+<span class="k" style="font-size:9.5px;color:#7a7263;margin-top:4px">Encores</span>
+<span>See You</span><span>Shout</span><span style="color:#6d28d9;font-weight:700">Just Can't Get Enough</span>
+</div>
+</div>
+<div class="b" style="margin-top:14px;font-size:11px;color:#5a5366">Highlighted: four of his songs from <em>Speak &amp; Spell</em>. Setlist via setlist.fm.</div>
+<div class="b" style="position:absolute;right:32px;bottom:36px;font-size:11px;font-weight:600;color:#7a7263">3 / 5</div>
+<div style="position:absolute;left:32px;right:32px;bottom:20px;height:10px"><div style="position:absolute;left:0;right:0;top:4px;height:1px;background:#cfc7b8"></div><sc-for list="{{s3}}" as="d" hint-placeholder-count="9"><div style="{{d.style}}"></div></sc-for></div>
+</section>
+
+<!-- 4 · Moyet -->
+<section style="flex:0 0 432px;width:432px;height:540px;position:relative;overflow:hidden;background:#14111f;scroll-snap-align:start">
+<div style="position:absolute;left:32px;right:32px;top:28px;display:flex;justify-content:space-between;align-items:center">
+<div class="k" style="color:#a78bfa">Alison Moyet · Hollywood Bowl · June 2026</div>
+</div>
+<video src="/_blob/5919638c5df6b288e679ec64698a2657" poster="/_blob/9e1bab3f7277f92c29755b0e25058010" controls="{{ vidControls }}" loop playsInline preload="metadata" onPlay="{{ vidOn }}" onPause="{{ vidOff }}" aria-label="Video: Alison Moyet singing Don't Go at the Hollywood Bowl, June 4, 2026." style="position:absolute;left:0;top:64px;width:432px;height:243px;object-fit:contain;background:#000"></video>
+<sc-if value="{{ vidIdle }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ playVid }}" aria-label="Play the video with sound" style="position:absolute;left:180px;top:149.5px;width:72px;height:72px;border-radius:50%;border:none;padding:0;cursor:pointer;background:#f2ece1eb;box-shadow:0 2px 14px #14111f80;display:flex;align-items:center;justify-content:center"><span style="display:block;width:0;height:0;margin-left:6px;border-style:solid;border-width:14px 0 14px 23px;border-color:transparent transparent transparent #14111f"></span></button>
+</sc-if>
+<p class="h" style="position:absolute;left:32px;right:32px;top:326px;font-size:21px;line-height:1.28;color:#f2ece1">Don't Go, without him. She sang it, Only You and Situation both times we saw her: in Washington in 2017, and here.</p>
+<div class="b" style="position:absolute;right:32px;bottom:36px;font-size:11px;font-weight:600;color:#8d86a0">4 / 5</div>
+<div style="position:absolute;left:32px;right:32px;bottom:20px;height:10px"><div style="position:absolute;left:0;right:0;top:4px;height:1px;background:#3b3450"></div><sc-for list="{{s5}}" as="d" hint-placeholder-count="9"><div style="{{d.style}}"></div></sc-for></div>
+</section>
+
+<!-- 5 · Blancmange -->
+<section style="flex:0 0 432px;width:432px;height:540px;position:relative;overflow:hidden;background:#14111f;scroll-snap-align:start">
+<img src="/_blob/212fe646ad5d329f6c8a6c9cec87fe0c" alt="Neil Arthur of Blancmange at the microphone in Glasgow, in black and white." style="position:absolute;left:0;top:0;width:432px;height:324px;object-fit:cover">
+<div style="position:absolute;left:0;right:0;top:324px;bottom:0;padding:20px 32px 0;box-sizing:border-box;display:flex;flex-direction:column;gap:9px">
+<div class="k" style="color:#a78bfa">Blancmange · Glasgow · September 2026</div>
+<p class="h" style="font-size:19px;line-height:1.28;color:#f2ece1">In Glasgow I heard Just Can't Get Enough once more, from Blancmange, on the bill with Thompson Twins.</p>
+</div>
+<div class="b" style="position:absolute;right:32px;bottom:36px;font-size:11px;font-weight:600;color:#8d86a0">5 / 5</div>
+<div style="position:absolute;left:32px;right:32px;bottom:20px;height:10px"><div style="position:absolute;left:0;right:0;top:4px;height:1px;background:#3b3450"></div><sc-for list="{{s6}}" as="d" hint-placeholder-count="9"><div style="{{d.style}}"></div></sc-for></div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["strip","phone"],"default":"strip"},"$preview":{"width":2336,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mode = this.props.mode ?? 'strip';
+    const rootStyle = mode === 'phone'
+      ? 'width:432px;height:540px;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;background:#14111f'
+      : 'width:2336px;height:640px;box-sizing:border-box;padding:50px 40px;display:flex;gap:24px;background:#d9d4cb';
+    const nights = [
+      { y: 1985.25, yr: "'85", band: 'D' }, { y: 1988.46, yr: "'88", band: 'D' },
+      { y: 1990.45, yr: "'90", band: 'E', on: true }, { y: 2005.9, yr: "'05", band: 'D' },
+      { y: 2008.56, yr: "'08", band: 'Y', on: true }, { y: 2017.7, yr: "'17", band: 'M' },
+      { y: 2023.24, yr: "'23", band: 'D' }, { y: 2026.42, yr: "'26", band: 'M' },
+      { y: 2026.71, yr: "'26", band: 'B' }
+    ];
+    const strip = (hl, paper) => nights.map((n, i) => {
+      const lit = hl === 'all' || hl.includes(i);
+      const r = lit ? 4.5 : 3;
+      const base = paper ? (lit ? '#14111f' : '#b3aa9a') : (lit ? '#f2ece1' : '#5b5470');
+      const c = lit && n.on ? (paper ? '#6d28d9' : '#a78bfa') : base;
+      const pct = ((n.y - 1984) / (2027.5 - 1984)) * 100;
+      return { style: `position:absolute;top:${4.5 - r}px;left:calc(${pct}% - ${r}px);width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:${c}` };
+    });
+    // Song tracker, from setlist.fm via setlists-cache.json. 1 played, 0 not in set, null no setlist.
+    const W = 368, colW = W / 9;
+    const cx = (i) => colW * i + colW / 2;
+    const rows = [
+      { label: 'Vince Clarke on stage', vals: [0, 0, 1, 0, 1, 0, 0, 0, 0], stage: true },
+      { label: "Just Can't Get Enough", vals: [1, 1, null, 1, 0, 0, 1, 0, 1] },
+      { label: 'Only You', vals: [0, 0, null, 0, 1, 1, 0, 1, 0] },
+      { label: "Don't Go", vals: [0, 0, null, 0, 1, 1, 0, 1, 0] },
+      { label: 'Situation', vals: [0, 0, null, 0, 1, 1, 0, 1, 0] }
+    ];
+    const tracker = rows.map((r) => ({
+      label: r.label,
+      labelStyle: `position:absolute;left:0;top:2px;font-size:12px;font-weight:600;color:${r.stage ? '#a78bfa' : '#f2ece1'}`,
+      cells: r.vals.map((v, i) => {
+        const t = `animation-delay:${(0.35 + i * 0.45).toFixed(2)}s;`;
+        if (v === null) return { text: '–', style: t + `position:absolute;top:17px;left:${cx(i) - 8}px;width:16px;text-align:center;font-size:13px;line-height:20px;color:#5b5470` };
+        if (v === 1) return { text: '', style: t + `position:absolute;top:21px;left:${cx(i) - 6.5}px;width:13px;height:13px;border-radius:50%;background:${r.stage ? '#a78bfa' : '#f2ece1'}` };
+        if (r.stage) return { text: '', style: 'display:none' };
+        return { text: '', style: t + `position:absolute;top:23px;left:${cx(i) - 4.5}px;width:9px;height:9px;border-radius:50%;border:1.5px solid #5b5470;box-sizing:border-box;background:#14111f` };
+      })
+    }));
+    const cols = nights.map((n, i) => ({
+      yr: n.yr, band: n.band,
+      style: `position:absolute;top:0;left:${cx(i) - 18}px;width:36px;text-align:center;font-size:11px;line-height:14px;color:#b9b2c9`
+    }));
+    // stack a dot one row up when it would touch one already placed (W px wide, 12px dots, 2px air)
+    const rowsLast = [];
+    const lift = (px) => { let r = 0; while (rowsLast[r] !== undefined && px - rowsLast[r] < 14) r++; rowsLast[r] = px; return r; };
+    const big = nights.map((n, i) => {
+      const k = lift(((n.y - 1984) / (2027.5 - 1984)) * 368) + 1;
+      const pct = ((n.y - 1984) / (2027.5 - 1984)) * 100;
+      return { style: `animation-delay:${(0.2 + i * 0.15).toFixed(2)}s;position:absolute;top:${3 - (k - 1) * 14}px;left:calc(${pct}% - 6px);width:12px;height:12px;border-radius:50%;background:${n.on ? '#a78bfa' : '#f2ece1'}` };
+    });
+    const vidIdle = !(this.state && this.state.vidPlaying);
+    const vidControls = !vidIdle;
+    const playVid = (e) => {
+      const v = e.currentTarget.parentElement.querySelector('video');
+      if (v) { v.muted = false; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    };
+    const vidOn = () => this.setState({ vidPlaying: true });
+    const vidOff = () => this.setState({ vidPlaying: false });
+    return {
+      vidIdle, vidControls, playVid, vidOn, vidOff,
+      rootStyle, tracker, cols, big,
+      s1: strip([], false), s2: strip('all', false), s3: strip([0], true), s4: strip([2, 4], false),
+      s5: strip([5, 7], false), s6: strip([8], false), s7: strip('all', false)
+    };
+  }
+}
+</script>
+</body>
+</html>
