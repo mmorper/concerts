@@ -138,7 +138,7 @@ docs/
 **v6.1.0 (2026-10-31):**
 
 - ✅ Social syndication live — Bluesky + Mastodon drip one liner note a day plus On This Day posts; kill switch, retraction, `syndicate:preview`, per-channel health (epic #323, `docs/SYNDICATION.md`)
-- ✅ Instagram adapter + R2 card host wired in, **inert until its secrets exist** (#556/#557, awaiting #334/#336)
+- ✅ Instagram adapter + R2 card host (#556/#557), **live since 2026-12-06** (#601)
 - ✅ Personal media pipeline — `npm run media` (prep → review → ingest → crop), PhotoKit-safe, 30+ shows culled (`.claude/skills/media-pipeline/SKILL.md`)
 - ✅ Automatic claim check for liner notes and social copy (#529), notes corrected after owner review (#526/#527)
 - ✅ Liner notes no longer publish nothing: failures held for 8 weeks, every gate falls through to a deeper reserve, fact sheet sees every show a post names, exact date spans; empty run fails red (PR #591)
@@ -165,7 +165,7 @@ docs/
 | --- | --- |
 | Bluesky | Live — daily drip + On This Day, @-mentions for artists/venues |
 | Mastodon | Live — no @-mentions yet (#454) |
-| Instagram | Built and wired, inert until credentials ([#334](https://github.com/mmorper/concerts/issues/334), [#336](https://github.com/mmorper/concerts/issues/336) — manual account setup) |
+| Instagram | **Live** since 2026-12-06 — back catalogue seeded, new notes only ([#601](https://github.com/mmorper/concerts/issues/601)) |
 | X | Unbuilt ([#335](https://github.com/mmorper/concerts/issues/335)) |
 | Video (L3) | Gated on the HyperFrames pilot decision (#100) |
 
@@ -211,16 +211,15 @@ See [docs/ROADMAP.md](../docs/ROADMAP.md) for current priorities.
 
 **Open GitHub issues (top of the queue):**
 
-1. **#334 / #336** — Instagram credentials and account setup (manual; code is done)
-2. **#164** — Alert transport: owner email, Windows 1–2 done; the weekly report is next
-3. **#335** — X adapter
-4. **#454** — Mastodon @-mentions
-5. **#22** — Audio preview on setlist items (next step toward #5)
-6. **#115** — `discography.json` (4.9 MB) shipped but unused by the client — #317 confirmed Ask doesn't need it
-7. **#100** — HyperFrames pilot green/yellow/red call
-8. **#515** — TypeScript 7 in the Workers
-9. **#69** — Genre coverage for openers
-10. **#68** — Deferred liner-notes detectors
+1. **#164** — Alert transport: owner email, Windows 1–2 done; the weekly report is next
+2. **#335** — X adapter
+3. **#454** — Mastodon @-mentions
+4. **#22** — Audio preview on setlist items (next step toward #5)
+5. **#115** — `discography.json` (4.9 MB) shipped but unused by the client — #317 confirmed Ask doesn't need it
+6. **#100** — HyperFrames pilot green/yellow/red call
+7. **#515** — TypeScript 7 in the Workers
+8. **#69** — Genre coverage for openers
+9. **#68** — Deferred liner-notes detectors
 
 ---
 

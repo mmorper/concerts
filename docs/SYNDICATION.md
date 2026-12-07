@@ -185,7 +185,7 @@ into a content mill.
 |---|---|---|
 | Bluesky | `@concerts.morperhaus.org` | **Live** |
 | Mastodon | `@concertsmorperhaus@mastodon.social` | **Live** |
-| Instagram | `@concertsmorperhaus` | **Built, awaiting credentials** (#334) — inert until its secrets exist |
+| Instagram | `@concertsmorperhaus` | **Live** since 2026-12-06 — back catalogue seeded, new notes only (#601) |
 | X | `@concertsmorps` | Phase 3 (#335) |
 
 The X handle is deliberately different — X caps handles at 15 characters and
@@ -814,14 +814,13 @@ reads the switch from the repo and stays quiet.
 The silence threshold is ten days, not three — On This Day publishes on ~142 days a year, so a few quiet days
 are normal.
 
-**A channel without credentials is left out of selection.** Instagram is implemented
-but has no secrets until its account is set up. Counting it would make every note already
-on Bluesky and Mastodon look unposted, re-picked every run. Before its first live run,
-seed it: `npm run syndicate -- --seed-ledger --channels instagram`, unless the back
-catalogue should reach Instagram (see `docs/specs/future/global-instagram-syndication.md`).
+**A channel without credentials is left out of selection.** Counting one would make every
+note already on the live channels look unposted, re-picked every run. Before a new channel's
+first live run, seed it: `npm run syndicate -- --seed-ledger --channels <channel>`, unless the
+back catalogue should reach it. Instagram was seeded this way on 2026-12-06 (#601).
 
-**A channel that has never posted is never alerted on.** Instagram and X are in
-the ledger and not yet live; absence is not a fault.
+**A channel that has never posted is never alerted on.** X is in the ledger and not
+yet live; absence is not a fault.
 
 ```bash
 npm run syndicate -- --status     # the switch
@@ -853,10 +852,10 @@ when posting stops and nobody remembers why.
 
 | | Blocked on |
 |---|---|
-| Instagram + X adapters (#334, #335) | The 4:5 render target (#342) |
+| X adapter (#335) | The 4:5 render target (#342) |
 | The 630×630 wide-card composition | #342 — Phase 1 posts the existing OG card |
 | YouTube Shorts + TikTok | L3 video and #100 |
-| `@artist` mentions on X and Instagram | #334/#335. Bluesky ships now; that is where the coverage is — 170 of 257 artists on X and 143 on Instagram, against 21 on Bluesky. See *Naming the account* below |
+| `@artist` mentions on X and Instagram | Instagram: no open issue yet (#334, which listed it, is closed). X: #335. Bluesky ships now; that is where the coverage is — 170 of 257 artists on X and 143 on Instagram, against 21 on Bluesky. See *Naming the account* below |
 
 ---
 
