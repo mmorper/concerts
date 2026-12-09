@@ -16,13 +16,17 @@ name: On This Day
 #   publish  by hand. Puts today's APPROVED draft on file; refuses without one.
 #
 # Nothing here posts. Syndication is a separate workflow behind the kill
-# switch: its 10:00 UTC run sends the day's post. Most days produce nothing.
+# switch. When the schedule (or an auto run by hand) puts a post on file, the
+# last step starts a Syndicate run to send it. It does not wait for Syndicate's
+# own 10:00 UTC run, because GitHub starts scheduled runs late: in the first
+# two days this job ran twelve hours after its cron, long after 10:00, and a
+# post filed after that run is never sent. Most days produce nothing.
 
 on:
   # 08:12 UTC is just after midnight in California all year (00:12 PST, 01:12
-  # PDT), so "today" there is the day the post is about, and it is on file and
-  # deployed well before Syndicate's 10:00 UTC run. Back on since 2026-12-06,
-  # on the owner's word, now that an unattended run writes no model copy.
+  # PDT), so "today" there is the day the post is about however late GitHub
+  # starts the run. Back on since 2026-12-06, on the owner's word, now that an
+  # unattended run writes no model copy.
   schedule:
     - cron: '12 8 * * *'
   workflow_dispatch:
@@ -57,6 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write   # to start the Syndicate run that sends a post just filed
 
     steps:
       - name: Checkout repository
@@ -103,6 +108,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit
+        id: commit
         if: github.event_name == 'schedule' || (inputs.save && (inputs.mode == 'draft' || inputs.mode == 'publish' || inputs.mode == 'auto'))
         env:
           MODE: ${{ github.event_name == 'schedule' && 'auto' || inputs.mode }}
@@ -122,4 +128,28 @@ jobs:
             git commit -m "$MSG"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
+            if [ "$MODE" = "auto" ]; then echo "filed=true" >> "$GITHUB_OUTPUT"; fi
+          fi
+
+      # The post is on main now. Syndicate checks the kill switch and the claim
+      # check itself, and its concurrency group keeps this from overlapping a run
+      # already under way.
+      - name: Send the post just filed
+        if: steps.commit.outputs.filed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # One post a day. If a note already went out today (the drip can run
+          # before a late start of this job), today's On This Day post stays
+          # unsent and expires, and the run says so.
+          SENT=$(node -e '
+            const day = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(d);
+            const { entries } = JSON.parse(require("fs").readFileSync("data/syndication-log.json", "utf8"));
+            const today = day(new Date());
+            console.log(entries.filter((e) => e.status === "posted" && e.postedAt && day(new Date(e.postedAt)) === today).length);
+          ')
+          if [ "$SENT" != "0" ]; then
+            echo "::warning title=On This Day::Something was already posted today, so the On This Day post just filed was not sent."
+          else
+            gh workflow run syndicate.yml --ref "${GITHUB_REF_NAME}" -f mode=normal
           fi
