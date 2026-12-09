@@ -14,14 +14,14 @@ name: Syndicate
 
 on:
   schedule:
-    # 10:00 UTC daily — two hours after Liner Notes on Mondays and three after
-    # On This Day every day, so a post's permalink, card and RSS entry are all
-    # committed and deployed before anything points at them. A social post that
-    # lands before the permalink does is a broken link to a stranger.
+    # 10:00 UTC daily — two hours after Liner Notes on Mondays, so a post's
+    # permalink, card and RSS entry are all committed and deployed before
+    # anything points at them. A social post that lands before the permalink
+    # does is a broken link to a stranger.
     #
-    # Daily rather than weekly since #333: On This Day publishes on ~142 days a
-    # year and its posts should go out the day they are about, not wait for
-    # Monday. A day with nothing to send exits having posted nothing.
+    # On This Day does not wait for this run. Its own job (on-this-day.yml,
+    # 14:12 UTC) starts a Syndicate run when it has put the day's post on file.
+    # A day with nothing to send exits having posted nothing.
     - cron: '0 10 * * *'
     # The spaced back-catalogue drip (docs/SYNDICATION.md, "The back-catalogue
     # drip"). Once an hour through the waking day in America/Los_Angeles, at a

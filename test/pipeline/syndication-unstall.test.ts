@@ -188,6 +188,50 @@ describe("On This Day expiry", () => {
   });
 });
 
+describe("On This Day keeps to one post a day", () => {
+  const otd = {
+    slug: "otd-2026-12-09", day: "12-09", showDate: "2017-12-09", age: 9, artist: "The Band", artistNormalized: "the-band",
+    venue: "The Venue", venueNormalized: "the-venue", city: "Los Angeles", score: 50, cardPath: "public/og/on-this-day/x.png",
+    tier: "artist", source: "artist", publishedAt: "2026-12-09T08:20:00.000Z",
+    social: { hook: "A hook.", caption: "Nine years ago today.", authoredAt: "" },
+  };
+  const summary = (): RunSummary => ({ posted: [], failed: [], skipped: [], seeded: 0, retracted: [] });
+  const ledgerWith = (slug: string, postedAt: string) =>
+    ({ version: 1, updatedAt: "", entries: [{ slug, platform: "bluesky", status: "posted", postedAt }] }) as unknown as SyndicationLedger;
+  // 13:00 in California on 9 December.
+  const select = (ledger: SyndicationLedger, channels: Channel[] = ["bluesky"]) => {
+    const s = summary();
+    const o = options({ today: "2026-12-09", now: new Date("2026-12-09T21:00:00Z"), channels });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const picked = selectCandidates([], [otd] as any, ledger, o, s, o.archive!.sources);
+    return { picked: picked.map((p) => p.slug), skipped: s.skipped, held: s.skipped.some((e) => e.reason.includes("a day gets one post")) };
+  };
+
+  it("holds the post back when a note already went out that day in California", () => {
+    const { picked, skipped } = select(ledgerWith("a-note", "2026-12-09T16:30:00.000Z"));
+    expect(picked).toEqual([]);
+    expect(skipped).toEqual([{ slug: "otd-2026-12-09", reason: "something else was already posted today, and a day gets one post" }]);
+  });
+
+  it("sends it when the last post was the evening before, which is the same UTC day", () => {
+    // 20:30 on 8 December in California is 04:30 UTC on the 9th.
+    expect(select(ledgerWith("a-note", "2026-12-09T04:30:00.000Z")).held).toBe(false);
+  });
+
+  it("does not expire a post in the California evening, when the UTC date has moved on", () => {
+    const s = summary();
+    // 18:12 on 9 December in California is 02:12 UTC on the 10th.
+    const o = options({ now: new Date("2026-12-10T02:12:00Z"), channels: ["bluesky"] });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    selectCandidates([], [otd] as any, { version: 1, updatedAt: "", entries: [] } as unknown as SyndicationLedger, o, s, o.archive!.sources);
+    expect(s.skipped.some((e) => e.reason.startsWith("expired"))).toBe(false);
+  });
+
+  it("still retries a channel that failed after another took the post", () => {
+    expect(select(ledgerWith("otd-2026-12-09", "2026-12-09T16:30:00.000Z"), ["bluesky", "mastodon"]).held).toBe(false);
+  });
+});
+
 describe("health: every candidate blocked", () => {
   const ledger = { version: 1, updatedAt: "", entries: [] } as unknown as SyndicationLedger;
   const derive = (previous: SyndicationHealth | undefined, run: { posted?: number; blocked?: number }) =>
