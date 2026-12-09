@@ -1,6 +1,53 @@
 {
-  "generatedAt": "2026-11-17T16:33:41.536Z",
+  "generatedAt": "2026-12-09T11:01:51.568Z",
   "posts": [
+    {
+      "slug": "otd-2026-12-09",
+      "day": "12-09",
+      "showDate": "2017-12-09",
+      "age": 9,
+      "artist": "Gary Numan",
+      "artistNormalized": "gary-numan",
+      "venue": "9:30 Club",
+      "venueNormalized": "9-30-club",
+      "city": "Washington",
+      "score": 18,
+      "imageUrl": "/images/shows/2017-12-09-gary-numan-02.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0.2767,
+        "w": 0.68,
+        "h": 0.6375
+      },
+      "tier": 1,
+      "source": "personal",
+      "url": "https://concerts.morperhaus.org/?scene=artists&artist=gary-numan&show=2017-12-09&photo=gary-numan-02",
+      "also": [
+        {
+          "showDate": "2008-12-09",
+          "age": 18,
+          "artist": "Mike Ness",
+          "artistNormalized": "mike-ness",
+          "venue": "The Coach House",
+          "city": "San Juan Capistrano"
+        },
+        {
+          "showDate": "2014-12-09",
+          "age": 12,
+          "artist": "The Head and the Heart",
+          "artistNormalized": "the-head-and-the-heart",
+          "venue": "DAR Constitution Hall",
+          "city": "Washington"
+        }
+      ],
+      "cardPath": "public/og/on-this-day/otd-2026-12-09.png",
+      "social": {
+        "hook": "I saw Mike Ness eighteen years ago today, The Head and the Heart twelve years ago and Gary Numan nine years ago.",
+        "caption": "On this date I saw Mike Ness at The Coach House in 2008 and The Head and the Heart at DAR Constitution Hall in 2014. In 2017 my wife and I saw Gary Numan at 9:30 Club.",
+        "authoredAt": "2026-12-09T11:01:51.568Z"
+      },
+      "publishedAt": "2026-12-09T11:01:51.568Z"
+    },
     {
       "slug": "otd-2026-11-17",
       "day": "11-17",
