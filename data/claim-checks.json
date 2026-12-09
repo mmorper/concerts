@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T20:15:29.356Z",
+  "updatedAt": "2026-12-09T11:04:07.585Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -825,6 +825,12 @@
           "evidence": "Fact sheet has no data on personal concert attendance frequency for 2000; not in OWNER-CONFIRMED PERSONAL FACTS."
         }
       ]
+    },
+    {
+      "slug": "otd-2026-12-09",
+      "hash": "6f07aef130bbe0d4",
+      "checkedAt": "2026-12-09T11:04:07.585Z",
+      "issues": []
     },
     {
       "slug": "pacific-amphitheatre-16-shows-over-5-decades-2",
