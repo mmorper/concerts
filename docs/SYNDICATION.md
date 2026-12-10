@@ -235,13 +235,15 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 >
 > A newly published note is seeded into the ledger (`--seed-ledger`) so it
 > leaves through the spaced drip, not the 10:00 run, which would send up to
-> three at once. The day's On This Day post is put on file by the 08:12 run
-> and sent by the 10:00 run. One put on file by hand after 10:00 is sent by
-> dispatching **Syndicate** by hand once the site has deployed. Dispatch it
-> before 08:00 Pacific, when the drip window opens: the drip skips a day that
-> already has a post, but a dispatch does not look for a dripped note, so the
-> other order puts two posts in one day. Later than that, check the ledger for
-> a post that day first.
+> three at once. The day's On This Day post is put on file by the 14:12 run
+> (06:12 Pacific in winter, 07:12 in summer), which then starts a Syndicate
+> run itself to send it. It does not wait for the 10:00 run: GitHub starts
+> scheduled runs late, by twelve hours in this job's first two days, and a
+> post filed after the 10:00 run would never be sent. A day gets one post. If
+> a note has already gone out that day, Syndicate leaves the On This Day post
+> unsent and lists it as skipped, and it expires. A post put on file by hand
+> with mode `publish` is sent the same way, by dispatching **Syndicate** by
+> hand, under the same rule.
 >
 > X is not an enabled channel and most posts have no `x` row in the ledger.
 > Run `--seed-ledger --channels x` before X is ever turned on, or every post
@@ -255,9 +257,9 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 
 | Time | Workflow | What it does |
 |---|---|---|
-| 08:12 daily | On This Day | Scores today (the date in California). If it clears the bar, puts the day's post on file with its card: the owner's approved draft, or else the plain post. No model call. **Most days: nothing.** |
 | 08:00 Mondays | Liner Notes | Writes the weekly note |
 | 10:00 daily | **Syndicate** | Posts what is new. The only workflow that posts to a platform |
+| 14:12 daily | On This Day | Scores today (the date in California). If it clears the bar, puts the day's post on file with its card: the owner's approved draft, or else the plain post, then starts a Syndicate run to send it. No model call. **Most days: nothing.** |
 | Hourly, 15:00–05:00 UTC | **Syndicate** (drip runs) | Sends one archived note if the spacing plan says one is due. Most runs send nothing |
 
 The gaps matter: a post's permalink, card and RSS entry must all be committed
@@ -613,7 +615,7 @@ checks for "no credentials configured" lines.
 | `⏭ some-slug: claim check: "..." — ...` | A must-fix claim-check issue (#529) blocked the payload. The run log names the sentence and the evidence; fix the note at the source and re-run. |
 | `⚠ some-slug: claim check failed: ...` | The verifier itself failed (bad API response, malformed JSON) — the post is held, not published unchecked. Usually transient; re-run. |
 | On This Day published nothing | Expected on most days. `--survey` shows the year's supply, and `--plain --date YYYY-MM-DD` prints what a day would say. |
-| An On This Day post never reached a channel | It expires at the end of its day. If the 08:12 run was late and missed the 10:00 Syndicate run, dispatch Syndicate by hand that day (see the schedule note above). |
+| An On This Day post never reached a channel | It expires at the end of its day. The On This Day job starts the Syndicate run that sends its post. Look at that Syndicate run: the post listed as skipped means a note had already gone out that day. If the On This Day job did not run at all, dispatch On This Day by hand with mode `auto` and `save` ticked (see the schedule note above). |
 
 ---
 

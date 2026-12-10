@@ -28,7 +28,7 @@ import {
   unseed,
   LEDGER_PATH,
 } from "./ledger.ts";
-import { describeSlot, dripState, latestShowOf, planDrip } from "./drip.ts";
+import { describeSlot, dripState, latestShowOf, localTime, planDrip } from "./drip.ts";
 import { buildOnThisDayPayload, buildPayload, ROOT, type PayloadSources } from "./payload.ts";
 import { readPause } from "./pause.ts";
 import {
@@ -558,12 +558,26 @@ export function selectCandidates(
   // An On This Day post says "today". Once its day has passed it can only be
   // wrong, so it expires rather than waiting in the queue — three of them sat
   // there for weeks in October 2026, re-checked and re-blocked every run.
-  const today = options.today ?? new Date().toISOString().slice(0, 10);
+  // "Today" is the day in California, which is the day the slug is named for. The UTC
+  // date runs ahead of it from 16:00 Pacific, and would expire a post filed that afternoon.
+  const today = options.today ?? localTime(options.now ?? new Date()).day;
   for (const post of freshOtd) {
     if (payloads.length >= options.limit) break;
     const day = post.slug.replace(/^otd-/, "");
     if (/^\d{4}-\d{2}-\d{2}$/.test(day) && day < today) {
       summary.skipped.push({ slug: post.slug, reason: `expired — its day was ${day}` });
+      continue;
+    }
+    // One post a day. If a note has already gone out today, this one stays unsent
+    // and expires tomorrow. Its own rows do not count, so a channel that failed is
+    // retried. The check is here, not in the workflow that asks for the run, because
+    // runs are serialised and the ledger read here is the one the last run wrote.
+    const now = options.now ?? new Date();
+    const taken = ledger.entries.some(
+      (e) => e.status === "posted" && e.postedAt && e.slug !== post.slug && localTime(new Date(e.postedAt)).day === localTime(now).day,
+    );
+    if (taken) {
+      summary.skipped.push({ slug: post.slug, reason: "something else was already posted today, and a day gets one post" });
       continue;
     }
     const payload = buildOnThisDayPayload(post, sources.concerts);

@@ -16,15 +16,21 @@ name: On This Day
 #   publish  by hand. Puts today's APPROVED draft on file; refuses without one.
 #
 # Nothing here posts. Syndication is a separate workflow behind the kill
-# switch: its 10:00 UTC run sends the day's post. Most days produce nothing.
+# switch. When the schedule (or an auto run by hand) puts a post on file, the
+# last step starts a Syndicate run to send it. It does not wait for Syndicate's
+# own 10:00 UTC run, because GitHub starts scheduled runs late: in its first
+# two days this job ran twelve hours after its cron, and a post filed after
+# the 10:00 run is never sent. Most days produce nothing.
 
 on:
-  # 08:12 UTC is just after midnight in California all year (00:12 PST, 01:12
-  # PDT), so "today" there is the day the post is about, and it is on file and
-  # deployed well before Syndicate's 10:00 UTC run. Back on since 2026-12-06,
-  # on the owner's word, now that an unattended run writes no model copy.
+  # 14:12 UTC is early morning in California all year (06:12 PST, 07:12 PDT):
+  # a reasonable hour for the post to go out, before the drip's window opens at
+  # 08:00, and early enough that "today" there is still the day the post is
+  # about when GitHub starts the run twelve hours late. Back on since
+  # 2026-12-06, on the owner's word, now that an unattended run writes no
+  # model copy.
   schedule:
-    - cron: '12 8 * * *'
+    - cron: '12 14 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -57,6 +63,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write   # to start the Syndicate run that sends a post just filed
 
     steps:
       - name: Checkout repository
@@ -103,6 +110,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit
+        id: commit
         if: github.event_name == 'schedule' || (inputs.save && (inputs.mode == 'draft' || inputs.mode == 'publish' || inputs.mode == 'auto'))
         env:
           MODE: ${{ github.event_name == 'schedule' && 'auto' || inputs.mode }}
@@ -122,4 +130,14 @@ jobs:
             git commit -m "$MSG"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
+            if [ "$MODE" = "auto" ]; then echo "filed=true" >> "$GITHUB_OUTPUT"; fi
           fi
+
+      # The post is on main now. Syndicate checks the kill switch and the claim
+      # check itself, runs one at a time, and holds an On This Day post back when
+      # something else has already gone out that day (scripts/syndication/run.ts).
+      - name: Send the post just filed
+        if: steps.commit.outputs.filed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run syndicate.yml --ref "${GITHUB_REF_NAME}" -f mode=normal
