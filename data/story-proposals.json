@@ -606,11 +606,7 @@
       "status": "written",
       "proposedOn": "2026-12-06",
       "checked": [
-        {
-          "fact": "Run-DMC and the Beastie Boys toured the United States together in 1987 as the Together Forever Tour. It began in Honolulu on 13 June 1987 and ended in Philadelphia on 16 August 1987.",
-          "source": "https://en.wikipedia.org/wiki/Together_Forever_Tour",
-          "label": "Wikipedia: Together Forever Tour"
-        },
+        "Run-DMC and the Beastie Boys toured the United States together in 1987 as the Together Forever Tour. It began in Honolulu on 13 June 1987 and ended in Philadelphia on 16 August 1987.",
         {
           "fact": "The Beastie Boys' album Licensed to Ill reached number one on the Billboard 200 on the chart dated 1987-03-07, the first rap album to do so.",
           "source": "https://en.wikipedia.org/wiki/Licensed_to_Ill",
