@@ -238,3 +238,24 @@ export function candidateForDay(
 export function isPublishable(candidate: OnThisDayCandidate): boolean {
   return !candidate.deferred && candidate.score >= PUBLISH_THRESHOLD;
 }
+
+/**
+ * The days, from `from` on, that clear the bar for an On This Day post: `YYYY-MM-DD`, in order.
+ *
+ * Posting uses this to keep notes off those days, because a day gets one post and On This Day
+ * has the day when both could go. It takes no account of an act posted recently, which can still
+ * hold a day back: a note kept off a day that then has no post only goes out a day later.
+ *
+ * `concerts` must be the shows the owner attended, as everywhere in this module.
+ */
+export function publishableDays(concerts: Concert[], from: string, days: number): string[] {
+  const found: string[] = [];
+  const start = new Date(`${from}T12:00:00Z`);
+  for (let i = 0; i < days; i++) {
+    const day = new Date(start);
+    day.setUTCDate(day.getUTCDate() + i);
+    const candidate = candidateForDay(concerts, day);
+    if (candidate && isPublishable(candidate)) found.push(day.toISOString().slice(0, 10));
+  }
+  return found;
+}

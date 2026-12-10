@@ -53,6 +53,8 @@ export interface DripState {
   earlierNoteDay?: string;
   /** Local days on which anything at all has been posted. */
   postedDays: Set<string>;
+  /** Local days kept for an On This Day post. A note is never planned on one. */
+  heldDays?: Set<string>;
 }
 
 // ── Local time ───────────────────────────────────────────────────────────────
@@ -148,7 +150,7 @@ export function planDrip(queue: DripItem[], state: DripState): DripSlot[] {
   const last = state.lastNoteAt ? localTime(state.lastNoteAt) : undefined;
   let previousDay = last?.day;
   let previousHour = last ? Math.floor(last.minute / 60) : undefined;
-  const taken = new Set(state.postedDays);
+  const taken = new Set([...state.postedDays, ...(state.heldDays ?? [])]);
   // The weekdays of the last two notes. Landing on either again starts a beat.
   const recent: number[] = [];
   if (last && state.earlierNoteDay) recent.push(weekday(state.earlierNoteDay));

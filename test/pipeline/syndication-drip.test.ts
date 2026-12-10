@@ -173,6 +173,23 @@ const note = (slug: string, publishedAt: string, overrides: Partial<LinerNotesPo
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   }) as any as LinerNotesPost;
 
+describe("days kept for On This Day", () => {
+  it("plans no note on one, and gives the same plan otherwise", () => {
+    const open = planDrip(queue.slice(0, 12), fresh());
+    const held = new Set([open[0].day, open[3].day]);
+    const plan = planDrip(queue.slice(0, 12), { ...fresh(), heldDays: held });
+    expect(plan.map((s) => s.day).filter((d) => held.has(d))).toEqual([]);
+    expect(plan).toHaveLength(12);
+    expect(new Set(plan.map((s) => s.day)).size).toBe(12);
+  });
+
+  it("moves the first note off today when today is kept", () => {
+    const today = localTime(now).day;
+    const [first] = planDrip(queue.slice(0, 1), { ...fresh(), heldDays: new Set([today]) });
+    expect(first.day > today).toBe(true);
+  });
+});
+
 describe("a note is never ahead of a show it is about", () => {
   const upcoming = note("two-nights", "2027-03-01T12:00:00.000Z", { years: [2001, 2027] });
 

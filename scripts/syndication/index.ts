@@ -27,7 +27,10 @@ import { join } from "path";
 
 import { run, loadArchive, DEFAULT_OPTIONS, type RunOptions, type RunSummary } from "./run.ts";
 import { deriveDesk, type DraftLite } from "./desk.ts";
-import { latestShowOf } from "./drip.ts";
+import { latestShowOf, localTime } from "./drip.ts";
+import { attendedShows } from "../on-this-day/brief.ts";
+import { publishableDays } from "../on-this-day/detect.ts";
+import type { Concert } from "../../src/types/concert.ts";
 import { deriveHealth, reportHealthAlerts, type SyndicationHealth } from "./health.ts";
 import { loadLedger } from "./ledger.ts";
 import { ROOT, buildPayload } from "./payload.ts";
@@ -272,6 +275,15 @@ function readDrafts(dir: string): DraftLite[] {
   return out;
 }
 
+/**
+ * The days ahead that are kept for an On This Day post, so no note is sent or planned on one.
+ * Two hundred days covers the whole planned queue with room to spare.
+ */
+function heldDays(concerts: Concert[], now: Date): Set<string> {
+  const today = localTime(now).day;
+  return new Set(publishableDays(attendedShows(concerts, today), today, 200));
+}
+
 /** Write `public/data/posting-desk.json`: the queue, the drafts awaiting approval, what went out. */
 function writeDesk(): void {
   const deskPath = join(ROOT, "public/data/posting-desk.json");
@@ -289,11 +301,15 @@ function writeDesk(): void {
     noteDrafts: readDrafts("data/note-drafts"),
     socialDrafts: readDrafts("data/social-drafts"),
     publishedOnThisDay: onThisDay.map((p) => p.slug),
+    heldDays: heldDays(sources.concerts, new Date()),
     now: new Date(),
   });
   writeFileSync(deskPath, JSON.stringify(desk, null, 2) + "\n");
   console.log(`   ✓ posting desk written: ${desk.queue.length} queued, ${desk.waiting.length} awaiting approval`);
 }
+
+// On This Day has its day. Worked out here, from the archive, so `run` stays a function of its inputs.
+options.heldDays = heldDays(loadArchive().sources.concerts, new Date());
 
 run(options)
   .then(async (summary) => {

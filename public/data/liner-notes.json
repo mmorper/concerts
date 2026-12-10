@@ -361,10 +361,6 @@
       "relatedSlugs": [],
       "sources": [
         {
-          "label": "Wikipedia: Together Forever Tour",
-          "url": "https://en.wikipedia.org/wiki/Together_Forever_Tour"
-        },
-        {
           "label": "Wikipedia: Licensed to Ill",
           "url": "https://en.wikipedia.org/wiki/Licensed_to_Ill"
         }
@@ -766,13 +762,12 @@
         "hook": "Vince Clarke left Depeche Mode in 1981, and they played his Just Can't Get Enough all four times I saw them.",
         "caption": "My wife and I have heard Alison Moyet sing Vince Clarke's Only You and Don't Go three times. He was on stage with her for one of them, as Yaz in Costa Mesa in 2008.",
         "beats": [
-          "I had finished high school the day before Depeche Mode played Just Can't Get Enough at the Rose Bowl in 1988.",
           "I saw Vince Clarke with Erasure at Irvine Meadows in 1990, on a stage of big mushroom shapes like Alice in Wonderland.",
           "My wife and I watched a reel-to-reel turn alone on stage before Yaz in 2008, as if the intro came off its tape.",
           "My wife and I had seats against the stage at the Hollywood Bowl in 2026 when Alison Moyet sang Only You and Don't Go.",
           "My wife and I flew to Glasgow in 2026 to see Thompson Twins, and Blancmange covered Just Can't Get Enough."
         ],
-        "authoredAt": "2026-12-06T05:38:59.475Z"
+        "authoredAt": "2026-12-10T15:04:24.251Z"
       }
     },
     {
@@ -3039,8 +3034,8 @@
       "publishedAt": "2026-01-15T12:00:00.000Z",
       "social": {
         "hook": "For almost eight years every show I saw, 48 of them, was in Washington, Maryland or Virginia.",
-        "caption": "Work took me to the Washington area. I went to 11 shows at the 9:30 Club, and the Garbage show there in October 2015 is the one I would pick of the six times I have seen them.",
-        "authoredAt": "2026-12-06T03:02:09.977Z"
+        "caption": "Work took me to the Washington area. In those years I went to 11 shows at the 9:30 Club, and the Garbage show there in October 2015 is the one I would pick of the six times I have seen them.",
+        "authoredAt": "2026-12-10T15:04:23.871Z"
       }
     }
   ],

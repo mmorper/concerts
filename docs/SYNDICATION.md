@@ -239,11 +239,14 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 > (06:12 Pacific in winter, 07:12 in summer), which then starts a Syndicate
 > run itself to send it. It does not wait for the 10:00 run: GitHub starts
 > scheduled runs late, by twelve hours in this job's first two days, and a
-> post filed after the 10:00 run would never be sent. A day gets one post. If
-> a note has already gone out that day, Syndicate leaves the On This Day post
-> unsent and lists it as skipped, and it expires. A post put on file by hand
-> with mode `publish` is sent the same way, by dispatching **Syndicate** by
-> hand, under the same rule.
+> post filed after the 10:00 run would never be sent. A day gets one post, and
+> On This Day has the day: Syndicate works out which days ahead clear the bar
+> for an On This Day post and sends no note on one, new or from the backlog,
+> so the note goes out on the next free day. (A by-hand `backlog` dispatch
+> is an override and is not held back.) If a note has gone out all the
+> same (sent by hand, say), Syndicate leaves the On This Day post unsent,
+> lists it as skipped, and it expires. A post put on file by hand with mode
+> `publish` is sent by dispatching **Syndicate** by hand, under the same rule.
 >
 > X is not an enabled channel and most posts have no `x` row in the ledger.
 > Run `--seed-ledger --channels x` before X is ever turned on, or every post
@@ -706,6 +709,9 @@ counted in America/Los_Angeles.
   posted, On This Day included, is skipped. A drip run that finds a new note
   to post sends nothing.
 - **Never a Monday.** The weekly note has that day.
+- **Never a day kept for On This Day.** A day that clears the bar for an On This Day post
+  belongs to that post, whether or not it is on file yet. The Monday email's planned days
+  already leave those days out.
 - **No weekday beat.** A note does not use the weekday that either of the last
   two notes used.
 - **A different time each time.** Planned between 08:00 and 21:00, never in
@@ -805,7 +811,9 @@ outlives its fault sends you hunting for a problem that is already fixed.
 dashboard Worker, an empty one when all is well; a run limited with `--channels` only
 logs. Absent `OWNER_ALERT_URL` / `OWNER_ALERT_KEY` → alerts are printed in the run log and
 the run still passes. Three triggers: any channel failing, a channel silent for 10+ days, or
-every candidate blocked by the claim check for two runs in a row.
+the claim check holding back a note that was due on two runs in a row, with nothing sent
+on either. That alert is about the note at the front of the queue, not the whole queue: the
+notes behind it are waiting for their own days. The run log names the note and the sentence.
 
 **A pause is not a silence.** A paused channel (or every channel, under the global switch)
 never starts a "nothing posted" alert. A failing channel's alert stays open while paused,
