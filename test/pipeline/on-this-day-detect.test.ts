@@ -15,6 +15,7 @@ import {
   isPublishable,
   scoreDay,
   PUBLISH_THRESHOLD,
+  publishableDays,
 } from "../../scripts/on-this-day/detect.ts";
 import type { Concert } from "../../src/types/concert.ts";
 
@@ -162,5 +163,23 @@ describe("candidateForDay", () => {
     const candidate = candidateForDay([concert("1986-06-04", "A")], NOW)!;
     expect(candidate.publishYear).toBe(2026);
     expect(candidate.ages).toEqual([40]);
+  });
+});
+
+describe("publishableDays", () => {
+  // Two shows on 4 June make that day publishable; one show seven years back does not.
+  const shows = [concert("1986-06-04", "A"), concert("2001-06-04", "B"), concert("2019-06-06", "C")];
+
+  it("lists the days ahead that clear the bar, and no others", () => {
+    expect(publishableDays(shows, "2026-06-01", 10)).toEqual(["2026-06-04"]);
+  });
+
+  it("starts on the day it is given and stops at the horizon", () => {
+    expect(publishableDays(shows, "2026-06-04", 1)).toEqual(["2026-06-04"]);
+    expect(publishableDays(shows, "2026-06-01", 3)).toEqual([]);
+  });
+
+  it("finds the same day again the year after", () => {
+    expect(publishableDays(shows, "2026-06-05", 366)).toEqual(["2027-06-04"]);
   });
 });

@@ -77,6 +77,11 @@ export interface RunOptions {
   drip?: boolean;
   /** Injected in tests; defaults to the wall clock. Decides whether the drip is due. */
   now?: Date;
+  /**
+   * Days in California kept for an On This Day post (`publishableDays`). No note goes out on
+   * one, new or from the backlog: a day gets one post, and On This Day has the day.
+   */
+  heldDays?: Set<string>;
   /** Minutes of jitter between channels. 0 disables it (tests, dry runs). */
   jitterMinutes: number;
   /** Injected in tests. */
@@ -403,7 +408,7 @@ export async function run(options: RunOptions): Promise<RunSummary> {
   // The spaced drip wants one note, and never in a run that is posting something else.
   // The plan itself keeps it off a day the ledger already shows a post on.
   const now = options.now ?? new Date();
-  const state = dripState(ledger, now);
+  const state = { ...dripState(ledger, now), heldDays: options.heldDays };
   const wanted = options.drip ? 1 : options.backlog;
   const dripOpen = !options.drip || !selected.length;
   const drip = dripOpen
@@ -418,6 +423,7 @@ export async function run(options: RunOptions): Promise<RunSummary> {
   // Before drawing or posting, and covering both streams (#529).
   const verified = await verifyPayloads(selected, selectionSources, summary, options);
   let dripped = 0;
+  let waiting = false;
   for (const payload of drip) {
     if (dripped >= wanted) break;
     if (options.drip) {
@@ -426,6 +432,7 @@ export async function run(options: RunOptions): Promise<RunSummary> {
       const [slot] = planDrip([{ slug: payload.slug, latestShow }], state);
       if (now < slot.at) {
         console.log(`   ⏳ next backlog note: ${payload.slug}, not before ${describeSlot(slot)}`);
+        waiting = true;
         break;
       }
     }
@@ -437,7 +444,14 @@ export async function run(options: RunOptions): Promise<RunSummary> {
     dripped++;
   }
   if (!verified.length) {
-    console.log("📭 Nothing left to syndicate — every candidate failed its claim check.");
+    const refused = summary.skipped.some((s) => s.reason.startsWith("claim check"));
+    console.log(
+      refused
+        ? "📭 Nothing left to syndicate: the claim check refused what was due."
+        : waiting
+          ? "📭 Nothing is due this run."
+          : "📭 Nothing left to syndicate.",
+    );
     return summary;
   }
 
@@ -538,8 +552,17 @@ export function selectCandidates(
     options.channels.some((c) => !alreadyHandled(ledger, p.slug, c))
   );
 
+  // A day with an On This Day post belongs to that post. A note that has gone nowhere yet
+  // waits for the next run on a free day; one part-way through its channels still finishes.
+  const heldToday = options.heldDays?.has(localTime(options.now ?? new Date()).day) ?? false;
+  const started = (slug: string) => ledger.entries.some((e) => e.slug === slug && e.status === "posted");
+
   for (const post of fresh) {
     if (payloads.length >= options.limit) break;
+    if (heldToday && !started(post.slug)) {
+      summary.skipped.push({ slug: post.slug, reason: "today is kept for the On This Day post, and a day gets one post" });
+      continue;
+    }
     const payload = buildPayload(post, sources);
     if (!payload.eligible) {
       summary.skipped.push({ slug: post.slug, reason: payload.ineligibleReasons.join("; ") });

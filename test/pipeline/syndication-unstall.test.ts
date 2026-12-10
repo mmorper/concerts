@@ -232,6 +232,36 @@ describe("On This Day keeps to one post a day", () => {
   });
 });
 
+describe("a new note waits on a day kept for On This Day", () => {
+  const summary = (): RunSummary => ({ posted: [], failed: [], skipped: [], seeded: 0, retracted: [] });
+  const now = new Date("2026-12-09T21:00:00Z"); // 13:00 in California on 9 December
+  const held = new Set(["2026-12-09"]);
+  const reason = "today is kept for the On This Day post, and a day gets one post";
+
+  it("holds a note that has gone nowhere yet", () => {
+    const s = summary();
+    const o = options({ now, heldDays: held, limit: 3, channels: ["bluesky"] });
+    const picked = selectCandidates(o.archive!.posts, [], { version: 1, updatedAt: "", entries: [] } as unknown as SyndicationLedger, o, s, o.archive!.sources);
+    expect(picked).toEqual([]);
+    expect(s.skipped.filter((e) => e.reason === reason).map((e) => e.slug).sort()).toEqual(["oldest-blocked", "second", "third"]);
+  });
+
+  it("lets a note finish the channels it has not reached", () => {
+    const s = summary();
+    const o = options({ now, heldDays: held, limit: 3, channels: ["bluesky", "mastodon"] });
+    const ledger = { version: 1, updatedAt: "", entries: [{ slug: "second", platform: "bluesky", status: "posted", postedAt: "2026-12-08T18:00:00.000Z" }] } as unknown as SyndicationLedger;
+    selectCandidates(o.archive!.posts, [], ledger, o, s, o.archive!.sources);
+    expect(s.skipped.some((e) => e.slug === "second" && e.reason === reason)).toBe(false);
+  });
+
+  it("holds nothing on a day that is not kept", () => {
+    const s = summary();
+    const o = options({ now, heldDays: new Set(["2026-12-21"]), limit: 3, channels: ["bluesky"] });
+    selectCandidates(o.archive!.posts, [], { version: 1, updatedAt: "", entries: [] } as unknown as SyndicationLedger, o, s, o.archive!.sources);
+    expect(s.skipped.some((e) => e.reason === reason)).toBe(false);
+  });
+});
+
 describe("health: every candidate blocked", () => {
   const ledger = { version: 1, updatedAt: "", entries: [] } as unknown as SyndicationLedger;
   const derive = (previous: SyndicationHealth | undefined, run: { posted?: number; blocked?: number }) =>
@@ -253,7 +283,7 @@ describe("health: every candidate blocked", () => {
 
     const second = derive(first, { blocked: 4 });
     expect(second.consecutiveBlockedRuns).toBe(2);
-    expect(alertsFor(second, { now: second.generatedAt })[0].text).toContain("blocked by the claim check for 2 runs");
+    expect(alertsFor(second, { now: second.generatedAt })[0].text).toBe("the claim check held back a note that was due, on 2 runs in a row, and nothing went out on those runs");
   });
 
   it("carries the count through a run with nothing due, and clears it on a post", () => {

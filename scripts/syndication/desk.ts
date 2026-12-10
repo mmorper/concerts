@@ -92,6 +92,8 @@ export function deriveDesk(input: {
   socialDrafts: DraftLite[];
   /** On This Day slugs already published. */
   publishedOnThisDay: string[];
+  /** Days kept for an On This Day post. The plan puts no note on one. */
+  heldDays?: Set<string>;
   now: Date;
 }): PostingDesk {
   const { posts, ledger, now } = input;
@@ -107,7 +109,7 @@ export function deriveDesk(input: {
   const heldOnSite = posts.filter((p) => !everSent.has(p.slug) && !input.eligible(p)).length;
   const plan = planDrip(
     ready.map((p) => ({ slug: p.slug, latestShow: input.latestShow(p) })),
-    dripState(ledger, now),
+    { ...dripState(ledger, now), heldDays: input.heldDays },
   );
   const queue = plan.map((slot) => ({ slug: slot.slug, headline: bySlug.get(slot.slug)!.headline, day: slot.day }));
 

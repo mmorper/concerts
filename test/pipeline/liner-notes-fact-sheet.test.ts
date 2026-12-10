@@ -174,6 +174,35 @@ describe("buildFactSheet — show numbers and walk-ons", () => {
   });
 });
 
+describe("buildFactSheet — shows by year", () => {
+  const at = (date: string, state: string, attendedBy: string) =>
+    ({ ...concert({ date, headliner: `Act ${date}`, state }), attendedBy }) as Concert;
+  const sheet = buildFactSheet(
+    { artists: [], venues: [] },
+    {
+      ...baseSources,
+      concerts: [
+        at("2012-03-01", "District of Columbia", "both"),
+        at("2012-05-01", "Maryland", "me"),
+        at("2012-07-01", "District of Columbia", "me"),
+        at("2012-09-01", "Virginia", "wife"),
+        at("2014-02-01", "California", "both"),
+      ],
+    },
+  );
+
+  it("counts the owner's shows in each year, by state, so a claim about a stretch of years can be checked", () => {
+    expect(sheet).toContain("2012: District of Columbia 2, Maryland 1 (3)");
+    expect(sheet).toContain("2014: California 1 (1)");
+  });
+
+  it("leaves out a show his wife went to without him, and a year with no show", () => {
+    const byYear = sheet.split("\n").filter((line) => /^\s+\d{4}: /.test(line));
+    expect(byYear).toHaveLength(2);
+    expect(byYear.join("\n")).not.toContain("Virginia");
+  });
+});
+
 describe("loadOwnerFacts", () => {
   it("parses a well-formed file", () => {
     const parsed = loadOwnerFacts({ facts: [{ id: "a", fact: "True thing." }] });

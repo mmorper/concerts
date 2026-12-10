@@ -18,6 +18,7 @@ import { songsFor, guestAppearances, type GuestAppearance, type SetlistIndex, ty
 import { EMPTY_ALIAS_MAP, relatedActs, sharedMemberOf, type AliasMap } from "./artist-aliases.ts";
 import type { AlbumErasSlim } from "./analyze.ts";
 import type { Concert } from "../../src/types/concert.ts";
+import { ownerAttended } from "../utils/attendance.ts";
 
 // ── Owner-confirmed facts ────────────────────────────────────────────────────
 
@@ -301,7 +302,29 @@ function archiveSummary(sources: FactSheetSources): string[] {
     `  • ${concerts.length} shows total, spanning ${concerts[0].year}–${concerts[concerts.length - 1].year}`,
     `  • "show #N" above is that show's place in the archive in date order: #1 is the first show on record, #${concerts.length} the latest`,
     `  • Shows by state: ${[...byState.entries()].sort((a, b) => b[1] - a[1]).map(([s, n]) => `${s} (${n})`).join(", ")}`,
+    // The totals above count every show on record. A claim about a stretch of years ("48 shows
+    // in eight years, all around Washington") can only be checked against a count by year.
+    "  • Shows the owner was at, by year and state (a show his wife went to without him is not counted):",
+    ...attendedByYear(concerts),
   ];
+}
+
+/** One line a year: "2014: District of Columbia 4, Maryland 2 (6)". Years with no show are left out. */
+function attendedByYear(concerts: Concert[]): string[] {
+  const years = new Map<number, Map<string, number>>();
+  for (const c of concerts) {
+    if (!ownerAttended(c.attendedBy)) continue;
+    const states = years.get(c.year) ?? new Map<string, number>();
+    states.set(c.state, (states.get(c.state) ?? 0) + 1);
+    years.set(c.year, states);
+  }
+  return [...years.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([year, states]) => {
+      const parts = [...states.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const total = parts.reduce((n, [, count]) => n + count, 0);
+      return `      ${year}: ${parts.map(([state, count]) => `${state} ${count}`).join(", ")} (${total})`;
+    });
 }
 
 const NOT_IN_THE_DATA = [

@@ -184,7 +184,9 @@ export function alertsFor(
   if (blocked >= 2) {
     out.push({
       key: "syndication:claim-check-blocked",
-      text: `every candidate blocked by the claim check for ${blocked} runs in a row — nothing posted`,
+      // Says what happened and no more. The old wording, "every candidate blocked", read as
+      // if the whole queue had failed when one note had, and the rest were waiting for their days.
+      text: `the claim check held back a note that was due, on ${blocked} runs in a row, and nothing went out on those runs`,
     });
   }
 
