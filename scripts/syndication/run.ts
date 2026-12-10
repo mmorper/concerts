@@ -79,7 +79,8 @@ export interface RunOptions {
   now?: Date;
   /**
    * Days in California kept for an On This Day post (`publishableDays`). No note goes out on
-   * one, new or from the backlog: a day gets one post, and On This Day has the day.
+   * one, new or from the spaced drip: a day gets one post, and On This Day has the day. A
+   * by-hand `backlog` is an override and is not held back.
    */
   heldDays?: Set<string>;
   /** Minutes of jitter between channels. 0 disables it (tests, dry runs). */

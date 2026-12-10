@@ -242,7 +242,8 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 > post filed after the 10:00 run would never be sent. A day gets one post, and
 > On This Day has the day: Syndicate works out which days ahead clear the bar
 > for an On This Day post and sends no note on one, new or from the backlog,
-> so the note goes out on the next free day. If a note has gone out all the
+> so the note goes out on the next free day. (A by-hand `backlog` dispatch
+> is an override and is not held back.) If a note has gone out all the
 > same (sent by hand, say), Syndicate leaves the On This Day post unsent,
 > lists it as skipped, and it expires. A post put on file by hand with mode
 > `publish` is sent by dispatching **Syndicate** by hand, under the same rule.

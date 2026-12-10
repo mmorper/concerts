@@ -287,7 +287,7 @@ function setlistSection(artists: string[], sources: FactSheetSources): string[] 
   return ["SETLISTS ON RECORD FOR THESE NIGHTS (tape/walk-on music excluded):", ...lines];
 }
 
-function archiveSummary(sources: FactSheetSources): string[] {
+function archiveSummary(sources: FactSheetSources, today: string): string[] {
   const concerts = [...sources.concerts].sort((a, b) => a.date.localeCompare(b.date));
   if (!concerts.length) return [];
   const byState = new Map<string, number>();
@@ -305,15 +305,16 @@ function archiveSummary(sources: FactSheetSources): string[] {
     // The totals above count every show on record. A claim about a stretch of years ("48 shows
     // in eight years, all around Washington") can only be checked against a count by year.
     "  • Shows the owner was at, by year and state (a show his wife went to without him is not counted):",
-    ...attendedByYear(concerts),
+    ...attendedByYear(concerts, today),
   ];
 }
 
 /** One line a year: "2014: District of Columbia 4, Maryland 2 (6)". Years with no show are left out. */
-function attendedByYear(concerts: Concert[]): string[] {
+function attendedByYear(concerts: Concert[], today: string): string[] {
   const years = new Map<number, Map<string, number>>();
   for (const c of concerts) {
-    if (!ownerAttended(c.attendedBy)) continue;
+    // A show still to come is on record with who will go, and nobody has been at it yet.
+    if (!ownerAttended(c.attendedBy) || c.date >= today) continue;
     const states = years.get(c.year) ?? new Map<string, number>();
     states.set(c.state, (states.get(c.state) ?? 0) + 1);
     years.set(c.year, states);
@@ -376,7 +377,7 @@ export function buildFactSheet(subjects: FactSheetSubjects, sources: FactSheetSo
   const setlists = setlistSection(artists, sources);
   if (setlists.length) sections.push(...setlists, "");
 
-  sections.push(...archiveSummary(sources), "");
+  sections.push(...archiveSummary(sources, today), "");
   sections.push(...ownerFactsSection(sources), "");
   sections.push(...NOT_IN_THE_DATA);
 
