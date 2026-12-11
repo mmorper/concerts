@@ -234,6 +234,13 @@ describe("buildFactSheet — runs of shows away from home", () => {
     expect(sheet).toContain("By venue in that run: The Club 3, The Barn 1, The Hall 1");
   });
 
+  it("reports a run still going at the end of the record, and leaves a show still to come out of it", () => {
+    // baseSources says today is 2026-09-12: the 2027 show has not happened.
+    const sheet = sheetFor([...home, ...away, at("2027-03-10", "District of Columbia", "The Club")]);
+    expect(sheet).toContain("2010-02-01 to 2014-02-01: 5 shows in a row.");
+    expect(sheet).not.toContain("6 shows in a row");
+  });
+
   it("says nothing about a short trip", () => {
     expect(sheetFor([...home, ...away.slice(0, 4), at("2015-01-01", "California", "Home Hall")])).not.toContain("in a row");
   });
