@@ -306,6 +306,51 @@ function archiveSummary(sources: FactSheetSources, today: string): string[] {
     // in eight years, all around Washington") can only be checked against a count by year.
     "  • Shows the owner was at, by year and state (a show his wife went to without him is not counted):",
     ...attendedByYear(concerts, today),
+    ...runsAwayFromHome(concerts, today),
+  ];
+}
+
+/** A run shorter than this is a trip, and a trip is not something a note counts. */
+const MIN_RUN_AWAY = 5;
+
+/**
+ * Stretches in which every show the owner was at was outside the state he has seen the most
+ * shows in. The by-year lines cannot settle "every show for almost eight years was around
+ * Washington": a later visit back lands in a year of its own and reads as part of the run.
+ */
+function runsAwayFromHome(concerts: Concert[], today: string): string[] {
+  const attended = concerts.filter((c) => ownerAttended(c.attendedBy) && c.date < today);
+  const totals = new Map<string, number>();
+  for (const c of attended) totals.set(c.state, (totals.get(c.state) ?? 0) + 1);
+  const home = [...totals.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
+  if (!home) return [];
+
+  const runs: Concert[][] = [];
+  let run: Concert[] = [];
+  for (const c of [...attended, undefined]) {
+    if (c && c.state !== home) {
+      run.push(c);
+      continue;
+    }
+    if (run.length >= MIN_RUN_AWAY) runs.push(run);
+    run = [];
+  }
+  if (!runs.length) return [];
+
+  const tally = (values: string[]) => {
+    const counts = new Map<string, number>();
+    for (const v of values) counts.set(v, (counts.get(v) ?? 0) + 1);
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([name, n]) => `${name} ${n}`)
+      .join(", ");
+  };
+  return [
+    `  • Runs of shows the owner was at with none in ${home}, in date order (a later show outside ${home} is not part of a run that ended before it):`,
+    ...runs.flatMap((r) => [
+      `      ${r[0].date} to ${r[r.length - 1].date}: ${r.length} shows in a row. By state: ${tally(r.map((c) => c.state))}`,
+      `        By venue in that run: ${tally(r.map((c) => c.venue))}`,
+    ]),
   ];
 }
 
