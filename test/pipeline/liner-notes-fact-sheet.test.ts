@@ -206,6 +206,46 @@ describe("buildFactSheet — shows by year", () => {
   });
 });
 
+describe("buildFactSheet — runs of shows away from home", () => {
+  const at = (date: string, state: string, venue: string, attendedBy = "both") =>
+    ({ ...concert({ date, headliner: `Act ${date}`, state, venue }), attendedBy }) as Concert;
+  const home = ["2001", "2002", "2003", "2004", "2005", "2006", "2007"].map((y) => at(`${y}-01-01`, "California", "Home Hall"));
+  const away = [
+    at("2010-02-01", "District of Columbia", "The Club"),
+    at("2011-02-01", "Maryland", "The Hall"),
+    at("2012-02-01", "District of Columbia", "The Club"),
+    at("2013-02-01", "Virginia", "The Barn"),
+    at("2014-02-01", "District of Columbia", "The Club"),
+  ];
+  const sheetFor = (concerts: Concert[]) => buildFactSheet({ artists: [], venues: [] }, { ...baseSources, concerts });
+
+  it("gives the run's dates, its count, and the count by state and by venue", () => {
+    const sheet = sheetFor([
+      ...home,
+      ...away,
+      // A show she went to without him in the middle of the run does not break it or add to it.
+      at("2012-06-01", "California", "Home Hall", "wife"),
+      at("2015-01-01", "California", "Home Hall"),
+      // A visit back after the run ended is not part of it.
+      at("2016-01-01", "District of Columbia", "The Club"),
+    ]);
+    expect(sheet).toContain("with none in California");
+    expect(sheet).toContain("2010-02-01 to 2014-02-01: 5 shows in a row. By state: District of Columbia 3, Maryland 1, Virginia 1");
+    expect(sheet).toContain("By venue in that run: The Club 3, The Barn 1, The Hall 1");
+  });
+
+  it("reports a run still going at the end of the record, and leaves a show still to come out of it", () => {
+    // baseSources says today is 2026-09-12: the 2027 show has not happened.
+    const sheet = sheetFor([...home, ...away, at("2027-03-10", "District of Columbia", "The Club")]);
+    expect(sheet).toContain("2010-02-01 to 2014-02-01: 5 shows in a row.");
+    expect(sheet).not.toContain("6 shows in a row");
+  });
+
+  it("says nothing about a short trip", () => {
+    expect(sheetFor([...home, ...away.slice(0, 4), at("2015-01-01", "California", "Home Hall")])).not.toContain("in a row");
+  });
+});
+
 describe("loadOwnerFacts", () => {
   it("parses a well-formed file", () => {
     const parsed = loadOwnerFacts({ facts: [{ id: "a", fact: "True thing." }] });
