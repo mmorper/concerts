@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T03:00:30.553Z",
-  "lastRunAt": "2026-12-11T03:00:30.553Z",
+  "generatedAt": "2026-12-11T07:35:40.807Z",
+  "lastRunAt": "2026-12-11T07:35:40.807Z",
   "paused": false,
   "ledger": {
     "total": 316,
@@ -29,5 +29,5 @@
       "consecutiveFailures": 0
     }
   ],
-  "consecutiveBlockedRuns": 0
+  "consecutiveBlockedRuns": 1
 }
