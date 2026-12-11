@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T08:17:32.441Z",
+  "generatedAt": "2026-12-11T03:00:30.782Z",
   "zone": "America/Los_Angeles",
   "queue": [
     {
@@ -86,7 +86,7 @@
     {
       "slug": "vince-clarke-on-stage-twice-and-his-songs-on-seven-other-nights",
       "headline": "Vince Clarke on stage twice, and his songs on seven other nights",
-      "day": "2027-02-04"
+      "day": "2027-02-03"
     },
     {
       "slug": "the-english-beat-headlining-and-under-other-bands",
@@ -120,12 +120,7 @@
     }
   ],
   "heldOnSite": 1,
-  "waiting": [
-    {
-      "kind": "note",
-      "label": "a draft that did not pass its checks"
-    }
-  ],
+  "waiting": [],
   "onThisDayReady": [
     "2026-12-21",
     "2027-01-01",
