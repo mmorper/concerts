@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T11:06:13.905Z",
+  "updatedAt": "2026-12-11T17:02:13.158Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -382,12 +382,13 @@
     {
       "slug": "echo-and-the-bunnymen-26-years-between-shows",
       "platform": "bluesky",
-      "status": "posted",
+      "status": "retracted",
       "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3my36ymxkdo2x",
       "rkey": "3my36ymxkdo2x",
       "postedAt": "2026-10-17T13:27:14.908Z",
       "tier": 2,
-      "source": "artist-deezer"
+      "source": "artist-deezer",
+      "retractedAt": "2026-12-11T17:02:12.031Z"
     },
     {
       "slug": "echo-and-the-bunnymen-26-years-between-shows",
@@ -398,11 +399,12 @@
     {
       "slug": "echo-and-the-bunnymen-26-years-between-shows",
       "platform": "mastodon",
-      "status": "posted",
+      "status": "retracted",
       "uri": "117456493855506009",
       "postedAt": "2026-10-17T13:31:03.980Z",
       "tier": 2,
-      "source": "artist-deezer"
+      "source": "artist-deezer",
+      "retractedAt": "2026-12-11T17:02:13.158Z"
     },
     {
       "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
