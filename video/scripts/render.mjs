@@ -7,7 +7,7 @@
 //   node scripts/render.mjs --slug social-distortion-thread --quality standard
 
 import { execSync } from 'node:child_process';
-import { readdirSync, renameSync } from 'node:fs';
+import { mkdirSync, readdirSync, renameSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -34,6 +34,8 @@ if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
 
 const quality = args.get('quality') || 'high';
 
+// renders/ is gitignored, so it does not exist on a fresh checkout.
+mkdirSync(rendersDir, { recursive: true });
 const before = new Set(readdirSync(rendersDir));
 console.log(`→ Rendering (${quality}) ...`);
 execSync(`npx hyperframes render --quality ${quality}`, { cwd: projectRoot, stdio: 'inherit' });
