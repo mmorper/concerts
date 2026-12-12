@@ -161,7 +161,7 @@ interface DeepLink {
 
 **The liner notes pipeline runs on its own, so it cannot break the main build, and it fails loudly.**
 
-- It runs only in its own workflow, `.github/workflows/liner-notes.yml`. `build-data.ts` does not run `generate:liner-notes`.
+- In CI it runs only in its own workflow, `.github/workflows/liner-notes.yml`; locally, with `npm run generate:liner-notes`. `build-data.ts` does not run it.
 - A crash is reported and exits non-zero: `index.ts` calls `reportRun` and then `process.exit(1)`.
 - A run that publishes nothing turns the workflow red on purpose. Green runs that published nothing went unnoticed for weeks, so do not make a failure exit 0 or swallow it.
 - The app handles a missing `liner-notes.json` gracefully.

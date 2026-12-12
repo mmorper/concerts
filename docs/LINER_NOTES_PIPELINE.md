@@ -8,7 +8,7 @@
 
 ## What Is This?
 
-The Liner Notes system is an **agentic content generation pipeline** that automatically discovers stories from the concert archive and publishes them as first-person editorial posts. It runs weekly as part of `npm run build-data`, publishing one new post per run.
+The Liner Notes system is an **agentic content generation pipeline** that automatically discovers stories from the concert archive and publishes them as first-person editorial posts. It runs in its own GitHub workflow (`.github/workflows/liner-notes.yml`), weekly when that workflow's schedule is on and on demand, publishing one new post per run.
 
 Each post is:
 
@@ -29,7 +29,7 @@ Posts live at `/liner-notes` (blog feed) and `/liner-notes/:slug` (permalink). T
 npm run generate:liner-notes [-- --flag [value]]
 ```
 
-This runs `scripts/liner-notes/index.ts` via `tsx`. It can be run standalone or as part of the full `npm run build-data` pipeline, where it executes **between** data enrichment (Steps 1–9) and SEO generation (Steps 10–11).
+This runs `scripts/liner-notes/index.ts` via `tsx`. It runs standalone: locally, or from the Liner Notes workflow. `npm run build-data` does not run it.
 
 `ANTHROPIC_API_KEY` must be set in your environment for prose generation. The `--analyze-only` and `--dry-run` flags work without it.
 
