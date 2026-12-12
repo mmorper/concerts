@@ -81,7 +81,7 @@ When tagging a new version:
 
 1. **Update changelog first:**
    - Add entry to `src/data/changelog.json`
-   - **CRITICAL:** Version format must be "1.x.x" (no 'v' prefix) to match version.json
+   - Write the version without a 'v' prefix ("7.0.2", not "v7.0.2"): it has to match version.json
    - User-facing language, highlight key features
    - Include `route` for deep linking
    - **This version is displayed in the `/liner-notes` footer**

@@ -416,14 +416,7 @@ function normalize(name: string): string {
 
 ## Data Stats (Current)
 
-| Metric | Count |
-|--------|-------|
-| Concerts | 178 |
-| Headliners | 104 |
-| Total Artists | 247 |
-| Venues | 77 |
-| Year Range | 1984-2026 |
-| Genres | 20 |
+Current counts are in the `CLAUDE.md` header. `npm run validate:docs` checks them against `concerts.json`, so they are not repeated here.
 
 ---
 

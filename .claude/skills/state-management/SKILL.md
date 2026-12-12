@@ -7,7 +7,7 @@
 
 ## Overview
 
-State management in the Morperhaus Concert Archives follows clear patterns for maintaining consistency across 5 interactive scenes, URL synchronization, and data flow.
+State management in the Morperhaus Concert Archives follows clear patterns for maintaining consistency across the scenes, URL synchronization, and data flow.
 
 **Core Principles:**
 - URL-driven state for deep linking and shareability

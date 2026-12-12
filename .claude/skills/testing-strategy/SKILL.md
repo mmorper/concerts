@@ -354,7 +354,7 @@ const concert: Concert = {
 ```
 1. Implement feature
 2. Test in development (npm run dev)
-3. Check all 5 scenes manually
+3. Check every scene manually
 4. Test deep linking scenarios
 5. Test on mobile viewport (DevTools)
 6. Test keyboard navigation
@@ -479,11 +479,8 @@ Artist gatefold → Venues (click venue name)
 ### 2. API Testing Scripts
 
 ```bash
-# Test Ticketmaster connectivity
-npm run test-ticketmaster  # (custom script)
-
-# Test setlist.fm connectivity
-npm run test-setlistfm     # scripts/test-setlistfm.ts
+# Test setlist.fm connectivity (no npm script is defined for it)
+npx tsx scripts/test-setlistfm.ts
 
 # Test Google Places (build-time only)
 npm run test-places-api    # scripts/test-places-api.ts

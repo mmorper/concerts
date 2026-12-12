@@ -194,6 +194,6 @@ Full type: `src/types/liner-notes.ts → LinerNotesData`
 
 ## Spec Reference
 
-Full architectural spec: `docs/specs/future/agentic-liner-notes-v3.md`
+Full architectural spec: `docs/specs/implemented/agentic-liner-notes-v3.md`
 
 **Last Updated:** 2026-03-08

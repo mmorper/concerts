@@ -251,7 +251,7 @@ Use the `/release` command in Claude Code to automate the release process:
 
 The command handles: changelog, package.json, ROADMAP, README, context.md, spec file moves, validation, git commit/tag/push.
 
-See `.claude/commands/README.md` for full documentation.
+See `.claude/commands/commands.md` for full documentation.
 
 ---
 
