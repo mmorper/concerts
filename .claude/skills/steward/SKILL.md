@@ -40,16 +40,22 @@ Every PR you open gets one, including PRs a command opens (such as `/media-add`)
 Start it yourself; the owner shouldn't have to ask. The rubric is
 `.claude/skills/qa-review/SKILL.md`.
 
-1. **Open the PR as a draft, then start QA.** Use a new cloud session (the
-   claude-code-remote `create_session` tool) whose prompt contains:
+1. **Open the PR as a draft, then start QA.** In a Claude project thread, which
+   has no `create_session` tool, start QA as a subagent (the Agent tool) with
+   `isolation: "worktree"`, so its checkout of the PR head can't move your
+   branch. Elsewhere, if the claude-code-remote `create_session` tool is
+   available, a new cloud session works too. Either way, the brief contains:
    - the rubric, verbatim
    - the scope: PR number, branch, head commit, base, and the spec section or
      issue it implements (or, for a PR with neither, its purpose)
-   - this session's id, for its report
+   - for a cloud session, this session's id, for its report
 
    Leave out your PR description and your reasoning: QA forms its own view first.
+   A subagent doesn't post: post its report on the PR yourself, verbatim, headed
+   as a subagent's QA review.
 2. **Use a different model from your own** (e.g. Sonnet when you are Opus), and
-   **pass `model` explicitly**: `create_session` otherwise inherits yours.
+   **pass `model` explicitly**: the Agent tool and `create_session` otherwise
+   inherit yours.
    Correlated blind spots are the main weakness of a model reviewing its own
    kind's work. On 2026-11-21 a Sonnet pass found two real gaps after two Opus
    passes had found none.
@@ -71,12 +77,6 @@ Start it yourself; the owner shouldn't have to ask. The rubric is
    of draft. Give each PR's verdict, the merge order for a stack, and what is
    still theirs to check live: QA can't reach hardware, devices or the Workers
    runtime.
-
-**If you can't start a cloud session** (a local CLI without the remote tools),
-use a subagent with a fresh context and the same brief, passing the Agent tool's
-`model` override so it's a different model. A subagent can't post or message:
-post its report on the PR yourself, headed as a subagent's QA review, and tell
-the owner it wasn't a separate session.
 
 **Not covered:**
 - **Dependabot PRs:** they get CI.
