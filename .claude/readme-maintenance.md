@@ -149,7 +149,7 @@ cat dist/version.json | jq '.version'
 
 - `/liner-notes` displays version from `changelog.json` (first release)
 - `public/version.json` is auto-generated during build from git tags
-- Both should show the same version number (format: "1.x.x" without 'v')
+- Both should show the same version number (format: "7.0.2", without a 'v')
 
 ## Quick Reference Commands
 

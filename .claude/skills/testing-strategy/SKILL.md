@@ -674,7 +674,7 @@ npm run preview                # Test production build locally
 ```
 
 **3. Manual QA**
-- [ ] Test all 5 scenes
+- [ ] Test every scene
 - [ ] Test deep linking
 - [ ] Test mobile viewport
 - [ ] Test keyboard navigation
