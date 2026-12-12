@@ -22,18 +22,15 @@ Every spec MUST include an "Implementation Quick Start" section immediately afte
 
 #### Required Elements:
 
-1. **Context Window Management Instructions**
+1. **Session Notes**
    ```
-   **IMPORTANT CONTEXT WINDOW MANAGEMENT:**
-   - This is a fresh session with NO prior context about the project
+   **Session notes:**
+   - This is a fresh session with no prior context about the project
    - You have access to the full codebase and can read any files
-   - At the end of EACH implementation window, you MUST:
-     1. Assess remaining context window capacity
-     2. If <30% remains, STOP and ask if I want to continue in a new session
-     3. Provide a handoff summary for the next session
-   - Implement the spec AS WRITTEN - it's the source of truth
+   - If you stop before the spec is fully implemented, leave a handoff summary: what is done, what is next, and any deviations from the spec
+   - Implement the spec as written: it is the source of truth
    - Ask clarifying questions if anything is ambiguous or needs decision
-   - Read files proactively to understand existing patterns before writing code
+   - Read files to understand existing patterns before writing code
    ```
 
 2. **Feature Overview** (3-5 bullet points)
@@ -46,13 +43,11 @@ Every spec MUST include an "Implementation Quick Start" section immediately afte
    - Link to API setup guide (if applicable)
    - Link to existing related components
 
-4. **Implementation Approach** (Multi-Window Breakdown)
-   - Break into 2-4 context windows
-   - Window 1: Foundation/API/Services
-   - Window 2: UI Components
-   - Window 3: Integration & Polish
-   - Window 4: Testing & Deployment (optional)
-   - List specific files to create/modify per window
+4. **Implementation Approach** (Phase Breakdown)
+   - Break the work into phases, ordered by what depends on what
+   - A typical split: foundation/API/services, then UI components, then integration and polish
+   - Each phase ends in something that can be checked on its own
+   - List specific files to create/modify per phase
 
 5. **Design Philosophy** (1-2 sentences)
    - The metaphor or mental model
@@ -96,7 +91,7 @@ Every spec MUST include an "Implementation Quick Start" section immediately afte
 
 12. **Suggested Starting Point**
     - End with a question to guide Claude's first action
-    - Example: "Let's start with Window 1: API Integration. Should I begin by creating the setlist.fm service module?"
+    - Example: "Let's start with Phase 1: API Integration. Should I begin by creating the setlist.fm service module?"
 
 ### 3. **Prompt Location**
 
@@ -231,7 +226,7 @@ Every spec MUST include an "Implementation Quick Start" section immediately afte
 
 ## Implementation Plan
 
-### Phase 1: [Name] (Window 1)
+### Phase 1: [Name]
 
 **Files to Create:**
 - [file path] - [purpose]
@@ -247,7 +242,7 @@ Every spec MUST include an "Implementation Quick Start" section immediately afte
 - [ ] [Criterion 1]
 - [ ] [Criterion 2]
 
-### Phase 2: [Name] (Window 2)
+### Phase 2: [Name]
 
 [Repeat pattern]
 
@@ -325,52 +320,21 @@ Every spec MUST include an "Implementation Quick Start" section immediately afte
 
 ---
 
-## Context Window Management Protocol
+## Stopping Part-Way
 
-### Why It Matters
+A session implements as much of the spec as it can. Phases exist so the work can
+be reviewed and verified in pieces, not to ration context.
 
-- Claude Code sessions have finite context windows (~200K tokens)
-- Large features can exhaust context mid-implementation
-- Continuing in a degraded state leads to:
-  - Repeated context
-  - Missed details
-  - Implementation drift from spec
+If a session stops before the spec is fully implemented, for any reason, it
+leaves a handoff summary (`/handoff` writes one):
 
-### Required Practice
+- Files created and modified
+- Progress against the implementation plan, and the next phase
+- Any deviations from the spec
+- Any blocking issues
 
-**At the end of EACH implementation phase/window:**
-
-1. **Check Context Usage**
-   - Claude will report token usage
-   - Calculate remaining capacity
-   - If <30% remains (or <60K tokens), STOP
-
-2. **Stopping Protocol**
-   - Complete current file/component
-   - Do NOT start next phase
-   - Ask user: "Context window at X%. Should I continue in a new session?"
-
-3. **Handoff Summary**
-   - List files created/modified
-   - State current progress in implementation plan
-   - Identify next phase/window
-   - Note any deviations from spec
-   - Flag any blocking issues
-
-4. **New Session Resume**
-   - User creates new Claude Code session
-   - User provides handoff summary
-   - User references spec for full context
-   - Claude reads completed files to understand state
-   - Continue from next phase
-
-### Benefits
-
-- ✅ Fresh context for each phase
-- ✅ Full access to codebase for reading
-- ✅ Maintains alignment with spec
-- ✅ Higher quality implementation
-- ✅ Easier debugging and iteration
+A new session resumes from that summary and the spec, and reads the completed
+files to see the current state.
 
 ---
 
@@ -381,8 +345,8 @@ Before marking a spec as "Ready for Implementation":
 - [ ] Executive Summary clearly explains the feature
 - [ ] Implementation Quick Start section exists at top
 - [ ] All 11 required elements in Quick Start are present
-- [ ] Context window management instructions included
-- [ ] Multi-window implementation plan with file lists
+- [ ] Session notes included, with the handoff line
+- [ ] Phased implementation plan with file lists
 - [ ] Exact design values provided (no "approximately")
 - [ ] API details documented (if applicable)
 - [ ] Current state of codebase described
@@ -404,7 +368,6 @@ Make it look nice with smooth animations.
 ```
 
 **Problems:**
-- No context window guidance
 - No file structure
 - No design specs
 - No implementation phases
@@ -415,8 +378,8 @@ Make it look nice with smooth animations.
 ```
 I need to implement the Setlist Liner Notes feature for the Artist Scene gatefold.
 
-**IMPORTANT CONTEXT WINDOW MANAGEMENT:**
-[Full instructions]
+**Session notes:**
+[Full notes]
 
 **Feature Overview:**
 - Enhance the Concert History Panel (left side of gatefold) with clickable three-dot icons next to each concert
@@ -431,7 +394,7 @@ I need to implement the Setlist Liner Notes feature for the Artist Scene gatefol
 - Existing Components: src/components/scenes/ArtistScene/
 
 **Implementation Approach:**
-[4 detailed windows with file lists]
+[4 detailed phases with file lists]
 
 **Key Design Details:**
 - Liner notes: 380×380px panel (10px margin inside 400×400px)
@@ -452,11 +415,10 @@ I need to implement the Setlist Liner Notes feature for the Artist Scene gatefol
 **Files You'll Modify:**
 [Complete list with change descriptions]
 
-Let's start with Window 1: API Integration. Should I begin by creating the setlist.fm service module?
+Let's start with Phase 1: API Integration. Should I begin by creating the setlist.fm service module?
 ```
 
 **Strengths:**
-- ✅ Context window management upfront
 - ✅ Complete technical details
 - ✅ Clear phases with boundaries
 - ✅ Exact design specifications
