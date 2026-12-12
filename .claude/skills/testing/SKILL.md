@@ -22,12 +22,12 @@
 **Vitest** (unit/integration tests)
 - **Location:** `test/pipeline/`, `test/utils/`, `test/fixtures/`
 - **Config:** `vitest.config.ts`
-- **Run:** `npm run test` or `npm run test:unit`
+- **Run:** `npm run test` (watch) or `npm run test:run` (once)
 - **Use for:** Data pipeline scripts, utility functions, API mocks
 
 **Puppeteer** (E2E/visual tests)
 - **Location:** `test/scenes/`
-- **Run:** `npm run test:e2e` or `npm run test:scenes`
+- **Run:** `npm run test:scenes:puppeteer`
 - **Use for:** UI interactions, scene rendering, navigation flows
 
 **Combined:**
@@ -208,9 +208,9 @@ import concertsFixture from '../fixtures/concerts-fixture.json';
 
 ```bash
 npm run test              # Vitest only (fast feedback)
-npm run test:unit         # Alias for npm run test
-npm run test:e2e          # Puppeteer only (scenes)
-npm run test:scenes       # Alias for test:e2e
+npm run test:run          # Vitest, single run
+npm run test:scenes:puppeteer  # Puppeteer only (scenes)
+npm run test:scenes       # Vitest tests under test/scenes
 npm run test:all          # Both (pre-commit check)
 ```
 

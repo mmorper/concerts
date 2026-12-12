@@ -8,7 +8,7 @@
 ## Overview
 
 Performance is critical for the Morperhaus Concert Archives due to:
-- 178+ concerts with rich metadata
+- Every concert carries rich metadata (current count: `CLAUDE.md` header)
 - 5 interactive D3.js visualizations
 - High-resolution images (artist photos, venue photos)
 - Real-time filtering and data transformations
