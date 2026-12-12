@@ -8,7 +8,7 @@ HyperFrames-based video production workspace. One HyperFrames project, currently
 video/
 ├── README.md                        this file — project pattern
 ├── CLAUDE.md                        agent-specific instructions
-├── AGENTS.md                        agent guidelines
+├── AGENTS.md                        pointer to CLAUDE.md
 ├── hyperframes.json                 HyperFrames config
 ├── meta.json                        project metadata
 ├── index.html                       master composition (the "root" video)
