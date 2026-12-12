@@ -362,20 +362,18 @@ Complexity: Very High           → "Very High"
 
 ---
 
-## Context Window Management
+## Keeping Output Short
 
-This command loads significant context. To manage:
+This command loads significant context:
 
 1. **Skills are read but not echoed** — they inform implementation silently
 2. **Reference files are summarized** — show file paths, not full contents
 3. **Spec is the source of truth** — always available for re-reading
 
-If context runs low during implementation:
+If you stop before the spec is fully implemented, leave a handoff summary:
 
 ```
-⚠️ Context Check: ~{N}% remaining
-
-Recommend starting a new session. Handoff summary:
+Handoff summary:
 - Completed: Phase 1 tasks 1-3
 - Current: Phase 1, task 4 ({description})
 - Next: {next_task}

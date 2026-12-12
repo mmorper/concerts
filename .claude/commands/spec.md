@@ -115,14 +115,11 @@ Create file at `docs/specs/future/{feature-name}.md` using template:
 ```
 I need to implement the {Feature Name} feature for Morperhaus Concerts.
 
-**IMPORTANT CONTEXT WINDOW MANAGEMENT:**
-- This is a fresh session with NO prior context about the project
+**Session notes:**
+- This is a fresh session with no prior context about the project
 - You have access to the full codebase and can read any files
-- At the end of EACH implementation window, you MUST:
-  1. Assess remaining context window capacity
-  2. If <30% remains, STOP and ask if I want to continue in a new session
-  3. Provide a handoff summary for the next session
-- Implement the spec AS WRITTEN - it's the source of truth
+- If you stop before the spec is fully implemented, leave a handoff summary: what is done, what is next, and any deviations from the spec
+- Implement the spec as written: it is the source of truth
 - Ask clarifying questions if anything is ambiguous
 
 **Feature Overview:**
@@ -136,9 +133,9 @@ I need to implement the {Feature Name} feature for Morperhaus Concerts.
 {SCENE_SPECIFIC_REFS}
 
 **Implementation Approach:**
-- Window 1: [TODO: Foundation work]
-- Window 2: [TODO: UI components]
-- Window 3: [TODO: Integration & polish]
+- Phase 1: [TODO: Foundation work]
+- Phase 2: [TODO: UI components]
+- Phase 3: [TODO: Integration & polish]
 
 **Design Philosophy:**
 [TODO: 1-2 sentences on UX goal]
@@ -152,7 +149,7 @@ I need to implement the {Feature Name} feature for Morperhaus Concerts.
 **Files to Modify:**
 [TODO: List existing files and what changes]
 
-Let's start with Window 1. Should I begin by [TODO: first task]?
+Let's start with Phase 1. Should I begin by [TODO: first task]?
 ```
 
 ---
@@ -234,7 +231,7 @@ Let's start with Window 1. Should I begin by [TODO: first task]?
 
 ## Implementation Plan
 
-### Phase 1: Foundation (Window 1)
+### Phase 1: Foundation
 
 **Files to Create:**
 - [TODO]
@@ -248,11 +245,11 @@ Let's start with Window 1. Should I begin by [TODO: first task]?
 **Acceptance Criteria:**
 - [ ] [TODO]
 
-### Phase 2: UI Components (Window 2)
+### Phase 2: UI Components
 
 [TODO: Repeat pattern]
 
-### Phase 3: Integration & Polish (Window 3)
+### Phase 3: Integration & Polish
 
 [TODO: Repeat pattern]
 
