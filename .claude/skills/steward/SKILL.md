@@ -41,9 +41,11 @@ Start it yourself; the owner shouldn't have to ask. The rubric is
 `.claude/skills/qa-review/SKILL.md`.
 
 1. **Open the PR as a draft, then start QA.** In a Claude project thread, which
-   has no `create_session` tool, start QA as a subagent (the Agent tool) with
-   `isolation: "worktree"`, so its checkout of the PR head can't move your
-   branch. Elsewhere, if the claude-code-remote `create_session` tool is
+   has no `create_session` tool, start QA as a subagent (the Agent tool). It
+   shares your working copy, so tell it to check the PR head out in a worktree
+   of its own (`git worktree add --detach /tmp/qa-<PR> origin/<branch>`) and
+   work only there, so it can't move your branch. The Agent tool's
+   `isolation: "worktree"` option is refused in project threads. Elsewhere, if the claude-code-remote `create_session` tool is
    available, a new cloud session works too. Either way, the brief contains:
    - the rubric, verbatim
    - the scope: PR number, branch, head commit, base, and the spec section or
