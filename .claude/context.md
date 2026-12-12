@@ -51,11 +51,11 @@ npm run build-data   # Fetch & enrich concert data
 | `/about-mcp` | The MCP connector — add the archive to Claude |
 | `/dashboard` | Internal operator console (Cloudflare Access) |
 
-**Tech Stack:** Vite 6 + React 18 + TypeScript 5 + Tailwind 4 + D3 7 + Framer Motion 11 + Leaflet
+**Tech Stack:** Vite 8 + React 18 + TypeScript 7 + Tailwind 4 + D3 7 + Framer Motion 11 + Leaflet
 
 **Infrastructure:** Cloudflare Pages (hosting) + four Workers, each with its own CI and auto-deploy: `meta-injector` (dynamic OG tags), `mcp-server` (`/mcp` connector), `ask-chat` (Ask the Archive), `dashboard-refresh` (operator dashboard). GitHub Actions run the data refresh, weekly liner notes, and daily syndication / On This Day.
 
-**Data:** 185 concerts (1984-2027), 260 artists (108 headliners), 80 venues
+**Data:** 186 concerts (1984-2027), 261 artists (108 headliners), 80 venues
 **SEO:** 92/100 (last analyzed: 2026-02-05)
 
 ---
