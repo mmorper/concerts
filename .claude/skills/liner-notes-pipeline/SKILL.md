@@ -157,14 +157,14 @@ interface DeepLink {
 
 ---
 
-## Pipeline Isolation — CRITICAL
+## Pipeline Isolation
 
-**The liner notes pipeline must never break the main build.**
+**The liner notes pipeline runs on its own, so it cannot break the main build, and it fails loudly.**
 
-- Every step in `pipeline.ts` is wrapped in try/catch
-- On any failure, log the error and `process.exit(0)` (not 1)
-- `build-data.ts` runs `generate:liner-notes` as an optional step; missing `liner-notes.json` is handled gracefully by the app
-- Never `throw` from the pipeline entry point
+- In CI it runs only in its own workflow, `.github/workflows/liner-notes.yml`; locally, with `npm run generate:liner-notes`. `build-data.ts` does not run it.
+- A crash is reported and exits non-zero: `index.ts` calls `reportRun` and then `process.exit(1)`.
+- A run that publishes nothing turns the workflow red on purpose. Green runs that published nothing went unnoticed for weeks, so do not make a failure exit 0 or swallow it.
+- The app handles a missing `liner-notes.json` gracefully.
 
 ---
 
