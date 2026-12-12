@@ -344,7 +344,7 @@ Before marking a spec as "Ready for Implementation":
 
 - [ ] Executive Summary clearly explains the feature
 - [ ] Implementation Quick Start section exists at top
-- [ ] All 11 required elements in Quick Start are present
+- [ ] All 12 required elements in Quick Start are present
 - [ ] Session notes included, with the handoff line
 - [ ] Phased implementation plan with file lists
 - [ ] Exact design values provided (no "approximately")

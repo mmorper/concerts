@@ -153,11 +153,11 @@ Once I have a spec, the actual coding happens in VS Code with Claude Code. This 
 
 ### Starting a session
 
-I open the project, launch Claude Code, and point it at the spec. But I don't just say "go build this." I've learned that diving straight into implementation—especially for anything non-trivial—often leads to running out of context halfway through, which means losing momentum and having to re-explain things in a fresh session.
+I open the project, launch Claude Code, and point it at the spec. But I don't just say "go build this." I've learned that diving straight into implementation—especially for anything non-trivial—often means discovering halfway through that the spec left a question open, which costs momentum and rework.
 
 Instead, I start with planning.
 
-### Planning for context limits
+### Planning before building
 
 This workflow took some trial and error to develop, but it's become essential for any feature that isn't dead simple.
 
@@ -177,17 +177,17 @@ Once questions are resolved, I ask for a structured plan:
 
 Claude Code comes back with something like: "Here's how I'd approach this: (1) Update the data types, (2) Create the new component, (3) Wire it into the existing scene, (4) Add the animations, (5) Handle edge cases."
 
-**Step 3: Phase it for context limits**
+**Step 3: Phase it**
 
-Here's the key part. I ask Claude Code to break that plan into phases sized for our context window:
+I ask Claude Code to group that plan into phases, each ending somewhere I can check the work:
 
-> "Break this plan into phases that can each be completed without our context usage exceeding 75%."
+> "Group this plan into phases. Each phase should end at a point where we can verify the work and commit."
 
-Claude Code estimates the complexity of each chunk and groups the work accordingly. A simple feature might be one phase. A complex one might be three or four, with natural stopping points where we can commit, update context files, and start fresh if needed.
+A simple feature might be one phase. A complex one might be three or four, with natural stopping points where we can commit and update context files.
 
-**Why 75%?** It leaves headroom. If something unexpected comes up mid-phase—a bug, a design change, extra back-and-forth—there's room to handle it without hitting the wall.
+**What changed:** I used to size phases to the context window, asking for phases that kept context usage under 75%. Earlier models lost the thread in long sessions, so the headroom mattered. It no longer does: current models hold far more, and Claude Code compacts older history on its own. I kept the phases because they are good review points, not because of a limit.
 
-The result: I know upfront how many sessions a feature might take, and each session has a clear scope. No more "we're 80% done but I'm out of context and have to start over."
+The result: each phase has a clear scope and a clear check, and I can stop after any of them without leaving things half-built.
 
 ### How Claude Code stays oriented
 
@@ -223,17 +223,17 @@ flowchart TD
 
 The key insight: this is genuinely collaborative. Claude proposes an approach, I push back if something seems off, we refine it together. I'm not just accepting whatever code comes out—I'm thinking through the decisions with a very capable partner.
 
-### When context runs out anyway
+### When a session ends mid-feature
 
-Even with upfront planning, long sessions happen. Here are the warning signs that context is getting thin:
+Sessions still end before a feature is done: I stop for the day, or I want a clean start. Before ending, I run `/handoff` or ask Claude to update `.claude/context.md` with the current state, so the next session starts clean.
+
+Very long sessions can still drift now and then. The signs:
 
 - Claude "forgets" things we discussed earlier
 - Suggestions start repeating or contradicting previous decisions
 - The responses feel less grounded in the project specifics
 
-When this happens, it's time for a fresh session. Before ending, I ask Claude to update `.claude/context.md` with the current state so the next session starts clean.
-
-If we planned phases properly (see above), hitting a context limit usually means we're at a natural stopping point anyway. Commit what's done, update the context files, and pick up the next phase fresh.
+When that happens, a fresh session helps. If the work was planned in phases, the end of the current phase is the natural place to switch: commit what's done, update the context files, and pick up the next phase fresh.
 
 ---
 
