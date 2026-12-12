@@ -1350,7 +1350,7 @@ Two Claude Code skills support ongoing work on the liner notes system. They are 
 - Scoring rubric summary
 - Deduplication rules and override behavior
 - Deep link URL patterns
-- **Pipeline isolation rules** — the pipeline must never break the main build; all steps are wrapped in try/catch and exit with code 0 on failure
+- **Pipeline isolation rules** — the pipeline runs only in its own workflow, so it cannot break the main build; a crash or an empty run fails loudly (non-zero exit, red workflow)
 - Output schema reference
 
 ---
