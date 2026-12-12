@@ -8,7 +8,7 @@ HyperFrames-based video production workspace. One HyperFrames project, currently
 video/
 ├── README.md                        this file — project pattern
 ├── CLAUDE.md                        agent-specific instructions
-├── AGENTS.md                        agent guidelines
+├── AGENTS.md                        pointer to CLAUDE.md
 ├── hyperframes.json                 HyperFrames config
 ├── meta.json                        project metadata
 ├── index.html                       master composition (the "root" video)
@@ -36,7 +36,7 @@ node scripts/render.mjs --slug {video-slug}              # high quality (default
 node scripts/render.mjs --slug {video-slug} --quality standard   # faster iteration
 ```
 
-The wrapper runs `npx hyperframes render` and renames the resulting MP4 to `YYYYMMDD-{video-slug}.mp4`. Slug must be kebab-case and match the folder name under `compositions/`.
+The wrapper runs `npx hyperframes render` and renames the resulting MP4 to `YYYYMMDD-{video-slug}.mp4`. Slug must be kebab-case (the wrapper rejects anything else). Use the folder name under `compositions/`; the wrapper does not check that the folder exists.
 
 ## Conventions
 
