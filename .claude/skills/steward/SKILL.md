@@ -42,19 +42,28 @@ Start it yourself; the owner shouldn't have to ask. The rubric is
 
 1. **Open the PR as a draft, then start QA.** In a Claude project thread, which
    has no `create_session` tool, start QA as a subagent (the Agent tool). It
-   shares your working copy, so tell it to check the PR head out in a worktree
-   of its own (`git worktree add --detach /tmp/qa-<PR> origin/<branch>`) and
-   work only there, so it can't move your branch. The Agent tool's
-   `isolation: "worktree"` option is refused in project threads. Elsewhere, if the claude-code-remote `create_session` tool is
-   available, a new cloud session works too. Either way, the brief contains:
+   shares your working copy, so tell it to work only in a worktree of its own,
+   which it can't move your branch from:
+   ```bash
+   git fetch origin <branch> &&
+     git worktree add --detach /tmp/qa-<PR> origin/<branch>
+   # ... npm ci and the rubric's checks, inside /tmp/qa-<PR> ...
+   git worktree remove --force /tmp/qa-<PR>
+   ```
+   The Agent tool's `isolation: "worktree"` option is refused in project
+   threads, so the worktree is made by hand. Elsewhere, if the
+   claude-code-remote `create_session` tool is available, a new cloud session
+   works too. Either way, the brief contains:
    - the rubric, verbatim
    - the scope: PR number, branch, head commit, base, and the spec section or
      issue it implements (or, for a PR with neither, its purpose)
    - for a cloud session, this session's id, for its report
+   - for a subagent: return the report as your final message, and don't post
+     or message anything (this replaces the rubric's posting limits)
 
    Leave out your PR description and your reasoning: QA forms its own view first.
-   A subagent doesn't post: post its report on the PR yourself, verbatim, headed
-   as a subagent's QA review.
+   Post a subagent's report on the PR yourself, verbatim, headed as a
+   subagent's QA review, so the owner can see it wasn't a separate session.
 2. **Use a different model from your own** (e.g. Sonnet when you are Opus), and
    **pass `model` explicitly**: the Agent tool and `create_session` otherwise
    inherit yours.
