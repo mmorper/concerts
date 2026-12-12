@@ -1,13 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T03:00:21.610Z",
+  "generatedAt": "2026-12-12T07:43:39.492Z",
   "zone": "America/Los_Angeles",
   "queue": [
-    {
-      "slug": "eight-years-of-shows-around-washington",
-      "headline": "Eight years of shows around Washington",
-      "day": "2026-12-11"
-    },
     {
       "slug": "five-howard-jones-shows-1985-to-2024",
       "headline": "Five Howard Jones shows, 1985 to 2024",
@@ -136,6 +131,16 @@
       "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
       "headline": "Echo and the Bunnymen, and a cello at Irvine Meadows",
       "at": "2026-12-06T20:15:34.512Z",
+      "channels": [
+        "bluesky",
+        "instagram",
+        "mastodon"
+      ]
+    },
+    {
+      "slug": "eight-years-of-shows-around-washington",
+      "headline": "Eight years of shows around Washington",
+      "at": "2026-12-12T07:38:52.715Z",
       "channels": [
         "bluesky",
         "instagram",

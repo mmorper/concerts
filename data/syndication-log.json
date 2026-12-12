@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T17:02:13.158Z",
+  "updatedAt": "2026-12-12T07:43:39.177Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -437,20 +437,30 @@
     {
       "slug": "eight-years-of-shows-around-washington",
       "platform": "bluesky",
-      "status": "seeded",
-      "seededAt": "2026-12-06T03:01:32.458Z"
+      "status": "posted",
+      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n4hfnaswvh2o",
+      "rkey": "3n4hfnaswvh2o",
+      "postedAt": "2026-12-12T07:38:52.715Z",
+      "tier": 1,
+      "source": "personal"
     },
     {
       "slug": "eight-years-of-shows-around-washington",
       "platform": "instagram",
-      "status": "seeded",
-      "seededAt": "2026-12-06T03:01:32.458Z"
+      "status": "posted",
+      "uri": "18098762747673811",
+      "postedAt": "2026-12-12T07:43:39.177Z",
+      "tier": 1,
+      "source": "personal"
     },
     {
       "slug": "eight-years-of-shows-around-washington",
       "platform": "mastodon",
-      "status": "seeded",
-      "seededAt": "2026-12-06T03:01:32.458Z"
+      "status": "posted",
+      "uri": "117772206211345949",
+      "postedAt": "2026-12-12T07:40:52.453Z",
+      "tier": 1,
+      "source": "personal"
     },
     {
       "slug": "erasure-days-before-violator-dropped",

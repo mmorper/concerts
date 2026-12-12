@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T07:35:40.805Z",
+  "updatedAt": "2026-12-12T07:38:47.486Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -146,37 +146,15 @@
     },
     {
       "slug": "eight-years-of-shows-around-washington",
-      "hash": "247d39944d8eefa1",
-      "checkedAt": "2026-12-11T07:35:40.805Z",
+      "hash": "20584dae228f6bb6",
+      "checkedAt": "2026-12-12T07:38:47.485Z",
       "issues": [
-        {
-          "field": "hook",
-          "sentence": "For almost eight years every show I saw, 48 of them, was in Washington, Maryland or Virginia.",
-          "kind": "contradicted",
-          "severity": "must-fix",
-          "evidence": "Summing DC/MD/VA shows by year (2010-2018) gives 3+3+6+6+6+6+6+12+1=49, not 48.",
-          "replacement": "For more than eight years every show I saw, 49 of them, was in Washington, Maryland or Virginia."
-        },
-        {
-          "field": "hook",
-          "sentence": "For almost eight years every show I saw, 48 of them, was in Washington, Maryland or Virginia.",
-          "kind": "contradicted",
-          "severity": "must-fix",
-          "evidence": "First DC/MD/VA show was 2010-02-22 and the last was 2018-09-21, a span of about 8 years 7 months — not 'almost eight years'."
-        },
-        {
-          "field": "caption",
-          "sentence": "In those years I went to 11 shows at the 9:30 Club, and the Garbage show there in October 2015 is the one I would pick of the six times I have seen them.",
-          "kind": "contradicted",
-          "severity": "must-fix",
-          "evidence": "EVERY SHOW AT 9:30 Club lists 13 total shows, not 11."
-        },
         {
           "field": "caption",
           "sentence": "Work took me to the Washington area.",
           "kind": "personal-invented",
           "severity": "review",
-          "evidence": "Not in OWNER-CONFIRMED PERSONAL FACTS; no basis in fact sheet for the reason behind the move to the Washington area."
+          "evidence": "Not in OWNER-CONFIRMED PERSONAL FACTS; no reason given in fact sheet for the DC-area run of shows."
         }
       ]
     },
