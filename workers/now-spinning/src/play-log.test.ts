@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { apply, emptyCursor, EXPORT_PAGE, exportYear, localParts, SCHEMA, step, type LogCursor, type LogEvent, type LogOp, type PlayRow } from "./play-log.js";
+import { apply, emptyCursor, EXPORT_PAGE, exportYear, localParts, logSummary, SCHEMA, step, type LogCursor, type LogEvent, type LogOp, type PlayRow } from "./play-log.js";
 import { fakeSql } from "./test-sql.js";
 
 const TZ = "America/Los_Angeles";
@@ -129,5 +129,20 @@ describe("exportYear", () => {
     expect(second.sessions).toHaveLength(0);
     expect(second.next).toBeNull();
     expect(exportYear(sql, "2026", 0, 0).plays).toHaveLength(0);
+  });
+});
+
+describe("logSummary", () => {
+  it("counts this month's plays in local time and gives the last play's date", () => {
+    const { sql } = run([track("A", 0), track("B", 300)]);
+    expect(logSummary(sql, T0, TZ)).toEqual({ playsThisMonth: 2, lastPlayDate: "2027-03-05" });
+    // 1 April, local: a new month with nothing played yet.
+    expect(logSummary(sql, Date.parse("2027-04-01T08:00:00Z"), TZ)).toEqual({ playsThisMonth: 0, lastPlayDate: "2027-03-05" });
+  });
+
+  it("reports an empty log as zero and no date", () => {
+    const sql = fakeSql();
+    sql.exec(SCHEMA);
+    expect(logSummary(sql, T0, TZ)).toEqual({ playsThisMonth: 0, lastPlayDate: null });
   });
 });

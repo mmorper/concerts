@@ -47,7 +47,17 @@ export interface WatchdogEnv extends AlertEnv {
 export type ListenerProbe =
   | { kind: "not_configured" }
   | { kind: "error"; error: string }
-  | { kind: "ok"; lastSeenAt: string | null; recognizer: string | null };
+  | { kind: "ok"; lastSeenAt: string | null; recognizer: string | null; log?: PlayLogCount | null };
+
+/**
+ * The play log's count, from the same health endpoint: plays this month (the home's time zone) and
+ * the date of the last one. Never a song. Absent: a Worker from before the play log. null: the
+ * Worker couldn't read its log.
+ */
+export interface PlayLogCount {
+  playsThisMonth: number;
+  lastPlayDate: string | null;
+}
 
 export interface WatchdogInputs {
   snapshot: DashboardSnapshot;
@@ -164,6 +174,12 @@ export async function fetchSyndicationPaused(): Promise<boolean | null> {
   }
 }
 
+function readLogCount(x: unknown): PlayLogCount | null {
+  const l = x as { playsThisMonth?: unknown; lastPlayDate?: unknown } | null;
+  if (!l || typeof l !== "object" || typeof l.playsThisMonth !== "number") return null;
+  return { playsThisMonth: l.playsThisMonth, lastPlayDate: typeof l.lastPlayDate === "string" ? l.lastPlayDate : null };
+}
+
 export async function probeListener(env: WatchdogEnv): Promise<ListenerProbe> {
   if (!env.NOW_SPINNING_DISPLAY_TOKEN) return { kind: "not_configured" };
   try {
@@ -172,12 +188,14 @@ export async function probeListener(env: WatchdogEnv): Promise<ListenerProbe> {
       signal: AbortSignal.timeout(10_000),
     });
     if (!r.ok) return { kind: "error", error: `HTTP ${r.status}` };
-    const h = (await r.json()) as { lastSeenAt?: unknown; recognizer?: unknown };
-    return {
+    const h = (await r.json()) as { lastSeenAt?: unknown; recognizer?: unknown; log?: unknown };
+    const probe: ListenerProbe = {
       kind: "ok",
       lastSeenAt: typeof h.lastSeenAt === "string" ? h.lastSeenAt : null,
       recognizer: typeof h.recognizer === "string" ? h.recognizer : null,
     };
+    if (h.log !== undefined) probe.log = readLogCount(h.log);
+    return probe;
   } catch (e) {
     return { kind: "error", error: msg(e) };
   }

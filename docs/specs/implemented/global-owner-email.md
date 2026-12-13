@@ -267,11 +267,18 @@ AUDIENCE
 - Top pages: /, /how-it-works/now-spinning, /liner-notes
 - Top artists opened: Thompson Twins (6), Danny Elfman (4), Human League (3)
 
+NOW SPINNING
+- 38 songs logged so far in December, the last on 12 Dec.
+
 STILL OPEN
 - bluesky: 3 failed runs in a row: 401 Unauthorized (since Tue)
 
 Dashboard: https://concerts.morperhaus.org/dashboard
 ```
+
+NOW SPINNING (added 2026-12-13) is the play log's count for the month, from the listener's health
+endpoint; it's left out when the display token isn't set. See
+[the recap spec](../future/global-now-spinning-recap.md) §Phase 2.
 
 The example numbers are illustrative. Build it in `workers/dashboard-refresh/src/weekly.ts`.
 

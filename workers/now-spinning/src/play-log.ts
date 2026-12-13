@@ -285,6 +285,18 @@ export function apply(sql: Sql, ops: LogOp[], tz: string): void {
   }
 }
 
+/**
+ * For the listener's health: how many plays this month (local time) and the local date of the
+ * last one. Counts and a date only, never a song, so the display token may read it. It's how the
+ * owner's weekly email notices a log that has stopped recording.
+ */
+export function logSummary(sql: Sql, nowMs: number, tz: string): { playsThisMonth: number; lastPlayDate: string | null } {
+  const month = localParts(nowMs, tz).localDate.slice(0, 7);
+  const n = sql.exec("SELECT COUNT(*) AS n FROM plays WHERE local_date LIKE ?", `${month}-%`).toArray()[0]?.n;
+  const last = sql.exec("SELECT local_date FROM plays ORDER BY id DESC LIMIT 1").toArray()[0]?.local_date;
+  return { playsThisMonth: Number(n ?? 0), lastPlayDate: typeof last === "string" ? last : null };
+}
+
 /** At most this many rows of each kind in one export page. */
 export const EXPORT_PAGE = 500;
 

@@ -14,6 +14,8 @@ import {
   spikeGaRequests,
   topItems,
   readDesk,
+  monthName,
+  spinningLines,
   weekOf,
   weeklyGaRequests,
   wentOut,
@@ -24,6 +26,7 @@ import {
   type WeeklyInput,
 } from "./weekly.js";
 import type { GaReport } from "./index.js";
+import { NOW_SPINNING_HEALTH_URL } from "./watchdog.js";
 import worker from "./index.js";
 import wranglerToml from "../wrangler.toml?raw";
 
@@ -549,6 +552,23 @@ describe("runWeekly", () => {
     expect(kv.put).not.toHaveBeenCalled();
   });
 
+  it("says how many songs the play log holds this month, read with the display token", async () => {
+    const f = stubData({
+      [NOW_SPINNING_HEALTH_URL]: () => Response.json({ online: true, lastSeenAt: null, recognizer: "ok", log: { playsThisMonth: 12, lastPlayDate: "2026-12-05" } }),
+    });
+    const env = { ...(baseEnv(fakeKv(), fakeMail()) as object), NOW_SPINNING_DISPLAY_TOKEN: "disp" } as never;
+    const out = await runWeekly(env, NOW);
+    expect(out.text).toContain("NOW SPINNING\n- 12 songs logged so far in December, the last on 5 Dec.");
+    const call = f.mock.calls.find((c) => String(c[0]) === NOW_SPINNING_HEALTH_URL);
+    expect(((call?.[1] as RequestInit).headers as Record<string, string>).Authorization).toBe("Bearer disp");
+  });
+
+  it("leaves the play log out when the display token isn't set", async () => {
+    stubData();
+    const out = await runWeekly(baseEnv(fakeKv(), fakeMail()), NOW);
+    expect(out.text).not.toContain("NOW SPINNING");
+  });
+
   it("still sends when a data file fails", async () => {
     stubData({ [`${DATA}/concerts.json`]: () => new Response("", { status: 500 }) });
     vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -837,5 +857,42 @@ describe("the posting desk in the email", () => {
     const posted = [{ headline: "Dated long ago", at: "2026-12-04T19:07:00Z" }, { headline: "Last month", at: "2026-11-20T19:07:00Z" }];
     expect(wentOut(liner, [], WEEK, desk({ posted }))).toEqual([{ kind: "Liner note", label: "Dated long ago", at: "2026-12-04T19:07:00Z" }]);
     expect(wentOut(liner, [], WEEK).map((x) => x.label)).toEqual(["Dated this week, still queued"]);
+  });
+});
+
+describe("spinningLines", () => {
+  const ok = (log: unknown) => ({ probe: { kind: "ok" as const, lastSeenAt: null, recognizer: "ok", log: log as never }, month: "January" });
+
+  it("counts this month's songs and dates the last one", () => {
+    expect(spinningLines(ok({ playsThisMonth: 1, lastPlayDate: "2027-01-03" }))).toEqual(["NOW SPINNING", "- 1 song logged so far in January, the last on 3 Jan."]);
+  });
+
+  it("warns when nothing has been logged this month", () => {
+    expect(spinningLines(ok({ playsThisMonth: 0, lastPlayDate: "2026-12-30" }))[1]).toBe(
+      "- No songs logged yet in January (last one 30 Dec). If records were played, the play log may have stopped.",
+    );
+    expect(spinningLines(ok({ playsThisMonth: 0, lastPlayDate: null }))[1]).toBe(
+      "- No songs logged yet in January. If records were played, the play log may have stopped.",
+    );
+  });
+
+  it("says so when the log or the health endpoint can't be read", () => {
+    expect(spinningLines(ok(null))[1]).toBe("- The Worker couldn't read its play log. Plays may not be recorded.");
+    expect(spinningLines({ probe: { kind: "error", error: "HTTP 401" }, month: "January" })[1]).toBe("- Couldn't read the play log's count (HTTP 401).");
+  });
+
+  it("is left out when there's nothing to say", () => {
+    expect(spinningLines(undefined)).toEqual([]);
+    expect(spinningLines({ probe: { kind: "not_configured" }, month: "January" })).toEqual([]);
+    // A Worker from before the play log.
+    expect(spinningLines({ probe: { kind: "ok", lastSeenAt: null, recognizer: "ok" }, month: "January" })).toEqual([]);
+  });
+});
+
+describe("monthName", () => {
+  it("names the month at home, not in UTC", () => {
+    // 1 Dec 2026, 03:00 UTC is still 30 Nov in Pacific time.
+    expect(monthName(Date.parse("2026-12-01T03:00:00Z"))).toBe("November");
+    expect(monthName(Date.parse("2026-12-01T16:00:00Z"))).toBe("December");
   });
 });

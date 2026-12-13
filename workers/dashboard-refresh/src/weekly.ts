@@ -13,6 +13,7 @@
 
 import { DASHBOARD_URL, oneLine, sendOwnerEmail } from "./alert-email.js";
 import { ALERT_SOURCES, shortDay, type OpenFinding } from "./alerts.js";
+import { probeListener, type ListenerProbe } from "./watchdog.js";
 import {
   aeSql,
   assembleTopics,
@@ -613,6 +614,11 @@ export interface WeeklyInput {
   /** null: posting-desk.json didn't load. */
   desk: PostingDesk | null;
   open: OpenAlert[];
+  /**
+   * The Now Spinning listener's health, for the play log's count, and the name of the month it
+   * counts (the month the report is sent in). Absent: the section is left out.
+   */
+  spinning?: { probe: ListenerProbe; month: string };
 }
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -732,6 +738,34 @@ function audienceLines(a: Audience | null): string[] {
   return lines;
 }
 
+/** "December", for the month the report is sent in, in the home's time zone (the play log's). */
+export function monthName(nowMs: number): string {
+  return new Date(nowMs).toLocaleDateString("en-US", { month: "long", timeZone: "America/Los_Angeles" });
+}
+
+/**
+ * One line on the Now Spinning play log, so a log that has stopped recording is noticed long
+ * before the year-end recap. Counts and a date only, never a song.
+ * Spec: docs/specs/future/global-now-spinning-recap.md §Phase 2.
+ */
+export function spinningLines(s: WeeklyInput["spinning"]): string[] {
+  const p = s?.probe;
+  if (!s || !p || p.kind === "not_configured") return [];
+  const head = "NOW SPINNING";
+  if (p.kind === "error") return [head, `- Couldn't read the play log's count (${p.error}).`];
+  if (p.log === undefined) return [];
+  if (p.log === null) return [head, "- The Worker couldn't read its play log. Plays may not be recorded."];
+  const { month } = s;
+  const last = p.log.lastPlayDate ? dayMonth(p.log.lastPlayDate) : null;
+  if (p.log.playsThisMonth === 0) {
+    return [
+      head,
+      `- No songs logged yet in ${month}${last ? ` (last one ${last})` : ""}. If records were played, the play log may have stopped.`,
+    ];
+  }
+  return [head, `- ${plural(p.log.playsThisMonth, "song")} logged so far in ${month}, the last on ${last}.`];
+}
+
 function openLines(open: OpenAlert[]): string[] {
   if (open.length === 0) return [];
   return [
@@ -753,6 +787,7 @@ export function composeWeekly(input: WeeklyInput): { subject: string; text: stri
     wentOutLines(input.wentOut, input.audience?.social),
     byChannelLines(input.byChannel),
     audienceLines(input.audience),
+    spinningLines(input.spinning),
     openLines(input.open),
   ].filter((s) => s.length > 0);
   const text = [...sections.map((s) => s.join("\n")), `Dashboard: ${DASHBOARD_URL}`].join("\n\n");
@@ -806,7 +841,7 @@ export async function runWeekly(
   };
 
   // The data files, the Ask query and KV first, together. None of them is GA.
-  const [concerts, media, liner, otd, deskRaw, askRows, open] = await Promise.all([
+  const [concerts, media, liner, otd, deskRaw, askRows, open, spinning] = await Promise.all([
     getJson<{ concerts?: Array<ConcertLite & { openers?: string[] }> }>("concerts").catch(warn("concerts.json")),
     getJson<{ assets?: MediaAssetLite[] }>("media-index").catch(warn("media-index.json")),
     getJson<{ posts?: Array<{ headline?: string; publishedAt?: string }> }>("liner-notes").catch(warn("liner-notes.json")),
@@ -823,6 +858,8 @@ export async function runWeekly(
       console.warn("weekly: open alerts failed", e);
       return [] as OpenAlert[];
     }),
+    // Never throws: a failure comes back as { kind: "error" }.
+    probeListener(env),
   ]);
 
   // Then GA, after the rest, on its own.
@@ -853,6 +890,7 @@ export async function runWeekly(
     audience,
     desk,
     open,
+    spinning: { probe: spinning, month: monthName(nowMs) },
   });
   const sent = await sendOwnerEmail(env, subject, text);
   return { sent, subject, text };

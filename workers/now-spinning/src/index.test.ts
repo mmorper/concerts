@@ -208,6 +208,9 @@ describe("ingest", () => {
     const h = (await (await handle(req("/api/now-spinning/health", { token: DISPLAY }), env)).json()) as Record<string, unknown>;
     expect(h).toMatchObject({ online: true, recognizer: "ok", receiver: "ok", appleTv: "unreachable", version: "0.1.0" });
     expect(JSON.stringify(h)).not.toContain("Silence");
+    expect(JSON.stringify(h)).not.toContain("Depeche");
+    expect(h.log).toMatchObject({ playsThisMonth: 1 });
+    expect((h.log as { lastPlayDate: string }).lastPlayDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
   it("accepts recognizer \"off\" from a listener without song recognition (Phase 4a)", async () => {
@@ -302,6 +305,9 @@ describe("play log", () => {
     const r = await room.fetch(new Request("https://room/ingest", { method: "POST", body: JSON.stringify({ event: "alive" }) }));
     expect(r.status).toBe(200);
     expect((await room.fetch(new Request("https://room/plays?year=2027"))).status).toBe(503);
+    const health = (await (await room.fetch(new Request("https://room/health"))).json()) as { log: unknown; lastSeenAt: unknown };
+    expect(health.log).toBeNull();
+    expect(health.lastSeenAt).toBeTruthy();
     storage.sql.exec = exec;
     expect((await handle(post({ event: "alive" }), env)).status).toBe(200);
   });

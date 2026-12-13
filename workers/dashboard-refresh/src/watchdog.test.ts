@@ -217,6 +217,12 @@ describe("probeListener", () => {
     const init = f.mock.calls[0][1] as RequestInit;
     expect((init.headers as Record<string, string>).Authorization).toBe("Bearer disp");
   });
+  it("reads the play log's count when the Worker sends one", async () => {
+    stubFetch({ [NOW_SPINNING_HEALTH_URL]: () => Response.json({ lastSeenAt: null, recognizer: "ok", log: { playsThisMonth: 3, lastPlayDate: "2026-12-12" } }) });
+    expect(await probeListener({ NOW_SPINNING_DISPLAY_TOKEN: "disp" } as never)).toMatchObject({ log: { playsThisMonth: 3, lastPlayDate: "2026-12-12" } });
+    stubFetch({ [NOW_SPINNING_HEALTH_URL]: () => Response.json({ lastSeenAt: null, recognizer: "ok", log: null }) });
+    expect(await probeListener({ NOW_SPINNING_DISPLAY_TOKEN: "disp" } as never)).toMatchObject({ log: null });
+  });
   it("turns a refusal into an error, not a throw", async () => {
     stubFetch({ [NOW_SPINNING_HEALTH_URL]: () => new Response("", { status: 401 }) });
     expect(await probeListener({ NOW_SPINNING_DISPLAY_TOKEN: "disp" } as never)).toEqual({ kind: "error", error: "HTTP 401" });
