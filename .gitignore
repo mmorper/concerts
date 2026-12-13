@@ -147,3 +147,7 @@ DerivedData/
 
 # Now Spinning Pi listener (uv)
 now-spinning/pi/.venv/
+
+# Google OAuth client and sign-in files must never be committed (docs/SECRETS.md)
+client_secret*.json
+application_default_credentials.json
