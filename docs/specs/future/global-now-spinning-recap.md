@@ -1,6 +1,6 @@
 # Now Spinning Recap — a year of vinyl, with the archive's memory of it
 
-**Status:** Phase 1 (the play log) in progress · Phases 2–3 planned
+**Status:** Phase 1 (the play log) live since 2026-12-13 · Phase 2 in progress · Phase 3 planned
 **Target:** the log runs before 2027-01-01; the first recap covers calendar 2027
 **Depends on:** Now Spinning (v7.0.0, [spec](../implemented/global-now-spinning/global-now-spinning-spec.md))
 
@@ -64,11 +64,23 @@ fetches the current year (and the previous one during the first week of January)
 best guess from the songs. Songs Shazam can't identify count only as time. The listener can't
 know who is in the room.
 
-## Phase 2: a monthly check
+## Phase 2: noticing a log that has stopped
 
-One private line in the weekly owner email (for example "38 songs spun this month"), read from the
-private copy, so a broken log is noticed long before December. Its exact home is decided when
-it's built.
+Two safeguards, so a broken log is noticed long before December (owner, 2026-12-13):
+
+- **The count.** The listener's health (`GET /api/now-spinning/health`, display token) also carries
+  `log: { playsThisMonth, lastPlayDate }`: a count for the current month in the home's time zone
+  and the date of the last play. Never a song. `null` when the Worker can't read its log. The
+  weekly owner email (`dashboard-refresh`, `spinningLines`) turns it into one line under "NOW
+  SPINNING", for example "38 songs logged so far in December, the last on 12 Dec." With none this
+  month, it says so, and from the 8th on adds that the log may have stopped (in a month's first
+  week, nothing yet is ordinary).
+- **The copy job.** The project's Monday health check flags the private repository's daily copy
+  workflow when it has no successful run in 7 days, its latest run failed, or GitHub has disabled
+  it (GitHub disables scheduled workflows after 60 days without a commit, which a long stretch
+  with no records could cause). It re-enables a disabled workflow.
+
+A listener that's offline or failing is already shown on the TV, so no new alert was added for it.
 
 ## Phase 3: the recap
 
