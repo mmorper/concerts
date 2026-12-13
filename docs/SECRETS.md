@@ -106,6 +106,13 @@ npx wrangler secret put NOW_SPINNING_INGEST_TOKEN     # paste at the prompt, nev
 npx wrangler secret put NOW_SPINNING_DISPLAY_TOKEN
 ```
 
+A third token, `NOW_SPINNING_EXPORT_TOKEN`, reads the play log (`GET /api/now-spinning/plays`) and
+nothing else. Until it is set, and differs from the other two, that route alone answers `503`.
+
+| Secret | Homes | Notes |
+|--------|-------|-------|
+| `NOW_SPINNING_EXPORT_TOKEN` | 1Password (the copy to restore from) · prod `wrangler secret` (now-spinning) · the private memories repository's Actions secrets (its daily "Copy Now Spinning plays" workflow) | Rotating it: set the new value in both places; until they match, the daily copy fails and the Worker keeps logging. |
+
 The same Worker reads two more secrets, `NOW_SPINNING_NAME_ME` and `NOW_SPINNING_NAME_WIFE`: the
 two first names the screen uses for "just <name>". They are not credentials. They are secrets
 only so that they stay out of this public repository; `wrangler.toml` is committed, so they must

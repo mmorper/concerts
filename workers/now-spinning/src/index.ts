@@ -5,11 +5,13 @@
  *   GET  /api/now-spinning         display token  the current state (polling fallback, debugging)
  *   GET  /api/now-spinning/ws      display token  WebSocket: the current state, then each change
  *   GET  /api/now-spinning/health  display token  the listener's health; no song data
+ *   GET  /api/now-spinning/plays   export token   one page of a year's play log, for the private copy job
  *
  * The archive lookup runs here, before the room is called, so the room only ever stores results.
  *
  * Fails closed: if either secret is missing, every request gets 503. That is what makes the first
- * deploy safe — CI deploys on merge, before the secrets are set (#693).
+ * deploy safe — CI deploys on merge, before the secrets are set (#693). The play log's export
+ * fails closed the same way on its own token, without affecting anything else.
  *
  * Spec: docs/specs/implemented/global-now-spinning/global-now-spinning-spec.md §Worker API
  */
@@ -17,6 +19,7 @@
 import { sameToken, tokenOf, wantsSubprotocol } from "./auth.js";
 import { localDate, lookup, unknownTrack, type Loader } from "./identify.js";
 import { actKey, foldSongTitle } from "./match.js";
+import { playRow } from "./play-log.js";
 import { json, NowSpinningRoom } from "./room.js";
 import type { RoomEvent } from "./room-logic.js";
 import type { TrackInput } from "./types.js";
@@ -27,6 +30,8 @@ export interface Env {
   NOW_SPINNING_ROOM: DurableObjectNamespace;
   NOW_SPINNING_INGEST_TOKEN?: string;
   NOW_SPINNING_DISPLAY_TOKEN?: string;
+  /** Reads the play log, and nothing else. Only the private copy job holds it. */
+  NOW_SPINNING_EXPORT_TOKEN?: string;
   DATA_BASE_URL: string;
   DISPLAY_TZ?: string;
   /**
@@ -85,7 +90,7 @@ const okOrBad = (x: unknown, good: string, bad: string) => x === good || x === b
 
 /** What the listener may send: a room event, except that a track is still to be looked up. */
 export type IngestEvent =
-  | { event: "track"; input: TrackInput; shazamId?: string }
+  | { event: "track"; input: TrackInput; shazamId?: string; isrc?: string }
   | Exclude<RoomEvent, { event: "track" } | { event: "alarm" }>;
 
 /** Validate a POST body, or null. */
@@ -98,7 +103,7 @@ export function parseEvent(body: unknown): IngestEvent | null {
       const title = str(b.title);
       if (!artist || !title) return null;
       const input: TrackInput = { artist, title, album: str(b.album), artworkUrl: str(b.artworkUrl, 1000) };
-      return { event: "track", input, shazamId: str(b.shazamId, 100) };
+      return { event: "track", input, shazamId: str(b.shazamId, 100), isrc: str(b.isrc, 20) };
     }
     case "gap":
     case "unmatched":
@@ -163,7 +168,8 @@ export async function handle(req: Request, env: Env): Promise<Response> {
         track = unknownTrack(parsed.input);
       }
       const key = parsed.shazamId || `${actKey(parsed.input.artist)}|${foldSongTitle(parsed.input.title)}`;
-      ev = { event: "track", track, key };
+      const tz = env.DISPLAY_TZ || "America/Los_Angeles";
+      ev = { event: "track", track, key, play: playRow({ ...parsed.input, isrc: parsed.isrc }, parsed.shazamId, track, Date.now(), tz) };
     } else {
       ev = parsed;
     }
@@ -172,6 +178,23 @@ export async function handle(req: Request, env: Env): Promise<Response> {
   }
 
   if (req.method !== "GET") return json({ error: "method not allowed" }, 405);
+
+  if (path === `${BASE}/plays`) {
+    const exportToken = env.NOW_SPINNING_EXPORT_TOKEN;
+    if (!exportToken || exportToken === ingestToken || exportToken === displayToken) return json({ error: "not configured" }, 503);
+    if (!sameToken(token, exportToken)) return json({ error: "unauthorized" }, 401);
+    const year = url.searchParams.get("year") ?? "";
+    if (!/^\d{4}$/.test(year)) return json({ error: "year must be four digits" }, 400);
+    const q = new URLSearchParams({ year });
+    for (const k of ["afterPlay", "afterSession"]) {
+      const v = url.searchParams.get(k);
+      if (v !== null) {
+        if (!/^\d{1,12}$/.test(v)) return json({ error: `${k} must be a whole number` }, 400);
+        q.set(k, v);
+      }
+    }
+    return json(await (await room(env).fetch(roomUrl(`/plays?${q}`))).json());
+  }
   if (!sameToken(token, displayToken)) return json({ error: "unauthorized" }, 401);
 
   if (path === BASE) return json(await (await room(env).fetch(roomUrl("/state"))).json());

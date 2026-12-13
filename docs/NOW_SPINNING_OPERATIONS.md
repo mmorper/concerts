@@ -706,7 +706,8 @@ since recognition is on unless `/etc/now-spinning/env` says `NS_RECOGNIZER=off`.
    `/etc/now-spinning/env`, then `sudo systemctl restart now-spinning`.
 
 The service's log (`journalctl -u now-spinning`) names what the listener does (`event: track`,
-`event: gap`), never the songs: it keeps no play history. Only the tools you run by hand
+`event: gap`), never the songs: the Pi keeps no play history. (The Worker keeps a private play log
+for the annual recap; see [the recap spec](specs/future/global-now-spinning-recap.md).) Only the tools you run by hand
 (`--check`, `--wav`, `--dry-run`) print song names, on your screen.
 
 **Updating, on purpose.** Pull, re-run the installer, which rebuilds from the lock file and

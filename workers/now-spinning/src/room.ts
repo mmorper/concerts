@@ -2,14 +2,16 @@
  * The room: one Durable Object instance ("living-room") holding the current state and the
  * listener's health, and every display's WebSocket.
  *
- * A thin shell around room-logic.ts. It stores exactly two keys ("state", "listener"), broadcasts
- * changes, and keeps one alarm set to the earliest of its deadlines. WebSockets use hibernation, so
+ * A thin shell around room-logic.ts and play-log.ts. It stores three keys ("state", "listener",
+ * and "log", the play log's cursor), writes the play log's two tables, broadcasts changes, and
+ * keeps one alarm set to the earliest of its deadlines. WebSockets use hibernation, so
  * an idle evening with a display connected costs nothing.
  *
  * Spec: docs/specs/implemented/global-now-spinning/global-now-spinning-spec.md §Behaviour
  */
 
 import { SUBPROTOCOL } from "./auth.js";
+import { apply as applyLog, emptyCursor, exportYear, SCHEMA, step, type LogCursor, type LogEvent } from "./play-log.js";
 import { emptyListener, initialRoom, reduce, type Listener, type RoomEvent, type RoomState } from "./room-logic.js";
 import type { NowSpinningState } from "./types.js";
 
@@ -34,6 +36,7 @@ export class NowSpinningRoom {
     private readonly env: RoomEnv,
   ) {
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair(PING, PONG));
+    ctx.storage.sql.exec(SCHEMA);
   }
 
   private tz(): string {
@@ -54,11 +57,35 @@ export class NowSpinningRoom {
     const { room, listener } = await this.load(nowMs);
     const out = reduce(room, listener, ev, nowMs, this.tz());
     await this.ctx.storage.put({ state: out.room, listener: out.listener });
+    await this.log(ev, room, out.room, nowMs);
     if (out.alarmAt) await this.ctx.storage.setAlarm(out.alarmAt);
     else await this.ctx.storage.deleteAlarm();
     const msg = this.message(out.room, nowMs);
     if (out.push) this.broadcast(msg);
     return msg;
+  }
+
+  /**
+   * Record the event in the play log. A failure here must never cost the screen its update, so
+   * it's caught, and the log says only that it failed: never a song.
+   */
+  private async log(ev: RoomEvent, before: RoomState, after: RoomState, nowMs: number): Promise<void> {
+    let le: LogEvent | null = null;
+    if (ev.event === "track") le = ev.play ? { event: "track", key: ev.key, play: ev.play } : null;
+    else if (ev.event === "gap" || ev.event === "unmatched" || ev.event === "stopped") le = { event: ev.event };
+    else if (ev.event === "alarm" && before.state.kind !== "idle" && after.state.kind === "idle") {
+      le = { event: "lapsed", at: before.lastIngestAt ?? new Date(nowMs).toISOString() };
+    }
+    if (!le) return;
+    try {
+      const cursor = (await this.ctx.storage.get<LogCursor>("log")) ?? emptyCursor();
+      const out = step(cursor, le, new Date(nowMs).toISOString());
+      if (!out.ops.length && JSON.stringify(out.cursor) === JSON.stringify(cursor)) return;
+      this.ctx.storage.transactionSync(() => applyLog(this.ctx.storage.sql, out.ops, this.tz()));
+      await this.ctx.storage.put("log", out.cursor);
+    } catch {
+      console.error("now-spinning: play log write failed");
+    }
   }
 
   private broadcast(msg: NowSpinningState): void {
@@ -90,6 +117,12 @@ export class NowSpinningRoom {
       const { listener } = await this.load(nowMs);
       const online = !!listener.lastSeenAt && nowMs - Date.parse(listener.lastSeenAt) < ONLINE_MS;
       return json({ online, ...listener });
+    }
+
+    if (url.pathname === "/plays") {
+      const year = url.searchParams.get("year") ?? "";
+      const n = (k: string) => Math.max(0, Number.parseInt(url.searchParams.get(k) ?? "0", 10) || 0);
+      return json(exportYear(this.ctx.storage.sql, year, n("afterPlay"), n("afterSession")));
     }
 
     if (url.pathname === "/ws" && req.headers.get("Upgrade")?.toLowerCase() === "websocket") {

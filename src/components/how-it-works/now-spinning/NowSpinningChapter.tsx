@@ -298,7 +298,7 @@ export function NowSpinningChapter() {
               {[
                 ['No microphone', 'The Pi hears only the turntable, through a cable, and only while the turntable is on.'],
                 ['No music leaves the house', 'Only the fingerprint is sent to Shazam.'],
-                ['No listening history', 'The archive keeps only what’s playing right now and erases it when the record stops. It keeps no log of songs.'],
+                ['No public listening log', 'The archive notes each song played, with the date and time, for a year-end recap. That log is private: the TV and this site never show it.'],
                 ['No change to watching TV', 'The Apple TV remote works as it always did. When I’m done with records, the Pi switches the receiver back to the Apple TV.'],
               ].map(([h, b]) => (
                 <li key={h} className="hiw-hood" style={{ padding: '16px 18px' }}>

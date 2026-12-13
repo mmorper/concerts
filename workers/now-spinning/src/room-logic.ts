@@ -6,12 +6,14 @@
  * plain vitest like the repo's other Workers. The Durable Object (room.ts) is a thin shell that
  * stores the result, broadcasts it, and sets the alarm.
  *
- * Privacy: the room holds exactly two things, the current state and the listener's health. No
- * history, no list. Stopping the record erases the last track.
+ * Privacy: the room's state is two things, the current state and the listener's health. Stopping
+ * the record erases the last track from the screen. The play log (play-log.ts) is kept apart from
+ * it and is never shown on a display.
  *
  * Spec: docs/specs/implemented/global-now-spinning/global-now-spinning-spec.md §Behaviour, §Listener health
  */
 
+import type { PlayRow } from "./play-log.js";
 import { INDEX_VERSION, type Kind, type NowSpinningState, type Track } from "./types.js";
 
 /** A track, idle or not, with no ingest for this long → idle. A Pi that dies can't leave a song up. */
@@ -36,7 +38,8 @@ export interface RoomState {
 }
 
 export type RoomEvent =
-  | { event: "track"; track: Track; key: string }
+  /** `play` is the play log's row for it (play-log.ts); the room's rules don't read it. */
+  | { event: "track"; track: Track; key: string; play?: PlayRow }
   | { event: "gap" }
   | { event: "unmatched" }
   | { event: "stopped" }
