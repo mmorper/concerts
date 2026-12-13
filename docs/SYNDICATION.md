@@ -776,6 +776,10 @@ because the run is skipped; the email says so once the file is two days old. The
   failed its checks.
 - `onThisDayReady`: days with an approved On This Day post still to publish.
 - `posted`: liner notes that reached a channel in the last 14 days.
+- `deliveries`: every post, liner note or On This Day, that reached a channel in
+  the last 14 days, one row per post per channel with the time it went out.
+- `channels`: the channels the scheduled run posts to, and whether each is
+  paused right now. A queued note goes to every one that isn't.
 
 ## Is it still posting?
 
