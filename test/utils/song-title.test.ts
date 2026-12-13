@@ -35,6 +35,23 @@ describe('foldSongTitle', () => {
     expect(foldSongTitle('Love Song (feat. Someone)')).toBe('love song')
   })
 
+  it('strips a reissue\'s "Digital Master" tag, stacked with other version tags', () => {
+    // Apple Music's title for the track on Substance (2023 Reissue).
+    expect(foldSongTitle('Sub-culture (John Robie Remix) [Substance Edit] [2023 Digital Master]')).toBe('sub culture')
+    expect(foldSongTitle('True Faith (2023 Digital Master)')).toBe('true faith')
+    expect(foldSongTitle('Song (Digitally Remastered)')).toBe('song')
+    // A bare "master" is not a version tag: it can be part of the title.
+    expect(foldSongTitle('Song (Master of None)')).toBe('song master of none')
+  })
+
+  it('cuts a trailing version tag only after a SPACED dash, never at a hyphen in the title', () => {
+    expect(foldSongTitle('Halo - Live')).toBe('halo')
+    expect(foldSongTitle('Sub-culture - John Robie Remix; Substance Edit; 2023 Digital Master')).toBe('sub culture')
+    // Unspaced, the dash is a hyphen. Cutting there once folded this to "non".
+    expect(foldSongTitle('Non-Stop Extended Cabaret')).toBe('non stop extended cabaret')
+    expect(foldSongTitle('Sub-culture (Unknown Tag)')).toBe('sub culture unknown tag')
+  })
+
   it('KEEPS "with" when it is part of the title (#689)', () => {
     // A bare "with" is one of the commonest words in song titles. Treating it as
     // a featured-artist credit truncated 23 setlist titles (openers included), and

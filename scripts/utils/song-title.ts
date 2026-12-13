@@ -65,6 +65,9 @@ const VERSION_RE = new RegExp(
       'anniversary',
       'reissue',
       '\\d{4}\\s+(?:remaster|mix|version)',
+      // Rhino's reissues: "Sub-culture (John Robie Remix) [2023 Digital Master]".
+      // Only with "digital" in front: a bare "master" can be part of a title.
+      'digital(?:ly)?\\s+master(?:ed)?',
     ].join('|') +
     ')\\b',
   'i'
@@ -127,8 +130,12 @@ export function stripSongQualifiers(title: string): string {
     out = next
   }
 
-  // Hyphen form: "Blasphemous Rumours - 2006 Remaster", "Halo - Live"
-  out = out.replace(/\s*[-–—]\s*[^-–—]*$/, (match) =>
+  // Hyphen form: "Blasphemous Rumours - 2006 Remaster", "Halo - Live".
+  // The dash must have a space before it. Unspaced, it is a hyphen inside the
+  // title, and cutting there turned "Sub-culture (John Robie Remix) [2023
+  // Digital Master]" into "Sub" — a different, shorter title that could match
+  // another song.
+  out = out.replace(/\s+[-–—]\s*[^-–—]*$/, (match) =>
     VERSION_RE.test(match) ? '' : match
   )
 

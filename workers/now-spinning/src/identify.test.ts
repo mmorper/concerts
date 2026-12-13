@@ -287,6 +287,19 @@ const coverRow = (who: Who | undefined, d: string): CoverRow => ({
   n: "The Song", ...(who ? { who } : {}), k: ["the song"], by: "Someone Else", bySlug: "someone-else", d, venue: "Club", city: "Townsville", photos: [],
 });
 
+describe("a remix or reissue of a setlist song", () => {
+  it("counts as heard, not 'something close'", () => {
+    const act = actWith(["both"]);
+    act.songs = [{ n: "Sub-Culture", k: ["sub culture"], nk: ["subculture"], on: [0], album: null }];
+    const r = describeTrack(
+      { artist: "The Band", title: "Sub-culture (John Robie Remix) [Substance Edit] [2023 Digital Master]" },
+      act, [], { today: TODAY },
+    );
+    expect(r).toMatchObject({ screen: "heard", title: "Sub-Culture", count: { n: 1, times: true } });
+    expect(r.lines.some((l) => l.startsWith("Something close"))).toBe(false);
+  });
+});
+
 describe("who was there: heard", () => {
   it("says 'we' and nothing more when every night was both of them", () => {
     expect(heardBy(["both", "both", "both"], NAMES)).toMatchObject({
