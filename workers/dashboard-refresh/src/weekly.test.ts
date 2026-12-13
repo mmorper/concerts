@@ -14,6 +14,7 @@ import {
   spikeGaRequests,
   topItems,
   readDesk,
+  dayOfMonth,
   monthName,
   spinningLines,
   weekOf,
@@ -861,7 +862,11 @@ describe("the posting desk in the email", () => {
 });
 
 describe("spinningLines", () => {
-  const ok = (log: unknown) => ({ probe: { kind: "ok" as const, lastSeenAt: null, recognizer: "ok", log: log as never }, month: "January" });
+  const ok = (log: unknown, day = 20) => ({
+    probe: { kind: "ok" as const, lastSeenAt: null, recognizer: "ok", log: log as never },
+    month: "January",
+    dayOfMonth: day,
+  });
 
   it("counts this month's songs and dates the last one", () => {
     expect(spinningLines(ok({ playsThisMonth: 1, lastPlayDate: "2027-01-03" }))).toEqual(["NOW SPINNING", "- 1 song logged so far in January, the last on 3 Jan."]);
@@ -876,16 +881,26 @@ describe("spinningLines", () => {
     );
   });
 
+  it("doesn't warn in the first week of a month, when nothing played yet is ordinary", () => {
+    expect(spinningLines(ok({ playsThisMonth: 0, lastPlayDate: "2026-12-30" }, 1))[1]).toBe("- No songs logged yet in January (last one 30 Dec).");
+    expect(spinningLines(ok({ playsThisMonth: 0, lastPlayDate: "2026-12-30" }, 7))[1]).not.toContain("may have stopped");
+    expect(spinningLines(ok({ playsThisMonth: 0, lastPlayDate: "2026-12-30" }, 8))[1]).toContain("may have stopped");
+  });
+
+  it("leaves the date out when there isn't one", () => {
+    expect(spinningLines(ok({ playsThisMonth: 3, lastPlayDate: null }))[1]).toBe("- 3 songs logged so far in January.");
+  });
+
   it("says so when the log or the health endpoint can't be read", () => {
     expect(spinningLines(ok(null))[1]).toBe("- The Worker couldn't read its play log. Plays may not be recorded.");
-    expect(spinningLines({ probe: { kind: "error", error: "HTTP 401" }, month: "January" })[1]).toBe("- Couldn't read the play log's count (HTTP 401).");
+    expect(spinningLines({ probe: { kind: "error", error: "HTTP 401" }, month: "January", dayOfMonth: 20 })[1]).toBe("- Couldn't read the play log's count (HTTP 401).");
   });
 
   it("is left out when there's nothing to say", () => {
     expect(spinningLines(undefined)).toEqual([]);
-    expect(spinningLines({ probe: { kind: "not_configured" }, month: "January" })).toEqual([]);
+    expect(spinningLines({ probe: { kind: "not_configured" }, month: "January", dayOfMonth: 20 })).toEqual([]);
     // A Worker from before the play log.
-    expect(spinningLines({ probe: { kind: "ok", lastSeenAt: null, recognizer: "ok" }, month: "January" })).toEqual([]);
+    expect(spinningLines({ probe: { kind: "ok", lastSeenAt: null, recognizer: "ok" }, month: "January", dayOfMonth: 20 })).toEqual([]);
   });
 });
 
@@ -894,5 +909,7 @@ describe("monthName", () => {
     // 1 Dec 2026, 03:00 UTC is still 30 Nov in Pacific time.
     expect(monthName(Date.parse("2026-12-01T03:00:00Z"))).toBe("November");
     expect(monthName(Date.parse("2026-12-01T16:00:00Z"))).toBe("December");
+    expect(dayOfMonth(Date.parse("2026-12-01T03:00:00Z"))).toBe(30);
+    expect(dayOfMonth(Date.parse("2026-12-01T16:00:00Z"))).toBe(1);
   });
 });

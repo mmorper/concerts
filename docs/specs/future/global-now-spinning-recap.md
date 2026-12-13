@@ -73,7 +73,8 @@ Two safeguards, so a broken log is noticed long before December (owner, 2026-12-
   and the date of the last play. Never a song. `null` when the Worker can't read its log. The
   weekly owner email (`dashboard-refresh`, `spinningLines`) turns it into one line under "NOW
   SPINNING", for example "38 songs logged so far in December, the last on 12 Dec." With none this
-  month, it says so and that the log may have stopped.
+  month, it says so, and from the 8th on adds that the log may have stopped (in a month's first
+  week, nothing yet is ordinary).
 - **The copy job.** The project's Monday health check flags the private repository's daily copy
   workflow when it has no successful run in 7 days, its latest run failed, or GitHub has disabled
   it (GitHub disables scheduled workflows after 60 days without a commit, which a long stretch

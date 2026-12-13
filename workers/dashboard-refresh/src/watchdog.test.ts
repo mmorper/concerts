@@ -222,6 +222,11 @@ describe("probeListener", () => {
     expect(await probeListener({ NOW_SPINNING_DISPLAY_TOKEN: "disp" } as never)).toMatchObject({ log: { playsThisMonth: 3, lastPlayDate: "2026-12-12" } });
     stubFetch({ [NOW_SPINNING_HEALTH_URL]: () => Response.json({ lastSeenAt: null, recognizer: "ok", log: null }) });
     expect(await probeListener({ NOW_SPINNING_DISPLAY_TOKEN: "disp" } as never)).toMatchObject({ log: null });
+    // A count that isn't a whole number is unreadable; a date that isn't one is dropped.
+    stubFetch({ [NOW_SPINNING_HEALTH_URL]: () => Response.json({ lastSeenAt: null, recognizer: "ok", log: { playsThisMonth: 2.5, lastPlayDate: "2026-12-12" } }) });
+    expect(await probeListener({ NOW_SPINNING_DISPLAY_TOKEN: "disp" } as never)).toMatchObject({ log: null });
+    stubFetch({ [NOW_SPINNING_HEALTH_URL]: () => Response.json({ lastSeenAt: null, recognizer: "ok", log: { playsThisMonth: 2, lastPlayDate: "garbage" } }) });
+    expect(await probeListener({ NOW_SPINNING_DISPLAY_TOKEN: "disp" } as never)).toMatchObject({ log: { playsThisMonth: 2, lastPlayDate: null } });
   });
   it("turns a refusal into an error, not a throw", async () => {
     stubFetch({ [NOW_SPINNING_HEALTH_URL]: () => new Response("", { status: 401 }) });

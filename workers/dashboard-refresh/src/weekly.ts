@@ -615,10 +615,10 @@ export interface WeeklyInput {
   desk: PostingDesk | null;
   open: OpenAlert[];
   /**
-   * The Now Spinning listener's health, for the play log's count, and the name of the month it
-   * counts (the month the report is sent in). Absent: the section is left out.
+   * The Now Spinning listener's health, for the play log's count; the name of the month it counts
+   * (the month the report is sent in); and that month's day number, at home. Absent: left out.
    */
-  spinning?: { probe: ListenerProbe; month: string };
+  spinning?: { probe: ListenerProbe; month: string; dayOfMonth: number };
 }
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -738,10 +738,27 @@ function audienceLines(a: Audience | null): string[] {
   return lines;
 }
 
-/** "December", for the month the report is sent in, in the home's time zone (the play log's). */
+/**
+ * The home's time zone. It must match the now-spinning Worker's DISPLAY_TZ, which is what its
+ * play log counts months in.
+ */
+export const HOME_TZ = "America/Los_Angeles";
+
+/** "December", for the month the report is sent in, at home. */
 export function monthName(nowMs: number): string {
-  return new Date(nowMs).toLocaleDateString("en-US", { month: "long", timeZone: "America/Los_Angeles" });
+  return new Date(nowMs).toLocaleDateString("en-US", { month: "long", timeZone: HOME_TZ });
 }
+
+/** The day of the month at home: 1 on the 1st. */
+export function dayOfMonth(nowMs: number): number {
+  return Number(new Date(nowMs).toLocaleDateString("en-US", { day: "numeric", timeZone: HOME_TZ }));
+}
+
+/**
+ * Early in a month a count of nothing is ordinary (a report on Monday the 1st counts one morning),
+ * so the "may have stopped" warning waits until the month is this many days old.
+ */
+export const QUIET_START_DAYS = 7;
 
 /**
  * One line on the Now Spinning play log, so a log that has stopped recording is noticed long
@@ -758,12 +775,11 @@ export function spinningLines(s: WeeklyInput["spinning"]): string[] {
   const { month } = s;
   const last = p.log.lastPlayDate ? dayMonth(p.log.lastPlayDate) : null;
   if (p.log.playsThisMonth === 0) {
-    return [
-      head,
-      `- No songs logged yet in ${month}${last ? ` (last one ${last})` : ""}. If records were played, the play log may have stopped.`,
-    ];
+    const none = `- No songs logged yet in ${month}${last ? ` (last one ${last})` : ""}.`;
+    if (s.dayOfMonth <= QUIET_START_DAYS) return [head, none];
+    return [head, `${none} If records were played, the play log may have stopped.`];
   }
-  return [head, `- ${plural(p.log.playsThisMonth, "song")} logged so far in ${month}, the last on ${last}.`];
+  return [head, `- ${plural(p.log.playsThisMonth, "song")} logged so far in ${month}${last ? `, the last on ${last}` : ""}.`];
 }
 
 function openLines(open: OpenAlert[]): string[] {
@@ -890,7 +906,7 @@ export async function runWeekly(
     audience,
     desk,
     open,
-    spinning: { probe: spinning, month: monthName(nowMs) },
+    spinning: { probe: spinning, month: monthName(nowMs), dayOfMonth: dayOfMonth(nowMs) },
   });
   const sent = await sendOwnerEmail(env, subject, text);
   return { sent, subject, text };

@@ -176,8 +176,9 @@ export async function fetchSyndicationPaused(): Promise<boolean | null> {
 
 function readLogCount(x: unknown): PlayLogCount | null {
   const l = x as { playsThisMonth?: unknown; lastPlayDate?: unknown } | null;
-  if (!l || typeof l !== "object" || typeof l.playsThisMonth !== "number") return null;
-  return { playsThisMonth: l.playsThisMonth, lastPlayDate: typeof l.lastPlayDate === "string" ? l.lastPlayDate : null };
+  if (!l || typeof l !== "object" || !Number.isInteger(l.playsThisMonth) || (l.playsThisMonth as number) < 0) return null;
+  const date = typeof l.lastPlayDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(l.lastPlayDate) ? l.lastPlayDate : null;
+  return { playsThisMonth: l.playsThisMonth as number, lastPlayDate: date };
 }
 
 export async function probeListener(env: WatchdogEnv): Promise<ListenerProbe> {
