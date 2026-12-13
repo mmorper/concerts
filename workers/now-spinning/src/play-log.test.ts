@@ -74,6 +74,34 @@ describe("step", () => {
     expect(plays[0]).toMatchObject({ seconds: 240 });
   });
 
+  it("keeps one play when Shazam switches between two namings of the same song, and keeps the better one", () => {
+    // Seen 2026-12-13: an act's name in another script, under a second Shazam id, for a few clips.
+    const other = (s: number): [LogEvent, number] => [
+      { event: "track", key: "id-2", play: { ...row("Death or Glory", s), artist: "冲撞乐队", shazamArtist: "冲撞乐队", screen: "unknown", nights: 0, songKey: "death or glory" } },
+      s,
+    ];
+    const known = (s: number): [LogEvent, number] => [
+      { event: "track", key: "id-1", play: { ...row("Death or Glory", s), songKey: "death or glory", screen: "covers" } },
+      s,
+    ];
+    const { plays } = run([other(0), known(60), other(120), [{ event: "gap" }, 240]]);
+    expect(plays).toHaveLength(1);
+    expect(plays[0]).toMatchObject({ artist: "Depeche Mode", screen: "covers", seconds: 240, started_at: at(0) });
+  });
+
+  it("never swaps a well-known naming for a worse one", () => {
+    const worse: [LogEvent, number] = [{ event: "track", key: "id-2", play: { ...row("A", 60), artist: "Other", screen: "none" } }, 60];
+    const { plays } = run([track("A", 0), worse]);
+    expect(plays).toHaveLength(1);
+    expect(plays[0].artist).toBe("Depeche Mode");
+  });
+
+  it("works on a cursor stored before song titles were kept", () => {
+    const old = { session: true, playKey: "A", playOpen: true, playEndedAt: null, unmatchedSince: null } as LogCursor;
+    expect(step(old, track("A", 0)[0], at(0)).ops).toEqual([]);
+    expect(step(old, track("B", 0)[0], at(0)).ops.map((o) => o.op)).toEqual(["closePlay", "openPlay"]);
+  });
+
   it("counts the same song played again later as a second play", () => {
     const { plays } = run([track("A", 0), [{ event: "gap" }, 200], track("A", 400)]);
     expect(plays).toHaveLength(2);
