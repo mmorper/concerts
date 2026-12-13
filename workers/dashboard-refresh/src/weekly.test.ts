@@ -3,6 +3,8 @@ import {
   WEEKLY_CRON,
   askedSummary,
   audienceFromReports,
+  byChannel,
+  upNextByChannel,
   changeVsAverage,
   comingUp,
   composeWeekly,
@@ -288,6 +290,30 @@ function fullInput(): WeeklyInput {
       { kind: "Liner note", label: "Thompson Twins, 1984", at: "2026-11-30T08:05:00Z" },
       { kind: "On This Day", label: "Pet Shop Boys, 1991", at: "2026-12-03T14:00:00Z" },
     ],
+    byChannel: [
+      {
+        channel: "Bluesky",
+        items: [
+          { kind: "Liner note", label: "Thompson Twins, 1984", at: "2026-11-30T08:05:00Z" },
+          { kind: "On This Day", label: "Pet Shop Boys, 1991", at: "2026-12-03T14:00:00Z" },
+        ],
+      },
+      { channel: "Mastodon", items: [{ kind: "On This Day", label: "Pet Shop Boys, 1991", at: "2026-12-03T14:01:00Z" }] },
+      { channel: "X", items: [] },
+    ],
+    upNext: [
+      {
+        channel: "Bluesky",
+        paused: false,
+        configured: true,
+        items: [
+          { day: "2026-12-09", kind: "On This Day", label: "Depeche Mode, 1988" },
+          { day: "2026-12-11", kind: "Liner note", label: "Garbage six times" },
+        ],
+      },
+      { channel: "Mastodon", paused: true, configured: true, items: [] },
+      { channel: "X", paused: false, configured: false, items: [] },
+    ],
     audience: { ...audienceFromReports(gaReports(), WEEK), spikes: [{ date: "2026-12-04", sessions: 195, normal: 15, topPage: "/how-it-works/now-spinning", topSource: "reddit.com" }] } as Audience,
     desk: {
       generatedAt: new Date(WEEK.endMs + 10 * 3_600_000).toISOString(),
@@ -333,6 +359,14 @@ describe("composeWeekly", () => {
         "Planned days can move when something else posts.",
         "2 notes on the site are held from posting.",
         "",
+        "UP NEXT BY CHANNEL  (next 7 days)",
+        "Bluesky  (2 planned)",
+        "- Wed 9 Dec, On This Day: Depeche Mode, 1988",
+        "- Fri 11 Dec, Liner note: Garbage six times",
+        "Mastodon  (paused, nothing goes out)",
+        "X  (not set up, nothing goes out)",
+        "The plain On This Day post goes out on its own on a day that qualifies, so it isn't listed.",
+        "",
         "TIME TO ADD MORE",
         "- The last queued note is planned for Tue 15 Dec, 8 days away. After it, nothing more goes out to the channels until new notes are approved.",
         "- 2 drafts above are waiting on you. Approving them is the quickest way to add to the queue.",
@@ -351,6 +385,14 @@ describe("composeWeekly", () => {
         "- Liner note: Thompson Twins, 1984 (Mon)",
         "- On This Day: Pet Shop Boys, 1991 (Thu)",
         "Visits from social: Mastodon 26, Bluesky 17.",
+        "",
+        "BY CHANNEL",
+        "Bluesky  (2 posts)",
+        "- Mon 30 Nov, Liner note: Thompson Twins, 1984",
+        "- Thu 3 Dec, On This Day: Pet Shop Boys, 1991",
+        "Mastodon  (1 post)",
+        "- Thu 3 Dec, On This Day: Pet Shop Boys, 1991",
+        "X  (nothing this week)",
         "",
         "AUDIENCE",
         "- 141 visitors, up 41% on the 4-week average (last week 98)",
@@ -374,12 +416,14 @@ describe("composeWeekly", () => {
       comingUp: [],
       asked: { thisWeek: 0, lastWeek: 0, top: [], unanswered: [] },
       wentOut: [],
+      byChannel: [{ channel: "Bluesky", items: [] }],
+      upNext: null,
       audience: { ...fullInput().audience!, spikes: [], sources: [], pages: [], artists: [], social: {} },
       desk: { queue: [], heldOnSite: 0, waiting: [], onThisDayReady: [], posted: [] },
       open: [],
     };
     const { text } = composeWeekly(quiet);
-    expect(text).not.toMatch(/WAITING ON YOU|COMING UP|WHAT PEOPLE ASKED|WHAT WENT OUT|STILL OPEN|Top |Spike/);
+    expect(text).not.toMatch(/WAITING ON YOU|COMING UP|WHAT PEOPLE ASKED|WHAT WENT OUT|\nBY CHANNEL|STILL OPEN|Top |Spike/);
     // An empty queue is news, so that section stays.
     expect(text).toMatch(/^IN THE QUEUE\n- Nothing is waiting to post\.\n\nTIME TO ADD MORE\n- Nothing is queued, so nothing more goes out to the channels until new notes are approved\.\nTo start more:\n1\. [^]*?\n\nAUDIENCE\n- 141 visitors/);
     expect(text).toMatch(/Dashboard: /);
@@ -711,7 +755,78 @@ describe("the posting desk in the email", () => {
     expect(composeWeekly({ ...fullInput(), desk: fresh }).text).toContain("- Tue 8 Dec: Note 1");
   });
 
+  it("breaks out what reached each channel, naming each post and keeping a quiet channel", () => {
+    const deliveries = [
+      { slug: "otd-2026-11-25", channel: "instagram", at: "2026-11-25T11:00:00Z" },
+      { slug: "a-note", channel: "mastodon", at: "2026-12-04T19:20:00Z" },
+      { slug: "a-note", channel: "bluesky", at: "2026-12-04T19:07:00Z" },
+      { slug: "otd-2026-12-02", channel: "bluesky", at: "2026-12-02T11:04:00Z" },
+      { slug: "otd-2026-12-03", channel: "bluesky", at: "2026-12-03T11:04:00Z" },
+      { slug: "next-week", channel: "bluesky", at: "2026-12-07T08:00:00Z" },
+    ];
+    const d = desk({ posted: [{ slug: "a-note", headline: "A note", at: "2026-12-04T19:07:00Z" }], deliveries });
+    const otd = [{ slug: "otd-2026-12-02", artist: "Gary Numan", showDate: "2017-12-02" }];
+    expect(byChannel(d, otd, WEEK)).toEqual([
+      {
+        channel: "Bluesky",
+        items: [
+          { kind: "On This Day", label: "Gary Numan, 2017", at: "2026-12-02T11:04:00Z" },
+          { kind: "On This Day", label: "for Thu 3 Dec", at: "2026-12-03T11:04:00Z" },
+          { kind: "Liner note", label: "A note", at: "2026-12-04T19:07:00Z" },
+        ],
+      },
+      { channel: "Instagram", items: [] },
+      { channel: "Mastodon", items: [{ kind: "Liner note", label: "A note", at: "2026-12-04T19:20:00Z" }] },
+    ]);
+    expect(byChannel(d, null, WEEK)![0].items[0].label).toBe("for Wed 2 Dec");
+  });
+
+  it("plans the coming week per channel: queued notes and approved On This Day posts, nothing to a paused channel", () => {
+    const d = desk({
+      generatedAt: new Date(NOW - 3_600_000).toISOString(),
+      queue: [
+        { headline: "Garbage six times", day: "2026-12-11" },
+        { headline: "Too far out", day: "2026-12-14" },
+      ],
+      onThisDayReady: ["2026-12-09", "2026-12-13"],
+      channels: [
+        { channel: "mastodon", paused: true, configured: true },
+        { channel: "bluesky", paused: false },
+        { channel: "instagram", paused: false, configured: false },
+      ],
+    });
+    const shows = fullInput().comingUp;
+    const planned = [
+      { day: "2026-12-09", kind: "On This Day", label: "Depeche Mode, 1988" },
+      { day: "2026-12-11", kind: "Liner note", label: "Garbage six times" },
+      { day: "2026-12-13", kind: "On This Day", label: "your approved post" },
+    ];
+    expect(upNextByChannel(d, shows, NOW)).toEqual([
+      { channel: "Bluesky", paused: false, configured: true, items: planned },
+      { channel: "Instagram", paused: false, configured: false, items: [] },
+      { channel: "Mastodon", paused: true, configured: true, items: [] },
+    ]);
+  });
+
+  it("leaves the coming week per channel out when the desk is missing, old, or has no channel list", () => {
+    const channels = [{ channel: "bluesky", paused: false }];
+    expect(upNextByChannel(null, [], NOW)).toBeNull();
+    expect(upNextByChannel(desk({ generatedAt: new Date(NOW).toISOString() }), [], NOW)).toBeNull();
+    expect(upNextByChannel(desk({ generatedAt: new Date(NOW - 5 * D).toISOString(), channels }), [], NOW)).toBeNull();
+    expect(upNextByChannel(desk({ channels }), [], NOW)).toBeNull();
+    expect(composeWeekly({ ...fullInput(), upNext: null }).text).not.toContain("UP NEXT BY CHANNEL");
+    const none = upNextByChannel(desk({ generatedAt: new Date(NOW).toISOString(), channels }), [], NOW);
+    expect(composeWeekly({ ...fullInput(), upNext: none }).text).toContain("UP NEXT BY CHANNEL  (next 7 days)\nBluesky  (nothing planned)\n");
+  });
+
+  it("leaves the channel breakdown out when the desk has no per-channel rows", () => {
+    expect(byChannel(desk(), [], WEEK)).toBeNull();
+    expect(byChannel(null, [], WEEK)).toBeNull();
+    expect(composeWeekly({ ...fullInput(), byChannel: null }).text).not.toContain("\nBY CHANNEL");
+  });
+
   it("reads a desk file, and refuses anything that isn't one", () => {
+    expect(readDesk({ queue: [], deliveries: [{ slug: "a", channel: "bluesky", at: "2026-12-04T19:07:00Z" }] })?.deliveries).toHaveLength(1);
     expect(readDesk({ queue: [] })).toEqual(desk());
     expect(readDesk(null)).toBeNull();
     expect(readDesk({ version: 1 })).toBeNull();

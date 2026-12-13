@@ -187,7 +187,10 @@ function stubFetch(routes: Record<string, () => Response | Promise<Response>>) {
   return fn;
 }
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
 
 describe("fetchSyndicationPaused", () => {
   it("reads paused: true", async () => {
@@ -296,6 +299,9 @@ describe("scheduled()", () => {
 
 describe("GET ?alert=watchdog", () => {
   it("runs the check against the stored snapshot", async () => {
+    // The snapshot is dated at NOW. On the real clock it ages into a finding a few days later.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(NOW);
     stubFetch({
       [SYNDICATION_PAUSE_URL]: () => Response.json({ paused: false }),
     });

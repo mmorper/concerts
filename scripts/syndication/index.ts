@@ -27,6 +27,9 @@ import { join } from "path";
 
 import { run, loadArchive, DEFAULT_OPTIONS, type RunOptions, type RunSummary } from "./run.ts";
 import { deriveDesk, type DraftLite } from "./desk.ts";
+import { BlueskyAdapter } from "./adapters/bluesky.ts";
+import { MastodonAdapter } from "./adapters/mastodon.ts";
+import { InstagramAdapter } from "./adapters/instagram.ts";
 import { latestShowOf, localTime } from "./drip.ts";
 import { attendedShows } from "../on-this-day/brief.ts";
 import { publishableDays } from "../on-this-day/detect.ts";
@@ -34,8 +37,8 @@ import type { Concert } from "../../src/types/concert.ts";
 import { deriveHealth, reportHealthAlerts, type SyndicationHealth } from "./health.ts";
 import { loadLedger } from "./ledger.ts";
 import { ROOT, buildPayload } from "./payload.ts";
-import { CHANNELS, type Channel } from "./types.ts";
-import { pause, pauseChannel, resume, resumeChannel, readPause, PAUSE_PATH } from "./pause.ts";
+import { CHANNELS, IMPLEMENTED_CHANNELS, type Channel } from "./types.ts";
+import { isChannelPaused, pause, pauseChannel, resume, resumeChannel, readPause, PAUSE_PATH } from "./pause.ts";
 
 const args = process.argv.slice(2);
 
@@ -293,6 +296,7 @@ function writeDesk(): void {
     // Cards are drawn at post time, so a missing one says nothing here (as in the run's own selection).
     cardExists: (p: string) => (p.startsWith(".renditions/") ? true : existsSync(join(ROOT, p))),
   };
+  const verdict = readPause();
   const desk = deriveDesk({
     posts,
     ledger: loadLedger(),
@@ -302,6 +306,10 @@ function writeDesk(): void {
     socialDrafts: readDrafts("data/social-drafts"),
     publishedOnThisDay: onThisDay.map((p) => p.slug),
     heldDays: heldDays(sources.concerts, new Date()),
+    // The same adapters the run builds, asked only whether their credentials are present.
+    channels: [new BlueskyAdapter(), new MastodonAdapter(), new InstagramAdapter()]
+      .filter((a) => IMPLEMENTED_CHANNELS.includes(a.channel))
+      .map((a) => ({ channel: a.channel, paused: isChannelPaused(a.channel, verdict), configured: a.configured() })),
     now: new Date(),
   });
   writeFileSync(deskPath, JSON.stringify(desk, null, 2) + "\n");

@@ -50,6 +50,21 @@ export interface DeskPostedItem {
   channels: string[];
 }
 
+export interface DeskChannel {
+  channel: string;
+  paused: boolean;
+  /** False when the run has no credentials for it, so it posts nothing there. */
+  configured: boolean;
+}
+
+/** One post reaching one channel: a liner note, or an On This Day post (slug `otd-…`). */
+export interface DeskDelivery {
+  slug: string;
+  channel: string;
+  /** When that channel accepted it. */
+  at: string;
+}
+
 export interface PostingDesk {
   version: 1;
   generatedAt: string;
@@ -64,6 +79,19 @@ export interface PostingDesk {
   onThisDayReady: string[];
   /** Liner notes that reached a channel in the last `RECENT_DAYS` days, oldest first. */
   posted: DeskPostedItem[];
+  /**
+   * Every post, liner note or On This Day, that reached a channel in the last
+   * `RECENT_DAYS` days: one row per post per channel, oldest first. The weekly
+   * email's per-channel breakdown reads it.
+   */
+  deliveries: DeskDelivery[];
+  /**
+   * The channels the scheduled run posts to, whether each is paused right now
+   * (by its own switch or the global one), and whether it has credentials (the
+   * run skips one that has none). A queued note goes to every channel that is
+   * set up and not paused. The weekly email's per-channel "up next" reads it.
+   */
+  channels: DeskChannel[];
 }
 
 /** The fields of a draft file this reads. Note drafts and social drafts share them. */
@@ -94,6 +122,8 @@ export function deriveDesk(input: {
   publishedOnThisDay: string[];
   /** Days kept for an On This Day post. The plan puts no note on one. */
   heldDays?: Set<string>;
+  /** The scheduled run's channels and whether each is paused. Defaults to none. */
+  channels?: DeskChannel[];
   now: Date;
 }): PostingDesk {
   const { posts, ledger, now } = input;
@@ -143,9 +173,12 @@ export function deriveDesk(input: {
   // ── What went out ──────────────────────────────────────────────────────
   const since = now.getTime() - RECENT_DAYS * 86_400_000;
   const went = new Map<string, DeskPostedItem>();
+  const deliveries: DeskDelivery[] = [];
   for (const e of ledger.entries) {
-    if (e.status !== "posted" || !e.postedAt || e.slug.startsWith("otd-")) continue;
+    if (e.status !== "posted" || !e.postedAt) continue;
     if (Date.parse(e.postedAt) < since) continue;
+    deliveries.push({ slug: e.slug, channel: e.platform, at: e.postedAt });
+    if (e.slug.startsWith("otd-")) continue;
     const item = went.get(e.slug) ?? { slug: e.slug, headline: bySlug.get(e.slug)?.headline ?? e.slug, at: e.postedAt, channels: [] };
     if (e.postedAt < item.at) item.at = e.postedAt;
     if (!item.channels.includes(e.platform)) item.channels.push(e.platform);
@@ -161,5 +194,7 @@ export function deriveDesk(input: {
     waiting,
     onThisDayReady: onThisDayReady.sort(),
     posted: [...went.values()].sort((a, b) => a.at.localeCompare(b.at)),
+    deliveries: deliveries.sort((a, b) => a.at.localeCompare(b.at) || a.channel.localeCompare(b.channel)),
+    channels: input.channels ?? [],
   };
 }

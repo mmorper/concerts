@@ -118,4 +118,27 @@ describe('what went out', () => {
       { slug: 'a-note', headline: 'About a-note', at: '2026-12-04T19:07:00Z', channels: ['mastodon', 'bluesky'] },
     ])
   })
+
+  it('lists every post per channel, On This Day included, oldest first, and leaves out anything older than two weeks', () => {
+    const ledger = ledgerOf(
+      [{ slug: 'a-note', platform: 'mastodon', status: 'posted', postedAt: '2026-12-04T19:20:00Z' }],
+      [{ slug: 'a-note', platform: 'bluesky', status: 'posted', postedAt: '2026-12-04T19:07:00Z' }],
+      rows('otd-2026-12-03', 'posted', '2026-12-03T14:00:00Z'),
+      rows('long-ago', 'posted', '2026-11-01T20:00:00Z'),
+      rows('pulled', 'retracted'),
+      rows('queued', 'seeded'),
+    )
+    expect(desk({ posts: [post('a-note', '2026-01-15T00:00:00Z')], ledger }).deliveries).toEqual([
+      { slug: 'otd-2026-12-03', channel: 'bluesky', at: '2026-12-03T14:00:00Z' },
+      { slug: 'otd-2026-12-03', channel: 'mastodon', at: '2026-12-03T14:00:00Z' },
+      { slug: 'a-note', channel: 'bluesky', at: '2026-12-04T19:07:00Z' },
+      { slug: 'a-note', channel: 'mastodon', at: '2026-12-04T19:20:00Z' },
+    ])
+  })
+
+  it('passes the channels and their pause state through, and writes none when given none', () => {
+    const channels = [{ channel: 'bluesky', paused: false, configured: true }, { channel: 'mastodon', paused: true, configured: false }]
+    expect(desk({ channels }).channels).toEqual(channels)
+    expect(desk().channels).toEqual([])
+  })
 })

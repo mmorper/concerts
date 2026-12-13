@@ -237,6 +237,98 @@ export function wentOut(
   return out.sort((a, b) => a.at.localeCompare(b.at));
 }
 
+export interface ChannelPosts {
+  /** The channel's display name: "Bluesky". */
+  channel: string;
+  /** What reached it in the week, oldest first. Empty: it posted in the last two weeks, not this one. */
+  items: WentOutItem[];
+}
+
+/**
+ * What reached each channel in the week, from the desk's per-channel rows. A channel is listed when
+ * it took a post in the last two weeks, so one that went quiet this week shows as quiet rather than
+ * vanishing. null when the desk has no per-channel rows (it didn't load, or predates them).
+ *
+ * A liner note is named by its headline on the desk; an On This Day post by its artist and year from
+ * on-this-day.json, falling back to the day it was for when that file didn't load.
+ */
+export function byChannel(
+  desk: PostingDesk | null,
+  otd: Array<{ slug?: string; artist?: string; showDate?: string }> | null,
+  week: Week,
+): ChannelPosts[] | null {
+  if (!desk?.deliveries) return null;
+  const start = dayMs(week.dates[0]);
+  const headline = new Map(desk.posted.filter((p) => p.slug).map((p) => [p.slug!, p.headline]));
+  const otdBySlug = new Map((otd ?? []).filter((p) => p.slug).map((p) => [p.slug!, p]));
+  const label = (slug: string): Pick<WentOutItem, "kind" | "label"> => {
+    if (!slug.startsWith("otd-")) return { kind: "Liner note", label: headline.get(slug) ?? slug };
+    const p = otdBySlug.get(slug);
+    const year = p?.showDate?.slice(0, 4);
+    if (p?.artist) return { kind: "On This Day", label: year ? `${p.artist}, ${year}` : p.artist };
+    return { kind: "On This Day", label: `for ${shortDay(slug.slice(4))}` };
+  };
+  const channels = new Map<string, WentOutItem[]>();
+  for (const d of desk.deliveries) {
+    const items = channels.get(d.channel) ?? [];
+    channels.set(d.channel, items);
+    const t = Date.parse(d.at);
+    if (t >= start && t < week.endMs) items.push({ ...label(d.slug), at: d.at });
+  }
+  return [...channels]
+    .map(([ch, items]) => ({ channel: SOCIAL[ch] ?? ch, items: items.sort((a, b) => a.at.localeCompare(b.at)) }))
+    .sort((a, b) => a.channel.localeCompare(b.channel));
+}
+
+export interface UpNextItem {
+  /** The planned day, YYYY-MM-DD. */
+  day: string;
+  kind: WentOutItem["kind"];
+  label: string;
+}
+
+export interface ChannelPlan {
+  channel: string;
+  paused: boolean;
+  /** False: the run has no credentials for it, so nothing goes to it. */
+  configured: boolean;
+  /** Empty for a paused or unconfigured channel: nothing goes to it. */
+  items: UpNextItem[];
+}
+
+/** How many days ahead "up next" looks, today included. */
+export const UP_NEXT_DAYS = 7;
+
+/**
+ * What each channel is planned to get in the coming week: the queued liner notes on their planned
+ * days, and the days with an approved On This Day post. A note goes to every channel that isn't
+ * paused and has credentials, so the lists match unless one doesn't. The plain On This Day post isn't planned ahead (it goes
+ * out on a day that qualifies), so it isn't listed.
+ *
+ * null when the desk is missing, predates the channel list, or is stale (its planned days can't be
+ * trusted then).
+ */
+export function upNextByChannel(desk: PostingDesk | null, shows: UpcomingShow[] | null, nowMs: number): ChannelPlan[] | null {
+  if (!desk?.channels?.length) return null;
+  const written = desk.generatedAt ? Date.parse(desk.generatedAt) : NaN;
+  if (!(nowMs - written <= DESK_STALE_MS)) return null;
+  const today = dayMs(isoDay(nowMs));
+  const days = new Set(Array.from({ length: UP_NEXT_DAYS }, (_, i) => isoDay(today + i * DAY_MS)));
+  const items: UpNextItem[] = [
+    ...desk.queue.filter((q) => days.has(q.day)).map((q) => ({ day: q.day, kind: "Liner note" as const, label: q.headline })),
+    ...desk.onThisDayReady.filter((d) => days.has(d)).map((d) => {
+      const show = shows?.find((s) => s.onDay === d);
+      return { day: d, kind: "On This Day" as const, label: show ? `${show.headliner}, ${show.showDate.slice(0, 4)}` : "your approved post" };
+    }),
+  ].sort((a, b) => a.day.localeCompare(b.day));
+  return desk.channels
+    .map((c) => {
+      const configured = c.configured !== false;
+      return { channel: SOCIAL[c.channel] ?? c.channel, paused: c.paused, configured, items: c.paused || !configured ? [] : items };
+    })
+    .sort((a, b) => a.channel.localeCompare(b.channel));
+}
+
 // ──────────────────────────── the posting desk ─────────────────────────────
 
 /** `public/data/posting-desk.json`, written by the syndicate job (scripts/syndication/desk.ts). */
@@ -252,7 +344,17 @@ export interface PostingDesk {
   /** Days with an approved On This Day post not yet published. */
   onThisDayReady: string[];
   /** Liner notes that reached a channel in the last two weeks. */
-  posted: Array<{ headline: string; at: string }>;
+  posted: Array<{ slug?: string; headline: string; at: string }>;
+  /**
+   * Every post (liner note or On This Day) that reached a channel in the last two weeks, one row per
+   * post per channel. Absent from a file written before the syndicate job began writing it.
+   */
+  deliveries?: Array<{ slug: string; channel: string; at: string }>;
+  /**
+   * The channels the scheduled run posts to, whether each is paused, and whether it has credentials
+   * (absent from a file written before that was added: read as set up). Absent from an older file.
+   */
+  channels?: Array<{ channel: string; paused: boolean; configured?: boolean }>;
 }
 
 /** The fields the email reads, with a missing list read as empty. Anything else is not a desk. */
@@ -267,6 +369,8 @@ export function readDesk(raw: unknown): PostingDesk | null {
     waiting: Array.isArray(d.waiting) ? d.waiting : [],
     onThisDayReady: Array.isArray(d.onThisDayReady) ? d.onThisDayReady : [],
     posted: Array.isArray(d.posted) ? d.posted : [],
+    deliveries: Array.isArray(d.deliveries) ? d.deliveries : undefined,
+    channels: Array.isArray(d.channels) ? d.channels : undefined,
   };
 }
 
@@ -500,6 +604,10 @@ export interface WeeklyInput {
   asked: AskedSummary | null;
   /** null: liner-notes.json or on-this-day.json didn't load. */
   wentOut: WentOutItem[] | null;
+  /** Per channel, what reached it. null or absent: no per-channel rows, so the section is left out. */
+  byChannel?: ChannelPosts[] | null;
+  /** Per channel, what is planned for the coming week. null or absent: the section is left out. */
+  upNext?: ChannelPlan[] | null;
   /** null: GA isn't configured, or didn't answer. */
   audience: Audience | null;
   /** null: posting-desk.json didn't load. */
@@ -583,6 +691,31 @@ function wentOutLines(items: WentOutItem[] | null, social: Record<string, number
   ];
 }
 
+function byChannelLines(channels: ChannelPosts[] | null | undefined): string[] {
+  if (!channels?.length || channels.every((c) => c.items.length === 0)) return [];
+  const lines = ["BY CHANNEL"];
+  for (const c of channels) {
+    lines.push(`${c.channel}  (${c.items.length ? plural(c.items.length, "post") : "nothing this week"})`);
+    lines.push(...c.items.map((p) => `- ${shortDay(p.at)}, ${p.kind}: ${p.label}`));
+  }
+  return lines;
+}
+
+function upNextLines(plans: ChannelPlan[] | null | undefined): string[] {
+  if (!plans?.length) return [];
+  const lines = [`UP NEXT BY CHANNEL  (next ${UP_NEXT_DAYS} days)`];
+  for (const c of plans) {
+    if (c.paused || !c.configured) {
+      lines.push(`${c.channel}  (${c.paused ? "paused" : "not set up"}, nothing goes out)`);
+      continue;
+    }
+    lines.push(`${c.channel}  (${c.items.length ? `${c.items.length} planned` : "nothing planned"})`);
+    lines.push(...c.items.map((p) => `- ${shortDay(p.day)}, ${p.kind}: ${p.label}`));
+  }
+  lines.push("The plain On This Day post goes out on its own on a day that qualifies, so it isn't listed.");
+  return lines;
+}
+
 function audienceLines(a: Audience | null): string[] {
   if (a === null) return ["AUDIENCE", "- GA didn't answer this week."];
   const change = changeVsAverage(a.users, a.usersBaseline);
@@ -614,9 +747,11 @@ export function composeWeekly(input: WeeklyInput): { subject: string; text: stri
     waitingLines(input.desk),
     comingUpLines(input.comingUp, input.desk),
     queueLines(input.desk, input.week.endMs),
+    upNextLines(input.upNext),
     refillLines(input.desk, input.week.endMs),
     askedLines(input.asked),
     wentOutLines(input.wentOut, input.audience?.social),
+    byChannelLines(input.byChannel),
     audienceLines(input.audience),
     openLines(input.open),
   ].filter((s) => s.length > 0);
@@ -675,7 +810,7 @@ export async function runWeekly(
     getJson<{ concerts?: Array<ConcertLite & { openers?: string[] }> }>("concerts").catch(warn("concerts.json")),
     getJson<{ assets?: MediaAssetLite[] }>("media-index").catch(warn("media-index.json")),
     getJson<{ posts?: Array<{ headline?: string; publishedAt?: string }> }>("liner-notes").catch(warn("liner-notes.json")),
-    getJson<{ posts?: Array<{ artist?: string; showDate?: string; publishedAt?: string }> }>("on-this-day").catch(warn("on-this-day.json")),
+    getJson<{ posts?: Array<{ slug?: string; artist?: string; showDate?: string; publishedAt?: string }> }>("on-this-day").catch(warn("on-this-day.json")),
     getJson<unknown>("posting-desk").catch(warn("posting-desk.json")),
     aeSql<{ day: string; q: string; outcome: string; kind: string; n: string }>(
       env,
@@ -700,10 +835,11 @@ export async function runWeekly(
   }
 
   const desk = readDesk(deskRaw);
+  const upcoming = concerts ? comingUp(concerts.concerts ?? [], media ? (media.assets ?? []) : null, nowMs) : null;
 
   const { subject, text } = composeWeekly({
     week,
-    comingUp: concerts ? comingUp(concerts.concerts ?? [], media ? (media.assets ?? []) : null, nowMs) : null,
+    comingUp: upcoming,
     asked: askRows
       ? askedSummary(
           askRows.map((r) => ({ day: r.day, q: r.q, outcome: r.outcome, kind: r.kind, n: numOf(r.n) })),
@@ -712,6 +848,8 @@ export async function runWeekly(
         )
       : null,
     wentOut: liner && otd ? wentOut(liner.posts ?? [], otd.posts ?? [], week, desk) : null,
+    byChannel: byChannel(desk, otd ? (otd.posts ?? []) : null, week),
+    upNext: upNextByChannel(desk, upcoming, nowMs),
     audience,
     desk,
     open,
