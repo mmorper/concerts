@@ -36,7 +36,12 @@ export class NowSpinningRoom {
     private readonly env: RoomEnv,
   ) {
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair(PING, PONG));
-    ctx.storage.sql.exec(SCHEMA);
+    // The play log's tables. Like every play log write, a failure here must not take the room down.
+    try {
+      ctx.storage.sql.exec(SCHEMA);
+    } catch {
+      console.error("now-spinning: play log setup failed");
+    }
   }
 
   private tz(): string {
@@ -122,7 +127,11 @@ export class NowSpinningRoom {
     if (url.pathname === "/plays") {
       const year = url.searchParams.get("year") ?? "";
       const n = (k: string) => Math.max(0, Number.parseInt(url.searchParams.get(k) ?? "0", 10) || 0);
-      return json(exportYear(this.ctx.storage.sql, year, n("afterPlay"), n("afterSession")));
+      try {
+        return json(exportYear(this.ctx.storage.sql, year, n("afterPlay"), n("afterSession")));
+      } catch {
+        return json({ error: "play log unavailable" }, 503);
+      }
     }
 
     if (url.pathname === "/ws" && req.headers.get("Upgrade")?.toLowerCase() === "websocket") {

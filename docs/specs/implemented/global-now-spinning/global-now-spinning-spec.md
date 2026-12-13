@@ -70,7 +70,7 @@ I need to implement the Now Spinning feature for Morperhaus Concerts.
 - It POSTs {artist, title, album?, artworkUrl?, isrc?} to a new Worker at concerts.morperhaus.org/api/now-spinning
 - The Worker runs the archive lookup (identify(), built on the repo's existing title and act matching utilities) and stores only the current state and the listener's last-seen time in a Durable Object
 - A tvOS app on the Apple TV holds a WebSocket to the Worker and renders the state; a web page does the same for development
-- No play history is kept, anywhere
+- No play history is kept, anywhere (superseded 2026-12-13: a private play log is kept for the annual recap; see docs/specs/future/global-now-spinning-recap.md)
 - The screen never says something the data can't back up
 
 **Key References:**
@@ -524,7 +524,9 @@ interface NowSpinningState {
 
 - **Two values, overwritten.** Durable Object storage holds the current state and the listener's
   status (below), and nothing else. No history, no list, no Analytics Engine rows naming songs.
-  Log the state `kind` only.
+  Log the state `kind` only. *Superseded 2026-12-13 by [the recap spec](../../future/global-now-spinning-recap.md): the room also keeps a private
+  play log in its own SQLite tables, apart from the state. Still no Analytics Engine rows or log
+  lines naming songs.*
 - **Logic apart from the runtime.** The rules in this section live in a pure module
   (`room-logic.ts`: state, event and clock in; new state and next alarm time out). The Durable
   Object class is a thin shell around it. The repo's Workers are tested with plain vitest, with

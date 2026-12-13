@@ -291,6 +291,21 @@ describe("play log", () => {
     }
   });
 
+  it("keeps the room working when the play log's tables can't be created", async () => {
+    const { env, storage } = makeEnv();
+    const exec = storage.sql.exec.bind(storage.sql);
+    storage.sql.exec = () => {
+      throw new Error("disk full");
+    };
+    // A fresh room over the broken database: the constructor must not throw.
+    const room = new NowSpinningRoom({ storage, getWebSockets: () => [], acceptWebSocket: () => {}, setWebSocketAutoResponse: () => {} } as unknown as DurableObjectState, {});
+    const r = await room.fetch(new Request("https://room/ingest", { method: "POST", body: JSON.stringify({ event: "alive" }) }));
+    expect(r.status).toBe(200);
+    expect((await room.fetch(new Request("https://room/plays?year=2027"))).status).toBe(503);
+    storage.sql.exec = exec;
+    expect((await handle(post({ event: "alive" }), env)).status).toBe(200);
+  });
+
   it("never lets a play log failure cost the screen its update", async () => {
     const { env, storage } = makeEnv();
     storage.sql.exec("DROP TABLE plays");

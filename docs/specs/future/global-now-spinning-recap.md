@@ -47,8 +47,8 @@ Rules, pure and tested like `room-logic.ts`:
 - A play ends at a gap, the next song, an unidentified stretch, or a stop. When the room lapses to
   idle because the listener went quiet, the play and session end when it last reported.
 - The same song back within 90 s of a gap is the same play (a quiet passage); later than that it is
-  a second play.
-- A failure writing the log is caught and never costs the screen its update. Workers Logs says only
+  a second play. A resumed play's length includes the quiet passage.
+- A failure creating or writing the log is caught and never costs the screen its update. Workers Logs says only
   that it failed, never a song.
 
 **Reading it.** `GET /api/now-spinning/plays?year=YYYY[&afterPlay=N&afterSession=N]`, pages of
