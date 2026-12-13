@@ -8,6 +8,11 @@ describe("titleKeys", () => {
     expect(titleKeys("Dancing With Myself")).toEqual(["dancing with myself"]);
   });
 
+  it("treats a remix or reissue title as the same song (Apple Music's Substance 2023)", () => {
+    expect(titleKeys("Sub-culture (John Robie Remix) [Substance Edit] [2023 Digital Master]")).toEqual(["sub culture"]);
+    expect(titleKeys("Sub-culture (John Robie Remix) [2023 Remaster]")).toEqual(["sub culture"]);
+  });
+
   it("splits a medley only on a spaced slash", () => {
     expect(titleKeys("Head Over Heels / Broken")).toEqual(["head over heels broken", "head over heels", "broken"]);
     expect(titleKeys("Smart Patrol/Mr. DNA")).toEqual(["smart patrol mr dna"]);
