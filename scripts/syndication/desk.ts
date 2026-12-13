@@ -50,6 +50,13 @@ export interface DeskPostedItem {
   channels: string[];
 }
 
+export interface DeskChannel {
+  channel: string;
+  paused: boolean;
+  /** False when the run has no credentials for it, so it posts nothing there. */
+  configured: boolean;
+}
+
 /** One post reaching one channel: a liner note, or an On This Day post (slug `otd-…`). */
 export interface DeskDelivery {
   slug: string;
@@ -79,11 +86,12 @@ export interface PostingDesk {
    */
   deliveries: DeskDelivery[];
   /**
-   * The channels the scheduled run posts to, and whether each is paused right
-   * now (by its own switch or the global one). A queued note goes to every one
-   * that is not paused. The weekly email's per-channel "up next" reads it.
+   * The channels the scheduled run posts to, whether each is paused right now
+   * (by its own switch or the global one), and whether it has credentials (the
+   * run skips one that has none). A queued note goes to every channel that is
+   * set up and not paused. The weekly email's per-channel "up next" reads it.
    */
-  channels: Array<{ channel: string; paused: boolean }>;
+  channels: DeskChannel[];
 }
 
 /** The fields of a draft file this reads. Note drafts and social drafts share them. */
@@ -115,7 +123,7 @@ export function deriveDesk(input: {
   /** Days kept for an On This Day post. The plan puts no note on one. */
   heldDays?: Set<string>;
   /** The scheduled run's channels and whether each is paused. Defaults to none. */
-  channels?: Array<{ channel: string; paused: boolean }>;
+  channels?: DeskChannel[];
   now: Date;
 }): PostingDesk {
   const { posts, ledger, now } = input;

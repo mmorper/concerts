@@ -305,12 +305,14 @@ function fullInput(): WeeklyInput {
       {
         channel: "Bluesky",
         paused: false,
+        configured: true,
         items: [
           { day: "2026-12-09", kind: "On This Day", label: "Depeche Mode, 1988" },
           { day: "2026-12-11", kind: "Liner note", label: "Garbage six times" },
         ],
       },
-      { channel: "Mastodon", paused: true, items: [] },
+      { channel: "Mastodon", paused: true, configured: true, items: [] },
+      { channel: "X", paused: false, configured: false, items: [] },
     ],
     audience: { ...audienceFromReports(gaReports(), WEEK), spikes: [{ date: "2026-12-04", sessions: 195, normal: 15, topPage: "/how-it-works/now-spinning", topSource: "reddit.com" }] } as Audience,
     desk: {
@@ -362,6 +364,7 @@ describe("composeWeekly", () => {
         "- Wed 9 Dec, On This Day: Depeche Mode, 1988",
         "- Fri 11 Dec, Liner note: Garbage six times",
         "Mastodon  (paused, nothing goes out)",
+        "X  (not set up, nothing goes out)",
         "The plain On This Day post goes out on its own on a day that qualifies, so it isn't listed.",
         "",
         "TIME TO ADD MORE",
@@ -787,9 +790,9 @@ describe("the posting desk in the email", () => {
       ],
       onThisDayReady: ["2026-12-09", "2026-12-13"],
       channels: [
-        { channel: "mastodon", paused: true },
+        { channel: "mastodon", paused: true, configured: true },
         { channel: "bluesky", paused: false },
-        { channel: "instagram", paused: false },
+        { channel: "instagram", paused: false, configured: false },
       ],
     });
     const shows = fullInput().comingUp;
@@ -799,9 +802,9 @@ describe("the posting desk in the email", () => {
       { day: "2026-12-13", kind: "On This Day", label: "your approved post" },
     ];
     expect(upNextByChannel(d, shows, NOW)).toEqual([
-      { channel: "Bluesky", paused: false, items: planned },
-      { channel: "Instagram", paused: false, items: planned },
-      { channel: "Mastodon", paused: true, items: [] },
+      { channel: "Bluesky", paused: false, configured: true, items: planned },
+      { channel: "Instagram", paused: false, configured: false, items: [] },
+      { channel: "Mastodon", paused: true, configured: true, items: [] },
     ]);
   });
 

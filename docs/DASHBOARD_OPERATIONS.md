@@ -95,7 +95,8 @@ Monday to Sunday just ended. Built in `workers/dashboard-refresh/src/weekly.ts`.
   gives the steps to start more: run Story Proposals for ideas, then `/interview` in a session.
   Left out while the queue is long enough, and while the queue file is missing or stale.
 - **Up next by channel:** for each channel, the queued notes and approved On This Day posts
-  planned for the next 7 days, by day. A paused channel says so and lists nothing. The plain On
+  planned for the next 7 days, by day. A paused channel, or one without credentials, says so
+  and lists nothing. The plain On
   This Day post isn't planned ahead, so it isn't listed. Left out while the queue file is missing
   or stale.
 - **What people asked:** Ask questions this week and last, up to 5 of the week's questions (most-asked
@@ -104,7 +105,8 @@ Monday to Sunday just ended. Built in `workers/dashboard-refresh/src/weekly.ts`.
   that week, and visits from social. A note's day is the day it was posted, which can be weeks
   after the date it carries on the site.
 - **By channel:** for each channel, what reached it that week and on which day. A channel that
-  posted in the last two weeks but not this one says "nothing this week".
+  posted in the last two weeks but not this one says "nothing this week". Left out when no
+  channel posted this week.
 - **Audience:** visitors against the 4-week average, returning share, spikes, top sources, pages
   and artists. A spike is a day at 3× the median of the 28 days before it and at least 50 visits.
   Top lists show 3 items, each seen at least 3 times.

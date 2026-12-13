@@ -27,6 +27,9 @@ import { join } from "path";
 
 import { run, loadArchive, DEFAULT_OPTIONS, type RunOptions, type RunSummary } from "./run.ts";
 import { deriveDesk, type DraftLite } from "./desk.ts";
+import { BlueskyAdapter } from "./adapters/bluesky.ts";
+import { MastodonAdapter } from "./adapters/mastodon.ts";
+import { InstagramAdapter } from "./adapters/instagram.ts";
 import { latestShowOf, localTime } from "./drip.ts";
 import { attendedShows } from "../on-this-day/brief.ts";
 import { publishableDays } from "../on-this-day/detect.ts";
@@ -303,7 +306,10 @@ function writeDesk(): void {
     socialDrafts: readDrafts("data/social-drafts"),
     publishedOnThisDay: onThisDay.map((p) => p.slug),
     heldDays: heldDays(sources.concerts, new Date()),
-    channels: IMPLEMENTED_CHANNELS.map((channel) => ({ channel, paused: isChannelPaused(channel, verdict) })),
+    // The same adapters the run builds, asked only whether their credentials are present.
+    channels: [new BlueskyAdapter(), new MastodonAdapter(), new InstagramAdapter()]
+      .filter((a) => IMPLEMENTED_CHANNELS.includes(a.channel))
+      .map((a) => ({ channel: a.channel, paused: isChannelPaused(a.channel, verdict), configured: a.configured() })),
     now: new Date(),
   });
   writeFileSync(deskPath, JSON.stringify(desk, null, 2) + "\n");

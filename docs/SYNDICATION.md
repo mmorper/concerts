@@ -778,8 +778,9 @@ because the run is skipped; the email says so once the file is two days old. The
 - `posted`: liner notes that reached a channel in the last 14 days.
 - `deliveries`: every post, liner note or On This Day, that reached a channel in
   the last 14 days, one row per post per channel with the time it went out.
-- `channels`: the channels the scheduled run posts to, and whether each is
-  paused right now. A queued note goes to every one that isn't.
+- `channels`: the channels the scheduled run posts to, whether each is paused
+  right now, and whether it has credentials. A queued note goes to every one
+  that is set up and not paused.
 
 ## Is it still posting?
 

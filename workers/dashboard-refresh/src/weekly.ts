@@ -290,7 +290,9 @@ export interface UpNextItem {
 export interface ChannelPlan {
   channel: string;
   paused: boolean;
-  /** Empty for a paused channel: nothing goes to it. */
+  /** False: the run has no credentials for it, so nothing goes to it. */
+  configured: boolean;
+  /** Empty for a paused or unconfigured channel: nothing goes to it. */
   items: UpNextItem[];
 }
 
@@ -300,7 +302,7 @@ export const UP_NEXT_DAYS = 7;
 /**
  * What each channel is planned to get in the coming week: the queued liner notes on their planned
  * days, and the days with an approved On This Day post. A note goes to every channel that isn't
- * paused, so the lists match unless one is. The plain On This Day post isn't planned ahead (it goes
+ * paused and has credentials, so the lists match unless one doesn't. The plain On This Day post isn't planned ahead (it goes
  * out on a day that qualifies), so it isn't listed.
  *
  * null when the desk is missing, predates the channel list, or is stale (its planned days can't be
@@ -320,7 +322,10 @@ export function upNextByChannel(desk: PostingDesk | null, shows: UpcomingShow[] 
     }),
   ].sort((a, b) => a.day.localeCompare(b.day));
   return desk.channels
-    .map((c) => ({ channel: SOCIAL[c.channel] ?? c.channel, paused: c.paused, items: c.paused ? [] : items }))
+    .map((c) => {
+      const configured = c.configured !== false;
+      return { channel: SOCIAL[c.channel] ?? c.channel, paused: c.paused, configured, items: c.paused || !configured ? [] : items };
+    })
     .sort((a, b) => a.channel.localeCompare(b.channel));
 }
 
@@ -345,8 +350,11 @@ export interface PostingDesk {
    * post per channel. Absent from a file written before the syndicate job began writing it.
    */
   deliveries?: Array<{ slug: string; channel: string; at: string }>;
-  /** The channels the scheduled run posts to, and whether each is paused. Absent from an older file. */
-  channels?: Array<{ channel: string; paused: boolean }>;
+  /**
+   * The channels the scheduled run posts to, whether each is paused, and whether it has credentials
+   * (absent from a file written before that was added: read as set up). Absent from an older file.
+   */
+  channels?: Array<{ channel: string; paused: boolean; configured?: boolean }>;
 }
 
 /** The fields the email reads, with a missing list read as empty. Anything else is not a desk. */
@@ -697,8 +705,8 @@ function upNextLines(plans: ChannelPlan[] | null | undefined): string[] {
   if (!plans?.length) return [];
   const lines = [`UP NEXT BY CHANNEL  (next ${UP_NEXT_DAYS} days)`];
   for (const c of plans) {
-    if (c.paused) {
-      lines.push(`${c.channel}  (paused, nothing goes out)`);
+    if (c.paused || !c.configured) {
+      lines.push(`${c.channel}  (${c.paused ? "paused" : "not set up"}, nothing goes out)`);
       continue;
     }
     lines.push(`${c.channel}  (${c.items.length ? `${c.items.length} planned` : "nothing planned"})`);

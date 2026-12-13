@@ -137,7 +137,7 @@ describe('what went out', () => {
   })
 
   it('passes the channels and their pause state through, and writes none when given none', () => {
-    const channels = [{ channel: 'bluesky', paused: false }, { channel: 'mastodon', paused: true }]
+    const channels = [{ channel: 'bluesky', paused: false, configured: true }, { channel: 'mastodon', paused: true, configured: false }]
     expect(desk({ channels }).channels).toEqual(channels)
     expect(desk().channels).toEqual([])
   })
