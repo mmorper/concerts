@@ -421,8 +421,9 @@ cron), `src/index.ts` (cron branch, `&alert=weekly`).
 
 - **Acting by replying to an email** (e.g. "pause"). SYNDICATION.md requires a designed write
   path for any control, and an email reply would be an unguarded one.
-- **A Now Spinning "what you spun"** section. The listener keeps no history by design. Adding one
-  is a separate decision.
+- **A Now Spinning "what you spun"** section. The listener kept no history by design. Adding one
+  is a separate decision. *2026-12-13: a private play log now exists
+  ([recap spec](../future/global-now-spinning-recap.md)); a monthly line is its Phase 2.*
 - **Any mail to anyone but the owner.**
 
 ---

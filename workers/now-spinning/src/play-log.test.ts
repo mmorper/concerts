@@ -1,0 +1,133 @@
+import { describe, expect, it } from "vitest";
+import { apply, emptyCursor, EXPORT_PAGE, exportYear, localParts, SCHEMA, step, type LogCursor, type LogEvent, type LogOp, type PlayRow } from "./play-log.js";
+import { fakeSql } from "./test-sql.js";
+
+const TZ = "America/Los_Angeles";
+const T0 = Date.parse("2027-03-06T03:30:00Z"); // 7:30 PM, Friday 5 March 2027, Pacific
+const at = (s: number) => new Date(T0 + s * 1000).toISOString();
+
+const row = (title: string, s: number): PlayRow => ({
+  startedAt: at(s),
+  ...localParts(T0 + s * 1000, TZ),
+  artist: "Depeche Mode",
+  title,
+  album: null,
+  albumYear: null,
+  coverUrl: null,
+  shazamArtist: "Depeche Mode",
+  shazamTitle: title,
+  shazamAlbum: null,
+  isrc: null,
+  shazamId: null,
+  screen: "heard",
+  nights: 1,
+  actKey: "depechemode",
+  songKey: title.toLowerCase(),
+});
+const track = (title: string, s: number): [LogEvent, number] => [{ event: "track", key: title, play: row(title, s) }, s];
+
+/** Run events through `step` and the tables; return every op and the database. */
+function run(events: [LogEvent, number][], cursor: LogCursor = emptyCursor()) {
+  const sql = fakeSql();
+  sql.exec(SCHEMA);
+  const ops: LogOp[] = [];
+  for (const [ev, s] of events) {
+    const out = step(cursor, ev, at(s));
+    cursor = out.cursor;
+    ops.push(...out.ops);
+    apply(sql, out.ops, TZ);
+  }
+  const plays = sql.exec("SELECT * FROM plays ORDER BY id").toArray();
+  const sessions = sql.exec("SELECT * FROM sessions ORDER BY id").toArray();
+  return { ops, cursor, plays, sessions, sql };
+}
+
+describe("localParts", () => {
+  it("gives the date and time in the home's time zone", () => {
+    expect(localParts(T0, TZ)).toEqual({ localDate: "2027-03-05", localTime: "19:30" });
+    expect(localParts(Date.parse("2027-01-01T07:59:00Z"), TZ)).toEqual({ localDate: "2026-12-31", localTime: "23:59" });
+  });
+});
+
+describe("step", () => {
+  it("logs a song once however often the listener re-reports it", () => {
+    const { plays, sessions } = run([track("A", 0), track("A", 60), track("A", 120), track("B", 200), [{ event: "stopped" }, 400]]);
+    expect(plays.map((p) => [p.title, p.seconds])).toEqual([
+      ["A", 200],
+      ["B", 200],
+    ]);
+    expect(plays.every((p) => p.session_id === 1)).toBe(true);
+    expect(sessions).toHaveLength(1);
+    expect(sessions[0]).toMatchObject({ local_date: "2027-03-05", local_time: "19:30", ended_at: at(400) });
+  });
+
+  it("ends a play at a gap, and keeps the session open across the gap", () => {
+    const { plays, sessions } = run([track("A", 0), [{ event: "gap" }, 180], track("B", 190)]);
+    expect(plays[0]).toMatchObject({ title: "A", seconds: 180, ended_at: at(180) });
+    expect(plays[1]).toMatchObject({ title: "B", ended_at: null, session_id: 1 });
+    expect(sessions[0].ended_at).toBeNull();
+  });
+
+  it("treats the same song back soon after a gap as the same play (a quiet passage)", () => {
+    const { plays } = run([track("A", 0), [{ event: "gap" }, 60], track("A", 80), [{ event: "stopped" }, 240]]);
+    expect(plays).toHaveLength(1);
+    expect(plays[0]).toMatchObject({ seconds: 240 });
+  });
+
+  it("counts the same song played again later as a second play", () => {
+    const { plays } = run([track("A", 0), [{ event: "gap" }, 200], track("A", 400)]);
+    expect(plays).toHaveLength(2);
+  });
+
+  it("adds music it couldn't identify to the session's unmatched time", () => {
+    const { plays, sessions } = run([
+      [{ event: "unmatched" }, 0],
+      [{ event: "unmatched" }, 60],
+      track("A", 100),
+      [{ event: "unmatched" }, 300],
+      [{ event: "stopped" }, 450],
+    ]);
+    expect(plays[0]).toMatchObject({ title: "A", seconds: 200 });
+    expect(sessions).toHaveLength(1);
+    expect(sessions[0].unmatched_seconds).toBe(250);
+  });
+
+  it("closes everything where the listener last reported when the room lapses", () => {
+    const { plays, sessions, cursor } = run([track("A", 0), [{ event: "lapsed", at: at(60) }, 240]]);
+    expect(plays[0]).toMatchObject({ ended_at: at(60), seconds: 60 });
+    expect(sessions[0].ended_at).toBe(at(60));
+    expect(cursor).toEqual(emptyCursor());
+  });
+
+  it("starts a new session after a stop", () => {
+    const { plays, sessions } = run([track("A", 0), [{ event: "stopped" }, 100], track("B", 5000)]);
+    expect(sessions).toHaveLength(2);
+    expect(plays[1].session_id).toBe(2);
+  });
+
+  it("does nothing for a stop or gap with nothing playing", () => {
+    expect(run([[{ event: "stopped" }, 0], [{ event: "gap" }, 10]]).ops).toEqual([]);
+  });
+
+  it("never mutates its input", () => {
+    const c = emptyCursor();
+    step(c, track("A", 0)[0], at(0));
+    expect(c).toEqual(emptyCursor());
+  });
+});
+
+describe("exportYear", () => {
+  it("returns a year by local date, in pages", () => {
+    const events: [LogEvent, number][] = [];
+    for (let i = 0; i < EXPORT_PAGE + 3; i++) events.push(track(`S${i}`, i * 200));
+    const { sql } = run(events);
+    const first = exportYear(sql, "2027", 0, 0);
+    expect(first.plays).toHaveLength(EXPORT_PAGE);
+    expect(first.next).toEqual({ afterPlay: EXPORT_PAGE, afterSession: 1 });
+    const second = exportYear(sql, "2027", first.next!.afterPlay, first.next!.afterSession);
+    expect(second.plays).toHaveLength(3);
+    expect(second.sessions).toHaveLength(0);
+    expect(second.next).toBeNull();
+    expect(exportYear(sql, "2026", 0, 0).plays).toHaveLength(0);
+  });
+});

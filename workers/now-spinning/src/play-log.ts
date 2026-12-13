@@ -1,0 +1,309 @@
+/**
+ * The play log: one row per song played, grouped into listening sessions, kept for the annual
+ * Now Spinning recap.
+ *
+ * Like room-logic.ts, the rules are pure (a small cursor, an event and the clock in; a new cursor
+ * and a list of writes out), so they're tested without the Workers runtime. room.ts carries the
+ * writes out on the Durable Object's own SQLite database.
+ *
+ * Privacy: the log is read only through the export token (index.ts), by the private job that
+ * copies it into the owner's private repo. Nothing here reaches the site, the displays, Workers
+ * Logs or Analytics Engine.
+ *
+ * Spec: docs/specs/future/global-now-spinning-recap.md §The play log
+ */
+
+import { actKey, foldSongTitle } from "./match.js";
+import type { Track, TrackInput } from "./types.js";
+
+/**
+ * The same song back within this long after a gap is the same play: a quiet passage the listener
+ * took for a gap between songs. Longer than that, it's the song played again.
+ */
+export const RESUME_MS = 90_000;
+
+/** Kept in Durable Object storage next to the room's state. */
+export interface LogCursor {
+  /** A session is open. */
+  session: boolean;
+  /** The last play's key (Shazam id, or act and folded title). */
+  playKey: string | null;
+  /** The last play hasn't ended. */
+  playOpen: boolean;
+  /** When the last play ended, if it has. */
+  playEndedAt: string | null;
+  /** Music the listener couldn't identify started at this time, and hasn't stopped. */
+  unmatchedSince: string | null;
+}
+
+export const emptyCursor = (): LogCursor => ({ session: false, playKey: null, playOpen: false, playEndedAt: null, unmatchedSince: null });
+
+/** One row of the `plays` table, apart from its id, session and end. */
+export interface PlayRow {
+  startedAt: string;
+  /** In the home's time zone. */
+  localDate: string;
+  localTime: string;
+  /** What the screen showed: the archive's spelling when it matched. */
+  artist: string;
+  title: string;
+  album: string | null;
+  albumYear: string | null;
+  coverUrl: string | null;
+  /** What Shazam said. */
+  shazamArtist: string;
+  shazamTitle: string;
+  shazamAlbum: string | null;
+  isrc: string | null;
+  shazamId: string | null;
+  /** The archive's answer: the screen kind, and how many nights it listed. */
+  screen: Track["screen"];
+  nights: number;
+  /** For counting across spellings. */
+  actKey: string;
+  songKey: string;
+}
+
+export type LogOp =
+  | { op: "openSession"; at: string }
+  | { op: "closeSession"; at: string }
+  | { op: "openPlay"; play: PlayRow }
+  | { op: "reopenPlay" }
+  | { op: "closePlay"; at: string }
+  | { op: "unmatched"; seconds: number };
+
+/** What happened, as the log needs to know it. */
+export type LogEvent =
+  | { event: "track"; key: string; play: PlayRow }
+  | { event: "gap" }
+  | { event: "unmatched" }
+  | { event: "stopped" }
+  /** The room went idle on its own (the listener stopped reporting); `at` is when it last did. */
+  | { event: "lapsed"; at: string };
+
+/** "2027-01-01" and "19:42" in `tz`. */
+export function localParts(ms: number, tz: string): { localDate: string; localTime: string } {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: tz,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).formatToParts(ms);
+  const p = (type: Intl.DateTimeFormatPartTypes) => parts.find((x) => x.type === type)?.value ?? "";
+  return { localDate: `${p("year")}-${p("month")}-${p("day")}`, localTime: `${p("hour")}:${p("minute")}` };
+}
+
+/** The row for a song, from what the listener sent and what the archive answered. */
+export function playRow(input: TrackInput & { isrc?: string }, shazamId: string | undefined, track: Track, nowMs: number, tz: string): PlayRow {
+  return {
+    startedAt: new Date(nowMs).toISOString(),
+    ...localParts(nowMs, tz),
+    artist: track.artist,
+    title: track.title,
+    album: track.album?.title ?? null,
+    albumYear: track.album?.year ?? null,
+    coverUrl: track.album?.coverUrl ?? null,
+    shazamArtist: input.artist,
+    shazamTitle: input.title,
+    shazamAlbum: input.album ?? null,
+    isrc: input.isrc ?? null,
+    shazamId: shazamId ?? null,
+    screen: track.screen,
+    nights: track.nights.length + track.moreNights,
+    actKey: actKey(input.artist),
+    songKey: foldSongTitle(input.title),
+  };
+}
+
+/** Apply one event. Never mutates its input. */
+export function step(cursor: LogCursor, ev: LogEvent, nowIso: string): { cursor: LogCursor; ops: LogOp[] } {
+  const c: LogCursor = { ...cursor };
+  const ops: LogOp[] = [];
+
+  const endUnmatched = (at: string) => {
+    if (!c.unmatchedSince) return;
+    const seconds = Math.round((Date.parse(at) - Date.parse(c.unmatchedSince)) / 1000);
+    if (seconds > 0) ops.push({ op: "unmatched", seconds });
+    c.unmatchedSince = null;
+  };
+  const closePlay = (at: string) => {
+    if (!c.playOpen) return;
+    ops.push({ op: "closePlay", at });
+    c.playOpen = false;
+    c.playEndedAt = at;
+  };
+  const openSession = (at: string) => {
+    if (c.session) return;
+    ops.push({ op: "openSession", at });
+    c.session = true;
+  };
+  const endSession = (at: string) => {
+    endUnmatched(at);
+    closePlay(at);
+    if (c.session) ops.push({ op: "closeSession", at });
+    Object.assign(c, emptyCursor());
+  };
+
+  switch (ev.event) {
+    case "track": {
+      endUnmatched(nowIso);
+      openSession(nowIso);
+      if (c.playOpen && c.playKey === ev.key) break; // the same song, still playing
+      const resumes =
+        !c.playOpen && c.playKey === ev.key && c.playEndedAt !== null && Date.parse(nowIso) - Date.parse(c.playEndedAt) <= RESUME_MS;
+      if (resumes) {
+        ops.push({ op: "reopenPlay" });
+        c.playOpen = true;
+        c.playEndedAt = null;
+        break;
+      }
+      closePlay(nowIso);
+      ops.push({ op: "openPlay", play: ev.play });
+      c.playKey = ev.key;
+      c.playOpen = true;
+      c.playEndedAt = null;
+      break;
+    }
+    case "gap":
+      endUnmatched(nowIso);
+      closePlay(nowIso);
+      break;
+    case "unmatched":
+      closePlay(nowIso);
+      openSession(nowIso);
+      if (!c.unmatchedSince) c.unmatchedSince = nowIso;
+      break;
+    case "stopped":
+      endSession(nowIso);
+      break;
+    case "lapsed":
+      endSession(ev.at);
+      break;
+  }
+  return { cursor: c, ops };
+}
+
+// ── The tables ─────────────────────────────────────────────────────────────────
+
+export const SCHEMA = `
+CREATE TABLE IF NOT EXISTS sessions (
+  id INTEGER PRIMARY KEY,
+  started_at TEXT NOT NULL,
+  ended_at TEXT,
+  local_date TEXT NOT NULL,
+  local_time TEXT NOT NULL,
+  unmatched_seconds INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS plays (
+  id INTEGER PRIMARY KEY,
+  session_id INTEGER,
+  started_at TEXT NOT NULL,
+  ended_at TEXT,
+  seconds INTEGER,
+  local_date TEXT NOT NULL,
+  local_time TEXT NOT NULL,
+  artist TEXT NOT NULL,
+  title TEXT NOT NULL,
+  album TEXT,
+  album_year TEXT,
+  cover_url TEXT,
+  shazam_artist TEXT NOT NULL,
+  shazam_title TEXT NOT NULL,
+  shazam_album TEXT,
+  isrc TEXT,
+  shazam_id TEXT,
+  screen TEXT NOT NULL,
+  nights INTEGER NOT NULL,
+  act_key TEXT NOT NULL,
+  song_key TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS plays_local_date ON plays (local_date);
+CREATE INDEX IF NOT EXISTS sessions_local_date ON sessions (local_date);
+`;
+
+/** The part of the runtime's SqlStorage this module uses. */
+export interface Sql {
+  exec(query: string, ...bindings: unknown[]): { toArray(): Record<string, unknown>[] };
+}
+
+/** Carry out the writes `step` asked for. */
+export function apply(sql: Sql, ops: LogOp[], tz: string): void {
+  for (const o of ops) {
+    switch (o.op) {
+      case "openSession": {
+        const { localDate, localTime } = localParts(Date.parse(o.at), tz);
+        sql.exec("INSERT INTO sessions (started_at, local_date, local_time) VALUES (?, ?, ?)", o.at, localDate, localTime);
+        break;
+      }
+      case "closeSession":
+        sql.exec("UPDATE sessions SET ended_at = ? WHERE ended_at IS NULL", o.at);
+        break;
+      case "openPlay": {
+        const p = o.play;
+        sql.exec(
+          `INSERT INTO plays (session_id, started_at, local_date, local_time, artist, title, album, album_year, cover_url,
+             shazam_artist, shazam_title, shazam_album, isrc, shazam_id, screen, nights, act_key, song_key)
+           VALUES ((SELECT MAX(id) FROM sessions WHERE ended_at IS NULL), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          p.startedAt,
+          p.localDate,
+          p.localTime,
+          p.artist,
+          p.title,
+          p.album,
+          p.albumYear,
+          p.coverUrl,
+          p.shazamArtist,
+          p.shazamTitle,
+          p.shazamAlbum,
+          p.isrc,
+          p.shazamId,
+          p.screen,
+          p.nights,
+          p.actKey,
+          p.songKey,
+        );
+        break;
+      }
+      case "reopenPlay":
+        sql.exec("UPDATE plays SET ended_at = NULL, seconds = NULL WHERE id = (SELECT MAX(id) FROM plays)");
+        break;
+      case "closePlay":
+        sql.exec(
+          `UPDATE plays SET ended_at = ?, seconds = MAX(0, CAST(ROUND((julianday(?) - julianday(started_at)) * 86400) AS INTEGER))
+           WHERE ended_at IS NULL`,
+          o.at,
+          o.at,
+        );
+        break;
+      case "unmatched":
+        sql.exec("UPDATE sessions SET unmatched_seconds = unmatched_seconds + ? WHERE id = (SELECT MAX(id) FROM sessions WHERE ended_at IS NULL)", o.seconds);
+        break;
+    }
+  }
+}
+
+/** At most this many rows of each kind in one export page. */
+export const EXPORT_PAGE = 500;
+
+/**
+ * One page of a year's log (by local date), for the private copy job. Plays and sessions are
+ * paged separately: pass the last id of each from the page before.
+ */
+export function exportYear(sql: Sql, year: string, afterPlay: number, afterSession: number) {
+  const plays = sql
+    .exec("SELECT * FROM plays WHERE local_date LIKE ? AND id > ? ORDER BY id LIMIT ?", `${year}-%`, afterPlay, EXPORT_PAGE)
+    .toArray();
+  const sessions = sql
+    .exec("SELECT * FROM sessions WHERE local_date LIKE ? AND id > ? ORDER BY id LIMIT ?", `${year}-%`, afterSession, EXPORT_PAGE)
+    .toArray();
+  const last = (rows: Record<string, unknown>[], after: number) => (rows.length ? Number(rows[rows.length - 1].id) : after);
+  return {
+    year,
+    plays,
+    sessions,
+    next: plays.length === EXPORT_PAGE || sessions.length === EXPORT_PAGE ? { afterPlay: last(plays, afterPlay), afterSession: last(sessions, afterSession) } : null,
+  };
+}

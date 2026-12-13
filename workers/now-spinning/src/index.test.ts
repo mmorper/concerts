@@ -9,18 +9,25 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { handle, resetManifestCache, type Env } from "./index.js";
 import { NowSpinningRoom } from "./room.js";
 import { FIXTURE_DIR } from "./test-loader.js";
+import { fakeSql } from "./test-sql.js";
 
 const INGEST = "a".repeat(64);
 const DISPLAY = "b".repeat(64);
+const EXPORT = "c".repeat(64);
 const DATA = "https://concerts.morperhaus.org/data";
 
 class FakeStorage {
   map = new Map<string, unknown>();
   alarm: number | null = null;
+  sql = fakeSql();
+  transactionSync<T>(fn: () => T): T {
+    return fn();
+  }
   async get<T>(k: string): Promise<T | undefined> {
     return this.map.has(k) ? structuredClone(this.map.get(k) as T) : undefined;
   }
-  async put(entries: Record<string, unknown>): Promise<void> {
+  async put(entries: Record<string, unknown> | string, value?: unknown): Promise<void> {
+    if (typeof entries === "string") entries = { [entries]: value };
     for (const [k, v] of Object.entries(entries)) this.map.set(k, structuredClone(v));
   }
   async setAlarm(t: number): Promise<void> {
@@ -57,6 +64,7 @@ function makeEnv(overrides: Partial<Env> = {}) {
     NOW_SPINNING_ROOM: ns,
     NOW_SPINNING_INGEST_TOKEN: INGEST,
     NOW_SPINNING_DISPLAY_TOKEN: DISPLAY,
+    NOW_SPINNING_EXPORT_TOKEN: EXPORT,
     DATA_BASE_URL: DATA,
     DISPLAY_TZ: "America/Los_Angeles",
     ...overrides,
@@ -185,11 +193,12 @@ describe("ingest", () => {
     expect(((await r.json()) as { track: { screen: string } }).track.screen).toBe("unknown");
   });
 
-  it("holds exactly two keys however many songs arrive", async () => {
+  it("holds exactly three keys however many songs arrive; the songs go to the play log", async () => {
     const { env, storage } = makeEnv();
     for (let i = 0; i < 100; i++) await handle(post({ event: "track", artist: "Depeche Mode", title: `Song ${i}`, shazamId: String(i) }), env);
-    expect([...storage.map.keys()].sort()).toEqual(["listener", "state"]);
+    expect([...storage.map.keys()].sort()).toEqual(["listener", "log", "state"]);
     expect(JSON.stringify([...storage.map.values()])).not.toContain("Song 98");
+    expect(storage.sql.exec("SELECT COUNT(*) AS n FROM plays").toArray()[0].n).toBe(100);
   });
 
   it("reports health with no song data", async () => {
@@ -218,6 +227,91 @@ describe("ingest", () => {
     vi.useRealTimers();
     const state = (await (await handle(req("/api/now-spinning", { token: DISPLAY }), env)).json()) as { kind: string };
     expect(state.kind).toBe("idle");
+  });
+});
+
+describe("play log", () => {
+  const exportReq = (query: string, token = EXPORT) => req(`/api/now-spinning/plays?${query}`, { token });
+  const year = () => new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", year: "numeric" }).format(Date.now());
+
+  it("records each play with its date and time, and a session, and exports them by year", async () => {
+    const { env } = makeEnv();
+    await handle(post({ event: "track", artist: "Depeche Mode", title: "Everything Counts (Remastered 2006)", isrc: "GBAJH0602184", shazamId: "1" }), env);
+    await handle(post({ event: "track", artist: "Depeche Mode", title: "Everything Counts (Remastered 2006)", shazamId: "1" }), env);
+    await handle(post({ event: "gap" }), env);
+    await handle(post({ event: "track", artist: "Depeche Mode", title: "Enjoy the Silence", shazamId: "2" }), env);
+    await handle(post({ event: "stopped" }), env);
+
+    const r = await handle(exportReq(`year=${year()}`), env);
+    expect(r.status).toBe(200);
+    const body = (await r.json()) as { plays: Record<string, unknown>[]; sessions: Record<string, unknown>[]; next: unknown };
+    expect(body.plays).toHaveLength(2);
+    expect(body.plays[0]).toMatchObject({
+      title: "Everything Counts",
+      shazam_title: "Everything Counts (Remastered 2006)",
+      isrc: "GBAJH0602184",
+      screen: "heard",
+      act_key: "depechemode",
+      session_id: 1,
+    });
+    expect(body.plays[0].local_date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(body.plays[0].local_time).toMatch(/^\d{2}:\d{2}$/);
+    expect(body.plays[0].ended_at).toBeTruthy();
+    expect(body.plays[1].ended_at).toBeTruthy();
+    expect(body.sessions).toHaveLength(1);
+    expect(body.sessions[0].ended_at).toBeTruthy();
+    expect(body.next).toBeNull();
+
+    expect(((await (await handle(exportReq("year=1999"), env)).json()) as { plays: unknown[] }).plays).toHaveLength(0);
+  });
+
+  it("closes the play and the session when the listener goes quiet and the room lapses to idle", async () => {
+    const { env, roomObj } = makeEnv();
+    await handle(post({ event: "track", artist: "Depeche Mode", title: "Enjoy the Silence" }), env);
+    vi.useFakeTimers({ now: Date.now() + 3 * 60_000 + 1 });
+    await roomObj.alarm();
+    vi.useRealTimers();
+    const body = (await (await handle(exportReq(`year=${year()}`), env)).json()) as { plays: Record<string, unknown>[]; sessions: Record<string, unknown>[] };
+    expect(body.plays[0].ended_at).toBeTruthy();
+    expect(body.sessions[0].ended_at).toBeTruthy();
+  });
+
+  it("is read only with the export token, and fails closed without one", async () => {
+    const { env } = makeEnv();
+    expect((await handle(exportReq(`year=2027`, DISPLAY), env)).status).toBe(401);
+    expect((await handle(exportReq(`year=2027`, INGEST), env)).status).toBe(401);
+    expect((await handle(req("/api/now-spinning/plays?year=2027"), env)).status).toBe(401);
+    expect((await handle(exportReq("year=27"), env)).status).toBe(400);
+    expect((await handle(exportReq("year=2027&afterPlay=-1"), env)).status).toBe(400);
+    for (const t of [undefined, INGEST, DISPLAY]) {
+      const e = makeEnv({ NOW_SPINNING_EXPORT_TOKEN: t }).env;
+      expect((await handle(exportReq("year=2027"), e)).status).toBe(503);
+      // Everything else still works.
+      expect((await handle(post({ event: "alive" }), e)).status).toBe(200);
+    }
+  });
+
+  it("keeps the room working when the play log's tables can't be created", async () => {
+    const { env, storage } = makeEnv();
+    const exec = storage.sql.exec.bind(storage.sql);
+    storage.sql.exec = () => {
+      throw new Error("disk full");
+    };
+    // A fresh room over the broken database: the constructor must not throw.
+    const room = new NowSpinningRoom({ storage, getWebSockets: () => [], acceptWebSocket: () => {}, setWebSocketAutoResponse: () => {} } as unknown as DurableObjectState, {});
+    const r = await room.fetch(new Request("https://room/ingest", { method: "POST", body: JSON.stringify({ event: "alive" }) }));
+    expect(r.status).toBe(200);
+    expect((await room.fetch(new Request("https://room/plays?year=2027"))).status).toBe(503);
+    storage.sql.exec = exec;
+    expect((await handle(post({ event: "alive" }), env)).status).toBe(200);
+  });
+
+  it("never lets a play log failure cost the screen its update", async () => {
+    const { env, storage } = makeEnv();
+    storage.sql.exec("DROP TABLE plays");
+    const r = await handle(post({ event: "track", artist: "Depeche Mode", title: "Enjoy the Silence" }), env);
+    expect(r.status).toBe(200);
+    expect(((await r.json()) as { kind: string }).kind).toBe("track");
   });
 });
 

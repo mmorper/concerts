@@ -35,7 +35,7 @@ tvOS app on the Apple TV that shows it.
 | Cloud or local | **Cloud.** The Worker plus a Durable Object holds the state. The Pi only captures and identifies. |
 | Zone 2 | Free to use. |
 | Video routing | Already done: the AV7703 sends the Apple TV picture to the TV while Phono plays. |
-| Play history | **None.** No log of vinyl plays is kept anywhere (see [Privacy](#privacy)). |
+| Play history | **None.** No log of vinyl plays is kept anywhere (see [Privacy](#privacy)). *Superseded 2026-12-13: a private play log is now kept for the annual recap; see [global-now-spinning-recap.md](../../future/global-now-spinning-recap.md).* |
 | Display | **A tvOS app on the Apple TV**, named Morperhaus Now Spinning. The web page is the development display and the fallback. |
 | Getting the app onto the Apple TV | One Apple TV, the one in the living room. Installed from Xcode, and reinstalled once a year. Mike has a paid Apple developer account. |
 | What v7.0.0 means | A record plays and the tvOS app shows it on the TV: the index, the Worker, the Pi listener and the app, working end to end. |
@@ -70,7 +70,7 @@ I need to implement the Now Spinning feature for Morperhaus Concerts.
 - It POSTs {artist, title, album?, artworkUrl?, isrc?} to a new Worker at concerts.morperhaus.org/api/now-spinning
 - The Worker runs the archive lookup (identify(), built on the repo's existing title and act matching utilities) and stores only the current state and the listener's last-seen time in a Durable Object
 - A tvOS app on the Apple TV holds a WebSocket to the Worker and renders the state; a web page does the same for development
-- No play history is kept, anywhere
+- No play history is kept, anywhere (superseded 2026-12-13: a private play log is kept for the annual recap; see docs/specs/future/global-now-spinning-recap.md)
 - The screen never says something the data can't back up
 
 **Key References:**
@@ -524,7 +524,9 @@ interface NowSpinningState {
 
 - **Two values, overwritten.** Durable Object storage holds the current state and the listener's
   status (below), and nothing else. No history, no list, no Analytics Engine rows naming songs.
-  Log the state `kind` only.
+  Log the state `kind` only. *Superseded 2026-12-13 by [the recap spec](../../future/global-now-spinning-recap.md): the room also keeps a private
+  play log in its own SQLite tables, apart from the state. Still no Analytics Engine rows or log
+  lines naming songs.*
 - **Logic apart from the runtime.** The rules in this section live in a pure module
   (`room-logic.ts`: state, event and clock in; new state and next alarm time out). The Durable
   Object class is a thin shell around it. The repo's Workers are tested with plain vitest, with
@@ -1098,6 +1100,7 @@ The listener records the two channels as stereo and downmixes to mono itself.
 - The Pi only listens to the receiver's line output. There is no microphone anywhere. Zone 2 is
   set to Phono, so the Phono input is all it can ever hear, and it listens only while the main
   zone is on Phono (or, if it can't reach the receiver, only when that line carries sound).
+- *Superseded 2026-12-13 by [the recap spec](../../future/global-now-spinning-recap.md): the Worker now keeps a private play log, read only with its own export token. The rest of this section still holds.*
 - **We keep no play history.** The Worker holds only the current state and overwrites it. The
   one other thing it stores is when the listener last checked in, which names no song.
   Nothing is logged per song, and nothing goes to Analytics Engine or GA4. Stopping the record
