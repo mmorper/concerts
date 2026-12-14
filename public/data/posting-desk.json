@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T07:57:57.418Z",
+  "generatedAt": "2026-12-14T01:32:23.578Z",
   "zone": "America/Los_Angeles",
   "queue": [
     {
@@ -146,6 +146,70 @@
         "instagram",
         "mastodon"
       ]
+    }
+  ],
+  "deliveries": [
+    {
+      "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
+      "channel": "bluesky",
+      "at": "2026-12-06T20:15:34.512Z"
+    },
+    {
+      "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
+      "channel": "mastodon",
+      "at": "2026-12-06T20:18:34.510Z"
+    },
+    {
+      "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
+      "channel": "instagram",
+      "at": "2026-12-06T20:21:24.136Z"
+    },
+    {
+      "slug": "otd-2026-12-09",
+      "channel": "bluesky",
+      "at": "2026-12-09T11:04:11.466Z"
+    },
+    {
+      "slug": "otd-2026-12-09",
+      "channel": "mastodon",
+      "at": "2026-12-09T11:04:51.043Z"
+    },
+    {
+      "slug": "otd-2026-12-09",
+      "channel": "instagram",
+      "at": "2026-12-09T11:06:13.904Z"
+    },
+    {
+      "slug": "eight-years-of-shows-around-washington",
+      "channel": "bluesky",
+      "at": "2026-12-12T07:38:52.715Z"
+    },
+    {
+      "slug": "eight-years-of-shows-around-washington",
+      "channel": "mastodon",
+      "at": "2026-12-12T07:40:52.453Z"
+    },
+    {
+      "slug": "eight-years-of-shows-around-washington",
+      "channel": "instagram",
+      "at": "2026-12-12T07:43:39.177Z"
+    }
+  ],
+  "channels": [
+    {
+      "channel": "bluesky",
+      "paused": false,
+      "configured": true
+    },
+    {
+      "channel": "mastodon",
+      "paused": false,
+      "configured": true
+    },
+    {
+      "channel": "instagram",
+      "paused": false,
+      "configured": true
     }
   ]
 }
