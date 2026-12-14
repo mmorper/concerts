@@ -44,6 +44,10 @@ SQLite database; the log is two tables in it, so there is no new Cloudflare reso
 Rules, pure and tested like `room-logic.ts`:
 
 - The listener re-reports a song about once a minute; it is logged once.
+- The same title back to back is one play under a different Shazam id when one of the two
+  namings is one the archive couldn't place (seen 2026-12-13: an act named in another script for a
+  few clips). The play keeps the naming the archive knew best, Shazam's fields included. The same
+  title by two acts the archive does place stays two plays.
 - A play ends at a gap, the next song, an unidentified stretch, or a stop. When the room lapses to
   idle because the listener went quiet, the play and session end when it last reported.
 - The same song back within 90 s of a gap is the same play (a quiet passage); later than that it is

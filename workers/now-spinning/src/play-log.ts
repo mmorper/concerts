@@ -34,9 +34,30 @@ export interface LogCursor {
   playEndedAt: string | null;
   /** Music the listener couldn't identify started at this time, and hasn't stopped. */
   unmatchedSince: string | null;
+  /**
+   * The last play's folded title, and how well the archive knew it (playRank). Optional only
+   * because cursors stored before they existed lack them.
+   */
+  playSong?: string | null;
+  playRank?: number;
 }
 
-export const emptyCursor = (): LogCursor => ({ session: false, playKey: null, playOpen: false, playEndedAt: null, unmatchedSince: null });
+export const emptyCursor = (): LogCursor => ({
+  session: false,
+  playKey: null,
+  playOpen: false,
+  playEndedAt: null,
+  unmatchedSince: null,
+  playSong: null,
+  playRank: 0,
+});
+
+/**
+ * How well the archive knew a song: 0 when it couldn't say (`unknown`), 1 when it knows nothing of
+ * the act (`none`), 2 when it matched. Shazam sometimes names the same recording differently from
+ * one clip to the next (an act's name in another script, say); the best-known naming is kept.
+ */
+export const rankOf = (screen: Track["screen"]): number => (screen === "unknown" ? 0 : screen === "none" ? 1 : 2);
 
 /** One row of the `plays` table, apart from its id, session and end. */
 export interface PlayRow {
@@ -69,6 +90,11 @@ export type LogOp =
   | { op: "closeSession"; at: string }
   | { op: "openPlay"; play: PlayRow }
   | { op: "reopenPlay" }
+  /**
+   * The play still going is the same song, better named: rewrite what it says (the TV's names, the
+   * archive's answer and Shazam's naming of the better clip), not when.
+   */
+  | { op: "improvePlay"; play: PlayRow }
   | { op: "closePlay"; at: string }
   | { op: "unmatched"; seconds: number };
 
@@ -151,18 +177,39 @@ export function step(cursor: LogCursor, ev: LogEvent, nowIso: string): { cursor:
     case "track": {
       endUnmatched(nowIso);
       openSession(nowIso);
-      if (c.playOpen && c.playKey === ev.key) break; // the same song, still playing
-      const resumes =
-        !c.playOpen && c.playKey === ev.key && c.playEndedAt !== null && Date.parse(nowIso) - Date.parse(c.playEndedAt) <= RESUME_MS;
+      // The same song: the same Shazam id; or the same title where one of the two namings is one the
+      // archive couldn't place (Shazam can give one recording two ids, one with the act's name in
+      // another script, and switch between them clip to clip). Two namings the archive placed are
+      // two acts, so the same title by both stays two plays. A cursor from before playSong existed
+      // matches on the id alone until its next play.
+      const sameTitle = !!ev.play.songKey && c.playSong === ev.play.songKey;
+      const eitherUnplaced = (c.playRank ?? 2) === 0 || rankOf(ev.play.screen) === 0;
+      const same = c.playKey === ev.key || (sameTitle && eitherUnplaced);
+      const improve = () => {
+        const rank = rankOf(ev.play.screen);
+        if (rank > (c.playRank ?? 2)) { // an old cursor: assume the best, and rewrite nothing
+          ops.push({ op: "improvePlay", play: ev.play });
+          c.playRank = rank;
+          c.playKey = ev.key;
+        }
+      };
+      if (c.playOpen && same) {
+        improve(); // still playing
+        break;
+      }
+      const resumes = !c.playOpen && same && c.playEndedAt !== null && Date.parse(nowIso) - Date.parse(c.playEndedAt) <= RESUME_MS;
       if (resumes) {
         ops.push({ op: "reopenPlay" });
         c.playOpen = true;
         c.playEndedAt = null;
+        improve();
         break;
       }
       closePlay(nowIso);
       ops.push({ op: "openPlay", play: ev.play });
       c.playKey = ev.key;
+      c.playSong = ev.play.songKey;
+      c.playRank = rankOf(ev.play.screen);
       c.playOpen = true;
       c.playEndedAt = null;
       break;
@@ -250,6 +297,29 @@ export function apply(sql: Sql, ops: LogOp[], tz: string): void {
           p.startedAt,
           p.localDate,
           p.localTime,
+          p.artist,
+          p.title,
+          p.album,
+          p.albumYear,
+          p.coverUrl,
+          p.shazamArtist,
+          p.shazamTitle,
+          p.shazamAlbum,
+          p.isrc,
+          p.shazamId,
+          p.screen,
+          p.nights,
+          p.actKey,
+          p.songKey,
+        );
+        break;
+      }
+      case "improvePlay": {
+        const p = o.play;
+        sql.exec(
+          `UPDATE plays SET artist = ?, title = ?, album = ?, album_year = ?, cover_url = ?, shazam_artist = ?, shazam_title = ?,
+             shazam_album = ?, isrc = ?, shazam_id = ?, screen = ?, nights = ?, act_key = ?, song_key = ?
+           WHERE id = (SELECT MAX(id) FROM plays)`,
           p.artist,
           p.title,
           p.album,

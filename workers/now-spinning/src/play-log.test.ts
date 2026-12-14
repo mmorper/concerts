@@ -74,6 +74,53 @@ describe("step", () => {
     expect(plays[0]).toMatchObject({ seconds: 240 });
   });
 
+  it("keeps one play when Shazam switches between two namings of the same song, and keeps the better one", () => {
+    // Seen 2026-12-13: an act's name in another script, under a second Shazam id, for a few clips.
+    const other = (s: number): [LogEvent, number] => [
+      { event: "track", key: "id-2", play: { ...row("Death or Glory", s), artist: "冲撞乐队", shazamArtist: "冲撞乐队", screen: "unknown", nights: 0, songKey: "death or glory" } },
+      s,
+    ];
+    const known = (s: number): [LogEvent, number] => [
+      { event: "track", key: "id-1", play: { ...row("Death or Glory", s), songKey: "death or glory", screen: "covers" } },
+      s,
+    ];
+    const { plays } = run([other(0), known(60), other(120), [{ event: "gap" }, 240]]);
+    expect(plays).toHaveLength(1);
+    expect(plays[0]).toMatchObject({ artist: "Depeche Mode", screen: "covers", seconds: 240, started_at: at(0) });
+  });
+
+  it("keeps two plays for the same title by two acts the archive knows", () => {
+    const other: [LogEvent, number] = [{ event: "track", key: "id-2", play: { ...row("Angel", 60), artist: "Someone Else", screen: "none", actKey: "someoneelse" } }, 60];
+    const { plays } = run([track("Angel", 0), other]);
+    expect(plays.map((p) => p.artist)).toEqual(["Depeche Mode", "Someone Else"]);
+  });
+
+  it("merges an unplaced naming that comes back after a gap, and improves it", () => {
+    const unplaced: [LogEvent, number] = [{ event: "track", key: "id-2", play: { ...row("A", 0), artist: "?", screen: "unknown" } }, 0];
+    const { plays } = run([unplaced, [{ event: "gap" }, 50], [{ event: "track", key: "id-1", play: row("A", 80) }, 80], [{ event: "stopped" }, 200]]);
+    expect(plays).toHaveLength(1);
+    expect(plays[0]).toMatchObject({ artist: "Depeche Mode", screen: "heard", started_at: at(0), seconds: 200 });
+  });
+
+  it("never improves a play that has ended for good", () => {
+    const unplaced = (s: number): [LogEvent, number] => [{ event: "track", key: "id-2", play: { ...row("A", s), artist: "?", screen: "unknown" } }, s];
+    const { plays } = run([unplaced(0), [{ event: "stopped" }, 100], [{ event: "track", key: "id-1", play: row("A", 5000) }, 5000]]);
+    expect(plays.map((p) => p.artist)).toEqual(["?", "Depeche Mode"]);
+  });
+
+  it("never swaps a well-known naming for a worse one", () => {
+    const worse: [LogEvent, number] = [{ event: "track", key: "id-2", play: { ...row("A", 60), artist: "Other", screen: "unknown" } }, 60];
+    const { plays } = run([track("A", 0), worse]);
+    expect(plays).toHaveLength(1);
+    expect(plays[0].artist).toBe("Depeche Mode");
+  });
+
+  it("works on a cursor stored before song titles were kept", () => {
+    const old = { session: true, playKey: "A", playOpen: true, playEndedAt: null, unmatchedSince: null } as LogCursor;
+    expect(step(old, track("A", 0)[0], at(0)).ops).toEqual([]);
+    expect(step(old, track("B", 0)[0], at(0)).ops.map((o) => o.op)).toEqual(["closePlay", "openPlay"]);
+  });
+
   it("counts the same song played again later as a second play", () => {
     const { plays } = run([track("A", 0), [{ event: "gap" }, 200], track("A", 400)]);
     expect(plays).toHaveLength(2);
