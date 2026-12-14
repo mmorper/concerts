@@ -1,6 +1,6 @@
 # Now Spinning Recap — a year of vinyl, with the archive's memory of it
 
-**Status:** Phase 1 (the play log) live since 2026-12-13 · Phase 2 in progress · Phase 3 planned
+**Status:** Phases 1–2 live since 2026-12-13 · Phase 3 (monthly recap video) live since 2026-12-14 · Phase 4 (on the TV) in progress
 **Target:** the log runs before 2027-01-01; the first recap covers calendar 2027
 **Depends on:** Now Spinning (v7.0.0, [spec](../implemented/global-now-spinning/global-now-spinning-spec.md))
 
@@ -86,25 +86,70 @@ Two safeguards, so a broken log is noticed long before December (owner, 2026-12-
 
 A listener that's offline or failing is already shown on the TV, so no new alert was added for it.
 
-## Phase 3: the recap
+## Phase 3: the monthly recap video
 
-Built from the private copy, rendered with the video project (`video/`, HyperFrames). The data a
-recap is built from stays in the private repository; only the finished video is published, and
-only if the owner chooses. Candidate scenes, about 60–90 seconds in all:
+Built in the private repository (`recap/`), from its copy of the log, and rendered with
+HyperFrames. A month is about 60–75 seconds, cut to the beat of an original music bed in the style
+of that month's top artists (no song clips). Each of the 12 months has its own "edition": layout,
+transitions, type and chart designs change, so a year watched in a row doesn't repeat. Scenes drop
+out when a month has nothing for them: the numbers, the calendar, the clock, the top artist (with
+the owner's own photo or clip from a show), the top songs and album, songs also heard live, spun a
+lot but never seen live, this month in concert history, against last month, a listening persona,
+and the next show on the calendar.
 
-1. The year in vinyl: hours, songs, sessions
-2. Top artist, and how many times it was seen live
-3. Top songs and albums, with covers
-4. Home and live: songs spun at home and also heard in concert
-5. Spun a lot, never seen live
-6. Decades on the turntable against decades at shows
-7. Listening rhythm: busiest month, longest session, favourite time of day
-8. Before and after the show: an act spun in the weeks around seeing them that year
-9. Anniversary spins: a song played on the date it was heard live years before
-10. First and last spin of the year; new to the turntable; longest streak of days
-11. Closing card
+The owner's rules: photos and videos never crop heads off the top; the monthly recap never uses
+year-end framing (the year in review is a separate video, from early 2028); an act whose songs
+were only heard played by others is never described as seen.
 
-The TV could play it in late December; a site page is possible but optional.
+A workflow there renders last month at 7 AM Pacific on the 2nd and can re-render any month by
+hand. The year in review comes later and is out of scope here.
+
+## Phase 4: recaps on the TV
+
+The tvOS app plays the recaps like episodes of a show (owner, 2026-12-13/14).
+
+### Getting a video to the TV
+
+1. The monthly workflow, after rendering, also takes a still (the poster) and uploads both:
+   `PUT /api/now-spinning/recaps/YYYY-MM.mp4` and `…/YYYY-MM.jpg`, with a fourth token,
+   `NOW_SPINNING_RECAP_TOKEN`, which can upload recaps and nothing else. It sends the video's
+   length in `X-Recap-Seconds`.
+2. The Worker writes them to the existing `concerts-media` R2 bucket under `now-spinning/recaps/`.
+   The bucket is public at `media.morperhaus.org`; plain file names, by the owner's choice. A
+   re-render overwrites the month.
+3. `GET /api/now-spinning/recaps` (display token) lists them newest first:
+   `{ recaps: [{ month: "2026-12", title: "December 2026", seconds, video, poster, updated }] }`.
+   `video` and `poster` carry `?v=<upload time>` so a re-render isn't hidden by the CDN cache.
+
+The upload route answers 503 until its token is set and differs from the other three, like the
+export route; nothing else changes.
+
+### The remote
+
+The Siri Remote has no Info button, and the app used no buttons before this, so:
+
+| On the idle screen | Does |
+|---|---|
+| Play/Pause | Plays the newest recap. |
+| Up (swipe or press) | Raises the episode shelf from the bottom. |
+| Menu / Back on the shelf | Lowers it. |
+
+**The shelf** reads like a show page in the TV app. A season is a year, an episode a month
+(December 2026 is the pilot; the year in review will be a season's finale). Each tile shows the
+poster, the month, the length, a dot until it's been watched, and a bar for how far it got.
+Selecting a tile plays it. Seasons are rows, newest first.
+
+**Playing** uses Apple's own player (AVPlayerViewController), so it behaves like any show:
+click shows the transport bar, left and right scrub, Menu goes back. Swiping down opens an
+**Episodes** tab (`customInfoViewControllers`) to jump to another month. Near the end a
+**Next** button (`contextualActions`) offers the next newer month, or the next older one when
+this is the newest. Watched progress is kept on the Apple TV; past 90% counts as watched.
+
+**A record always wins.** When a song is identified while a recap plays, the recap stops and
+the song is shown; the place is kept for next time. Nothing plays by itself.
+
+The idle screen adds one line, "<Month> recap is ready · press Play", while the newest recap is
+unwatched. The shelf and the line appear only when the list has something in it.
 
 ## Setting up (once)
 
@@ -112,5 +157,9 @@ The TV could play it in late December; a site page is possible but optional.
 2. `cd workers/now-spinning && npx wrangler secret put NOW_SPINNING_EXPORT_TOKEN`
 3. Add the same value to the private repository's Actions secrets as `NOW_SPINNING_EXPORT_TOKEN`,
    then run its "Copy Now Spinning plays" workflow once by hand.
+
+For Phase 4, the same again with `NOW_SPINNING_RECAP_TOKEN`: set it on the Worker and in the
+private repository's Actions secrets, keep it in 1Password, then run its "Monthly Now Spinning
+recap" workflow once by hand.
 
 See [`SECRETS.md`](../../SECRETS.md).

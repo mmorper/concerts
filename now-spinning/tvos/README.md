@@ -21,6 +21,20 @@ pulling changes to `project.yml` or adding files. Never edit the generated proje
 Without `Secrets.xcconfig`, or with a token the Worker refuses, the app shows the idle screen and
 nothing else. The token is the Worker's `NOW_SPINNING_DISPLAY_TOKEN` (`docs/SECRETS.md`).
 
+## The remote: monthly recaps
+
+The record screen takes no input. On the idle screen, once the Worker lists any recaps
+(`docs/specs/future/global-now-spinning-recap.md` §Phase 4):
+
+| Button | Does |
+|---|---|
+| Play/Pause | Plays the newest recap |
+| Up | Raises the shelf: a row per year, a tile per month. Menu lowers it |
+| In the player, swipe down | The Episodes tab, to jump to another month. Near the end, Next offers one |
+
+A song being identified stops a recap at once; its place is kept. How far each month was watched
+is kept on the Apple TV only.
+
 ## Previews
 
 `NowSpinning/Preview/Previews.swift` has one preview per state in
@@ -36,6 +50,8 @@ load from the site, so the Mac needs a network connection.
 | `Config.xcconfig` | Build settings; includes `Secrets.xcconfig` when it exists |
 | `NowSpinning/Model/Contract.swift` | The state contract, decoded forgivingly: an unknown `kind` is idle, an unknown `screen` is the song only |
 | `NowSpinning/Model/Display.swift` | What's on screen: mirroring each new record, the gap fade, keeping the Apple TV awake |
+| `NowSpinning/Model/Recaps.swift` | The recap list (hourly, display token) and how far each was watched |
+| `NowSpinning/Views/RecapShelf.swift`, `RecapPlayer.swift` | The episode shelf, and Apple's player with its Episodes tab and Next action |
 | `NowSpinning/Model/Room.swift` | The WebSocket with its heartbeat (ping every 30 s), polling every 10 s while it's down, and the token |
 | `NowSpinning/Views/` | The 1920×1080 stage, ported from the web page's CSS |
 | `NowSpinning/Views/GlowMask.swift` | The glows' shape as a dithered image. A plain gradient that faint, over the dark stage, shows rings on the TV |

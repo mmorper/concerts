@@ -336,3 +336,107 @@ describe("routing", () => {
     expect((await handle(req("/api/now-spinning", { method: "DELETE", token: DISPLAY }), env)).status).toBe(405);
   });
 });
+
+describe("recaps", () => {
+  const RECAP = "d".repeat(64);
+  const MEDIA = "https://media.morperhaus.org";
+
+  /** The R2 bucket, as far as these routes need it. */
+  function fakeBucket() {
+    const objects = new Map<string, { body: string; uploaded: Date; httpMetadata?: R2HTTPMetadata; customMetadata?: Record<string, string> }>();
+    let clock = Date.parse("2026-12-14T15:00:00Z");
+    const bucket = {
+      objects,
+      async put(key: string, body: ReadableStream, opts: R2PutOptions = {}) {
+        objects.set(key, {
+          body: await new Response(body).text(),
+          uploaded: new Date((clock += 1000)),
+          httpMetadata: opts.httpMetadata as R2HTTPMetadata,
+          customMetadata: opts.customMetadata as Record<string, string>,
+        });
+        return {};
+      },
+      async list(opts: { prefix?: string }) {
+        return { objects: [...objects].filter(([k]) => k.startsWith(opts.prefix ?? "")).map(([key, o]) => ({ key, ...o })) };
+      },
+    };
+    return bucket;
+  }
+  const setup = (overrides: Partial<Env> = {}) => {
+    const bucket = fakeBucket();
+    const { env } = makeEnv({ NOW_SPINNING_RECAP_TOKEN: RECAP, MEDIA_BUCKET: bucket as unknown as R2Bucket, MEDIA_BASE_URL: MEDIA, ...overrides });
+    return { env, bucket };
+  };
+  const put = (name: string, body: string, headers: Record<string, string> = {}, token = RECAP) =>
+    req(`/api/now-spinning/recaps/${name}`, {
+      method: "PUT",
+      token,
+      body,
+      headers: { "Content-Length": String(new TextEncoder().encode(body).length), ...headers },
+    });
+
+  it("stores a video and its poster where the media domain serves them", async () => {
+    const { env, bucket } = setup();
+    expect((await handle(put("2026-12.mp4", "video", { "X-Recap-Seconds": "68.643" }), env)).status).toBe(200);
+    expect((await handle(put("2026-12.jpg", "poster"), env)).status).toBe(200);
+    const v = bucket.objects.get("now-spinning/recaps/2026-12.mp4");
+    expect(v?.body).toBe("video");
+    expect(v?.httpMetadata?.contentType).toBe("video/mp4");
+    expect(v?.customMetadata).toEqual({ seconds: "68.6" });
+    expect(bucket.objects.get("now-spinning/recaps/2026-12.jpg")?.httpMetadata?.contentType).toBe("image/jpeg");
+  });
+
+  it("lists recaps newest first for a display, with URLs that change on each upload", async () => {
+    const { env } = setup();
+    await handle(put("2026-12.mp4", "v1", { "X-Recap-Seconds": "70" }), env);
+    await handle(put("2026-12.jpg", "p"), env);
+    await handle(put("2027-01.mp4", "v"), env);
+    const r = await handle(req("/api/now-spinning/recaps", { token: DISPLAY }), env);
+    expect(r.status).toBe(200);
+    const { recaps } = (await r.json()) as { recaps: Record<string, unknown>[] };
+    expect(recaps.map((x) => x.month)).toEqual(["2027-01", "2026-12"]);
+    expect(recaps[0]).toMatchObject({ title: "January 2027", seconds: null, poster: null });
+    expect(recaps[1]).toMatchObject({ title: "December 2026", seconds: 70 });
+    expect(recaps[1].video).toMatch(/^https:\/\/media\.morperhaus\.org\/now-spinning\/recaps\/2026-12\.mp4\?v=\d+$/);
+    const before = recaps[1].video;
+    await handle(put("2026-12.mp4", "v2"), env);
+    const again = (await (await handle(req("/api/now-spinning/recaps", { token: DISPLAY }), env)).json()) as { recaps: Record<string, unknown>[] };
+    expect(again.recaps[1].video).not.toBe(before);
+  });
+
+  it("lists nothing until the bucket is bound", async () => {
+    const { env } = makeEnv();
+    const r = await handle(req("/api/now-spinning/recaps", { token: DISPLAY }), env);
+    expect(await r.json()).toEqual({ recaps: [] });
+  });
+
+  it("refuses an upload without the recap token, or with any other token", async () => {
+    const { env, bucket } = setup();
+    for (const token of [DISPLAY, INGEST, EXPORT, "x".repeat(64)]) {
+      expect((await handle(put("2026-12.mp4", "v", {}, token), env)).status).toBe(401);
+    }
+    expect(bucket.objects.size).toBe(0);
+    // And a display can't list with the recap token.
+    expect((await handle(req("/api/now-spinning/recaps", { token: RECAP }), env)).status).toBe(401);
+  });
+
+  it("answers 503 to uploads until the token is set and differs from the other three", async () => {
+    for (const NOW_SPINNING_RECAP_TOKEN of [undefined, "", INGEST, DISPLAY, EXPORT]) {
+      const { env } = setup({ NOW_SPINNING_RECAP_TOKEN });
+      expect((await handle(put("2026-12.mp4", "v", {}, NOW_SPINNING_RECAP_TOKEN || RECAP), env)).status).toBe(503);
+    }
+    const { env } = setup({ MEDIA_BUCKET: undefined });
+    expect((await handle(put("2026-12.mp4", "v"), env)).status).toBe(503);
+  });
+
+  it("accepts only month names, a known length, and sane sizes", async () => {
+    const { env, bucket } = setup();
+    for (const name of ["2026-13.mp4", "2026-00.mp4", "2026-12.mov", "2026-12", "x/2026-12.mp4"]) {
+      expect((await handle(put(name, "v"), env)).status).toBe(400);
+    }
+    // A path that climbs out is normalised away by the URL and never reaches the upload.
+    expect((await handle(put("../2026-12.mp4", "v"), env)).status).toBe(405);
+    expect((await handle(put("2026-12.jpg", "p", { "Content-Length": String(6 * 1024 * 1024) }), env)).status).toBe(413);
+    expect(bucket.objects.size).toBe(0);
+  });
+});
