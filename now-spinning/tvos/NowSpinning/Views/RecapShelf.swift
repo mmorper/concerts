@@ -5,6 +5,9 @@ import SwiftUI
 struct RecapShelf: View {
     let library: RecapLibrary
     let choose: (Recap) -> Void
+    /// The tile with focus, by month. Set to the newest as the shelf opens: tvOS doesn't move focus
+    /// into a view that appears on its own, so without this nothing can be selected (seen on the TV).
+    @FocusState private var focused: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -30,6 +33,7 @@ struct RecapShelf: View {
                                                 EpisodeTile(recap: r, library: library, width: 440, caption: nil)
                                             }
                                             .buttonStyle(.card)
+                                            .focused($focused, equals: r.month)
                                         }
                                     }
                                     .padding(.horizontal, 90)
@@ -51,6 +55,12 @@ struct RecapShelf: View {
             )
         }
         .ignoresSafeArea()
+        .defaultFocus($focused, library.newest?.month)
+        .task {
+            // After the shelf is in the view tree; an assignment in the same pass is ignored.
+            try? await Task.sleep(for: .milliseconds(50))
+            focused = library.newest?.month
+        }
     }
 }
 

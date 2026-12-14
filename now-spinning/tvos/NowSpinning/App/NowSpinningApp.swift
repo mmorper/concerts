@@ -80,6 +80,10 @@ private struct RootView: View {
                     withAnimation(.easeOut(duration: 0.3)) { shelf = true }
                 }
             if shelf {
+                // The idle screen steps back, so the shelf reads as a page of its own.
+                Theme.night.opacity(0.8)
+                    .ignoresSafeArea()
+                    .transition(.opacity)
                 RecapShelf(library: library) { playing = $0 }
                     // The stage stops being focusable as it rises, so focus moves to its first tile.
                     .focusSection()
