@@ -22,7 +22,7 @@
 **Status**: Released 2026-11-27 — epic #687, #688–#730
 **Spec**: [global-now-spinning-spec.md](specs/implemented/global-now-spinning/global-now-spinning-spec.md) · Operations: [NOW_SPINNING_OPERATIONS.md](NOW_SPINNING_OPERATIONS.md)
 
-When a record plays on the living-room turntable, the TV shows the song, its album, and the nights it was heard live, with photos from those nights. A Raspberry Pi on the receiver's Zone 2 line output recognises the song (Shazam, fingerprint only); a Worker with a Durable Object runs the archive lookup and holds only the current state; the Morperhaus Now Spinning tvOS app shows it, brought forward by the Pi when a record starts. The Apple TV comes first: after records the listener puts the receiver back on the Apple TV input. Since 2026-12-13 the Worker also keeps a private play log for an annual recap ([spec](specs/future/global-now-spinning-recap.md)).
+When a record plays on the living-room turntable, the TV shows the song, its album, and the nights it was heard live, with photos from those nights. A Raspberry Pi on the receiver's Zone 2 line output recognises the song (Shazam, fingerprint only); a Worker with a Durable Object runs the archive lookup and holds only the current state; the Morperhaus Now Spinning tvOS app shows it, brought forward by the Pi when a record starts. The Apple TV comes first: after records the listener puts the receiver back on the Apple TV input. Since 2026-12-13 the Worker also keeps a private play log for an annual recap ([spec](specs/implemented/global-now-spinning-recap.md)).
 
 **Follow-ups (v7.0.x)**: the remaining equipment checks and the operator dashboard's listener line ([#697](https://github.com/mmorper/concerts/issues/697)).
 

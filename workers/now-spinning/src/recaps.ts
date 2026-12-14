@@ -9,7 +9,7 @@
  * under `now-spinning/recaps/` and served from its public domain. A re-render overwrites the month,
  * so the list's URLs carry the upload time and a new copy isn't hidden by the CDN's cache.
  *
- * Spec: docs/specs/future/global-now-spinning-recap.md §Phase 4
+ * Spec: docs/specs/implemented/global-now-spinning-recap.md §Phase 4
  */
 
 export const RECAP_PREFIX = "now-spinning/recaps/";

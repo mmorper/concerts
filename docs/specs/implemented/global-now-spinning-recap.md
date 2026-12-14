@@ -1,8 +1,8 @@
 # Now Spinning Recap — a year of vinyl, with the archive's memory of it
 
-**Status:** Phases 1–2 live since 2026-12-13 · Phase 3 (monthly recap video) live since 2026-12-14 · Phase 4 (on the TV) in progress
+**Status:** Implemented. Phases 1–2 live since 2026-12-13; Phases 3–4 (monthly recap video, on the TV) live since 2026-12-14 (#821, #822, #823, #824, #827). The year in review is a separate, later piece of work (#828).
 **Target:** the log runs before 2027-01-01; the first recap covers calendar 2027
-**Depends on:** Now Spinning (v7.0.0, [spec](../implemented/global-now-spinning/global-now-spinning-spec.md))
+**Depends on:** Now Spinning (v7.0.0, [spec](global-now-spinning/global-now-spinning-spec.md))
 
 ---
 

@@ -278,7 +278,7 @@ Dashboard: https://concerts.morperhaus.org/dashboard
 
 NOW SPINNING (added 2026-12-13) is the play log's count for the month, from the listener's health
 endpoint; it's left out when the display token isn't set. See
-[the recap spec](../future/global-now-spinning-recap.md) §Phase 2.
+[the recap spec](global-now-spinning-recap.md) §Phase 2.
 
 The example numbers are illustrative. Build it in `workers/dashboard-refresh/src/weekly.ts`.
 
@@ -430,7 +430,7 @@ cron), `src/index.ts` (cron branch, `&alert=weekly`).
   path for any control, and an email reply would be an unguarded one.
 - **A Now Spinning "what you spun"** section. The listener kept no history by design. Adding one
   is a separate decision. *2026-12-13: a private play log now exists
-  ([recap spec](../future/global-now-spinning-recap.md)); a monthly line is its Phase 2.*
+  ([recap spec](global-now-spinning-recap.md)); a monthly line is its Phase 2.*
 - **Any mail to anyone but the owner.**
 
 ---
