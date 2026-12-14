@@ -89,8 +89,27 @@ describe("step", () => {
     expect(plays[0]).toMatchObject({ artist: "Depeche Mode", screen: "covers", seconds: 240, started_at: at(0) });
   });
 
+  it("keeps two plays for the same title by two acts the archive knows", () => {
+    const other: [LogEvent, number] = [{ event: "track", key: "id-2", play: { ...row("Angel", 60), artist: "Someone Else", screen: "none", actKey: "someoneelse" } }, 60];
+    const { plays } = run([track("Angel", 0), other]);
+    expect(plays.map((p) => p.artist)).toEqual(["Depeche Mode", "Someone Else"]);
+  });
+
+  it("merges an unplaced naming that comes back after a gap, and improves it", () => {
+    const unplaced: [LogEvent, number] = [{ event: "track", key: "id-2", play: { ...row("A", 0), artist: "?", screen: "unknown" } }, 0];
+    const { plays } = run([unplaced, [{ event: "gap" }, 50], [{ event: "track", key: "id-1", play: row("A", 80) }, 80], [{ event: "stopped" }, 200]]);
+    expect(plays).toHaveLength(1);
+    expect(plays[0]).toMatchObject({ artist: "Depeche Mode", screen: "heard", started_at: at(0), seconds: 200 });
+  });
+
+  it("never improves a play that has ended for good", () => {
+    const unplaced = (s: number): [LogEvent, number] => [{ event: "track", key: "id-2", play: { ...row("A", s), artist: "?", screen: "unknown" } }, s];
+    const { plays } = run([unplaced(0), [{ event: "stopped" }, 100], [{ event: "track", key: "id-1", play: row("A", 5000) }, 5000]]);
+    expect(plays.map((p) => p.artist)).toEqual(["?", "Depeche Mode"]);
+  });
+
   it("never swaps a well-known naming for a worse one", () => {
-    const worse: [LogEvent, number] = [{ event: "track", key: "id-2", play: { ...row("A", 60), artist: "Other", screen: "none" } }, 60];
+    const worse: [LogEvent, number] = [{ event: "track", key: "id-2", play: { ...row("A", 60), artist: "Other", screen: "unknown" } }, 60];
     const { plays } = run([track("A", 0), worse]);
     expect(plays).toHaveLength(1);
     expect(plays[0].artist).toBe("Depeche Mode");

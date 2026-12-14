@@ -90,7 +90,10 @@ export type LogOp =
   | { op: "closeSession"; at: string }
   | { op: "openPlay"; play: PlayRow }
   | { op: "reopenPlay" }
-  /** The play still going is the same song, better named: rewrite what it says, not when. */
+  /**
+   * The play still going is the same song, better named: rewrite what it says (the TV's names, the
+   * archive's answer and Shazam's naming of the better clip), not when.
+   */
   | { op: "improvePlay"; play: PlayRow }
   | { op: "closePlay"; at: string }
   | { op: "unmatched"; seconds: number };
@@ -174,9 +177,14 @@ export function step(cursor: LogCursor, ev: LogEvent, nowIso: string): { cursor:
     case "track": {
       endUnmatched(nowIso);
       openSession(nowIso);
-      // The same song: the same Shazam id, or the same title (Shazam can give one recording two ids
-      // and two spellings of its act, and switch between them clip to clip).
-      const same = c.playKey === ev.key || (!!ev.play.songKey && c.playSong === ev.play.songKey);
+      // The same song: the same Shazam id; or the same title where one of the two namings is one the
+      // archive couldn't place (Shazam can give one recording two ids, one with the act's name in
+      // another script, and switch between them clip to clip). Two namings the archive placed are
+      // two acts, so the same title by both stays two plays. A cursor from before playSong existed
+      // matches on the id alone until its next play.
+      const sameTitle = !!ev.play.songKey && c.playSong === ev.play.songKey;
+      const eitherUnplaced = (c.playRank ?? 2) === 0 || rankOf(ev.play.screen) === 0;
+      const same = c.playKey === ev.key || (sameTitle && eitherUnplaced);
       const improve = () => {
         const rank = rankOf(ev.play.screen);
         if (rank > (c.playRank ?? 2)) { // an old cursor: assume the best, and rewrite nothing
