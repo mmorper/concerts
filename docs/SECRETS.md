@@ -113,6 +113,15 @@ nothing else. Until it is set, and differs from the other two, that route alone 
 |--------|-------|-------|
 | `NOW_SPINNING_EXPORT_TOKEN` | 1Password (the copy to restore from) · prod `wrangler secret` (now-spinning) · the private memories repository's Actions secrets (its daily "Copy Now Spinning plays" workflow) | Rotating it: set the new value in both places; until they match, the daily copy fails and the Worker keeps logging. |
 
+A fourth, `NOW_SPINNING_RECAP_TOKEN`, uploads the monthly recap videos
+(`PUT /api/now-spinning/recaps/YYYY-MM.mp4|jpg`) into the `concerts-media` bucket through the
+Worker's R2 binding, and does nothing else. Until it is set, and differs from the other three,
+uploads alone answer `503`. No R2 API token is involved.
+
+| Secret | Homes | Notes |
+|--------|-------|-------|
+| `NOW_SPINNING_RECAP_TOKEN` | 1Password (the copy to restore from) · prod `wrangler secret` (now-spinning) · the private memories repository's Actions secrets (its "Monthly Now Spinning recap" workflow) | Rotating it: set the new value in both places, then run that workflow by hand; until they match, recaps still render but don't reach the TV. |
+
 The same Worker reads two more secrets, `NOW_SPINNING_NAME_ME` and `NOW_SPINNING_NAME_WIFE`: the
 two first names the screen uses for "just <name>". They are not credentials. They are secrets
 only so that they stay out of this public repository; `wrangler.toml` is committed, so they must

@@ -20,3 +20,4 @@ import SwiftUI
 #Preview("idle-recognition") { StageView(display: Fixtures.display("idle-recognition")) }
 #Preview("gap (faded)") { StageView(display: Fixtures.display("gap")) }
 #Preview("unmatched") { StageView(display: Fixtures.display("unmatched")) }
+#Preview("idle, recap ready") { StageView(display: Fixtures.display("idle"), recapReady: "December 2026 recap is ready · press Play") }

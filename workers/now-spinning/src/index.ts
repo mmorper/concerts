@@ -6,6 +6,8 @@
  *   GET  /api/now-spinning/ws      display token  WebSocket: the current state, then each change
  *   GET  /api/now-spinning/health  display token  the listener's health; no song data
  *   GET  /api/now-spinning/plays   export token   one page of a year's play log, for the private copy job
+ *   PUT  /api/now-spinning/recaps/YYYY-MM.(mp4|jpg)   recap token    a monthly recap video or its poster
+ *   GET  /api/now-spinning/recaps  display token  the recaps, newest first, for the TV
  *
  * The archive lookup runs here, before the room is called, so the room only ever stores results.
  *
@@ -20,6 +22,7 @@ import { sameToken, tokenOf, wantsSubprotocol } from "./auth.js";
 import { localDate, lookup, unknownTrack, type Loader } from "./identify.js";
 import { actKey, foldSongTitle } from "./match.js";
 import { playRow } from "./play-log.js";
+import { MAX_POSTER_BYTES, MAX_VIDEO_BYTES, parseRecapName, parseSeconds, RECAP_PREFIX, recapList } from "./recaps.js";
 import { json, NowSpinningRoom } from "./room.js";
 import type { RoomEvent } from "./room-logic.js";
 import type { TrackInput } from "./types.js";
@@ -32,6 +35,12 @@ export interface Env {
   NOW_SPINNING_DISPLAY_TOKEN?: string;
   /** Reads the play log, and nothing else. Only the private copy job holds it. */
   NOW_SPINNING_EXPORT_TOKEN?: string;
+  /** Uploads the monthly recap videos, and nothing else. Only the private recap workflow holds it. */
+  NOW_SPINNING_RECAP_TOKEN?: string;
+  /** The media bucket (concerts-media). Recaps are kept under now-spinning/recaps/. */
+  MEDIA_BUCKET?: R2Bucket;
+  /** Where that bucket is served from. */
+  MEDIA_BASE_URL?: string;
   DATA_BASE_URL: string;
   DISPLAY_TZ?: string;
   /**
@@ -177,6 +186,8 @@ export async function handle(req: Request, env: Env): Promise<Response> {
     return json(await res.json());
   }
 
+  if (path.startsWith(`${BASE}/recaps/`) && req.method === "PUT") return putRecap(req, env, path.slice(`${BASE}/recaps/`.length), token);
+
   if (req.method !== "GET") return json({ error: "method not allowed" }, 405);
 
   if (path === `${BASE}/plays`) {
@@ -198,6 +209,11 @@ export async function handle(req: Request, env: Env): Promise<Response> {
   if (!sameToken(token, displayToken)) return json({ error: "unauthorized" }, 401);
 
   if (path === BASE) return json(await (await room(env).fetch(roomUrl("/state"))).json());
+  if (path === `${BASE}/recaps`) {
+    if (!env.MEDIA_BUCKET || !env.MEDIA_BASE_URL) return json({ recaps: [] });
+    const listed = await env.MEDIA_BUCKET.list({ prefix: RECAP_PREFIX, include: ["customMetadata"] } as R2ListOptions);
+    return json({ recaps: recapList(listed.objects, env.MEDIA_BASE_URL) });
+  }
   if (path === `${BASE}/health`) return json(await (await room(env).fetch(roomUrl("/health"))).json());
   if (path === `${BASE}/ws`) {
     if (req.headers.get("Upgrade")?.toLowerCase() !== "websocket") return json({ error: "expected a WebSocket upgrade" }, 426);
@@ -205,6 +221,32 @@ export async function handle(req: Request, env: Env): Promise<Response> {
     return room(env).fetch(roomUrl(`/ws?subprotocol=${wantsSubprotocol(req) ? 1 : 0}`), { headers: req.headers });
   }
   return json({ error: "not found" }, 404);
+}
+
+/** A recap upload. Fails closed on its own token, like the export, without affecting anything else. */
+async function putRecap(req: Request, env: Env, name: string, token: string | null): Promise<Response> {
+  const recapToken = env.NOW_SPINNING_RECAP_TOKEN;
+  const others = [env.NOW_SPINNING_INGEST_TOKEN, env.NOW_SPINNING_DISPLAY_TOKEN, env.NOW_SPINNING_EXPORT_TOKEN];
+  if (!recapToken || others.includes(recapToken) || !env.MEDIA_BUCKET) return json({ error: "not configured" }, 503);
+  if (!sameToken(token, recapToken)) return json({ error: "unauthorized" }, 401);
+  const parsed = parseRecapName(name);
+  if (!parsed) return json({ error: "name must be YYYY-MM.mp4 or YYYY-MM.jpg" }, 400);
+  // R2 needs the length up front, and it bounds the upload.
+  const length = Number(req.headers.get("Content-Length") ?? NaN);
+  const max = parsed.kind === "mp4" ? MAX_VIDEO_BYTES : MAX_POSTER_BYTES;
+  if (!Number.isInteger(length) || length <= 0) return json({ error: "Content-Length required" }, 411);
+  if (length > max) return json({ error: "body too large" }, 413);
+  if (!req.body) return json({ error: "empty body" }, 400);
+  const seconds = parsed.kind === "mp4" ? parseSeconds(req.headers.get("X-Recap-Seconds")) : undefined;
+  await env.MEDIA_BUCKET.put(`${RECAP_PREFIX}${name}`, req.body, {
+    httpMetadata: {
+      contentType: parsed.kind === "mp4" ? "video/mp4" : "image/jpeg",
+      // The TV asks with ?v=<upload time>, so a re-render is a new URL; a plain URL may be an hour stale.
+      cacheControl: "public, max-age=3600",
+    },
+    customMetadata: seconds ? { seconds } : undefined,
+  });
+  return json({ ok: true, key: `${RECAP_PREFIX}${name}` });
 }
 
 export default {
