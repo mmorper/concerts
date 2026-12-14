@@ -10,7 +10,7 @@
  * copies it into the owner's private repo. Nothing here reaches the site, the displays, Workers
  * Logs or Analytics Engine.
  *
- * Spec: docs/specs/future/global-now-spinning-recap.md §The play log
+ * Spec: docs/specs/implemented/global-now-spinning-recap.md §The play log
  */
 
 import { actKey, foldSongTitle } from "./match.js";

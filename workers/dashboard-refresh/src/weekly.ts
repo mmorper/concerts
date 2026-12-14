@@ -763,7 +763,7 @@ export const QUIET_START_DAYS = 7;
 /**
  * One line on the Now Spinning play log, so a log that has stopped recording is noticed long
  * before the year-end recap. Counts and a date only, never a song.
- * Spec: docs/specs/future/global-now-spinning-recap.md §Phase 2.
+ * Spec: docs/specs/implemented/global-now-spinning-recap.md §Phase 2.
  */
 export function spinningLines(s: WeeklyInput["spinning"]): string[] {
   const p = s?.probe;

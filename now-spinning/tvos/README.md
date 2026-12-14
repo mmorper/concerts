@@ -24,7 +24,7 @@ nothing else. The token is the Worker's `NOW_SPINNING_DISPLAY_TOKEN` (`docs/SECR
 ## The remote: monthly recaps
 
 The record screen takes no input. On the idle screen, once the Worker lists any recaps
-(`docs/specs/future/global-now-spinning-recap.md` §Phase 4):
+(`docs/specs/implemented/global-now-spinning-recap.md` §Phase 4):
 
 | Button | Does |
 |---|---|
