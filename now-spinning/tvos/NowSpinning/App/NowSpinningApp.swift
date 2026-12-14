@@ -53,6 +53,9 @@ private struct RootView: View {
     let library: RecapLibrary
     @State private var shelf = false
     @State private var playing: Recap?
+    /// Focus on the idle stage, handed back when the shelf closes: like the shelf opening, tvOS
+    /// doesn't move it there by itself.
+    @FocusState private var stageFocused: Bool
 
     private var isIdle: Bool {
         if case .idle = display.screen { return true }
@@ -71,6 +74,7 @@ private struct RootView: View {
             StageView(display: display, recapReady: shelf ? nil : readyLine)
                 .focusable(isIdle && !shelf && !library.recaps.isEmpty)
                 .focusEffectDisabled()
+                .focused($stageFocused)
                 .onPlayPauseCommand {
                     guard isIdle, !shelf, playing == nil, let newest = library.newest else { return }
                     playing = newest
@@ -84,13 +88,22 @@ private struct RootView: View {
                 Theme.night.opacity(0.8)
                     .ignoresSafeArea()
                     .transition(.opacity)
+                    .zIndex(1)
                 RecapShelf(library: library) { playing = $0 }
-                    // The stage stops being focusable as it rises, so focus moves to its first tile.
+                    // The shelf gives its newest tile focus as it opens (RecapShelf).
                     .focusSection()
                     .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .zIndex(2)
             }
         }
         .onExitCommand(perform: shelf ? { withAnimation(.easeIn(duration: 0.25)) { shelf = false } } : nil)
+        .onChange(of: shelf) { _, open in
+            guard !open else { return }
+            Task {
+                try? await Task.sleep(for: .milliseconds(50))
+                stageFocused = true
+            }
+        }
         .fullScreenCover(isPresented: Binding(get: { playing != nil }, set: { if !$0 { playing = nil } })) {
             RecapPlayer(library: library, recap: $playing)
                 .ignoresSafeArea()

@@ -26,8 +26,10 @@ struct RecapShelf: View {
                                     .trackingEm(0.2, size: 26)
                                     .foregroundStyle(Theme.dim)
                                     .padding(.horizontal, 90)
+                                // Not lazy: at most 12 tiles a year, and the newest (the last) must exist
+                                // to be given focus.
                                 ScrollView(.horizontal) {
-                                    LazyHStack(spacing: 44) {
+                                    HStack(spacing: 44) {
                                         ForEach(season.recaps) { r in
                                             Button { choose(r) } label: {
                                                 EpisodeTile(recap: r, library: library, width: 440, caption: nil)
@@ -55,7 +57,6 @@ struct RecapShelf: View {
             )
         }
         .ignoresSafeArea()
-        .defaultFocus($focused, library.newest?.month)
         .task {
             // After the shelf is in the view tree; an assignment in the same pass is ignored.
             try? await Task.sleep(for: .milliseconds(50))
