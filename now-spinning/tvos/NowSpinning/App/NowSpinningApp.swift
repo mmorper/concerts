@@ -66,23 +66,25 @@ private struct RootView: View {
 
     var body: some View {
         ZStack {
+            // The idle stage takes the remote only when there are recaps to show, so that otherwise
+            // Menu still leaves the app as before, and the record screen takes no input at all.
             StageView(display: display, recapReady: shelf ? nil : readyLine)
+                .focusable(isIdle && !shelf && !library.recaps.isEmpty)
+                .focusEffectDisabled()
+                .onPlayPauseCommand {
+                    guard isIdle, !shelf, playing == nil, let newest = library.newest else { return }
+                    playing = newest
+                }
+                .onMoveCommand { direction in
+                    guard direction == .up, isIdle, !shelf, !library.recaps.isEmpty else { return }
+                    withAnimation(.easeOut(duration: 0.3)) { shelf = true }
+                }
             if shelf {
                 RecapShelf(library: library) { playing = $0 }
+                    // The stage stops being focusable as it rises, so focus moves to its first tile.
+                    .focusSection()
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
-        }
-        // Focusable only on the idle screen with recaps to show, so that otherwise Menu still
-        // leaves the app as before, and the record screen takes no input at all.
-        .focusable(isIdle && !shelf && !library.recaps.isEmpty)
-        .focusEffectDisabled()
-        .onPlayPauseCommand {
-            guard isIdle, playing == nil, let newest = library.newest else { return }
-            playing = newest
-        }
-        .onMoveCommand { direction in
-            guard direction == .up, isIdle, !shelf, !library.recaps.isEmpty else { return }
-            withAnimation(.easeOut(duration: 0.3)) { shelf = true }
         }
         .onExitCommand(perform: shelf ? { withAnimation(.easeIn(duration: 0.25)) { shelf = false } } : nil)
         .fullScreenCover(isPresented: Binding(get: { playing != nil }, set: { if !$0 { playing = nil } })) {

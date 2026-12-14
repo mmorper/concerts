@@ -20,7 +20,9 @@ struct RecapPlayer: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ vc: AVPlayerViewController, context: Context) {
-        if let recap, recap != context.coordinator.current { context.coordinator.play(recap) }
+        // Cleared (a record started, or it ended): silence it now, not after the cover animates away.
+        guard let recap else { return context.coordinator.stop() }
+        if recap != context.coordinator.current { context.coordinator.play(recap) }
     }
 
     static func dismantleUIViewController(_ vc: AVPlayerViewController, coordinator: Coordinator) {
@@ -58,13 +60,22 @@ struct RecapPlayer: UIViewControllerRepresentable {
             vc.contextualActions = []
             vc.customInfoViewControllers = [episodesTab(playing: recap)]
             let start = library.resumePosition(recap)
-            if start > 1 { player.seek(to: CMTime(seconds: start, preferredTimescale: 600)) }
+            // Until the seek lands, the clock reads 0: don't save that over the resume point.
+            lastSaved = start
+            seeking = start > 1
             observe(item)
+            if seeking {
+                player.seek(to: CMTime(seconds: start, preferredTimescale: 600)) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.seeking = false }
+                }
+            }
             player.play()
         }
 
         func stop() {
+            guard current != nil else { return }
             saveCurrent()
+            current = nil
             player.pause()
             if let timeObserver { player.removeTimeObserver(timeObserver) }
             timeObserver = nil
@@ -73,7 +84,7 @@ struct RecapPlayer: UIViewControllerRepresentable {
         }
 
         private func saveCurrent() {
-            guard let current, player.currentItem != nil else { return }
+            guard let current, player.currentItem != nil, !seeking else { return }
             let at = player.currentTime().seconds
             let total = player.currentItem?.duration.seconds
             library.save(current, position: at.isFinite ? at : 0, duration: total?.isFinite == true ? total : nil)
@@ -95,6 +106,7 @@ struct RecapPlayer: UIViewControllerRepresentable {
         }
 
         private var lastSaved = 0.0
+        private var seeking = false
 
         private func tick(_ at: Double) {
             guard let current, let vc = controller, at.isFinite else { return }

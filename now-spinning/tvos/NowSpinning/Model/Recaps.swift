@@ -117,6 +117,7 @@ final class RecapLibrary {
 
     /// Where to start: the saved place, or the top once it was watched to the end.
     func resumePosition(_ r: Recap) -> Double {
+        if defaults.bool(forKey: watchedKey(r)) { return 0 }
         let at = defaults.double(forKey: key(r))
         if let total = r.seconds, at >= total * Self.watchedShare { return 0 }
         return at
