@@ -2952,11 +2952,19 @@
   "emf": {
     "name": "EMF",
     "source": "itunes",
-    "fetchedAt": "2026-11-09T17:12:00.757Z",
+    "fetchedAt": "2026-12-15T03:14:56.792Z",
     "resolvedVia": "search",
     "itunesArtistId": 532755,
     "itunesArtistName": "EMF",
     "tracks": [
+      {
+        "name": "Unbelievable (2013 Remastered)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/47/00/31/4700318d-9d6a-1c49-c580-364fdc23efcc/mzaf_14785949536788597687.plus.aac.p.m4a",
+        "durationMs": 209907,
+        "albumName": "Schubert Dip (2013 Remastered)",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/a8/e4/10/a8e41051-863a-6c86-a201-5650b85def62/cover.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/unbelievable-2013-remastered/1517590769?i=1517591613&uo=4"
+      },
       {
         "name": "Children",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/97/29/a2/9729a261-bb06-c819-4e2c-7e0709ae0535/mzaf_7551256805206982349.plus.aac.p.m4a",
@@ -2966,12 +2974,12 @@
         "streamingUrl": "https://music.apple.com/us/album/children/1242337425?i=1242337446&uo=4"
       },
       {
-        "name": "Unbelievable (2013 Remastered)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/47/00/31/4700318d-9d6a-1c49-c580-364fdc23efcc/mzaf_14785949536788597687.plus.aac.p.m4a",
-        "durationMs": 209907,
-        "albumName": "Schubert Dip (2013 Remastered)",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/a8/e4/10/a8e41051-863a-6c86-a201-5650b85def62/cover.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/unbelievable-2013-remastered/1517590769?i=1517591613&uo=4"
+        "name": "Lies",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/a2/8e/3fa28e59-2f25-4261-9a15-16ba9b39db58/mzaf_10807398089080760822.plus.aac.p.m4a",
+        "durationMs": 259667,
+        "albumName": "Schubert Dip",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/42/fd/2a/42fd2a6a-35f4-4682-e503-d82ba7d91314/cover.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/lies/1242337425?i=1242338648&uo=4"
       },
       {
         "name": "Unbelievable",
@@ -2988,14 +2996,6 @@
         "albumName": "Cool '90s Hits",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/7e/91/de/7e91defa-c8ea-3d2a-2f09-b60741e84bae/13UADIM60832.rgb.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/unbelievable/716787198?i=716787335&uo=4"
-      },
-      {
-        "name": "Long Summer Days",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/2a/32/192a32a1-3f06-2cc6-d72c-232bff7b8938/mzaf_3428019816286466006.plus.aac.p.m4a",
-        "durationMs": 240067,
-        "albumName": "Schubert Dip",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/42/fd/2a/42fd2a6a-35f4-4682-e503-d82ba7d91314/cover.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/long-summer-days/1242337425?i=1242338112&uo=4"
       }
     ]
   },
@@ -10402,7 +10402,7 @@
   "no-doubt": {
     "name": "No Doubt",
     "source": "itunes",
-    "fetchedAt": "2026-11-09T17:12:03.229Z",
+    "fetchedAt": "2026-12-15T03:14:59.339Z",
     "resolvedVia": "search",
     "itunesArtistId": 1016512,
     "itunesArtistName": "No Doubt",
@@ -10416,20 +10416,20 @@
         "streamingUrl": "https://music.apple.com/us/album/dont-speak/1440845400?i=1440845557&uo=4"
       },
       {
-        "name": "Spiderwebs",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cb/12/82/cb1282e4-86bb-486b-9473-389bc7ba98ee/mzaf_15803868662561256844.plus.aac.p.m4a",
-        "durationMs": 268587,
-        "albumName": "Tragic Kingdom",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fe/0a/68/fe0a687a-537e-e902-0778-90465c118f77/00602547870575.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/spiderwebs/1440845400?i=1440845406&uo=4"
-      },
-      {
         "name": "Just a Girl",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/b5/14/53b51497-2e19-8a3a-9f8b-8a61b6e54846/mzaf_12035895016809438438.plus.aac.p.m4a",
         "durationMs": 209107,
         "albumName": "Tragic Kingdom",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fe/0a/68/fe0a687a-537e-e902-0778-90465c118f77/00602547870575.rgb.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/just-a-girl/1440845400?i=1440845532&uo=4"
+      },
+      {
+        "name": "Spiderwebs",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cb/12/82/cb1282e4-86bb-486b-9473-389bc7ba98ee/mzaf_15803868662561256844.plus.aac.p.m4a",
+        "durationMs": 268587,
+        "albumName": "Tragic Kingdom",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fe/0a/68/fe0a687a-537e-e902-0778-90465c118f77/00602547870575.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/spiderwebs/1440845400?i=1440845406&uo=4"
       },
       {
         "name": "Hella Good",
@@ -12752,11 +12752,35 @@
   "constant-insult": {
     "name": "Constant Insult",
     "source": "itunes",
-    "fetchedAt": "2026-11-09T17:11:59.733Z",
+    "fetchedAt": "2026-12-15T03:14:56.095Z",
     "resolvedVia": "search",
     "itunesArtistId": 1038330669,
     "itunesArtistName": "Constant Insult",
     "tracks": [
+      {
+        "name": "No Covenant",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fc/23/d6/fc23d63e-0605-a08f-0bb8-22c93f26a0c7/mzaf_1002208458643743649.plus.aac.p.m4a",
+        "durationMs": 149067,
+        "albumName": "This Injury",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/63/64/7e/63647ed3-2fa2-d064-501e-b2b2d37e274f/823375610922_Cover.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/no-covenant/6836429149?i=6836429367&uo=4"
+      },
+      {
+        "name": "Last Road Out",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4d/f3/c3/4df3c3d5-7afa-9727-40ac-0d664a8f9281/mzaf_5390951944044443061.plus.aac.p.m4a",
+        "durationMs": 157373,
+        "albumName": "This Injury",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/63/64/7e/63647ed3-2fa2-d064-501e-b2b2d37e274f/823375610922_Cover.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/last-road-out/6836429149?i=6836429378&uo=4"
+      },
+      {
+        "name": "Drifting",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/40/e7/a8/40e7a8d9-70d1-68bc-a6aa-61f096d28c0f/mzaf_10937050552095096539.plus.aac.p.m4a",
+        "durationMs": 136147,
+        "albumName": "This Injury",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/63/64/7e/63647ed3-2fa2-d064-501e-b2b2d37e274f/823375610922_Cover.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/drifting/6836429149?i=6836429363&uo=4"
+      },
       {
         "name": "Undercover",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview114/v4/59/b6/23/59b623d5-d482-a43b-451e-7465c4380a62/mzaf_8222004641792757438.plus.aac.p.m4a",
@@ -12772,30 +12796,6 @@
         "albumName": "Constant Insult - EP",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/67/ca/ce/67cace1d-edbc-f27f-7dc9-f09ac5aa9a47/889326375203_Cover.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/sir-dog/1038330667?i=1038330677&uo=4"
-      },
-      {
-        "name": "The Invitation",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/31/14/80/3114805c-72e2-fc0f-23cf-0b34b56e5062/mzaf_1230914207006426385.plus.aac.p.m4a",
-        "durationMs": 190720,
-        "albumName": "History in Shorthand",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3c/4c/b1/3c4cb106-7b82-ce97-8e81-afe8e54b7bef/192641440618_Cover.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/the-invitation/1498865630?i=1498866044&uo=4"
-      },
-      {
-        "name": "Clever Medicine",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/9e/17/6c9e170f-4dbe-ec1f-b815-3eede1b8c245/mzaf_15377460472213331340.plus.aac.p.m4a",
-        "durationMs": 172947,
-        "albumName": "Clever Medicine - Single",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/35/ff/20/35ff20d5-232f-8ca7-8d8e-b6c2ef1bc639/823375522102_Cover.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/clever-medicine/6819880946?i=6819880954&uo=4"
-      },
-      {
-        "name": "Room For You",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/a7/33/3b/a7333b2b-c956-4634-0070-8d34ffea758a/mzaf_7019948028718630890.plus.aac.p.m4a",
-        "durationMs": 156438,
-        "albumName": "History in Shorthand",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3c/4c/b1/3c4cb106-7b82-ce97-8e81-afe8e54b7bef/192641440618_Cover.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/room-for-you/1498865630?i=1498865771&uo=4"
       }
     ]
   }
