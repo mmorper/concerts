@@ -260,7 +260,7 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 
 | Time | Workflow | What it does |
 |---|---|---|
-| 08:00 Mondays | Liner Notes | Writes the weekly note |
+| 09:00 Mondays | Story Proposals | Drafts story ideas, notes and their social posts for the owner to approve. Publishes and posts nothing. (The old Liner Notes writer, 08:00 Mondays, stays off: it published with no review.) |
 | 10:00 daily | **Syndicate** | Posts what is new. The only workflow that posts to a platform |
 | 14:12 daily | On This Day | Scores today (the date in California). If it clears the bar, puts the day's post on file with its card: the owner's approved draft, or else the plain post, then starts a Syndicate run to send it. No model call. **Most days: nothing.** |
 | Hourly, 15:00–05:00 UTC | **Syndicate** (drip runs) | Sends one archived note if the spacing plan says one is due. Most runs send nothing |

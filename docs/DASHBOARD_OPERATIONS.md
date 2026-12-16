@@ -92,7 +92,7 @@ Monday to Sunday just ended. Built in `workers/dashboard-refresh/src/weekly.ts`.
   site that are held from posting, and says so when the queue is empty.
 - **Time to add more:** shown only when the queue is empty or its last planned post is under 4 weeks
   away (`REFILL_DAYS`). It says when the last queued note posts, points at any drafts waiting on you, and
-  gives the steps to start more: run Story Proposals for ideas, then `/interview` in a session.
+  gives the steps to start more: new ideas arrive every Monday from the Story Proposals schedule (or run it by hand), then `/interview` in a session.
   Left out while the queue is long enough, and while the queue file is missing or stale.
 - **Up next by channel:** for each channel, the queued notes and approved On This Day posts
   planned for the next 7 days, by day. A paused channel, or one without credentials, says so

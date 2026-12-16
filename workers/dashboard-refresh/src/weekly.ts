@@ -446,7 +446,7 @@ function refillLines(desk: PostingDesk | null, nowMs: number): string[] {
       : "- Nothing is queued, so nothing more goes out to the channels until new notes are approved.",
     ...(drafts ? [`- ${plural(drafts, "draft")} above ${drafts === 1 ? "is" : "are"} waiting on you. Approving ${drafts === 1 ? "it" : "them"} is the quickest way to add to the queue.`] : []),
     "To start more:",
-    "1. For new story ideas from the archive: on GitHub, open Actions, then Story Proposals, then Run workflow. Leave the mode on \"propose\", tick \"save\", and run it.",
+    "1. New story ideas from the archive arrive every Monday on their own. For more now: on GitHub, open Actions, then Story Proposals, then Run workflow. Leave the mode on \"propose\", tick \"save\", and run it.",
     "2. Open a Claude Code session on the concerts repository and type /interview. It puts the open ideas and their questions to you in one batch.",
     "3. Answer what you remember. The notes are drafted from your answers and come back to you to approve.",
     "You can skip step 1 if you have an idea of your own: say it in the session.",
