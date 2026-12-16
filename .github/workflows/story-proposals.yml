@@ -1,6 +1,7 @@
 name: Story Proposals
 
-# Two manual steps of the Liner Notes rework, both in docs/LINER_NOTES_PIPELINE.md:
+# The steps of the Liner Notes rework, all in docs/LINER_NOTES_PIPELINE.md. Run by
+# hand, or weekly on the schedule below:
 #
 #   propose  asks a model for note ideas drawn from the archive's own data
 #            (scripts/liner-notes/propose.ts). One model call.
@@ -15,9 +16,20 @@ name: Story Proposals
 #
 # Nothing here publishes or posts. Output is printed in the log and the run
 # summary, and is committed (data/story-proposals.json, data/note-drafts/,
-# data/social-drafts/) only when "save" is ticked.
+# data/social-drafts/) only when "save" is ticked, or always on the weekly run.
+#
+# The weekly run (Mondays, owner's choice 2026-12-16) does propose, then write,
+# then social, and saves what they produce. It is the hand-started steps on a
+# timer, nothing more: a note still reaches the site only after the owner
+# approves its draft (publish:note refuses one with no approvedOn), and its
+# social post only after he approves that too. The older weekly writer in
+# liner-notes.yml publishes with no review and stays off.
 
 on:
+  schedule:
+    # Mondays 09:00 UTC: after Data Refresh (07:00), before the weekly email
+    # (16:00), so the email lists anything new that is waiting on the owner.
+    - cron: '0 9 * * 1'
   workflow_dispatch:
     inputs:
       mode:
@@ -64,11 +76,18 @@ jobs:
       - name: Run
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ github.event_name == 'schedule' && 'weekly' || inputs.mode }}
           PROPOSAL: ${{ inputs.proposal }}
         run: |
           set -o pipefail
           case "$MODE" in
+            weekly)
+              # Each step reads what the one before saved to the working tree.
+              # write drafts only ideas the owner accepted (in /interview);
+              # social drafts only notes whose draft passed.
+              npm run -s propose:stories | tee run.log
+              npm run -s write:note | tee -a run.log
+              npm run -s write:social | tee -a run.log ;;
             leads) npm run -s propose:stories -- --leads | tee run.log ;;
             write)
               if [ -n "$PROPOSAL" ]; then
@@ -96,7 +115,9 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit
-        if: inputs.save && inputs.mode != 'leads'
+        # A weekly run commits what earlier steps saved even if a later one failed,
+        # so a failed social draft does not throw away the week's ideas.
+        if: (github.event_name == 'schedule' && !cancelled()) || (inputs.save && inputs.mode != 'leads')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

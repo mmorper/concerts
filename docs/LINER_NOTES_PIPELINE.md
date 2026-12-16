@@ -347,7 +347,9 @@ npm run propose:stories            # needs ANTHROPIC_API_KEY
 npm run propose:stories -- --leads # print the leads only; no model call
 ```
 
-On GitHub, the **Story Proposals** workflow (`.github/workflows/story-proposals.yml`) runs these commands, and `write:note` and `write:social` below, with the repository's `ANTHROPIC_API_KEY`. It is started by hand, prints its output in the log and the run summary, and commits `data/story-proposals.json`, `data/note-drafts/` and `data/social-drafts/` only when "save" is ticked.
+On GitHub, the **Story Proposals** workflow (`.github/workflows/story-proposals.yml`) runs these commands, and `write:note` and `write:social` below, with the repository's `ANTHROPIC_API_KEY`. Started by hand, it prints its output in the log and the run summary, and commits `data/story-proposals.json`, `data/note-drafts/` and `data/social-drafts/` only when "save" is ticked.
+
+It also runs on its own every Monday at 09:00 UTC (the owner's choice, 2026-12-16): `propose`, then `write`, then `social`, and it saves what they produce. That is the hand-started steps on a timer and nothing more. `write` drafts only ideas the owner has accepted, `social` only notes whose draft passed, and nothing reaches the site or a channel until he approves the draft (`approvedOn`, see "Publishing a note"). The weekly email, sent later the same morning, lists what is waiting on him.
 
 1. **Leads** (`scripts/liner-notes/leads.ts`) are counts and coincidences across the whole archive: the same date in different years, acts on many bills, one act playing another's songs, large bills, long gaps, the busiest year, a near-empty month, an act seen again after 25 years, guests the setlist records, and what each show of the last 120 days added (setlist, photos, first visit to a venue). Leads are built only from past shows the owner attended (`attendedBy` of `me` or `both`). With no attendance in `concerts.json` there are no leads.
 2. **Proposals** (`scripts/liner-notes/propose.ts`): a model reads the leads, the headlines already on the site and the ideas already proposed, and returns the few that are stories. Each has a working title, a finding of two or three sentences, the dates it rests on, any overlap with an existing note, at most two questions for the owner, and a list of outside facts to verify before writing. Writer model `claude-fable-5-2`; one retry on `claude-opus-5-5` if the request is declined.
@@ -372,7 +374,7 @@ npm run write:note -- --id <id> --brief    # print the brief only; no model call
 5. **The proofreader** (`claude-opus-5-5`) reads a draft the judge has passed, and is given the note alone: no brief, no finding. The judge reads with the brief beside it, so a sentence that is true to the brief can pass while having no business in its paragraph; the proofreader has only what a visitor has. It lists a sentence that does not belong to its paragraph or does not follow from the one before, a reference to something the note has not said, an unclear "it" or "that", a repeat, a contradiction, a typo. It does not rule on style or facts. A draft passes with an empty list.
 6. A draft that fails any of these goes back to the writer with the reasons, at most twice, and a rewrite is judged and proofread again. The last draft is saved to `data/note-drafts/<id>.json` with `passed`, the scores, the judge's summary, what the proofreader found (`proof`) and anything unresolved. The unnamed run skips any proposal that already has a draft file, passed or not; run a failed one again with `--id`.
 
-The older weekly writer (`generate.ts`) is unchanged and its schedule is off.
+The older weekly writer (`generate.ts`) is unchanged and its schedule is off. It publishes with no review, so it stays off; the weekly Story Proposals run above is what replaced it.
 
 ### A note that replaces older ones
 
@@ -428,7 +430,7 @@ npm run write:social -- --id <id> --brief    # print the brief only; no model ca
 npm run generate:on-this-day                 # the On This Day post for today (see above)
 ```
 
-On GitHub, the **Story Proposals** workflow runs `write:social` in its `social` mode and the **On This Day** workflow runs the other. Both are started by hand and commit a draft only when "save" is ticked.
+On GitHub, the **Story Proposals** workflow runs `write:social` in its `social` mode and the **On This Day** workflow runs the other. Started by hand, each commits a draft only when "save" is ticked. Story Proposals also runs `social` on its own every Monday, and that run always saves (see "Story Proposals" above).
 
 It writes three things (`scripts/liner-notes/write-social.ts`): the **caption**, which is the text of the post on every channel; the **hook**, one line set in large type on the card; and **beats**, three to five card lines for a carousel, or none. Most posts have no beats, and the writer is told never to add one to reach three.
 
