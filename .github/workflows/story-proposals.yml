@@ -1,6 +1,7 @@
 name: Story Proposals
 
-# Two manual steps of the Liner Notes rework, both in docs/LINER_NOTES_PIPELINE.md:
+# The steps of the Liner Notes rework, all in docs/LINER_NOTES_PIPELINE.md. Run by
+# hand, or weekly on the schedule below:
 #
 #   propose  asks a model for note ideas drawn from the archive's own data
 #            (scripts/liner-notes/propose.ts). One model call.
@@ -15,7 +16,7 @@ name: Story Proposals
 #
 # Nothing here publishes or posts. Output is printed in the log and the run
 # summary, and is committed (data/story-proposals.json, data/note-drafts/,
-# data/social-drafts/) only when "save" is ticked.
+# data/social-drafts/) only when "save" is ticked, or always on the weekly run.
 #
 # The weekly run (Mondays, owner's choice 2026-12-16) does propose, then write,
 # then social, and saves what they produce. It is the hand-started steps on a

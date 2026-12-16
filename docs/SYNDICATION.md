@@ -225,7 +225,10 @@ and [`specs/future/social-portrait-posts.md`](specs/future/social-portrait-posts
 > switch is off and the hourly drip schedule in `syndicate.yml` is back on. The
 > Liner Notes schedule stays commented out in its workflow file: it wrote copy
 > with no owner approval, and a note now goes out only after the owner has
-> approved it. It still runs by hand.
+> approved it. It still runs by hand. New notes now start from the **Story
+> Proposals** run every Monday (2026-12-16, on the owner's word), which drafts
+> ideas, notes and social posts and publishes nothing; each waits for his
+> approval.
 >
 > **On This Day runs on its own again** (2026-12-06, on the owner's word). Its
 > daily run calls no model: on a day that qualifies it publishes the owner's

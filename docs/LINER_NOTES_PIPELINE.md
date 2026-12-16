@@ -347,7 +347,7 @@ npm run propose:stories            # needs ANTHROPIC_API_KEY
 npm run propose:stories -- --leads # print the leads only; no model call
 ```
 
-On GitHub, the **Story Proposals** workflow (`.github/workflows/story-proposals.yml`) runs these commands, and `write:note` and `write:social` below, with the repository's `ANTHROPIC_API_KEY`. It is started by hand, prints its output in the log and the run summary, and commits `data/story-proposals.json`, `data/note-drafts/` and `data/social-drafts/` only when "save" is ticked.
+On GitHub, the **Story Proposals** workflow (`.github/workflows/story-proposals.yml`) runs these commands, and `write:note` and `write:social` below, with the repository's `ANTHROPIC_API_KEY`. Started by hand, it prints its output in the log and the run summary, and commits `data/story-proposals.json`, `data/note-drafts/` and `data/social-drafts/` only when "save" is ticked.
 
 It also runs on its own every Monday at 09:00 UTC (the owner's choice, 2026-12-16): `propose`, then `write`, then `social`, and it saves what they produce. That is the hand-started steps on a timer and nothing more. `write` drafts only ideas the owner has accepted, `social` only notes whose draft passed, and nothing reaches the site or a channel until he approves the draft (`approvedOn`, see "Publishing a note"). The weekly email, sent later the same morning, lists what is waiting on him.
 
@@ -430,7 +430,7 @@ npm run write:social -- --id <id> --brief    # print the brief only; no model ca
 npm run generate:on-this-day                 # the On This Day post for today (see above)
 ```
 
-On GitHub, the **Story Proposals** workflow runs `write:social` in its `social` mode and the **On This Day** workflow runs the other. Both are started by hand and commit a draft only when "save" is ticked. Story Proposals also runs `social` in its Monday run, which saves.
+On GitHub, the **Story Proposals** workflow runs `write:social` in its `social` mode and the **On This Day** workflow runs the other. Started by hand, each commits a draft only when "save" is ticked. Story Proposals also runs `social` on its own every Monday, and that run always saves (see "Story Proposals" above).
 
 It writes three things (`scripts/liner-notes/write-social.ts`): the **caption**, which is the text of the post on every channel; the **hook**, one line set in large type on the card; and **beats**, three to five card lines for a carousel, or none. Most posts have no beats, and the writer is told never to add one to reach three.
 
