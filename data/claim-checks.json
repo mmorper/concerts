@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T07:38:47.486Z",
+  "updatedAt": "2026-12-17T07:08:46.008Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -55,6 +55,36 @@
           "kind": "external",
           "severity": "review",
           "evidence": "Fact sheet contains no data on MTV presence, touring history, or general popularity/ubiquity of Billy Idol after 1984; this is an external claim about career trajectory not supported by the archive."
+        }
+      ]
+    },
+    {
+      "slug": "brian-setzer-under-four-act-names",
+      "hash": "2b18a035f16e6b68",
+      "checkedAt": "2026-12-17T07:08:33.160Z",
+      "issues": [
+        {
+          "field": "hook",
+          "sentence": "I have seen Brian Setzer under four different act names, and my wife was with me every time.",
+          "kind": "contradicted",
+          "severity": "must-fix",
+          "evidence": "Fact sheet supports only three Setzer billings: 'The Brian Setzer Orchestra' (7 shows), 'Brian Setzer' (Wiltern 2024-02-27), and 'Brian Setzer ’68 Comeback Special' (2000-11-17 guest join). No fourth act name is documented.",
+          "replacement": "I have seen Brian Setzer under three different act names, and my wife was with me every time."
+        },
+        {
+          "field": "hook",
+          "sentence": "and my wife was with me every time",
+          "kind": "personal-invented",
+          "severity": "review",
+          "evidence": "Owner-confirmed facts only establish marriage in July 1995 and girlfriend status before that; the fact sheet does not confirm her attendance at every one of the seven Setzer shows."
+        },
+        {
+          "field": "caption",
+          "sentence": "The Brian Setzer Orchestra, the ’68 Comeback Special, the Nashvillians and Brian Setzer on his own.",
+          "kind": "contradicted",
+          "severity": "must-fix",
+          "evidence": "No act called 'the Nashvillians' appears anywhere in the fact sheet's Setzer show listings or discography.",
+          "replacement": "The Brian Setzer Orchestra, the ’68 Comeback Special, and Brian Setzer on his own."
         }
       ]
     },
@@ -183,6 +213,29 @@
           "kind": "external",
           "severity": "review",
           "evidence": "Fact sheet does not include any data on Depeche Mode or the Violator album; this is an external music-history claim not verifiable from the archive, though likely true based on well-known release date."
+        }
+      ]
+    },
+    {
+      "slug": "five-howard-jones-shows-1985-to-2024",
+      "hash": "e3b45d58bffc3205",
+      "checkedAt": "2026-12-17T07:08:12.247Z",
+      "issues": [
+        {
+          "field": "hook",
+          "sentence": "I have seen Howard Jones five times, and he comes out with new arrangements of his songs each time.",
+          "kind": "contradicted",
+          "severity": "must-fix",
+          "evidence": "Fact sheet lists 6 total Howard Jones shows (1985, 1989, 2006, 2012, 2016, 2024), not 5.",
+          "replacement": "I have seen Howard Jones six times, and he comes out with new arrangements of his songs each time."
+        },
+        {
+          "field": "caption",
+          "sentence": "My wife came to every one after that, including YouTube Theatre in 2024, when ABC and Haircut 100 were on the bill.",
+          "kind": "personal-invented",
+          "severity": "review",
+          "evidence": "Owner-confirmed personal facts only state marriage in July 1995; there is no record confirming the wife attended every subsequent Howard Jones show.",
+          "replacement": "My wife came to several of them after that, including YouTube Theatre in 2024, when ABC and Haircut 100 were on the bill."
         }
       ]
     },
@@ -1208,6 +1261,50 @@
           "kind": "external",
           "severity": "review",
           "evidence": "Fact sheet lists shows at Irvine Meadows starting 1984 but gives no opening date for the venue; this specific year is not in the archive data."
+        }
+      ]
+    },
+    {
+      "slug": "three-long-gaps-and-the-busy-year-after-the-third",
+      "hash": "9e685ef23e863152",
+      "checkedAt": "2026-12-17T07:08:46.008Z",
+      "issues": [
+        {
+          "field": "Hook",
+          "sentence": "Buying a house, a new baby and Covid each kept me away from shows for about two years.",
+          "kind": "personal-invented",
+          "severity": "review",
+          "evidence": "The owner-confirmed personal facts list only covers residence in Orange County circa 1992 and marriage in July 1995; buying a house and having a new baby are not confirmed personal facts.",
+          "replacement": "Covid kept me away from shows for about two years."
+        }
+      ]
+    },
+    {
+      "slug": "two-big-bills-at-huntington-state-beach-in-2018",
+      "hash": "c4e83a6401cf551b",
+      "checkedAt": "2026-12-17T07:08:39.324Z",
+      "issues": [
+        {
+          "field": "hook",
+          "sentence": "Two of The Reflexx, a cover band that played the Human League day at the beach, went to my high school.",
+          "kind": "invented-number",
+          "severity": "must-fix",
+          "evidence": "The fact sheet lists openers for 2018-05-12 at Huntington State Beach as The Alarm, Dramarama, The Motels, Naked Eyes, The Untouchables, Gene Loves Jezebel, When In Rome, The Polecats — no act called 'The Reflexx' appears, and no personal fact about high school classmates is in the owner-confirmed facts."
+        },
+        {
+          "field": "caption",
+          "sentence": "a two-day punk show in October with Social Distortion headlining",
+          "kind": "contradicted",
+          "severity": "must-fix",
+          "evidence": "The fact sheet lists a single show on 2018-10-28 at Huntington State Beach (show #132), not a two-day event.",
+          "replacement": "and a punk show in October with Social Distortion headlining"
+        },
+        {
+          "field": "caption",
+          "sentence": "My wife came to that one.",
+          "kind": "personal-invented",
+          "severity": "review",
+          "evidence": "Owner-confirmed personal facts only cover marriage date (July 1995) and residence around 1992; there's no confirmation that the wife attended the 2018-10-28 show."
         }
       ]
     },

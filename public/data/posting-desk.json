@@ -1,26 +1,21 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T00:55:42.876Z",
+  "generatedAt": "2026-12-17T07:16:03.200Z",
   "zone": "America/Los_Angeles",
   "queue": [
     {
       "slug": "five-howard-jones-shows-1985-to-2024",
       "headline": "Five Howard Jones shows, 1985 to 2024",
-      "day": "2026-12-16"
+      "day": "2026-12-19"
     },
     {
       "slug": "brian-setzer-under-four-act-names",
       "headline": "Brian Setzer under four act names",
-      "day": "2026-12-20"
+      "day": "2026-12-24"
     },
     {
       "slug": "two-big-bills-at-huntington-state-beach-in-2018",
       "headline": "Two big bills at Huntington State Beach in 2018",
-      "day": "2026-12-25"
-    },
-    {
-      "slug": "three-long-gaps-and-the-busy-year-after-the-third",
-      "headline": "Three long gaps, and the busy year after the third",
       "day": "2026-12-29"
     },
     {
@@ -146,6 +141,16 @@
         "instagram",
         "mastodon"
       ]
+    },
+    {
+      "slug": "three-long-gaps-and-the-busy-year-after-the-third",
+      "headline": "Three long gaps, and the busy year after the third",
+      "at": "2026-12-17T07:08:49.648Z",
+      "channels": [
+        "bluesky",
+        "instagram",
+        "mastodon"
+      ]
     }
   ],
   "deliveries": [
@@ -193,6 +198,21 @@
       "slug": "eight-years-of-shows-around-washington",
       "channel": "instagram",
       "at": "2026-12-12T07:43:39.177Z"
+    },
+    {
+      "slug": "three-long-gaps-and-the-busy-year-after-the-third",
+      "channel": "bluesky",
+      "at": "2026-12-17T07:08:49.648Z"
+    },
+    {
+      "slug": "three-long-gaps-and-the-busy-year-after-the-third",
+      "channel": "mastodon",
+      "at": "2026-12-17T07:12:13.750Z"
+    },
+    {
+      "slug": "three-long-gaps-and-the-busy-year-after-the-third",
+      "channel": "instagram",
+      "at": "2026-12-17T07:16:03.033Z"
     }
   ],
   "channels": [

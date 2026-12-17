@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T07:43:39.177Z",
+  "updatedAt": "2026-12-17T07:16:03.033Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -2457,20 +2457,30 @@
     {
       "slug": "three-long-gaps-and-the-busy-year-after-the-third",
       "platform": "bluesky",
-      "status": "seeded",
-      "seededAt": "2026-12-06T01:05:08.198Z"
+      "status": "posted",
+      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n4twc4ivpv24",
+      "rkey": "3n4twc4ivpv24",
+      "postedAt": "2026-12-17T07:08:49.648Z",
+      "tier": 1,
+      "source": "personal"
     },
     {
       "slug": "three-long-gaps-and-the-busy-year-after-the-third",
       "platform": "instagram",
-      "status": "seeded",
-      "seededAt": "2026-12-06T01:05:08.198Z"
+      "status": "posted",
+      "uri": "18116658938618549",
+      "postedAt": "2026-12-17T07:16:03.033Z",
+      "tier": 1,
+      "source": "personal"
     },
     {
       "slug": "three-long-gaps-and-the-busy-year-after-the-third",
       "platform": "mastodon",
-      "status": "seeded",
-      "seededAt": "2026-12-06T01:05:08.198Z"
+      "status": "posted",
+      "uri": "117800405136783598",
+      "postedAt": "2026-12-17T07:12:13.750Z",
+      "tier": 1,
+      "source": "personal"
     },
     {
       "slug": "two-big-bills-at-huntington-state-beach-in-2018",
