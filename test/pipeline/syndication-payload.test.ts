@@ -8,7 +8,7 @@
  */
 
 import { describe, it, expect } from "vitest";
-import { buildPayload, resolveAnchorConcert, cardAlt, cardConcert, SITE_URL } from "../../scripts/syndication/payload.ts";
+import { buildPayload, resolveAnchorConcert, cardAlt, cardConcert, hookOffCard, SITE_URL } from "../../scripts/syndication/payload.ts";
 import { classifyImageUrl } from "../../scripts/syndication/provenance.ts";
 import { entityTags, tagsForChannel, toHashtag } from "../../scripts/syndication/tags.ts";
 import { isPublishableTier } from "../../scripts/syndication/types.ts";
@@ -479,5 +479,45 @@ describe("a span note's card describes one night", () => {
       deepLinks: [{ label: "New Order setlist", url: "/?scene=artists&artist=new-order&show=2022-10-07", type: "setlist" }],
     });
     expect(cardConcert(one, spanSources.concerts, "2022-10-28")?.date).toBe("2022-10-07");
+  });
+});
+
+/**
+ * The card line sits directly above one night's act, venue and date. A hook that names a
+ * different night reads as a claim about the one printed under it. Cases from the four queued
+ * notes measured on 2026-12-18, and the span hooks that must still pass.
+ */
+describe("hookOffCard", () => {
+  const note = { acts: ["Garbage", "Depeche Mode", "Alison Moyet"], venues: ["9:30 Club", "The Shrine Auditorium", "The Rose Bowl", "Pacific Amphitheatre"] };
+
+  it("catches a hook naming another venue, with or without its 'The'", () => {
+    expect(hookOffCard("Garbage at the 9:30 Club in 2015 is the show I would choose.", { acts: ["Garbage"], venue: "The Shrine Auditorium" }, note))
+      .toEqual(["the hook names 9:30 Club, but the card shows The Shrine Auditorium"]);
+    expect(hookOffCard("I saw Depeche Mode at the Rose Bowl the day after graduation.", { acts: ["Depeche Mode"], venue: "Kia Forum" }, note))
+      .toEqual(["the hook names The Rose Bowl, but the card shows Kia Forum"]);
+  });
+
+  it("catches a hook whose acts are none of the card's", () => {
+    expect(hookOffCard("Depeche Mode played Just Can't Get Enough all four times.", { acts: ["Alison Moyet"], venue: "Hollywood Bowl" }, note))
+      .toEqual(["the hook names Depeche Mode, but the card shows Alison Moyet"]);
+  });
+
+  it("passes a hook about the card's own show, or about the whole story", () => {
+    expect(hookOffCard("Garbage at The Shrine Auditorium.", { acts: ["Garbage"], venue: "The Shrine Auditorium" }, note)).toEqual([]);
+    expect(hookOffCard("Depeche Mode and Alison Moyet, years apart.", { acts: ["Alison Moyet"], venue: "Hollywood Bowl" }, note)).toEqual([]);
+    expect(hookOffCard("Three separate times I went about two years without a show.", { acts: ["Danny Elfman"], venue: "Hollywood Bowl" }, note)).toEqual([]);
+  });
+
+  it("does not match a name inside a longer word", () => {
+    expect(hookOffCard("Rose Bowling is not a venue.", { acts: [], venue: "Kia Forum" }, { acts: [], venues: ["The Rose Bowl"] })).toEqual([]);
+  });
+
+  it("holds the post, with the reason, at post time", () => {
+    const held = buildPayload(
+      post({ social: { hook: "Forty years later I was back at The Old Club.", caption: "I was back.", authoredAt: "2026-07-31T00:00:00.000Z" }, venues: ["pacific-amphitheatre", "old-club"] }),
+      { ...sources, venuesMetadata: { ...sources.venuesMetadata, "old-club": { name: "The Old Club", city: "Irvine", state: "California" } } }
+    );
+    expect(held.eligible).toBe(false);
+    expect(held.ineligibleReasons).toContain("the hook names The Old Club, but the card shows Pacific Amphitheatre");
   });
 });

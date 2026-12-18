@@ -365,6 +365,49 @@ function formatDate(iso: string): string {
   return `${d} ${month} ${y}`;
 }
 
+/**
+ * Where the card line names a show the card is not showing.
+ *
+ * 🔴 THE HOOK SITS DIRECTLY ABOVE ONE NIGHT'S ACT, VENUE AND DATE, so a reader takes it to be
+ * about that night. `three-long-gaps-and-the-busy-year-after-the-third` went out on 2026-12-17
+ * with a sentence about three separate gaps over a single Hollywood Bowl night, and four queued
+ * notes were measured the same day with a hook about one night over a card of another: Garbage
+ * at the 9:30 Club in 2015 over the Shrine in 2019, Social Distortion on the Cal State
+ * Fullerton quad in 1990 over The Belasco in 2024, the Rose Bowl in 1988 over the Kia Forum in
+ * 2023, and Depeche Mode over Alison Moyet.
+ *
+ * Two tests, both measured against all 27 notes before they were adopted:
+ *   - the hook names one of the note's venues that is not the card's
+ *   - the hook names acts from the note and none of them is on the card
+ * A year test was tried and dropped: "in 1985 … forty years later" is a fine hook over the
+ * later night, and it held good posts. A span hook that names no single venue or act passes,
+ * which is right: "fifteen shows at Pacific Amphitheatre" over one of the fifteen is true.
+ *
+ * Names are matched case-insensitively, with a leading "The " dropped ("the Rose Bowl").
+ */
+export function hookOffCard(
+  hook: string,
+  card: { acts: string[]; venue: string },
+  note: { acts: string[]; venues: string[] }
+): string[] {
+  const bare = (name: string) => name.replace(/^the\s+/i, "").toLowerCase();
+  const names = (name: string) => {
+    const n = bare(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^a-z0-9])${n}($|[^a-z0-9])`, "i").test(hook);
+  };
+  const problems: string[] = [];
+  for (const venue of new Set(note.venues)) {
+    if (bare(venue) !== bare(card.venue) && names(venue)) {
+      problems.push(`the hook names ${venue}, but the card shows ${card.venue}`);
+    }
+  }
+  const named = [...new Set(note.acts)].filter(names);
+  if (named.length && !named.some((a) => card.acts.some((c) => bare(c) === bare(a)))) {
+    problems.push(`the hook names ${named.join(", ")}, but the card shows ${card.acts.join(", ")}`);
+  }
+  return problems;
+}
+
 // ── Payload ──────────────────────────────────────────────────────────────────
 
 export function buildPayload(
@@ -393,6 +436,18 @@ export function buildPayload(
   // A note never goes out ahead of a show it is about, or dated before one.
   reasons.push(...showDateConflicts(post, sources.concerts, sources.today ?? localTime(new Date()).day));
   if (!concert) reasons.push("no concert resolves for the credit stack");
+  if (concert && post.social?.hook) {
+    reasons.push(
+      ...hookOffCard(
+        post.social.hook,
+        { acts: credit.onCard ?? credit.artists, venue: credit.venue },
+        {
+          acts: credit.artists,
+          venues: post.venues.map((slug) => sources.venuesMetadata[slug]?.name).filter((n): n is string => Boolean(n)),
+        }
+      )
+    );
+  }
 
   // ── Text: authored, never derived ──────────────────────────────────────
   const social = post.social;
