@@ -430,6 +430,12 @@ describe('withSocial', () => {
     expect(() => withSocial(post, social({ caption: ' ' }), 'now')).toThrow('no hook or no caption')
   })
 
+  it('keeps the card night the owner picked when new copy is approved', () => {
+    const picked = { ...post, social: { hook: 'Old.', caption: 'Old.', authoredAt: 'then', cardNight: '1988-06-18' } } as LinerNotesPost
+    expect(withSocial(picked, social(), 'now').social?.cardNight).toBe('1988-06-18')
+    expect(withSocial(post, social(), 'now').social).not.toHaveProperty('cardNight')
+  })
+
   it('keeps a hold placed for another reason', () => {
     expect(withSocial({ ...post, doNotSyndicate: 'the photo is being replaced' }, social(), 'now').doNotSyndicate).toBe('the photo is being replaced')
   })

@@ -425,9 +425,13 @@ export function pickedCardNight(
   const date = post.social?.cardNight;
   if (!date) return {};
   const onDate = sources.concerts.filter((c) => c.date === date);
-  const concert =
-    onDate.find((c) => post.venues.includes(c.venueNormalized) && (post.artists.includes(c.headlinerNormalized) || (c.openers ?? []).some((o) => post.artists.includes(normalizedOpener(o) ?? "")))) ??
-    onDate.find((c) => post.venues.includes(c.venueNormalized));
+  /* One of the NOTE's shows: its venue and one of its acts on the bill. A venue match alone
+     accepted a Beach Boys night at Pacific Amphitheatre on a Garbage note (QA, 2026-12-18). */
+  const concert = onDate.find(
+    (c) =>
+      post.venues.includes(c.venueNormalized) &&
+      (post.artists.includes(c.headlinerNormalized) || (c.openers ?? []).some((o) => post.artists.includes(normalizedOpener(o) ?? "")))
+  );
   if (!concert) return { reason: `card night ${date} is not one of the note's shows` };
   if (post.image?.shotOn === date) return { concert, image: post.image };
   const url = getVenueImageUrl(concert.venueNormalized, { venuesMetadata: sources.venuesMetadata } as unknown as ImageSources);

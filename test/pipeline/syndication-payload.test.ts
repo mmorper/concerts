@@ -583,4 +583,10 @@ describe("a card night the owner picked", () => {
   it("refuses a night that is not one of the note's shows", () => {
     expect(buildPayload(note("1999-01-01"), pickSources).ineligibleReasons).toContain("card night 1999-01-01 is not one of the note's shows");
   });
+
+  it("refuses another act's night at one of the note's venues", () => {
+    const BEACH_BOYS = { ...ROSE_BOWL, id: "bb", date: "1986-07-16", headliner: "The Beach Boys", headlinerNormalized: "the-beach-boys", openers: [] } as unknown as Concert;
+    const withOther = { ...(pickSources as object), concerts: [ROSE_BOWL, FORUM, BEACH_BOYS] } as never;
+    expect(buildPayload(note("1986-07-16"), withOther).ineligibleReasons).toContain("card night 1986-07-16 is not one of the note's shows");
+  });
 });

@@ -356,7 +356,8 @@ export function withSocial(post: LinerNotesPost, draft: ApprovedSocial, now: str
   return {
     ...rest,
     ...(doNotSyndicate && doNotSyndicate !== STORY_HOLD ? { doNotSyndicate } : {}),
-    social: { hook: draft.hook, caption: draft.caption, ...(draft.beats.length ? { beats: draft.beats } : {}), authoredAt: now },
+    // The card night is the owner's choice about the card, not part of the copy: a new draft keeps it.
+    social: { hook: draft.hook, caption: draft.caption, ...(draft.beats.length ? { beats: draft.beats } : {}), authoredAt: now, ...(post.social?.cardNight ? { cardNight: post.social.cardNight } : {}) },
   };
 }
 
