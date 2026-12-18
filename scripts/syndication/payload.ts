@@ -225,7 +225,7 @@ export function resolveVenueSlug(_post: LinerNotesPost, concert: Concert): strin
  * renderer re-deciding tier: two places answering one question.
  *
  * The rule, in one place now:
- *   - a post ABOUT ONE NIGHT (it has a `?show=` link) → that night, always. It is the
+ *   - a post ABOUT ONE NIGHT (one year, one venue) → that night, always. It is the
  *     subject, and the byline discloses the photograph's own date separately.
  *   - a post about a SPAN carrying a tier-1 photograph → the night it was taken. There is no
  *     subject night to name, and naming an arbitrary one puts the picture and its caption
@@ -237,9 +237,6 @@ export function cardConcert(
   concerts: Concert[],
   shotOn?: string
 ): Concert | undefined {
-  const showLink = post.deepLinks?.find((l) => l.type === "setlist");
-  const postNight = showLink?.url.match(/[?&]show=([^&]+)/)?.[1];
-
   /* 🔴 A `?show=` LINK IS NOT THE TEST FOR "IS THIS ABOUT ONE NIGHT". It is the test for
      "does setlist.fm have this night", which is a different question with a different
      answer on 12 of 58 posts.
@@ -254,7 +251,14 @@ export function cardConcert(
      Ask that, and the setlist's existence stops deciding what the card is about. */
   const singleNight = post.years?.length === 1 && post.venues?.length === 1;
 
-  if (!postNight && !singleNight && shotOn) {
+  /* 🔴 …AND SINCE THE STORY PIPELINE, A `?show=` LINK IS NO TEST AT ALL (2026-12-17).
+     `buildLinks` gives every story note setlist links for the newest nights it names — 24 of
+     27 notes carry one, most of them about many nights. Reading the first link as "the
+     subject night" sent the card's venue and date to one show while the photograph came
+     from another: `eight-years-of-shows-around-washington` printed an Umphrey's McGee night
+     in 2024 under a Gary Numan frame bylined 9 December 2017. The link still names the
+     night for a single-night post, which `resolveAnchorConcert` below reads first. */
+  if (!singleNight && shotOn) {
     const thatNight = concerts.find((c) => c.date === shotOn);
     if (thatNight) return thatNight;
   }
@@ -274,6 +278,7 @@ export function buildCredit(
 
   return {
     artists: artists.length ? artists : [concert.headliner],
+    onCard: actsOnCard(post, concert, sources),
     // Most posts have no track. The meta stack must not look short when it is
     // absent — it renders three lines or two, and two is the common case.
     song: post.audio?.role === "subject" ? post.audio.trackName : undefined,
@@ -282,6 +287,30 @@ export function buildCredit(
     region: regionLabel(venueMeta?.state).label || undefined,
     date: concert.date,
   };
+}
+
+/**
+ * The acts the card names: the post's acts that played the card's night, the photographed
+ * one first. Undefined when none of them did, and the card falls back to the post's list.
+ *
+ * The photographed act leads even when the note never names it: the byline is about it and
+ * it is the face in the frame, so a card that names someone else is a false credit.
+ */
+export function actsOnCard(
+  post: LinerNotesPost,
+  concert: Concert,
+  sources: PayloadSources
+): string[] | undefined {
+  const bill = [concert.headlinerNormalized, ...(concert.openers ?? []).map(normalizedOpener)];
+  const pictured = post.image?.source === "show" && post.image.shotOn === concert.date ? post.image.ref : undefined;
+  const slugs = [...new Set([...(pictured ? [pictured] : []), ...post.artists])]
+    .filter((slug) => bill.includes(slug));
+  if (!slugs.length) return undefined;
+  return slugs.map((slug) =>
+    slug === concert.headlinerNormalized
+      ? sources.artistsMetadata[slug]?.name ?? concert.headliner
+      : sources.artistsMetadata[slug]?.name ?? displayFromSlug(slug)
+  );
 }
 
 /** Last resort only: every artist in the archive has metadata, but a rename can race it. */
@@ -311,7 +340,8 @@ function displayFromSlug(slug: string): string {
  */
 export function cardAlt(post: LinerNotesPost, credit: PayloadCredit): string {
   const subject = post.image?.alt?.trim();
-  const names = credit.artists.join(", ");
+  const acts = credit.onCard ?? credit.artists;
+  const names = acts.join(", ");
   const base = `${names} at ${credit.venue}, ${credit.city}, ${formatDate(credit.date)}.`;
   const overlay = ` Card reads: ${post.social?.hook?.trim() || post.headline}.`;
 
@@ -321,7 +351,7 @@ export function cardAlt(post: LinerNotesPost, credit: PayloadCredit): string {
   const redundant =
     !subject ||
     subject === names ||
-    credit.artists.some((a) => a.toLowerCase() === subject.toLowerCase());
+    acts.some((a) => a.toLowerCase() === subject.toLowerCase());
 
   return redundant ? `${base}${overlay}` : `${subject}. ${base}${overlay}`;
 }

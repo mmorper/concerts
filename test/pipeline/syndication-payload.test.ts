@@ -8,7 +8,7 @@
  */
 
 import { describe, it, expect } from "vitest";
-import { buildPayload, resolveAnchorConcert, cardAlt, SITE_URL } from "../../scripts/syndication/payload.ts";
+import { buildPayload, resolveAnchorConcert, cardAlt, cardConcert, SITE_URL } from "../../scripts/syndication/payload.ts";
 import { classifyImageUrl } from "../../scripts/syndication/provenance.ts";
 import { entityTags, tagsForChannel, toHashtag } from "../../scripts/syndication/tags.ts";
 import { isPublishableTier } from "../../scripts/syndication/types.ts";
@@ -192,6 +192,7 @@ describe("buildPayload", () => {
     // list went plural, because tags are discovery and a post can span venues.
     expect(payload.credit).toEqual({
       artists: ["The Art of Noise"],
+      onCard: ["The Art of Noise"],
       song: undefined,
       venue: "Pacific Amphitheatre",
       region: "CA",
@@ -397,5 +398,86 @@ describe("utm", () => {
     expect(withUtm("https://x.org/a", "mastodon", "on-this-day")).toContain(
       "utm_campaign=on-this-day"
     );
+  });
+});
+
+/**
+ * A note about a span puts ONE night on its card. Everything on the card has to describe that
+ * night — the photograph, the act line, the venue and the date — or the card describes a show
+ * that never happened. Modelled on `three-long-gaps-and-the-busy-year-after-the-third`, which
+ * went out on 2026-12-17 as `BIG AUDIO DYNAMITE · JIMMY BUFFETT +8 MORE` over a photograph of
+ * Danny Elfman at the Hollywood Bowl.
+ */
+describe("a span note's card describes one night", () => {
+  const night = (date: string, headliner: string, slug: string, venue: string, venueSlug: string, openers: string[] = []) =>
+    ({
+      id: date, date, headliner, headlinerNormalized: slug, openers,
+      venue, venueNormalized: venueSlug, city: "Los Angeles", state: "California", year: Number(date.slice(0, 4)),
+    }) as unknown as Concert;
+  const BAD = night("1995-10-01", "Big Audio Dynamite", "big-audio-dynamite", "The Galaxy Theatre", "the-galaxy-theatre");
+  const NEW_ORDER = night("2022-10-07", "New Order", "new-order", "Kia Forum", "kia-forum", ["Pet Shop Boys"]);
+  const ELFMAN = night("2022-10-28", "Danny Elfman", "danny-elfman", "Hollywood Bowl", "hollywood-bowl");
+  const spanSources = {
+    concerts: [BAD, NEW_ORDER, ELFMAN],
+    artistsMetadata: {
+      "big-audio-dynamite": { name: "Big Audio Dynamite" },
+      "new-order": { name: "New Order" },
+      "pet-shop-boys": { name: "Pet Shop Boys" },
+      "danny-elfman": { name: "Danny Elfman" },
+    },
+    venuesMetadata: {
+      "hollywood-bowl": { name: "Hollywood Bowl", city: "Hollywood", state: "California" },
+      "kia-forum": { name: "Kia Forum", city: "Inglewood", state: "California" },
+    },
+    cardExists: () => true,
+  };
+  const span = (image: Partial<LinerNotesPost["image"]>, extra: Partial<LinerNotesPost> = {}) =>
+    post({
+      slug: "three-long-gaps",
+      detector: "story",
+      artists: ["big-audio-dynamite", "new-order", "danny-elfman"],
+      venues: ["the-galaxy-theatre", "kia-forum", "hollywood-bowl"],
+      years: [1995, 2022],
+      image: { url: "/images/shows/x.jpg", alt: "x", source: "show", ...image } as LinerNotesPost["image"],
+      // The story pipeline links the newest nights' setlists. The FIRST is not the photo's.
+      deepLinks: [
+        { label: "New Order setlist", url: "/?scene=artists&artist=new-order&show=2022-10-07", type: "setlist" },
+        { label: "Danny Elfman setlist", url: "/?scene=artists&artist=danny-elfman&show=2022-10-28", type: "setlist" },
+      ],
+      ...extra,
+    });
+
+  it("names only the acts that played the card's night, not the whole note", () => {
+    const payload = buildPayload(span({ ref: "danny-elfman", shotOn: "2022-10-28" }), spanSources);
+    expect(payload.credit.onCard).toEqual(["Danny Elfman"]);
+    expect(payload.credit.venue).toBe("Hollywood Bowl");
+    expect(payload.credit.date).toBe("2022-10-28");
+    // Tags are discovery and still cover every act the note is about.
+    expect(payload.credit.artists).toEqual(["Big Audio Dynamite", "New Order", "Danny Elfman"]);
+  });
+
+  it("follows the photograph, not the first setlist link", () => {
+    const concert = cardConcert(span({ ref: "danny-elfman", shotOn: "2022-10-28" }), spanSources.concerts, "2022-10-28");
+    expect(concert?.date).toBe("2022-10-28");
+  });
+
+  it("leads with the act in the frame even when it opened", () => {
+    const payload = buildPayload(span({ ref: "pet-shop-boys", shotOn: "2022-10-07" }), spanSources);
+    expect(payload.credit.onCard).toEqual(["Pet Shop Boys", "New Order"]);
+    expect(payload.credit.venue).toBe("Kia Forum");
+  });
+
+  it("tells a screen reader the same night the card shows", () => {
+    const payload = buildPayload(span({ ref: "danny-elfman", shotOn: "2022-10-28" }), spanSources);
+    expect(payload.media[0].alt).toContain("Danny Elfman at Hollywood Bowl, Hollywood, 28 October 2022.");
+  });
+
+  it("still reads a single-night note's setlist link as its night", () => {
+    const one = post({
+      years: [2022], venues: ["kia-forum"], artists: ["new-order"],
+      image: { url: "/images/shows/x.jpg", alt: "x", source: "show", ref: "danny-elfman", shotOn: "2022-10-28" } as LinerNotesPost["image"],
+      deepLinks: [{ label: "New Order setlist", url: "/?scene=artists&artist=new-order&show=2022-10-07", type: "setlist" }],
+    });
+    expect(cardConcert(one, spanSources.concerts, "2022-10-28")?.date).toBe("2022-10-07");
   });
 });

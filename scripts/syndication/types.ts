@@ -130,8 +130,18 @@ export interface MediaAsset {
  * reader cannot reach. *Withhold the interpretation; never the identification.*
  */
 export interface PayloadCredit {
-  /** Display names, in billing order. */
+  /** Display names, in billing order. Every act on the post — tags and mentions read this. */
   artists: string[];
+  /**
+   * The acts the CARD names: the ones on the bill of the night the card shows, the act in
+   * the photograph first. Liner notes only; absent means `artists`.
+   *
+   * A note about a span names acts from many nights, and the card shows one. Printing all of
+   * them over that one night's venue and date read as a ten-act bill that never happened —
+   * `BIG AUDIO DYNAMITE · JIMMY BUFFETT +8 MORE` over Danny Elfman at the Hollywood Bowl,
+   * neither of whom played it (2026-12-17).
+   */
+  onCard?: string[];
   /** Absent on most posts; the meta stack then renders two lines, not three. */
   song?: string;
   venue: string;
