@@ -487,8 +487,8 @@
       "publishedAt": "2026-11-23T12:00:00.000Z",
       "factsAsOf": "2026-12-06T02:25:51.312Z",
       "social": {
-        "hook": "I saw Depeche Mode at the Rose Bowl the day after my high school graduation, the show recorded for the album 101.",
-        "caption": "I have seen Depeche Mode four times, starting at Irvine Meadows in 1985. The Rose Bowl show in 1988 had Thomas Dolby, Wire and OMD on the bill.",
+        "hook": "All four times I saw Depeche Mode, the last at the Kia Forum in 2023, they played Just Can't Get Enough.",
+        "caption": "The one I would pick is the Rose Bowl in June 1988, the day after I finished high school. It was recorded for the album 101, with Thomas Dolby, Wire and OMD on the bill.",
         "authoredAt": "2026-12-06T03:02:05.395Z"
       }
     },
@@ -759,8 +759,8 @@
       "detector": "story",
       "publishedAt": "2026-11-14T12:00:00.000Z",
       "social": {
-        "hook": "Vince Clarke left Depeche Mode in 1981, and they played his Just Can't Get Enough all four times I saw them.",
-        "caption": "My wife and I have heard Alison Moyet sing Vince Clarke's Only You and Don't Go three times. He was on stage with her for one of them, as Yaz in Costa Mesa in 2008.",
+        "hook": "Alison Moyet sang Only You and Don't Go at the Hollywood Bowl in 2026, two songs Vince Clarke wrote.",
+        "caption": "My wife and I have heard her sing them three times, and Clarke was with her once, as Yaz in Costa Mesa in 2008. Depeche Mode played his Just Can't Get Enough all four times I saw them.",
         "beats": [
           "I saw Vince Clarke with Erasure at Irvine Meadows in 1990, on a stage of big mushroom shapes like Alice in Wonderland.",
           "My wife and I watched a reel-to-reel turn alone on stage before Yaz in 2008, as if the intro came off its tape.",
@@ -1465,7 +1465,7 @@
       "detector": "story",
       "publishedAt": "2026-08-31T12:00:00.000Z",
       "social": {
-        "hook": "Garbage at the 9:30 Club in 2015 is the show I would choose out of the six times I have seen them.",
+        "hook": "Stupid Girl and Only Happy When It Rains were in the set all six times I saw Garbage.",
         "caption": "My wife and I saw Garbage at the 9:30 Club in 2015, and the energy in that small club was awesome. They covered Kick My Ass by Vic Chesnutt and The Butterfly Collector by The Jam.",
         "authoredAt": "2026-12-06T03:02:06.714Z"
       }
@@ -1679,8 +1679,8 @@
       "detector": "story",
       "publishedAt": "2026-08-17T12:00:00.000Z",
       "social": {
-        "hook": "I was a student at Cal State Fullerton in 1990 when Social Distortion, a Fullerton band, played the quad for free.",
-        "caption": "Social Distortion had not broken through with Ball and Chain and Story of My Life when I first saw them. My wife and I heard both at The Belasco in 2024, 34 years later, my eighth time seeing them.",
+        "hook": "My wife and I saw Social Distortion at The Belasco in 2024, 34 years after I first saw them.",
+        "caption": "I first saw them in 1990 at a free show on the Cal State Fullerton quad, while I was a student there. Ball and Chain and Story of My Life had not made them big yet.",
         "authoredAt": "2026-12-06T03:02:07.174Z"
       }
     },
