@@ -487,9 +487,10 @@
       "publishedAt": "2026-11-23T12:00:00.000Z",
       "factsAsOf": "2026-12-06T02:25:51.312Z",
       "social": {
-        "hook": "All four times I saw Depeche Mode, the last at the Kia Forum in 2023, they played Just Can't Get Enough.",
-        "caption": "The one I would pick is the Rose Bowl in June 1988, my first day out of high school. It was recorded for the album 101, with Thomas Dolby, Wire and OMD on the bill.",
-        "authoredAt": "2026-12-06T03:02:05.395Z"
+        "hook": "My first day out of high school was Depeche Mode at the Rose Bowl, the show recorded for their live album 101.",
+        "caption": "I have seen Depeche Mode four times, from Irvine Meadows in 1985 to the Kia Forum in 2023, and the Rose Bowl is the one I would pick.",
+        "authoredAt": "2026-12-06T03:02:05.395Z",
+        "cardNight": "1988-06-18"
       }
     },
     {
@@ -1465,9 +1466,10 @@
       "detector": "story",
       "publishedAt": "2026-08-31T12:00:00.000Z",
       "social": {
-        "hook": "Stupid Girl and Only Happy When It Rains were in the set all six times I saw Garbage.",
-        "caption": "My wife and I saw Garbage at the 9:30 Club in 2015, and the energy in that small club was awesome. They covered Kick My Ass by Vic Chesnutt and The Butterfly Collector by The Jam.",
-        "authoredAt": "2026-12-06T03:02:06.714Z"
+        "hook": "Garbage played 22 songs at the 9:30 Club in 2015, and 14 of them I never heard at my other five Garbage shows.",
+        "caption": "Of the six times I have seen Garbage, that night is the one I would pick. They covered Kick My Ass by Vic Chesnutt and The Butterfly Collector by The Jam.",
+        "authoredAt": "2026-12-06T03:02:06.714Z",
+        "cardNight": "2015-10-28"
       }
     },
     {
@@ -1679,9 +1681,10 @@
       "detector": "story",
       "publishedAt": "2026-08-17T12:00:00.000Z",
       "social": {
-        "hook": "My wife and I saw Social Distortion at The Belasco in 2024, 34 years after I first saw them.",
-        "caption": "I first saw them in 1990 at a free show on the Cal State Fullerton quad, while I was a student there. Ball and Chain and Story of My Life had not made them big yet.",
-        "authoredAt": "2026-12-06T03:02:07.174Z"
+        "hook": "Social Distortion, a Fullerton band, played a free show on the Cal State Fullerton quad while I was a student there.",
+        "caption": "It was the first of eight times I have seen them. Ball and Chain and Story of My Life had not made them big yet, and my wife and I heard both at The Belasco in 2024.",
+        "authoredAt": "2026-12-06T03:02:07.174Z",
+        "cardNight": "1990-09-13"
       }
     },
     {
