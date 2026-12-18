@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T07:16:03.033Z",
+  "updatedAt": "2026-12-18T20:24:38.990Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -2458,29 +2458,51 @@
       "slug": "three-long-gaps-and-the-busy-year-after-the-third",
       "platform": "bluesky",
       "status": "posted",
-      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n4twc4ivpv24",
-      "rkey": "3n4twc4ivpv24",
-      "postedAt": "2026-12-17T07:08:49.648Z",
+      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n4xt7h45y224",
+      "rkey": "3n4xt7h45y224",
+      "postedAt": "2026-12-18T20:24:17.818Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "corrections": [
+        {
+          "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n4twc4ivpv24",
+          "rkey": "3n4twc4ivpv24",
+          "postedAt": "2026-12-17T07:08:49.648Z",
+          "replacedAt": "2026-12-18T20:24:15.929Z"
+        }
+      ]
     },
     {
       "slug": "three-long-gaps-and-the-busy-year-after-the-third",
       "platform": "instagram",
       "status": "posted",
-      "uri": "18116658938618549",
-      "postedAt": "2026-12-17T07:16:03.033Z",
+      "uri": "18036580445683672",
+      "postedAt": "2026-12-18T20:24:36.042Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "corrections": [
+        {
+          "uri": "18116658938618549",
+          "postedAt": "2026-12-17T07:16:03.033Z",
+          "replacedAt": "2026-12-18T20:24:18.574Z"
+        }
+      ]
     },
     {
       "slug": "three-long-gaps-and-the-busy-year-after-the-third",
       "platform": "mastodon",
       "status": "posted",
-      "uri": "117800405136783598",
-      "postedAt": "2026-12-17T07:12:13.750Z",
+      "uri": "117809183363577650",
+      "postedAt": "2026-12-18T20:24:38.990Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "corrections": [
+        {
+          "uri": "117800405136783598",
+          "postedAt": "2026-12-17T07:12:13.750Z",
+          "replacedAt": "2026-12-18T20:24:36.694Z"
+        }
+      ]
     },
     {
       "slug": "two-big-bills-at-huntington-state-beach-in-2018",

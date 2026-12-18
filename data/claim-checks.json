@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T07:08:46.008Z",
+  "updatedAt": "2026-12-18T20:24:13.427Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -1266,16 +1266,15 @@
     },
     {
       "slug": "three-long-gaps-and-the-busy-year-after-the-third",
-      "hash": "9e685ef23e863152",
-      "checkedAt": "2026-12-17T07:08:46.008Z",
+      "hash": "67c81cebb3a1cdf7",
+      "checkedAt": "2026-12-18T20:24:13.427Z",
       "issues": [
         {
-          "field": "Hook",
-          "sentence": "Buying a house, a new baby and Covid each kept me away from shows for about two years.",
+          "field": "hook",
+          "sentence": "Three separate times I went about two years without a show: a house, then our first kid, then Covid.",
           "kind": "personal-invented",
           "severity": "review",
-          "evidence": "The owner-confirmed personal facts list only covers residence in Orange County circa 1992 and marriage in July 1995; buying a house and having a new baby are not confirmed personal facts.",
-          "replacement": "Covid kept me away from shows for about two years."
+          "evidence": "The fact sheet's OWNER-CONFIRMED PERSONAL FACTS section only confirms living in Orange County around 1992 and a 1995 marriage; it does not confirm buying a house or having a first child as reasons for show gaps."
         }
       ]
     },
