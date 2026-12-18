@@ -30,7 +30,7 @@ import { isPublishableTier, type MediaAsset, type PayloadCredit, type Syndicatio
 import { HOOK_MAX, BEATS_MAX, BEATS_MIN, CAPTION_MAX } from "./budgets.ts";
 import { graphemeLength } from "./text.ts";
 import { normalizeArtistName } from "../../src/utils/normalize.js";
-import { showByline } from "../liner-notes/image-refs.ts";
+import { getVenueImageUrl, showByline, type ImageSources } from "../liner-notes/image-refs.ts";
 import type { Concert } from "../../src/types/concert.ts";
 import type { LinerNotesPost } from "../../src/types/liner-notes.ts";
 import type { OnThisDayPost } from "../on-this-day/types.ts";
@@ -225,7 +225,7 @@ export function resolveVenueSlug(_post: LinerNotesPost, concert: Concert): strin
  * renderer re-deciding tier: two places answering one question.
  *
  * The rule, in one place now:
- *   - a post ABOUT ONE NIGHT (it has a `?show=` link) → that night, always. It is the
+ *   - a post ABOUT ONE NIGHT (one year, one venue) → that night, always. It is the
  *     subject, and the byline discloses the photograph's own date separately.
  *   - a post about a SPAN carrying a tier-1 photograph → the night it was taken. There is no
  *     subject night to name, and naming an arbitrary one puts the picture and its caption
@@ -237,9 +237,6 @@ export function cardConcert(
   concerts: Concert[],
   shotOn?: string
 ): Concert | undefined {
-  const showLink = post.deepLinks?.find((l) => l.type === "setlist");
-  const postNight = showLink?.url.match(/[?&]show=([^&]+)/)?.[1];
-
   /* 🔴 A `?show=` LINK IS NOT THE TEST FOR "IS THIS ABOUT ONE NIGHT". It is the test for
      "does setlist.fm have this night", which is a different question with a different
      answer on 12 of 58 posts.
@@ -254,7 +251,14 @@ export function cardConcert(
      Ask that, and the setlist's existence stops deciding what the card is about. */
   const singleNight = post.years?.length === 1 && post.venues?.length === 1;
 
-  if (!postNight && !singleNight && shotOn) {
+  /* 🔴 …AND SINCE THE STORY PIPELINE, A `?show=` LINK IS NO TEST AT ALL (2026-12-17).
+     `buildLinks` gives every story note setlist links for the newest nights it names — 24 of
+     27 notes carry one, most of them about many nights. Reading the first link as "the
+     subject night" sent the card's venue and date to one show while the photograph came
+     from another: `eight-years-of-shows-around-washington` printed an Umphrey's McGee night
+     in 2024 under a Gary Numan frame bylined 9 December 2017. The link still names the
+     night for a single-night post, which `resolveAnchorConcert` below reads first. */
+  if (!singleNight && shotOn) {
     const thatNight = concerts.find((c) => c.date === shotOn);
     if (thatNight) return thatNight;
   }
@@ -274,6 +278,7 @@ export function buildCredit(
 
   return {
     artists: artists.length ? artists : [concert.headliner],
+    onCard: actsOnCard(post, concert, sources),
     // Most posts have no track. The meta stack must not look short when it is
     // absent — it renders three lines or two, and two is the common case.
     song: post.audio?.role === "subject" ? post.audio.trackName : undefined,
@@ -282,6 +287,30 @@ export function buildCredit(
     region: regionLabel(venueMeta?.state).label || undefined,
     date: concert.date,
   };
+}
+
+/**
+ * The acts the card names: the post's acts that played the card's night, the photographed
+ * one first. Undefined when none of them did, and the card falls back to the post's list.
+ *
+ * The photographed act leads even when the note never names it: the byline is about it and
+ * it is the face in the frame, so a card that names someone else is a false credit.
+ */
+export function actsOnCard(
+  post: LinerNotesPost,
+  concert: Concert,
+  sources: PayloadSources
+): string[] | undefined {
+  const bill = [concert.headlinerNormalized, ...(concert.openers ?? []).map(normalizedOpener)];
+  const pictured = post.image?.source === "show" && post.image.shotOn === concert.date ? post.image.ref : undefined;
+  const slugs = [...new Set([...(pictured ? [pictured] : []), ...post.artists])]
+    .filter((slug) => bill.includes(slug));
+  if (!slugs.length) return undefined;
+  return slugs.map((slug) =>
+    slug === concert.headlinerNormalized
+      ? sources.artistsMetadata[slug]?.name ?? concert.headliner
+      : sources.artistsMetadata[slug]?.name ?? displayFromSlug(slug)
+  );
 }
 
 /** Last resort only: every artist in the archive has metadata, but a rename can race it. */
@@ -311,7 +340,8 @@ function displayFromSlug(slug: string): string {
  */
 export function cardAlt(post: LinerNotesPost, credit: PayloadCredit): string {
   const subject = post.image?.alt?.trim();
-  const names = credit.artists.join(", ");
+  const acts = credit.onCard ?? credit.artists;
+  const names = acts.join(", ");
   const base = `${names} at ${credit.venue}, ${credit.city}, ${formatDate(credit.date)}.`;
   const overlay = ` Card reads: ${post.social?.hook?.trim() || post.headline}.`;
 
@@ -321,7 +351,7 @@ export function cardAlt(post: LinerNotesPost, credit: PayloadCredit): string {
   const redundant =
     !subject ||
     subject === names ||
-    credit.artists.some((a) => a.toLowerCase() === subject.toLowerCase());
+    acts.some((a) => a.toLowerCase() === subject.toLowerCase());
 
   return redundant ? `${base}${overlay}` : `${subject}. ${base}${overlay}`;
 }
@@ -335,16 +365,95 @@ function formatDate(iso: string): string {
   return `${d} ${month} ${y}`;
 }
 
+/**
+ * Where the card line names a show the card is not showing.
+ *
+ * 🔴 THE HOOK SITS DIRECTLY ABOVE ONE NIGHT'S ACT, VENUE AND DATE, so a reader takes it to be
+ * about that night. `three-long-gaps-and-the-busy-year-after-the-third` went out on 2026-12-17
+ * with a sentence about three separate gaps over a single Hollywood Bowl night, and four queued
+ * notes were measured the same day with a hook about one night over a card of another: Garbage
+ * at the 9:30 Club in 2015 over the Shrine in 2019, Social Distortion on the Cal State
+ * Fullerton quad in 1990 over The Belasco in 2024, the Rose Bowl in 1988 over the Kia Forum in
+ * 2023, and Depeche Mode over Alison Moyet.
+ *
+ * Two tests, both measured against all 27 notes before they were adopted:
+ *   - the hook names one of the note's venues that is not the card's
+ *   - the hook names acts from the note and none of them is on the card
+ * A year test was tried and dropped: "in 1985 … forty years later" is a fine hook over the
+ * later night, and it held good posts. A span hook that names no single venue or act passes,
+ * which is right: "fifteen shows at Pacific Amphitheatre" over one of the fifteen is true.
+ *
+ * Names are matched case-insensitively, with a leading "The " dropped ("the Rose Bowl").
+ */
+export function hookOffCard(
+  hook: string,
+  card: { acts: string[]; venue: string },
+  note: { acts: string[]; venues: string[] }
+): string[] {
+  const bare = (name: string) => name.replace(/^the\s+/i, "").toLowerCase();
+  const names = (name: string) => {
+    const n = bare(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^a-z0-9])${n}($|[^a-z0-9])`, "i").test(hook);
+  };
+  const problems: string[] = [];
+  for (const venue of new Set(note.venues)) {
+    if (bare(venue) !== bare(card.venue) && names(venue)) {
+      problems.push(`the hook names ${venue}, but the card shows ${card.venue}`);
+    }
+  }
+  const named = [...new Set(note.acts)].filter(names);
+  if (named.length && !named.some((a) => card.acts.some((c) => bare(c) === bare(a)))) {
+    problems.push(`the hook names ${named.join(", ")}, but the card shows ${card.acts.join(", ")}`);
+  }
+  return problems;
+}
+
 // ── Payload ──────────────────────────────────────────────────────────────────
 
-export function buildPayload(
+/**
+ * The night the owner picked for the card (`social.cardNight`), and the picture to draw for it.
+ *
+ * His own photograph when the note's picture is from that night; otherwise the venue's photo,
+ * which is a sourced image and carries no byline. The note keeps its own picture on the site:
+ * only the card changes. Undefined night with a reason when the date is not one of the note's
+ * shows, because a card for a night the note never mentions is the failure this exists to end.
+ */
+export function pickedCardNight(
   post: LinerNotesPost,
+  sources: Pick<PayloadSources, "concerts" | "venuesMetadata">
+): { concert?: Concert; image?: LinerNotesPost["image"]; reason?: string } {
+  const date = post.social?.cardNight;
+  if (!date) return {};
+  const onDate = sources.concerts.filter((c) => c.date === date);
+  /* One of the NOTE's shows: its venue and one of its acts on the bill. A venue match alone
+     accepted a Beach Boys night at Pacific Amphitheatre on a Garbage note (QA, 2026-12-18). */
+  const concert = onDate.find(
+    (c) =>
+      post.venues.includes(c.venueNormalized) &&
+      (post.artists.includes(c.headlinerNormalized) || (c.openers ?? []).some((o) => post.artists.includes(normalizedOpener(o) ?? "")))
+  );
+  if (!concert) return { reason: `card night ${date} is not one of the note's shows` };
+  if (post.image?.shotOn === date) return { concert, image: post.image };
+  const url = getVenueImageUrl(concert.venueNormalized, { venuesMetadata: sources.venuesMetadata } as unknown as ImageSources);
+  if (!url) return { concert, reason: `card night ${date}: no photo of ${concert.venue}` };
+  const name = sources.venuesMetadata[concert.venueNormalized]?.name ?? concert.venue;
+  return { concert, image: { url, alt: name, source: "venue", ref: concert.venueNormalized } };
+}
+
+export function buildPayload(
+  original: LinerNotesPost,
   sources: PayloadSources
 ): SyndicationPayload {
   const reasons: string[] = [];
   const exists = sources.cardExists ?? ((p: string) => existsSync(join(ROOT, p)));
 
-  const concert = cardConcert(post, sources.concerts, post.image?.shotOn);
+  /* A picked card night swaps the picture the CARD draws, nothing else. Everything below that
+     reads `post.image` — provenance, crop, byline, alt — then describes that picture. */
+  const picked = pickedCardNight(original, sources);
+  if (picked.reason) reasons.push(picked.reason);
+  const post: LinerNotesPost = picked.image ? { ...original, image: picked.image } : original;
+
+  const concert = picked.concert ?? cardConcert(post, sources.concerts, post.image?.shotOn);
   const credit: PayloadCredit = concert
     ? buildCredit(post, concert, sources)
     : { artists: [], venue: "", city: "", date: "" };
@@ -363,6 +472,18 @@ export function buildPayload(
   // A note never goes out ahead of a show it is about, or dated before one.
   reasons.push(...showDateConflicts(post, sources.concerts, sources.today ?? localTime(new Date()).day));
   if (!concert) reasons.push("no concert resolves for the credit stack");
+  if (concert && post.social?.hook) {
+    reasons.push(
+      ...hookOffCard(
+        post.social.hook,
+        { acts: credit.onCard ?? credit.artists, venue: credit.venue },
+        {
+          acts: credit.artists,
+          venues: post.venues.map((slug) => sources.venuesMetadata[slug]?.name).filter((n): n is string => Boolean(n)),
+        }
+      )
+    );
+  }
 
   // ── Text: authored, never derived ──────────────────────────────────────
   const social = post.social;

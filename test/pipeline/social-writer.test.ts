@@ -19,7 +19,9 @@ import {
   SOCIAL_PROOFREADER_SYSTEM,
   socialProofText,
   TAG_ALLOWANCE,
+  cardLines,
   type SocialBrief,
+  type SocialCard,
   type SocialCopy,
 } from '../../scripts/liner-notes/write-social'
 import { JUDGE_MODEL, MAX_REVISIONS, PROOFREADER_MODEL, WRITER_FALLBACK_MODEL, WRITER_MODEL, type Judgement, type NoteDraft, type ProofNote } from '../../scripts/liner-notes/write'
@@ -368,6 +370,44 @@ describe('a post for a drafted note', () => {
 
   it('does not ask a note post to say "today"', () => {
     expect(gateSocial(NOTE_COPY, noteBrief()).join(' ')).not.toContain('anniversary')
+  })
+})
+
+// ── The card the hook sits on ────────────────────────────────────────────────
+
+describe('a note post that knows which show its card shows', () => {
+  // The card shows the 1999 night. The note also covers 1986, at another venue here.
+  const card: SocialCard = {
+    acts: ['The Band'],
+    venue: 'The Amphitheatre',
+    place: 'Costa Mesa, CA',
+    month: 'March 1999',
+    note: { acts: ['The Band', 'Support Act'], venues: ['The Amphitheatre', 'The Old Club'] },
+  }
+  const withCard = () => buildNoteSocialBrief(note(), [proposal], noteSources, [], card)
+
+  it('tells the writer which show the card prints under the hook', () => {
+    const text = renderSocialBrief(withCard())
+    expect(text).toContain("The card's picture is from one show: The Band at The Amphitheatre, Costa Mesa, CA, March 1999.")
+    expect(text).toContain(cardLines(card))
+    expect(SOCIAL_WRITER_SYSTEM).toContain('Never write it about a different single show')
+  })
+
+  it('shows the proofreader the card lines under the hook, as a reader sees them', () => {
+    const proof = socialProofText(NOTE_COPY, card)
+    expect(proof.indexOf('Hook:')).toBeLessThan(proof.indexOf('The Band\nThe Amphitheatre · Costa Mesa, CA\nMarch 1999'))
+    expect(proof.indexOf('March 1999')).toBeLessThan(proof.indexOf('Caption:'))
+    expect(SOCIAL_PROOFREADER_SYSTEM).toContain('printed under the hook')
+    // Without a card it is exactly as before.
+    expect(socialProofText(NOTE_COPY)).not.toContain('Printed on the card')
+  })
+
+  it('refuses a hook about a show the card does not show', () => {
+    const off = { ...NOTE_COPY, hook: 'The night at The Old Club is the one I would pick.' }
+    expect(gateSocial(off, withCard()).join(' ')).toContain('The hook names The Old Club, but the card shows The Amphitheatre')
+    // The same hook with no card known is left to the post-time check.
+    expect(gateSocial(off, noteBrief()).join(' ')).not.toContain('the card shows')
+    expect(gateSocial(NOTE_COPY, withCard())).toEqual([])
   })
 })
 

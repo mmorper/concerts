@@ -8,7 +8,7 @@
  */
 
 import { describe, it, expect } from "vitest";
-import { buildPayload, resolveAnchorConcert, cardAlt, SITE_URL } from "../../scripts/syndication/payload.ts";
+import { buildPayload, resolveAnchorConcert, cardAlt, cardConcert, hookOffCard, SITE_URL } from "../../scripts/syndication/payload.ts";
 import { classifyImageUrl } from "../../scripts/syndication/provenance.ts";
 import { entityTags, tagsForChannel, toHashtag } from "../../scripts/syndication/tags.ts";
 import { isPublishableTier } from "../../scripts/syndication/types.ts";
@@ -192,6 +192,7 @@ describe("buildPayload", () => {
     // list went plural, because tags are discovery and a post can span venues.
     expect(payload.credit).toEqual({
       artists: ["The Art of Noise"],
+      onCard: ["The Art of Noise"],
       song: undefined,
       venue: "Pacific Amphitheatre",
       region: "CA",
@@ -397,5 +398,195 @@ describe("utm", () => {
     expect(withUtm("https://x.org/a", "mastodon", "on-this-day")).toContain(
       "utm_campaign=on-this-day"
     );
+  });
+});
+
+/**
+ * A note about a span puts ONE night on its card. Everything on the card has to describe that
+ * night — the photograph, the act line, the venue and the date — or the card describes a show
+ * that never happened. Modelled on `three-long-gaps-and-the-busy-year-after-the-third`, which
+ * went out on 2026-12-17 as `BIG AUDIO DYNAMITE · JIMMY BUFFETT +8 MORE` over a photograph of
+ * Danny Elfman at the Hollywood Bowl.
+ */
+describe("a span note's card describes one night", () => {
+  const night = (date: string, headliner: string, slug: string, venue: string, venueSlug: string, openers: string[] = []) =>
+    ({
+      id: date, date, headliner, headlinerNormalized: slug, openers,
+      venue, venueNormalized: venueSlug, city: "Los Angeles", state: "California", year: Number(date.slice(0, 4)),
+    }) as unknown as Concert;
+  const BAD = night("1995-10-01", "Big Audio Dynamite", "big-audio-dynamite", "The Galaxy Theatre", "the-galaxy-theatre");
+  const NEW_ORDER = night("2022-10-07", "New Order", "new-order", "Kia Forum", "kia-forum", ["Pet Shop Boys"]);
+  const ELFMAN = night("2022-10-28", "Danny Elfman", "danny-elfman", "Hollywood Bowl", "hollywood-bowl");
+  const spanSources = {
+    concerts: [BAD, NEW_ORDER, ELFMAN],
+    artistsMetadata: {
+      "big-audio-dynamite": { name: "Big Audio Dynamite" },
+      "new-order": { name: "New Order" },
+      "pet-shop-boys": { name: "Pet Shop Boys" },
+      "danny-elfman": { name: "Danny Elfman" },
+    },
+    venuesMetadata: {
+      "hollywood-bowl": { name: "Hollywood Bowl", city: "Hollywood", state: "California" },
+      "kia-forum": { name: "Kia Forum", city: "Inglewood", state: "California" },
+    },
+    cardExists: () => true,
+  };
+  const span = (image: Partial<LinerNotesPost["image"]>, extra: Partial<LinerNotesPost> = {}) =>
+    post({
+      slug: "three-long-gaps",
+      detector: "story",
+      artists: ["big-audio-dynamite", "new-order", "danny-elfman"],
+      venues: ["the-galaxy-theatre", "kia-forum", "hollywood-bowl"],
+      years: [1995, 2022],
+      image: { url: "/images/shows/x.jpg", alt: "x", source: "show", ...image } as LinerNotesPost["image"],
+      // The story pipeline links the newest nights' setlists. The FIRST is not the photo's.
+      deepLinks: [
+        { label: "New Order setlist", url: "/?scene=artists&artist=new-order&show=2022-10-07", type: "setlist" },
+        { label: "Danny Elfman setlist", url: "/?scene=artists&artist=danny-elfman&show=2022-10-28", type: "setlist" },
+      ],
+      ...extra,
+    });
+
+  it("names only the acts that played the card's night, not the whole note", () => {
+    const payload = buildPayload(span({ ref: "danny-elfman", shotOn: "2022-10-28" }), spanSources);
+    expect(payload.credit.onCard).toEqual(["Danny Elfman"]);
+    expect(payload.credit.venue).toBe("Hollywood Bowl");
+    expect(payload.credit.date).toBe("2022-10-28");
+    // Tags are discovery and still cover every act the note is about.
+    expect(payload.credit.artists).toEqual(["Big Audio Dynamite", "New Order", "Danny Elfman"]);
+  });
+
+  it("follows the photograph, not the first setlist link", () => {
+    const concert = cardConcert(span({ ref: "danny-elfman", shotOn: "2022-10-28" }), spanSources.concerts, "2022-10-28");
+    expect(concert?.date).toBe("2022-10-28");
+  });
+
+  it("leads with the act in the frame even when it opened", () => {
+    const payload = buildPayload(span({ ref: "pet-shop-boys", shotOn: "2022-10-07" }), spanSources);
+    expect(payload.credit.onCard).toEqual(["Pet Shop Boys", "New Order"]);
+    expect(payload.credit.venue).toBe("Kia Forum");
+  });
+
+  it("tells a screen reader the same night the card shows", () => {
+    const payload = buildPayload(span({ ref: "danny-elfman", shotOn: "2022-10-28" }), spanSources);
+    expect(payload.media[0].alt).toContain("Danny Elfman at Hollywood Bowl, Hollywood, 28 October 2022.");
+  });
+
+  it("still reads a single-night note's setlist link as its night", () => {
+    const one = post({
+      years: [2022], venues: ["kia-forum"], artists: ["new-order"],
+      image: { url: "/images/shows/x.jpg", alt: "x", source: "show", ref: "danny-elfman", shotOn: "2022-10-28" } as LinerNotesPost["image"],
+      deepLinks: [{ label: "New Order setlist", url: "/?scene=artists&artist=new-order&show=2022-10-07", type: "setlist" }],
+    });
+    expect(cardConcert(one, spanSources.concerts, "2022-10-28")?.date).toBe("2022-10-07");
+  });
+});
+
+/**
+ * The card line sits directly above one night's act, venue and date. A hook that names a
+ * different night reads as a claim about the one printed under it. Cases from the four queued
+ * notes measured on 2026-12-18, and the span hooks that must still pass.
+ */
+describe("hookOffCard", () => {
+  const note = { acts: ["Garbage", "Depeche Mode", "Alison Moyet"], venues: ["9:30 Club", "The Shrine Auditorium", "The Rose Bowl", "Pacific Amphitheatre"] };
+
+  it("catches a hook naming another venue, with or without its 'The'", () => {
+    expect(hookOffCard("Garbage at the 9:30 Club in 2015 is the show I would choose.", { acts: ["Garbage"], venue: "The Shrine Auditorium" }, note))
+      .toEqual(["the hook names 9:30 Club, but the card shows The Shrine Auditorium"]);
+    expect(hookOffCard("I saw Depeche Mode at the Rose Bowl the day after graduation.", { acts: ["Depeche Mode"], venue: "Kia Forum" }, note))
+      .toEqual(["the hook names The Rose Bowl, but the card shows Kia Forum"]);
+  });
+
+  it("catches a hook whose acts are none of the card's", () => {
+    expect(hookOffCard("Depeche Mode played Just Can't Get Enough all four times.", { acts: ["Alison Moyet"], venue: "Hollywood Bowl" }, note))
+      .toEqual(["the hook names Depeche Mode, but the card shows Alison Moyet"]);
+  });
+
+  it("passes a hook about the card's own show, or about the whole story", () => {
+    expect(hookOffCard("Garbage at The Shrine Auditorium.", { acts: ["Garbage"], venue: "The Shrine Auditorium" }, note)).toEqual([]);
+    expect(hookOffCard("Depeche Mode and Alison Moyet, years apart.", { acts: ["Alison Moyet"], venue: "Hollywood Bowl" }, note)).toEqual([]);
+    expect(hookOffCard("Three separate times I went about two years without a show.", { acts: ["Danny Elfman"], venue: "Hollywood Bowl" }, note)).toEqual([]);
+  });
+
+  it("does not match a name inside a longer word", () => {
+    expect(hookOffCard("Rose Bowling is not a venue.", { acts: [], venue: "Kia Forum" }, { acts: [], venues: ["The Rose Bowl"] })).toEqual([]);
+  });
+
+  it("holds the post, with the reason, at post time", () => {
+    const held = buildPayload(
+      post({ social: { hook: "Forty years later I was back at The Old Club.", caption: "I was back.", authoredAt: "2026-07-31T00:00:00.000Z" }, venues: ["pacific-amphitheatre", "old-club"] }),
+      { ...sources, venuesMetadata: { ...sources.venuesMetadata, "old-club": { name: "The Old Club", city: "Irvine", state: "California" } } }
+    );
+    expect(held.eligible).toBe(false);
+    expect(held.ineligibleReasons).toContain("the hook names The Old Club, but the card shows Pacific Amphitheatre");
+  });
+});
+
+/**
+ * The owner can pick the night a note's card shows (`social.cardNight`), so the card can carry
+ * the note's best moment even when he has no photograph of it (Mike, 2026-12-18).
+ */
+describe("a card night the owner picked", () => {
+  const ROSE_BOWL = {
+    id: "rb", date: "1988-06-18", headliner: "Depeche Mode", headlinerNormalized: "depeche-mode", openers: ["OMD"],
+    venue: "The Rose Bowl", venueNormalized: "the-rose-bowl", city: "Pasadena", state: "California", year: 1988,
+  } as unknown as Concert;
+  const FORUM = {
+    id: "kf", date: "2023-03-28", headliner: "Depeche Mode", headlinerNormalized: "depeche-mode", openers: [],
+    venue: "Kia Forum", venueNormalized: "kia-forum", city: "Inglewood", state: "California", year: 2023,
+  } as unknown as Concert;
+  const pickSources = {
+    concerts: [ROSE_BOWL, FORUM],
+    artistsMetadata: { "depeche-mode": { name: "Depeche Mode" }, omd: { name: "OMD" } },
+    venuesMetadata: {
+      "the-rose-bowl": { name: "The Rose Bowl", city: "Pasadena", state: "California", photoUrls: { large: "https://lh3.googleusercontent.com/rose-bowl" } },
+      "kia-forum": { name: "Kia Forum", city: "Inglewood", state: "California" },
+    },
+    cardExists: () => true,
+  } as never;
+  const note = (cardNight?: string) =>
+    post({
+      slug: "depeche-mode-four-times",
+      detector: "story",
+      artists: ["depeche-mode", "omd"],
+      venues: ["the-rose-bowl", "kia-forum"],
+      years: [1988, 2023],
+      image: { url: "/images/shows/2023-03-28-depeche-mode-01.jpg", alt: "Depeche Mode at Kia Forum", source: "show", ref: "depeche-mode", shotOn: "2023-03-28", credit: "Mike Morper · 28 March 2023", crop: { x: 0, y: 0, w: 1, h: 1 } },
+      deepLinks: [{ label: "Depeche Mode setlist", url: "/?scene=artists&artist=depeche-mode&show=2023-03-28", type: "setlist" }],
+      social: { hook: "My first day out of high school was Depeche Mode at the Rose Bowl.", caption: "Four times.", authoredAt: "2026-12-18T00:00:00.000Z", ...(cardNight ? { cardNight } : {}) },
+    });
+
+  it("shows the picked night, with the venue's photo and no byline", () => {
+    const payload = buildPayload(note("1988-06-18"), pickSources);
+    expect(payload.eligible).toBe(true);
+    expect(payload.credit.venue).toBe("The Rose Bowl");
+    expect(payload.credit.date).toBe("1988-06-18");
+    expect(payload.credit.onCard).toEqual(["Depeche Mode", "OMD"]);
+    expect(payload.media[0].sourceUrl).toBe("https://lh3.googleusercontent.com/rose-bowl");
+    expect(payload.media[0].byline).toBeUndefined();
+    expect(payload.media[0].crop).toBeUndefined();
+    expect(payload.media[0].alt).toContain("Depeche Mode, OMD at The Rose Bowl, Pasadena, 18 June 1988.");
+  });
+
+  it("without a picked night, follows the photograph, and the hook check holds it", () => {
+    const payload = buildPayload(note(), pickSources);
+    expect(payload.credit.venue).toBe("Kia Forum");
+    expect(payload.ineligibleReasons).toContain("the hook names The Rose Bowl, but the card shows Kia Forum");
+  });
+
+  it("keeps his own photograph when it is from the picked night", () => {
+    const payload = buildPayload(note("2023-03-28"), pickSources);
+    expect(payload.media[0].sourceUrl).toBe("/images/shows/2023-03-28-depeche-mode-01.jpg");
+    expect(payload.media[0].byline).toBe("Mike Morper · 28 March 2023");
+  });
+
+  it("refuses a night that is not one of the note's shows", () => {
+    expect(buildPayload(note("1999-01-01"), pickSources).ineligibleReasons).toContain("card night 1999-01-01 is not one of the note's shows");
+  });
+
+  it("refuses another act's night at one of the note's venues", () => {
+    const BEACH_BOYS = { ...ROSE_BOWL, id: "bb", date: "1986-07-16", headliner: "The Beach Boys", headlinerNormalized: "the-beach-boys", openers: [] } as unknown as Concert;
+    const withOther = { ...(pickSources as object), concerts: [ROSE_BOWL, FORUM, BEACH_BOYS] } as never;
+    expect(buildPayload(note("1986-07-16"), withOther).ineligibleReasons).toContain("card night 1986-07-16 is not one of the note's shows");
   });
 });

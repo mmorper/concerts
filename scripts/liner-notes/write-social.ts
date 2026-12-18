@@ -27,7 +27,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "path";
 import { mastodonWeight } from "../syndication/adapters/mastodon";
 import { BEATS_MAX, BEATS_MIN, CAPTION_MAX, CHANNEL_LIMITS, HOOK_MAX } from "../syndication/budgets";
-import { LINK_TEXT } from "../syndication/payload";
+import { LINK_TEXT, buildCredit, cardConcert, hookOffCard, pickedCardNight, type PayloadSources } from "../syndication/payload";
+import type { LinerNotesPost } from "../../src/types/liner-notes";
 import { graphemeLength } from "../syndication/text";
 import { indoorWords, notAttended, unknownNames, unsourcedRecollection } from "./gates";
 import { todayIn, type LeadConcert, type LeadPhoto, type LeadSetlist } from "./leads";
@@ -78,10 +79,61 @@ export interface SocialBrief {
     /** The other shows he was at on this date in other years, on a date with more than one. `age` and `facts` are then the night the card's picture is from. */
     others?: Array<{ age: number; date: string; headliner: string; venue: string }>;
   };
+  /**
+   * kind "note", once the note is published: the one show the card's picture is from, whose
+   * acts, venue and date are printed directly under the hook. Without it the writer, the judge
+   * and the proofreader were told only that the card shows "the act, the venue and the date",
+   * never which, and a hook about one night went out over another (2026-12-17).
+   */
+  card?: SocialCard;
   /** The words of the link the channel adapter appends; they count against the channel's limit. */
   linkText: string;
   /** Captions of earlier drafts. Shown to the writer; never a source of facts. */
   recent: string[];
+}
+
+/** The show a note's card shows, as the card prints it. */
+export interface SocialCard {
+  /** The acts on the card, the one in the picture first. */
+  acts: string[];
+  venue: string;
+  /** "Hollywood, CA". */
+  place: string;
+  /** "October 2022". */
+  month: string;
+  /** Display names of every act and venue in the note, for the off-card check. */
+  note: { acts: string[]; venues: string[] };
+}
+
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/**
+ * The show a published note's card shows, worked out the way the card itself works it out
+ * (`cardConcert`, `buildCredit`), so the writer is told what the reader will see. Undefined
+ * when no show resolves: the post-time check in `buildPayload` still holds it then.
+ */
+export function socialCardFor(post: LinerNotesPost, sources: Pick<PayloadSources, "concerts" | "artistsMetadata" | "venuesMetadata">): SocialCard | undefined {
+  const picked = pickedCardNight(post, sources);
+  const shown = picked.image ? { ...post, image: picked.image } : post;
+  const concert = picked.concert ?? cardConcert(shown, sources.concerts, shown.image?.shotOn);
+  if (!concert) return undefined;
+  const credit = buildCredit(shown, concert, sources as PayloadSources);
+  const [y, m] = credit.date.split("-").map(Number);
+  return {
+    acts: credit.onCard ?? credit.artists,
+    venue: credit.venue,
+    place: credit.region ? `${credit.city}, ${credit.region}` : credit.city,
+    month: `${MONTH_NAMES[m - 1]} ${y}`,
+    note: {
+      acts: credit.artists,
+      venues: post.venues.map(slug => sources.venuesMetadata[slug]?.name).filter((n): n is string => Boolean(n)),
+    },
+  };
+}
+
+/** The lines printed under the hook, as a reader sees them. */
+export function cardLines(card: SocialCard): string {
+  return `${card.acts.join(" · ")}\n${card.venue} · ${card.place}\n${card.month}`;
 }
 
 /** Everything the writer may take a fact, a name or a year from. */
@@ -89,6 +141,13 @@ export function renderSocialSources(brief: SocialBrief): string {
   const lines = [renderBrief(brief.base)];
   if (brief.note) {
     lines.push("", "The note this post goes out with. It is already written and checked, and the post links to it:", `Headline: ${brief.note.headline}`, "", brief.note.body);
+  }
+  if (brief.card) {
+    lines.push(
+      "",
+      `The card's picture is from one show: ${brief.card.acts.join(", ")} at ${brief.card.venue}, ${brief.card.place}, ${brief.card.month}. The card prints this under the hook:`,
+      cardLines(brief.card),
+    );
   }
   if (brief.anniversary?.others?.length) {
     const years = (n: number) => `${n} ${n === 1 ? "year" : "years"} ago today`;
@@ -154,6 +213,7 @@ What you return
 - hook: one line of at most ${HOOK_MAX} characters, set in large type on the card. The card shows the act, the venue, the city and the date underneath it. The line is a plain sentence that says the one thing most worth knowing. It is not a teaser, a slogan or a headline. Name the act or the venue in it if the sentence needs the name.
 - beats: lines for a set of cards read in order. Return them only when the brief holds three to five separate things that each deserve a card, each a full sentence of at most ${HOOK_MAX} characters that makes sense alone. Otherwise return an empty list, which is the usual case. Never add a line to reach three.
 The caption and the hook do not say the same thing twice. Neither repeats the note's headline or lifts a sentence from the note.
+- The hook sits directly above the card's act, venue and date, so a reader takes it to be about that show. When the brief says which show the card's picture is from, write the hook about that show, or about the whole story in words that cannot be read as that one night. Never write it about a different single show: put that in the caption. When the hook covers things that happened at separate times, say they were separate, so it cannot read as one stretch or one night.
 
 The two kinds of post
 - For a note: the brief ends with the note. The post tells the same finding briefly, so that someone who never opens the note has still been told something. It does not announce the note or ask anyone to read it.
@@ -324,6 +384,12 @@ export function gateSocial(copy: SocialCopy, brief: SocialBrief): string[] {
     }
   }
 
+  if (brief.card) {
+    for (const off of hookOffCard(copy.hook, brief.card, brief.card.note)) {
+      problems.push(`${off[0].toUpperCase()}${off.slice(1)}. Write the hook about that show or about the whole story, and put the other show in the caption.`);
+    }
+  }
+
   for (const venue of new Set(base.shows.map(s => s.venue))) {
     const acted = fields.map(([, t]) => venuePersonification(t, venue)).find(Boolean);
     if (acted) problems.push(`"${acted}": a venue is a building and does not act. Give the verb to a person.`);
@@ -371,6 +437,7 @@ List under mustFix anything that cannot go out, quoting the words:
 - "room" or "hall" for a venue the brief does not mark as indoors
 - a line that exists only to sound good
 - a sentence copied from the note or from one of his memories
+- when the brief says which show the card's picture is from: a hook about a different single show, or a hook that reads as though separate times happened at once
 - a count, a rank or a position the brief does not state in those words, worked out from a list in it ("the first of twelve acts I saw that year")
 - a clause that only says he was there ("and I was in the room"), or wording nobody uses in conversation
 - citing the archive, the setlist, his records or the site in place of saying what happened, or counting the way a database does ("number 1 of 4")
@@ -390,15 +457,22 @@ Test every sentence and clause:
 - Does it tell the reader something? Flag a clause that only says he was at the show, or one that restates what the words before it already said.
 - Do the hook and the caption say the same thing twice? One case is fine: a hook that only says how many years ago today he saw the act, with a caption that says so again and adds something.
 - Does anything in it contradict anything else in it?
+- When the post shows what is printed under the hook, read the hook with it, as a reader would. Flag a hook that seems to be about a different show from the one printed under it, or that makes separate times sound like one stretch or one night.
 - Is there a typo, a dropped or doubled word, or a sentence that does not parse?
 
 Do not flag style, word choice, length, or anything you would merely have written differently. Do not ask for more detail or more feeling. A plain sentence that can be understood and says one thing is fine.
 
 List each problem with the exact words quoted from the post and one sentence saying what a reader would trip on. An empty list means the post reads cleanly, and most finished posts should.`;
 
-/** Formats the post the way the proofreader is shown it. */
-export function socialProofText(copy: SocialCopy): string {
-  return [`Hook: ${copy.hook}`, "", `Caption: ${copy.caption}`, ...(copy.beats.length ? ["", "Beats:", ...copy.beats.map((b, i) => `${i + 1}. ${b}`)] : [])].join("\n");
+/** Formats the post the way the proofreader is shown it: with the card's own lines under the hook, when they are known. */
+export function socialProofText(copy: SocialCopy, card?: SocialCard): string {
+  return [
+    `Hook: ${copy.hook}`,
+    ...(card ? ["", "Printed on the card under the hook:", cardLines(card)] : []),
+    "",
+    `Caption: ${copy.caption}`,
+    ...(copy.beats.length ? ["", "Beats:", ...copy.beats.map((b, i) => `${i + 1}. ${b}`)] : []),
+  ].join("\n");
 }
 
 // ── The loop ─────────────────────────────────────────────────────────────────
@@ -491,7 +565,7 @@ export async function writeSocial(id: string, brief: SocialBrief, options: Write
             thinking: { type: "adaptive" },
             system: SOCIAL_PROOFREADER_SYSTEM,
             output_config: { format: { type: "json_schema", schema: PROOF_SCHEMA } },
-            messages: [{ role: "user", content: socialProofText(copy) }],
+            messages: [{ role: "user", content: socialProofText(copy, brief.card) }],
           },
           "Social proofreader",
         );
@@ -587,7 +661,7 @@ export function printSocialDraft(draft: SocialDraft): void {
  * gates and judge, or the owner approved it. A note he edited by hand after the judge is
  * approved without being judged again, and it is as ready as one that passed.
  */
-export function buildNoteSocialBrief(note: NoteDraft, proposals: ProposalFile["proposals"], sources: BriefSources, recent: string[] = []): SocialBrief {
+export function buildNoteSocialBrief(note: NoteDraft, proposals: ProposalFile["proposals"], sources: BriefSources, recent: string[] = [], card?: SocialCard): SocialBrief {
   if (!note.passed && !note.approvedOn) throw new Error(`The note "${note.id}" has not passed; a post is not written for a note that is not ready`);
   const proposal = proposals.find(p => p.id === note.id);
   if (!proposal) throw new Error(`No proposal "${note.id}" in ${PROPOSALS_PATH}`);
@@ -595,6 +669,7 @@ export function buildNoteSocialBrief(note: NoteDraft, proposals: ProposalFile["p
     kind: "note",
     base: buildBrief(proposal, sources),
     note: { headline: note.headline, body: note.body },
+    ...(card ? { card } : {}),
     linkText: LINK_TEXT.linerNote,
     recent,
   };
@@ -631,8 +706,19 @@ async function main() {
     today: todayIn(),
   };
 
+  // The card is drawn from the published note, so a note that is not on the site yet has none,
+  // and its hook is checked against the card again when it is about to post.
+  const published = readJson<{ posts: LinerNotesPost[] }>(data("liner-notes.json"), { posts: [] }).posts;
+  const cardSources = {
+    concerts: readJson<{ concerts: PayloadSources["concerts"] }>(data("concerts.json"), { concerts: [] }).concerts,
+    artistsMetadata: readJson<PayloadSources["artistsMetadata"]>(data("artists-metadata.json"), {}),
+    venuesMetadata: readJson<PayloadSources["venuesMetadata"]>(data("venues-metadata.json"), {}),
+  };
+
   for (const note of chosen) {
-    const brief = buildNoteSocialBrief(note, proposals, sources, recentCaptions(root, socialId(note)));
+    const post = published.find(p => p.id === `story-${note.id}`);
+    const card = post ? socialCardFor(post, cardSources) : undefined;
+    const brief = buildNoteSocialBrief(note, proposals, sources, recentCaptions(root, socialId(note)), card);
     if (process.argv.includes("--brief")) {
       console.log(renderSocialBrief(brief), "\n");
       continue;

@@ -114,6 +114,11 @@ export class InstagramAdapter implements Adapter {
     try {
       await this.graph("DELETE", `/${entry.uri}`);
     } catch (err) {
+      /* Already deleted by hand in the app (2026-12-18: the owner took a post down himself,
+         then asked for the corrected one). That is the outcome retraction wants, and treating
+         it as a failure would leave the slug unable to be corrected. Only Graph's own "does
+         not exist" answer counts: any other failure, an expired token included, still stops. */
+      if (await this.gone(entry.uri)) return;
       throw new Error(
         `Instagram would not delete ${entry.slug} (${(err as Error).message}). ` +
           `Manual action needed: delete it in the Instagram app (media id ${entry.uri}).`
@@ -122,6 +127,16 @@ export class InstagramAdapter implements Adapter {
   }
 
   // ── Internals ────────────────────────────────────────────────────────────
+
+  /** True only when Graph says the media does not exist. */
+  private async gone(id: string): Promise<boolean> {
+    try {
+      await this.graph("GET", `/${id}`, { fields: "id" });
+      return false;
+    } catch (err) {
+      return /does not exist/i.test((err as Error).message);
+    }
+  }
 
   private userId(): string {
     const id = process.env.INSTAGRAM_USER_ID;

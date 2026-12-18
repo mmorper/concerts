@@ -50,7 +50,7 @@ class FakeHost implements CardHost {
 interface Call { method: string; url: string; body?: string }
 
 /** A Graph API stand-in: routes by method + path, records every call. */
-function fakeGraph(opts: { recent?: Array<{ id: string; caption?: string }>; statuses?: string[]; failDelete?: boolean } = {}) {
+function fakeGraph(opts: { recent?: Array<{ id: string; caption?: string }>; statuses?: string[]; failDelete?: boolean; deletedByHand?: boolean; getFails?: boolean } = {}) {
   const calls: Call[] = [];
   const statuses = [...(opts.statuses ?? ["IN_PROGRESS", "FINISHED"])];
   const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status });
@@ -63,6 +63,9 @@ function fakeGraph(opts: { recent?: Array<{ id: string; caption?: string }>; sta
     if (method === "POST" && p.endsWith("/123/media")) return json({ id: "container-1" });
     if (method === "GET" && p.endsWith("/container-1")) return json({ status_code: statuses.shift() ?? "FINISHED" });
     if (method === "POST" && p.endsWith("/123/media_publish")) return json({ id: "media-9" });
+    if (method === "GET" && p.endsWith("/media-9") && opts.deletedByHand)
+      return json({ error: { message: "Unsupported get request. Object with ID 'media-9' does not exist, cannot be loaded due to missing permissions, or does not support this operation", code: 100 } }, 400);
+    if (method === "GET" && p.endsWith("/media-9") && opts.getFails) return json({ error: { message: "Error validating access token", code: 190 } }, 400);
     if (method === "GET" && p.endsWith("/media-9")) return json({ permalink: "https://instagram.com/p/x" });
     if (method === "DELETE") return opts.failDelete ? json({ error: "unsupported" }, 400) : json({ success: true });
     return json({ error: "unexpected" }, 500);
@@ -157,6 +160,18 @@ describe("InstagramAdapter", () => {
     await expect(new InstagramAdapter({ host: new FakeHost(), fetchImpl: graph.impl }).retract(entry)).rejects.toThrow(
       /Manual action needed.*media-9/
     );
+  });
+
+  it("treats a post already deleted in the app as retracted", async () => {
+    const graph = fakeGraph({ failDelete: true, deletedByHand: true });
+    const entry = { slug: "ig-test", platform: "instagram", status: "posted", uri: "media-9" } as LedgerEntry;
+    await expect(new InstagramAdapter({ host: new FakeHost(), fetchImpl: graph.impl }).retract(entry)).resolves.toBeUndefined();
+  });
+
+  it("still stops when it cannot tell whether the post is gone", async () => {
+    const graph = fakeGraph({ failDelete: true, getFails: true });
+    const entry = { slug: "ig-test", platform: "instagram", status: "posted", uri: "media-9" } as LedgerEntry;
+    await expect(new InstagramAdapter({ host: new FakeHost(), fetchImpl: graph.impl }).retract(entry)).rejects.toThrow(/Manual action needed/);
   });
 
   it("retracts normally when the API does delete", async () => {

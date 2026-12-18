@@ -538,13 +538,15 @@ export async function renderCard(
     monthYear(credit.date),
   ].filter(Boolean).join("<br>");
 
-  /* The act in the frame leads the act line. `credit.artists` is billing order, and the
-     payload's first entry is the post's lead — the one the byline is about. */
+  /* The act in the frame leads the act line. `credit.onCard` is the card night's acts with
+     the photographed one first; without it, `credit.artists` is billing order and its first
+     entry is the post's lead — the one the byline is about. */
+  const cardActs = credit.onCard ?? credit.artists;
   let acts = day
     ? "On this day"
     : anniversary
     ? yearsAgo(credit.age)
-    : actLine(credit.artists, credit.artists[0], credit.artists.length);
+    : actLine(cardActs, cardActs[0], cardActs.length);
   const pill = ACT_PILL[payload.category ?? ""] ?? ACT_PILL_FALLBACK;
   let hookSize = format.hookSizes[0];
   let typeTop = 0;
@@ -574,8 +576,8 @@ export async function renderCard(
        Names are dropped from the END, so the photographed act — the one in the frame and
        the one the byline is about — is the last thing to go. A single name that still
        overflows is left alone: that is identification and there is nothing left to drop. */
-    for (let show = credit.artists.length; show >= 1 && !anniversary; show--) {
-      const line = actLine(credit.artists, credit.artists[0], show);
+    for (let show = cardActs.length; show >= 1 && !anniversary; show--) {
+      const line = actLine(cardActs, cardActs[0], show);
       const fits = await page.evaluate((text: string) => {
         const el = document.getElementById("acts")!;
         el.textContent = text;
