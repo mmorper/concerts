@@ -521,3 +521,66 @@ describe("hookOffCard", () => {
     expect(held.ineligibleReasons).toContain("the hook names The Old Club, but the card shows Pacific Amphitheatre");
   });
 });
+
+/**
+ * The owner can pick the night a note's card shows (`social.cardNight`), so the card can carry
+ * the note's best moment even when he has no photograph of it (Mike, 2026-12-18).
+ */
+describe("a card night the owner picked", () => {
+  const ROSE_BOWL = {
+    id: "rb", date: "1988-06-18", headliner: "Depeche Mode", headlinerNormalized: "depeche-mode", openers: ["OMD"],
+    venue: "The Rose Bowl", venueNormalized: "the-rose-bowl", city: "Pasadena", state: "California", year: 1988,
+  } as unknown as Concert;
+  const FORUM = {
+    id: "kf", date: "2023-03-28", headliner: "Depeche Mode", headlinerNormalized: "depeche-mode", openers: [],
+    venue: "Kia Forum", venueNormalized: "kia-forum", city: "Inglewood", state: "California", year: 2023,
+  } as unknown as Concert;
+  const pickSources = {
+    concerts: [ROSE_BOWL, FORUM],
+    artistsMetadata: { "depeche-mode": { name: "Depeche Mode" }, omd: { name: "OMD" } },
+    venuesMetadata: {
+      "the-rose-bowl": { name: "The Rose Bowl", city: "Pasadena", state: "California", photoUrls: { large: "https://lh3.googleusercontent.com/rose-bowl" } },
+      "kia-forum": { name: "Kia Forum", city: "Inglewood", state: "California" },
+    },
+    cardExists: () => true,
+  } as never;
+  const note = (cardNight?: string) =>
+    post({
+      slug: "depeche-mode-four-times",
+      detector: "story",
+      artists: ["depeche-mode", "omd"],
+      venues: ["the-rose-bowl", "kia-forum"],
+      years: [1988, 2023],
+      image: { url: "/images/shows/2023-03-28-depeche-mode-01.jpg", alt: "Depeche Mode at Kia Forum", source: "show", ref: "depeche-mode", shotOn: "2023-03-28", credit: "Mike Morper · 28 March 2023", crop: { x: 0, y: 0, w: 1, h: 1 } },
+      deepLinks: [{ label: "Depeche Mode setlist", url: "/?scene=artists&artist=depeche-mode&show=2023-03-28", type: "setlist" }],
+      social: { hook: "My first day out of high school was Depeche Mode at the Rose Bowl.", caption: "Four times.", authoredAt: "2026-12-18T00:00:00.000Z", ...(cardNight ? { cardNight } : {}) },
+    });
+
+  it("shows the picked night, with the venue's photo and no byline", () => {
+    const payload = buildPayload(note("1988-06-18"), pickSources);
+    expect(payload.eligible).toBe(true);
+    expect(payload.credit.venue).toBe("The Rose Bowl");
+    expect(payload.credit.date).toBe("1988-06-18");
+    expect(payload.credit.onCard).toEqual(["Depeche Mode", "OMD"]);
+    expect(payload.media[0].sourceUrl).toBe("https://lh3.googleusercontent.com/rose-bowl");
+    expect(payload.media[0].byline).toBeUndefined();
+    expect(payload.media[0].crop).toBeUndefined();
+    expect(payload.media[0].alt).toContain("Depeche Mode, OMD at The Rose Bowl, Pasadena, 18 June 1988.");
+  });
+
+  it("without a picked night, follows the photograph, and the hook check holds it", () => {
+    const payload = buildPayload(note(), pickSources);
+    expect(payload.credit.venue).toBe("Kia Forum");
+    expect(payload.ineligibleReasons).toContain("the hook names The Rose Bowl, but the card shows Kia Forum");
+  });
+
+  it("keeps his own photograph when it is from the picked night", () => {
+    const payload = buildPayload(note("2023-03-28"), pickSources);
+    expect(payload.media[0].sourceUrl).toBe("/images/shows/2023-03-28-depeche-mode-01.jpg");
+    expect(payload.media[0].byline).toBe("Mike Morper · 28 March 2023");
+  });
+
+  it("refuses a night that is not one of the note's shows", () => {
+    expect(buildPayload(note("1999-01-01"), pickSources).ineligibleReasons).toContain("card night 1999-01-01 is not one of the note's shows");
+  });
+});

@@ -30,7 +30,7 @@ import { isPublishableTier, type MediaAsset, type PayloadCredit, type Syndicatio
 import { HOOK_MAX, BEATS_MAX, BEATS_MIN, CAPTION_MAX } from "./budgets.ts";
 import { graphemeLength } from "./text.ts";
 import { normalizeArtistName } from "../../src/utils/normalize.js";
-import { showByline } from "../liner-notes/image-refs.ts";
+import { getVenueImageUrl, showByline, type ImageSources } from "../liner-notes/image-refs.ts";
 import type { Concert } from "../../src/types/concert.ts";
 import type { LinerNotesPost } from "../../src/types/liner-notes.ts";
 import type { OnThisDayPost } from "../on-this-day/types.ts";
@@ -410,14 +410,46 @@ export function hookOffCard(
 
 // ── Payload ──────────────────────────────────────────────────────────────────
 
-export function buildPayload(
+/**
+ * The night the owner picked for the card (`social.cardNight`), and the picture to draw for it.
+ *
+ * His own photograph when the note's picture is from that night; otherwise the venue's photo,
+ * which is a sourced image and carries no byline. The note keeps its own picture on the site:
+ * only the card changes. Undefined night with a reason when the date is not one of the note's
+ * shows, because a card for a night the note never mentions is the failure this exists to end.
+ */
+export function pickedCardNight(
   post: LinerNotesPost,
+  sources: Pick<PayloadSources, "concerts" | "venuesMetadata">
+): { concert?: Concert; image?: LinerNotesPost["image"]; reason?: string } {
+  const date = post.social?.cardNight;
+  if (!date) return {};
+  const onDate = sources.concerts.filter((c) => c.date === date);
+  const concert =
+    onDate.find((c) => post.venues.includes(c.venueNormalized) && (post.artists.includes(c.headlinerNormalized) || (c.openers ?? []).some((o) => post.artists.includes(normalizedOpener(o) ?? "")))) ??
+    onDate.find((c) => post.venues.includes(c.venueNormalized));
+  if (!concert) return { reason: `card night ${date} is not one of the note's shows` };
+  if (post.image?.shotOn === date) return { concert, image: post.image };
+  const url = getVenueImageUrl(concert.venueNormalized, { venuesMetadata: sources.venuesMetadata } as unknown as ImageSources);
+  if (!url) return { concert, reason: `card night ${date}: no photo of ${concert.venue}` };
+  const name = sources.venuesMetadata[concert.venueNormalized]?.name ?? concert.venue;
+  return { concert, image: { url, alt: name, source: "venue", ref: concert.venueNormalized } };
+}
+
+export function buildPayload(
+  original: LinerNotesPost,
   sources: PayloadSources
 ): SyndicationPayload {
   const reasons: string[] = [];
   const exists = sources.cardExists ?? ((p: string) => existsSync(join(ROOT, p)));
 
-  const concert = cardConcert(post, sources.concerts, post.image?.shotOn);
+  /* A picked card night swaps the picture the CARD draws, nothing else. Everything below that
+     reads `post.image` — provenance, crop, byline, alt — then describes that picture. */
+  const picked = pickedCardNight(original, sources);
+  if (picked.reason) reasons.push(picked.reason);
+  const post: LinerNotesPost = picked.image ? { ...original, image: picked.image } : original;
+
+  const concert = picked.concert ?? cardConcert(post, sources.concerts, post.image?.shotOn);
   const credit: PayloadCredit = concert
     ? buildCredit(post, concert, sources)
     : { artists: [], venue: "", city: "", date: "" };

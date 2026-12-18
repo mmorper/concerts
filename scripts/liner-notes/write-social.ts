@@ -27,7 +27,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "path";
 import { mastodonWeight } from "../syndication/adapters/mastodon";
 import { BEATS_MAX, BEATS_MIN, CAPTION_MAX, CHANNEL_LIMITS, HOOK_MAX } from "../syndication/budgets";
-import { LINK_TEXT, buildCredit, cardConcert, hookOffCard, type PayloadSources } from "../syndication/payload";
+import { LINK_TEXT, buildCredit, cardConcert, hookOffCard, pickedCardNight, type PayloadSources } from "../syndication/payload";
 import type { LinerNotesPost } from "../../src/types/liner-notes";
 import { graphemeLength } from "../syndication/text";
 import { indoorWords, notAttended, unknownNames, unsourcedRecollection } from "./gates";
@@ -113,9 +113,11 @@ const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "Ju
  * when no show resolves: the post-time check in `buildPayload` still holds it then.
  */
 export function socialCardFor(post: LinerNotesPost, sources: Pick<PayloadSources, "concerts" | "artistsMetadata" | "venuesMetadata">): SocialCard | undefined {
-  const concert = cardConcert(post, sources.concerts, post.image?.shotOn);
+  const picked = pickedCardNight(post, sources);
+  const shown = picked.image ? { ...post, image: picked.image } : post;
+  const concert = picked.concert ?? cardConcert(shown, sources.concerts, shown.image?.shotOn);
   if (!concert) return undefined;
-  const credit = buildCredit(post, concert, sources as PayloadSources);
+  const credit = buildCredit(shown, concert, sources as PayloadSources);
   const [y, m] = credit.date.split("-").map(Number);
   return {
     acts: credit.onCard ?? credit.artists,

@@ -113,6 +113,16 @@ export interface PostSocial {
   caption: string;
   /** ISO timestamp of the generation run that authored it. */
   authoredAt: string;
+  /**
+   * The night the social card shows, YYYY-MM-DD, when the owner picks it for the story.
+   *
+   * By default the card follows the note's photograph, and the archive has photographs of few
+   * nights. A note's best moment is often a night with none: the Rose Bowl in 1988, the 9:30
+   * Club in 2015. Mike chose (2026-12-18) that the story picks the card: the card then shows
+   * that night, with his own photograph of it if there is one and the venue's photo if not.
+   * The site's own picture for the note does not change.
+   */
+  cardNight?: string;
 }
 
 export interface PostAudio {
