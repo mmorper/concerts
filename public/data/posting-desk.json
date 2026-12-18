@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T22:45:41.197Z",
+  "generatedAt": "2026-12-18T23:14:54.447Z",
   "zone": "America/Los_Angeles",
   "queue": [
     {
@@ -135,7 +135,7 @@
     {
       "slug": "eight-years-of-shows-around-washington",
       "headline": "Eight years of shows around Washington",
-      "at": "2026-12-12T07:38:52.715Z",
+      "at": "2026-12-12T07:43:39.177Z",
       "channels": [
         "bluesky",
         "instagram",
@@ -186,16 +186,6 @@
     },
     {
       "slug": "eight-years-of-shows-around-washington",
-      "channel": "bluesky",
-      "at": "2026-12-12T07:38:52.715Z"
-    },
-    {
-      "slug": "eight-years-of-shows-around-washington",
-      "channel": "mastodon",
-      "at": "2026-12-12T07:40:52.453Z"
-    },
-    {
-      "slug": "eight-years-of-shows-around-washington",
       "channel": "instagram",
       "at": "2026-12-12T07:43:39.177Z"
     },
@@ -213,6 +203,16 @@
       "slug": "three-long-gaps-and-the-busy-year-after-the-third",
       "channel": "mastodon",
       "at": "2026-12-18T20:24:38.990Z"
+    },
+    {
+      "slug": "eight-years-of-shows-around-washington",
+      "channel": "bluesky",
+      "at": "2026-12-18T23:14:48.971Z"
+    },
+    {
+      "slug": "eight-years-of-shows-around-washington",
+      "channel": "mastodon",
+      "at": "2026-12-18T23:14:52.352Z"
     }
   ],
   "channels": [

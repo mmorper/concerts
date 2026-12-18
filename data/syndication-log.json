@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T20:24:38.990Z",
+  "updatedAt": "2026-12-18T23:14:52.352Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -438,11 +438,19 @@
       "slug": "eight-years-of-shows-around-washington",
       "platform": "bluesky",
       "status": "posted",
-      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n4hfnaswvh2o",
-      "rkey": "3n4hfnaswvh2o",
-      "postedAt": "2026-12-12T07:38:52.715Z",
+      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n4y4qedgng2p",
+      "rkey": "3n4y4qedgng2p",
+      "postedAt": "2026-12-18T23:14:48.971Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "corrections": [
+        {
+          "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n4hfnaswvh2o",
+          "rkey": "3n4hfnaswvh2o",
+          "postedAt": "2026-12-12T07:38:52.715Z",
+          "replacedAt": "2026-12-18T23:14:47.476Z"
+        }
+      ]
     },
     {
       "slug": "eight-years-of-shows-around-washington",
@@ -457,10 +465,17 @@
       "slug": "eight-years-of-shows-around-washington",
       "platform": "mastodon",
       "status": "posted",
-      "uri": "117772206211345949",
-      "postedAt": "2026-12-12T07:40:52.453Z",
+      "uri": "117809852712530614",
+      "postedAt": "2026-12-18T23:14:52.352Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "corrections": [
+        {
+          "uri": "117772206211345949",
+          "postedAt": "2026-12-12T07:40:52.453Z",
+          "replacedAt": "2026-12-18T23:14:50.604Z"
+        }
+      ]
     },
     {
       "slug": "erasure-days-before-violator-dropped",
