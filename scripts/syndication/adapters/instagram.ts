@@ -133,20 +133,32 @@ export class InstagramAdapter implements Adapter {
    * Asking Graph for the media itself does not work: on 2026-12-20 a post the owner had
    * deleted in the app answered DELETE with "(#10) Insufficient permissions", the same answer
    * a live post gets, so the two cannot be told apart that way. The account's list can. A
-   * failed read, or a list longer than we page through, counts as "can't tell", which keeps
+   * failed read, an odd or empty answer, a next page we can't reach, or a list longer than we
+   * page through, counts as "can't tell", which keeps
    * the manual-delete error: a live post must never be treated as gone and posted twice.
    */
   private async gone(id: string): Promise<boolean> {
+    type MediaPage = { data?: unknown; paging?: { cursors?: { after?: string }; next?: string } };
     try {
-      let path: string | undefined = `/${this.userId()}/media`;
+      const path = `/${this.userId()}/media`;
       let params: Record<string, string> = { fields: "id", limit: "100" };
-      for (let page = 0; page < 10 && path; page++) {
-        const res: { data?: Array<{ id: string }>; paging?: { cursors?: { after?: string }; next?: string } } =
-          await this.graph("GET", path, params);
-        if (res.data?.some((m) => m.id === id)) return false;
-        const after = res.paging?.next ? res.paging.cursors?.after : undefined;
-        if (!after) return true;
-        params = { ...params, after };
+      let seen = 0;
+      for (let page = 0; page < 10; page++) {
+        const res: MediaPage = await this.graph("GET", path, params);
+        // Anything but a list is a shape we don't trust: can't tell.
+        if (!Array.isArray(res.data)) return false;
+        const items = res.data as Array<{ id?: unknown }>;
+        if (items.some((m) => String(m?.id) === id)) return false;
+        seen += items.length;
+        if (res.paging?.next) {
+          const after = res.paging.cursors?.after;
+          if (!after) return false; // more pages, but no way to reach them
+          params = { ...params, after };
+          continue;
+        }
+        // The end of the list. An empty list can't prove anything: the account has
+        // other posts, so an empty answer means the read was wrong, not that ours is gone.
+        return seen > 0;
       }
       return false;
     } catch {

@@ -50,7 +50,7 @@ class FakeHost implements CardHost {
 interface Call { method: string; url: string; body?: string }
 
 /** A Graph API stand-in: routes by method + path, records every call. */
-function fakeGraph(opts: { recent?: Array<{ id: string; caption?: string }>; statuses?: string[]; failDelete?: boolean; getFails?: boolean; pages?: Array<Array<{ id: string }>> } = {}) {
+function fakeGraph(opts: { recent?: Array<{ id: string; caption?: string }>; statuses?: string[]; failDelete?: boolean; getFails?: boolean; pages?: Array<Array<{ id: string }>>; rawPages?: (i: number) => unknown } = {}) {
   const calls: Call[] = [];
   const statuses = [...(opts.statuses ?? ["IN_PROGRESS", "FINISHED"])];
   const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status });
@@ -60,6 +60,10 @@ function fakeGraph(opts: { recent?: Array<{ id: string; caption?: string }>; sta
     calls.push({ method, url: url.toString(), body: init?.body ? String(init.body) : undefined });
     const p = url.pathname;
     if (method === "GET" && p.endsWith("/123/media") && opts.getFails) return json({ error: { message: "Error validating access token", code: 190 } }, 400);
+    if (method === "GET" && p.endsWith("/123/media") && opts.rawPages) {
+      const after = url.searchParams.get("after");
+      return json(opts.rawPages(after ? Number(after) : 0));
+    }
     if (method === "GET" && p.endsWith("/123/media") && opts.pages) {
       const after = url.searchParams.get("after");
       const i = after ? Number(after) : 0;
@@ -179,6 +183,21 @@ describe("InstagramAdapter", () => {
     const entry = { slug: "ig-test", platform: "instagram", status: "posted", uri: "media-9" } as LedgerEntry;
     await expect(new InstagramAdapter({ host: new FakeHost(), fetchImpl: graph.impl }).retract(entry)).rejects.toThrow(/Manual action needed/);
   });
+
+  // QA round 1 on PR 833: "gone" must be proved by a list read to its end, never assumed.
+  const cantTell: Array<[string, (i: number) => unknown]> = [
+    ["an answer with no data list", () => ({})],
+    ["an empty list", () => ({ data: [] })],
+    ["a next page with no cursor to reach it", () => ({ data: [{ id: "media-1" }], paging: { next: "more" } })],
+    ["a list longer than the page cap", (i) => ({ data: [{ id: `other-${i}` }], paging: { cursors: { after: String(i + 1) }, next: "more" } })],
+  ];
+  for (const [label, rawPages] of cantTell) {
+    it(`still stops on ${label}`, async () => {
+      const graph = fakeGraph({ failDelete: true, rawPages });
+      const entry = { slug: "ig-test", platform: "instagram", status: "posted", uri: "media-9" } as LedgerEntry;
+      await expect(new InstagramAdapter({ host: new FakeHost(), fetchImpl: graph.impl }).retract(entry)).rejects.toThrow(/Manual action needed/);
+    });
+  }
 
   it("retracts normally when the API does delete", async () => {
     const graph = fakeGraph();
