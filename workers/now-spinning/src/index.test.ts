@@ -213,6 +213,19 @@ describe("ingest", () => {
     expect((h.log as { lastPlayDate: string }).lastPlayDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
+  it("gives this month's totals with no token, and no time of day", async () => {
+    const { env } = makeEnv();
+    await handle(post({ event: "track", artist: "Depeche Mode", title: "Enjoy the Silence" }), env);
+    const r = await handle(req("/api/now-spinning/month"), env);
+    expect(r.status).toBe(200);
+    expect(r.headers.get("Cache-Control")).toBe("public, max-age=120");
+    const m = (await r.json()) as Record<string, unknown>;
+    expect(m).toMatchObject({ plays: 1, days: 1 });
+    expect(m.month).toMatch(/^\d{4}-\d{2}$/);
+    expect(m.topSongs).toEqual([{ title: "Enjoy the Silence", artist: "Depeche Mode", plays: 1 }]);
+    expect(JSON.stringify(m)).not.toMatch(/\d\d:\d\d/);
+  });
+
   it("accepts recognizer \"off\" from a listener without song recognition (Phase 4a)", async () => {
     const { env } = makeEnv();
     const r = await handle(post({ event: "status", recognizer: "off", receiver: "ok", appleTv: "ok", version: "pi-0.4.0" }), env);

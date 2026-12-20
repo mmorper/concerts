@@ -11,7 +11,7 @@
  */
 
 import { SUBPROTOCOL } from "./auth.js";
-import { apply as applyLog, emptyCursor, exportYear, logSummary, SCHEMA, step, type LogCursor, type LogEvent } from "./play-log.js";
+import { apply as applyLog, emptyCursor, exportYear, logSummary, monthSummary, SCHEMA, step, type LogCursor, type LogEvent } from "./play-log.js";
 import { emptyListener, initialRoom, reduce, type Listener, type RoomEvent, type RoomState } from "./room-logic.js";
 import type { NowSpinningState } from "./types.js";
 
@@ -128,6 +128,14 @@ export class NowSpinningRoom {
         // The play log is unreadable: say so with null, and keep the listener's health.
       }
       return json({ online, ...listener, log });
+    }
+
+    if (url.pathname === "/month") {
+      try {
+        return json(monthSummary(this.ctx.storage.sql, nowMs, this.tz()));
+      } catch {
+        return json({ error: "play log unavailable" }, 503);
+      }
     }
 
     if (url.pathname === "/plays") {

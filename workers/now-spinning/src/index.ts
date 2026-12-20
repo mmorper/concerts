@@ -6,6 +6,7 @@
  *   GET  /api/now-spinning/ws      display token  WebSocket: the current state, then each change
  *   GET  /api/now-spinning/health  display token  the listener's health; no song data
  *   GET  /api/now-spinning/plays   export token   one page of a year's play log, for the private copy job
+ *   GET  /api/now-spinning/month   none           this month's totals, for the owner's iPad widget
  *   PUT  /api/now-spinning/recaps/YYYY-MM.(mp4|jpg)   recap token    a monthly recap video or its poster
  *   GET  /api/now-spinning/recaps  display token  the recaps, newest first, for the TV
  *
@@ -184,6 +185,15 @@ export async function handle(req: Request, env: Env): Promise<Response> {
     }
     const res = await room(env).fetch(roomUrl("/ingest"), { method: "POST", body: JSON.stringify(ev) });
     return json(await res.json());
+  }
+
+  // This month's totals: counts and top names only, no times or full play list. Open on purpose, since a
+  // Home Screen widget can't hold a token (play-log.ts, monthSummary). Cached at the edge briefly.
+  if (path === `${BASE}/month` && req.method === "GET") {
+    const res = await room(env).fetch(roomUrl("/month"));
+    const out = json(await res.json(), res.status);
+    out.headers.set("Cache-Control", res.ok ? "public, max-age=120" : "no-store");
+    return out;
   }
 
   if (path.startsWith(`${BASE}/recaps/`) && req.method === "PUT") return putRecap(req, env, path.slice(`${BASE}/recaps/`.length), token);

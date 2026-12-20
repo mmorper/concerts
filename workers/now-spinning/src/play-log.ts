@@ -7,8 +7,9 @@
  * writes out on the Durable Object's own SQLite database.
  *
  * Privacy: the log is read only through the export token (index.ts), by the private job that
- * copies it into the owner's private repo. Nothing here reaches the site, the displays, Workers
- * Logs or Analytics Engine.
+ * copies it into the owner's private repo. The one exception is monthSummary(): this month's
+ * totals and top names, open for the owner's iPad widget (his call, 2026-12-20). No time of day
+ * or full play list leaves that way. Nothing here reaches Workers Logs or Analytics Engine.
  *
  * Spec: docs/specs/implemented/global-now-spinning-recap.md §The play log
  */
@@ -365,6 +366,83 @@ export function logSummary(sql: Sql, nowMs: number, tz: string): { playsThisMont
   const n = sql.exec("SELECT COUNT(*) AS n FROM plays WHERE local_date LIKE ?", `${month}-%`).toArray()[0]?.n;
   const last = sql.exec("SELECT local_date FROM plays ORDER BY id DESC LIMIT 1").toArray()[0]?.local_date;
   return { playsThisMonth: Number(n ?? 0), lastPlayDate: typeof last === "string" ? last : null };
+}
+
+/** One month's totals, as the iPad widget shows them. */
+export interface MonthSummary {
+  /** YYYY-MM, in the home's time zone. */
+  month: string;
+  plays: number;
+  /** Listening time, in whole minutes (plays still going count up to now). */
+  minutes: number;
+  /** Days with at least one play. */
+  days: number;
+  /** Plays of a song the archive says was heard live (the "heard" screen). */
+  heardLive: number;
+  /** Up to five each, most played first. */
+  topArtists: { name: string; plays: number }[];
+  topSongs: { title: string; artist: string; plays: number }[];
+  /** Up to four, most played first, with the cover the screen showed (null if none). */
+  topAlbums: { title: string; artist: string; plays: number; coverUrl: string | null }[];
+  /** Plays on each day of the month so far, the 1st first. */
+  daily: number[];
+}
+
+/**
+ * This month's totals and top names (artists, songs, albums), never a time of day or the full list
+ * of plays. The one part of the log read without a token (index.ts), for the owner's Home Screen
+ * widget.
+ */
+export function monthSummary(sql: Sql, nowMs: number, tz: string): MonthSummary {
+  const today = localParts(nowMs, tz).localDate;
+  const month = today.slice(0, 7);
+  const like = `${month}-%`;
+  const one = (q: string) => sql.exec(q, like).toArray()[0] ?? {};
+  const totals = one(
+    "SELECT COUNT(*) AS plays, COALESCE(SUM(seconds), 0) AS seconds, COUNT(DISTINCT local_date) AS days, " +
+      "SUM(CASE WHEN screen = 'heard' THEN 1 ELSE 0 END) AS heard FROM plays WHERE local_date LIKE ?",
+  );
+  // A play still going has no length yet: count it up to now, at most an hour.
+  const open = sql.exec("SELECT started_at FROM plays WHERE local_date LIKE ? AND seconds IS NULL", like).toArray();
+  const openSeconds = open.reduce((t, r) => t + Math.min(3600, Math.max(0, (nowMs - Date.parse(String(r.started_at))) / 1000)), 0);
+  const topArtists = sql
+    .exec("SELECT artist AS name, COUNT(*) AS plays FROM plays WHERE local_date LIKE ? GROUP BY act_key ORDER BY plays DESC, MAX(id) DESC LIMIT 5", like)
+    .toArray()
+    .map((r) => ({ name: String(r.name), plays: Number(r.plays) }));
+  const topSongs = sql
+    .exec(
+      "SELECT title, artist, COUNT(*) AS plays FROM plays WHERE local_date LIKE ? GROUP BY act_key, song_key ORDER BY plays DESC, MAX(id) DESC LIMIT 5",
+      like,
+    )
+    .toArray()
+    .map((r) => ({ title: String(r.title), artist: String(r.artist), plays: Number(r.plays) }));
+  const topAlbums = sql
+    .exec(
+      "SELECT album AS title, artist, COUNT(*) AS plays, " +
+        "(SELECT p2.cover_url FROM plays p2 WHERE p2.act_key = plays.act_key AND p2.album = plays.album AND p2.cover_url LIKE 'https://%' ORDER BY p2.id DESC LIMIT 1) AS cover " +
+        "FROM plays WHERE local_date LIKE ? AND album IS NOT NULL AND album != '' " +
+        "GROUP BY act_key, album ORDER BY plays DESC, MAX(id) DESC LIMIT 4",
+      like,
+    )
+    .toArray()
+    .map((r) => ({ title: String(r.title), artist: String(r.artist), plays: Number(r.plays), coverUrl: typeof r.cover === "string" ? r.cover : null }));
+  const dayOfMonth = Number(today.slice(8, 10));
+  const daily = new Array<number>(dayOfMonth).fill(0);
+  for (const r of sql.exec("SELECT local_date AS d, COUNT(*) AS n FROM plays WHERE local_date LIKE ? GROUP BY local_date", like).toArray()) {
+    const i = Number(String(r.d).slice(8, 10)) - 1;
+    if (i >= 0 && i < daily.length) daily[i] = Number(r.n);
+  }
+  return {
+    month,
+    plays: Number(totals.plays ?? 0),
+    minutes: Math.round((Number(totals.seconds ?? 0) + openSeconds) / 60),
+    days: Number(totals.days ?? 0),
+    heardLive: Number(totals.heard ?? 0),
+    topArtists,
+    topSongs,
+    topAlbums,
+    daily,
+  };
 }
 
 /** At most this many rows of each kind in one export page. */

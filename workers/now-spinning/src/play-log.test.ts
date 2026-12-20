@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { apply, emptyCursor, EXPORT_PAGE, exportYear, localParts, logSummary, SCHEMA, step, type LogCursor, type LogEvent, type LogOp, type PlayRow } from "./play-log.js";
+import { apply, emptyCursor, EXPORT_PAGE, exportYear, localParts, logSummary, monthSummary, SCHEMA, step, type LogCursor, type LogEvent, type LogOp, type PlayRow } from "./play-log.js";
 import { fakeSql } from "./test-sql.js";
 
 const TZ = "America/Los_Angeles";
@@ -191,5 +191,42 @@ describe("logSummary", () => {
     const sql = fakeSql();
     sql.exec(SCHEMA);
     expect(logSummary(sql, T0, TZ)).toEqual({ playsThisMonth: 0, lastPlayDate: null });
+  });
+});
+
+describe("monthSummary", () => {
+  it("totals this month in local time: plays, minutes, days, heard live, top names, plays per day", () => {
+    const { sql } = run([track("A", 0), track("B", 300), track("A", 600), [{ event: "stopped" }, 900]]);
+    sql.exec("UPDATE plays SET album = 'Violator' WHERE title = 'A'");
+    sql.exec("UPDATE plays SET cover_url = 'https://is1-ssl.mzstatic.com/v.jpg' WHERE id = 1");
+    sql.exec("UPDATE plays SET album = 'Music for the Masses' WHERE title = 'B'");
+    sql.exec("UPDATE plays SET screen = 'seen' WHERE title = 'B'");
+    const m = monthSummary(sql, T0 + 3600_000, TZ);
+    expect(m).toMatchObject({ month: "2027-03", plays: 3, minutes: 15, days: 1, heardLive: 2 });
+    expect(m.topArtists).toEqual([{ name: "Depeche Mode", plays: 3 }]);
+    expect(m.topSongs).toEqual([
+      { title: "A", artist: "Depeche Mode", plays: 2 },
+      { title: "B", artist: "Depeche Mode", plays: 1 },
+    ]);
+    expect(m.topAlbums).toEqual([
+      { title: "Violator", artist: "Depeche Mode", plays: 2, coverUrl: "https://is1-ssl.mzstatic.com/v.jpg" },
+      { title: "Music for the Masses", artist: "Depeche Mode", plays: 1, coverUrl: null },
+    ]);
+    expect(m.daily).toHaveLength(5);
+    expect(m.daily[4]).toBe(3);
+    // No time of day.
+    expect(JSON.stringify(m)).not.toMatch(/\d\d:\d\d/);
+  });
+
+  it("counts a play still going up to now", () => {
+    const { sql } = run([track("A", 0)]);
+    expect(monthSummary(sql, T0 + 120_000, TZ).minutes).toBe(2);
+  });
+
+  it("starts a new month empty", () => {
+    const { sql } = run([track("A", 0), [{ event: "stopped" }, 300]]);
+    expect(monthSummary(sql, Date.parse("2027-04-01T08:00:00Z"), TZ)).toEqual({
+      month: "2027-04", plays: 0, minutes: 0, days: 0, heardLive: 0, topArtists: [], topSongs: [], topAlbums: [], daily: [0],
+    });
   });
 });

@@ -60,6 +60,11 @@ Rules, pure and tested like `room-logic.ts`:
 until it is set (and differs from the other two) this route alone answers 503. Nothing else reads
 the log: not the displays, the site, the dashboard, Analytics Engine or GA4.
 
+One exception, added 2026-12-20 at the owner's request: `GET /api/now-spinning/month` gives this
+month's totals (plays, minutes, days, heard live, plays per day) and its top five artists and songs
+and top four albums with covers, with no token, for his iPad Home Screen widget. No time of day and
+no full play list.
+
 **The private copy.** A scheduled workflow in the owner's private repository runs once a day,
 fetches the current year (and the previous one during the first week of January) and commits
 `plays/YYYY.json` when it changed. It refuses to overwrite a file with fewer rows than it holds.
