@@ -34,7 +34,8 @@ export interface Env {
   NOW_SPINNING_ROOM: DurableObjectNamespace;
   NOW_SPINNING_INGEST_TOKEN?: string;
   NOW_SPINNING_DISPLAY_TOKEN?: string;
-  /** Reads the play log, and nothing else. Only the private copy job holds it. */
+  /** Reads the whole play log, and nothing else. Only the private copy job holds it. (This month's
+   *  totals, GET /month, need no token.) */
   NOW_SPINNING_EXPORT_TOKEN?: string;
   /** Uploads the monthly recap videos, and nothing else. Only the private recap workflow holds it. */
   NOW_SPINNING_RECAP_TOKEN?: string;
@@ -188,13 +189,9 @@ export async function handle(req: Request, env: Env): Promise<Response> {
   }
 
   // This month's totals: counts and top names only, no times or full play list. Open on purpose, since a
-  // Home Screen widget can't hold a token (play-log.ts, monthSummary). Cached at the edge briefly.
-  if (path === `${BASE}/month` && req.method === "GET") {
-    const res = await room(env).fetch(roomUrl("/month"));
-    const out = json(await res.json(), res.status);
-    out.headers.set("Cache-Control", res.ok ? "public, max-age=120" : "no-store");
-    return out;
-  }
+  // Home Screen widget can't hold a token (play-log.ts, monthSummary). Kept in the edge cache for two
+  // minutes, so repeated requests don't reach the Durable Object.
+  if (path === `${BASE}/month` && req.method === "GET") return monthTotals(env, url);
 
   if (path.startsWith(`${BASE}/recaps/`) && req.method === "PUT") return putRecap(req, env, path.slice(`${BASE}/recaps/`.length), token);
 
@@ -231,6 +228,21 @@ export async function handle(req: Request, env: Env): Promise<Response> {
     return room(env).fetch(roomUrl(`/ws?subprotocol=${wantsSubprotocol(req) ? 1 : 0}`), { headers: req.headers });
   }
   return json({ error: "not found" }, 404);
+}
+
+const MONTH_CACHE_S = 120;
+
+/** GET /month, through the Cache API where the runtime has one (not in tests). */
+async function monthTotals(env: Env, url: URL): Promise<Response> {
+  const cache = typeof caches === "undefined" ? null : (caches as unknown as { default: Cache }).default;
+  const key = new Request(`${url.origin}${BASE}/month`);
+  const hit = cache ? await cache.match(key) : undefined;
+  if (hit) return hit;
+  const res = await room(env).fetch(roomUrl("/month"));
+  const out = json(await res.json(), res.status);
+  out.headers.set("Cache-Control", res.ok ? `public, max-age=${MONTH_CACHE_S}` : "no-store");
+  if (cache && res.ok) await cache.put(key, out.clone());
+  return out;
 }
 
 /** A recap upload. Fails closed on its own token, like the export, without affecting anything else. */

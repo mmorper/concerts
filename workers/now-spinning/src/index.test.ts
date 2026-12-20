@@ -220,6 +220,7 @@ describe("ingest", () => {
     expect(r.status).toBe(200);
     expect(r.headers.get("Cache-Control")).toBe("public, max-age=120");
     const m = (await r.json()) as Record<string, unknown>;
+    expect(Object.keys(m).sort()).toEqual(["daily", "days", "heardLive", "minutes", "month", "plays", "topAlbums", "topArtists", "topSongs"]);
     expect(m).toMatchObject({ plays: 1, days: 1 });
     expect(m.month).toMatch(/^\d{4}-\d{2}$/);
     expect(m.topSongs).toEqual([{ title: "Enjoy the Silence", artist: "Depeche Mode", plays: 1 }]);

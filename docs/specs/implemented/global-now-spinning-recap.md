@@ -57,13 +57,14 @@ Rules, pure and tested like `room-logic.ts`:
 
 **Reading it.** `GET /api/now-spinning/plays?year=YYYY[&afterPlay=N&afterSession=N]`, pages of
 500. It needs its own token, `NOW_SPINNING_EXPORT_TOKEN`, which can read the log and nothing else;
-until it is set (and differs from the other two) this route alone answers 503. Nothing else reads
-the log: not the displays, the site, the dashboard, Analytics Engine or GA4.
+until it is set (and differs from the other two) this route alone answers 503. Apart from the
+month's totals below, nothing else reads the log: not the displays, the site, the dashboard,
+Analytics Engine or GA4.
 
-One exception, added 2026-12-20 at the owner's request: `GET /api/now-spinning/month` gives this
+The month's totals, added 2026-12-20 at the owner's request: `GET /api/now-spinning/month` gives this
 month's totals (plays, minutes, days, heard live, plays per day) and its top five artists and songs
-and top four albums with covers, with no token, for his iPad Home Screen widget. No time of day and
-no full play list.
+and top four albums with cover URLs, with no token, for his iPad Home Screen widget. No time of day
+and no full play list. Cached two minutes in the Worker's edge cache.
 
 **The private copy.** A scheduled workflow in the owner's private repository runs once a day,
 fetches the current year (and the previous one during the first week of January) and commits

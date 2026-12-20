@@ -109,8 +109,9 @@ npx wrangler secret put NOW_SPINNING_DISPLAY_TOKEN
 A third token, `NOW_SPINNING_EXPORT_TOKEN`, reads the play log (`GET /api/now-spinning/plays`) and
 nothing else. Until it is set, and differs from the other two, that route alone answers `503`.
 
-`GET /api/now-spinning/month` takes no token, on purpose: it gives only this month's totals and
-top artists, songs and albums (no times of day, no full play list), for the owner's iPad widget.
+`GET /api/now-spinning/month` takes no token, on purpose: it gives only this month's totals (plays,
+minutes, days spun, plays heard live, plays per day) and top artists, songs and albums with cover
+URLs (no times of day, no full play list), for the owner's iPad widget.
 
 | Secret | Homes | Notes |
 |--------|-------|-------|

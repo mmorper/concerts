@@ -406,7 +406,12 @@ export function monthSummary(sql: Sql, nowMs: number, tz: string): MonthSummary 
   const open = sql.exec("SELECT started_at FROM plays WHERE local_date LIKE ? AND seconds IS NULL", like).toArray();
   const openSeconds = open.reduce((t, r) => t + Math.min(3600, Math.max(0, (nowMs - Date.parse(String(r.started_at))) / 1000)), 0);
   const topArtists = sql
-    .exec("SELECT artist AS name, COUNT(*) AS plays FROM plays WHERE local_date LIKE ? GROUP BY act_key ORDER BY plays DESC, MAX(id) DESC LIMIT 5", like)
+    .exec(
+      // With MAX() in the select list, SQLite takes the bare column from that row: the latest spelling.
+      "SELECT artist AS name, MAX(id) AS latest, COUNT(*) AS plays FROM plays " +
+        "WHERE local_date LIKE ? GROUP BY act_key ORDER BY plays DESC, latest DESC LIMIT 5",
+      like,
+    )
     .toArray()
     .map((r) => ({ name: String(r.name), plays: Number(r.plays) }));
   const topSongs = sql

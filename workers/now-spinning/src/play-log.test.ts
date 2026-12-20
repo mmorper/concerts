@@ -214,7 +214,10 @@ describe("monthSummary", () => {
     ]);
     expect(m.daily).toHaveLength(5);
     expect(m.daily[4]).toBe(3);
-    // No time of day.
+    // Only these fields, so a new one (a time, the play list) is a decision, not an accident.
+    expect(Object.keys(m).sort()).toEqual(["daily", "days", "heardLive", "minutes", "month", "plays", "topAlbums", "topArtists", "topSongs"]);
+    expect(Object.keys(m.topSongs[0]).sort()).toEqual(["artist", "plays", "title"]);
+    expect(Object.keys(m.topAlbums[0]).sort()).toEqual(["artist", "coverUrl", "plays", "title"]);
     expect(JSON.stringify(m)).not.toMatch(/\d\d:\d\d/);
   });
 
