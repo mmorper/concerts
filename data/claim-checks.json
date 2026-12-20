@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T23:14:45.494Z",
+  "updatedAt": "2026-12-20T21:06:49.466Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -176,16 +176,15 @@
     },
     {
       "slug": "eight-years-of-shows-around-washington",
-      "hash": "6692c8ee94b106a3",
-      "checkedAt": "2026-12-18T23:14:45.494Z",
+      "hash": "c7093da0e7c284e1",
+      "checkedAt": "2026-12-20T21:06:49.466Z",
       "issues": [
         {
           "field": "caption",
           "sentence": "Work took me to the Washington area.",
           "kind": "personal-invented",
           "severity": "review",
-          "evidence": "Not in OWNER-CONFIRMED PERSONAL FACTS; no reason given in fact sheet for relocation to DC area.",
-          "replacement": "Those years I went to 11 shows at the 9:30 Club, and the Garbage show there in October 2015 is the one I would pick of the six times I have seen them."
+          "evidence": "Not in OWNER-CONFIRMED PERSONAL FACTS; reason for relocation is not stated anywhere in the fact sheet."
         }
       ]
     },

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T20:43:32.492Z",
-  "lastRunAt": "2026-12-20T20:43:32.492Z",
+  "generatedAt": "2026-12-20T21:06:52.056Z",
+  "lastRunAt": "2026-12-20T21:06:52.056Z",
   "paused": false,
   "ledger": {
     "total": 316,
@@ -11,24 +11,12 @@
   },
   "channels": [
     {
-      "channel": "bluesky",
-      "lastSuccessAt": "2026-12-18T23:14:48.971Z",
-      "postedCount": 21,
-      "consecutiveFailures": 0
-    },
-    {
-      "channel": "mastodon",
-      "lastSuccessAt": "2026-12-18T23:14:52.352Z",
-      "postedCount": 21,
-      "consecutiveFailures": 0
-    },
-    {
       "channel": "instagram",
       "lastSuccessAt": "2026-12-18T20:24:36.042Z",
       "postedCount": 4,
-      "consecutiveFailures": 1,
-      "lastError": "Instagram would not delete eight-years-of-shows-around-washington (Instagram DELETE /18098762747673811 failed: 400 {\"error\":{\"message\":\"(#10) Insufficient permissions to access this data\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ASL-z5thg_wcJIZmeH2ClYk\"}}). Manual action needed: delete it in the Instagram app (media id 18098762747673811).",
-      "lastErrorAt": "2026-12-18T23:14:52.353Z"
+      "consecutiveFailures": 2,
+      "lastError": "Instagram would not delete eight-years-of-shows-around-washington (Instagram DELETE /18098762747673811 failed: 400 {\"error\":{\"message\":\"(#10) Insufficient permissions to access this data\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AzPNOGVGnjqFZ_fMVHrmp9v\"}}). Manual action needed: delete it in the Instagram app (media id 18098762747673811).",
+      "lastErrorAt": "2026-12-20T21:06:52.056Z"
     }
   ],
   "consecutiveBlockedRuns": 0
