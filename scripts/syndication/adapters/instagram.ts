@@ -116,8 +116,7 @@ export class InstagramAdapter implements Adapter {
     } catch (err) {
       /* Already deleted by hand in the app (2026-12-18: the owner took a post down himself,
          then asked for the corrected one). That is the outcome retraction wants, and treating
-         it as a failure would leave the slug unable to be corrected. Only Graph's own "does
-         not exist" answer counts: any other failure, an expired token included, still stops. */
+         it as a failure would leave the slug unable to be corrected. */
       if (await this.gone(entry.uri)) return;
       throw new Error(
         `Instagram would not delete ${entry.slug} (${(err as Error).message}). ` +
@@ -128,13 +127,30 @@ export class InstagramAdapter implements Adapter {
 
   // ── Internals ────────────────────────────────────────────────────────────
 
-  /** True only when Graph says the media does not exist. */
+  /**
+   * True only when the account's own media list, read in full, does not hold the post.
+   *
+   * Asking Graph for the media itself does not work: on 2026-12-20 a post the owner had
+   * deleted in the app answered DELETE with "(#10) Insufficient permissions", the same answer
+   * a live post gets, so the two cannot be told apart that way. The account's list can. A
+   * failed read, or a list longer than we page through, counts as "can't tell", which keeps
+   * the manual-delete error: a live post must never be treated as gone and posted twice.
+   */
   private async gone(id: string): Promise<boolean> {
     try {
-      await this.graph("GET", `/${id}`, { fields: "id" });
+      let path: string | undefined = `/${this.userId()}/media`;
+      let params: Record<string, string> = { fields: "id", limit: "100" };
+      for (let page = 0; page < 10 && path; page++) {
+        const res: { data?: Array<{ id: string }>; paging?: { cursors?: { after?: string }; next?: string } } =
+          await this.graph("GET", path, params);
+        if (res.data?.some((m) => m.id === id)) return false;
+        const after = res.paging?.next ? res.paging.cursors?.after : undefined;
+        if (!after) return true;
+        params = { ...params, after };
+      }
       return false;
-    } catch (err) {
-      return /does not exist/i.test((err as Error).message);
+    } catch {
+      return false;
     }
   }
 
