@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T20:09:22.708Z",
+  "generatedAt": "2026-12-20T20:43:32.841Z",
   "zone": "America/Los_Angeles",
   "queue": [
     {
@@ -123,16 +123,6 @@
   ],
   "posted": [
     {
-      "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
-      "headline": "Echo and the Bunnymen, and a cello at Irvine Meadows",
-      "at": "2026-12-06T20:15:34.512Z",
-      "channels": [
-        "bluesky",
-        "instagram",
-        "mastodon"
-      ]
-    },
-    {
       "slug": "eight-years-of-shows-around-washington",
       "headline": "Eight years of shows around Washington",
       "at": "2026-12-12T07:43:39.177Z",
@@ -154,21 +144,6 @@
     }
   ],
   "deliveries": [
-    {
-      "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
-      "channel": "bluesky",
-      "at": "2026-12-06T20:15:34.512Z"
-    },
-    {
-      "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
-      "channel": "mastodon",
-      "at": "2026-12-06T20:18:34.510Z"
-    },
-    {
-      "slug": "echo-and-the-bunnymen-and-a-cello-at-irvine-meadows",
-      "channel": "instagram",
-      "at": "2026-12-06T20:21:24.136Z"
-    },
     {
       "slug": "otd-2026-12-09",
       "channel": "bluesky",
