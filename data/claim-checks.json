@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T21:06:49.466Z",
+  "updatedAt": "2026-12-21T02:44:26.825Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -218,24 +218,15 @@
     },
     {
       "slug": "five-howard-jones-shows-1985-to-2024",
-      "hash": "e3b45d58bffc3205",
-      "checkedAt": "2026-12-17T07:08:12.247Z",
+      "hash": "61caa670959f5799",
+      "checkedAt": "2026-12-21T02:44:26.824Z",
       "issues": [
-        {
-          "field": "hook",
-          "sentence": "I have seen Howard Jones five times, and he comes out with new arrangements of his songs each time.",
-          "kind": "contradicted",
-          "severity": "must-fix",
-          "evidence": "Fact sheet lists 6 total Howard Jones shows (1985, 1989, 2006, 2012, 2016, 2024), not 5.",
-          "replacement": "I have seen Howard Jones six times, and he comes out with new arrangements of his songs each time."
-        },
         {
           "field": "caption",
           "sentence": "My wife came to every one after that, including YouTube Theatre in 2024, when ABC and Haircut 100 were on the bill.",
           "kind": "personal-invented",
           "severity": "review",
-          "evidence": "Owner-confirmed personal facts only state marriage in July 1995; there is no record confirming the wife attended every subsequent Howard Jones show.",
-          "replacement": "My wife came to several of them after that, including YouTube Theatre in 2024, when ABC and Haircut 100 were on the bill."
+          "evidence": "The fact sheet does not track which shows the owner's wife attended beyond the marriage note; claiming she attended every Howard Jones show since 1985 is not supported by any OWNER-CONFIRMED PERSONAL FACTS entry."
         }
       ]
     },

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T23:14:52.352Z",
+  "updatedAt": "2026-12-21T02:48:53.161Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -501,20 +501,30 @@
     {
       "slug": "five-howard-jones-shows-1985-to-2024",
       "platform": "bluesky",
-      "status": "seeded",
-      "seededAt": "2026-12-06T03:01:32.458Z"
+      "status": "posted",
+      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n55jf5isq22o",
+      "rkey": "3n55jf5isq22o",
+      "postedAt": "2026-12-21T02:44:30.027Z",
+      "tier": 1,
+      "source": "personal"
     },
     {
       "slug": "five-howard-jones-shows-1985-to-2024",
       "platform": "instagram",
-      "status": "seeded",
-      "seededAt": "2026-12-06T03:01:32.458Z"
+      "status": "posted",
+      "uri": "18660735193021891",
+      "postedAt": "2026-12-21T02:48:53.161Z",
+      "tier": 1,
+      "source": "personal"
     },
     {
       "slug": "five-howard-jones-shows-1985-to-2024",
       "platform": "mastodon",
-      "status": "seeded",
-      "seededAt": "2026-12-06T03:01:32.458Z"
+      "status": "posted",
+      "uri": "117822005286097235",
+      "postedAt": "2026-12-21T02:45:25.793Z",
+      "tier": 1,
+      "source": "personal"
     },
     {
       "slug": "foo-fighters-9-more-2015-festival-bill",

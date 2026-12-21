@@ -1,13 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T01:32:35.027Z",
+  "generatedAt": "2026-12-21T02:48:55.256Z",
   "zone": "America/Los_Angeles",
   "queue": [
-    {
-      "slug": "five-howard-jones-shows-1985-to-2024",
-      "headline": "Five Howard Jones shows, 1985 to 2024",
-      "day": "2026-12-20"
-    },
     {
       "slug": "brian-setzer-under-four-act-names",
       "headline": "Brian Setzer under four act names",
@@ -141,6 +136,16 @@
         "instagram",
         "mastodon"
       ]
+    },
+    {
+      "slug": "five-howard-jones-shows-1985-to-2024",
+      "headline": "Five Howard Jones shows, 1985 to 2024",
+      "at": "2026-12-21T02:44:30.027Z",
+      "channels": [
+        "bluesky",
+        "instagram",
+        "mastodon"
+      ]
     }
   ],
   "deliveries": [
@@ -188,6 +193,21 @@
       "slug": "eight-years-of-shows-around-washington",
       "channel": "mastodon",
       "at": "2026-12-18T23:14:52.352Z"
+    },
+    {
+      "slug": "five-howard-jones-shows-1985-to-2024",
+      "channel": "bluesky",
+      "at": "2026-12-21T02:44:30.027Z"
+    },
+    {
+      "slug": "five-howard-jones-shows-1985-to-2024",
+      "channel": "mastodon",
+      "at": "2026-12-21T02:45:25.793Z"
+    },
+    {
+      "slug": "five-howard-jones-shows-1985-to-2024",
+      "channel": "instagram",
+      "at": "2026-12-21T02:48:53.161Z"
     }
   ],
   "channels": [
