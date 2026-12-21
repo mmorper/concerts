@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T22:08:08.364Z",
+  "updatedAt": "2026-12-21T23:24:09.678Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -456,10 +456,17 @@
       "slug": "eight-years-of-shows-around-washington",
       "platform": "instagram",
       "status": "posted",
-      "uri": "18098762747673811",
-      "postedAt": "2026-12-12T07:43:39.177Z",
+      "uri": "18170218516489783",
+      "postedAt": "2026-12-21T23:24:09.678Z",
       "tier": 1,
-      "source": "personal"
+      "source": "personal",
+      "corrections": [
+        {
+          "uri": "18098762747673811",
+          "postedAt": "2026-12-12T07:43:39.177Z",
+          "replacedAt": "2026-12-21T23:23:56.002Z"
+        }
+      ]
     },
     {
       "slug": "eight-years-of-shows-around-washington",
