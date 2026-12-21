@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T02:48:53.161Z",
+  "updatedAt": "2026-12-21T22:08:08.364Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -1795,6 +1795,34 @@
       "postedAt": "2026-12-09T11:04:51.043Z",
       "tier": 1,
       "source": "personal"
+    },
+    {
+      "slug": "otd-2026-12-21",
+      "platform": "bluesky",
+      "status": "posted",
+      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n57kbgrrqn2m",
+      "rkey": "3n57kbgrrqn2m",
+      "postedAt": "2026-12-21T22:05:38.864Z",
+      "tier": 2,
+      "source": "artist-audiodb"
+    },
+    {
+      "slug": "otd-2026-12-21",
+      "platform": "instagram",
+      "status": "posted",
+      "uri": "17956968690356879",
+      "postedAt": "2026-12-21T22:08:08.364Z",
+      "tier": 2,
+      "source": "artist-audiodb"
+    },
+    {
+      "slug": "otd-2026-12-21",
+      "platform": "mastodon",
+      "status": "posted",
+      "uri": "117826567840515045",
+      "postedAt": "2026-12-21T22:05:45.679Z",
+      "tier": 2,
+      "source": "artist-audiodb"
     },
     {
       "slug": "pacific-amphitheatre-16-shows-over-5-decades-2",
