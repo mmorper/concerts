@@ -72263,15 +72263,26 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:41:33.147Z",
-    "cachedAt": "2026-09-21T13:41:33.147Z"
+    "fetchedAt": "2026-12-21T16:41:04.784Z",
+    "cachedAt": "2026-12-21T16:41:04.784Z"
   },
   "aaron-lee-tasjan": {
     "artistName": "Aaron Lee Tasjan",
     "normalizedName": "aaron-lee-tasjan",
     "mbid": "20227147-c3aa-44e5-aaf4-4bc5baa1ffaf",
-    "albumCount": 19,
+    "albumCount": 20,
     "albums": [
+      {
+        "id": "14f02586-76cb-46aa-bcb8-4de38389be41",
+        "title": "Good Luck Now!",
+        "releaseDate": "2026-10-14",
+        "year": 2026,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/14f02586-76cb-46aa-bcb8-4de38389be41/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "7978d4d7-71e5-4d5f-831b-f5d1bfba36de",
         "title": "Get Over It, Underdog",
@@ -72484,8 +72495,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:41:35.094Z",
-    "cachedAt": "2026-09-21T13:41:35.094Z"
+    "fetchedAt": "2026-12-21T16:41:08.924Z",
+    "cachedAt": "2026-12-21T16:41:08.924Z"
   },
   "against-me": {
     "artistName": "Against Me!",
@@ -73202,14 +73213,14 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:41:37.090Z",
-    "cachedAt": "2026-09-21T13:41:37.090Z"
+    "fetchedAt": "2026-12-21T16:41:16.226Z",
+    "cachedAt": "2026-12-21T16:41:16.226Z"
   },
   "andrew-tosh": {
     "artistName": "Andrew Tosh",
     "normalizedName": "andrew-tosh",
     "mbid": "fb7b14c2-e33d-447e-87a3-00082310758a",
-    "albumCount": 5,
+    "albumCount": 6,
     "albums": [
       {
         "id": "f6fd8400-ef2c-4190-9cad-050680d3f86f",
@@ -73220,6 +73231,17 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/f6fd8400-ef2c-4190-9cad-050680d3f86f/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "78fdf579-41a1-4deb-bbd1-fab7679e19c0",
+        "title": "Butterfly (Wailers 50th Anniversary)",
+        "releaseDate": "2019-02-22",
+        "year": 2019,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/78fdf579-41a1-4deb-bbd1-fab7679e19c0/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -73269,8 +73291,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:41:39.091Z",
-    "cachedAt": "2026-09-21T13:41:39.091Z"
+    "fetchedAt": "2026-12-21T16:52:57.204Z",
+    "cachedAt": "2026-12-21T16:52:57.204Z"
   },
   "andy-stavas": {
     "artistName": "Andy Stavas",
@@ -73278,8 +73300,8 @@
     "mbid": "7fc4b2f7-5a19-4289-a6f0-80db87b23899",
     "albumCount": 0,
     "albums": [],
-    "fetchedAt": "2026-09-21T13:41:41.070Z",
-    "cachedAt": "2026-09-21T13:41:41.070Z"
+    "fetchedAt": "2026-12-21T16:41:20.884Z",
+    "cachedAt": "2026-12-21T16:41:20.884Z"
   },
   "animotion": {
     "artistName": "Animotion",
@@ -73468,7 +73490,7 @@
     "artistName": "Aswad",
     "normalizedName": "aswad",
     "mbid": "617f2574-c2bd-4e39-9627-34fc9742a024",
-    "albumCount": 59,
+    "albumCount": 60,
     "albums": [
       {
         "id": "c78f4317-6065-4cef-ab80-6ac70dcbb74b",
@@ -73494,6 +73516,19 @@
         ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/b8aaf721-c8c9-415d-93ad-b357fd48c371/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "fd369751-8a58-4aa8-98f7-f80fe63932d1",
+        "title": "New Chapter / A New Chapter of Dub",
+        "releaseDate": "2018",
+        "year": 2018,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/fd369751-8a58-4aa8-98f7-f80fe63932d1/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -74158,8 +74193,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:41:45.201Z",
-    "cachedAt": "2026-09-21T13:41:45.201Z"
+    "fetchedAt": "2026-12-21T16:41:29.172Z",
+    "cachedAt": "2026-12-21T16:41:29.172Z"
   },
   "bear-hands": {
     "artistName": "Bear Hands",
@@ -74300,8 +74335,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:41:47.063Z",
-    "cachedAt": "2026-09-21T13:41:47.063Z"
+    "fetchedAt": "2026-12-21T16:41:34.496Z",
+    "cachedAt": "2026-12-21T16:41:34.496Z"
   },
   "beastie-boys": {
     "artistName": "Beastie Boys",
@@ -75484,15 +75519,41 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:41:49.121Z",
-    "cachedAt": "2026-09-21T13:41:49.121Z"
+    "fetchedAt": "2026-12-21T16:41:45.593Z",
+    "cachedAt": "2026-12-21T16:41:45.593Z"
   },
   "billy-joel": {
     "artistName": "Billy Joel",
     "normalizedName": "billy-joel",
     "mbid": "64b94289-9474-4d43-8c93-918ccc1920d1",
-    "albumCount": 96,
+    "albumCount": 97,
     "albums": [
+      {
+        "id": "19f3df5b-1308-47b7-b039-d30ce23a7f41",
+        "title": "Holidays",
+        "releaseDate": "2026-11-27",
+        "year": 2026,
+        "primaryType": "EP",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/19f3df5b-1308-47b7-b039-d30ce23a7f41/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "e131cd4b-5519-4664-9558-2e98a9a83f67",
+        "title": "The 100th: Live At Madison Square Garden (The Complete Concert)",
+        "releaseDate": "2026-05-29",
+        "year": 2026,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/e131cd4b-5519-4664-9558-2e98a9a83f67/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "d1d833ae-15ca-4aaa-8024-468dae8e33a0",
         "title": "And So It Goes",
@@ -75698,19 +75759,6 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/41283c41-4428-47c7-8d42-036384bedd64/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "88945054-582b-4b64-b267-5a03e81d8ffe",
-        "title": "A Matter of Trust (The Bridge to Russia: The Music)",
-        "releaseDate": "2014-05-19",
-        "year": 2014,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Live"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/88945054-582b-4b64-b267-5a03e81d8ffe/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -76089,6 +76137,19 @@
         "coverAvailable": true
       },
       {
+        "id": "c63e6a15-5d50-4a47-93a6-5c1776bb74e2",
+        "title": "Billy Joel Souvenir",
+        "releaseDate": "1996",
+        "year": 1996,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/c63e6a15-5d50-4a47-93a6-5c1776bb74e2/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "8b2a01ee-cccd-471b-921a-411c77e4293c",
         "title": "River of Live",
         "releaseDate": "1994",
@@ -76152,6 +76213,19 @@
         "coverAvailable": true
       },
       {
+        "id": "173fb80c-f770-4907-bfe4-f8af6edfd103",
+        "title": "The Stranger & An Innocent Man",
+        "releaseDate": "1992-02",
+        "year": 1992,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/173fb80c-f770-4907-bfe4-f8af6edfd103/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "8fbbfd31-0555-3564-88d4-efc2b3c7feaa",
         "title": "Night After Day",
         "releaseDate": "1992",
@@ -76187,17 +76261,6 @@
         "coverAvailable": true
       },
       {
-        "id": "81258686-5a6f-368e-83d2-9b33d1769047",
-        "title": "We Didn’t Start the Fire",
-        "releaseDate": "1989",
-        "year": 1989,
-        "primaryType": "Single",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/81258686-5a6f-368e-83d2-9b33d1769047/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
         "id": "af647f34-060c-43ae-b393-b732837b97e8",
         "title": "I Go to Extremes",
         "releaseDate": "1989",
@@ -76206,17 +76269,6 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/af647f34-060c-43ae-b393-b732837b97e8/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "f192b0f4-2c9e-4267-9a59-e56a3ffe3f88",
-        "title": "Leningrad",
-        "releaseDate": "1989",
-        "year": 1989,
-        "primaryType": "Single",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/f192b0f4-2c9e-4267-9a59-e56a3ffe3f88/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -76657,8 +76709,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:41:51.081Z",
-    "cachedAt": "2026-09-21T13:41:51.081Z"
+    "fetchedAt": "2026-12-21T16:41:49.644Z",
+    "cachedAt": "2026-12-21T16:41:49.644Z"
   },
   "black-rebel-motorcycle-club": {
     "artistName": "Black Rebel Motorcycle Club",
@@ -77208,8 +77260,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:41:53.071Z",
-    "cachedAt": "2026-09-21T13:41:53.071Z"
+    "fetchedAt": "2026-12-21T16:41:53.900Z",
+    "cachedAt": "2026-12-21T16:41:53.900Z"
   },
   "blood-or-whiskey": {
     "artistName": "Blood or Whiskey",
@@ -77306,15 +77358,26 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:41:55.068Z",
-    "cachedAt": "2026-09-21T13:41:55.068Z"
+    "fetchedAt": "2026-12-21T16:41:58.071Z",
+    "cachedAt": "2026-12-21T16:41:58.071Z"
   },
   "book-of-love": {
     "artistName": "Book of Love",
     "normalizedName": "book-of-love",
     "mbid": "874b3a85-db6e-49f2-b8bf-747ca5c10d27",
-    "albumCount": 22,
+    "albumCount": 23,
     "albums": [
+      {
+        "id": "f02e005b-d8d9-445d-93d0-256d2d93122d",
+        "title": "Candy Carol",
+        "releaseDate": "2023",
+        "year": 2023,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/f02e005b-d8d9-445d-93d0-256d2d93122d/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "a66ce7e5-7170-4f5f-9aab-22175c85ae75",
         "title": "Lost Souls (M.W. cut) / Mirthless Knick Knack (M.W. cut)",
@@ -77568,14 +77631,14 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:41:57.070Z",
-    "cachedAt": "2026-09-21T13:41:57.070Z"
+    "fetchedAt": "2026-12-21T16:42:09.432Z",
+    "cachedAt": "2026-12-21T16:42:09.432Z"
   },
   "bow-wow-wow": {
     "artistName": "Bow Wow Wow",
     "normalizedName": "bow-wow-wow",
     "mbid": "2a81f398-647b-4580-b24c-d78b3103a27b",
-    "albumCount": 30,
+    "albumCount": 31,
     "albums": [
       {
         "id": "cb2d22ef-1224-4561-b5ad-adad4375d585",
@@ -77772,6 +77835,17 @@
         "coverAvailable": true
       },
       {
+        "id": "3c002b71-fa64-464a-bfe3-785956ee743e",
+        "title": "The Man Mountain",
+        "releaseDate": "1983",
+        "year": 1983,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/3c002b71-fa64-464a-bfe3-785956ee743e/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "54cd6e1e-1353-4259-acde-4884da41d5f7",
         "title": "Do You Wanna Hold Me?",
         "releaseDate": "1983",
@@ -77941,14 +78015,14 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:41:59.074Z",
-    "cachedAt": "2026-09-21T13:41:59.074Z"
+    "fetchedAt": "2026-12-21T16:42:12.878Z",
+    "cachedAt": "2026-12-21T16:42:12.878Z"
   },
   "bowling-for-soup": {
     "artistName": "Bowling for Soup",
     "normalizedName": "bowling-for-soup",
     "mbid": "bcb95908-5c6e-453a-97fc-d69003d250ff",
-    "albumCount": 71,
+    "albumCount": 74,
     "albums": [
       {
         "id": "a889dc16-a627-4262-80b3-c2d1b82a21a4",
@@ -78062,6 +78136,17 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/bc75a296-5581-428c-8729-8db62f1ee136/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "e5e88c72-eeeb-400b-b8b6-1d5604569468",
+        "title": "Award Show Taylor Swift",
+        "releaseDate": "2024-02-02",
+        "year": 2024,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/e5e88c72-eeeb-400b-b8b6-1d5604569468/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -78395,6 +78480,17 @@
         "coverAvailable": true
       },
       {
+        "id": "9b66eda2-fe3c-4ea1-b4f6-b5e5299b32f8",
+        "title": "Merry Flippin' Christmas, Volume 2",
+        "releaseDate": "2011-11-15",
+        "year": 2011,
+        "primaryType": "EP",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/9b66eda2-fe3c-4ea1-b4f6-b5e5299b32f8/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "6eb9feb8-6743-4652-93e6-f327574991e2",
         "title": "Merry Flippin' Christmas Volumes 1 and 2",
         "releaseDate": "2011-11-08",
@@ -78600,6 +78696,17 @@
         "coverAvailable": true
       },
       {
+        "id": "f56ade42-4873-4aa8-a781-1af752ee4b4e",
+        "title": "Almost",
+        "releaseDate": "2005",
+        "year": 2005,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/f56ade42-4873-4aa8-a781-1af752ee4b4e/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "ee05b065-aee3-38cf-b939-73f479873915",
         "title": "On Your Mark, Get Set... Smoke a Cigarette",
         "releaseDate": "2004-12-21",
@@ -78776,15 +78883,28 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:01.061Z",
-    "cachedAt": "2026-09-21T13:42:01.061Z"
+    "fetchedAt": "2026-12-21T16:42:17.652Z",
+    "cachedAt": "2026-12-21T16:42:17.652Z"
   },
   "boy-harsher": {
     "artistName": "Boy Harsher",
     "normalizedName": "boy-harsher",
     "mbid": "6dc9bc09-a0c7-40f9-b491-f90845927533",
-    "albumCount": 18,
+    "albumCount": 20,
     "albums": [
+      {
+        "id": "ea8e1afc-9595-4e6c-a0f5-b55c3d2b8b0c",
+        "title": "Tough Luck (Special Bandcamp Version)",
+        "releaseDate": "2026-09-21",
+        "year": 2026,
+        "primaryType": "Single",
+        "secondaryTypes": [
+          "Demo"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/ea8e1afc-9595-4e6c-a0f5-b55c3d2b8b0c/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "d06430b9-1b36-4a65-b5cb-aca16f7d6314",
         "title": "GET MEAN",
@@ -78881,11 +79001,13 @@
       },
       {
         "id": "c50062dd-0d71-47f7-9ac3-5a78628af34e",
-        "title": "Electric (Kris Baha Remix)",
+        "title": "Electric (Kris Baha remix)",
         "releaseDate": "2020-12-31",
         "year": 2020,
         "primaryType": "Single",
-        "secondaryTypes": [],
+        "secondaryTypes": [
+          "Remix"
+        ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/c50062dd-0d71-47f7-9ac3-5a78628af34e/front-500.jpg",
         "coverAvailable": true
@@ -78951,6 +79073,19 @@
         "coverAvailable": true
       },
       {
+        "id": "7d1f1f35-3a68-4c44-843e-34b2a68a5c35",
+        "title": "Pain (The Soft Moon remix)",
+        "releaseDate": "2018-03-05",
+        "year": 2018,
+        "primaryType": "Single",
+        "secondaryTypes": [
+          "Remix"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/7d1f1f35-3a68-4c44-843e-34b2a68a5c35/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "a3f91d29-f3ed-4da0-8f8c-bb767067e2e8",
         "title": "Country Girl",
         "releaseDate": "2017-10-13",
@@ -78995,8 +79130,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:03.073Z",
-    "cachedAt": "2026-09-21T13:42:03.073Z"
+    "fetchedAt": "2026-12-21T16:42:21.195Z",
+    "cachedAt": "2026-12-21T16:42:21.195Z"
   },
   "bryan-mcpherson": {
     "artistName": "Bryan McPherson",
@@ -79038,28 +79173,15 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:05.186Z",
-    "cachedAt": "2026-09-21T13:42:05.186Z"
+    "fetchedAt": "2026-12-21T16:42:25.404Z",
+    "cachedAt": "2026-12-21T16:42:25.404Z"
   },
   "buddy-guy": {
     "artistName": "Buddy Guy",
     "normalizedName": "buddy-guy",
     "mbid": "4336a134-d091-4e54-9967-c7c433db6d4e",
-    "albumCount": 96,
+    "albumCount": 97,
     "albums": [
-      {
-        "id": "7d060217-d9b6-4e67-a328-c930c32f7bd8",
-        "title": "Live at the Bottom Line in NYC Jan 9, 1978",
-        "releaseDate": "2026-07-17",
-        "year": 2026,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Live"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/7d060217-d9b6-4e67-a328-c930c32f7bd8/front-500.jpg",
-        "coverAvailable": true
-      },
       {
         "id": "9c69b7ef-e4b2-40c7-8580-46e0f55c72e9",
         "title": "Ain’t Done With the Blues",
@@ -79069,32 +79191,6 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/9c69b7ef-e4b2-40c7-8580-46e0f55c72e9/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "cce6a0ba-74cd-4995-928c-6ba10c988ba1",
-        "title": "The Seventh Hour (Live Toronto '93",
-        "releaseDate": "2023-10-09",
-        "year": 2023,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Live"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/cce6a0ba-74cd-4995-928c-6ba10c988ba1/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "4753cefb-4296-4d47-99e6-4d0582bbf2a0",
-        "title": "Chicago Hustle '82",
-        "releaseDate": "2023-10-03",
-        "year": 2023,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Live"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/4753cefb-4296-4d47-99e6-4d0582bbf2a0/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -79108,6 +79204,19 @@
         ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/2556e005-1b5d-42e4-bafa-1a48684eac2d/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "c8aa57bd-31e1-492f-86e0-925b7b59e3db",
+        "title": "Live at the Checkerboard, Chicago 1979",
+        "releaseDate": "2023-01-25",
+        "year": 2023,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/c8aa57bd-31e1-492f-86e0-925b7b59e3db/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -79572,6 +79681,19 @@
         "coverAvailable": true
       },
       {
+        "id": "2e2b3ba5-3a8a-49f2-9013-5ef7b79f8feb",
+        "title": "Everything Gonna Be Alright",
+        "releaseDate": "1999",
+        "year": 1999,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/2e2b3ba5-3a8a-49f2-9013-5ef7b79f8feb/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "6c6a938d-7208-470c-a558-dc7e34482fd8",
         "title": "Chicago Style",
         "releaseDate": "1999",
@@ -79700,6 +79822,19 @@
         "coverAvailable": true
       },
       {
+        "id": "8def57ea-9a0e-4f27-9ce5-89c7455e2ffe",
+        "title": "Double Dynamite",
+        "releaseDate": "1996",
+        "year": 1996,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/8def57ea-9a0e-4f27-9ce5-89c7455e2ffe/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "b1da431c-4e02-42d1-846c-ce634f850609",
         "title": "Live at the Checkerboard Lounge, Chicago - 1979",
         "releaseDate": "1995",
@@ -79745,6 +79880,17 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/6a4bf3c9-5b35-3da9-a5cb-1943f5724ae4/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "73581648-bdd1-4331-87b6-65384894fafa",
+        "title": "The Great Buddy Guy",
+        "releaseDate": "1993",
+        "year": 1993,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/73581648-bdd1-4331-87b6-65384894fafa/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -80238,8 +80384,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:07.070Z",
-    "cachedAt": "2026-09-21T13:42:07.070Z"
+    "fetchedAt": "2026-12-21T16:42:29.908Z",
+    "cachedAt": "2026-12-21T16:42:29.908Z"
   },
   "carlene-davis": {
     "artistName": "Carlene Davis",
@@ -80448,8 +80594,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:09.066Z",
-    "cachedAt": "2026-09-21T13:42:09.066Z"
+    "fetchedAt": "2026-12-21T16:42:34.856Z",
+    "cachedAt": "2026-12-21T16:42:34.856Z"
   },
   "chaka-khan": {
     "artistName": "Chaka Khan",
@@ -81595,8 +81741,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:11.084Z",
-    "cachedAt": "2026-09-21T13:42:11.084Z"
+    "fetchedAt": "2026-12-21T16:42:38.839Z",
+    "cachedAt": "2026-12-21T16:42:38.839Z"
   },
   "chris-isaak": {
     "artistName": "Chris Isaak",
@@ -82221,8 +82367,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:15.068Z",
-    "cachedAt": "2026-09-21T13:42:15.068Z"
+    "fetchedAt": "2026-12-21T16:42:50.543Z",
+    "cachedAt": "2026-12-21T16:42:50.543Z"
   },
   "chris-shiflett": {
     "artistName": "Chris Shiflett",
@@ -82334,13 +82480,71 @@
     "cachedAt": "2026-09-21T13:42:17.065Z"
   },
   "common-sense": {
-    "artistName": "Common Sense (GR)",
+    "artistName": "Common Sense",
     "normalizedName": "common-sense",
-    "mbid": null,
-    "albumCount": 0,
-    "albums": [],
-    "fetchedAt": "2026-09-21T13:42:18.183Z",
-    "cachedAt": "2026-09-21T13:42:18.183Z"
+    "mbid": "3e5d88cb-502e-42d2-9372-7c9b12b43e6d",
+    "albumCount": 5,
+    "albums": [
+      {
+        "id": "915ce18f-90f2-42ea-a47f-2748a47336ec",
+        "title": "Don't Look Back",
+        "releaseDate": "2005-04-12",
+        "year": 2005,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/915ce18f-90f2-42ea-a47f-2748a47336ec/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "f0bf3ec3-13bb-3b72-bfbb-f85eeedc22f4",
+        "title": "Common Sense",
+        "releaseDate": "2001-09-22",
+        "year": 2001,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/f0bf3ec3-13bb-3b72-bfbb-f85eeedc22f4/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "2dd6153a-215d-354a-9b41-672f92f7f249",
+        "title": "State of the Nation: Now & Then",
+        "releaseDate": "1999-06-22",
+        "year": 1999,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/2dd6153a-215d-354a-9b41-672f92f7f249/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "93f72c78-43c0-3a43-8a30-4a93e8346683",
+        "title": "Live! at the Belly Up Tavern",
+        "releaseDate": "1997-11-11",
+        "year": 1997,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/93f72c78-43c0-3a43-8a30-4a93e8346683/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "52ca85af-54c6-388d-90e1-253c9c066dad",
+        "title": "Psychedelic Surf Groove",
+        "releaseDate": "1997-07-29",
+        "year": 1997,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/52ca85af-54c6-388d-90e1-253c9c066dad/front-500.jpg",
+        "coverAvailable": true
+      }
+    ],
+    "fetchedAt": "2026-12-21T16:43:03.528Z",
+    "cachedAt": "2026-12-21T16:43:03.528Z"
   },
   "crown-of-thornz": {
     "artistName": "Crown of Thornz",
@@ -82395,8 +82599,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:20.063Z",
-    "cachedAt": "2026-09-21T13:42:20.063Z"
+    "fetchedAt": "2026-12-21T16:43:07.715Z",
+    "cachedAt": "2026-12-21T16:43:07.715Z"
   },
   "dan-potthast": {
     "artistName": "Dan Potthast",
@@ -82526,14 +82730,14 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:22.164Z",
-    "cachedAt": "2026-09-21T13:42:22.164Z"
+    "fetchedAt": "2026-12-21T16:43:11.789Z",
+    "cachedAt": "2026-12-21T16:43:11.789Z"
   },
   "dashboard-confessional": {
     "artistName": "Dashboard Confessional",
     "normalizedName": "dashboard-confessional",
     "mbid": "50549203-9602-451c-b49f-ff031ba8635c",
-    "albumCount": 41,
+    "albumCount": 43,
     "albums": [
       {
         "id": "30424b32-4557-43a2-ba59-076ce19691d8",
@@ -82819,6 +83023,19 @@
         "coverAvailable": true
       },
       {
+        "id": "cb23379f-8959-4402-bea5-34dfc1d0c3c6",
+        "title": "Dusk and Summer Tour: Minnesota",
+        "releaseDate": "2006-12-01",
+        "year": 2006,
+        "primaryType": "Other",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/cb23379f-8959-4402-bea5-34dfc1d0c3c6/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "091e5f97-3ea1-3c7c-bbfb-18110fbb897e",
         "title": "Dusk and Summer",
         "releaseDate": "2006-06-26",
@@ -82851,6 +83068,19 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/1a34ba81-d839-3b81-bfe6-0b856e45445e/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "82f884aa-52be-4071-aa5a-699042b18b39",
+        "title": "DC Live",
+        "releaseDate": "2006",
+        "year": 2006,
+        "primaryType": "EP",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/82f884aa-52be-4071-aa5a-699042b18b39/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -83001,8 +83231,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:24.063Z",
-    "cachedAt": "2026-09-21T13:42:24.063Z"
+    "fetchedAt": "2026-12-21T16:43:16.197Z",
+    "cachedAt": "2026-12-21T16:43:16.197Z"
   },
   "dennis-brown": {
     "artistName": "Dennis Brown",
@@ -83019,6 +83249,17 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/b9b74500-2bfe-4fd6-a30c-607bcbdc5b1b/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "8a6fc0c9-5b4c-4a5e-89db-25d9be861aca",
+        "title": "Dennis Brown Sings Rare Gooves Platinum Edition",
+        "releaseDate": "2012-05-08",
+        "year": 2012,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/8a6fc0c9-5b4c-4a5e-89db-25d9be861aca/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -84012,17 +84253,6 @@
         "coverAvailable": true
       },
       {
-        "id": "d39d6677-e7c4-408b-afdb-9b180dd290bf",
-        "title": "Joseph's Coat of Many Colours",
-        "releaseDate": "1980",
-        "year": 1980,
-        "primaryType": "Album",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/d39d6677-e7c4-408b-afdb-9b180dd290bf/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
         "id": "05b9fcda-dbe2-31db-a487-c46fc78d1f13",
         "title": "Words of Wisdom",
         "releaseDate": "1979",
@@ -84144,8 +84374,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:26.079Z",
-    "cachedAt": "2026-09-21T13:42:26.079Z"
+    "fetchedAt": "2026-12-21T16:43:20.378Z",
+    "cachedAt": "2026-12-21T16:43:20.378Z"
   },
   "dirty-vegas": {
     "artistName": "Dirty Vegas",
@@ -84382,17 +84612,6 @@
         "coverAvailable": true
       },
       {
-        "id": "b6ced935-03af-3686-8740-8e4f98fad7a0",
-        "title": "One",
-        "releaseDate": "2004-11-30",
-        "year": 2004,
-        "primaryType": "Album",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/b6ced935-03af-3686-8740-8e4f98fad7a0/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
         "id": "7d795a4b-2741-4bff-a404-b65b44689046",
         "title": "Believer",
         "releaseDate": "2004-09-13",
@@ -84412,6 +84631,17 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/d3f1f1fc-aa2a-4558-9300-10c795286072/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "b6ced935-03af-3686-8740-8e4f98fad7a0",
+        "title": "One",
+        "releaseDate": "2003-10-07",
+        "year": 2003,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/b6ced935-03af-3686-8740-8e4f98fad7a0/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -84522,8 +84752,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:28.173Z",
-    "cachedAt": "2026-09-21T13:42:28.173Z"
+    "fetchedAt": "2026-12-21T16:43:23.116Z",
+    "cachedAt": "2026-12-21T16:43:23.116Z"
   },
   "dr-sick": {
     "artistName": "Dr. Sick",
@@ -84531,8 +84761,8 @@
     "mbid": "a0289ad5-ea63-49ac-8fed-44c358528e5a",
     "albumCount": 0,
     "albums": [],
-    "fetchedAt": "2026-09-21T13:42:30.050Z",
-    "cachedAt": "2026-09-21T13:42:30.050Z"
+    "fetchedAt": "2026-12-21T16:43:26.475Z",
+    "cachedAt": "2026-12-21T16:43:26.475Z"
   },
   "drag-the-river": {
     "artistName": "Drag the River",
@@ -84942,6 +85172,17 @@
         "coverAvailable": true
       },
       {
+        "id": "b953e81b-3da9-3c40-8402-c7a91a15f951",
+        "title": "Box Office Bomb",
+        "releaseDate": "1987-01-01",
+        "year": 1987,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/b953e81b-3da9-3c40-8402-c7a91a15f951/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "89c9e93e-d47f-340b-bab4-87b198bda960",
         "title": "Box Office Bomb Plus... The Best of Cinema Verite",
         "releaseDate": "1987",
@@ -84952,17 +85193,6 @@
         ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/89c9e93e-d47f-340b-bab4-87b198bda960/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "b953e81b-3da9-3c40-8402-c7a91a15f951",
-        "title": "Box Office Bomb",
-        "releaseDate": "1987",
-        "year": 1987,
-        "primaryType": "Album",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/b953e81b-3da9-3c40-8402-c7a91a15f951/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -84988,8 +85218,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:34.060Z",
-    "cachedAt": "2026-09-21T13:42:34.060Z"
+    "fetchedAt": "2026-12-21T16:43:35.422Z",
+    "cachedAt": "2026-12-21T16:43:35.422Z"
   },
   "emf": {
     "artistName": "EMF",
@@ -85270,8 +85500,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:36.042Z",
-    "cachedAt": "2026-09-21T13:42:36.042Z"
+    "fetchedAt": "2026-12-21T16:43:39.995Z",
+    "cachedAt": "2026-12-21T16:43:39.995Z"
   },
   "earthgang": {
     "artistName": "EARTHGANG",
@@ -85389,6 +85619,17 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/8e3436c4-2204-4a3e-8ea7-61f920819e35/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "32754f9a-2ff6-445e-b397-ffcf947d2d1b",
+        "title": "ROBOPHOBIA",
+        "releaseDate": "2024-02-23",
+        "year": 2024,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/32754f9a-2ff6-445e-b397-ffcf947d2d1b/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -85800,24 +86041,13 @@
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/d1d181a4-d056-46ce-b26c-16809aecbac7/front-500.jpg",
         "coverAvailable": true
-      },
-      {
-        "id": "32754f9a-2ff6-445e-b397-ffcf947d2d1b",
-        "title": "ROBOPHOBIA",
-        "releaseDate": "2004-02-23",
-        "year": 2004,
-        "primaryType": "Single",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/32754f9a-2ff6-445e-b397-ffcf947d2d1b/front-500.jpg",
-        "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:38.058Z",
-    "cachedAt": "2026-09-21T13:42:38.058Z"
+    "fetchedAt": "2026-12-21T16:43:48.510Z",
+    "cachedAt": "2026-12-21T16:43:48.510Z"
   },
   "eek-a-mouse": {
-    "artistName": "Eeka Mouse",
+    "artistName": "Eek-A-Mouse",
     "normalizedName": "eek-a-mouse",
     "mbid": "c7e31260-7372-46dc-adf1-bd6e3e983e32",
     "albumCount": 65,
@@ -86566,8 +86796,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:40.219Z",
-    "cachedAt": "2026-09-21T13:42:40.219Z"
+    "fetchedAt": "2026-12-21T16:43:53.029Z",
+    "cachedAt": "2026-12-21T16:43:53.029Z"
   },
   "el-ten-eleven": {
     "artistName": "El Ten Eleven",
@@ -87183,8 +87413,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:44.165Z",
-    "cachedAt": "2026-09-21T13:42:44.165Z"
+    "fetchedAt": "2026-12-21T16:52:48.048Z",
+    "cachedAt": "2026-12-21T16:52:48.048Z"
   },
   "fishbone": {
     "artistName": "Fishbone",
@@ -87802,14 +88032,14 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:46.053Z",
-    "cachedAt": "2026-09-21T13:42:46.053Z"
+    "fetchedAt": "2026-12-21T16:44:08.892Z",
+    "cachedAt": "2026-12-21T16:44:08.892Z"
   },
   "flock-of-seagulls": {
     "artistName": "Flock Of Seagulls",
     "normalizedName": "flock-of-seagulls",
     "mbid": "aaa436da-b331-4e58-a0fd-3d64d090c120",
-    "albumCount": 61,
+    "albumCount": 62,
     "albums": [
       {
         "id": "8e260e8b-1014-4385-91be-622852512355",
@@ -88066,6 +88296,19 @@
         ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/acca0d62-f021-45db-a990-7c7b858f3851/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "eb800535-e7d7-479a-b0f8-4b36d9ed2fa7",
+        "title": "Greatest Hits",
+        "releaseDate": "2008",
+        "year": 2008,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/eb800535-e7d7-479a-b0f8-4b36d9ed2fa7/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -88464,6 +88707,17 @@
         "coverAvailable": true
       },
       {
+        "id": "a9b43e9d-f452-35cb-a6da-de85ebe285ae",
+        "title": "A Flock of Seagulls",
+        "releaseDate": "1982-04-30",
+        "year": 1982,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/a9b43e9d-f452-35cb-a6da-de85ebe285ae/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "e35f309c-7d1b-307f-ab7c-0c4c240391c0",
         "title": "I Ran",
         "releaseDate": "1982-03",
@@ -88483,17 +88737,6 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/5163089f-de31-37cf-91c0-b8119f55f6d0/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "a9b43e9d-f452-35cb-a6da-de85ebe285ae",
-        "title": "A Flock of Seagulls",
-        "releaseDate": "1982",
-        "year": 1982,
-        "primaryType": "Album",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/a9b43e9d-f452-35cb-a6da-de85ebe285ae/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -88541,8 +88784,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:48.117Z",
-    "cachedAt": "2026-09-21T13:42:48.117Z"
+    "fetchedAt": "2026-12-21T16:44:14.034Z",
+    "cachedAt": "2026-12-21T16:44:14.034Z"
   },
   "fountains-of-wayne": {
     "artistName": "Fountains of Wayne",
@@ -89011,14 +89254,14 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:50.063Z",
-    "cachedAt": "2026-09-21T13:42:50.063Z"
+    "fetchedAt": "2026-12-21T16:44:20.952Z",
+    "cachedAt": "2026-12-21T16:44:20.952Z"
   },
   "gary-clark-jr": {
     "artistName": "Gary Clark, Jr.",
     "normalizedName": "gary-clark-jr",
     "mbid": "c733c4e6-22a2-499d-ace7-17b832356aff",
-    "albumCount": 41,
+    "albumCount": 42,
     "albums": [
       {
         "id": "67614a8a-afac-48fb-b58a-e398d5624b11",
@@ -89216,6 +89459,17 @@
         "coverAvailable": true
       },
       {
+        "id": "6f464fde-56da-46c7-a203-f651ae1db6a4",
+        "title": "come",
+        "releaseDate": "2017-11-14",
+        "year": 2017,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/6f464fde-56da-46c7-a203-f651ae1db6a4/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "55337d35-86b4-4e13-a3cd-277d04d52044",
         "title": "Come Together",
         "releaseDate": "2017-09-08",
@@ -89344,7 +89598,7 @@
         "title": "Live at KUT",
         "releaseDate": "2013-01-22",
         "year": 2013,
-        "primaryType": "Album",
+        "primaryType": "EP",
         "secondaryTypes": [
           "Live"
         ],
@@ -89504,8 +89758,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:52.118Z",
-    "cachedAt": "2026-09-21T13:42:52.118Z"
+    "fetchedAt": "2026-12-21T16:44:24.503Z",
+    "cachedAt": "2026-12-21T16:44:24.503Z"
   },
   "hatcham-social": {
     "artistName": "Hatcham Social",
@@ -89582,8 +89836,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:54.057Z",
-    "cachedAt": "2026-09-21T13:42:54.057Z"
+    "fetchedAt": "2026-12-21T16:44:28.852Z",
+    "cachedAt": "2026-12-21T16:44:28.852Z"
   },
   "heart": {
     "artistName": "Heart",
@@ -90761,7 +91015,7 @@
     "artistName": "Hoodoo Gurus",
     "normalizedName": "hoodoo-gurus",
     "mbid": "ce382524-3f9b-461a-9202-60041105741c",
-    "albumCount": 38,
+    "albumCount": 40,
     "albums": [
       {
         "id": "061cd4d7-5da9-45f8-8f28-4b443a678e18",
@@ -90936,7 +91190,7 @@
       {
         "id": "a9ddfe76-ff6c-49e7-a68e-dcf7ea11f7d8",
         "title": "Bite the Bullet: Director’s Cut",
-        "releaseDate": "1998-08",
+        "releaseDate": "1998-08-25",
         "year": 1998,
         "primaryType": "Album",
         "secondaryTypes": [
@@ -91012,6 +91266,17 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/32643fd0-3397-3f12-9aa8-72e9c58a7f84/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "b7964886-be4a-454f-afa0-8f9517df17ee",
+        "title": "Electric Soup",
+        "releaseDate": "1992-01-01",
+        "year": 1992,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/b7964886-be4a-454f-afa0-8f9517df17ee/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -91133,6 +91398,17 @@
         "coverAvailable": true
       },
       {
+        "id": "bde26d84-4f95-4b14-9e2a-32641fc598c1",
+        "title": "What's My Scene",
+        "releaseDate": "1987",
+        "year": 1987,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/bde26d84-4f95-4b14-9e2a-32641fc598c1/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "46c00d96-3aa2-3c6f-ab77-6e38b5b5783d",
         "title": "Mars Needs Guitars!",
         "releaseDate": "1985-05",
@@ -91212,8 +91488,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:58.054Z",
-    "cachedAt": "2026-09-21T13:42:58.054Z"
+    "fetchedAt": "2026-12-21T16:44:33.112Z",
+    "cachedAt": "2026-12-21T16:44:33.112Z"
   },
   "hot-hot-heat": {
     "artistName": "Hot Hot Heat",
@@ -91503,8 +91779,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:00.052Z",
-    "cachedAt": "2026-09-21T13:43:00.052Z"
+    "fetchedAt": "2026-12-21T16:44:43.387Z",
+    "cachedAt": "2026-12-21T16:44:43.387Z"
   },
   "hot-rod-lincoln": {
     "artistName": "Hot Rod Lincoln",
@@ -91568,8 +91844,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:02.065Z",
-    "cachedAt": "2026-09-21T13:43:02.065Z"
+    "fetchedAt": "2026-12-21T16:44:45.594Z",
+    "cachedAt": "2026-12-21T16:44:45.594Z"
   },
   "husbands": {
     "artistName": "Husbands",
@@ -92937,7 +93213,7 @@
       }
     ],
     "fetchedAt": "2026-09-21T13:43:10.063Z",
-    "cachedAt": "2026-09-21T13:43:10.063Z"
+    "cachedAt": "2026-12-21T16:45:06.534Z"
   },
   "john-doe": {
     "artistName": "John Doe",
@@ -93113,8 +93389,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:12.066Z",
-    "cachedAt": "2026-09-21T13:43:12.066Z"
+    "fetchedAt": "2026-12-21T16:52:36.721Z",
+    "cachedAt": "2026-12-21T16:52:36.721Z"
   },
   "johnny-gill": {
     "artistName": "Johnny Gill",
@@ -93381,14 +93657,40 @@
       }
     ],
     "fetchedAt": "2026-09-21T13:43:14.069Z",
-    "cachedAt": "2026-09-21T13:43:14.069Z"
+    "cachedAt": "2026-12-21T16:45:08.743Z"
   },
   "katrina-and-the-waves": {
     "artistName": "Katrina and the Waves",
     "normalizedName": "katrina-and-the-waves",
     "mbid": "a57505c9-6b43-4861-a498-fe00b349d591",
-    "albumCount": 26,
+    "albumCount": 31,
     "albums": [
+      {
+        "id": "6ce8c1cb-b076-49c7-bbbc-36183aa9e730",
+        "title": "Walking on Sunshine (sped up)",
+        "releaseDate": "2023-10-21",
+        "year": 2023,
+        "primaryType": "Single",
+        "secondaryTypes": [
+          "Remix"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/6ce8c1cb-b076-49c7-bbbc-36183aa9e730/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "024d2f68-5445-465a-bd26-37ff89bd4d54",
+        "title": "Walking on Sunshine (remixes)",
+        "releaseDate": "2023-08-04",
+        "year": 2023,
+        "primaryType": "Single",
+        "secondaryTypes": [
+          "Remix"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/024d2f68-5445-465a-bd26-37ff89bd4d54/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "ed2d7373-8bca-4dc9-b90f-bf3158888f2a",
         "title": "Walking on Sunshine",
@@ -93403,6 +93705,30 @@
         "coverAvailable": true
       },
       {
+        "id": "15532653-9292-4903-8878-575d1e17d622",
+        "title": "Love Shine a Light (Xenomania club edit, remix)",
+        "releaseDate": "2020-11-13",
+        "year": 2020,
+        "primaryType": "Single",
+        "secondaryTypes": [
+          "Remix"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/15532653-9292-4903-8878-575d1e17d622/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "0b47933e-f3bc-410d-aa1c-f4b17b67e97c",
+        "title": "Walking on Sunshine 25",
+        "releaseDate": "2011-07-18",
+        "year": 2011,
+        "primaryType": "EP",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/0b47933e-f3bc-410d-aa1c-f4b17b67e97c/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "59d25cdc-3fd2-46c6-975e-135d5e83150e",
         "title": "The Best of Katrina and the Waves",
         "releaseDate": "2010-06-21",
@@ -93413,6 +93739,17 @@
         ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/59d25cdc-3fd2-46c6-975e-135d5e83150e/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "3a6e2234-b477-453e-bda9-8be51b0f6b1f",
+        "title": "Walking on Sunshine (25th anniversary)",
+        "releaseDate": "2010-05-24",
+        "year": 2010,
+        "primaryType": "EP",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/3a6e2234-b477-453e-bda9-8be51b0f6b1f/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -93696,8 +94033,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:16.062Z",
-    "cachedAt": "2026-09-21T13:43:16.062Z"
+    "fetchedAt": "2026-12-21T16:45:10.471Z",
+    "cachedAt": "2026-12-21T16:45:10.471Z"
   },
   "keith-sweat": {
     "artistName": "Keith Sweat",
@@ -94176,14 +94513,25 @@
       }
     ],
     "fetchedAt": "2026-09-21T13:43:18.070Z",
-    "cachedAt": "2026-09-21T13:43:18.070Z"
+    "cachedAt": "2026-12-21T16:45:12.468Z"
   },
   "kelley-stoltz": {
     "artistName": "Kelley Stoltz",
     "normalizedName": "kelley-stoltz",
     "mbid": "c4c8675e-f8dc-4313-b430-8fbc83d8aafc",
-    "albumCount": 35,
+    "albumCount": 36,
     "albums": [
+      {
+        "id": "6e0b134f-30be-49ed-933b-6b8057628e68",
+        "title": "Writing The Thread",
+        "releaseDate": "2026-10-16",
+        "year": 2026,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/6e0b134f-30be-49ed-933b-6b8057628e68/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "08e196f7-6489-479e-850d-3f0e03d13713",
         "title": "If You Don't Know Me, Buy Now!",
@@ -94576,8 +94924,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:20.073Z",
-    "cachedAt": "2026-09-21T13:43:20.073Z"
+    "fetchedAt": "2026-12-21T16:45:14.477Z",
+    "cachedAt": "2026-12-21T16:45:14.477Z"
   },
   "kelly-lee-owens": {
     "artistName": "Kelly Lee Owens",
@@ -95260,15 +95608,26 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:22.109Z",
-    "cachedAt": "2026-09-21T13:43:22.109Z"
+    "fetchedAt": "2026-12-21T16:45:16.508Z",
+    "cachedAt": "2026-12-21T16:45:16.508Z"
   },
   "kid-congo-powers": {
     "artistName": "Kid Congo Powers",
     "normalizedName": "kid-congo-powers",
     "mbid": "46c5862a-ccbb-4bd9-8c48-2d8d992e38f3",
-    "albumCount": 10,
+    "albumCount": 11,
     "albums": [
+      {
+        "id": "363301f8-586a-42a2-9bf0-a3539e283b4c",
+        "title": "Ellipsis",
+        "releaseDate": "2026-10-23",
+        "year": 2026,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/363301f8-586a-42a2-9bf0-a3539e283b4c/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "9cb092e2-4d55-467b-a0fc-2f262b280adb",
         "title": "Jungle Cruise",
@@ -95380,8 +95739,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:24.123Z",
-    "cachedAt": "2026-09-21T13:43:24.123Z"
+    "fetchedAt": "2026-12-21T16:45:28.767Z",
+    "cachedAt": "2026-12-21T16:45:28.767Z"
   },
   "kiev": {
     "artistName": "KIEV",
@@ -95434,14 +95793,14 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:26.067Z",
-    "cachedAt": "2026-09-21T13:43:26.067Z"
+    "fetchedAt": "2026-12-21T16:45:51.473Z",
+    "cachedAt": "2026-12-21T16:45:51.473Z"
   },
   "kings-of-leon": {
     "artistName": "Kings of Leon",
     "normalizedName": "kings-of-leon",
     "mbid": "6ffb8ea9-2370-44d8-b678-e9237bbd347b",
-    "albumCount": 80,
+    "albumCount": 82,
     "albums": [
       {
         "id": "234390ca-f8de-4025-a7f6-f5aeed78f5f9",
@@ -95452,6 +95811,28 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/234390ca-f8de-4025-a7f6-f5aeed78f5f9/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "98b2553a-de97-4963-adc6-c71bf075cebf",
+        "title": "KOYSAR",
+        "releaseDate": "2026-10-16",
+        "year": 2026,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/98b2553a-de97-4963-adc6-c71bf075cebf/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "6c5d39ac-1904-44c0-8b06-cd9df552bc7a",
+        "title": "Cold Blue Dawn",
+        "releaseDate": "2026-09-30",
+        "year": 2026,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/6c5d39ac-1904-44c0-8b06-cd9df552bc7a/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -95482,7 +95863,9 @@
         "releaseDate": "2025-09-12",
         "year": 2025,
         "primaryType": "Single",
-        "secondaryTypes": [],
+        "secondaryTypes": [
+          "Live"
+        ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/963d0428-7bcc-46bc-8139-89a1758bb742/front-500.jpg",
         "coverAvailable": true
@@ -96370,15 +96753,26 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:28.075Z",
-    "cachedAt": "2026-09-21T13:43:28.075Z"
+    "fetchedAt": "2026-12-21T16:45:55.620Z",
+    "cachedAt": "2026-12-21T16:45:55.620Z"
   },
   "klangphonics": {
     "artistName": "Klangphonics",
     "normalizedName": "klangphonics",
     "mbid": "db63a19a-7f46-4d42-b38c-7ac99f33870a",
-    "albumCount": 21,
+    "albumCount": 22,
     "albums": [
+      {
+        "id": "ca156911-666b-4a51-b21d-b50a9f4aaaf8",
+        "title": "ZEST",
+        "releaseDate": "2026-10-30",
+        "year": 2026,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/ca156911-666b-4a51-b21d-b50a9f4aaaf8/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "f2c1652d-f599-4fd2-ba19-c8b3d4ad4488",
         "title": "I Did Not Feel Alone",
@@ -96613,8 +97007,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:30.116Z",
-    "cachedAt": "2026-09-21T13:43:30.116Z"
+    "fetchedAt": "2026-12-21T16:45:57.604Z",
+    "cachedAt": "2026-12-21T16:45:57.604Z"
   },
   "ll-cool-j": {
     "artistName": "LL Cool J",
@@ -97806,8 +98200,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:36.188Z",
-    "cachedAt": "2026-09-21T13:43:36.188Z"
+    "fetchedAt": "2026-12-21T16:46:33.636Z",
+    "cachedAt": "2026-12-21T16:46:33.636Z"
   },
   "little-lenny": {
     "artistName": "Little Lenny",
@@ -97860,8 +98254,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:38.075Z",
-    "cachedAt": "2026-09-21T13:43:38.075Z"
+    "fetchedAt": "2026-12-21T16:46:35.602Z",
+    "cachedAt": "2026-12-21T16:46:35.602Z"
   },
   "living-colour": {
     "artistName": "Living Colour",
@@ -99171,17 +99565,291 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:44.220Z",
-    "cachedAt": "2026-09-21T13:43:44.220Z"
+    "fetchedAt": "2026-12-21T16:46:54.700Z",
+    "cachedAt": "2026-12-21T16:46:54.700Z"
   },
   "mahones": {
-    "artistName": "Mahones",
+    "artistName": "The Mahones",
     "normalizedName": "mahones",
-    "mbid": "e7841bcb-9515-4446-bdef-106c3d2e51c3",
-    "albumCount": 0,
-    "albums": [],
-    "fetchedAt": "2026-09-21T13:43:46.069Z",
-    "cachedAt": "2026-09-21T13:43:46.069Z"
+    "mbid": "887822cf-04bb-4d4e-82bb-d2491ad4b7d4",
+    "albumCount": 23,
+    "albums": [
+      {
+        "id": "82c5ae90-62c4-426b-a4fe-d86f1f6d974f",
+        "title": "Jameson Street",
+        "releaseDate": "2022-10-07",
+        "year": 2022,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/82c5ae90-62c4-426b-a4fe-d86f1f6d974f/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "074d02c4-0090-4ce0-ab7e-396e5187f658",
+        "title": "This Is All We Got to Show for It (Best of 30 Years 1990 - 2020)",
+        "releaseDate": "2020-12-04",
+        "year": 2020,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/074d02c4-0090-4ce0-ab7e-396e5187f658/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "c8a4add5-8782-4634-a56c-ab00eee9c881",
+        "title": "Unplugged",
+        "releaseDate": "2020-03-13",
+        "year": 2020,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/c8a4add5-8782-4634-a56c-ab00eee9c881/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "2eb4d44b-2755-4c93-b454-1869cf6c447b",
+        "title": "Girl With Galway Eyes (unplugged)",
+        "releaseDate": "2020-02-07",
+        "year": 2020,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/2eb4d44b-2755-4c93-b454-1869cf6c447b/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "d584cdb2-8778-4777-85e7-51323d28d6c4",
+        "title": "Punk Rock Saved My Life (The Covers)",
+        "releaseDate": "2019",
+        "year": 2019,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/d584cdb2-8778-4777-85e7-51323d28d6c4/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "ffd465c5-9b6a-4112-92ea-5986fbb59a15",
+        "title": "The Irish Songs",
+        "releaseDate": "2019",
+        "year": 2019,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/ffd465c5-9b6a-4112-92ea-5986fbb59a15/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "7f4d63bf-cd9e-4ab2-bda2-37d10a2a903e",
+        "title": "Love + Death + Redemption",
+        "releaseDate": "2018-07-17",
+        "year": 2018,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/7f4d63bf-cd9e-4ab2-bda2-37d10a2a903e/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "585b39e0-db33-4325-be83-7329441c4942",
+        "title": "The Hunger & The Fight (Deluxe Edition)",
+        "releaseDate": "2017-08-27",
+        "year": 2017,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/585b39e0-db33-4325-be83-7329441c4942/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "83a90c56-d15e-4583-bd6a-415896ee3916",
+        "title": "25 Years of Irish Punk (The Very Best)",
+        "releaseDate": "2016-10-31",
+        "year": 2016,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/83a90c56-d15e-4583-bd6a-415896ee3916/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "d76c6d7b-573b-4326-bee7-f6f9721a4b0e",
+        "title": "The Hunger & The Fight, Part Two",
+        "releaseDate": "2015",
+        "year": 2015,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/d76c6d7b-573b-4326-bee7-f6f9721a4b0e/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "a958a03a-93e7-4c52-be68-ed84a3d29995",
+        "title": "The Hunger & The Fight, Part One",
+        "releaseDate": "2014-10-31",
+        "year": 2014,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/a958a03a-93e7-4c52-be68-ed84a3d29995/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "10e6f752-47b1-4dc0-a295-69165a2f3d94",
+        "title": "A Great Night on the Lash - Live in Italy",
+        "releaseDate": "2014-02-11",
+        "year": 2014,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/10e6f752-47b1-4dc0-a295-69165a2f3d94/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "843289da-ed4b-42d5-8b9d-3cc652245635",
+        "title": "Angels & Devils",
+        "releaseDate": "2012-11-13",
+        "year": 2012,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/843289da-ed4b-42d5-8b9d-3cc652245635/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "a85a9136-0bb8-44c5-ab6f-e1714c44c8ec",
+        "title": "The Black Irish",
+        "releaseDate": "2011-01-10",
+        "year": 2011,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/a85a9136-0bb8-44c5-ab6f-e1714c44c8ec/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "5409f446-d15c-3841-a29d-d94e2e2f314f",
+        "title": "Irish Punk Collection",
+        "releaseDate": "2008-03-11",
+        "year": 2008,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/5409f446-d15c-3841-a29d-d94e2e2f314f/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "9ae9a231-f143-30d1-b6b8-d5ac7ccd3e3d",
+        "title": "Take No Prisoners",
+        "releaseDate": "2006",
+        "year": 2006,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/9ae9a231-f143-30d1-b6b8-d5ac7ccd3e3d/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "0560a878-72ac-3167-b6e1-51a43cf80771",
+        "title": "Paint the Town Red (The Best Of...)",
+        "releaseDate": "2003-03-18",
+        "year": 2003,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/0560a878-72ac-3167-b6e1-51a43cf80771/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "75e8cf4b-e916-4bfd-88c5-b47923531429",
+        "title": "Live at the Horseshoe",
+        "releaseDate": "2003",
+        "year": 2003,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/75e8cf4b-e916-4bfd-88c5-b47923531429/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "5914b727-7ff6-365c-b740-33b4bbc760c7",
+        "title": "Here Comes Lucky",
+        "releaseDate": "2001-01-30",
+        "year": 2001,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/5914b727-7ff6-365c-b740-33b4bbc760c7/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "b9be8e21-28b7-30b7-b36a-323ebfb3a4c3",
+        "title": "The Hellfire Club Sessions",
+        "releaseDate": "1999-02-23",
+        "year": 1999,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/b9be8e21-28b7-30b7-b36a-323ebfb3a4c3/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "b7711bd5-79d8-399a-9e80-94da9cea2bc3",
+        "title": "Rise Again",
+        "releaseDate": "1996-09-11",
+        "year": 1996,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/b7711bd5-79d8-399a-9e80-94da9cea2bc3/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "69f10b09-f22f-4150-91f1-ce03347a3364",
+        "title": "100 Bucks",
+        "releaseDate": "1996",
+        "year": 1996,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/69f10b09-f22f-4150-91f1-ce03347a3364/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "ae422a65-4f34-3797-83e4-03c864da651c",
+        "title": "Draggin’ the Days",
+        "releaseDate": "1994",
+        "year": 1994,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/ae422a65-4f34-3797-83e4-03c864da651c/front-500.jpg",
+        "coverAvailable": true
+      }
+    ],
+    "fetchedAt": "2026-12-21T16:46:56.762Z",
+    "cachedAt": "2026-12-21T16:46:56.762Z"
   },
   "marc-almond": {
     "artistName": "Marc Almond",
@@ -99354,17 +100022,6 @@
         "coverAvailable": true
       },
       {
-        "id": "172f3a80-6d73-4ae4-bc2f-61f04e72168f",
-        "title": "Demon Lover",
-        "releaseDate": "2015-11-19",
-        "year": 2015,
-        "primaryType": "Single",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/172f3a80-6d73-4ae4-bc2f-61f04e72168f/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
         "id": "468efba1-3e24-456b-aaba-bbc8c18905d2",
         "title": "The Velvet Trail",
         "releaseDate": "2015-03-09",
@@ -99439,17 +100096,6 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/f3a112a1-5654-48ee-be0f-77f05b05221b/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "ac6d80b5-cb0b-4e20-acd7-58a5076ee816",
-        "title": "Soul On Soul",
-        "releaseDate": "2010-05-27",
-        "year": 2010,
-        "primaryType": "Single",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/ac6d80b5-cb0b-4e20-acd7-58a5076ee816/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -99634,6 +100280,17 @@
         "coverAvailable": true
       },
       {
+        "id": "c03a0a61-5d2b-4550-a21d-2d197950a1dd",
+        "title": "Glorious",
+        "releaseDate": "2001-05-28",
+        "year": 2001,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/c03a0a61-5d2b-4550-a21d-2d197950a1dd/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "ea42840b-395c-3c98-8e49-5bd6e26e3581",
         "title": "Soul on Soul",
         "releaseDate": "2001-03-09",
@@ -99653,6 +100310,17 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/fb64f19d-d093-3e8d-8184-51d620ca0898/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "e39441f5-e806-4b3e-bb30-707b7ac73eee",
+        "title": "Soul On Soul",
+        "releaseDate": "2001",
+        "year": 2001,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/e39441f5-e806-4b3e-bb30-707b7ac73eee/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -100340,14 +101008,14 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:48.077Z",
-    "cachedAt": "2026-09-21T13:43:48.077Z"
+    "fetchedAt": "2026-12-21T16:46:59.382Z",
+    "cachedAt": "2026-12-21T16:46:59.383Z"
   },
   "masked-intruder": {
     "artistName": "Masked Intruder",
     "normalizedName": "masked-intruder",
     "mbid": "88943a8f-dfea-4ba3-9adf-4f8e895a417a",
-    "albumCount": 11,
+    "albumCount": 12,
     "albums": [
       {
         "id": "8f9e4461-a9f4-40bd-8d41-72fdc0d9e2dd",
@@ -100460,6 +101128,19 @@
         "coverAvailable": true
       },
       {
+        "id": "4b057ace-77de-4d3e-9cc8-c4ad428cade7",
+        "title": "Demo",
+        "releaseDate": "2011-04-12",
+        "year": 2011,
+        "primaryType": "EP",
+        "secondaryTypes": [
+          "Demo"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/4b057ace-77de-4d3e-9cc8-c4ad428cade7/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "1cf1c9bb-12f1-4204-9c3f-7b6849066585",
         "title": "Incriminating Evidence: 2011 Demos",
         "releaseDate": "2011",
@@ -100473,8 +101154,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:50.074Z",
-    "cachedAt": "2026-09-21T13:43:50.074Z"
+    "fetchedAt": "2026-12-21T16:47:00.719Z",
+    "cachedAt": "2026-12-21T16:47:00.719Z"
   },
   "me-not-you": {
     "artistName": "Me Not You",
@@ -100604,8 +101285,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:52.248Z",
-    "cachedAt": "2026-09-21T13:43:52.248Z"
+    "fetchedAt": "2026-12-21T16:47:02.719Z",
+    "cachedAt": "2026-12-21T16:47:02.719Z"
   },
   "men-at-work": {
     "artistName": "Men at Work",
@@ -100983,17 +101664,6 @@
         "coverAvailable": true
       },
       {
-        "id": "c9618aa9-fcca-3661-bf12-6c651fc8c84d",
-        "title": "Cargo",
-        "releaseDate": "1983-04-27",
-        "year": 1983,
-        "primaryType": "Album",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/c9618aa9-fcca-3661-bf12-6c651fc8c84d/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
         "id": "716f3f3f-b0e3-4c45-9a39-8fc886c4c36b",
         "title": "Four Big Hits, Vol. 2",
         "releaseDate": "1983",
@@ -101037,6 +101707,17 @@
         ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/e725b7a7-1e70-4c14-ac34-37a8d5858c5b/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "c9618aa9-fcca-3661-bf12-6c651fc8c84d",
+        "title": "Cargo",
+        "releaseDate": "1982",
+        "year": 1982,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/c9618aa9-fcca-3661-bf12-6c651fc8c84d/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -101084,15 +101765,50 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:54.153Z",
-    "cachedAt": "2026-09-21T13:43:54.153Z"
+    "fetchedAt": "2026-12-21T16:47:04.783Z",
+    "cachedAt": "2026-12-21T16:47:04.783Z"
   },
   "midge-ure": {
     "artistName": "Midge Ure",
     "normalizedName": "midge-ure",
     "mbid": "24cac374-29bd-499f-a0f8-72165d2f2f43",
-    "albumCount": 60,
+    "albumCount": 63,
     "albums": [
+      {
+        "id": "2765e28c-dded-48ea-b05b-a57cbb3de926",
+        "title": "Chapters: The Best Of (Deluxe Edition)",
+        "releaseDate": "2026-11-13",
+        "year": 2026,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/2765e28c-dded-48ea-b05b-a57cbb3de926/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "f2bd35de-713e-4bff-ad1f-a0f84f2c1c25",
+        "title": "If I Was (Blank & Jones So80s Reconstruction)",
+        "releaseDate": "2026-10-21",
+        "year": 2026,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/f2bd35de-713e-4bff-ad1f-a0f84f2c1c25/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "ad1740d0-421d-4ecf-b5b5-c7e0fddbd944",
+        "title": "Fade to Grey",
+        "releaseDate": "2026-09-17",
+        "year": 2026,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/ad1740d0-421d-4ecf-b5b5-c7e0fddbd944/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "6ce8cb8b-d1fa-438d-a1b9-5def2c837223",
         "title": "A Man of Two Worlds (World One : Music)",
@@ -101815,8 +102531,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:56.209Z",
-    "cachedAt": "2026-09-21T13:43:56.209Z"
+    "fetchedAt": "2026-12-21T16:47:06.704Z",
+    "cachedAt": "2026-12-21T16:47:06.704Z"
   },
   "mini-mansions": {
     "artistName": "Mini Mansions",
@@ -101983,8 +102699,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:58.127Z",
-    "cachedAt": "2026-09-21T13:43:58.127Z"
+    "fetchedAt": "2026-12-21T16:47:09.040Z",
+    "cachedAt": "2026-12-21T16:47:09.040Z"
   },
   "molchat-doma": {
     "artistName": "Molchat Doma",
@@ -102206,13 +102922,13 @@
       }
     ],
     "fetchedAt": "2026-09-21T13:44:00.089Z",
-    "cachedAt": "2026-09-21T13:44:00.089Z"
+    "cachedAt": "2026-12-21T16:47:12.023Z"
   },
   "naked-eyes": {
     "artistName": "Naked Eyes",
     "normalizedName": "naked-eyes",
     "mbid": "d5d477bc-97c5-410c-983b-ff541580566f",
-    "albumCount": 13,
+    "albumCount": 14,
     "albums": [
       {
         "id": "ba89f999-9892-4bef-b9b6-a0a40be1d309",
@@ -102282,6 +102998,17 @@
         ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/7a7d148c-9ae5-33bc-b9eb-60a2530ca617/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "14d1f723-7ccc-4748-88ad-63f5b74788a6",
+        "title": "Always Something There to Remind Me / I Wish You Would",
+        "releaseDate": "1993",
+        "year": 1993,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/14d1f723-7ccc-4748-88ad-63f5b74788a6/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -102364,8 +103091,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:02.225Z",
-    "cachedAt": "2026-09-21T13:44:02.225Z"
+    "fetchedAt": "2026-12-21T16:47:13.814Z",
+    "cachedAt": "2026-12-21T16:47:13.814Z"
   },
   "nikki-lane": {
     "artistName": "Nikki Lane",
@@ -103913,8 +104640,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:08.083Z",
-    "cachedAt": "2026-09-21T13:44:08.083Z"
+    "fetchedAt": "2026-12-21T16:47:29.716Z",
+    "cachedAt": "2026-12-21T16:47:29.716Z"
   },
   "pennywise": {
     "artistName": "Pennywise",
@@ -104252,8 +104979,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:10.074Z",
-    "cachedAt": "2026-09-21T13:44:10.074Z"
+    "fetchedAt": "2026-12-21T16:47:33.775Z",
+    "cachedAt": "2026-12-21T16:47:33.775Z"
   },
   "pet-shop-boys": {
     "artistName": "Pet Shop Boys",
@@ -105543,8 +106270,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:14.203Z",
-    "cachedAt": "2026-09-21T13:44:14.203Z"
+    "fetchedAt": "2026-12-21T16:47:42.165Z",
+    "cachedAt": "2026-12-21T16:47:42.165Z"
   },
   "polar-bear-club": {
     "artistName": "Polar Bear Club",
@@ -105678,8 +106405,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:16.226Z",
-    "cachedAt": "2026-09-21T13:44:16.226Z"
+    "fetchedAt": "2026-12-21T16:47:46.431Z",
+    "cachedAt": "2026-12-21T16:47:46.431Z"
   },
   "public-enemy": {
     "artistName": "Public Enemy",
@@ -106768,8 +107495,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:18.139Z",
-    "cachedAt": "2026-09-21T13:44:18.139Z"
+    "fetchedAt": "2026-12-21T16:47:54.563Z",
+    "cachedAt": "2026-12-21T16:47:54.563Z"
   },
   "rdgldgrn": {
     "artistName": "RDGLDGRN",
@@ -106934,7 +107661,7 @@
       }
     ],
     "fetchedAt": "2026-09-21T13:44:22.234Z",
-    "cachedAt": "2026-09-21T13:44:22.234Z"
+    "cachedAt": "2026-12-21T16:48:02.469Z"
   },
   "rebuilder": {
     "artistName": "Rebuilder",
@@ -107035,8 +107762,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:24.137Z",
-    "cachedAt": "2026-09-21T13:44:24.137Z"
+    "fetchedAt": "2026-12-21T16:53:05.146Z",
+    "cachedAt": "2026-12-21T16:53:05.146Z"
   },
   "rise-against": {
     "artistName": "Rise Against",
@@ -107937,8 +108664,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:26.097Z",
-    "cachedAt": "2026-09-21T13:44:26.097Z"
+    "fetchedAt": "2026-12-21T16:48:06.945Z",
+    "cachedAt": "2026-12-21T16:48:06.946Z"
   },
   "save-ferris": {
     "artistName": "Save Ferris",
@@ -108094,8 +108821,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:28.134Z",
-    "cachedAt": "2026-09-21T13:44:28.134Z"
+    "fetchedAt": "2026-12-21T16:48:11.587Z",
+    "cachedAt": "2026-12-21T16:48:11.587Z"
   },
   "school-of-fish": {
     "artistName": "School of Fish",
@@ -108159,18 +108886,31 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:30.081Z",
-    "cachedAt": "2026-09-21T13:44:30.081Z"
+    "fetchedAt": "2026-12-21T16:48:17.542Z",
+    "cachedAt": "2026-12-21T16:48:17.542Z"
   },
   "sextile": {
     "artistName": "Sextile",
     "normalizedName": "sextile",
     "mbid": "1789b5dc-e2ea-47aa-9ca0-48596dbb5091",
-    "albumCount": 10,
+    "albumCount": 11,
     "albums": [
       {
+        "id": "eedf5761-9781-40f7-9907-9cb7402d17df",
+        "title": "Kids",
+        "releaseDate": "2026-12-03",
+        "year": 2026,
+        "primaryType": "Single",
+        "secondaryTypes": [
+          "Remix"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/eedf5761-9781-40f7-9907-9cb7402d17df/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "c2f451ae-8f7e-45de-b959-7ce7718a26d0",
-        "title": "Women Respond to Bass (Schwefelgelb Remix)",
+        "title": "Women Respond to Bass (Schwefelgelb remix)",
         "releaseDate": "2026-09-17",
         "year": 2026,
         "primaryType": "Single",
@@ -108281,8 +109021,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:32.191Z",
-    "cachedAt": "2026-09-21T13:44:32.191Z"
+    "fetchedAt": "2026-12-21T16:48:20.477Z",
+    "cachedAt": "2026-12-21T16:48:20.477Z"
   },
   "shinehead": {
     "artistName": "Shinehead",
@@ -108312,6 +109052,17 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/fc188d6b-24df-48fb-954d-931875303f5e/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "18476e94-8797-3b87-bb86-d8bfafc87475",
+        "title": "Rough & Rugged",
+        "releaseDate": "2003",
+        "year": 2003,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/18476e94-8797-3b87-bb86-d8bfafc87475/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -108403,17 +109154,6 @@
         "coverAvailable": true
       },
       {
-        "id": "d64c1e5d-f167-44d1-8834-2965e94af35b",
-        "title": "Unity",
-        "releaseDate": "1988",
-        "year": 1988,
-        "primaryType": "Album",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/d64c1e5d-f167-44d1-8834-2965e94af35b/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
         "id": "a6d36d57-dabd-32dd-8b73-ac0e618c2033",
         "title": "Billie Jean / Mama Used to Say",
         "releaseDate": "1984",
@@ -108436,8 +109176,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:34.215Z",
-    "cachedAt": "2026-09-21T13:44:34.215Z"
+    "fetchedAt": "2026-12-21T16:48:22.773Z",
+    "cachedAt": "2026-12-21T16:48:22.773Z"
   },
   "sleigh-bells": {
     "artistName": "Sleigh Bells",
@@ -108677,8 +109417,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:36.352Z",
-    "cachedAt": "2026-09-21T13:44:36.352Z"
+    "fetchedAt": "2026-12-21T16:48:26.898Z",
+    "cachedAt": "2026-12-21T16:48:26.898Z"
   },
   "smash-mouth": {
     "artistName": "Smash Mouth",
@@ -109127,8 +109867,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:38.082Z",
-    "cachedAt": "2026-09-21T13:44:38.082Z"
+    "fetchedAt": "2026-12-21T16:48:34.414Z",
+    "cachedAt": "2026-12-21T16:48:34.414Z"
   },
   "snuff": {
     "artistName": "Snuff",
@@ -109558,7 +110298,7 @@
       {
         "id": "20f49a1b-ab3d-354f-8180-545f313ff130",
         "title": "Demmamussabebonk",
-        "releaseDate": "1996-02-13",
+        "releaseDate": "1996-01-29",
         "year": 1996,
         "primaryType": "Album",
         "secondaryTypes": [],
@@ -109723,8 +110463,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:40.162Z",
-    "cachedAt": "2026-09-21T13:44:40.163Z"
+    "fetchedAt": "2026-12-21T16:48:38.910Z",
+    "cachedAt": "2026-12-21T16:48:38.910Z"
   },
   "solemn-sun": {
     "artistName": "Solemn Sun",
@@ -109788,8 +110528,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:42.236Z",
-    "cachedAt": "2026-09-21T13:44:42.236Z"
+    "fetchedAt": "2026-12-21T16:48:43.423Z",
+    "cachedAt": "2026-12-21T16:48:43.423Z"
   },
   "suicidal-tendencies": {
     "artistName": "Suicidal Tendencies",
@@ -110502,8 +111242,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:44.095Z",
-    "cachedAt": "2026-09-21T13:44:44.095Z"
+    "fetchedAt": "2026-12-21T16:48:47.375Z",
+    "cachedAt": "2026-12-21T16:48:47.375Z"
   },
   "t-s-o-l": {
     "artistName": "T.S.O.L.",
@@ -110849,8 +111589,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:46.086Z",
-    "cachedAt": "2026-09-21T13:44:46.086Z"
+    "fetchedAt": "2026-12-21T16:48:53.730Z",
+    "cachedAt": "2026-12-21T16:48:53.730Z"
   },
   "team-band": {
     "artistName": "Team Band",
@@ -110870,8 +111610,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:48.232Z",
-    "cachedAt": "2026-09-21T13:44:48.232Z"
+    "fetchedAt": "2026-12-21T16:48:55.974Z",
+    "cachedAt": "2026-12-21T16:48:55.974Z"
   },
   "the-blasters": {
     "artistName": "The Blasters",
@@ -111153,14 +111893,14 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:50.081Z",
-    "cachedAt": "2026-09-21T13:44:50.081Z"
+    "fetchedAt": "2026-12-21T16:49:02.792Z",
+    "cachedAt": "2026-12-21T16:49:02.792Z"
   },
   "the-bronx": {
     "artistName": "The Bronx",
     "normalizedName": "the-bronx",
     "mbid": "66ca7462-753c-48d0-9fe7-80d4b0897d18",
-    "albumCount": 29,
+    "albumCount": 33,
     "albums": [
       {
         "id": "c9b3a142-3014-43de-80a6-bae828a17a33",
@@ -111193,6 +111933,32 @@
         "secondaryTypes": [],
         "disambiguation": "VI",
         "coverUrl": "https://coverartarchive.org/release-group/e50e04be-75f6-4218-8db2-06d0c4e71029/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "e0aa75bf-f889-4d45-977a-bf1c2bcff629",
+        "title": "Dead Tracks, Vol. 2",
+        "releaseDate": "2019-08-27",
+        "year": 2019,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/e0aa75bf-f889-4d45-977a-bf1c2bcff629/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "5897b1d6-8e5e-4935-b405-0e5c7cba393d",
+        "title": "Dead Tracks, Vol. 1",
+        "releaseDate": "2019-08-23",
+        "year": 2019,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/5897b1d6-8e5e-4935-b405-0e5c7cba393d/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -111380,6 +112146,28 @@
         "coverAvailable": true
       },
       {
+        "id": "230efb5a-1308-49d5-be92-4043bf4102e3",
+        "title": "Social Club Issue No. Two",
+        "releaseDate": "2006-01",
+        "year": 2006,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/230efb5a-1308-49d5-be92-4043bf4102e3/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "bd56d1fc-a858-4f2d-8606-4c2d2b4d8834",
+        "title": "Social Club Issue No. One",
+        "releaseDate": "2006-01",
+        "year": 2006,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/bd56d1fc-a858-4f2d-8606-4c2d2b4d8834/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "f7c9d4e3-6365-4a26-92b3-9f48ee9a4777",
         "title": "Live at the Annandale",
         "releaseDate": "2004-11-01",
@@ -111500,8 +112288,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:52.086Z",
-    "cachedAt": "2026-09-21T13:44:52.086Z"
+    "fetchedAt": "2026-12-21T16:49:07.516Z",
+    "cachedAt": "2026-12-21T16:49:07.516Z"
   },
   "the-fixx": {
     "artistName": "The Fixx",
@@ -111984,8 +112772,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:54.219Z",
-    "cachedAt": "2026-09-21T13:44:54.219Z"
+    "fetchedAt": "2026-12-21T16:49:11.922Z",
+    "cachedAt": "2026-12-21T16:49:11.922Z"
   },
   "the-messthetics": {
     "artistName": "The Messthetics",
@@ -112062,8 +112850,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:56.081Z",
-    "cachedAt": "2026-09-21T13:44:56.081Z"
+    "fetchedAt": "2026-12-21T16:49:16.032Z",
+    "cachedAt": "2026-12-21T16:49:16.032Z"
   },
   "the-motels": {
     "artistName": "The Motels",
@@ -112701,8 +113489,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:00.207Z",
-    "cachedAt": "2026-09-21T13:45:00.207Z"
+    "fetchedAt": "2026-12-21T16:49:28.304Z",
+    "cachedAt": "2026-12-21T16:49:28.304Z"
   },
   "the-paladins": {
     "artistName": "The Paladins",
@@ -112749,7 +113537,7 @@
       },
       {
         "id": "1b082318-c5d3-4412-9155-1a2fa55d5fd5",
-        "title": "Live In Holland: Power Shake",
+        "title": "Live in Holland: Power Shake",
         "releaseDate": "2011",
         "year": 2011,
         "primaryType": "Album",
@@ -112875,8 +113663,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:02.206Z",
-    "cachedAt": "2026-09-21T13:45:02.206Z"
+    "fetchedAt": "2026-12-21T16:49:35.644Z",
+    "cachedAt": "2026-12-21T16:49:35.644Z"
   },
   "the-psychedelic-furs": {
     "artistName": "The Psychedelic Furs",
@@ -113475,7 +114263,7 @@
       },
       {
         "id": "24ceec6b-414a-428f-96e5-a12f9035eff1",
-        "title": "Can't Stop Talking",
+        "title": "Can’t Stop Talking",
         "releaseDate": "2024-10-18",
         "year": 2024,
         "primaryType": "Single",
@@ -113776,7 +114564,7 @@
       },
       {
         "id": "1051e9eb-ab27-44aa-a59a-85d87ab0ab49",
-        "title": "Have You Heard...",
+        "title": "Have You Heard…",
         "releaseDate": "2015-08-14",
         "year": 2015,
         "primaryType": "EP",
@@ -113808,15 +114596,26 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:06.086Z",
-    "cachedAt": "2026-09-21T13:45:06.086Z"
+    "fetchedAt": "2026-12-21T16:49:52.952Z",
+    "cachedAt": "2026-12-21T16:49:52.952Z"
   },
   "the-twilight-sad": {
     "artistName": "The Twilight Sad",
     "normalizedName": "the-twilight-sad",
     "mbid": "d44d63b8-3da4-4f7d-aba1-a05ba8941b44",
-    "albumCount": 56,
+    "albumCount": 57,
     "albums": [
+      {
+        "id": "e22a7182-d492-4c47-aa7f-6cb2810a32ce",
+        "title": "INHOSPITABLE/HOSPITAL EP",
+        "releaseDate": "2026-12-04",
+        "year": 2026,
+        "primaryType": "EP",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/e22a7182-d492-4c47-aa7f-6cb2810a32ce/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "4dac8a97-8339-4eac-ac28-4ffeb9591114",
         "title": "IT’S THE LONG GOODBYE",
@@ -114471,8 +115270,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:08.079Z",
-    "cachedAt": "2026-09-21T13:45:08.079Z"
+    "fetchedAt": "2026-12-21T16:49:57.313Z",
+    "cachedAt": "2026-12-21T16:49:57.313Z"
   },
   "the-untouchables": {
     "artistName": "The Untouchables",
@@ -114608,15 +115407,28 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:10.090Z",
-    "cachedAt": "2026-09-21T13:45:10.090Z"
+    "fetchedAt": "2026-12-21T16:50:05.598Z",
+    "cachedAt": "2026-12-21T16:50:05.598Z"
   },
   "the-wonder-stuff": {
     "artistName": "The Wonder Stuff",
     "normalizedName": "the-wonder-stuff",
     "mbid": "323c9a5b-ca01-49ad-be39-046223a0c9ae",
-    "albumCount": 60,
+    "albumCount": 61,
     "albums": [
+      {
+        "id": "a363d90b-1487-468b-b2a0-f9ed6c922dec",
+        "title": "Groovers on Manoeuvres",
+        "releaseDate": "2026-10-02",
+        "year": 2026,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/a363d90b-1487-468b-b2a0-f9ed6c922dec/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "46a68df5-91cb-4ccd-af76-b9d0fa35a640",
         "title": "Better Being Lucky",
@@ -114969,7 +115781,7 @@
       {
         "id": "979985e0-62db-3dc3-91b9-75be2d6b5bd2",
         "title": "If the Beatles Had Read Hunter… The Singles",
-        "releaseDate": "1994-10-03",
+        "releaseDate": "1994-09-26",
         "year": 1994,
         "primaryType": "Album",
         "secondaryTypes": [
@@ -115094,7 +115906,7 @@
       {
         "id": "4f47e4d1-b433-3408-9032-bd582071f52a",
         "title": "Never Loved Elvis",
-        "releaseDate": "1991-05-28",
+        "releaseDate": "1991-05-27",
         "year": 1991,
         "primaryType": "Album",
         "secondaryTypes": [],
@@ -115316,8 +116128,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:46:04.181Z",
-    "cachedAt": "2026-09-21T13:46:04.181Z"
+    "fetchedAt": "2026-12-21T16:52:11.892Z",
+    "cachedAt": "2026-12-21T16:52:11.892Z"
   },
   "thomas-dolby": {
     "artistName": "Thomas Dolby",
@@ -115831,8 +116643,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:12.341Z",
-    "cachedAt": "2026-09-21T13:45:12.341Z"
+    "fetchedAt": "2026-12-21T16:50:13.021Z",
+    "cachedAt": "2026-12-21T16:50:13.021Z"
   },
   "torres": {
     "artistName": "TORRES",
@@ -116216,8 +117028,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:14.079Z",
-    "cachedAt": "2026-09-21T13:45:14.079Z"
+    "fetchedAt": "2026-12-21T16:50:18.511Z",
+    "cachedAt": "2026-12-21T16:50:18.511Z"
   },
   "transplants": {
     "artistName": "Transplants",
@@ -116316,8 +117128,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:16.112Z",
-    "cachedAt": "2026-09-21T13:45:16.112Z"
+    "fetchedAt": "2026-12-21T16:50:22.289Z",
+    "cachedAt": "2026-12-21T16:50:22.289Z"
   },
   "trombone-shorty": {
     "artistName": "Trombone Shorty",
@@ -116767,8 +117579,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:18.085Z",
-    "cachedAt": "2026-09-21T13:45:18.085Z"
+    "fetchedAt": "2026-12-21T16:50:26.186Z",
+    "cachedAt": "2026-12-21T16:50:26.186Z"
   },
   "the-vandals": {
     "artistName": "The Vandals",
@@ -117288,8 +118100,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:20.071Z",
-    "cachedAt": "2026-09-21T13:45:20.071Z"
+    "fetchedAt": "2026-12-21T16:50:33.339Z",
+    "cachedAt": "2026-12-21T16:50:33.339Z"
   },
   "when-in-rome": {
     "artistName": "When in Rome",
@@ -117401,14 +118213,14 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:22.193Z",
-    "cachedAt": "2026-09-21T13:45:22.193Z"
+    "fetchedAt": "2026-12-21T16:50:41.481Z",
+    "cachedAt": "2026-12-21T16:50:41.481Z"
   },
   "wire": {
     "artistName": "Wire",
     "normalizedName": "wire",
     "mbid": "7f2a8098-50e3-451c-8696-c5d9f64f4762",
-    "albumCount": 73,
+    "albumCount": 75,
     "albums": [
       {
         "id": "dab9d63a-c04f-41e3-a075-e064aa29e97e",
@@ -117435,6 +118247,19 @@
         ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/da532a67-c28f-4dd8-98e2-866fb4399b54/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "b0428876-2a41-4553-b79a-17c7bf20a4b1",
+        "title": "PF456 Redux",
+        "releaseDate": "2021",
+        "year": 2021,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/b0428876-2a41-4553-b79a-17c7bf20a4b1/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -117560,6 +118385,19 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/08dfc91b-962c-4111-95fd-b1e54a9c36af/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "e73f6d85-9831-47c1-9890-e160703ecad0",
+        "title": "05 March 1979 Carre, Amsterdam",
+        "releaseDate": "2013-10-21",
+        "year": 2013,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/e73f6d85-9831-47c1-9890-e160703ecad0/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -118273,8 +119111,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:24.223Z",
-    "cachedAt": "2026-09-21T13:45:24.223Z"
+    "fetchedAt": "2026-12-21T16:50:46.223Z",
+    "cachedAt": "2026-12-21T16:50:46.223Z"
   },
   "yates-mckendree": {
     "artistName": "Yates McKendree",
@@ -118312,8 +119150,30 @@
     "artistName": "cleopatrick",
     "normalizedName": "cleopatrick",
     "mbid": "69c8cacb-12a6-4cee-9221-02eb3c396c04",
-    "albumCount": 20,
+    "albumCount": 23,
     "albums": [
+      {
+        "id": "18a774ed-6820-4c57-983e-3f457a6c974b",
+        "title": "BIG ONEE",
+        "releaseDate": "2027-02-19",
+        "year": 2027,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/18a774ed-6820-4c57-983e-3f457a6c974b/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "15a4d456-3b30-47e2-8400-a7fa755e5be7",
+        "title": "WHAAT",
+        "releaseDate": "2026-10-13",
+        "year": 2026,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/15a4d456-3b30-47e2-8400-a7fa755e5be7/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "f518abee-16c4-446a-a69c-9a16d0005c6c",
         "title": "SCRAP",
@@ -118480,6 +119340,17 @@
         "coverAvailable": true
       },
       {
+        "id": "0bfb6e86-81be-46e9-bef3-e30028deabaa",
+        "title": "youth",
+        "releaseDate": "2018-06-29",
+        "year": 2018,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/0bfb6e86-81be-46e9-bef3-e30028deabaa/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "e0412b9f-b5ea-48b0-a6d9-84506e2edc1d",
         "title": "Daphne Did It / The Depths",
         "releaseDate": "2018-04-13",
@@ -118535,14 +119406,14 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:28.066Z",
-    "cachedAt": "2026-09-21T13:45:28.066Z"
+    "fetchedAt": "2026-12-21T16:50:54.317Z",
+    "cachedAt": "2026-12-21T16:50:54.317Z"
   },
   "alien-fashion-show": {
     "artistName": "Alien Fashion Show",
     "normalizedName": "alien-fashion-show",
     "mbid": "be2e25ae-4ad1-4ecf-affa-4bfc2a3026fe",
-    "albumCount": 4,
+    "albumCount": 5,
     "albums": [
       {
         "id": "25198fc7-fe12-409d-82ae-9a684968436c",
@@ -118587,16 +119458,27 @@
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/88d0dc85-de7b-4406-ba49-0b7668a76097/front-500.jpg",
         "coverAvailable": true
+      },
+      {
+        "id": "87e3cee5-5f23-32e1-99f1-47ef547333dd",
+        "title": "Alien Fashion Show",
+        "releaseDate": "1997",
+        "year": 1997,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/87e3cee5-5f23-32e1-99f1-47ef547333dd/front-500.jpg",
+        "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:30.087Z",
-    "cachedAt": "2026-09-21T13:45:30.087Z"
+    "fetchedAt": "2026-12-21T16:51:01.909Z",
+    "cachedAt": "2026-12-21T16:51:01.909Z"
   },
   "a-certain-ratio": {
     "artistName": "A Certain Ratio",
     "normalizedName": "a-certain-ratio",
     "mbid": "73577e86-4da8-4d76-949d-34c757e053be",
-    "albumCount": 58,
+    "albumCount": 60,
     "albums": [
       {
         "id": "96196d3a-4acb-4995-acf2-675767435b77",
@@ -118750,6 +119632,17 @@
         "coverAvailable": true
       },
       {
+        "id": "36fc30de-57a8-4e4d-b395-45ffec7d1310",
+        "title": "YoYoGrip: The Jacknife Lee Versions",
+        "releaseDate": "2020-12-11",
+        "year": 2020,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/36fc30de-57a8-4e4d-b395-45ffec7d1310/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "6725bf50-a8ba-4657-a597-11211c9827c5",
         "title": "ACR Loco",
         "releaseDate": "2020-09-24",
@@ -118887,6 +119780,17 @@
         ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/2ebda70a-c522-3909-95b9-be0450b1e058/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "6d25d270-d735-4408-8fd5-5be20fd03ca3",
+        "title": "Mello (Remixes)",
+        "releaseDate": "1992",
+        "year": 1992,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/6d25d270-d735-4408-8fd5-5be20fd03ca3/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -119259,8 +120163,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:32.115Z",
-    "cachedAt": "2026-09-21T13:45:32.115Z"
+    "fetchedAt": "2026-12-21T16:51:03.086Z",
+    "cachedAt": "2026-12-21T16:51:03.086Z"
   },
   "abecedarians": {
     "artistName": "Abecedarians",
@@ -119339,15 +120243,26 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:34.071Z",
-    "cachedAt": "2026-09-21T13:45:34.071Z"
+    "fetchedAt": "2026-12-21T16:51:10.624Z",
+    "cachedAt": "2026-12-21T16:51:10.624Z"
   },
   "inner-circle": {
     "artistName": "Inner Circle",
     "normalizedName": "inner-circle",
     "mbid": "0a5c92c7-4aa7-4324-82ab-8e8e733507cb",
-    "albumCount": 62,
+    "albumCount": 63,
     "albums": [
+      {
+        "id": "8b0cdc03-1115-4fdd-9c1d-846314d54c16",
+        "title": "King Tubby meets Jacob Miller in a tenement yard",
+        "releaseDate": "2026-03-16",
+        "year": 2026,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/8b0cdc03-1115-4fdd-9c1d-846314d54c16/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "56a75224-53aa-4524-81bb-74d83a53d667",
         "title": "Beat Dub Babylon (Don Camel Dub)",
@@ -120063,8 +120978,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:36.174Z",
-    "cachedAt": "2026-09-21T13:45:36.174Z"
+    "fetchedAt": "2026-12-21T16:51:14.822Z",
+    "cachedAt": "2026-12-21T16:51:14.822Z"
   },
   "jah-wobble-s-invaders-of-the-heart": {
     "artistName": "Jah Wobble's Invaders of the Heart",
@@ -120295,8 +121210,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:38.074Z",
-    "cachedAt": "2026-09-21T13:45:38.074Z"
+    "fetchedAt": "2026-12-21T16:51:23.390Z",
+    "cachedAt": "2026-12-21T16:51:23.390Z"
   },
   "james": {
     "artistName": "James",
@@ -121447,8 +122362,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:40.092Z",
-    "cachedAt": "2026-09-21T13:45:40.092Z"
+    "fetchedAt": "2026-12-21T16:52:34.903Z",
+    "cachedAt": "2026-12-21T16:52:34.903Z"
   },
   "p-m-dawn": {
     "artistName": "P.M. Dawn",
@@ -121784,8 +122699,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:42.175Z",
-    "cachedAt": "2026-09-21T13:45:42.175Z"
+    "fetchedAt": "2026-12-21T16:51:28.010Z",
+    "cachedAt": "2026-12-21T16:51:28.010Z"
   },
   "sheila-chandra": {
     "artistName": "Sheila Chandra",
@@ -122011,8 +122926,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:44.213Z",
-    "cachedAt": "2026-09-21T13:45:44.213Z"
+    "fetchedAt": "2026-12-21T16:51:34.464Z",
+    "cachedAt": "2026-12-21T16:51:34.464Z"
   },
   "sin-ad-o-connor": {
     "artistName": "Sinéad O'Connor",
@@ -123024,8 +123939,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:46.340Z",
-    "cachedAt": "2026-09-21T13:45:46.340Z"
+    "fetchedAt": "2026-12-21T16:51:38.725Z",
+    "cachedAt": "2026-12-21T16:51:38.725Z"
   },
   "the-drummers-of-burundi": {
     "artistName": "The Drummers Of Burundi",
@@ -123078,8 +123993,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:50.175Z",
-    "cachedAt": "2026-09-21T13:45:50.175Z"
+    "fetchedAt": "2026-12-21T16:51:43.255Z",
+    "cachedAt": "2026-12-21T16:51:43.255Z"
   },
   "eric-johnson": {
     "artistName": "Eric Johnson",
@@ -123386,7 +124301,7 @@
     "artistName": "Soft Cell",
     "normalizedName": "soft-cell",
     "mbid": "7fb50287-029d-47cc-825a-235ca28024b2",
-    "albumCount": 84,
+    "albumCount": 85,
     "albums": [
       {
         "id": "58d15443-012e-4b91-9e9b-9bd6fb326cae",
@@ -123397,6 +124312,17 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/58d15443-012e-4b91-9e9b-9bd6fb326cae/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "a2f85a40-6a34-49b3-9c19-828e1f6c843c",
+        "title": "Elusive",
+        "releaseDate": "2026-09-10",
+        "year": 2026,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/a2f85a40-6a34-49b3-9c19-828e1f6c843c/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -123609,7 +124535,7 @@
       },
       {
         "id": "34ba0fbe-c109-424f-bece-00502deac895",
-        "title": "Non Stop Erotic Cabaret …and Other Stories (live)",
+        "title": "Non‐Stop Erotic Cabaret …and Other Stories: Live",
         "releaseDate": "2023-05-19",
         "year": 2023,
         "primaryType": "Album",
@@ -123965,17 +124891,6 @@
         "coverAvailable": true
       },
       {
-        "id": "4c08b393-e29a-3347-8c5b-2f46cba87815",
-        "title": "Cruelty Without Beauty",
-        "releaseDate": "2002-09-30",
-        "year": 2002,
-        "primaryType": "Album",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/4c08b393-e29a-3347-8c5b-2f46cba87815/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
         "id": "8d9abd23-4bae-4767-bf16-ecb6927f6d3b",
         "title": "Monoculture",
         "releaseDate": "2002-09-16",
@@ -123997,6 +124912,17 @@
         ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/2ae91572-e787-3cb1-bd18-fc7274720484/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "4c08b393-e29a-3347-8c5b-2f46cba87815",
+        "title": "Cruelty Without Beauty",
+        "releaseDate": "2002-01-01",
+        "year": 2002,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/4c08b393-e29a-3347-8c5b-2f46cba87815/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -124168,17 +125094,6 @@
         "coverAvailable": true
       },
       {
-        "id": "59f67eb2-786e-35e6-a823-d2b52b5bd138",
-        "title": "This Last Night in Sodom",
-        "releaseDate": "1984-03",
-        "year": 1984,
-        "primaryType": "Album",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/59f67eb2-786e-35e6-a823-d2b52b5bd138/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
         "id": "f0e81d56-240e-34b0-98e0-fbe2d0fb80cf",
         "title": "Down in the Subway",
         "releaseDate": "1984-02-17",
@@ -124187,6 +125102,17 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/f0e81d56-240e-34b0-98e0-fbe2d0fb80cf/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "59f67eb2-786e-35e6-a823-d2b52b5bd138",
+        "title": "This Last Night in Sodom",
+        "releaseDate": "1984-01-01",
+        "year": 1984,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/59f67eb2-786e-35e6-a823-d2b52b5bd138/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -124267,19 +125193,6 @@
         "coverAvailable": true
       },
       {
-        "id": "555e158d-383f-3317-9c23-29e3c592fe6e",
-        "title": "Non Stop Ecstatic Dancing",
-        "releaseDate": "1982-06-21",
-        "year": 1982,
-        "primaryType": "Album",
-        "secondaryTypes": [
-          "Remix"
-        ],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/555e158d-383f-3317-9c23-29e3c592fe6e/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
         "id": "61bf23e5-72c0-3056-9522-0836e6e495ac",
         "title": "Torch",
         "releaseDate": "1982-04",
@@ -124318,7 +125231,9 @@
         "releaseDate": "1981-10-29",
         "year": 1981,
         "primaryType": "Single",
-        "secondaryTypes": [],
+        "secondaryTypes": [
+          "Remix"
+        ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/98834053-3a9f-3466-82b2-6678987740f3/front-500.jpg",
         "coverAvailable": true
@@ -124357,6 +125272,19 @@
         "coverAvailable": true
       },
       {
+        "id": "555e158d-383f-3317-9c23-29e3c592fe6e",
+        "title": "Non Stop Ecstatic Dancing",
+        "releaseDate": "1981",
+        "year": 1981,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Remix"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/555e158d-383f-3317-9c23-29e3c592fe6e/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "ff5168b3-923c-38d6-9d9c-b4eb21b20a5f",
         "title": "Tainted Love / Where Did Our Love Go",
         "releaseDate": "1981",
@@ -124379,15 +125307,37 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:54.311Z",
-    "cachedAt": "2026-09-21T13:45:54.311Z"
+    "fetchedAt": "2026-12-21T16:51:52.688Z",
+    "cachedAt": "2026-12-21T16:51:52.688Z"
   },
   "nile-rodgers": {
     "artistName": "Nile Rodgers",
     "normalizedName": "nile-rodgers",
     "mbid": "c6d571dd-c0ae-4ac8-9500-780b1b9b25e5",
-    "albumCount": 92,
+    "albumCount": 98,
     "albums": [
+      {
+        "id": "dd6ce57e-20f1-418a-88e4-c1395b845f46",
+        "title": "The Christmas Song",
+        "releaseDate": "2026-11-20",
+        "year": 2026,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/dd6ce57e-20f1-418a-88e4-c1395b845f46/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "8800e2b4-63f0-4e5a-b11d-83d2e4243f64",
+        "title": "GREEN GRASS",
+        "releaseDate": "2026-11-13",
+        "year": 2026,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/8800e2b4-63f0-4e5a-b11d-83d2e4243f64/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "8a8af257-1b00-4384-ace6-38bd10d7799a",
         "title": "Coming to America",
@@ -124645,6 +125595,17 @@
         "coverAvailable": true
       },
       {
+        "id": "6935d7d6-2b27-48cc-ba8c-fcf0d65722d0",
+        "title": "Lights Out",
+        "releaseDate": "2024-02-07",
+        "year": 2024,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/6935d7d6-2b27-48cc-ba8c-fcf0d65722d0/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "0bf6ceaa-881c-4922-9b94-c5562ebcf0b1",
         "title": "Argylle (Soundtrack from the Apple Original Film)",
         "releaseDate": "2024-02-02",
@@ -124789,6 +125750,19 @@
         "coverAvailable": true
       },
       {
+        "id": "e7864133-88fb-4291-9bd1-1b7e7023b3fc",
+        "title": "Miami (Öwnboss remix)",
+        "releaseDate": "2022-12-30",
+        "year": 2022,
+        "primaryType": "Single",
+        "secondaryTypes": [
+          "Remix"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/e7864133-88fb-4291-9bd1-1b7e7023b3fc/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "35d2871e-691a-4eb3-89f5-8201b4ab3156",
         "title": "Miami",
         "releaseDate": "2022-11-04",
@@ -124823,6 +125797,17 @@
         ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/a14d7614-be18-4547-be91-7d6877eba84a/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "15443d72-dd01-482a-bb08-29cb4602766e",
+        "title": "Jammin' Tonight",
+        "releaseDate": "2022-08-26",
+        "year": 2022,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/15443d72-dd01-482a-bb08-29cb4602766e/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -125038,6 +126023,17 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/7e4512ad-de93-4c8d-bc8f-a2d92e25c523/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "ecd8fd5e-57bf-407d-a02d-b0e81ffcdc42",
+        "title": "Summer Lover",
+        "releaseDate": "2019-04-12",
+        "year": 2019,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/ecd8fd5e-57bf-407d-a02d-b0e81ffcdc42/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -125471,8 +126467,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:56.178Z",
-    "cachedAt": "2026-09-21T13:45:56.178Z"
+    "fetchedAt": "2026-12-21T16:51:59.239Z",
+    "cachedAt": "2026-12-21T16:51:59.239Z"
   },
   "blue-plate-special": {
     "artistName": "Blue Plate Special",
@@ -125547,8 +126543,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:58.197Z",
-    "cachedAt": "2026-09-21T13:45:58.197Z"
+    "fetchedAt": "2026-12-21T16:52:03.508Z",
+    "cachedAt": "2026-12-21T16:52:03.508Z"
   },
   "beck": {
     "artistName": "Beck",
@@ -126672,8 +127668,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:46:00.193Z",
-    "cachedAt": "2026-09-21T13:46:00.193Z"
+    "fetchedAt": "2026-12-21T16:52:27.847Z",
+    "cachedAt": "2026-12-21T16:52:27.847Z"
   },
   "pinhead-gunpowder": {
     "artistName": "Pinhead Gunpowder",
@@ -126809,8 +127805,8 @@
       {
         "id": "40eae3b1-9fa2-37e5-afbe-3c731f2f1ad3",
         "title": "Carry the Banner",
-        "releaseDate": "1995-10-06",
-        "year": 1995,
+        "releaseDate": "1994-12",
+        "year": 1994,
         "primaryType": "Album",
         "secondaryTypes": [],
         "disambiguation": "",
@@ -126853,8 +127849,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:46:02.303Z",
-    "cachedAt": "2026-09-21T13:46:02.303Z"
+    "fetchedAt": "2026-12-21T16:52:08.067Z",
+    "cachedAt": "2026-12-21T16:52:08.067Z"
   },
   "wrecks": {
     "artistName": "Wrecks",

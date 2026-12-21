@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "artists": {
     "a-certain-ratio": {
-      "fetchedAt": "2026-10-31T22:47:33.080Z",
+      "fetchedAt": "2026-12-21T16:59:33.989Z",
       "via": "id",
       "checked": [
         "a1a89f4c-cdb0-3c03-ae58-ef168f06eb16",
@@ -13,6 +13,7 @@
         "8ed87a95-5e0b-4c03-81cf-7767c9bd82be",
         "b753c5f4-2785-3761-97d5-ee45ad0579fd",
         "c03db89d-4f01-3f0d-9474-df7d4ff528fb",
+        "6d25d270-d735-4408-8fd5-5be20fd03ca3",
         "783e8e1a-f777-3d85-9e5b-911d906bf3a5",
         "813efa37-81bf-3f19-96f7-4ac9490bcd85",
         "377d960f-81ca-3381-bc8f-e3428ddccf6e",
@@ -141,14 +142,16 @@
       }
     },
     "alien-fashion-show": {
-      "fetchedAt": "2026-10-31T22:47:52.056Z",
+      "fetchedAt": "2026-12-21T16:59:37.110Z",
       "via": "id",
       "checked": [
+        "87e3cee5-5f23-32e1-99f1-47ef547333dd",
         "775a3c2a-4f50-38b6-998b-08050ba23769",
         "88d0dc85-de7b-4406-ba49-0b7668a76097",
         "7b2ccd87-76f0-4689-8f65-6775a3c4a630"
       ],
       "covers": {
+        "87e3cee5-5f23-32e1-99f1-47ef547333dd": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/af/c6/55/afc655b1-58a2-e04a-f0c5-8f4d572c3080/197188341084.jpg/100x100bb.jpg",
         "775a3c2a-4f50-38b6-998b-08050ba23769": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/af/c6/55/afc655b1-58a2-e04a-f0c5-8f4d572c3080/197188341084.jpg/100x100bb.jpg",
         "88d0dc85-de7b-4406-ba49-0b7668a76097": "https://is1-ssl.mzstatic.com/image/thumb/Music127/v4/46/e3/03/46e303dd-306d-d662-7321-ecdb50edc546/881034913173.png/100x100bb.jpg",
         "7b2ccd87-76f0-4689-8f65-6775a3c4a630": "https://is1-ssl.mzstatic.com/image/thumb/Music127/v4/46/e3/03/46e303dd-306d-d662-7321-ecdb50edc546/881034913173.png/100x100bb.jpg"
@@ -755,19 +758,21 @@
       }
     },
     "book-of-love": {
-      "fetchedAt": "2026-10-31T22:49:07.840Z",
+      "fetchedAt": "2026-12-21T16:59:40.227Z",
       "via": "id",
       "checked": [
         "e07e7061-adef-362e-bec6-51edc74e544d",
         "eddc14d8-6262-3486-befc-5a55aa7e09b0",
         "7b81b167-5f5f-3cf1-b84c-639f28e828a6",
-        "9b851dfc-7eac-3567-b31f-e8d632524368"
+        "9b851dfc-7eac-3567-b31f-e8d632524368",
+        "f02e005b-d8d9-445d-93d0-256d2d93122d"
       ],
       "covers": {
         "e07e7061-adef-362e-bec6-51edc74e544d": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8c/c9/17/8cc917a0-57fd-d2b7-81a2-ca749e71b7c9/mzi.dcgtokdr.jpg/100x100bb.jpg",
         "eddc14d8-6262-3486-befc-5a55aa7e09b0": "https://is1-ssl.mzstatic.com/image/thumb/Music/0a/29/3d/mzi.ukkjykqc.jpg/100x100bb.jpg",
         "7b81b167-5f5f-3cf1-b84c-639f28e828a6": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/da/95/eeda9524-8e19-2458-62b6-cf299d38a6a3/603497979684.jpg/100x100bb.jpg",
-        "9b851dfc-7eac-3567-b31f-e8d632524368": "https://is1-ssl.mzstatic.com/image/thumb/Music/f2/59/30/mzi.qrydifib.jpg/100x100bb.jpg"
+        "9b851dfc-7eac-3567-b31f-e8d632524368": "https://is1-ssl.mzstatic.com/image/thumb/Music/f2/59/30/mzi.qrydifib.jpg/100x100bb.jpg",
+        "f02e005b-d8d9-445d-93d0-256d2d93122d": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/da/95/eeda9524-8e19-2458-62b6-cf299d38a6a3/603497979684.jpg/100x100bb.jpg"
       }
     },
     "bow-wow-wow": {
@@ -963,7 +968,7 @@
       }
     },
     "buddy-guy": {
-      "fetchedAt": "2026-10-31T22:49:36.140Z",
+      "fetchedAt": "2026-12-21T16:59:43.741Z",
       "via": "id",
       "checked": [
         "1944c23a-899d-3005-8ff9-1c2cea94f65d",
@@ -981,6 +986,7 @@
         "7788d0eb-89d5-392b-accd-dab271fb5d6a",
         "fd220f56-282d-3f1a-aeef-2f909bbb9d14",
         "f3e47af3-2785-31dd-8419-ee5c4b11c983",
+        "73581648-bdd1-4331-87b6-65384894fafa",
         "6a4bf3c9-5b35-3da9-a5cb-1943f5724ae4",
         "5f47a475-e959-39ff-b894-afffe955c99b",
         "af5335ba-8016-37df-8af9-f61b7ea01c5a",
@@ -1231,17 +1237,19 @@
       }
     },
     "cleopatrick": {
-      "fetchedAt": "2026-10-31T22:53:56.293Z",
+      "fetchedAt": "2026-12-21T16:59:46.895Z",
       "via": "id",
       "checked": [
         "ec316a0f-fa23-4a2f-b934-e906d0ed3e75",
         "7b81c9f9-2fde-4149-b63b-9f1fb9e48243",
-        "f518abee-16c4-446a-a69c-9a16d0005c6c"
+        "f518abee-16c4-446a-a69c-9a16d0005c6c",
+        "18a774ed-6820-4c57-983e-3f457a6c974b"
       ],
       "covers": {
         "ec316a0f-fa23-4a2f-b934-e906d0ed3e75": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e2/8f/d3/e28fd32f-b177-fb5e-4da3-eec936e43c38/196006392611.jpg/100x100bb.jpg",
         "7b81c9f9-2fde-4149-b63b-9f1fb9e48243": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/74/29/1d/74291dd3-983e-a5b7-8fc7-9d8604a17439/199066269626.jpg/100x100bb.jpg",
-        "f518abee-16c4-446a-a69c-9a16d0005c6c": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/13/57/46/135746d8-039f-2913-87e4-239236ea72c9/199806173176.jpg/100x100bb.jpg"
+        "f518abee-16c4-446a-a69c-9a16d0005c6c": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/13/57/46/135746d8-039f-2913-87e4-239236ea72c9/199806173176.jpg/100x100bb.jpg",
+        "18a774ed-6820-4c57-983e-3f457a6c974b": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/aa/4b/44aa4ba0-f378-9d65-a600-945bd8f514a7/711641281276.jpg/100x100bb.jpg"
       }
     },
     "cold-war-kids": {
@@ -1308,6 +1316,22 @@
         "0048d75a-f17e-4202-989d-353de78f7ce2": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fd/2e/e2/fd2ee2b8-7307-7b12-2185-bc7a63f9050a/dj.fyxahmsd.jpg/100x100bb.jpg",
         "c1d34dd7-f64e-4c41-ab06-be568faf1c0d": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ee/08/97/ee0897e7-6067-cc06-94d8-2de4b7093fe1/1212.jpg/100x100bb.jpg",
         "e3318ec6-da0f-40aa-b092-c00abf5d3d29": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/fc/28/e4fc2871-48a1-bb8a-7b13-3b20ef73e5f6/1491.jpg/100x100bb.jpg"
+      }
+    },
+    "common-sense": {
+      "fetchedAt": "2026-12-21T16:59:50.133Z",
+      "via": "id",
+      "checked": [
+        "52ca85af-54c6-388d-90e1-253c9c066dad",
+        "2dd6153a-215d-354a-9b41-672f92f7f249",
+        "f0bf3ec3-13bb-3b72-bfbb-f85eeedc22f4",
+        "915ce18f-90f2-42ea-a47f-2748a47336ec"
+      ],
+      "covers": {
+        "52ca85af-54c6-388d-90e1-253c9c066dad": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/28/1d/03/281d034e-71af-b32e-9740-7db4cd4a1650/199800200779.jpg/100x100bb.jpg",
+        "2dd6153a-215d-354a-9b41-672f92f7f249": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2004/m06/d21/h18/s05.ppyiwxwd.tif/100x100bb.jpg",
+        "f0bf3ec3-13bb-3b72-bfbb-f85eeedc22f4": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m09/d08/h20/mzi.nykshdzz.tif/100x100bb.jpg",
+        "915ce18f-90f2-42ea-a47f-2748a47336ec": "https://is1-ssl.mzstatic.com/image/thumb/Music/4f/a0/cf/mzi.jolcrzdk.tif/100x100bb.jpg"
       }
     },
     "constant-insult": {
@@ -1474,7 +1498,7 @@
       }
     },
     "dennis-brown": {
-      "fetchedAt": "2026-10-31T22:54:30.190Z",
+      "fetchedAt": "2026-12-21T16:59:53.269Z",
       "via": "id",
       "checked": [
         "abd60294-fd38-313e-a243-6ec8c9564630",
@@ -1490,7 +1514,6 @@
         "d1ee0474-2fe4-3854-8930-08a84c0f8356",
         "343ec09a-ce49-34bd-b941-9561608d6182",
         "824da880-5958-44b4-bbc8-ff0078e0a8e5",
-        "d39d6677-e7c4-408b-afdb-9b180dd290bf",
         "0c809b29-04bf-455b-97c2-e6ba0db27a39",
         "3819b72d-ba6b-4400-af64-2cc43dca123e",
         "6e7817ee-8a1d-4eba-8727-0fa203901860",
@@ -1553,6 +1576,7 @@
         "dea3f251-5d36-3f62-9c18-cc719b46eac9",
         "074f5d55-1be9-3396-a9f2-48de03858df8",
         "c4bc76c6-bd67-4c1d-acb4-f67a8bac5cb4",
+        "8a6fc0c9-5b4c-4a5e-89db-25d9be861aca",
         "b9b74500-2bfe-4fd6-a30c-607bcbdc5b1b"
       ],
       "covers": {
@@ -2317,7 +2341,7 @@
       }
     },
     "gary-clark-jr": {
-      "fetchedAt": "2026-10-31T22:59:51.864Z",
+      "fetchedAt": "2026-12-21T16:59:56.305Z",
       "via": "id",
       "checked": [
         "52564227-9458-3cea-99da-a6fe63fa5b26",
@@ -2325,6 +2349,7 @@
         "344196c0-c14b-40e6-bfe6-407ae1992210",
         "6e652b2f-6f94-47ef-834a-a85d25921fce",
         "edfc9ac1-8dc7-485c-be1b-21b2027fe1ed",
+        "6f464fde-56da-46c7-a203-f651ae1db6a4",
         "cd4fe180-6845-4f34-be87-6e16030a8367",
         "67614a8a-afac-48fb-b58a-e398d5624b11"
       ],
@@ -2553,7 +2578,7 @@
       }
     },
     "hoodoo-gurus": {
-      "fetchedAt": "2026-10-31T23:00:21.768Z",
+      "fetchedAt": "2026-12-21T16:59:59.577Z",
       "via": "id",
       "checked": [
         "3bf8957c-676e-328e-8078-26f30856048a",
@@ -2561,6 +2586,7 @@
         "ca2f044f-a7a0-3fdc-bf0c-5412da9d5a97",
         "cb867796-aa18-31c4-9112-80cd1a3a33c9",
         "e561f7c5-5c58-39d7-8fb8-da2a29a47fdd",
+        "b7964886-be4a-454f-afa0-8f9517df17ee",
         "37d42391-4a29-35c3-8dc9-8dc8503fca6e",
         "11f4835c-2888-3a3e-aeba-3b4ab381c286",
         "0fa23bf0-83f1-34f1-b2e3-c12b9098265e",
@@ -2573,6 +2599,7 @@
         "ca2f044f-a7a0-3fdc-bf0c-5412da9d5a97": "https://is1-ssl.mzstatic.com/image/thumb/Music/11/cc/21/mzi.nepwiuir.jpg/100x100bb.jpg",
         "cb867796-aa18-31c4-9112-80cd1a3a33c9": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f0/ee/44/f0ee44f6-faf4-c397-4f90-028fe4b164d9/00602567285588.rgb.jpg/100x100bb.jpg",
         "e561f7c5-5c58-39d7-8fb8-da2a29a47fdd": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/ce/34/da/ce34da6c-ed85-9637-fdd8-eacf075591de/00602567289012.rgb.jpg/100x100bb.jpg",
+        "b7964886-be4a-454f-afa0-8f9517df17ee": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/17/ff/81/17ff815a-aece-1e55-de13-020baa0d081e/00602577308314.rgb.jpg/100x100bb.jpg",
         "37d42391-4a29-35c3-8dc9-8dc8503fca6e": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/40/59/82/4059824d-da6a-51fb-10d4-bd647bcccd5f/00602567289043.rgb.jpg/100x100bb.jpg",
         "0fa23bf0-83f1-34f1-b2e3-c12b9098265e": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/15/4b/bf/154bbf6a-780f-44fc-5db7-a2112a689c1e/00602567289135.rgb.jpg/100x100bb.jpg",
         "b6ed241a-3b86-48fa-ad4d-72424fbf786d": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/92/d4/e5/92d4e598-9c8b-f57f-ec77-c51060eaae64/00602567292296.rgb.jpg/100x100bb.jpg",
@@ -2685,7 +2712,7 @@
       }
     },
     "inner-circle": {
-      "fetchedAt": "2026-10-31T23:00:40.958Z",
+      "fetchedAt": "2026-12-21T17:00:02.617Z",
       "via": "id",
       "checked": [
         "2fa2260f-d486-3013-83ff-72894a53c64d",
@@ -2717,7 +2744,8 @@
         "9bc1daec-6f94-4dc5-9468-810f13e86164",
         "4cbe9a91-9280-48c7-9796-185cbe81f8ac",
         "5108cc79-0857-483d-a598-a5b069e053fd",
-        "3a41b679-7578-4838-94e1-a5fc88aae276"
+        "3a41b679-7578-4838-94e1-a5fc88aae276",
+        "8b0cdc03-1115-4fdd-9c1d-846314d54c16"
       ],
       "covers": {
         "c7e4abc2-5057-3c0c-a5fb-7a44a56b0129": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/df/ff/66/dfff66c2-0633-9bae-5ff4-f5c154823dec/20UMGIM21999.rgb.jpg/100x100bb.jpg",
@@ -3209,7 +3237,7 @@
       }
     },
     "kelley-stoltz": {
-      "fetchedAt": "2026-10-31T23:01:36.124Z",
+      "fetchedAt": "2026-12-21T17:00:05.766Z",
       "via": "id",
       "checked": [
         "c4b1c47d-64ee-358a-990d-eb4bab7c7f4f",
@@ -3229,7 +3257,8 @@
         "c804f98d-b242-499f-a15a-de6d18191f60",
         "8f834bdd-de14-4408-9bb0-0397b4d9aa51",
         "a6a4ebd6-dd5d-4ba2-a47d-8529a6cf8eb9",
-        "08e196f7-6489-479e-850d-3f0e03d13713"
+        "08e196f7-6489-479e-850d-3f0e03d13713",
+        "6e0b134f-30be-49ed-933b-6b8057628e68"
       ],
       "covers": {
         "49ac1df5-552c-3341-a09d-1c71259684a4": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/4d/b7/0c/4db70c18-4b6c-6b56-98fa-a70bba26b06e/9332727001918_cover.jpg/100x100bb.jpg",
@@ -3245,7 +3274,8 @@
         "c804f98d-b242-499f-a15a-de6d18191f60": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/28/aa/6e/28aa6e6c-ccd2-d1a3-88cb-39a55d9768c3/5060446124802.jpg/100x100bb.jpg",
         "8f834bdd-de14-4408-9bb0-0397b4d9aa51": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/bf/34/92/bf349236-9dba-2f39-5056-fad93dc7abe1/5060446128916.jpg/100x100bb.jpg",
         "a6a4ebd6-dd5d-4ba2-a47d-8529a6cf8eb9": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/37/6a/ca/376aca82-f811-9cb8-2fdb-c0df57983165/657628444213.jpg/100x100bb.jpg",
-        "08e196f7-6489-479e-850d-3f0e03d13713": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/fb/36/20fb36e8-7eca-a8f7-958b-47deac0bfbfd/769152436944.jpg/100x100bb.jpg"
+        "08e196f7-6489-479e-850d-3f0e03d13713": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/fb/36/20fb36e8-7eca-a8f7-958b-47deac0bfbfd/769152436944.jpg/100x100bb.jpg",
+        "6e0b134f-30be-49ed-933b-6b8057628e68": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b3/1d/4f/b31d4f2b-0d2f-1b72-55bd-0f96c15d1d13/769152441580.jpg/100x100bb.jpg"
       }
     },
     "kelly-lee-owens": {
@@ -3309,13 +3339,15 @@
       }
     },
     "klangphonics": {
-      "fetchedAt": "2026-10-31T23:01:53.101Z",
+      "fetchedAt": "2026-12-21T17:00:08.960Z",
       "via": "id",
       "checked": [
-        "40564565-3b4a-4e16-8194-3f3b50d401a8"
+        "40564565-3b4a-4e16-8194-3f3b50d401a8",
+        "ca156911-666b-4a51-b21d-b50a9f4aaaf8"
       ],
       "covers": {
-        "40564565-3b4a-4e16-8194-3f3b50d401a8": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a1/f9/66/a1f9665f-3d5e-38da-1009-0b79a57441e9/cover.jpg/100x100bb.jpg"
+        "40564565-3b4a-4e16-8194-3f3b50d401a8": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a1/f9/66/a1f9665f-3d5e-38da-1009-0b79a57441e9/cover.jpg/100x100bb.jpg",
+        "ca156911-666b-4a51-b21d-b50a9f4aaaf8": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/24/a4/f6/24a4f6eb-5f99-d42e-ddb0-1808e1ee2fb1/cover.jpg/100x100bb.jpg"
       }
     },
     "kraftwerk": {
@@ -3564,6 +3596,34 @@
         "336fa722-4dd1-4e25-b514-666062e7a99b": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/41/22/0a/41220ac5-e6da-3425-02d4-596d8d639747/Dirty_Rice_hi-res.jpg/100x100bb.jpg",
         "d6fba83e-4188-459b-ad22-478ec45b27a3": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/33/7d/23/337d23c5-124c-a60c-4d81-a225887adcef/MadCad_fat998_3000pxl.jpg/100x100bb.jpg",
         "c5e2709f-1d5c-4f42-92f7-7068fc4cae42": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/ce/60/6d/ce606d7a-4b5b-2aec-8a8f-40fd5470f207/cover.jpg/100x100bb.jpg"
+      }
+    },
+    "mahones": {
+      "fetchedAt": "2026-12-21T17:00:12.155Z",
+      "via": "id",
+      "checked": [
+        "ae422a65-4f34-3797-83e4-03c864da651c",
+        "b7711bd5-79d8-399a-9e80-94da9cea2bc3",
+        "b9be8e21-28b7-30b7-b36a-323ebfb3a4c3",
+        "5914b727-7ff6-365c-b740-33b4bbc760c7",
+        "9ae9a231-f143-30d1-b6b8-d5ac7ccd3e3d",
+        "a85a9136-0bb8-44c5-ab6f-e1714c44c8ec",
+        "843289da-ed4b-42d5-8b9d-3cc652245635",
+        "a958a03a-93e7-4c52-be68-ed84a3d29995",
+        "d76c6d7b-573b-4326-bee7-f6f9721a4b0e",
+        "7f4d63bf-cd9e-4ab2-bda2-37d10a2a903e",
+        "82c5ae90-62c4-426b-a4fe-d86f1f6d974f"
+      ],
+      "covers": {
+        "ae422a65-4f34-3797-83e4-03c864da651c": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/17/e8/2c/17e82c1a-20a2-fb42-d6ba-bf23d331761b/620638066928_cover.jpg/100x100bb.jpg",
+        "b7711bd5-79d8-399a-9e80-94da9cea2bc3": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/c8/9c/bec89ce7-5254-1cf8-7470-bc7e1d5fa4f4/620638054024_cover.jpg/100x100bb.jpg",
+        "b9be8e21-28b7-30b7-b36a-323ebfb3a4c3": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ea/5c/ef/ea5cef20-9a40-3d6a-d223-8493ad3c908a/620638503928_cover.jpg/100x100bb.jpg",
+        "5914b727-7ff6-365c-b740-33b4bbc760c7": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/62/1e/e2/621ee2ff-b5bd-ed1e-15d6-44b20fac51be/620638503720_cover.jpg/100x100bb.jpg",
+        "9ae9a231-f143-30d1-b6b8-d5ac7ccd3e3d": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/79/2f/ce/792fce1c-532c-d094-1a6d-6b0fe6ea5fd7/620638054123_cover.jpg/100x100bb.jpg",
+        "a85a9136-0bb8-44c5-ab6f-e1714c44c8ec": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/61/85/f9/6185f9c3-f2a0-dbcd-29de-eb142e7a8d34/620638053522_cover.jpg/100x100bb.jpg",
+        "843289da-ed4b-42d5-8b9d-3cc652245635": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/c6/26/83c6268d-33cf-216a-6526-15090175c41e/620638056820_cover.jpg/100x100bb.jpg",
+        "7f4d63bf-cd9e-4ab2-bda2-37d10a2a903e": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/53/cb/f5/53cbf5c0-5ba4-dbfa-c73d-6877e6952c4d/620638071625_cover.jpg/100x100bb.jpg",
+        "82c5ae90-62c4-426b-a4fe-d86f1f6d974f": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ac/ed/c2/acedc241-7d12-0ba0-e591-98d5f152e3db/620638079522_cover.jpg/100x100bb.jpg"
       }
     },
     "marc-almond": {
@@ -4559,26 +4619,26 @@
       }
     },
     "shinehead": {
-      "fetchedAt": "2026-10-31T23:12:45.646Z",
+      "fetchedAt": "2026-12-21T17:00:15.302Z",
       "via": "id",
       "checked": [
         "a8531786-de2e-4e0a-b79e-30ff2ae9c246",
         "92d5a3a1-a2c4-33cc-80ea-3e58ba4d0cbd",
-        "d64c1e5d-f167-44d1-8834-2965e94af35b",
         "242d977c-d1ff-3daf-ba51-a979f7ae64a8",
         "b9bea7ad-f879-43b5-a5f3-225e99d06938",
         "25f6271b-a719-4dcd-916f-141712c82acb",
         "dfdf7d7e-6172-398f-bf0b-65008fba8605",
-        "348089db-0703-3d9e-b50a-8e2953dbd678"
+        "348089db-0703-3d9e-b50a-8e2953dbd678",
+        "18476e94-8797-3b87-bb86-d8bfafc87475"
       ],
       "covers": {
         "92d5a3a1-a2c4-33cc-80ea-3e58ba4d0cbd": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/8a/da/0b/8ada0b69-a1b6-da00-89c4-0a79530e62f6/mzi.tqfflors.jpg/100x100bb.jpg",
-        "d64c1e5d-f167-44d1-8834-2965e94af35b": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/8a/da/0b/8ada0b69-a1b6-da00-89c4-0a79530e62f6/mzi.tqfflors.jpg/100x100bb.jpg",
         "242d977c-d1ff-3daf-ba51-a979f7ae64a8": "https://is1-ssl.mzstatic.com/image/thumb/Music/7d/a8/b9/mzi.ghskggfz.jpg/100x100bb.jpg",
         "b9bea7ad-f879-43b5-a5f3-225e99d06938": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8a/29/90/8a2990ed-95cc-8e52-38a0-2bbdfb52d506/s06.pqgjbwex.jpg/100x100bb.jpg",
         "25f6271b-a719-4dcd-916f-141712c82acb": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/00/2f/b0/002fb03f-2aa9-5926-8b19-68d16d76cad9/842474195345.jpg/100x100bb.jpg",
         "dfdf7d7e-6172-398f-bf0b-65008fba8605": "https://is1-ssl.mzstatic.com/image/thumb/Music/c8/d8/d5/mzi.qzqtixkf.jpg/100x100bb.jpg",
-        "348089db-0703-3d9e-b50a-8e2953dbd678": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ad/9b/a3/ad9ba3d1-2633-5997-10be-e1198fd262e3/054645155465.jpg/100x100bb.jpg"
+        "348089db-0703-3d9e-b50a-8e2953dbd678": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ad/9b/a3/ad9ba3d1-2633-5997-10be-e1198fd262e3/054645155465.jpg/100x100bb.jpg",
+        "18476e94-8797-3b87-bb86-d8bfafc87475": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/73/78/f7/7378f70b-2f4a-fbc5-e32f-82d01525a72e/5056495187325_1.jpg/100x100bb.jpg"
       }
     },
     "sin-ad-o-connor": {
