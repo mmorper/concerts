@@ -711,6 +711,63 @@
           "label": "Wikipedia: Yazoo"
         }
       ]
+    },
+    {
+      "id": "joe-jackson-twice-on-june-10-and-wolftrap-twice-on-june-10",
+      "title": "Joe Jackson twice on June 10, and Wolftrap twice on June 10",
+      "finding": "Four of my shows fall on June 10: The Go-Go's at Wolftrap in 2011, Royal Blood at 9:30 Club in 2015, Joe Jackson at Wolftrap in 2017 and Joe Jackson at Orpheum Theatre in 2022. That means I saw Joe Jackson twice, five years apart to the day, at two different venues. The 2017 show was also my second June 10 at Wolftrap.",
+      "shows": [
+        "2011-06-10",
+        "2015-06-10",
+        "2017-06-10",
+        "2022-06-10"
+      ],
+      "overlap": "\"Same date, same venue, years apart\" covers dates that repeat at one venue and may already include the Wolftrap pair. This one is about the same act on the same date at two different venues.",
+      "questions": [
+        "Did you notice the date matched when you went to the 2022 Joe Jackson show, or only afterwards?",
+        "Who were you with at each of the two Joe Jackson shows?"
+      ],
+      "toCheck": [],
+      "status": "proposed",
+      "proposedOn": "2026-12-21"
+    },
+    {
+      "id": "the-only-january-show-duran-duran-on-new-year-s-day",
+      "title": "The only January show, Duran Duran on New Year's Day",
+      "finding": "Only one show in my archive falls in January: Duran Duran at MGM National Harbor on January 1, 2017.",
+      "shows": [
+        "2017-01-01"
+      ],
+      "overlap": "\"Notorious, from Duran Duran and from Nile Rodgers\" uses Duran Duran nights for a song, and \"Eight years of shows around Washington\" may touch this night. Neither is about January being otherwise empty.",
+      "questions": [
+        "What got you out to a show on New Year's Day that year?",
+        "Is there a reason you know of that January has otherwise stayed empty?"
+      ],
+      "toCheck": [
+        "Whether Duran Duran also played MGM National Harbor the night before, on New Year's Eve 2016"
+      ],
+      "status": "proposed",
+      "proposedOn": "2026-12-21"
+    },
+    {
+      "id": "bandits-of-the-acoustic-revolution-then-streetlight-manifest",
+      "title": "Bandits of the Acoustic Revolution, then Streetlight Manifesto ten weeks later",
+      "finding": "I saw Bandits of the Acoustic Revolution on a bill on May 18, 2019, and Streetlight Manifesto at House of Blues Anaheim on July 30, 2019. In my setlists, Streetlight Manifesto played three songs credited to Bandits of the Acoustic Revolution: It's a Wonderful Life, Here's to Life and Intro: This Is a Call to Arms.",
+      "shows": [
+        "2019-05-18",
+        "2019-07-30"
+      ],
+      "overlap": "",
+      "questions": [
+        "Did you already know the two acts were connected when you went to the Bandits of the Acoustic Revolution show?",
+        "Did the first of these shows lead you to buy a ticket for the second?"
+      ],
+      "toCheck": [
+        "Whether Streetlight Manifesto and Bandits of the Acoustic Revolution share members or a songwriter",
+        "Which of the two acts first released It's a Wonderful Life and Here's to Life"
+      ],
+      "status": "proposed",
+      "proposedOn": "2026-12-21"
     }
   ]
 }
