@@ -1,6 +1,39 @@
 {
-  "generatedAt": "2026-12-09T11:01:51.568Z",
+  "generatedAt": "2026-12-21T22:04:54.372Z",
   "posts": [
+    {
+      "slug": "otd-2026-12-21",
+      "day": "12-21",
+      "showDate": "1991-12-21",
+      "age": 35,
+      "artist": "Siouxsie and the Banshees",
+      "artistNormalized": "siouxsie-and-the-banshees",
+      "venue": "Universal Amphitheater",
+      "venueNormalized": "universal-amphitheater",
+      "city": "Los Angeles",
+      "score": 78,
+      "imageUrl": "https://r2.theaudiodb.com/images/media/artist/thumb/rvqpuy1348109917.jpg",
+      "tier": 2,
+      "source": "artist-audiodb",
+      "url": "https://concerts.morperhaus.org/?scene=artists&artist=siouxsie-and-the-banshees&show=1991-12-21",
+      "also": [
+        {
+          "showDate": "2002-12-21",
+          "age": 24,
+          "artist": "The Brian Setzer Orchestra",
+          "artistNormalized": "the-brian-setzer-orchestra",
+          "venue": "Universal Amphitheater",
+          "city": "Los Angeles"
+        }
+      ],
+      "cardPath": "public/og/on-this-day/otd-2026-12-21.png",
+      "social": {
+        "hook": "I saw Siouxsie and the Banshees in 1991 and The Brian Setzer Orchestra in 2002, both on December 21.",
+        "caption": "35 years ago today my girlfriend, now my wife, and I saw Siouxsie and the Banshees at Universal Amphitheater. 24 years ago today we were back there for The Brian Setzer Orchestra.",
+        "authoredAt": "2026-12-21T22:04:54.372Z"
+      },
+      "publishedAt": "2026-12-21T22:04:54.372Z"
+    },
     {
       "slug": "otd-2026-12-09",
       "day": "12-09",
