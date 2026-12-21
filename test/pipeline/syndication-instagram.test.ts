@@ -50,7 +50,7 @@ class FakeHost implements CardHost {
 interface Call { method: string; url: string; body?: string }
 
 /** A Graph API stand-in: routes by method + path, records every call. */
-function fakeGraph(opts: { recent?: Array<{ id: string; caption?: string }>; statuses?: string[]; failDelete?: boolean; deletedByHand?: boolean; getFails?: boolean } = {}) {
+function fakeGraph(opts: { recent?: Array<{ id: string; caption?: string }>; statuses?: string[]; failDelete?: boolean; getFails?: boolean; pages?: Array<Array<{ id: string }>>; rawPages?: (i: number) => unknown } = {}) {
   const calls: Call[] = [];
   const statuses = [...(opts.statuses ?? ["IN_PROGRESS", "FINISHED"])];
   const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status });
@@ -59,15 +59,22 @@ function fakeGraph(opts: { recent?: Array<{ id: string; caption?: string }>; sta
     const method = init?.method ?? "GET";
     calls.push({ method, url: url.toString(), body: init?.body ? String(init.body) : undefined });
     const p = url.pathname;
+    if (method === "GET" && p.endsWith("/123/media") && opts.getFails) return json({ error: { message: "Error validating access token", code: 190 } }, 400);
+    if (method === "GET" && p.endsWith("/123/media") && opts.rawPages) {
+      const after = url.searchParams.get("after");
+      return json(opts.rawPages(after ? Number(after) : 0));
+    }
+    if (method === "GET" && p.endsWith("/123/media") && opts.pages) {
+      const after = url.searchParams.get("after");
+      const i = after ? Number(after) : 0;
+      return json({ data: opts.pages[i], ...(i + 1 < opts.pages.length ? { paging: { cursors: { after: String(i + 1) }, next: "more" } } : {}) });
+    }
     if (method === "GET" && p.endsWith("/123/media")) return json({ data: opts.recent ?? [] });
     if (method === "POST" && p.endsWith("/123/media")) return json({ id: "container-1" });
     if (method === "GET" && p.endsWith("/container-1")) return json({ status_code: statuses.shift() ?? "FINISHED" });
     if (method === "POST" && p.endsWith("/123/media_publish")) return json({ id: "media-9" });
-    if (method === "GET" && p.endsWith("/media-9") && opts.deletedByHand)
-      return json({ error: { message: "Unsupported get request. Object with ID 'media-9' does not exist, cannot be loaded due to missing permissions, or does not support this operation", code: 100 } }, 400);
-    if (method === "GET" && p.endsWith("/media-9") && opts.getFails) return json({ error: { message: "Error validating access token", code: 190 } }, 400);
     if (method === "GET" && p.endsWith("/media-9")) return json({ permalink: "https://instagram.com/p/x" });
-    if (method === "DELETE") return opts.failDelete ? json({ error: "unsupported" }, 400) : json({ success: true });
+    if (method === "DELETE") return opts.failDelete ? json({ error: { message: "(#10) Insufficient permissions to access this data", code: 10 } }, 400) : json({ success: true });
     return json({ error: "unexpected" }, 500);
   }) as typeof fetch;
   return { calls, impl };
@@ -155,7 +162,8 @@ describe("InstagramAdapter", () => {
   });
 
   it("asks for a manual delete when the API will not delete", async () => {
-    const graph = fakeGraph({ failDelete: true });
+    // The post is still on the account, on the second page of its media.
+    const graph = fakeGraph({ failDelete: true, pages: [[{ id: "media-1" }], [{ id: "media-9" }]] });
     const entry = { slug: "ig-test", platform: "instagram", status: "posted", uri: "media-9" } as LedgerEntry;
     await expect(new InstagramAdapter({ host: new FakeHost(), fetchImpl: graph.impl }).retract(entry)).rejects.toThrow(
       /Manual action needed.*media-9/
@@ -163,7 +171,9 @@ describe("InstagramAdapter", () => {
   });
 
   it("treats a post already deleted in the app as retracted", async () => {
-    const graph = fakeGraph({ failDelete: true, deletedByHand: true });
+    // Deleted in the app: Graph refuses the DELETE exactly as it does for a live post, and
+    // only the account's media list, read to the end, shows it is gone (2026-12-20).
+    const graph = fakeGraph({ failDelete: true, pages: [[{ id: "media-1" }], [{ id: "media-2" }]] });
     const entry = { slug: "ig-test", platform: "instagram", status: "posted", uri: "media-9" } as LedgerEntry;
     await expect(new InstagramAdapter({ host: new FakeHost(), fetchImpl: graph.impl }).retract(entry)).resolves.toBeUndefined();
   });
@@ -173,6 +183,21 @@ describe("InstagramAdapter", () => {
     const entry = { slug: "ig-test", platform: "instagram", status: "posted", uri: "media-9" } as LedgerEntry;
     await expect(new InstagramAdapter({ host: new FakeHost(), fetchImpl: graph.impl }).retract(entry)).rejects.toThrow(/Manual action needed/);
   });
+
+  // QA round 1 on PR 833: "gone" must be proved by a list read to its end, never assumed.
+  const cantTell: Array<[string, (i: number) => unknown]> = [
+    ["an answer with no data list", () => ({})],
+    ["an empty list", () => ({ data: [] })],
+    ["a next page with no cursor to reach it", () => ({ data: [{ id: "media-1" }], paging: { next: "more" } })],
+    ["a list longer than the page cap", (i) => ({ data: [{ id: `other-${i}` }], paging: { cursors: { after: String(i + 1) }, next: "more" } })],
+  ];
+  for (const [label, rawPages] of cantTell) {
+    it(`still stops on ${label}`, async () => {
+      const graph = fakeGraph({ failDelete: true, rawPages });
+      const entry = { slug: "ig-test", platform: "instagram", status: "posted", uri: "media-9" } as LedgerEntry;
+      await expect(new InstagramAdapter({ host: new FakeHost(), fetchImpl: graph.impl }).retract(entry)).rejects.toThrow(/Manual action needed/);
+    });
+  }
 
   it("retracts normally when the API does delete", async () => {
     const graph = fakeGraph();
