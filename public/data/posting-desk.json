@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T10:51:44.549Z",
+  "generatedAt": "2026-12-23T11:53:44.454Z",
   "zone": "America/Los_Angeles",
   "queue": [
     {
@@ -148,21 +148,6 @@
     }
   ],
   "deliveries": [
-    {
-      "slug": "otd-2026-12-09",
-      "channel": "bluesky",
-      "at": "2026-12-09T11:04:11.466Z"
-    },
-    {
-      "slug": "otd-2026-12-09",
-      "channel": "mastodon",
-      "at": "2026-12-09T11:04:51.043Z"
-    },
-    {
-      "slug": "otd-2026-12-09",
-      "channel": "instagram",
-      "at": "2026-12-09T11:06:13.904Z"
-    },
     {
       "slug": "three-long-gaps-and-the-busy-year-after-the-third",
       "channel": "bluesky",
