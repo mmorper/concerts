@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T23:23:52.172Z",
+  "updatedAt": "2026-12-24T02:55:33.563Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -60,31 +60,32 @@
     },
     {
       "slug": "brian-setzer-under-four-act-names",
-      "hash": "2b18a035f16e6b68",
-      "checkedAt": "2026-12-17T07:08:33.160Z",
+      "hash": "9028ec94f17c9610",
+      "checkedAt": "2026-12-24T02:55:33.562Z",
       "issues": [
         {
           "field": "hook",
           "sentence": "I have seen Brian Setzer under four different act names, and my wife was with me every time.",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "Fact sheet supports only three Setzer billings: 'The Brian Setzer Orchestra' (7 shows), 'Brian Setzer' (Wiltern 2024-02-27), and 'Brian Setzer ’68 Comeback Special' (2000-11-17 guest join). No fourth act name is documented.",
-          "replacement": "I have seen Brian Setzer under three different act names, and my wife was with me every time."
+          "evidence": "Owner-confirmed personal facts state the owner married in July 1995 and that before then his companion was his girlfriend, not his wife; the 1995-03-26 Brian Setzer Orchestra show at Hard Rock Cafe Newport Beach predates the marriage, so 'wife every time' is false.",
+          "replacement": "I have seen Brian Setzer under four different act names, with my girlfriend-turned-wife by my side nearly every time."
         },
         {
           "field": "hook",
-          "sentence": "and my wife was with me every time",
-          "kind": "personal-invented",
-          "severity": "review",
-          "evidence": "Owner-confirmed facts only establish marriage in July 1995 and girlfriend status before that; the fact sheet does not confirm her attendance at every one of the seven Setzer shows."
+          "sentence": "I have seen Brian Setzer under four different act names, and my wife was with me every time.",
+          "kind": "invented-number",
+          "severity": "must-fix",
+          "evidence": "Fact sheet only documents three distinct act names tied to Brian Setzer: The Brian Setzer Orchestra, Brian Setzer '68 Comeback Special, and Brian Setzer (solo at The Wiltern); 'the Nashvillians' in the caption has no basis in the fact sheet, so 'four' is unsupported.",
+          "replacement": "I have seen Brian Setzer under three different act names, and my wife was with me every time."
         },
         {
           "field": "caption",
           "sentence": "The Brian Setzer Orchestra, the ’68 Comeback Special, the Nashvillians and Brian Setzer on his own.",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "No act called 'the Nashvillians' appears anywhere in the fact sheet's Setzer show listings or discography.",
-          "replacement": "The Brian Setzer Orchestra, the ’68 Comeback Special, and Brian Setzer on his own."
+          "evidence": "No act called 'the Nashvillians' appears anywhere in the fact sheet's show listings for Brian Setzer, Stray Cats, or Lee Rocker.",
+          "replacement": "The Brian Setzer Orchestra, the '68 Comeback Special, and Brian Setzer on his own."
         }
       ]
     },
