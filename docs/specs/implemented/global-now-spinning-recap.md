@@ -84,7 +84,8 @@ tell.
   `429` on 2026-12-25, while the house's own allowance was unused. While the Pi isn't connected, the
   schedule waits.
 - A record that leaves the collection stays on the plays from before it left.
-- The collection never leaves the Worker except as the record named on each exported play. Health
+- The collection passes through the Pi, which keeps none of it, and otherwise leaves the Worker only
+  as the record named on each exported play. Health
   carries `shelf: { records, listedAt, missing }`: counts and a time.
 
 **Add to the shelf** (owner, 2026-12-25). When the songs come from a record that isn't in the

@@ -200,8 +200,9 @@ export class NowSpinningRoom {
       case "/shelf/rematch":
         return json({ more: write(() => rematch(sql)) });
       case "/shelf/guess": {
-        const { want, guess } = body as { want: Wanted; guess: Guess | null | "failed" };
-        const news = write(() => (setMeta(sql, "guessing_since", null), putGuess(sql, want, guess, nowIso)));
+        const { want, guess } = body as { want: Wanted; guess: Guess | null | "failed" | "unasked" };
+        // "unasked": the Pi dropped off, so this guess is still to be made.
+        const news = write(() => (setMeta(sql, "guessing_since", null), guess !== "unasked" && putGuess(sql, want, guess, nowIso)));
         if (news) await this.pushShelf();
         return json({ ok: true });
       }
@@ -332,7 +333,12 @@ export class NowSpinningRoom {
     if (this.relay.owns(ws)) this.relay.message(data);
   }
 
+  async webSocketError(ws: WebSocket): Promise<void> {
+    this.relay.closed(ws);
+  }
+
   async webSocketClose(ws: WebSocket, code: number, reason: string): Promise<void> {
+    this.relay.closed(ws);
     try {
       ws.close(code, reason);
     } catch {

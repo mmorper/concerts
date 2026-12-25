@@ -307,7 +307,31 @@ describe("reading Discogs", () => {
   it("waits, without counting it as a try, while the Pi isn't connected", async () => {
     const s = setup(() => 500, { listedAt: null, relay: false }, [1]);
     await s.run("t");
-    expect([s.asked, s.sent]).toEqual([[], {}]);
+    expect([s.asked, s.sent]).toEqual([[], { "/shelf/rematch": {} }]);
+  });
+
+  it("keeps the covers and the guess as they were when the Pi drops off", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const run = async (answers: Record<string, unknown>, says: "offline" | "lost" | number) => {
+      const sent: Record<string, unknown> = {};
+      const room = async (path: string, body?: unknown) => {
+        if (path === "/shelf") return { listedAt: T, relay: true };
+        if (path.startsWith("/shelf/missing")) return [];
+        if (body === undefined) return answers[path] ?? null;
+        sent[path] = body;
+        return { more: false };
+      };
+      await refreshShelf("t", room, async () => (typeof says === "number" ? { status: says, body: "" } : says), true, Date.parse(T), async () => {});
+      return sent;
+    };
+    const stale = { "/shelf/stale": { id: 1, paths: ["/releases/1"] } };
+    expect((await run(stale, "offline"))["/shelf/covers"]).toBeUndefined();
+    expect((await run(stale, "lost"))["/shelf/covers"]).toBeUndefined();
+    expect((await run(stale, 404))["/shelf/covers"]).toEqual({ id: 1, covers: [null] });
+    const want = { "/shelf/wanted": { artist: "The Paper Lanterns", songs: [{ title: "Harbor", keys: ["harbor"] }], owned: [], skip: [] } };
+    expect((await run(want, "offline"))["/shelf/guess"]).toMatchObject({ guess: "unasked" });
+    expect((await run(want, 500))["/shelf/guess"]).toMatchObject({ guess: "failed" });
+    log.mockRestore();
   });
 
   it("holds nothing against a release when the Pi drops off midway", async () => {

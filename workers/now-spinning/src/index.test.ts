@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { handle, refresh, resetManifestCache, type Env } from "./index.js";
-import { fromResponse } from "./relay.js";
+import { fromResponse, Relay } from "./relay.js";
 import { NowSpinningRoom } from "./room.js";
 import { FIXTURE_DIR } from "./test-loader.js";
 import { fakeSql } from "./test-sql.js";
@@ -55,7 +55,7 @@ function makeEnv(overrides: Partial<Env> = {}) {
     storage,
     getWebSockets: (tag?: string) => sockets.filter((s) => !tag || s.tags.includes(tag)).map((s) => s.ws),
     getTags: (ws: WebSocket) => sockets.find((s) => s.ws === ws)?.tags ?? [],
-    acceptWebSocket: () => {},
+    acceptWebSocket: (ws: WebSocket, tags: string[] = []) => void sockets.push({ ws, tags }),
     setWebSocketAutoResponse: (pair: FakePair) => (autoResponse.pair = pair),
   } as unknown as DurableObjectState;
   const roomObj = new NowSpinningRoom(ctx, {
@@ -91,7 +91,7 @@ function makeEnv(overrides: Partial<Env> = {}) {
     },
   };
   sockets.push({ ws: pi as unknown as WebSocket, tags: ["relay"] });
-  return { env, storage, roomObj, autoResponse, sockets, pi, heardByPi };
+  return { env, storage, ctx, roomObj, autoResponse, sockets, pi, heardByPi };
 }
 
 const req = (path: string, init: RequestInit & { token?: string } = {}) => {
@@ -364,6 +364,30 @@ describe("the relay to Discogs through the Pi", () => {
     }
   });
 
+  it("uses the newest connection, and lets go of the last one", async () => {
+    const { ctx, sockets } = makeEnv();
+    sockets.length = 0;
+    const relay = new Relay(ctx);
+    const socket = () => {
+      const ws = { readyState: 1, asked: 0, send: () => void ws.asked++, close: () => void (ws.readyState = 2) };
+      return ws;
+    };
+    const [first, second] = [socket(), socket()];
+    const ws = (s: unknown) => s as WebSocket;
+    expect(relay.online).toBe(false);
+    relay.accept(ws(first));
+    expect([relay.online, relay.owns(ws(first))]).toEqual([true, true]);
+    const old = relay.send(ask);
+    relay.accept(ws(second));
+    const current = relay.send(ask);
+    expect([first.asked, second.asked, first.readyState]).toEqual([1, 1, 2]);
+    // The old one's request is over at once; the new one's isn't.
+    relay.closed(ws(first));
+    expect(await Promise.race([current.then(() => "current"), old])).toBe("lost");
+    relay.closed(ws(second));
+    expect(await current).toBe("lost");
+  });
+
   it("never listens to a display", async () => {
     const { roomObj, sockets, pi } = makeEnv();
     const display = { readyState: 1, send: vi.fn() } as unknown as WebSocket;
@@ -387,7 +411,7 @@ describe("adding a record from the TV", () => {
 
   /** An invented Discogs that keeps what it's told, and five songs played from a record he lacks. */
   async function played(overrides: Partial<Env> = {}) {
-    const { env, storage, pi, heardByPi } = makeEnv({ DISCOGS_TOKEN: "t", NOW_SPINNING_SHELF_TOKEN: SHELF, ...overrides });
+    const { env, storage, roomObj, pi, heardByPi } = makeEnv({ DISCOGS_TOKEN: "t", NOW_SPINNING_SHELF_TOKEN: SHELF, ...overrides });
     const site = globalThis.fetch;
     const discogs = { instances: [] as number[], writes: [] as string[], fail: 0, drop: false };
     vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
@@ -411,7 +435,7 @@ describe("adding a record from the TV", () => {
     for (const [i, title] of songs.entries()) await handle(post({ event: "track", artist: "Depeche Mode", title, shazamId: String(i) }), env);
     for (let i = 0; i < 3; i++) await refresh(env, async () => {}); // the list, the track lists, the guess
     const state = async () => (await (await handle(req("/api/now-spinning", { token: DISPLAY }), env)).json()) as State;
-    return { env, storage, discogs, state, pi, heardByPi };
+    return { env, storage, roomObj, discogs, state, pi, heardByPi };
   }
 
   it("offers it while it plays, adds it when he says so, and takes it back out", async () => {
@@ -458,6 +482,26 @@ describe("adding a record from the TV", () => {
     expect(log.mock.calls).toEqual([["now-spinning: a shelf add failed (Discogs answered 500)"]]);
     log.mockRestore();
     expect((await state()).shelf).toMatchObject({ count: 1, now: id });
+  });
+
+  it("says an add got no answer, not that it wasn't sent, when the Pi drops off during it", async () => {
+    const { env, roomObj, discogs, state, pi } = await played();
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const send = pi.send;
+    pi.send = (text) => {
+      if ((JSON.parse(text) as { method: string }).method !== "POST") return send(text);
+      discogs.instances = [777];
+      pi.readyState = 3;
+      void roomObj.webSocketError(pi as unknown as WebSocket);
+    };
+    const id = (await state()).shelf!.now;
+    expect((await handle(say({ id, answer: "add" }), env)).status).toBe(502);
+    expect(log.mock.calls).toEqual([["now-spinning: a shelf add failed (no answer from Discogs)"]]);
+    log.mockRestore();
+    // Asked again, it finds the copy rather than adding another.
+    pi.readyState = 1;
+    expect(await (await handle(say({ id, answer: "add" }), env)).json()).toMatchObject({ ok: true, count: 2 });
+    expect(discogs.writes).toEqual([]);
   });
 
   it("asks nothing while the Pi is away, and carries on when it's back", async () => {

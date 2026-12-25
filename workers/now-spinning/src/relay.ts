@@ -32,7 +32,7 @@ export type Send = (req: RelayRequest) => Promise<RelayAnswer>;
 
 /** The room's end: the Pi's socket, and the requests still waiting for an answer. */
 export class Relay {
-  private readonly waiting = new Map<string, (a: RelayAnswer) => void>();
+  private readonly waiting = new Map<string, { ws: WebSocket; done: (a: RelayAnswer) => void }>();
 
   constructor(private readonly ctx: DurableObjectState) {}
 
@@ -71,13 +71,18 @@ export class Relay {
         resolve(a);
       };
       const timer = setTimeout(() => done("lost"), req.timeoutMs + GRACE_MS);
-      this.waiting.set(id, done);
+      this.waiting.set(id, { ws, done });
       try {
         ws.send(JSON.stringify({ id, ...req }));
       } catch {
         done("offline");
       }
     });
+  }
+
+  /** A socket ended: what it was asked won't be answered. */
+  closed(ws: WebSocket): void {
+    for (const w of [...this.waiting.values()]) if (w.ws === ws) w.done("lost");
   }
 
   message(data: string | ArrayBuffer): void {
@@ -90,7 +95,7 @@ export class Relay {
     } catch {
       return;
     }
-    const done = this.waiting.get(String(head?.id));
+    const done = this.waiting.get(String(head?.id))?.done;
     if (!done) return; // Too late.
     const status = Number(head?.status);
     done(status >= 200 && status <= 599 ? { status, body: data.slice(end + 1) } : "lost");

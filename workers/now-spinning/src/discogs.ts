@@ -112,7 +112,11 @@ export async function refreshShelf(
 
   try {
     const status = (await inRoom("/shelf")) as ShelfStatus & { listTriedAt?: string | null; relay: boolean };
-    if (!status.relay) return;
+    if (!status.relay) {
+      // Matching plays to the records already here needs nothing from Discogs.
+      await inRoom("/shelf/rematch", {});
+      return;
+    }
     const since = (iso: string | null | undefined) => (iso ? nowMs - Date.parse(iso) : Infinity);
     if (since(status.listedAt) >= LIST_EVERY_MS && since(status.listTriedAt) >= LIST_RETRY_MS) {
       await inRoom("/shelf/listing", {});
@@ -157,12 +161,13 @@ export async function refreshShelf(
 
     const want = (await inRoom("/shelf/wanted")) as Wanted | null;
     if (want) {
-      let found: Guess | null | "failed" = "failed";
+      let found: Guess | null | "failed" | "unasked" = "failed";
       let error: unknown = null;
       try {
         found = await guess(get, want.artist, want.songs, want.owned, want.skip);
       } catch (e) {
         error = e;
+        if (e instanceof OfflineError) found = "unasked";
       }
       await inRoom("/shelf/guess", { want, guess: found });
       if (error) throw error;
@@ -171,8 +176,16 @@ export async function refreshShelf(
     const stale = (await inRoom("/shelf/stale")) as { id: number; paths: string[] } | null;
     if (stale) {
       const covers: (string | null)[] = [];
-      // A cover that can't be read is dropped: the TV draws a sleeve instead.
-      for (const path of stale.paths) covers.push(await get(path).then(coverOf, () => null));
+      for (const path of stale.paths) {
+        covers.push(
+          await get(path).then(coverOf, (e) => {
+            // A cover Discogs hasn't got is dropped: the TV draws a sleeve instead. With no answer at
+            // all, the ones showing stay until they're too old.
+            if (e instanceof DiscogsError && !(e instanceof OfflineError)) return null;
+            throw e;
+          }),
+        );
+      }
       await inRoom("/shelf/covers", { id: stale.id, covers });
     }
   } catch (e) {
@@ -216,7 +229,7 @@ export async function answer(token: string, room: RoomCall, send: Send, a: Answe
     if (!(await copies()).length) {
       const made = await call("POST", `/users/${user}/collection/folders/${FOLDER}/releases/${release}`, ANSWER_TIMEOUT_MS).catch(async (e) => {
         // No reply isn't a no: there was no copy a moment ago, so one there now is this add's.
-        const [copy] = e instanceof DiscogsError ? [] : await copies();
+        const [copy] = e instanceof DiscogsError ? [] : await copies().catch(() => []);
         if (!copy) throw e;
         return copy;
       });
