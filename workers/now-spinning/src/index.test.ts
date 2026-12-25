@@ -265,7 +265,8 @@ describe("the shelf", () => {
       return Response.json(url.includes("/oauth/") ? { username: "u" } : url.includes("/releases/5") ? { tracklist } : { pagination: { pages: 1, items: 1 }, releases: [item] });
     });
     vi.useFakeTimers({ toFake: ["setTimeout"], shouldAdvanceTime: true, advanceTimeDelta: 2000 });
-    await refresh(env);
+    await refresh(env); // the list
+    await refresh(env); // the track lists
     vi.useRealTimers();
     await handle(post({ event: "stopped" }), env);
     await handle(post({ event: "track", artist: "Depeche Mode", title: "Enjoy the Silence", shazamId: "1" }), env);

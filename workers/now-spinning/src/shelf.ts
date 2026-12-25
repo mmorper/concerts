@@ -11,7 +11,7 @@
  * to the play log. discogs.ts fetches the collection.
  *
  * Privacy: the collection leaves here only as the record named on each play, through the export
- * token. Tests and docs in this public repo never use the real collection.
+ * token, and as a count of records, on the owner's displays. Tests and docs in this public repo never use the real collection.
  */
 
 import { actKeysFor, nearKey, titleKeys } from "./match.js";
@@ -215,19 +215,20 @@ export interface ListedTrack {
 /** After this many failures, a record goes without a track list until the next time the list is read. */
 const MAX_TRIES = 5;
 
-const getMeta = (sql: Sql, name: string): string | null => {
+export const getMeta = (sql: Sql, name: string): string | null => {
   const v = sql.exec("SELECT value FROM shelf_meta WHERE name = ?", name).toArray()[0]?.value;
   return typeof v === "string" ? v : null;
 };
-const setMeta = (sql: Sql, name: string, value: string | null) =>
+export const setMeta = (sql: Sql, name: string, value: string | null) =>
   void sql.exec("INSERT INTO shelf_meta (name, value) VALUES (?, ?) ON CONFLICT (name) DO UPDATE SET value = excluded.value", name, value);
 
 /**
  * Take the collection's current list. A record no longer listed is marked gone, not deleted, so
  * plays from before then keep it. Returns false, changing nothing, for a list that has lost more
- * than half the shelf: that's far likelier a fault than a sale.
+ * than half the shelf: that's far likelier a fault than a sale. `justAdded` may be missing from it only because
+ * they are newer than the list.
  */
-export function putList(sql: Sql, list: ListedRecord[], nowIso: string): boolean {
+export function putList(sql: Sql, list: ListedRecord[], nowIso: string, justAdded: number[] = []): boolean {
   const have = Number(sql.exec("SELECT COUNT(*) AS n FROM shelf_records WHERE gone_at IS NULL").toArray()[0]?.n ?? 0);
   const ids = new Set(list.map((r) => r.id));
   if (ids.size < have / 2) return false;
@@ -245,7 +246,7 @@ export function putList(sql: Sql, list: ListedRecord[], nowIso: string): boolean
     );
   }
   for (const { id } of sql.exec("SELECT id FROM shelf_records WHERE gone_at IS NULL").toArray()) {
-    if (!ids.has(Number(id))) sql.exec("UPDATE shelf_records SET gone_at = ? WHERE id = ?", nowIso, id);
+    if (!ids.has(Number(id)) && !justAdded.includes(Number(id))) sql.exec("UPDATE shelf_records SET gone_at = ? WHERE id = ?", nowIso, id);
   }
   sql.exec("UPDATE shelf_records SET tries = 0 WHERE has_tracks = 0 AND tries > 0");
   setMeta(sql, "listed_at", nowIso);
@@ -261,7 +262,7 @@ export function putTracks(sql: Sql, lists: TrackList[]): void {
     }
     sql.exec("DELETE FROM shelf_tracks WHERE record_id = ?", id);
     sql.exec("DELETE FROM shelf_keys WHERE record_id = ?", id);
-    tracks.forEach((t, i) => 
+    tracks.forEach((t, i) =>
       sql.exec("INSERT INTO shelf_tracks (record_id, seq, position, title, acts) VALUES (?, ?, ?, ?, ?)", id, i, t.position, t.title, JSON.stringify(t.artists)),
     );
     for (const k of new Set(tracks.flatMap((t) => songKeys(t.title)))) sql.exec("INSERT INTO shelf_keys (key, record_id) VALUES (?, ?)", k, id);

@@ -268,7 +268,7 @@ describe("reading Discogs", () => {
       sent[path] = body;
       return { ok: true };
     };
-    return { asked, sent, run: (token?: string) => refreshShelf(token, room, Date.parse(T), async () => {}) };
+    return { asked, sent, run: (token?: string) => refreshShelf(token, room, false, Date.parse(T), async () => {}) };
   }
 
   it("does nothing without a token", async () => {
@@ -285,7 +285,7 @@ describe("reading Discogs", () => {
     await old.run("t");
     expect(old.asked).toHaveLength(3);
     expect(old.asked[1]).toContain("/users/some%20one/collection/folders/0/");
-    expect((old.sent["/shelf/list"] as ListedRecord[]).map((r) => r.id)).toEqual([1, 2]);
+    expect((old.sent["/shelf/list"] as { records: ListedRecord[] }).records.map((r) => r.id)).toEqual([1, 2]);
     const fresh = setup(answers, { listedAt: new Date(Date.parse(T) - LIST_EVERY_MS + 1000).toISOString() });
     await fresh.run("t");
     expect(fresh.asked).toEqual([]);

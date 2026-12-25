@@ -13,11 +13,16 @@
 import { SUBPROTOCOL } from "./auth.js";
 import { apply as applyLog, emptyCursor, exportYear, logSummary, monthSummary, SCHEMA, step, type LogCursor, type LogEvent } from "./play-log.js";
 import { emptyListener, initialRoom, reduce, type Listener, type RoomEvent, type RoomState } from "./room-logic.js";
+import type { Guess } from "./guess.js";
 import { matchSession, missingTracks, putList, putTracks, rematch, shelfStatus, SHELF_SCHEMA, withRecords, type ListedRecord, type TrackList } from "./shelf.js";
+import { added, addedSince, claim, failed, lookAgain, putCovers, putGuess, refreshHeard, shelfState, staleCovers, SUGGEST_SCHEMA, tidy, undone, wanted, type Answer, type Wanted } from "./suggest.js";
 import type { NowSpinningState } from "./types.js";
 
 export interface RoomEnv {
   DISPLAY_TZ?: string;
+  /** Both are needed to add records from the TV. Without them the state says nothing of the shelf. */
+  DISCOGS_TOKEN?: string;
+  NOW_SPINNING_SHELF_TOKEN?: string;
 }
 
 export const ONLINE_MS = 15 * 60_000;
@@ -46,6 +51,7 @@ export class NowSpinningRoom {
     // The shelf's tables, apart from the log's: a failure here must not touch the log either.
     try {
       ctx.storage.sql.exec(SHELF_SCHEMA);
+      ctx.storage.sql.exec(SUGGEST_SCHEMA);
     } catch {
       console.error("now-spinning: shelf setup failed");
     }
@@ -62,7 +68,21 @@ export class NowSpinningRoom {
   }
 
   private message(room: RoomState, nowMs: number): NowSpinningState {
-    return { ...room.state, now: new Date(nowMs).toISOString() };
+    const msg: NowSpinningState = { ...room.state, now: new Date(nowMs).toISOString() };
+    if (!this.env.DISCOGS_TOKEN || !this.env.NOW_SPINNING_SHELF_TOKEN) return msg;
+    try {
+      return { ...msg, shelf: shelfState(this.ctx.storage.sql, nowMs) };
+    } catch {
+      // The song matters more than the shelf.
+      console.error("now-spinning: reading the shelf failed");
+      return msg;
+    }
+  }
+
+  /** The shelf changed: send the displays the state again. */
+  private async pushShelf(): Promise<void> {
+    const nowMs = Date.now();
+    this.broadcast(this.message((await this.load(nowMs)).room, nowMs));
   }
 
   private async apply(ev: RoomEvent, nowMs = Date.now()): Promise<NowSpinningState> {
@@ -96,6 +116,7 @@ export class NowSpinningRoom {
       this.ctx.storage.transactionSync(() => applyLog(this.ctx.storage.sql, out.ops, this.tz()));
       await this.ctx.storage.put("log", out.cursor);
       if (out.ops.some((o) => o.op === "openPlay" || o.op === "improvePlay")) this.matchLatest();
+      if (out.ops.length) this.lookLater();
     } catch {
       console.error("now-spinning: play log write failed");
     }
@@ -110,18 +131,77 @@ export class NowSpinningRoom {
     }
   }
 
-  /** The schedule's calls (discogs.ts). index.ts never routes a request from outside to these. */
+  /** Have the schedule look for a record that isn't on the shelf. */
+  private lookLater(): void {
+    try {
+      lookAgain(this.ctx.storage.sql);
+      refreshHeard(this.ctx.storage.sql);
+    } catch {
+      console.error("now-spinning: noting a new song for the shelf failed");
+    }
+  }
+
+  /** The schedule's calls, and the TV's answers (discogs.ts). index.ts never routes a request from outside to these. */
   private async shelf(req: Request, url: URL): Promise<Response> {
     const sql = this.ctx.storage.sql;
+    const nowMs = Date.now();
+    const nowIso = new Date(nowMs).toISOString();
     const write = <T>(fn: () => T): T => this.ctx.storage.transactionSync(fn);
     if (req.method === "GET") {
-      if (url.pathname === "/shelf") return json(shelfStatus(sql));
-      if (url.pathname === "/shelf/missing") return json(missingTracks(sql, Number(url.searchParams.get("limit")) || 1));
-    } else {
-      const body = await req.json();
-      if (url.pathname === "/shelf/list") return json({ ok: write(() => putList(sql, body as ListedRecord[], new Date().toISOString())) });
-      if (url.pathname === "/shelf/tracks") return json({ ok: write(() => (putTracks(sql, body as TrackList[]), true)) });
-      if (url.pathname === "/shelf/rematch") return json({ more: write(() => rematch(sql)) });
+      switch (url.pathname) {
+        case "/shelf":
+          if (write(() => tidy(sql, nowMs))) await this.pushShelf();
+          return json(shelfStatus(sql));
+        case "/shelf/missing":
+          return json(missingTracks(sql, Number(url.searchParams.get("limit")) || 1));
+        case "/shelf/wanted":
+          return json(write(() => wanted(sql, nowMs)));
+        case "/shelf/stale":
+          return json(staleCovers(sql, nowMs));
+      }
+      return new Response("Not found", { status: 404 });
+    }
+
+    const body = await req.json();
+    const { id } = body as { id: number };
+    switch (url.pathname) {
+      case "/shelf/list": {
+        const { records, startedAt } = body as { records: ListedRecord[]; startedAt: string };
+        const before = shelfStatus(sql).records;
+        const ok = write(() => putList(sql, records, nowIso, addedSince(sql, startedAt)));
+        if (shelfStatus(sql).records !== before) await this.pushShelf();
+        return json({ ok });
+      }
+      case "/shelf/tracks":
+        write(() => (putTracks(sql, body as TrackList[]), lookAgain(sql)));
+        return json({ ok: true });
+      case "/shelf/rematch":
+        return json({ more: write(() => rematch(sql)) });
+      case "/shelf/guess": {
+        const { want, guess } = body as { want: Wanted; guess: Guess | null | "failed" };
+        if (write(() => putGuess(sql, want, guess, nowIso))) await this.pushShelf();
+        return json({ ok: true });
+      }
+      case "/shelf/covers":
+        write(() => putCovers(sql, id, (body as { covers: (string | null)[] }).covers, nowIso));
+        await this.pushShelf();
+        return json({ ok: true });
+      case "/shelf/claim": {
+        const c = write(() => claim(sql, body as Answer, nowMs));
+        if (c.do === "nothing" && c.status === 200) await this.pushShelf();
+        return json(c);
+      }
+      case "/shelf/added":
+        write(() => added(sql, id, (body as { instance: number | null }).instance, nowIso));
+        await this.pushShelf();
+        return json({ count: shelfState(sql, nowMs).count });
+      case "/shelf/undone":
+        write(() => undone(sql, id));
+        await this.pushShelf();
+        return json({ count: shelfState(sql, nowMs).count });
+      case "/shelf/failed":
+        write(() => failed(sql, id));
+        return json({ ok: true });
     }
     return new Response("Not found", { status: 404 });
   }

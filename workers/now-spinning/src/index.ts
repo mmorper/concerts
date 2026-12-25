@@ -7,6 +7,7 @@
  *   GET  /api/now-spinning/health  display token  the listener's health; no song data
  *   GET  /api/now-spinning/plays   export token   one page of a year's play log, for the private copy job
  *   GET  /api/now-spinning/month   none           this month's totals, for the owner's iPad widget
+ *   POST /api/now-spinning/shelf/answer   shelf token   the TV's answer about a record that isn't on the shelf
  *   PUT  /api/now-spinning/recaps/YYYY-MM.(mp4|jpg)   recap token    a monthly recap video or its poster
  *   GET  /api/now-spinning/recaps  display token  the recaps, newest first, for the TV
  *
@@ -25,8 +26,9 @@ import { actKey, foldSongTitle } from "./match.js";
 import { playRow } from "./play-log.js";
 import { MAX_POSTER_BYTES, MAX_VIDEO_BYTES, parseRecapName, parseSeconds, RECAP_PREFIX, recapList } from "./recaps.js";
 import { json, NowSpinningRoom } from "./room.js";
-import { refreshShelf } from "./discogs.js";
+import { answer, refreshShelf, type RoomCall } from "./discogs.js";
 import type { RoomEvent } from "./room-logic.js";
+import type { Answer } from "./suggest.js";
 import type { TrackInput } from "./types.js";
 
 export { NowSpinningRoom };
@@ -44,8 +46,10 @@ export interface Env {
   MEDIA_BUCKET?: R2Bucket;
   /** Where that bucket is served from. */
   MEDIA_BASE_URL?: string;
-  /** Reads the owner's Discogs collection, for matching plays to records. Unset, that's off. */
+  /** The owner's Discogs account: reads his collection, for matching plays to records. Unset, that's off. */
   DISCOGS_TOKEN?: string;
+  /** Answers about records to add to that collection, and nothing else. Only the TV app holds it. */
+  NOW_SPINNING_SHELF_TOKEN?: string;
   DATA_BASE_URL: string;
   DISPLAY_TZ?: string;
   /**
@@ -198,6 +202,8 @@ export async function handle(req: Request, env: Env): Promise<Response> {
 
   if (path.startsWith(`${BASE}/recaps/`) && req.method === "PUT") return putRecap(req, env, path.slice(`${BASE}/recaps/`.length), token);
 
+  if (path === `${BASE}/shelf/answer` && req.method === "POST") return shelfAnswer(req, env, token);
+
   if (req.method !== "GET") return json({ error: "method not allowed" }, 405);
 
   if (path === `${BASE}/plays`) {
@@ -274,14 +280,50 @@ async function putRecap(req: Request, env: Env, name: string, token: string | nu
   return json({ ok: true, key: `${RECAP_PREFIX}${name}` });
 }
 
-/** The schedule: keep the shelf in step with Discogs (discogs.ts). */
-export async function refresh(env: Env): Promise<void> {
-  await refreshShelf(env.DISCOGS_TOKEN, async (path, body) => {
+/** Validate an answer from the TV, or null. */
+export function parseAnswer(body: unknown): Answer | null {
+  const b = body as Record<string, unknown> | null;
+  if (!b || typeof b !== "object") return null;
+  const small = (x: unknown): x is number => Number.isInteger(x) && Number(x) >= 0 && Number(x) < 10;
+  const id = b.id;
+  if (typeof id !== "number" || !Number.isInteger(id) || id <= 0) return null;
+  if (b.answer === "add") {
+    const choice = b.choice ?? 0;
+    if (!small(choice) || !(b.option === undefined || small(b.option))) return null;
+    return { id, answer: "add", choice, option: b.option as number | undefined };
+  }
+  return b.answer === "later" || b.answer === "wrong" || b.answer === "never" || b.answer === "undo" ? { id, answer: b.answer } : null;
+}
+
+/** An answer about a record to add. Fails closed on its own token, like the recaps. */
+async function shelfAnswer(req: Request, env: Env, token: string | null): Promise<Response> {
+  const shelfToken = env.NOW_SPINNING_SHELF_TOKEN;
+  const others = [env.NOW_SPINNING_INGEST_TOKEN, env.NOW_SPINNING_DISPLAY_TOKEN, env.NOW_SPINNING_EXPORT_TOKEN, env.NOW_SPINNING_RECAP_TOKEN];
+  if (!shelfToken || others.includes(shelfToken) || !env.DISCOGS_TOKEN) return json({ error: "not configured" }, 503);
+  if (!sameToken(token, shelfToken)) return json({ error: "unauthorized" }, 401);
+  const text = await req.text();
+  if (text.length > MAX_BODY) return json({ error: "body too large" }, 413);
+  let parsed: Answer | null = null;
+  try {
+    parsed = parseAnswer(JSON.parse(text));
+  } catch {
+    // Not JSON: the same answer as any other bad body.
+  }
+  if (!parsed) return json({ error: "invalid answer" }, 400);
+  const { status, body } = await answer(env.DISCOGS_TOKEN, callRoom(env), parsed);
+  return json(body, status);
+}
+
+const callRoom =
+  (env: Env): RoomCall =>
+  async (path, body) => {
     const res = await room(env).fetch(roomUrl(path), body === undefined ? undefined : { method: "POST", body: JSON.stringify(body) });
     if (!res.ok) throw new Error(`the room answered ${res.status}`);
     return res.json();
-  });
-}
+  };
+
+/** The schedule: keep the shelf in step with Discogs, and look for records to add (discogs.ts). */
+export const refresh = (env: Env): Promise<void> => refreshShelf(env.DISCOGS_TOKEN, callRoom(env), !!env.NOW_SPINNING_SHELF_TOKEN);
 
 export default {
   fetch: (req: Request, env: Env) => handle(req, env),

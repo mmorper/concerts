@@ -165,4 +165,35 @@ export interface NowSpinningState {
   /** Idle only: one line the Worker writes when the listener is offline or can't identify. */
   notice?: string;
   track?: Track;
+  /** The owner's shelf. Absent unless adding to it is set up. */
+  shelf?: ShelfState;
+}
+
+/** A record that was played and isn't on the shelf, with the Worker's guess at what it is. */
+export interface Offer {
+  id: number;
+  title: string;
+  artist: string;
+  year?: string;
+  /** From Discogs: show "Data provided by Discogs." with it. */
+  coverUrl?: string;
+  /** For the drawn sleeve. */
+  hue: number;
+  /** "New record? Looks like …", for the now-playing screen. */
+  line: string;
+  /** Why this one: "The last 5 songs all fit it." */
+  evidence: string;
+  /** At most two others it might be. */
+  others: { title: string; year?: string; note: string; coverUrl?: string; hue: number }[];
+  /** One question that tells its versions apart. `result` reads after "Got it: ". */
+  question?: { text: string; options: { label: string; note: string; result: string }[] };
+}
+
+export interface ShelfState {
+  /** Different records on the shelf. */
+  count: number;
+  /** Unanswered, the next one to ask about first. */
+  waiting: Offer[];
+  /** The offer to show while its record plays. */
+  now?: number;
 }

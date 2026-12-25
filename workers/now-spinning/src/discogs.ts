@@ -1,16 +1,23 @@
 /**
- * Reads the owner's Discogs collection for the shelf (shelf.ts). Only ever GETs.
+ * The owner's Discogs account: reads his collection for the shelf (shelf.ts), looks up records that
+ * aren't in it (guess.ts), and adds one, or takes it back out, when he says so on the TV.
  *
- * Runs on the Worker's schedule. A run lists the collection if the last list is four hours old
- * (Discogs' terms: nothing shown may be over six hours behind), then reads a few of the track lists
- * still missing, then has the room match older plays against the fuller shelf. The first fill takes
- * a few hours; after that a run usually asks Discogs for nothing.
+ * The schedule runs every minute and does one job: list the collection if the last list is four
+ * hours old (Discogs' terms: nothing shown may be over six hours behind); else read a few of the
+ * track lists still missing; else guess at a record that was played and isn't on the shelf; else
+ * read again the covers of offers still waiting. Most runs ask Discogs for nothing.
  *
  * Without DISCOGS_TOKEN it does nothing. The token gives full access to the owner's Discogs account,
- * so it stays in this Worker: never in a response, a log line or a display.
+ * so it stays in this Worker: never in a response, a log line or a display. Only `answer` ever
+ * changes anything there: it can add a release to his collection, and remove the very copy it added.
  */
 
-import type { ListedRecord, ListedTrack, ShelfStatus, TrackList } from "./shelf.js";
+import { arr, names, obj, text, trackList } from "./discogs-json.js";
+import { coverOf, guess, type Guess } from "./guess.js";
+import type { ListedRecord, ShelfStatus, TrackList } from "./shelf.js";
+import type { Answer, Claim, Wanted } from "./suggest.js";
+
+export { trackList };
 
 export const LIST_EVERY_MS = 4 * 60 * 60_000;
 /** Discogs allows 60 requests a minute. */
@@ -18,6 +25,8 @@ const PACE_MS = 1100;
 /** Keeps one run's parsing well inside the Worker's 100 ms of CPU. */
 export const TRACKS_PER_RUN = 12;
 const MAX_PAGES = 50;
+/** Where Discogs puts a release added without choosing a folder: "Uncategorized". */
+const FOLDER = 1;
 
 /** The room, as this module needs it. */
 export type RoomCall = (path: string, body?: unknown) => Promise<unknown>;
@@ -30,9 +39,30 @@ class DiscogsError extends Error {
 
 class RoomError extends Error {}
 
-const obj = (x: unknown): Record<string, unknown> => (x && typeof x === "object" ? (x as Record<string, unknown>) : {});
-const arr = (x: unknown): Record<string, unknown>[] => (Array.isArray(x) ? x.map(obj) : []);
-const text = (x: unknown): string => (typeof x === "string" ? x.trim() : "");
+/** What went wrong, for the log: never a title, the username or the token. */
+const why = (e: unknown) => (e instanceof DiscogsError || e instanceof RoomError ? e.message : "no answer from Discogs");
+
+function client(token: string) {
+  return async (method: "GET" | "POST" | "DELETE", path: string, timeoutMs = 20_000): Promise<Record<string, unknown>> => {
+    const res = await fetch(`https://api.discogs.com${path}`, {
+      method,
+      headers: { Authorization: `Discogs token=${token}`, "User-Agent": "NowSpinningShelf/1.0" },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok) throw new DiscogsError(res.status);
+    return res.status === 204 ? {} : obj(await res.json());
+  };
+}
+
+const guarded =
+  (room: RoomCall): RoomCall =>
+  async (path, body) => {
+    try {
+      return await room(path, body);
+    } catch {
+      throw new RoomError("the room failed");
+    }
+  };
 
 /** One item of the collection's list, or null if it isn't vinyl (all the listener ever hears). */
 export function listed(item: unknown): ListedRecord | null {
@@ -49,44 +79,23 @@ export function listed(item: unknown): ListedRecord | null {
   };
 }
 
-const names = (artists: unknown): string[] => arr(artists).map((a) => text(a.name)).filter(Boolean);
-
-/** A release's tracks, with a medley's parts as tracks of their own. Headings aren't songs. */
-export function trackList(release: unknown): ListedTrack[] {
-  const flat = (list: unknown): ListedTrack[] =>
-    arr(list).flatMap((t) => [
-      ...(text(t.type_) === "heading" || !text(t.title) ? [] : [{ position: text(t.position), title: text(t.title), artists: names(t.artists) }]),
-      ...flat(t.sub_tracks),
-    ]);
-  return flat(obj(release).tracklist);
-}
-
+/** One run of the schedule. `offers`: also look for records to add (the shelf token is set). */
 export async function refreshShelf(
   token: string | undefined,
   room: RoomCall,
+  offers = false,
   nowMs = Date.now(),
   sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms)),
 ): Promise<void> {
   if (!token) return;
+  const call = client(token);
   let asked = false;
   const get = async (path: string): Promise<Record<string, unknown>> => {
     if (asked) await sleep(PACE_MS);
     asked = true;
-    const res = await fetch(`https://api.discogs.com${path}`, {
-      headers: { Authorization: `Discogs token=${token}`, "User-Agent": "NowSpinningShelf/1.0" },
-      signal: AbortSignal.timeout(20_000),
-    });
-    if (!res.ok) throw new DiscogsError(res.status);
-    return obj(await res.json());
+    return call("GET", path);
   };
-
-  const inRoom: RoomCall = async (path, body) => {
-    try {
-      return await room(path, body);
-    } catch {
-      throw new RoomError("the room failed");
-    }
-  };
+  const inRoom = guarded(room);
 
   try {
     const status = (await inRoom("/shelf")) as ShelfStatus;
@@ -102,8 +111,9 @@ export async function refreshShelf(
         if (!(page < pages) && items.length !== total) throw new DiscogsError("with an incomplete list");
       }
       const records = items.map(listed).filter((r): r is ListedRecord => !!r);
-      const { ok } = (await inRoom("/shelf/list", records)) as { ok: boolean };
+      const { ok } = (await inRoom("/shelf/list", { records, startedAt: new Date(nowMs).toISOString() })) as { ok: boolean };
       if (!ok) console.error("now-spinning: the Discogs list had lost over half the shelf; kept the old one");
+      return;
     }
 
     const lists: TrackList[] = [];
@@ -125,10 +135,75 @@ export async function refreshShelf(
       }
     }
     if (lists.length) await inRoom("/shelf/tracks", lists);
-    await inRoom("/shelf/rematch", {});
+    const { more } = (await inRoom("/shelf/rematch", {})) as { more: boolean };
     if (stopped) throw stopped;
+    if (!offers || asked || more) return;
+
+    const want = (await inRoom("/shelf/wanted")) as Wanted | null;
+    if (want) {
+      let found: Guess | null | "failed" = "failed";
+      let error: unknown = null;
+      try {
+        found = await guess(get, want.artist, want.songs, want.owned, want.skip);
+      } catch (e) {
+        error = e;
+      }
+      await inRoom("/shelf/guess", { want, guess: found });
+      if (error) throw error;
+      return;
+    }
+    const stale = (await inRoom("/shelf/stale")) as { id: number; paths: string[] } | null;
+    if (stale) {
+      const covers: (string | null)[] = [];
+      // A cover that can't be read is dropped: the TV draws a sleeve instead.
+      for (const path of stale.paths) covers.push(await get(path).then(coverOf, () => null));
+      await inRoom("/shelf/covers", { id: stale.id, covers });
+    }
   } catch (e) {
-    // The status only: never a title, the username or the token.
-    console.error(`now-spinning: shelf refresh stopped (${e instanceof DiscogsError || e instanceof RoomError ? e.message : "no answer from Discogs"})`);
+    console.error(`now-spinning: shelf refresh stopped (${why(e)})`);
+  }
+}
+
+/** Seconds matter here: he's looking at the TV. */
+const ANSWER_TIMEOUT_MS = 10_000;
+
+/**
+ * Carry out his answer. The room decides whether it may happen, and reserves it; Discogs is told;
+ * the room records it. If Discogs doesn't do it, the offer goes back to where it was. An add first
+ * checks for the release, so trying again after a lost reply can't add it twice.
+ */
+export async function answer(token: string, room: RoomCall, a: Answer): Promise<{ status: number; body: Record<string, unknown> }> {
+  const inRoom = guarded(room);
+  const say = (status: number, body: Record<string, unknown>) => ({ status, body });
+  let c: Claim;
+  try {
+    c = (await inRoom("/shelf/claim", a)) as Claim;
+  } catch {
+    return say(502, { error: "room" });
+  }
+  if (c.do === "nothing") return say(c.status, c.error ? { error: c.error } : { ok: true });
+
+  const call = client(token);
+  try {
+    const user = encodeURIComponent(text((await call("GET", "/oauth/identity", ANSWER_TIMEOUT_MS)).username));
+    if (!user) throw new DiscogsError("with no username");
+    if (c.do === "undo") {
+      await call("DELETE", `/users/${user}/collection/folders/${FOLDER}/releases/${c.release}/instances/${c.instance}`, ANSWER_TIMEOUT_MS).catch((e) => {
+        // Already gone is what he wanted.
+        if (!(e instanceof DiscogsError && e.status === 404)) throw e;
+      });
+      return say(200, { ok: true, ...obj(await inRoom("/shelf/undone", { id: a.id })) });
+    }
+    const have = arr((await call("GET", `/users/${user}/collection/releases/${c.release}`, ANSWER_TIMEOUT_MS)).releases);
+    let instance: number | null = null;
+    if (!have.length) {
+      instance = Number((await call("POST", `/users/${user}/collection/folders/${FOLDER}/releases/${c.release}`, ANSWER_TIMEOUT_MS)).instance_id) || null;
+    }
+    return say(200, { ok: true, undo: instance !== null, ...obj(await inRoom("/shelf/added", { id: a.id, instance })) });
+  } catch (e) {
+    console.error(`now-spinning: a shelf ${c.do} failed (${why(e)})`);
+    // If the room is what failed, its reservation runs out by itself.
+    if (!(e instanceof RoomError)) await room("/shelf/failed", { id: a.id }).catch(() => {});
+    return say(502, { error: "discogs" });
   }
 }
