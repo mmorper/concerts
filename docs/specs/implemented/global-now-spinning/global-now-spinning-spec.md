@@ -571,9 +571,10 @@ Without this, a dead Pi or a blocked recogniser looks exactly like "nothing play
 - The Durable Object keeps `listener: { lastSeenAt, recognizer, receiver, appleTv, version }` beside the
   state. Every ingest POST refreshes `lastSeenAt`. It holds no song data.
 - `GET /api/now-spinning/health` returns it, plus `online` (seen in the last 15 minutes).
-- **On the idle screen.** When the listener is offline or the recogniser is failing, the Worker
-  sets `notice` on the idle state: "The listener has been offline since 3:12 PM." or "Song
-  recognition isn't working right now." Times use `DISPLAY_TZ`, a Worker var set to the home's
+- **On the idle screen.** When the listener is offline, the recogniser is failing or the receiver
+  doesn't answer, the Worker sets `notice` on the idle state: "The listener has been offline since
+  3:12 PM.", "Song recognition isn't working right now." or "Can't reach the receiver. Turn on
+  Multi Zone by hand." One line only, in that order. Times use `DISPLAY_TZ`, a Worker var set to the home's
   time zone. Displays show `notice` under "Put a record on." and nowhere else.
 - **The time carries its date once the day changes.** A bare "since 3:12 PM" reads as today, so
   from the next midnight in `DISPLAY_TZ` the notice says "since Nov 23, 3:12 PM". This is the
