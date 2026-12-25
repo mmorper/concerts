@@ -44,7 +44,7 @@ class DiscogsError extends Error {
   }
 }
 
-/** The Pi isn't connected, so Discogs was never asked. */
+/** The Pi isn't connected, so nothing was done. */
 class OfflineError extends DiscogsError {
   constructor() {
     super("nothing: the Pi isn't connected");
@@ -179,10 +179,10 @@ export async function refreshShelf(
       for (const path of stale.paths) {
         covers.push(
           await get(path).then(coverOf, (e) => {
-            // A cover Discogs hasn't got is dropped: the TV draws a sleeve instead. With no answer at
-            // all, the ones showing stay until they're too old.
-            if (e instanceof DiscogsError && !(e instanceof OfflineError)) return null;
-            throw e;
+            // A cover that can't be read is dropped: the TV draws a sleeve instead. If the Pi has
+            // gone, the ones showing stay until they're too old.
+            if (e instanceof OfflineError) throw e;
+            return null;
           }),
         );
       }

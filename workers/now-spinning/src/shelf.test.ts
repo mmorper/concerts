@@ -326,7 +326,8 @@ describe("reading Discogs", () => {
     };
     const stale = { "/shelf/stale": { id: 1, paths: ["/releases/1"] } };
     expect((await run(stale, "offline"))["/shelf/covers"]).toBeUndefined();
-    expect((await run(stale, "lost"))["/shelf/covers"]).toBeUndefined();
+    // An answer that never comes, with the Pi still there, moves on: other offers have covers too.
+    expect((await run(stale, "lost"))["/shelf/covers"]).toEqual({ id: 1, covers: [null] });
     expect((await run(stale, 404))["/shelf/covers"]).toEqual({ id: 1, covers: [null] });
     const want = { "/shelf/wanted": { artist: "The Paper Lanterns", songs: [{ title: "Harbor", keys: ["harbor"] }], owned: [], skip: [] } };
     expect((await run(want, "offline"))["/shelf/guess"]).toMatchObject({ guess: "unasked" });

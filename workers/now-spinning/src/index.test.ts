@@ -377,15 +377,18 @@ describe("the relay to Discogs through the Pi", () => {
     expect(relay.online).toBe(false);
     relay.accept(ws(first));
     expect([relay.online, relay.owns(ws(first))]).toEqual([true, true]);
-    const old = relay.send(ask);
+    const [read, write] = [relay.send(ask), relay.send({ ...ask, method: "POST" })];
     relay.accept(ws(second));
     const current = relay.send(ask);
-    expect([first.asked, second.asked, first.readyState]).toEqual([1, 1, 2]);
-    // The old one's request is over at once; the new one's isn't.
+    let settled = false;
+    void current.then(() => (settled = true));
+    expect([first.asked, second.asked, first.readyState]).toEqual([2, 1, 2]);
+    // The old one's requests are over at once, and only the write may have happened. The new one's isn't.
     relay.closed(ws(first));
-    expect(await Promise.race([current.then(() => "current"), old])).toBe("lost");
+    expect(await Promise.all([read, write])).toEqual(["offline", "lost"]);
+    expect(settled).toBe(false);
     relay.closed(ws(second));
-    expect(await current).toBe("lost");
+    expect(await current).toBe("offline");
   });
 
   it("never listens to a display", async () => {
@@ -502,6 +505,23 @@ describe("adding a record from the TV", () => {
     pi.readyState = 1;
     expect(await (await handle(say({ id, answer: "add" }), env)).json()).toMatchObject({ ok: true, count: 2 });
     expect(discogs.writes).toEqual([]);
+  });
+
+  it("makes the guess later if the Pi drops off during it, with nothing held against it", async () => {
+    const { env, roomObj, storage, pi } = makeEnv({ DISCOGS_TOKEN: "t", NOW_SPINNING_SHELF_TOKEN: SHELF });
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    storage.sql.exec("INSERT OR REPLACE INTO shelf_meta (name, value) VALUES ('listed_at', ?)", new Date().toISOString());
+    for (const [i, title] of songs.entries()) await handle(post({ event: "track", artist: "Depeche Mode", title, shazamId: String(i) }), env);
+    const asked: string[] = [];
+    pi.send = (text) => {
+      asked.push(text);
+      void roomObj.webSocketClose(pi as unknown as WebSocket, 1006, "");
+    };
+    await refresh(env, async () => {});
+    await refresh(env, async () => {});
+    // Asked again a minute later: a failed guess would have waited ten.
+    expect(asked).toHaveLength(2);
+    log.mockRestore();
   });
 
   it("asks nothing while the Pi is away, and carries on when it's back", async () => {

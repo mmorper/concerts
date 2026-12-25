@@ -26,13 +26,13 @@ export interface RelayRequest {
   timeoutMs: number;
 }
 
-/** `offline`: never sent. `lost`: sent, and no answer came, so Discogs may have acted on it. */
+/** `offline`: never sent, or a read the Pi dropped off during. `lost`: sent, and no answer came, so Discogs may have acted on it. */
 export type RelayAnswer = { status: number; body: string } | "offline" | "lost";
 export type Send = (req: RelayRequest) => Promise<RelayAnswer>;
 
 /** The room's end: the Pi's socket, and the requests still waiting for an answer. */
 export class Relay {
-  private readonly waiting = new Map<string, { ws: WebSocket; done: (a: RelayAnswer) => void }>();
+  private readonly waiting = new Map<string, { ws: WebSocket; method: string; done: (a: RelayAnswer) => void }>();
 
   constructor(private readonly ctx: DurableObjectState) {}
 
@@ -71,7 +71,7 @@ export class Relay {
         resolve(a);
       };
       const timer = setTimeout(() => done("lost"), req.timeoutMs + GRACE_MS);
-      this.waiting.set(id, { ws, done });
+      this.waiting.set(id, { ws, method: req.method, done });
       try {
         ws.send(JSON.stringify({ id, ...req }));
       } catch {
@@ -80,9 +80,9 @@ export class Relay {
     });
   }
 
-  /** A socket ended: what it was asked won't be answered. */
+  /** A socket ended: what it was asked won't be answered. A read may as well never have been sent. */
   closed(ws: WebSocket): void {
-    for (const w of [...this.waiting.values()]) if (w.ws === ws) w.done("lost");
+    for (const w of [...this.waiting.values()]) if (w.ws === ws) w.done(w.method === "GET" ? "offline" : "lost");
   }
 
   message(data: string | ArrayBuffer): void {
