@@ -51,7 +51,7 @@ describe("guess", () => {
     const g = await guess(discogs([hits, album]).get, "The Paper Lanterns", LP.slice(0, 5).map(song));
     expect(g?.choices.map((c) => [c.title, c.release, c.note])).toEqual([["Night Boats", 12, "Album, 1984"], ["Best Of", 21, "Compilation, 1995"]]);
     expect(g?.choices[0]).toMatchObject({ artist: "The Paper Lanterns", cover: "https://i/x.jpg", master: 1 });
-    expect(g?.keys).toContain("north");
+    expect(g?.choices[0].keys).toContain("north");
   });
 
   it("asks how old the copy is when both originals and reissues are out there", async () => {
@@ -90,6 +90,17 @@ describe("guess", () => {
     expect(g?.choices).toMatchObject([{ release: 11, master: null }]);
     expect(await guess(discogs([single]).get, "The Paper Lanterns", LP.map(song), [-11])).toBeNull();
     expect(await guess(discogs([{ ...album, format: ["Vinyl", "LP", "Unofficial Release"] }]).get, "The Paper Lanterns", LP.map(song))).toBeNull();
+  });
+
+  it("never mixes in another act's record of the same name", async () => {
+    const mine: Fake = { title: "Live Tapes", tracks: LP, versions: [{ id: 11, year: "1984", have: 10 }] };
+    const theirs: Fake = { title: "Live Tapes", act: "A Stranger, The Paper Lanterns Tribute", tracks: ["Harbor"], versions: [{ id: 99, year: "1984", have: 500 }] };
+    const d = discogs([mine, theirs]);
+    // The search finds both by a shared song.
+    const get = (path: string) => d.get(path.replace(/artist=[^&]*/, "artist="));
+    const g = await guess(get, "The Paper Lanterns", LP.map(song));
+    expect(g?.choices.map((c) => c.release)).toEqual([11]);
+    expect(await guess(d.get, "The Paper Lanterns", LP.map(song), [], [-11])).toBeNull();
   });
 
   it("finds an act whose sleeve is in another script, and shows the name it was played under", async () => {

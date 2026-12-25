@@ -37,6 +37,8 @@ export interface Choice {
   /** "Album, 1985", under a cover. */
   note: string;
   cover: string | null;
+  /** `songKeys` of everything on it. */
+  keys: string[];
 }
 
 export interface Question {
@@ -48,8 +50,6 @@ export interface Guess {
   /** The guess first, then others he might pick instead. */
   choices: Choice[];
   question: Question | null;
-  /** `songKeys` of everything on the guess. */
-  keys: string[];
 }
 
 const SEARCHES = 3;
@@ -83,6 +83,14 @@ interface Album extends Candidate {
 }
 
 const haveOf = (c: Candidate) => [...c.releases.values()].reduce((n, h) => n + h, 0);
+
+/** Is it among these masters, or releases without one as negative ids? */
+const isIn = (c: Candidate, ids: number[]) => (c.master ? ids.includes(c.master) : [...c.releases.keys()].some((id) => ids.includes(-id)));
+
+/** Its songs, in its own spelling and, for those just played, in Shazam's. */
+const keysOf = (a: Album) => [...new Set([...a.tracks.flatMap((t) => songKeys(t.title)), ...a.held.flatMap((s) => s.keys)])];
+
+const sameAct = (a: Album, b: Album) => a.artists.flatMap(actKeys).some((k) => b.artists.flatMap(actKeys).includes(k));
 
 interface Version {
   id: number;
@@ -242,7 +250,8 @@ async function ask(get: Get, album: Album, vs: Version[]): Promise<Question | nu
 
 /**
  * The guess for these songs by this act, or null when no record holds enough of them. `skip` holds
- * the masters he has already said it isn't, `owned` those on his shelf: if the best guess is one of
+ * the records he has already said it isn't, `owned` those on his shelf (masters, and releases without one
+ * as negative ids): if the best guess is one of
  * his own, there is nothing to add.
  */
 export async function guess(get: Get, artist: string, songs: Song[], owned: number[] = [], skip: number[] = []): Promise<Guess | null> {
@@ -250,7 +259,7 @@ export async function guess(get: Get, artist: string, songs: Song[], owned: numb
   const need = Math.max(MIN_HELD, Math.ceil(songs.length / 2));
   const albums: Album[] = [];
   for (const c of await candidates(get, artist, songs)) {
-    if (c.master && skip.includes(c.master)) continue;
+    if (isIn(c, skip)) continue;
     const a = await read(get, c, songs);
     if (a.held.length) albums.push(a);
   }
@@ -260,20 +269,19 @@ export async function guess(get: Get, artist: string, songs: Song[], owned: numb
   albums.sort((a, b) => own(b) - own(a) || score(b) - score(a));
   const best = albums.find((a) => a.held.length >= need);
   if (!best) return null;
-  const isOwned = (a: Album) => (a.master ? owned.includes(a.master) : [...a.releases.keys()].some((id) => owned.includes(-id)));
-  if (isOwned(best)) return null;
+  if (isIn(best, owned)) return null;
 
   const choices: Choice[] = [];
   let question: Question | null = null;
   for (const a of [best, ...albums]) {
     if (choices.length === 3) break;
-    if (a !== best && (isOwned(a) || a.kind === "Single")) continue;
+    if (a !== best && (isIn(a, owned) || a.kind === "Single")) continue;
     if (choices.some((c) => c.title === a.title)) continue;
-    // Without a master, its versions are the others of that name the search found.
+    // Without a master, its versions are the act's others of that name the search found.
     const vs = a.master
       ? await versions(get, a.master, a === best ? MAX_VERSION_PAGES : 1)
       : albums
-          .filter((b) => !b.master && b.title === a.title)
+          .filter((b) => !b.master && b.title === a.title && sameAct(a, b))
           .flatMap((b) => [...b.releases].map(([id, have]) => ({ id, year: b.year, have })))
           .sort((x, y) => y.have - x.have);
     if (!vs.length) {
@@ -281,7 +289,7 @@ export async function guess(get: Get, artist: string, songs: Song[], owned: numb
       continue;
     }
     if (a === best) question = await ask(get, a, vs);
-    choices.push({ release: vs[0].id, master: a.master, title: a.title, artist: shownArtist(a.artists, artist), artists: a.artists, year: a.year, note: [a.kind, a.year].filter(Boolean).join(", "), cover: a.cover });
+    choices.push({ release: vs[0].id, master: a.master, title: a.title, artist: shownArtist(a.artists, artist), artists: a.artists, year: a.year, note: [a.kind, a.year].filter(Boolean).join(", "), cover: a.cover, keys: keysOf(a) });
   }
-  return { choices, question, keys: [...new Set([...best.tracks.flatMap((t) => songKeys(t.title)), ...best.held.flatMap((s) => s.keys)])] };
+  return { choices, question };
 }

@@ -10,20 +10,27 @@
  * Spec: docs/specs/implemented/global-now-spinning/global-now-spinning-spec.md §Behaviour
  */
 
-import { SUBPROTOCOL } from "./auth.js";
+import { shelfTokenOf, SUBPROTOCOL } from "./auth.js";
 import { apply as applyLog, emptyCursor, exportYear, logSummary, monthSummary, SCHEMA, step, type LogCursor, type LogEvent } from "./play-log.js";
 import { emptyListener, initialRoom, reduce, type Listener, type RoomEvent, type RoomState } from "./room-logic.js";
 import type { Guess } from "./guess.js";
-import { matchSession, missingTracks, putList, putTracks, rematch, shelfStatus, SHELF_SCHEMA, withRecords, type ListedRecord, type TrackList } from "./shelf.js";
+import { getMeta, matchSession, missingTracks, putList, putTracks, rematch, setMeta, shelfStatus, SHELF_SCHEMA, withRecords, type ListedRecord, type TrackList } from "./shelf.js";
 import { added, addedSince, claim, failed, lookAgain, putCovers, putGuess, refreshHeard, shelfState, staleCovers, SUGGEST_SCHEMA, tidy, undone, wanted, type Answer, type Wanted } from "./suggest.js";
 import type { NowSpinningState } from "./types.js";
 
 export interface RoomEnv {
   DISPLAY_TZ?: string;
-  /** Both are needed to add records from the TV. Without them the state says nothing of the shelf. */
+  /** Read only by shelfTokenOf: unless records can be added, the state says nothing of the shelf. */
   DISCOGS_TOKEN?: string;
   NOW_SPINNING_SHELF_TOKEN?: string;
+  NOW_SPINNING_INGEST_TOKEN?: string;
+  NOW_SPINNING_DISPLAY_TOKEN?: string;
+  NOW_SPINNING_EXPORT_TOKEN?: string;
+  NOW_SPINNING_RECAP_TOKEN?: string;
 }
+
+/** A guess with no outcome after this long (the Worker died) may be made again. */
+const GUESS_MS = 3 * 60_000;
 
 export const ONLINE_MS = 15 * 60_000;
 
@@ -69,7 +76,7 @@ export class NowSpinningRoom {
 
   private message(room: RoomState, nowMs: number): NowSpinningState {
     const msg: NowSpinningState = { ...room.state, now: new Date(nowMs).toISOString() };
-    if (!this.env.DISCOGS_TOKEN || !this.env.NOW_SPINNING_SHELF_TOKEN) return msg;
+    if (!shelfTokenOf(this.env)) return msg;
     try {
       return { ...msg, shelf: shelfState(this.ctx.storage.sql, nowMs) };
     } catch {
@@ -151,11 +158,19 @@ export class NowSpinningRoom {
       switch (url.pathname) {
         case "/shelf":
           if (write(() => tidy(sql, nowMs))) await this.pushShelf();
-          return json(shelfStatus(sql));
+          return json({ ...shelfStatus(sql), listTriedAt: getMeta(sql, "list_tried_at") });
         case "/shelf/missing":
           return json(missingTracks(sql, Number(url.searchParams.get("limit")) || 1));
         case "/shelf/wanted":
-          return json(write(() => wanted(sql, nowMs)));
+          // One guess at a time: a slow one may still be going when the next run starts.
+          if (nowMs - Date.parse(getMeta(sql, "guessing_since") ?? "") < GUESS_MS) return json(null);
+          return json(
+            write(() => {
+              const w = wanted(sql, nowMs);
+              if (w) setMeta(sql, "guessing_since", nowIso);
+              return w;
+            }),
+          );
         case "/shelf/stale":
           return json(staleCovers(sql, nowMs));
       }
@@ -165,6 +180,9 @@ export class NowSpinningRoom {
     const body = await req.json();
     const { id } = body as { id: number };
     switch (url.pathname) {
+      case "/shelf/listing":
+        write(() => setMeta(sql, "list_tried_at", nowIso));
+        return json({ ok: true });
       case "/shelf/list": {
         const { records, startedAt } = body as { records: ListedRecord[]; startedAt: string };
         const before = shelfStatus(sql).records;
@@ -179,7 +197,8 @@ export class NowSpinningRoom {
         return json({ more: write(() => rematch(sql)) });
       case "/shelf/guess": {
         const { want, guess } = body as { want: Wanted; guess: Guess | null | "failed" };
-        if (write(() => putGuess(sql, want, guess, nowIso))) await this.pushShelf();
+        const news = write(() => (setMeta(sql, "guessing_since", null), putGuess(sql, want, guess, nowIso)));
+        if (news) await this.pushShelf();
         return json({ ok: true });
       }
       case "/shelf/covers":
@@ -189,7 +208,7 @@ export class NowSpinningRoom {
       case "/shelf/claim": {
         const c = write(() => claim(sql, body as Answer, nowMs));
         if (c.do === "nothing" && c.status === 200) await this.pushShelf();
-        return json(c);
+        return json(c.do === "nothing" && c.undo !== undefined ? { ...c, count: shelfState(sql, nowMs).count } : c);
       }
       case "/shelf/added":
         write(() => added(sql, id, (body as { instance: number | null }).instance, nowIso));

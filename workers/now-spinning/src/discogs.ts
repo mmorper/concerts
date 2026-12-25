@@ -20,6 +20,8 @@ import type { Answer, Claim, Wanted } from "./suggest.js";
 export { trackList };
 
 export const LIST_EVERY_MS = 4 * 60 * 60_000;
+/** After a list that failed or was refused. */
+const LIST_RETRY_MS = 15 * 60_000;
 /** Discogs allows 60 requests a minute. */
 const PACE_MS = 1100;
 /** Keeps one run's parsing well inside the Worker's 100 ms of CPU. */
@@ -98,8 +100,10 @@ export async function refreshShelf(
   const inRoom = guarded(room);
 
   try {
-    const status = (await inRoom("/shelf")) as ShelfStatus;
-    if (!status.listedAt || nowMs - Date.parse(status.listedAt) >= LIST_EVERY_MS) {
+    const status = (await inRoom("/shelf")) as ShelfStatus & { listTriedAt?: string | null };
+    const since = (iso: string | null | undefined) => (iso ? nowMs - Date.parse(iso) : Infinity);
+    if (since(status.listedAt) >= LIST_EVERY_MS && since(status.listTriedAt) >= LIST_RETRY_MS) {
+      await inRoom("/shelf/listing", {});
       const user = encodeURIComponent(text((await get("/oauth/identity")).username));
       const items: unknown[] = [];
       for (let page = 1, pages = 1; page <= pages; page++) {
@@ -175,13 +179,13 @@ const ANSWER_TIMEOUT_MS = 10_000;
 export async function answer(token: string, room: RoomCall, a: Answer): Promise<{ status: number; body: Record<string, unknown> }> {
   const inRoom = guarded(room);
   const say = (status: number, body: Record<string, unknown>) => ({ status, body });
-  let c: Claim;
+  let c: Claim & { count?: number };
   try {
     c = (await inRoom("/shelf/claim", a)) as Claim;
   } catch {
     return say(502, { error: "room" });
   }
-  if (c.do === "nothing") return say(c.status, c.error ? { error: c.error } : { ok: true });
+  if (c.do === "nothing") return say(c.status, c.error ? { error: c.error } : { ok: true, undo: c.undo, count: c.count });
 
   const call = client(token);
   try {
@@ -194,10 +198,17 @@ export async function answer(token: string, room: RoomCall, a: Answer): Promise<
       });
       return say(200, { ok: true, ...obj(await inRoom("/shelf/undone", { id: a.id })) });
     }
-    const have = arr((await call("GET", `/users/${user}/collection/releases/${c.release}`, ANSWER_TIMEOUT_MS)).releases);
+    const { release } = c;
+    const copies = async () => arr((await call("GET", `/users/${user}/collection/releases/${release}`, ANSWER_TIMEOUT_MS)).releases);
     let instance: number | null = null;
-    if (!have.length) {
-      instance = Number((await call("POST", `/users/${user}/collection/folders/${FOLDER}/releases/${c.release}`, ANSWER_TIMEOUT_MS)).instance_id) || null;
+    if (!(await copies()).length) {
+      const made = await call("POST", `/users/${user}/collection/folders/${FOLDER}/releases/${release}`, ANSWER_TIMEOUT_MS).catch(async (e) => {
+        // No reply isn't a no: there was no copy a moment ago, so one there now is this add's.
+        const [copy] = e instanceof DiscogsError ? [] : await copies();
+        if (!copy) throw e;
+        return copy;
+      });
+      instance = Number(made.instance_id) || null;
     }
     return say(200, { ok: true, undo: instance !== null, ...obj(await inRoom("/shelf/added", { id: a.id, instance })) });
   } catch (e) {

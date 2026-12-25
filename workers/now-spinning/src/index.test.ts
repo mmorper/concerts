@@ -55,7 +55,13 @@ function makeEnv(overrides: Partial<Env> = {}) {
     acceptWebSocket: () => {},
     setWebSocketAutoResponse: (pair: FakePair) => (autoResponse.pair = pair),
   } as unknown as DurableObjectState;
-  const roomObj = new NowSpinningRoom(ctx, { DISPLAY_TZ: "America/Los_Angeles", ...overrides });
+  const roomObj = new NowSpinningRoom(ctx, {
+    DISPLAY_TZ: "America/Los_Angeles",
+    NOW_SPINNING_INGEST_TOKEN: INGEST,
+    NOW_SPINNING_DISPLAY_TOKEN: DISPLAY,
+    NOW_SPINNING_EXPORT_TOKEN: EXPORT,
+    ...overrides,
+  });
   const ns = {
     idFromName: () => "living-room",
     get: () => ({ fetch: (url: string, init?: RequestInit) => roomObj.fetch(new Request(url, init)) }),
@@ -306,7 +312,7 @@ describe("adding a record from the TV", () => {
   async function played(overrides: Partial<Env> = {}) {
     const { env, storage } = makeEnv({ DISCOGS_TOKEN: "t", NOW_SPINNING_SHELF_TOKEN: SHELF, ...overrides });
     const site = globalThis.fetch;
-    const discogs = { instances: [] as number[], writes: [] as string[], fail: 0 };
+    const discogs = { instances: [] as number[], writes: [] as string[], fail: 0, drop: false };
     vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
       if (!url.startsWith("https://api.discogs.com")) return site(url, init);
       const { pathname: p } = new URL(url);
@@ -316,6 +322,7 @@ describe("adding a record from the TV", () => {
         if (discogs.fail) return new Response("{}", { status: discogs.fail });
         if (method === "DELETE") return ((discogs.instances = []), new Response(null, { status: 204 }));
         discogs.instances = [777];
+        if (discogs.drop) throw new Error("timed out");
         return Response.json({ instance_id: 777 }, { status: 201 });
       }
       if (p === "/oauth/identity") return Response.json({ username: "u" });
@@ -340,8 +347,8 @@ describe("adding a record from the TV", () => {
     expect([r.status, await r.json()]).toEqual([200, { ok: true, undo: true, count: 2 }]);
     expect(discogs.writes).toEqual(["POST /users/u/collection/folders/1/releases/42"]);
     expect((await state()).shelf).toEqual({ count: 2, waiting: [] });
-    // Pressed twice: still one copy.
-    expect((await handle(say({ id, answer: "add" }), env)).status).toBe(200);
+    // Pressed twice: still one copy, and the same answer.
+    expect(await (await handle(say({ id, answer: "add" }), env)).json()).toEqual({ ok: true, undo: true, count: 2 });
     expect(discogs.writes).toHaveLength(1);
     const u = await handle(say({ id, answer: "undo" }), env);
     expect(await u.json()).toEqual({ ok: true, count: 1 });
@@ -355,6 +362,14 @@ describe("adding a record from the TV", () => {
     const r = await handle(say({ id: (await state()).shelf!.now, answer: "add" }), env);
     expect(await r.json()).toEqual({ ok: true, undo: false, count: 2 });
     expect(discogs.writes).toEqual([]);
+  });
+
+  it("knows its own add when Discogs' reply is lost", async () => {
+    const { env, discogs, state } = await played();
+    discogs.drop = true;
+    const id = (await state()).shelf!.now;
+    expect(await (await handle(say({ id, answer: "add" }), env)).json()).toEqual({ ok: true, undo: true, count: 2 });
+    expect(discogs.writes).toHaveLength(1);
   });
 
   it("puts the offer back when Discogs refuses, and logs only the status", async () => {
@@ -383,6 +398,7 @@ describe("adding a record from the TV", () => {
     for (const NOW_SPINNING_SHELF_TOKEN of [undefined, "", INGEST, DISPLAY, EXPORT]) {
       const { env } = makeEnv({ DISCOGS_TOKEN: "t", NOW_SPINNING_SHELF_TOKEN });
       expect((await handle(say({ id: 1, answer: "add" }, NOW_SPINNING_SHELF_TOKEN || SHELF), env)).status).toBe(503);
+      expect(((await (await handle(req("/api/now-spinning", { token: DISPLAY }), env)).json()) as State).shelf).toBeUndefined();
     }
     const { env } = makeEnv({ NOW_SPINNING_SHELF_TOKEN: SHELF });
     expect((await handle(say({ id: 1, answer: "add" }), env)).status).toBe(503);

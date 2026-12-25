@@ -20,7 +20,7 @@
  * Spec: docs/specs/implemented/global-now-spinning/global-now-spinning-spec.md §Worker API
  */
 
-import { sameToken, tokenOf, wantsSubprotocol } from "./auth.js";
+import { sameToken, shelfTokenOf, tokenOf, wantsSubprotocol } from "./auth.js";
 import { localDate, lookup, unknownTrack, type Loader } from "./identify.js";
 import { actKey, foldSongTitle } from "./match.js";
 import { playRow } from "./play-log.js";
@@ -297,9 +297,8 @@ export function parseAnswer(body: unknown): Answer | null {
 
 /** An answer about a record to add. Fails closed on its own token, like the recaps. */
 async function shelfAnswer(req: Request, env: Env, token: string | null): Promise<Response> {
-  const shelfToken = env.NOW_SPINNING_SHELF_TOKEN;
-  const others = [env.NOW_SPINNING_INGEST_TOKEN, env.NOW_SPINNING_DISPLAY_TOKEN, env.NOW_SPINNING_EXPORT_TOKEN, env.NOW_SPINNING_RECAP_TOKEN];
-  if (!shelfToken || others.includes(shelfToken) || !env.DISCOGS_TOKEN) return json({ error: "not configured" }, 503);
+  const shelfToken = shelfTokenOf(env);
+  if (!shelfToken || !env.DISCOGS_TOKEN) return json({ error: "not configured" }, 503);
   if (!sameToken(token, shelfToken)) return json({ error: "unauthorized" }, 401);
   const text = await req.text();
   if (text.length > MAX_BODY) return json({ error: "body too large" }, 413);
@@ -324,7 +323,7 @@ const callRoom =
 
 /** The schedule: keep the shelf in step with Discogs, and look for records to add (discogs.ts). */
 export const refresh = (env: Env, sleep?: (ms: number) => Promise<void>): Promise<void> =>
-  refreshShelf(env.DISCOGS_TOKEN, callRoom(env), !!env.NOW_SPINNING_SHELF_TOKEN, Date.now(), sleep);
+  refreshShelf(env.DISCOGS_TOKEN, callRoom(env), !!shelfTokenOf(env), Date.now(), sleep);
 
 export default {
   fetch: (req: Request, env: Env) => handle(req, env),

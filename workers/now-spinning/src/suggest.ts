@@ -67,6 +67,7 @@ CREATE TABLE IF NOT EXISTS suggestion_tries (
   fails INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (session_id, act, what)
 );
+CREATE INDEX IF NOT EXISTS plays_session ON plays (session_id);
 `;
 
 /**
@@ -94,7 +95,7 @@ export interface Wanted {
   what: "all" | "left";
   /** Masters on the shelf, and releases without one as negative ids. */
   owned: number[];
-  /** Masters he has said it isn't. */
+  /** Records he has said it isn't, the same way. */
   skip: number[];
 }
 
@@ -114,7 +115,7 @@ function unplaced(sql: Sql, sinceIso: string): Group[] {
   const rows = sql
     .exec(
       `SELECT p.session_id, p.title, p.shazam_artist, p.shazam_title FROM plays p LEFT JOIN play_records r ON r.play_id = p.id
-       WHERE r.play_id IS NULL AND p.session_id IS NOT NULL AND p.started_at > ? ORDER BY p.session_id DESC, p.id LIMIT 2000`,
+       WHERE r.play_id IS NULL AND p.session_id >= (SELECT MIN(id) FROM sessions WHERE started_at > ?) ORDER BY p.session_id DESC, p.id LIMIT 1000`,
       sinceIso,
     )
     .toArray();
@@ -180,7 +181,7 @@ export function wanted(sql: Sql, nowMs: number): Wanted | null {
       songs: what === "all" ? g.songs : left,
       what,
       owned: sql.exec("SELECT DISTINCT COALESCE(master, -id) AS m FROM shelf_records WHERE gone_at IS NULL").toArray().map((r) => Number(r.m)),
-      skip: mine.filter((m) => m.status === "wrong").flatMap((m) => m.choices.flatMap((c) => (c.master ? [c.master] : []))),
+      skip: mine.filter((m) => m.status === "wrong").flatMap((m) => m.choices.map((c) => c.master ?? -c.release)),
     };
   }
   setMeta(sql, "suggest_look", null);
@@ -211,6 +212,7 @@ export function putGuess(sql: Sql, w: Wanted, g: Guess | null | "failed", nowIso
   if (!g) return false;
 
   const top = g.choices[0];
+  const { keys } = top;
   const same = (c: Choice) => (top.master ? c.master === top.master : c.release === top.release);
   const holds = (keys: string[]) => w.songs.filter((s) => shared(s.keys, keys)).length;
   const mine = sql.exec("SELECT id, session_id, acts, status, choices, keys FROM suggestions WHERE status != 'wrong'").toArray().filter((r) => shared(list<string>(r.acts), w.acts));
@@ -218,7 +220,7 @@ export function putGuess(sql: Sql, w: Wanted, g: Guess | null | "failed", nowIso
   // He has been asked about this very record: his answer, or the open question, stands.
   const already = mine.find((r) => same(list<Choice>(r.choices)[0]));
   if (already) {
-    sql.exec("UPDATE suggestions SET keys = ? WHERE id = ?", JSON.stringify([...new Set([...list<string>(already.keys), ...g.keys])]), Number(already.id));
+    sql.exec("UPDATE suggestions SET keys = ? WHERE id = ?", JSON.stringify([...new Set([...list<string>(already.keys), ...keys])]), Number(already.id));
     refreshHeard(sql, w.session);
     return true;
   }
@@ -226,12 +228,12 @@ export function putGuess(sql: Sql, w: Wanted, g: Guess | null | "failed", nowIso
     // It replaces an open guess only if it explains more. A new row, so that an answer to the old
     // one, already on screen, can't land on a different record.
     const old = mine.filter((r) => r.status === "waiting" && Number(r.session_id) === w.session);
-    if (old.some((r) => holds(list<string>(r.keys)) >= holds(g.keys))) return false;
+    if (old.some((r) => holds(list<string>(r.keys)) >= holds(keys))) return false;
     for (const r of old) sql.exec("DELETE FROM suggestions WHERE id = ?", Number(r.id));
   }
   sql.exec(
     "INSERT INTO suggestions (session_id, acts, status, choices, question, keys, heard, asked, covers_at) VALUES (?, ?, 'waiting', ?, ?, ?, ?, ?, ?)",
-    w.session, JSON.stringify(w.acts), JSON.stringify(g.choices), g.question && JSON.stringify(g.question), JSON.stringify(g.keys), holds(g.keys), w.songs.length, nowIso,
+    w.session, JSON.stringify(w.acts), JSON.stringify(g.choices), g.question && JSON.stringify(g.question), JSON.stringify(keys), holds(keys), w.songs.length, nowIso,
   );
   return true;
 }
@@ -356,9 +358,10 @@ export function addedSince(sql: Sql, sinceIso: string): number[] {
 export type Claim =
   | { do: "add"; release: number }
   | { do: "undo"; release: number; instance: number }
-  | { do: "nothing"; status: number; error?: string };
+  /** `undo`: it was added before this, and whether that can be undone. */
+  | { do: "nothing"; status: number; error?: string; undo?: boolean };
 
-const done: Claim = { do: "nothing", status: 200 };
+const done = { do: "nothing", status: 200 } as const;
 const refuse = (status: number, error: string): Claim => ({ do: "nothing", status, error });
 
 /** Take his answer. For an add or an undo this reserves the offer, so a double press does it once. */
@@ -377,17 +380,18 @@ export function claim(sql: Sql, a: Answer, nowMs: number): Claim {
   }
 
   if (a.answer === "add") {
-    if (status === "added") return done;
-    if (status !== "waiting") return refuse(409, "gone");
+    if (status !== "waiting" && status !== "added") return refuse(409, "gone");
     const choice = list<Choice>(r.choices)[a.choice];
     const option = a.option === undefined ? null : a.choice === 0 && r.question ? (JSON.parse(String(r.question)) as Question).options[a.option] : undefined;
     if (!choice || option === undefined) return refuse(400, "no such choice");
+    const release = option?.release ?? choice.release;
+    // Pressed again after a lost reply: say so, but only of the very record he means.
+    if (status === "added") return release === Number(r.added_release) ? { ...done, undo: r.added_instance !== null } : refuse(409, "gone");
     const [date, n] = (getMeta(sql, "adds") ?? "").split("|");
     const today = nowIso.slice(0, 10);
     const adds = date === today ? Number(n) : 0;
     if (adds >= MAX_ADDS_A_DAY) return refuse(429, "too many today");
     setMeta(sql, "adds", `${today}|${adds + 1}`);
-    const release = option?.release ?? choice.release;
     sql.exec("UPDATE suggestions SET status = 'adding', claimed_at = ?, added_release = ?, added_instance = NULL WHERE id = ?", nowIso, release, a.id);
     return { do: "add", release };
   }
@@ -422,7 +426,7 @@ export function added(sql: Sql, id: number, instance: number | null, nowIso: str
   const picked = Math.max(0, choices.findIndex((x) => x.release === release));
   const c = choices[picked];
   if (picked > 0) {
-    sql.exec("UPDATE suggestions SET choices = ?, question = NULL WHERE id = ?", JSON.stringify([c, ...choices.filter((x) => x !== c)]), id);
+    sql.exec("UPDATE suggestions SET choices = ?, keys = ?, question = NULL WHERE id = ?", JSON.stringify([c, ...choices.filter((x) => x !== c)]), JSON.stringify(c.keys), id);
   }
   const before = sql.exec("SELECT gone_at FROM shelf_records WHERE id = ?", release).toArray()[0];
   const rec: ListedRecord = { id: release, master: c.master, title: c.title, artists: c.artists, year: c.year };
@@ -436,7 +440,7 @@ export function added(sql: Sql, id: number, instance: number | null, nowIso: str
 
 /** Discogs took it back out. The shelf forgets it, unless he used to own it. */
 export function undone(sql: Sql, id: number): void {
-  const r = sql.exec("SELECT added_release, prior_gone_at FROM suggestions WHERE id = ? AND status = 'undoing'", id).toArray()[0];
+  const r = sql.exec("SELECT session_id, added_release, prior_gone_at FROM suggestions WHERE id = ? AND status = 'undoing'", id).toArray()[0];
   if (!r) return;
   const release = Number(r.added_release);
   if (r.prior_gone_at !== null) sql.exec("UPDATE shelf_records SET gone_at = ? WHERE id = ?", r.prior_gone_at, release);
@@ -446,6 +450,7 @@ export function undone(sql: Sql, id: number): void {
   sql.exec("DELETE FROM play_records WHERE record_id = ?", release);
   setMeta(sql, "rematch_after", "0");
   sql.exec("UPDATE suggestions SET status = 'waiting', added_at = NULL, added_instance = NULL, prior_gone_at = NULL WHERE id = ?", id);
+  refreshHeard(sql, Number(r.session_id));
 }
 
 /** Discogs didn't do it: back to where it was, so he can try again. */

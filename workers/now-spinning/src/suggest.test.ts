@@ -41,11 +41,10 @@ const play = (titles: string[], act = ACT) => {
 };
 const found = (title = "Night Boats", master = 1, tracks = LP): Guess => ({
   choices: [
-    { release: master * 10, master, title, artist: ACT, artists: [ACT], year: 1984, note: "Album, 1984", cover: "https://i/a.jpg" },
-    { release: 70, master: 7, title: "Best Of", artist: ACT, artists: [ACT], year: 1995, note: "Compilation, 1995", cover: null },
+    { release: master * 10, master, title, artist: ACT, artists: [ACT], year: 1984, note: "Album, 1984", cover: "https://i/a.jpg", keys: tracks.flatMap(songKeys) },
+    { release: 70, master: 7, title: "Best Of", artist: ACT, artists: [ACT], year: 1995, note: "Compilation, 1995", cover: null, keys: ["harbor", "ferry"] },
   ],
   question: { text: "How old is your copy?", options: [{ label: "Old", note: "", result: "an original", release: 11 }, { label: "New", note: "", result: "a reissue", release: 12 }] },
-  keys: tracks.flatMap(songKeys),
 });
 /** Five songs in, with the guess made. */
 const offered = () => {
@@ -136,6 +135,8 @@ describe("noticing a record that isn't on the shelf", () => {
     expect(wanted(sql, NOW)).toBeNull();
     play(["North"]);
     expect(wanted(sql, NOW)).toMatchObject({ skip: [1, 7] });
+    sql.exec("UPDATE suggestions SET choices = REPLACE(choices, '\"master\":7', '\"master\":null')");
+    expect(wanted(sql, NOW)).toMatchObject({ skip: [1, -70] });
   });
 });
 
@@ -183,7 +184,9 @@ describe("his answer", () => {
     expect(claim(sql, { id, answer: "add", choice: 0, option: 1 }, NOW)).toEqual({ do: "add", release: 12 });
     expect(claim(sql, { id, answer: "add", choice: 0, option: 1 }, NOW)).toMatchObject({ status: 409, error: "busy" });
     added(sql, id, 555, iso());
-    expect(claim(sql, { id, answer: "add", choice: 0 }, NOW)).toMatchObject({ do: "nothing", status: 200 });
+    // The same press again is fine; another version wasn't added, so it isn't said to be.
+    expect(claim(sql, { id, answer: "add", choice: 0, option: 1 }, NOW)).toEqual({ do: "nothing", status: 200, undo: true });
+    expect(claim(sql, { id, answer: "add", choice: 1 }, NOW)).toMatchObject({ status: 409 });
     expect(shelfState(sql, NOW)).toEqual({ count: 2, waiting: [] });
     putTracks(sql, [{ id: 12, tracks: LP.map((title) => ({ position: "", title, artists: [] })) }]);
     rematch(sql);
@@ -204,7 +207,7 @@ describe("his answer", () => {
     const s = shelfState(sql, NOW);
     expect(s.count).toBe(1);
     // What he picked is now the first choice.
-    expect(s.waiting.map((o) => o.title)).toEqual(["Best Of"]);
+    expect(s.waiting).toMatchObject([{ title: "Best Of", evidence: "2 of the 5 songs so far fit it." }]);
     expect(sql.exec("SELECT * FROM shelf_records WHERE id = 70").toArray()).toEqual([]);
   });
 

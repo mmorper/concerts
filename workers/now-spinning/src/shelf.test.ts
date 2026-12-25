@@ -252,7 +252,7 @@ describe("reading Discogs", () => {
     ).toEqual([{ position: "A1", title: "Suite", artists: [] }, { position: "A1a", title: "Part", artists: ["Guest"] }]);
   });
 
-  function setup(answers: (path: string) => unknown, status: { listedAt: string | null }, missing: number[] = []) {
+  function setup(answers: (path: string) => unknown, status: { listedAt: string | null; listTriedAt?: string }, missing: number[] = []) {
     const asked: string[] = [];
     const sent: Record<string, unknown> = {};
     vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
@@ -286,6 +286,10 @@ describe("reading Discogs", () => {
     expect(old.asked).toHaveLength(3);
     expect(old.asked[1]).toContain("/users/some%20one/collection/folders/0/");
     expect((old.sent["/shelf/list"] as { records: ListedRecord[] }).records.map((r) => r.id)).toEqual([1, 2]);
+    // A list that failed isn't tried again every minute.
+    const failing = setup(answers, { listedAt: null, listTriedAt: new Date(Date.parse(T) - 60_000).toISOString() });
+    await failing.run("t");
+    expect(failing.asked).toEqual([]);
     const fresh = setup(answers, { listedAt: new Date(Date.parse(T) - LIST_EVERY_MS + 1000).toISOString() });
     await fresh.run("t");
     expect(fresh.asked).toEqual([]);
@@ -315,7 +319,7 @@ describe("reading Discogs", () => {
     for (const pagination of [undefined, { pages: 1, items: 3 }]) {
       const s = setup((p) => (p === "/oauth/identity" ? { username: "u" } : { pagination, releases: [basic(1)] }), { listedAt: null });
       await s.run("t");
-      expect(s.sent).toEqual({});
+      expect(s.sent["/shelf/list"]).toBeUndefined();
     }
     log.mockRestore();
   });
