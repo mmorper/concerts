@@ -113,6 +113,30 @@ describe("listener health", () => {
     expect(r.listener).toMatchObject({ recognizer: "failing", receiver: "ok", appleTv: "ok", version: "1" });
   });
 
+  it("says to turn on Multi Zone when the receiver doesn't answer, and clears it when it does", () => {
+    const status = (receiver: "ok" | "unreachable"): RoomEvent => ({ event: "status", recognizer: "ok", receiver, appleTv: "ok", version: "1" });
+    const down = run([[0, status("unreachable")]]);
+    expect(down.room.state).toMatchObject({ kind: "idle", notice: "Can't reach the receiver. Turn on Multi Zone by hand." });
+    expect(down.pushes).toEqual([true]);
+    const up = run([[300_000, status("unreachable")], [300_000, status("ok")]], down);
+    expect(up.room.state.notice).toBeUndefined();
+    expect(up.pushes).toEqual([false, true]);
+  });
+
+  it("keeps the receiver notice off a song, and shows it when the record stops", () => {
+    const down: RoomEvent = { event: "status", recognizer: "ok", receiver: "unreachable", appleTv: "ok", version: "1" };
+    const playing = run([[0, dm()], [1000, down]]);
+    expect(playing.room.state).toMatchObject({ kind: "track" });
+    expect(playing.room.state.notice).toBeUndefined();
+    const stopped = run([[1000, { event: "stopped" }]], { ...playing, at: playing.now });
+    expect(stopped.room.state.notice).toBe("Can't reach the receiver. Turn on Multi Zone by hand.");
+  });
+
+  it("puts recognition failing ahead of the receiver: Multi Zone alone wouldn't bring a song up", () => {
+    const r = run([[0, { event: "status", recognizer: "failing", receiver: "unreachable", appleTv: "ok", version: "1" }]]);
+    expect(r.room.state.notice).toBe("Song recognition isn't working right now.");
+  });
+
   it("puts no notice up when recognition is off (Phase 4a, before Shazam)", () => {
     const r = run([[0, { event: "status", recognizer: "off", receiver: "ok", appleTv: "ok", version: "pi-0.4.0" }]]);
     expect(r.room.state.notice).toBeUndefined();

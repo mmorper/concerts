@@ -78,6 +78,9 @@ export function noticeFor(listener: Listener, nowMs: number, tz: string): string
     return `The listener has been offline since ${noticeTime(listener.lastSeenAt, nowMs, tz)}.`;
   }
   if (listener.recognizer === "failing") return "Song recognition isn't working right now.";
+  // The listener turns Multi Zone on itself, and without it hears nothing. It can't when the
+  // receiver doesn't answer, so say what to do.
+  if (listener.receiver === "unreachable") return "Can't reach the receiver. Turn on Multi Zone by hand.";
   return undefined;
 }
 
