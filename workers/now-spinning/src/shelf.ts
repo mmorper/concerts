@@ -84,7 +84,7 @@ export function actKeys(name: string): string[] {
 }
 
 /** The loosest form of a title, for the second pass only: no brackets, no leading "The". */
-const looseTitle = (t: string) => nearKey(t.replace(/^\s*the\s+/i, "")) || anyScript(t);
+export const looseTitle = (t: string) => nearKey(t.replace(/^\s*the\s+/i, "")) || anyScript(t);
 
 function editDistance(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
@@ -100,7 +100,7 @@ function editDistance(a: string, b: string): number {
  * One slip per six letters, two at most: "Horseman" and "Horsemen", but not "Fire" and "Five". A
  * different number is a different song ("Part 1", "Part 2").
  */
-function closeTitles(a: string, b: string): boolean {
+export function closeTitles(a: string, b: string): boolean {
   if (a === b) return a.length > 0;
   if (a.replace(/\D/g, "") !== b.replace(/\D/g, "")) return false;
   const most = Math.min(2, Math.floor(Math.max(a.length, b.length) / 6));

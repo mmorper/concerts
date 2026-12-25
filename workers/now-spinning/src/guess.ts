@@ -11,7 +11,7 @@
  * Only GETs, through the caller's `get`. suggest.ts decides when to ask, and keeps the answer.
  */
 
-import { actKeys, songKeys, type ListedTrack } from "./shelf.js";
+import { actKeys, closeTitles, looseTitle, songKeys, type ListedTrack } from "./shelf.js";
 import { arr, names, obj, text, trackList } from "./discogs-json.js";
 
 /** Reads one path of Discogs' API. Throws if it can't. */
@@ -55,20 +55,17 @@ const LOOK_FOUND = 4;
 const LOOK_OWNED = 4;
 /** The guess must hold at least this many of the songs, and at least half of them. */
 const MIN_HELD = 3;
-/** A record holding fewer of the songs than this may be missing one Discogs has not filed under a master. */
-const SURE = 0.8;
 /** Releases read for their colour, when age doesn't tell the versions apart. */
 const COLOR_LOOK = 6;
 const MAX_VERSION_PAGES = 3;
 
 interface Candidate {
-  /** One of the two: a release without a master stands for itself. */
+  /** Null for a release Discogs hasn't grouped with others; it stands for itself. */
   master: number | null;
-  release: number | null;
-  /** How many of the searches found it. */
-  found: number;
-  /** How many people have it. */
-  have: number;
+  /** The vinyl releases the searches found, with how many people have each. */
+  releases: Map<number, number>;
+  /** Which of the searches found it. */
+  found: Set<number>;
   kind: string;
 }
 
@@ -78,9 +75,11 @@ interface Album extends Candidate {
   year: number | null;
   tracks: ListedTrack[];
   cover: string | null;
-  /** How many of the songs it holds. */
-  held: number;
+  /** Which of the songs it holds. */
+  held: Song[];
 }
+
+const haveOf = (c: Candidate) => [...c.releases.values()].reduce((n, h) => n + h, 0);
 
 interface Version {
   id: number;
@@ -112,33 +111,51 @@ function kindOf(formats: string[]): string {
   return has("album") || has("lp") ? "Album" : "Record";
 }
 
-async function candidates(get: Get, type: "master" | "release", artist: string, songs: Song[]): Promise<Candidate[]> {
-  const found = new Map<number, Candidate>();
-  const search = async (by: Record<string, string>, hit: number) => {
-    for (const r of arr((await get(`/database/search?${new URLSearchParams({ type, format: "Vinyl", per_page: "50", ...by })}`)).results)) {
+/** Is "Act - Title", as a search result has it, by this act? "Act = Other Script, Second Act" is several names. */
+const isBy = (title: string, acts: string[]) =>
+  title
+    .split(" - ")[0]
+    .split(/ = |, | \/ | & /)
+    .some((name) => actKeys(name).some((k) => acts.includes(k)));
+
+/**
+ * Vinyl releases, grouped by album. Discogs can search albums directly, but then leaves out those
+ * whose first release was a CD.
+ */
+async function candidates(get: Get, artist: string, songs: Song[]): Promise<Candidate[]> {
+  const acts = actKeys(artist);
+  const all = new Map<number, Candidate>();
+  let searches = 0;
+  const search = async (by: Record<string, string>, onlyAct: boolean) => {
+    const n = searches++;
+    let found = false;
+    for (const r of arr((await get(`/database/search?${new URLSearchParams({ type: "release", format: "Vinyl", per_page: "100", ...by })}`)).results)) {
       const id = Number(r.id);
       const formats = Array.isArray(r.format) ? r.format.map(String) : [];
       if (!Number.isInteger(id) || id <= 0 || formats.includes("Unofficial Release")) continue;
-      // A release that has a master is found by it.
-      if (type === "release" && Number(r.master_id)) continue;
-      const c = found.get(id);
-      if (c) c.found += hit;
-      else found.set(id, { master: type === "master" ? id : null, release: type === "release" ? id : null, found: hit, have: Number(obj(r.community).have) || 0, kind: kindOf(formats) });
+      if (onlyAct && !isBy(text(r.title), acts)) continue;
+      found = true;
+      const master = Number(r.master_id) || null;
+      const c = all.get(master ?? -id) ?? { master, releases: new Map(), found: new Set(), kind: kindOf(formats) };
+      c.releases.set(id, Number(obj(r.community).have) || 0);
+      if (!onlyAct) c.found.add(n);
+      all.set(master ?? -id, c);
     }
+    return found;
   };
-  for (const s of spread(songs, SEARCHES)) await search({ artist, track: plain(s.title) }, 1);
-  // By name alone: an album whose songs Discogs spells differently, or in another script.
-  if (type === "master") await search({ q: artist }, 0);
-  const all = [...found.values()];
-  const byFound = all.filter((c) => c.found).sort((a, b) => b.found - a.found || b.have - a.have).slice(0, LOOK_FOUND);
-  const byOwned = all.filter((c) => c.kind !== "Single" && !byFound.includes(c)).sort((a, b) => b.have - a.have).slice(0, LOOK_OWNED);
+  for (const s of spread(songs, SEARCHES)) await search({ artist, track: plain(s.title) }, false);
+  // By name alone: an album whose songs Discogs spells differently, or an act known by two names.
+  if (!(await search({ artist }, true))) await search({ q: artist }, true);
+  const byFound = [...all.values()].filter((c) => c.found.size).sort((a, b) => b.found.size - a.found.size || haveOf(b) - haveOf(a)).slice(0, LOOK_FOUND);
+  const byOwned = [...all.values()].filter((c) => c.kind !== "Single" && !byFound.includes(c)).sort((a, b) => haveOf(b) - haveOf(a)).slice(0, LOOK_OWNED);
   return [...byFound, ...byOwned];
 }
 
 async function read(get: Get, c: Candidate, songs: Song[]): Promise<Album> {
-  const body = await get(c.master ? `/masters/${c.master}` : `/releases/${c.release}`);
+  const body = await get(c.master ? `/masters/${c.master}` : `/releases/${[...c.releases.keys()][0]}`);
   const tracks = trackList(body);
   const keys = new Set(tracks.flatMap((t) => songKeys(t.title)));
+  const loose = tracks.map((t) => looseTitle(t.title));
   return {
     ...c,
     title: text(body.title),
@@ -146,7 +163,7 @@ async function read(get: Get, c: Candidate, songs: Song[]): Promise<Album> {
     year: Number(body.year) || null,
     tracks,
     cover: coverOf(body),
-    held: songs.filter((s) => s.keys.some((k) => keys.has(k))).length,
+    held: songs.filter((s) => s.keys.some((k) => keys.has(k)) || loose.some((l) => closeTitles(l, looseTitle(s.title)))),
   };
 }
 
@@ -225,31 +242,33 @@ export async function guess(get: Get, artist: string, songs: Song[], owned: numb
   const acts = actKeys(artist);
   const need = Math.max(MIN_HELD, Math.ceil(songs.length / 2));
   const albums: Album[] = [];
-  const score = (a: Album) => a.held + Math.log10(a.have + 1) / 2 - a.tracks.length / 50;
-  for (const type of ["master", "release"] as const) {
-    if (type === "release" && albums[0]?.held >= Math.max(need, songs.length * SURE)) break;
-    for (const c of await candidates(get, type, artist, songs)) {
-      if (c.master && skip.includes(c.master)) continue;
-      const a = await read(get, c, songs);
-      if (a.held) albums.push(a);
-    }
-    // The searches also find other acts' compilations; those go last.
-    const own = (a: Album) => Number(a.artists.flatMap(actKeys).some((k) => acts.includes(k)));
-    albums.sort((a, b) => own(b) - own(a) || score(b) - score(a));
+  for (const c of await candidates(get, artist, songs)) {
+    if (c.master && skip.includes(c.master)) continue;
+    const a = await read(get, c, songs);
+    if (a.held.length) albums.push(a);
   }
-  const best = albums.find((a) => a.held >= need);
-  if (!best || (best.master && owned.includes(best.master)) || (best.release && owned.includes(-best.release))) return null;
+  const own = (a: Album) => Number(a.artists.flatMap(actKeys).some((k) => acts.includes(k)));
+  const score = (a: Album) => a.held.length * (1 + Math.log10(haveOf(a) + 1) / 10) - a.tracks.length / 50;
+  // The searches also find other acts' compilations; those go last.
+  albums.sort((a, b) => own(b) - own(a) || score(b) - score(a));
+  const best = albums.find((a) => a.held.length >= need);
+  if (!best) return null;
+  const isOwned = (a: Album) => (a.master ? owned.includes(a.master) : [...a.releases.keys()].some((id) => owned.includes(-id)));
+  if (isOwned(best)) return null;
 
   const choices: Choice[] = [];
   let question: Question | null = null;
   for (const a of [best, ...albums]) {
     if (choices.length === 3) break;
-    if (a !== best && ((a.master && owned.includes(a.master)) || a.kind === "Single")) continue;
+    if (a !== best && (isOwned(a) || a.kind === "Single")) continue;
     if (choices.some((c) => c.title === a.title)) continue;
     // Without a master, its versions are the others of that name the search found.
     const vs = a.master
       ? await versions(get, a.master, a === best ? MAX_VERSION_PAGES : 1)
-      : albums.filter((b) => b.release && b.title === a.title).map((b) => ({ id: b.release!, year: b.year, have: b.have })).sort((x, y) => y.have - x.have);
+      : albums
+          .filter((b) => !b.master && b.title === a.title)
+          .flatMap((b) => [...b.releases].map(([id, have]) => ({ id, year: b.year, have })))
+          .sort((x, y) => y.have - x.have);
     if (!vs.length) {
       if (a === best) return null;
       continue;
@@ -257,5 +276,5 @@ export async function guess(get: Get, artist: string, songs: Song[], owned: numb
     if (a === best) question = await ask(get, a, vs);
     choices.push({ release: vs[0].id, master: a.master, title: a.title, artists: a.artists, year: a.year, note: [a.kind, a.year].filter(Boolean).join(", "), cover: a.cover });
   }
-  return { choices, question, keys: [...new Set(best.tracks.flatMap((t) => songKeys(t.title)))] };
+  return { choices, question, keys: [...new Set([...best.tracks.flatMap((t) => songKeys(t.title)), ...best.held.flatMap((s) => s.keys)])] };
 }
