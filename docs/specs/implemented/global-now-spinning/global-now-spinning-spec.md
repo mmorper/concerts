@@ -407,7 +407,7 @@ Checked in this order. Headlines are the mock's; all were run against the real a
 | 3 | `seen` | Act seen, song not found anywhere | Three wordings. Near miss: "Something close to it is on the setlist from …". Every night has a setlist and no near miss: "…but never heard this one live." Otherwise: the "maybe" copy about missing setlists. | every night the act was seen |
 | 4 | `cover-of-this` | Act never seen, someone else played this song | "We've never seen X. But we've heard this one live, played by Y." | those nights |
 | 5 | `covers` | Act never seen, others played other songs of theirs | "…we've heard N of their songs live, in other hands." | those nights |
-| 6 | `none` | No connection | "Not in the archive. Yet." | none (the screen takes its colour from the record) |
+| 6 | `none` | No connection | "Never seen them live. Yet." | none (the screen takes its colour from the record) |
 | 7 | `unknown` | The index couldn't be loaded | Song, artist and Shazam's album only. No archive line. | none |
 
 **Who is speaking (added after the mock).** The screen is in the household's living room, so it
