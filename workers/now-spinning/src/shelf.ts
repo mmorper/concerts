@@ -67,13 +67,20 @@ CREATE TABLE IF NOT EXISTS shelf_meta (
 /** Letters and digits of any script, for names the archive's own keys (a–z only) reduce to nothing. */
 const anyScript = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
+const CYRILLIC: Record<string, string> = {
+  а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p",
+  р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h", ц: "c", ч: "ch", ш: "sh", щ: "sch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya",
+};
+/** Cyrillic in Latin letters, as Discogs often lists a song that Shazam names in Cyrillic. */
+const latin = (s: string) => s.toLowerCase().replace(/[а-яё]/g, (c) => CYRILLIC[c]);
+
 export function songKeys(title: string): string[] {
   // Discogs' "original = translation", as one title: it answers to either.
   if (title.includes(" = ")) return [...new Set(title.split(" = ").flatMap(songKeys))];
   const keys = titleKeys(title).map((k) => k.replace(/ /g, "")).filter(Boolean);
   if (keys.length) return [...new Set(keys)];
   const k = anyScript(title.replace(/\s*[([][^)\]]*[)\]]/g, " ")) || anyScript(title);
-  return k ? [k] : [];
+  return k ? [...new Set([k, latin(k)])] : [];
 }
 
 /** Discogs adds " (2)" to a name to tell namesakes apart, and "*" to a credited variation. */
@@ -88,7 +95,7 @@ export function actKeys(name: string): string[] {
 }
 
 /** The loosest form of a title, for the second pass only: no brackets, no leading "The". */
-export const looseTitle = (t: string) => nearKey(t.replace(/^\s*the\s+/i, "")) || anyScript(t);
+export const looseTitle = (t: string) => nearKey(latin(t).replace(/^\s*the\s+/i, "")) || anyScript(t);
 
 function editDistance(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
