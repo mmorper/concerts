@@ -6,11 +6,15 @@ struct StageView: View {
     let display: Display
     /// "December 2026 recap is ready · press Play", on the idle screen, while the newest is unwatched.
     var recapReady: String? = nil
+    /// "New record? Looks like …", with the song that's playing.
+    var newRecord: String? = nil
+    /// How many records wait to be added, on the idle screen.
+    var waiting: Int = 0
 
     var body: some View {
         GeometryReader { geo in
             let scale = min(geo.size.width / Theme.stageSize.width, geo.size.height / Theme.stageSize.height)
-            Stage(display: display, recapReady: recapReady)
+            Stage(display: display, recapReady: recapReady, newRecord: newRecord, waiting: waiting)
                 .frame(width: Theme.stageSize.width, height: Theme.stageSize.height)
                 .scaleEffect(scale)
                 .position(x: geo.size.width / 2, y: geo.size.height / 2)
@@ -23,17 +27,19 @@ struct StageView: View {
 private struct Stage: View {
     let display: Display
     let recapReady: String?
+    let newRecord: String?
+    let waiting: Int
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             StageBackground()
             switch display.screen {
             case .idle(let notice):
-                IdleView(notice: notice, recapReady: recapReady)
+                IdleView(notice: notice, recapReady: recapReady, waiting: waiting)
             case .unmatched:
                 NowPlaying(content: .unmatched, flipped: display.flipped, faded: false, change: display.trackChange)
             case .track(let track):
-                NowPlaying(content: .track(track), flipped: display.flipped, faded: display.faded, change: display.trackChange)
+                NowPlaying(content: .track(track), flipped: display.flipped, faded: display.faded, change: display.trackChange, newRecord: newRecord)
             }
         }
         .frame(width: Theme.stageSize.width, height: Theme.stageSize.height)
@@ -44,7 +50,7 @@ private struct Stage: View {
 // MARK: - Background
 
 /// `#stage`: a deep violet, lit from above.
-private struct StageBackground: View {
+struct StageBackground: View {
     var body: some View {
         ZStack {
             LinearGradient(
@@ -95,6 +101,7 @@ private struct Glow: View {
 private struct IdleView: View {
     let notice: String?
     let recapReady: String?
+    let waiting: Int
 
     var body: some View {
         VStack(spacing: 0) {
@@ -122,6 +129,11 @@ private struct IdleView: View {
                     .foregroundStyle(Theme.accent.opacity(0.85))
                     .padding(.top, 56)
             }
+            if waiting > 0 {
+                PressSelect(text: "\(waiting) \(waiting == 1 ? "record" : "records") to add to your shelf")
+                    .opacity(0.85)
+                    .padding(.top, recapReady == nil ? 56 : 28)
+            }
         }
         .multilineTextAlignment(.center)
         .frame(width: Theme.stageSize.width, height: Theme.stageSize.height)
@@ -141,6 +153,7 @@ private struct NowPlaying: View {
     let faded: Bool
     /// Changes when a different track arrives: replays the record's slide and the text's entrance.
     let change: Int
+    var newRecord: String? = nil
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var photoIndex = 0
@@ -166,7 +179,7 @@ private struct NowPlaying: View {
             Deck(content: content, flipped: flipped, change: change)
                 .place(x: flipped ? 1920 - 120 - 620 : 120, y: 150, width: 620, height: 620)
 
-            InfoColumn(content: content)
+            InfoColumn(content: content, newRecord: newRecord)
                 .id(change)
                 .opacity(faded ? 0.2 : 1)
                 .animation(.easeInOut(duration: 1.2), value: faded)
@@ -280,7 +293,7 @@ private struct Deck: View {
 }
 
 /// A black record at 33⅓ rpm (1.8 s a turn) with a coloured label.
-private struct Vinyl: View {
+struct Vinyl: View {
     let label: Color
     let spinning: Bool
 
@@ -348,31 +361,47 @@ private struct Sleeve: View {
                                startPoint: UnitPoint(x: 0.07, y: 0), endPoint: UnitPoint(x: 0.93, y: 1))
                 Rings()
             case .track(let t):
-                LinearGradient(colors: [Color(hue: t.accentHue, saturation: 0.55, lightness: 0.42),
-                                        Color(hue: t.accentHue + 40, saturation: 0.6, lightness: 0.18)],
-                               startPoint: UnitPoint(x: 0.07, y: 0), endPoint: UnitPoint(x: 0.93, y: 1))
-                Rings()
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(t.album?.title ?? t.title)
-                        .font(Theme.playfair(64, .bold))
-                        .lineSpacing(-2)
-                        .foregroundStyle(Theme.ink)
-                    Text(t.artist.uppercased())
-                        .font(Theme.sans(24))
-                        .trackingEm(0.18, size: 24)
-                        .foregroundStyle(Theme.ink.opacity(0.8))
-                        .padding(.top, 14)
-                }
-                .padding(54)
-                if let cover = t.album?.coverURL {
-                    FocalImage(url: cover)
-                }
+                RecordSleeve(title: t.album?.title ?? t.title, artist: t.artist, hue: t.accentHue, cover: t.album?.coverURL)
             }
         }
         .colorMultiply(Color(white: Theme.sleeveBrightness))
         .clipShape(RoundedRectangle(cornerRadius: 6))
         .overlay(RoundedRectangle(cornerRadius: 6).stroke(.white.opacity(0.06), lineWidth: 1))
         .shadow(color: .black.opacity(0.65), radius: 45, y: 40)
+    }
+}
+
+/// One record's sleeve, 620 points square: its cover, over a drawn one until it loads.
+struct RecordSleeve: View {
+    static let size: CGFloat = 620
+
+    let title: String
+    let artist: String
+    let hue: Double
+    let cover: URL?
+
+    var body: some View {
+        ZStack(alignment: .bottomLeading) {
+            LinearGradient(colors: [Color(hue: hue, saturation: 0.55, lightness: 0.42),
+                                    Color(hue: hue + 40, saturation: 0.6, lightness: 0.18)],
+                           startPoint: UnitPoint(x: 0.07, y: 0), endPoint: UnitPoint(x: 0.93, y: 1))
+            Rings()
+            VStack(alignment: .leading, spacing: 0) {
+                Text(title)
+                    .font(Theme.playfair(64, .bold))
+                    .lineSpacing(-2)
+                    .foregroundStyle(Theme.ink)
+                Text(artist.uppercased())
+                    .font(Theme.sans(24))
+                    .trackingEm(0.18, size: 24)
+                    .foregroundStyle(Theme.ink.opacity(0.8))
+                    .padding(.top, 14)
+            }
+            .padding(54)
+            if let cover {
+                FocalImage(url: cover)
+            }
+        }
     }
 }
 
@@ -395,6 +424,7 @@ private struct Rings: View {
 
 private struct InfoColumn: View {
     let content: NowPlaying.Content
+    let newRecord: String?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shown = false
@@ -425,12 +455,18 @@ private struct InfoColumn: View {
                         .foregroundStyle(Theme.dim)
                         .padding(.top, 8)
                 }
+                if let newRecord {
+                    PressSelect(text: newRecord)
+                        .padding(.top, 26)
+                        .transition(.opacity)
+                }
                 if let screen = t.screen {
-                    Live { Archive(track: t, screen: screen) }
+                    Live(gap: newRecord == nil ? 54 : 32) { Archive(track: t, screen: screen) }
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .animation(.easeOut(duration: 0.6), value: newRecord)
         .opacity(shown || reduceMotion ? 1 : 0)
         .offset(y: shown || reduceMotion ? 0 : 18)
         .onAppear { withAnimation(.easeOut(duration: 0.9)) { shown = true } }
@@ -463,17 +499,40 @@ private struct Kicker: View {
     }
 }
 
+/// What Select does here, in one quiet line.
+private struct PressSelect: View {
+    let text: String
+
+    var body: some View {
+        HStack(spacing: 16) {
+            Text("Press Select")
+                .font(Theme.sans(26, .semibold))
+                .foregroundStyle(Theme.accent)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 5)
+                .background(Theme.accent.opacity(0.2), in: Capsule())
+                .fixedSize()
+            Text(text)
+                .font(Theme.sans(28))
+                .foregroundStyle(Theme.ink)
+                .lineLimit(1)
+                .truncationMode(.tail)
+        }
+    }
+}
+
 /// `.live`: the rule, then the archive's part of the screen.
 private struct Live<Content: View>: View {
+    var gap: CGFloat = 54
     @ViewBuilder let content: () -> Content
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Rectangle().fill(.white.opacity(0.14)).frame(height: 1)
             HStack(alignment: .top, spacing: 44) { content() }
-                .padding(.top, 40)
+                .padding(.top, gap - 14)
         }
-        .padding(.top, 54)
+        .padding(.top, gap)
     }
 }
 

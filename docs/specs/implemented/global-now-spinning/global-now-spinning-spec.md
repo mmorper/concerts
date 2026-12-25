@@ -478,7 +478,8 @@ New self-contained Worker, matching `workers/mcp-server`: its own `package.json`
 | `POST /api/now-spinning` | ingest token | `{ event: "track", artist, title, album?, artworkUrl?, isrc?, shazamId? }`, or `{ event: "gap" \| "unmatched" \| "stopped" \| "alive" }`, or `{ event: "status", recognizer, receiver, appleTv, version }`. Body ≤ 2 KB. Returns the new state. `400` on a bad body. |
 | `GET /api/now-spinning` | display token | Current state (polling fallback, debugging) |
 | `GET /api/now-spinning/ws` | display token | WebSocket. Sends the current state on connect, then each change. Answers the text `ping` with `pong` (the heartbeat). Uses DO WebSocket hibernation, so an idle evening costs nothing. |
-| `GET /api/now-spinning/health` | display token | `{ online, lastSeenAt, recognizer, receiver, appleTv, version }`. No song data. Since 2026-12-13 also `log: { playsThisMonth, lastPlayDate } \| null`, a count and a date only ([recap spec](../global-now-spinning-recap.md) §Phase 2). |
+| `GET /api/now-spinning/health` | display token | `{ online, lastSeenAt, recognizer, receiver, appleTv, version }`. No song data. Since 2026-12-13 also `log: { playsThisMonth, lastPlayDate } \| null`, a count and a date only ([recap spec](../global-now-spinning-recap.md) §Phase 2), and `shelf: { records, listedAt, missing } \| null`, counts and a time (same spec, §The play log). |
+| `POST /api/now-spinning/shelf/answer` | shelf token | Since 2026-12-25: `{ id, answer: "add", choice?, option? }`, or `answer: "later" \| "wrong" \| "never" \| "undo"`. The TV's answer about a record to add to the owner's collection ([recap spec](../global-now-spinning-recap.md) §The play log, "Add to the shelf"). `409` when there's nothing left to answer, `502` when Discogs didn't do it. |
 
 ### The state contract
 
@@ -506,6 +507,7 @@ interface NowSpinningState {
     }[];
     accentHue: number;                       // hue() from the mock, for the generated sleeve and glow
   };
+  shelf?: ShelfState;  // records to add to the owner's collection; tvOS only (workers/now-spinning/src/types.ts)
 }
 ```
 

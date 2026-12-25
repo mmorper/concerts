@@ -30,7 +30,8 @@ targets:
     type: application
     platform: tvOS
     # A shared scheme, so `xcodebuild -scheme NowSpinning` works in CI and Xcode opens ready to run.
-    scheme: {}
+    scheme:
+      testTargets: [NowSpinningUITests]
     sources:
       - path: NowSpinning
       # The state contract's examples, for the SwiftUI previews: the same file the Worker's tests
@@ -55,6 +56,7 @@ targets:
           - SourceSans3-SemiBold.ttf
           - SourceSans3-Bold.ttf
         NowSpinningDisplayToken: $(NOW_SPINNING_DISPLAY_TOKEN)
+        NowSpinningShelfToken: $(NOW_SPINNING_SHELF_TOKEN)
     settings:
       base:
         PRODUCT_NAME: NowSpinning
@@ -63,3 +65,16 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: "App Icon & Top Shelf Image"
         CODE_SIGN_STYLE: Automatic
         ENABLE_PREVIEWS: YES
+
+  # Drives the new-record screens with the remote, in the Simulator.
+  NowSpinningUITests:
+    type: bundle.ui-testing
+    platform: tvOS
+    sources: [NowSpinningUITests]
+    dependencies:
+      - target: NowSpinning
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.morperhaus.nowspinning.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "3"

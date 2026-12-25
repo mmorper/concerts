@@ -19,6 +19,8 @@ struct NowSpinningState: Decodable, Equatable, Sendable {
     let now: Date?
     let notice: String?
     let track: Track?
+    /// The owner's shelf. Nil when adding to it isn't set up on the Worker.
+    let shelf: Shelf?
 
     var kind: Kind { Kind(rawValue: kindName) ?? .idle }
 
@@ -29,18 +31,19 @@ struct NowSpinningState: Decodable, Equatable, Sendable {
         return max(0, now.timeIntervalSince(at))
     }
 
-    static let idle = NowSpinningState(v: 1, kindName: "idle", at: nil, now: nil, notice: nil, track: nil)
+    static let idle = NowSpinningState(v: 1, kindName: "idle", at: nil, now: nil, notice: nil, track: nil, shelf: nil)
 
-    init(v: Int, kindName: String, at: Date?, now: Date?, notice: String?, track: Track?) {
+    init(v: Int, kindName: String, at: Date?, now: Date?, notice: String?, track: Track?, shelf: Shelf?) {
         self.v = v
         self.kindName = kindName
         self.at = at
         self.now = now
         self.notice = notice
         self.track = track
+        self.shelf = shelf
     }
 
-    private enum CodingKeys: String, CodingKey { case v, kind, at, now, notice, track }
+    private enum CodingKeys: String, CodingKey { case v, kind, at, now, notice, track, shelf }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -50,6 +53,7 @@ struct NowSpinningState: Decodable, Equatable, Sendable {
         now = Self.date((try? c.decode(String.self, forKey: .now)) ?? "")
         notice = (try? c.decode(String.self, forKey: .notice)).flatMap { $0.isEmpty ? nil : $0 }
         track = try? c.decode(Track.self, forKey: .track)
+        shelf = try? c.decode(Shelf.self, forKey: .shelf)
     }
 
     /// The Worker's timestamps: `2026-11-21T20:00:00.000Z`.
@@ -143,7 +147,7 @@ struct Track: Decodable, Equatable, Sendable {
             album = Album(
                 title: albumTitle,
                 year: try? a.decode(String.self, forKey: .year),
-                coverURL: Self.https(try? a.decode(String.self, forKey: .coverUrl))
+                coverURL: httpsURL(try? a.decode(String.self, forKey: .coverUrl))
             )
         } else {
             album = nil
@@ -153,7 +157,7 @@ struct Track: Decodable, Equatable, Sendable {
         if var items = try? c.nestedUnkeyedContainer(forKey: .photos) {
             while !items.isAtEnd {
                 guard let p = try? items.nestedContainer(keyedBy: PhotoKeys.self) else { break }
-                if let url = Self.https(try? p.decode(String.self, forKey: .url)) {
+                if let url = httpsURL(try? p.decode(String.self, forKey: .url)) {
                     list.append(Photo(
                         url: url,
                         caption: (try? p.decode(String.self, forKey: .caption)) ?? "",
@@ -165,18 +169,6 @@ struct Track: Decodable, Equatable, Sendable {
             }
         }
         photos = Array(list.prefix(5))
-    }
-
-    /// Decodes an element if it can, or nil, without failing the list it's in.
-    private struct Lenient<T: Decodable>: Decodable {
-        let value: T?
-        init(from decoder: Decoder) throws { value = try? T(from: decoder) }
-    }
-
-    /// Only https images go on screen.
-    private static func https(_ s: String?) -> URL? {
-        guard let s, let url = URL(string: s), url.scheme == "https" else { return nil }
-        return url
     }
 
     /// A box inside the image, or nil: anything else would draw the wrong part of the photo.
@@ -193,4 +185,105 @@ struct Track: Decodable, Equatable, Sendable {
         guard let x, x.isFinite else { return 0.5 }
         return min(1, max(0, x))
     }
+}
+
+/// Records on the shelf, and those played that aren't on it yet.
+struct Shelf: Decodable, Equatable, Sendable {
+    let count: Int
+    /// Unanswered, the next one to ask about first.
+    let waiting: [Offer]
+    /// The offer to show while its record plays.
+    let now: Int?
+
+    var nowOffer: Offer? { waiting.first { $0.id == now } }
+
+    private enum CodingKeys: String, CodingKey { case count, waiting, now }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        count = try c.decode(Int.self, forKey: .count)
+        waiting = ((try? c.decode([Lenient<Offer>].self, forKey: .waiting)) ?? []).compactMap(\.value)
+        now = try? c.decode(Int.self, forKey: .now)
+    }
+}
+
+/// A record that was played and isn't on the shelf, with the Worker's guess at what it is.
+struct Offer: Decodable, Equatable, Sendable, Identifiable {
+    /// One record it might be.
+    struct Choice: Equatable, Sendable {
+        let title: String
+        let year: String?
+        /// "Compilation, 1995"
+        let note: String
+        let coverURL: URL?
+        let hue: Double
+    }
+
+    struct Option: Decodable, Equatable, Sendable {
+        let label: String
+        let note: String
+        /// Reads after "Got it: ".
+        let result: String
+    }
+
+    struct Question: Decodable, Equatable, Sendable {
+        let text: String
+        let options: [Option]
+    }
+
+    let id: Int
+    let artist: String
+    /// "New record? Looks like …"
+    let line: String
+    let evidence: String
+    /// The guess, then at most two others. The Worker is answered by position in this list.
+    var choices: [Choice]
+    /// Tells the guess's versions apart.
+    var question: Question?
+
+    private enum CodingKeys: String, CodingKey { case id, title, artist, year, coverUrl, hue, line, evidence, others, question, note }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(Int.self, forKey: .id)
+        artist = (try? c.decode(String.self, forKey: .artist)) ?? ""
+        line = (try? c.decode(String.self, forKey: .line)) ?? ""
+        evidence = (try? c.decode(String.self, forKey: .evidence)) ?? ""
+        question = try? c.decode(Question.self, forKey: .question)
+        choices = [try Self.choice(c)]
+        // All or none: dropping one would shift the positions of the rest.
+        if var list = try? c.nestedUnkeyedContainer(forKey: .others) {
+            var others: [Choice] = []
+            while !list.isAtEnd {
+                guard let o = try? list.nestedContainer(keyedBy: CodingKeys.self), let choice = try? Self.choice(o) else {
+                    others = []
+                    break
+                }
+                others.append(choice)
+            }
+            choices += others.prefix(2)
+        }
+    }
+
+    private static func choice(_ c: KeyedDecodingContainer<CodingKeys>) throws -> Choice {
+        Choice(
+            title: try c.decode(String.self, forKey: .title),
+            year: try? c.decode(String.self, forKey: .year),
+            note: (try? c.decode(String.self, forKey: .note)) ?? "",
+            coverURL: httpsURL(try? c.decode(String.self, forKey: .coverUrl)),
+            hue: (try? c.decode(Double.self, forKey: .hue)) ?? 260
+        )
+    }
+}
+
+/// Decodes an element if it can, or nil, without failing the list it's in.
+private struct Lenient<T: Decodable>: Decodable {
+    let value: T?
+    init(from decoder: Decoder) throws { value = try? T(from: decoder) }
+}
+
+/// Only https images go on screen.
+private func httpsURL(_ s: String?) -> URL? {
+    guard let s, let url = URL(string: s), url.scheme == "https" else { return nil }
+    return url
 }

@@ -10,7 +10,8 @@
 # Where each token lives: docs/SECRETS.md.
 #
 # Recap uploads (PUT /api/now-spinning/recaps/) need a fourth, NOW_SPINNING_RECAP_TOKEN; until it is
-# set they alone answer 503.
+# set they alone answer 503. The TV's answers about new records (POST /api/now-spinning/shelf/answer)
+# need a fifth, NOW_SPINNING_SHELF_TOKEN, and DISCOGS_TOKEN, the same way.
 #
 # Two optional secrets hold the first names the screen uses for "just <name>":
 # NOW_SPINNING_NAME_ME and NOW_SPINNING_NAME_WIFE. Never put them in [vars] below: this file is in
@@ -48,6 +49,13 @@ class_name = "NowSpinningRoom"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["NowSpinningRoom"]
+
+# Keeps the shelf in step with the owner's Discogs collection, and guesses at records that were played
+# and aren't in it (src/discogs.ts). Does nothing until DISCOGS_TOKEN is set (docs/SECRETS.md). Every
+# minute, so that a guess can reach the TV while its record is still playing; most runs find nothing
+# to do and never reach Discogs.
+[triggers]
+crons = ["* * * * *"]
 
 # Workers Paid since 2026-11-26 (#692): over-limit use is billed, not refused. This caps any one
 # request (and any Durable Object call) at 100 ms of CPU, about 10x what these Workers ran under on

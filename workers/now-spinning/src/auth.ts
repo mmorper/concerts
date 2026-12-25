@@ -37,3 +37,20 @@ export function tokenOf(req: Request): string | null {
 export function wantsSubprotocol(req: Request): boolean {
   return (req.headers.get("Sec-WebSocket-Protocol") ?? "").split(",").map((p) => p.trim()).includes(SUBPROTOCOL);
 }
+
+/**
+ * The shelf token, if records can be added at all: Discogs is reachable, and the token is set and is
+ * nobody else's. Offers and answers both ask this, so the TV never offers what it couldn't do.
+ */
+export function shelfTokenOf(env: {
+  DISCOGS_TOKEN?: string;
+  NOW_SPINNING_SHELF_TOKEN?: string;
+  NOW_SPINNING_INGEST_TOKEN?: string;
+  NOW_SPINNING_DISPLAY_TOKEN?: string;
+  NOW_SPINNING_EXPORT_TOKEN?: string;
+  NOW_SPINNING_RECAP_TOKEN?: string;
+}): string | null {
+  const token = env.NOW_SPINNING_SHELF_TOKEN;
+  const others = [env.NOW_SPINNING_INGEST_TOKEN, env.NOW_SPINNING_DISPLAY_TOKEN, env.NOW_SPINNING_EXPORT_TOKEN, env.NOW_SPINNING_RECAP_TOKEN];
+  return token && env.DISCOGS_TOKEN && !others.includes(token) ? token : null;
+}
