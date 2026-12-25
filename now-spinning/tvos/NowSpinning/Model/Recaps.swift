@@ -25,7 +25,7 @@ struct Recap: Decodable, Identifiable, Equatable, Hashable {
 /// The recaps, and how far each has been watched on this Apple TV.
 ///
 /// The list comes from the Worker (display token) when the app comes to the front and then hourly;
-/// a new month appears on the 2nd. How far each was watched is kept here, in UserDefaults: the
+/// a new month appears on the 1st. How far each was watched is kept here, in UserDefaults: the
 /// Worker never hears what was watched.
 @MainActor
 @Observable
