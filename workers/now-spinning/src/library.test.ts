@@ -92,7 +92,7 @@ describe("what to play", () => {
   it("gives a reason the data can back", () => {
     expect(reason(row("The Paper Lanterns", "A"))).toBe("Seen on this day in 2023");
     expect(reason(row("Glass Harbor", "A"))).toBe("Seeing them June 23");
-    expect(reason(row("Nobody Yet", "A"))).toBe("Not played since we started keeping track");
+    expect(reason(row("Nobody Yet", "A"))).toBe("No plays logged yet");
     expect(reason(row("Nobody Yet", "A", { played: "2027-05-10" }))).toBe("Not played since May 10");
     expect(reason(row("Nobody Yet", "A", { played: "2026-01-10" }))).toBe("Not played since January 10, 2026");
   });

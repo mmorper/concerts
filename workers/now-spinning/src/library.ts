@@ -237,7 +237,7 @@ export function buildLibrary(shelf: ShelfRows, shows: Shows | null, opts: Librar
     if (seen) suggest("seen", seen);
     if (shelf.settled && !r.unsure) {
       if (r.played) suggest("lapsed", `Not played since ${dayOf(r.played, today, 300)}`);
-      else suggest("unplayed", "Not played since we started keeping track");
+      else suggest("unplayed", "No plays logged yet");
     }
 
     const headline = seen ?? (nights && r.artists.length === 1 ? (coming ? `Never seen them live. ${coming}.` : "Never seen them live. Yet.") : null);
