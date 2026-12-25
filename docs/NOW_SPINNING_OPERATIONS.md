@@ -46,7 +46,8 @@ from this project:
 
 - the service's name, `now-spinning.service`
 - the audio input's name, `Blackjack` (step 6)
-- `https://concerts.morperhaus.org/api/now-spinning/month`, for the "last heard" date
+- `https://concerts.morperhaus.org/api/now-spinning/month`, for the "last heard" date. It
+  comes from this month's daily play counts, so there is no date until the month's first play.
 
 **Tell the Unifi Administration project before changing any of these,** or the widget may report
 a problem that isn't there.
