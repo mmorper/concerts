@@ -1,7 +1,7 @@
 # Morperhaus Now Spinning — the tvOS app
 
 The TV's display for Now Spinning. It shows what the Worker sends, laid out exactly as the web
-page at `/now-spinning` does, and writes no words of its own. Spec:
+page at `/now-spinning` does, and writes nothing about the music itself. Spec:
 `docs/specs/implemented/global-now-spinning/global-now-spinning-spec.md` §On the TV. Installing it is
 issue #701.
 
@@ -19,11 +19,13 @@ In Xcode, choose the Apple TV as the run destination and press Run. Run `xcodege
 pulling changes to `project.yml` or adding files. Never edit the generated project.
 
 Without `Secrets.xcconfig`, or with a token the Worker refuses, the app shows the idle screen and
-nothing else. The token is the Worker's `NOW_SPINNING_DISPLAY_TOKEN` (`docs/SECRETS.md`).
+nothing else. The token is the Worker's `NOW_SPINNING_DISPLAY_TOKEN` (`docs/SECRETS.md`). A second one,
+`NOW_SPINNING_SHELF_TOKEN`, lets the remote add records to the collection; without it the app never
+offers to.
 
 ## The remote: monthly recaps
 
-The record screen takes no input. On the idle screen, once the Worker lists any recaps
+On the idle screen, once the Worker lists any recaps
 (`docs/specs/implemented/global-now-spinning-recap.md` §Phase 4):
 
 | Button | Does |
@@ -34,6 +36,23 @@ The record screen takes no input. On the idle screen, once the Worker lists any 
 
 A song being identified stops a recap at once; its place is kept. How far each month was watched
 is kept on the Apple TV only.
+
+## The remote: adding a record
+
+When the songs come from a record that isn't in the owner's Discogs collection, the Worker guesses
+which it is, and the record screen shows one line, "New record? Looks like …"
+(`docs/specs/implemented/global-now-spinning-recap.md`, "Add to the shelf").
+
+| Button | Does |
+|---|---|
+| Select, with that line showing | Opens the guess: Add it, Not quite (other records, or one question about the version), Not now |
+| Select, on the idle screen | The same, for the records still waiting |
+| Menu | One step back |
+
+While a record plays, two minutes without a press brings its screen back.
+
+`NowSpinningUITests` drives these screens with the remote in the Simulator. To look at one yourself,
+launch with `-demo new-record` or `-demo idle-waiting` (Debug builds only); nothing is sent anywhere.
 
 ## Previews
 
@@ -51,6 +70,7 @@ load from the site, so the Mac needs a network connection.
 | `NowSpinning/Model/Contract.swift` | The state contract, decoded forgivingly: an unknown `kind` is idle, an unknown `screen` is the song only |
 | `NowSpinning/Model/Display.swift` | What's on screen: mirroring each new record, the gap fade, keeping the Apple TV awake |
 | `NowSpinning/Model/Recaps.swift` | The recap list (hourly, display token) and how far each was watched |
+| `NowSpinning/Model/ShelfDesk.swift`, `Views/AddToShelf.swift` | Adding a record: where he is in the questions and what is sent, and the screens |
 | `NowSpinning/Views/RecapShelf.swift`, `RecapPlayer.swift` | The episode shelf, and Apple's player with its Episodes tab and Next action |
 | `NowSpinning/Model/Room.swift` | The WebSocket with its heartbeat (ping every 30 s), polling every 10 s while it's down, and the token |
 | `NowSpinning/Views/` | The 1920×1080 stage, ported from the web page's CSS |
@@ -58,4 +78,4 @@ load from the site, so the Mac needs a network connection.
 | `NowSpinning/Resources/Fonts/` | Playfair Display and Source Sans 3, with their Open Font License files |
 | `NowSpinning/Resources/Assets.xcassets` | The app icon. Generated: `npm run generate:brand -- --tvos` |
 
-CI builds the app for the tvOS Simulator on every change (`.github/workflows/now-spinning-tvos-ci.yml`).
+CI builds the app and runs its UI tests on the tvOS Simulator on every change (`.github/workflows/now-spinning-tvos-ci.yml`).

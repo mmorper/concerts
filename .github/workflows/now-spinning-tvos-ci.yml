@@ -93,8 +93,3 @@ jobs:
           path: ${{ runner.temp }}/shots
           retention-days: 7
           if-no-files-found: ignore
-
-      - name: TEMP print screenshots
-        if: always()
-        run: |
-          cd "$RUNNER_TEMP/shots" && for f in *.png; do sips -Z 960 -s format jpeg -s formatOptions 55 "$f" --out "${f%.png}.jpg" >/dev/null; echo "SHOT ${f%.png}"; base64 -i "${f%.png}.jpg" -b 4000; echo "ENDSHOT"; done

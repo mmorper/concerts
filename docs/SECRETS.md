@@ -131,9 +131,16 @@ from. It is a Discogs personal token, which Discogs doesn't offer with limits: i
 the account, so it is never sent to a display. Until it is set, matching plays to records is off and
 nothing else changes.
 
+`NOW_SPINNING_SHELF_TOKEN` lets the TV app answer about a record that was played and isn't in that
+collection (`POST /api/now-spinning/shelf/answer`), and does nothing else. The most it can do to
+Discogs is add a record the Worker itself has offered, at most 20 a day, and undo that add within ten
+minutes. Until it is set, differs from the other four, and `DISCOGS_TOKEN` is set too, no record is
+ever offered. Generate it like the others (`openssl rand -hex 32`).
+
 | Secret | Homes | Notes |
 |--------|-------|-------|
 | `DISCOGS_TOKEN` | 1Password (the copy to restore from) · prod `wrangler secret` (now-spinning) · the private memories repository's Actions secrets (its matching test) | Generate it at Discogs → Settings → Developers. Generating a new one ends the old one at once, so set both places straight away; until then the shelf keeps its last copy. |
+| `NOW_SPINNING_SHELF_TOKEN` | 1Password (the copy to restore from) · prod `wrangler secret` (now-spinning) · `Secrets.xcconfig` on Mike's Mac (built into the tvOS app) | Rotating it: set the new value on the Worker and rebuild the tvOS app; until both match, the TV still offers records but can't add them. |
 
 The same Worker reads two more secrets, `NOW_SPINNING_NAME_ME` and `NOW_SPINNING_NAME_WIFE`: the
 two first names the screen uses for "just <name>". They are not credentials. They are secrets

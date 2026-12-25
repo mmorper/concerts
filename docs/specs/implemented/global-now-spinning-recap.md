@@ -76,12 +76,29 @@ tell.
   with each new one, so a later song can settle an earlier one.
 - A song nothing fits joins the record around it if that record has a nearly identical title by the
   same act. On a compilation, the act is the track's own credit.
-- A schedule (every 15 minutes, usually with nothing to do) lists the collection every four hours,
-  reads new records' track lists a few at a time, then goes back over the whole log. It only reads
-  Discogs, and it's off until `DISCOGS_TOKEN` is set.
+- A schedule (every minute, usually with nothing to do) lists the collection every four hours,
+  reads new records' track lists a few at a time, then goes back over the whole log. It's off until
+  `DISCOGS_TOKEN` is set.
 - A record that leaves the collection stays on the plays from before it left.
 - The collection never leaves the Worker except as the record named on each exported play. Health
   carries `shelf: { records, listedAt, missing }`: counts and a time.
+
+**Add to the shelf** (owner, 2026-12-25). When the songs come from a record that isn't in the
+collection, the TV says which one it looks like and offers to add it. `suggest.ts` keeps the offers,
+`guess.ts` makes the guess.
+
+- It asks at five different unplaced songs by an act while that act plays, or three once it's over.
+  The guess is the record holding most of them, with some weight for how many people own it, in the
+  vinyl version most people own. It comes with up to two others and, where age or colour tells the
+  versions apart, one question.
+- The offer shows as one line with the song, once a listen, then waits on the idle screen. "Not now"
+  keeps it, "It isn't mine" ends it, and "None of these" guesses again as more songs play.
+- Only "Add it" changes Discogs. The Worker checks the record isn't already there, adds it to the
+  Uncategorized folder, and places the songs already played. Undo, for ten minutes, removes only the
+  copy it added. Answers need their own token, `NOW_SPINNING_SHELF_TOKEN` (`docs/SECRETS.md`); the
+  display token still can't write.
+- Covers come from Discogs, whose terms allow nothing older than six hours on screen and ask for the
+  line "Data provided by Discogs." They are read again after five hours and dropped at six.
 
 **The private copy.** A scheduled workflow in the owner's private repository runs once a day,
 fetches the current year (and the previous one during the first week of January) and commits
