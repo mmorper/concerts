@@ -25,7 +25,12 @@ import SwiftUI
     let display = Fixtures.display("new-record")
     StageView(display: display, newRecord: display.shelf?.nowOffer?.line)
 }
-#Preview("idle-waiting") { StageView(display: Fixtures.display("idle-waiting"), waiting: 2) }
+#Preview("what should we play") { RestingView(library: Fixtures.library(), line: nil, isActive: true) {} }
+#Preview("browse your records") {
+    let library = Fixtures.library()
+    RestingView(library: library, line: nil, isActive: true) {}
+        .onAppear { library.browse() }
+}
 #Preview("add to the shelf") {
     let desk = ShelfDesk { _, _ in .ok(count: 101, canUndo: true) }
     AddToShelf(desk: desk, isPlaying: false)

@@ -5,7 +5,8 @@
  * The schedule runs every minute and does one job: list the collection if the last list is four
  * hours old (Discogs' terms: nothing shown may be over six hours behind); else read a few of the
  * track lists still missing; else guess at a record that was played and isn't on the shelf; else
- * read again the covers of offers still waiting. Most runs ask Discogs for nothing.
+ * read again the covers of offers still waiting; else ask which of the shelf's artists are people, to
+ * file them by surname. Most runs ask Discogs for nothing.
  *
  * Every request goes out through the Raspberry Pi at home (relay.ts says why), so while the Pi isn't
  * connected the schedule waits and an answer from the TV fails.
@@ -88,8 +89,16 @@ export function listed(item: unknown): ListedRecord | null {
     title: text(b.title),
     artists: names(b.artists),
     year: Number(b.year) || null,
+    artistId: Number(arr(b.artists)[0]?.id) || null,
+    cover: /^https:/.test(text(b.cover_image)) ? text(b.cover_image) : null,
   };
 }
+
+/** Whether Discogs' page for an artist is about one person, who is filed by surname. */
+export const isPerson = (artist: unknown): boolean => {
+  const a = obj(artist);
+  return !arr(a.members).length && (!!text(a.realname) || arr(a.groups).length > 0);
+};
 
 /** One run of the schedule. `offers`: also look for records to add (the shelf token is set). */
 export async function refreshShelf(
@@ -136,61 +145,74 @@ export async function refreshShelf(
       return;
     }
 
-    const lists: TrackList[] = [];
-    let stopped: unknown = null;
-    let failed = 0;
-    for (const id of (await inRoom(`/shelf/missing?limit=${TRACKS_PER_RUN}`)) as number[]) {
-      try {
-        lists.push({ id, tracks: trackList(await get(`/releases/${id}`)) });
-      } catch (e) {
-        // Too fast, a refused token, or the Pi gone: nothing to do with this release, so it doesn't count
-        // against it. Otherwise it does, and it goes to the back of the queue. Two in one run looks
-        // like an outage.
-        const about = !(e instanceof OfflineError || (e instanceof DiscogsError && [401, 403, 429].includes(Number(e.status))));
-        if (about) lists.push({ id, tracks: null });
-        if (!about || ++failed === 2) {
-          stopped = e;
-          break;
+    /** Read these pages one at a time. A page that can't be read is null. */
+    const readAll = async <T>(ids: number[], path: (id: number) => string, read: (page: unknown) => T) => {
+      const got: { id: number; is: T | null }[] = [];
+      let failed = 0;
+      for (const id of ids) {
+        try {
+          got.push({ id, is: read(await get(path(id))) });
+        } catch (e) {
+          // Too fast, a refused token, or the Pi gone: nothing to do with this page, so it doesn't count
+          // against it. Otherwise it does, and it goes to the back of the queue. Two in one run looks
+          // like an outage.
+          const about = !(e instanceof OfflineError || (e instanceof DiscogsError && [401, 403, 429].includes(Number(e.status))));
+          if (about) got.push({ id, is: null });
+          if (!about || ++failed === 2) return { got, stopped: e };
         }
       }
-    }
-    if (lists.length) await inRoom("/shelf/tracks", lists);
+      return { got, stopped: null };
+    };
+
+    const missing = (await inRoom(`/shelf/missing?limit=${TRACKS_PER_RUN}`)) as number[];
+    const { got, stopped } = await readAll(missing, (id) => `/releases/${id}`, trackList);
+    if (got.length) await inRoom("/shelf/tracks", got.map(({ id, is }): TrackList => ({ id, tracks: is })));
     const { more } = (await inRoom("/shelf/rematch", {})) as { more: boolean };
     if (stopped) throw stopped;
-    if (!offers || asked || more) return;
+    if (asked || more) return;
+    if (offers && (await lookForOffers(inRoom, get))) return;
 
-    const want = (await inRoom("/shelf/wanted")) as Wanted | null;
-    if (want) {
-      let found: Guess | null | "failed" | "unasked" = "failed";
-      let error: unknown = null;
-      try {
-        found = await guess(get, want.artist, want.songs, want.owned, want.skip);
-      } catch (e) {
-        error = e;
-        if (e instanceof OfflineError) found = "unasked";
-      }
-      await inRoom("/shelf/guess", { want, guess: found });
-      if (error) throw error;
-      return;
-    }
-    const stale = (await inRoom("/shelf/stale")) as { id: number; paths: string[] } | null;
-    if (stale) {
-      const covers: (string | null)[] = [];
-      for (const path of stale.paths) {
-        covers.push(
-          await get(path).then(coverOf, (e) => {
-            // A cover that can't be read is dropped: the TV draws a sleeve instead. If the Pi has
-            // gone, the ones showing stay until they're too old.
-            if (e instanceof OfflineError) throw e;
-            return null;
-          }),
-        );
-      }
-      await inRoom("/shelf/covers", { id: stale.id, covers });
-    }
+    const unknown = (await inRoom(`/shelf/artists?limit=${TRACKS_PER_RUN}`)) as number[];
+    const people = await readAll(unknown, (id) => `/artists/${id}`, isPerson);
+    if (people.got.length) await inRoom("/shelf/artists", { artists: people.got.map(({ id, is }) => ({ id, person: is })) });
+    if (people.stopped) throw people.stopped;
   } catch (e) {
     console.error(`now-spinning: shelf refresh stopped (${why(e)})`);
   }
+}
+
+/** Guess at one record to add, or read one offer's covers again. Returns whether there was either to do. */
+async function lookForOffers(inRoom: RoomCall, get: (path: string) => Promise<Record<string, unknown>>): Promise<boolean> {
+  const want = (await inRoom("/shelf/wanted")) as Wanted | null;
+  if (want) {
+    let found: Guess | null | "failed" | "unasked" = "failed";
+    let error: unknown = null;
+    try {
+      found = await guess(get, want.artist, want.songs, want.owned, want.skip);
+    } catch (e) {
+      error = e;
+      if (e instanceof OfflineError) found = "unasked";
+    }
+    await inRoom("/shelf/guess", { want, guess: found });
+    if (error) throw error;
+    return true;
+  }
+  const stale = (await inRoom("/shelf/stale")) as { id: number; paths: string[] } | null;
+  if (stale) {
+    const covers: (string | null)[] = [];
+    for (const path of stale.paths) {
+      covers.push(
+        await get(path).then(coverOf, (e) => {
+          // A cover that can't be read is dropped: the TV draws a sleeve instead. If the Pi has
+          // gone, the ones showing stay until they're too old.
+          if (e instanceof OfflineError) throw e;
+          return null;
+        }),
+      );
+    }
+    await inRoom("/shelf/covers", { id: stale.id, covers });
+  }
+  return !!stale;
 }
 
 /** Seconds matter here: he's looking at the TV. */

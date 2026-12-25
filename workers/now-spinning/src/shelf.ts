@@ -11,7 +11,8 @@
  * to the play log. discogs.ts fetches the collection.
  *
  * Privacy: the collection leaves here only as the record named on each play, through the export
- * token, and as a count of records, on the owner's displays. Tests and docs in this public repo never use the real collection.
+ * token, and on the owner's own displays, through theirs (library.ts). Tests and docs in this public
+ * repo never use the real collection.
  */
 
 import { actKeysFor, nearKey, titleKeys } from "./match.js";
@@ -56,6 +57,16 @@ CREATE TABLE IF NOT EXISTS play_records (
   play_id INTEGER PRIMARY KEY,
   record_id INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS shelf_sleeves (
+  record_id INTEGER PRIMARY KEY,
+  artist_id INTEGER,
+  cover TEXT
+);
+CREATE TABLE IF NOT EXISTS shelf_artists (
+  id INTEGER PRIMARY KEY,
+  person INTEGER,
+  tries INTEGER NOT NULL DEFAULT 0
+);
 CREATE TABLE IF NOT EXISTS shelf_meta (
   name TEXT PRIMARY KEY,
   value TEXT
@@ -72,7 +83,7 @@ const CYRILLIC: Record<string, string> = {
   р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h", ц: "c", ч: "ch", ш: "sh", щ: "sch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya",
 };
 /** Cyrillic in Latin letters, as Discogs often lists a song that Shazam names in Cyrillic. */
-const latin = (s: string) => s.toLowerCase().replace(/[а-яё]/g, (c) => CYRILLIC[c]);
+export const latin = (s: string) => s.toLowerCase().replace(/[а-яё]/g, (c) => CYRILLIC[c]);
 
 export function songKeys(title: string): string[] {
   // Discogs' "original = translation", as one title: it answers to either.
@@ -208,6 +219,10 @@ export interface ListedRecord {
   title: string;
   artists: string[];
   year: number | null;
+  /** The first artist's id. */
+  artistId?: number | null;
+  /** Discogs' picture of the sleeve. */
+  cover?: string | null;
 }
 
 export interface TrackList {
@@ -233,6 +248,15 @@ export const getMeta = (sql: Sql, name: string): string | null => {
 export const setMeta = (sql: Sql, name: string, value: string | null) =>
   void sql.exec("INSERT INTO shelf_meta (name, value) VALUES (?, ?) ON CONFLICT (name) DO UPDATE SET value = excluded.value", name, value);
 
+export const putSleeve = (sql: Sql, r: ListedRecord) =>
+  void sql.exec(
+    `INSERT INTO shelf_sleeves (record_id, artist_id, cover) VALUES (?, ?, ?)
+     ON CONFLICT (record_id) DO UPDATE SET artist_id = COALESCE(excluded.artist_id, artist_id), cover = excluded.cover`,
+    r.id,
+    r.artistId ?? null,
+    r.cover ?? null,
+  );
+
 /**
  * Take the collection's current list. A record no longer listed is marked gone, not deleted, so
  * plays from before then keep it. Returns false, changing nothing, for a list that has lost more
@@ -255,6 +279,7 @@ export function putList(sql: Sql, list: ListedRecord[], nowIso: string, justAdde
       JSON.stringify(r.artists),
       r.year,
     );
+    putSleeve(sql, r);
   }
   for (const { id } of sql.exec("SELECT id FROM shelf_records WHERE gone_at IS NULL").toArray()) {
     if (!ids.has(Number(id)) && !justAdded.includes(Number(id))) sql.exec("UPDATE shelf_records SET gone_at = ? WHERE id = ?", nowIso, id);
@@ -302,6 +327,31 @@ export function missingTracks(sql: Sql, limit: number): number[] {
     .exec("SELECT id FROM shelf_records WHERE gone_at IS NULL AND has_tracks = 0 AND tries < ? ORDER BY tries, id LIMIT ?", MAX_TRIES, limit)
     .toArray()
     .map((r) => Number(r.id));
+}
+
+/** Artists on the shelf not yet known to be a person or a band. */
+export function missingArtists(sql: Sql, limit: number): number[] {
+  return sql
+    .exec(
+      `SELECT DISTINCT s.artist_id AS id, COALESCE(a.tries, 0) AS tries FROM shelf_sleeves s
+       JOIN shelf_records r ON r.id = s.record_id AND r.gone_at IS NULL LEFT JOIN shelf_artists a ON a.id = s.artist_id
+       WHERE s.artist_id IS NOT NULL AND a.person IS NULL AND COALESCE(a.tries, 0) < ? ORDER BY tries, id LIMIT ?`,
+      MAX_TRIES,
+      limit,
+    )
+    .toArray()
+    .map((r) => Number(r.id));
+}
+
+/** `person` null: Discogs couldn't say this time. */
+export function putArtists(sql: Sql, artists: { id: number; person: boolean | null }[]): void {
+  for (const { id, person } of artists) {
+    sql.exec(
+      "INSERT INTO shelf_artists (id, person, tries) VALUES (?, ?, 1) ON CONFLICT (id) DO UPDATE SET person = excluded.person, tries = tries + 1",
+      id,
+      person === null ? null : Number(person),
+    );
+  }
 }
 
 /** A Durable Object's query takes at most 100 bindings. */

@@ -8,13 +8,11 @@ struct StageView: View {
     var recapReady: String? = nil
     /// "New record? Looks like …", with the song that's playing.
     var newRecord: String? = nil
-    /// How many records wait to be added, on the idle screen.
-    var waiting: Int = 0
 
     var body: some View {
         GeometryReader { geo in
             let scale = min(geo.size.width / Theme.stageSize.width, geo.size.height / Theme.stageSize.height)
-            Stage(display: display, recapReady: recapReady, newRecord: newRecord, waiting: waiting)
+            Stage(display: display, recapReady: recapReady, newRecord: newRecord)
                 .frame(width: Theme.stageSize.width, height: Theme.stageSize.height)
                 .scaleEffect(scale)
                 .position(x: geo.size.width / 2, y: geo.size.height / 2)
@@ -28,14 +26,13 @@ private struct Stage: View {
     let display: Display
     let recapReady: String?
     let newRecord: String?
-    let waiting: Int
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             StageBackground()
             switch display.screen {
             case .idle(let notice):
-                IdleView(notice: notice, recapReady: recapReady, waiting: waiting)
+                IdleView(notice: notice, recapReady: recapReady)
             case .unmatched:
                 NowPlaying(content: .unmatched, flipped: display.flipped, faded: false, change: display.trackChange)
             case .track(let track):
@@ -97,11 +94,11 @@ private struct Glow: View {
 
 // MARK: - Idle
 
-/// "Put a record on." The Apple TV's screensaver takes over from here (OLED care).
+/// "Put a record on.", until the owner's records have loaded (RestingView). The Apple TV's screensaver
+/// takes over from here (OLED care).
 private struct IdleView: View {
     let notice: String?
     let recapReady: String?
-    let waiting: Int
 
     var body: some View {
         VStack(spacing: 0) {
@@ -128,11 +125,6 @@ private struct IdleView: View {
                     .font(Theme.sans(24, .semibold))
                     .foregroundStyle(Theme.accent.opacity(0.85))
                     .padding(.top, 56)
-            }
-            if waiting > 0 {
-                PressSelect(text: "\(waiting) \(waiting == 1 ? "record" : "records") to add to your shelf")
-                    .opacity(0.85)
-                    .padding(.top, recapReady == nil ? 56 : 28)
             }
         }
         .multilineTextAlignment(.center)
@@ -402,6 +394,13 @@ struct RecordSleeve: View {
                 FocalImage(url: cover)
             }
         }
+    }
+
+    /// The same sleeve, this many points square.
+    func scaled(to side: CGFloat) -> some View {
+        frame(width: Self.size, height: Self.size)
+            .scaleEffect(side / Self.size)
+            .frame(width: side, height: side)
     }
 }
 

@@ -1,0 +1,910 @@
+{
+ "_comment": "An example of GET /api/now-spinning/library, on invented records. Produced by workers/now-spinning/src/library.test.ts; regenerate with UPDATE_FIXTURES=1. The tvOS app's previews and UI tests load it.",
+ "records": [
+  {
+   "id": 1,
+   "title": "Second Story",
+   "artist": "Amber Avenue",
+   "letter": "A",
+   "hue": 161,
+   "year": "1979",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 2,
+   "title": "Slow Traffic",
+   "artist": "Amber Avenue",
+   "letter": "A",
+   "hue": 46,
+   "year": "1980",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 3,
+   "title": "Kindling",
+   "artist": "Ash & Ember",
+   "letter": "A",
+   "hue": 306,
+   "year": "1981",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 4,
+   "title": "Meridian",
+   "artist": "The Atlas Room",
+   "letter": "A",
+   "hue": 89,
+   "year": "1982",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 6,
+   "title": "Small Hours",
+   "artist": "Clara Bellweather",
+   "letter": "B",
+   "hue": 46,
+   "year": "1984",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 5,
+   "title": "Barometer",
+   "artist": "Bright Weather",
+   "letter": "B",
+   "hue": 269,
+   "year": "1983",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 8,
+   "title": "Lost on Purpose",
+   "artist": "Broken Compass Club",
+   "letter": "B",
+   "hue": 193,
+   "year": "1986",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 7,
+   "title": "True North",
+   "artist": "Broken Compass Club",
+   "letter": "B",
+   "hue": 251,
+   "year": "1985",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 9,
+   "title": "Candlepower",
+   "artist": "Cellar Door",
+   "letter": "C",
+   "hue": 120,
+   "year": "1987",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 10,
+   "title": "Night Signals",
+   "artist": "Cobalt Radio",
+   "letter": "C",
+   "hue": 299,
+   "year": "1988",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 11,
+   "title": "Boil",
+   "artist": "Copper Kettle",
+   "letter": "C",
+   "hue": 120,
+   "year": "1989",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 12,
+   "title": "Hold Please",
+   "artist": "Dial Tone",
+   "letter": "D",
+   "hue": 275,
+   "year": "1990",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 13,
+   "title": "Corner Shop",
+   "artist": "Dove Street",
+   "letter": "D",
+   "hue": 249,
+   "year": "1991",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 14,
+   "title": "Last Bus Home",
+   "artist": "Dove Street",
+   "letter": "D",
+   "hue": 169,
+   "year": "1992",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 15,
+   "title": "Handwriting",
+   "artist": "Tomas Dray",
+   "letter": "D",
+   "hue": 101,
+   "year": "1978",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 16,
+   "title": "Windfall",
+   "artist": "Electric Orchard",
+   "letter": "E",
+   "hue": 307,
+   "year": "1979",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 17,
+   "title": "Undergrowth",
+   "artist": "Fern",
+   "letter": "F",
+   "hue": 127,
+   "year": "1980",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 18,
+   "title": "Steam",
+   "artist": "Flat Iron Kids",
+   "letter": "F",
+   "hue": 176,
+   "year": "1981",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 21,
+   "title": "Applause",
+   "artist": "The Glad Hands",
+   "letter": "G",
+   "hue": 257,
+   "year": "1984",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 19,
+   "title": "Breakwater",
+   "artist": "Glass Harbor",
+   "letter": "G",
+   "hue": 192,
+   "year": "1982",
+   "live": {
+    "headline": "Never seen them live. Seeing them June 23.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 20,
+   "title": "Low Tide",
+   "artist": "Glass Harbor",
+   "letter": "G",
+   "hue": 338,
+   "year": "1983",
+   "live": {
+    "headline": "Never seen them live. Seeing them June 23.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 22,
+   "title": "Pretenders",
+   "artist": "Hollow Crown",
+   "letter": "H",
+   "hue": 332,
+   "year": "1985",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 23,
+   "title": "Matinee",
+   "artist": "Idle Hours",
+   "letter": "I",
+   "hue": 197,
+   "year": "1986",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 24,
+   "title": "Salt",
+   "artist": "Ivory Coastline",
+   "letter": "I",
+   "hue": 14,
+   "year": "1987",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 25,
+   "title": "Evergreen",
+   "artist": "Juniper Lane",
+   "letter": "J",
+   "hue": 181,
+   "year": "1988",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 26,
+   "title": "String Theory",
+   "artist": "Kite Season",
+   "letter": "K",
+   "hue": 188,
+   "year": "1989",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 28,
+   "title": "Gaslight Serenade",
+   "artist": "The Lamplighters",
+   "letter": "L",
+   "hue": 68,
+   "year": "1991",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 27,
+   "title": "Wick",
+   "artist": "The Lamplighters",
+   "letter": "L",
+   "hue": 218,
+   "year": "1990",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 29,
+   "title": "Heads",
+   "artist": "Loose Change",
+   "letter": "L",
+   "hue": 35,
+   "year": "1992",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 30,
+   "title": "Below Zero",
+   "artist": "Mercury Falls",
+   "letter": "M",
+   "hue": 23,
+   "year": "1978",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 31,
+   "title": "Attic",
+   "artist": "Moth & Rust",
+   "letter": "M",
+   "hue": 51,
+   "year": "1979",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 32,
+   "title": "Vespers",
+   "artist": "Neon Parish",
+   "letter": "N",
+   "hue": 114,
+   "year": "1980",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 33,
+   "title": "Upper Deck",
+   "artist": "Night Bus",
+   "letter": "N",
+   "hue": 31,
+   "year": "1981",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 34,
+   "title": "Салют",
+   "artist": "Northern Post",
+   "letter": "N",
+   "hue": 64,
+   "year": "1982",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 35,
+   "title": "Draft",
+   "artist": "Open Window",
+   "letter": "O",
+   "hue": 257,
+   "year": "1983",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 36,
+   "title": "Harbor Lights",
+   "artist": "The Paper Lanterns",
+   "letter": "P",
+   "hue": 297,
+   "year": "1984",
+   "live": {
+    "headline": "We've seen them twice",
+    "nights": [
+     {
+      "dateLabel": "May 24, 2023",
+      "text": "The Orchard, Los Angeles"
+     },
+     {
+      "dateLabel": "Sep 20, 2003",
+      "text": "Harbor Pavilion, San Bernardino"
+     }
+    ],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 37,
+   "title": "Night Boats",
+   "artist": "The Paper Lanterns",
+   "letter": "P",
+   "hue": 323,
+   "year": "1985",
+   "live": {
+    "headline": "We've seen them twice",
+    "nights": [
+     {
+      "dateLabel": "May 24, 2023",
+      "text": "The Orchard, Los Angeles"
+     },
+     {
+      "dateLabel": "Sep 20, 2003",
+      "text": "Harbor Pavilion, San Bernardino"
+     }
+    ],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 38,
+   "title": "Weathervane",
+   "artist": "The Paper Lanterns",
+   "letter": "P",
+   "hue": 246,
+   "year": "1986",
+   "live": {
+    "headline": "We've seen them twice",
+    "nights": [
+     {
+      "dateLabel": "May 24, 2023",
+      "text": "The Orchard, Los Angeles"
+     },
+     {
+      "dateLabel": "Sep 20, 2003",
+      "text": "Harbor Pavilion, San Bernardino"
+     }
+    ],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 39,
+   "title": "Fold Here",
+   "artist": "Pocket Atlas",
+   "letter": "P",
+   "hue": 119,
+   "year": "1987",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 40,
+   "title": "Ink",
+   "artist": "Ada Quill",
+   "letter": "Q",
+   "hue": 230,
+   "year": "1988",
+   "live": {
+    "headline": "One of us has seen them once",
+    "nights": [
+     {
+      "dateLabel": "Feb 2, 2019",
+      "text": "The Foundry, Los Angeles"
+     }
+    ],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 41,
+   "title": "Marginalia",
+   "artist": "Ada Quill",
+   "letter": "Q",
+   "hue": 233,
+   "year": "1989",
+   "live": {
+    "headline": "One of us has seen them once",
+    "nights": [
+     {
+      "dateLabel": "Feb 2, 2019",
+      "text": "The Foundry, Los Angeles"
+     }
+    ],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 42,
+   "title": "Wrong Number",
+   "artist": "Red Telephone",
+   "letter": "R",
+   "hue": 244,
+   "year": "1990",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 43,
+   "title": "Close Harmony",
+   "artist": "The Rosewood Four",
+   "letter": "R",
+   "hue": 38,
+   "year": "1991",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 44,
+   "title": "Overcast",
+   "artist": "Saint Cloud",
+   "letter": "S",
+   "hue": 179,
+   "year": "1992",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 45,
+   "title": "Icicles",
+   "artist": "Silver Thaw",
+   "letter": "S",
+   "hue": 310,
+   "year": "1978",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 46,
+   "title": "Mezzanine",
+   "artist": "Slow Elevator",
+   "letter": "S",
+   "hue": 75,
+   "year": "1979",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 47,
+   "title": "White Noise",
+   "artist": "Static Bloom",
+   "letter": "S",
+   "hue": 275,
+   "year": "1980",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 49,
+   "title": "Short Stack",
+   "artist": "Tall Order",
+   "letter": "T",
+   "hue": 12,
+   "year": "1982",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 48,
+   "title": "Rows",
+   "artist": "Tin Harvest",
+   "letter": "T",
+   "hue": 217,
+   "year": "1981",
+   "live": {
+    "headline": "We've seen them once",
+    "nights": [
+     {
+      "dateLabel": "May 24, 2023",
+      "text": "The Orchard, Los Angeles · opening"
+     }
+    ],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 50,
+   "title": "Puddles",
+   "artist": "Umbrella Weather",
+   "letter": "U",
+   "hue": 181,
+   "year": "1983",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 51,
+   "title": "Exact Change",
+   "artist": "Velvet Turnstile",
+   "letter": "V",
+   "hue": 185,
+   "year": "1984",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 52,
+   "title": "Dusk",
+   "artist": "Violet Hour",
+   "letter": "V",
+   "hue": 257,
+   "year": "1985",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 54,
+   "title": "Undeliverable",
+   "artist": "Wild Post",
+   "letter": "W",
+   "hue": 206,
+   "year": "1987",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 53,
+   "title": "Glasshouse",
+   "artist": "Winter Garden",
+   "letter": "W",
+   "hue": 244,
+   "year": "1986",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 55,
+   "title": "Drizzle",
+   "artist": "Yellow Umbrella",
+   "letter": "Y",
+   "hue": 140,
+   "year": "1988",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 56,
+   "title": "Tailwind",
+   "artist": "Zephyr",
+   "letter": "Z",
+   "hue": 168,
+   "year": "1989",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  },
+  {
+   "id": 57,
+   "title": "Landing",
+   "artist": "99 Steps",
+   "letter": "#",
+   "hue": 71,
+   "year": "1990",
+   "live": {
+    "headline": "Never seen them live. Yet.",
+    "nights": [],
+    "moreNights": 0
+   }
+  }
+ ],
+ "picks": [
+  {
+   "id": 36,
+   "reason": "Seen on this day in 2023"
+  },
+  {
+   "id": 19,
+   "reason": "Seeing them June 23"
+  },
+  {
+   "id": 17,
+   "reason": "Not played since April 2"
+  },
+  {
+   "id": 48,
+   "reason": "Seen on this day in 2023"
+  },
+  {
+   "id": 37,
+   "reason": "We've seen them twice"
+  },
+  {
+   "id": 1,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 41,
+   "reason": "One of us has seen them once"
+  },
+  {
+   "id": 35,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 38,
+   "reason": "We've seen them twice"
+  },
+  {
+   "id": 40,
+   "reason": "One of us has seen them once"
+  },
+  {
+   "id": 2,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 51,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 3,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 43,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 4,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 31,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 5,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 39,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 6,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 47,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 7,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 55,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 8,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 33,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 9,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 10,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 11,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 45,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 12,
+   "reason": "Not played since we started keeping track"
+  },
+  {
+   "id": 49,
+   "reason": "Not played since we started keeping track"
+  }
+ ]
+}

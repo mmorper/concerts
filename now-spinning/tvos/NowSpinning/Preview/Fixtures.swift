@@ -17,6 +17,17 @@ enum Fixtures {
         return out
     }()
 
+    /// An example of the owner's library, on invented records.
+    @MainActor
+    static func library() -> RecordLibrary {
+        let library = RecordLibrary(base: Config.base, token: nil)
+        if let url = Bundle.main.url(forResource: "now-spinning-records", withExtension: "json"),
+           let data = try? Data(contentsOf: url) {
+            library.show(try? JSONDecoder().decode(RecordLibrary.Contents.self, from: data))
+        }
+        return library
+    }
+
     /// A display showing one fixture, as it would after receiving it.
     @MainActor
     static func display(_ name: String, flipped: Bool = false) -> Display {

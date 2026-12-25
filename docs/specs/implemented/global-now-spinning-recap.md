@@ -96,8 +96,9 @@ collection, the TV says which one it looks like and offers to add it. `suggest.t
   The guess is the record holding most of them, with some weight for how many people own it, in the
   vinyl version most people own. It comes with up to two others and, where age or colour tells the
   versions apart, one question.
-- The offer shows as one line with the song, once a listen, then waits on the idle screen. "Not now"
-  keeps it, "It isn't mine" ends it, and "None of these" guesses again as more songs play.
+- The offer shows as one line with the song, once a listen. When the record is over, the TV asks
+  "Add this to your collection?" by itself, once (each offer's `ask`). "Not now" leaves it until that
+  record plays again, "It isn't mine" ends it, and "None of these" guesses again as more songs play.
 - Only "Add it" changes Discogs. The Worker checks the record isn't already there, adds it to the
   Uncategorized folder, and places the songs already played. Undo, for ten minutes, removes only the
   copy it added. Answers need their own token, `NOW_SPINNING_SHELF_TOKEN` (`docs/SECRETS.md`); the
@@ -105,6 +106,23 @@ collection, the TV says which one it looks like and offers to add it. `suggest.t
 - Covers come from Discogs, whose terms allow nothing older than six hours on screen. They are read
   again after five hours and dropped at six. The terms also ask for the line "Data provided by
   Discogs."; the owner leaves it off, since this only shows on the TV at home.
+
+**What should we play?** (owner, 2026-12-25). While nothing plays, the TV suggests three records with
+their covers, a closer look at any of them, and the whole shelf to browse. `library.ts` builds it for
+`GET /api/now-spinning/library` (display token): `records` in filing order and `picks`, up to thirty
+with a reason each, shown three at a time.
+
+- The reasons: seen on this day, a show coming up, not played since a date, seen live, or not played
+  since the log began. Three together have different reasons and acts where there's a choice. A record
+  played in the last 7 days isn't suggested, and nothing is said about plays while the shelf is still
+  being matched, or when a song by that act couldn't be placed on a record.
+- The shows come from the site's `concerts.json`, joined through the lookup's manifest, so they don't
+  wait for a release. "Never seen them live. Yet." needs a trusted archive, as the lookup's does.
+- Records are filed without "The", and people by surname, as a shop does. Discogs says who is a person
+  (`/artists/{id}`, asked once for each, when the schedule has nothing else to do). Pressings of one
+  album are one record.
+- Covers are the ones in the collection's list, so they cost no extra requests. The list is read every
+  four hours and the TV asks hourly, inside Discogs' six; a cover from an older list isn't sent.
 
 **The private copy.** A scheduled workflow in the owner's private repository runs once a day,
 fetches the current year (and the previous one during the first week of January) and commits

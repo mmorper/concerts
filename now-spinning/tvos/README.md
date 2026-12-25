@@ -23,6 +23,19 @@ nothing else. The token is the Worker's `NOW_SPINNING_DISPLAY_TOKEN` (`docs/SECR
 `NOW_SPINNING_SHELF_TOKEN`, lets the remote add records to the collection; without it the app never
 offers to.
 
+## The remote: choosing a record
+
+While nothing plays, once the Worker has sent the owner's records
+(`docs/specs/implemented/global-now-spinning-recap.md`, "What should we play?"):
+
+| Where | The remote |
+|---|---|
+| What should we play? | Three records, then "Show three more" and "Browse your records". Select a record for a closer look |
+| Browse your records | Left and right along the shelf; the record with focus turns to face you. Up for the letters, Down to go back to the shelf |
+| Menu | One step back |
+
+A song being identified closes all of it.
+
 ## The remote: monthly recaps
 
 On the idle screen, once the Worker lists any recaps
@@ -31,7 +44,7 @@ On the idle screen, once the Worker lists any recaps
 | Button | Does |
 |---|---|
 | Play/Pause | Plays the newest recap |
-| Up | Raises the shelf: a row per year, a tile per month. Menu lowers it |
+| Up, from the three records | Raises the shelf: a row per year, a tile per month. Menu lowers it |
 | In the player, swipe down | The Episodes tab, to jump to another month. Near the end, Next offers one |
 
 A song being identified stops a recap at once; its place is kept. How far each month was watched
@@ -46,13 +59,14 @@ which it is, and the record screen shows one line, "New record? Looks like …"
 | Button | Does |
 |---|---|
 | Select, with that line showing | Opens the guess: Add it, Not quite (other records, or one question about the version), Not now |
-| Select, on the idle screen | The same, for the records still waiting |
 | Menu | One step back |
+
+Once the record is over, the app asks by itself, once: Add it, Not now (until it plays again), Not quite.
 
 While a record plays, two minutes without a press brings its screen back.
 
 `NowSpinningUITests` drives these screens with the remote in the Simulator. To look at one yourself,
-launch with `-demo new-record` or `-demo idle-waiting` (Debug builds only); nothing is sent anywhere.
+launch with `-demo new-record`, `-demo idle-waiting` or `-demo idle` (Debug builds only); nothing is sent anywhere.
 
 ## Previews
 
@@ -71,6 +85,7 @@ load from the site, so the Mac needs a network connection.
 | `NowSpinning/Model/Display.swift` | What's on screen: mirroring each new record, the gap fade, keeping the Apple TV awake |
 | `NowSpinning/Model/Recaps.swift` | The recap list (hourly, display token) and how far each was watched |
 | `NowSpinning/Model/ShelfDesk.swift`, `Views/AddToShelf.swift` | Adding a record: where he is in the questions and what is sent, and the screens |
+| `NowSpinning/Model/RecordLibrary.swift`, `Views/RestingView.swift` | The owner's records (hourly, display token) and where he is among them, and the screens while nothing plays |
 | `NowSpinning/Views/RecapShelf.swift`, `RecapPlayer.swift` | The episode shelf, and Apple's player with its Episodes tab and Next action |
 | `NowSpinning/Model/Room.swift` | The WebSocket with its heartbeat (ping every 30 s), polling every 10 s while it's down, and the token |
 | `NowSpinning/Views/` | The 1920×1080 stage, ported from the web page's CSS |

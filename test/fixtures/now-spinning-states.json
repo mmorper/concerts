@@ -727,6 +727,7 @@
           "hue": 210,
           "line": "New record? Looks like Night Boats.",
           "evidence": "The last 5 songs all fit it.",
+          "ask": true,
           "others": [
             {
               "title": "Harbor Lights: The Best Of",
@@ -770,6 +771,7 @@
           "hue": 40,
           "line": "New record? Looks like Салют.",
           "evidence": "9 songs matched on November 14.",
+          "ask": true,
           "others": []
         }
       ],
@@ -792,6 +794,7 @@
           "hue": 210,
           "line": "New record? Looks like Night Boats.",
           "evidence": "The last 5 songs all fit it.",
+          "ask": true,
           "others": [
             {
               "title": "Harbor Lights: The Best Of",
@@ -835,6 +838,7 @@
           "hue": 40,
           "line": "New record? Looks like Салют.",
           "evidence": "9 songs matched on November 14.",
+          "ask": true,
           "others": []
         }
       ]

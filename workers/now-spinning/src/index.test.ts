@@ -298,11 +298,42 @@ describe("the shelf", () => {
   it("can't be read or written from outside", async () => {
     const { env } = makeEnv();
     for (const token of [INGEST, DISPLAY, EXPORT]) {
-      for (const path of ["/shelf", "/shelf/missing", "/shelf/list", "/shelf/tracks", "/shelf/rematch", "/shelf/wanted", "/shelf/claim", "/shelf/added"]) {
+      for (const path of ["/shelf", "/shelf/missing", "/shelf/list", "/shelf/tracks", "/shelf/rematch", "/shelf/wanted", "/shelf/claim", "/shelf/added", "/shelf/artists", "/shelf/library"]) {
         expect((await handle(req(`/api/now-spinning${path}`, { token }), env)).status).toBeGreaterThanOrEqual(400);
         expect((await handle(req(`/api/now-spinning${path}`, { method: "POST", token, body: "[]" }), env)).status).toBe(405);
       }
     }
+  });
+
+  it("gives a display the whole library, with the shows from the site, and nobody else", async () => {
+    const { env } = makeEnv({ DISCOGS_TOKEN: "t" });
+    const site = globalThis.fetch;
+    const concerts = [{ date: "2001-02-03", headliner: "Depeche Mode", openers: [], venue: "An Invented Hall", city: "Los Angeles", attendedBy: "both" }];
+    const cover_image = "https://i.discogs.com/5.jpg";
+    const sleeved = { basic_information: { ...item.basic_information, cover_image, artists: [{ name: "Depeche Mode", id: 7 }] } };
+    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+      if (url === `${DATA}/concerts.json`) return Response.json({ concerts });
+      if (!url.startsWith("https://api.discogs.com")) return site(url, init);
+      return Response.json(url.includes("/oauth/") ? { username: "u" } : url.includes("/releases/5") ? { tracklist } : url.includes("/artists/7") ? { members: [{}] } : { pagination: { pages: 1, items: 1 }, releases: [sleeved] });
+    });
+    for (let i = 0; i < 3; i++) await refresh(env, async () => {}); // the list, the track lists, the artists
+    const res = await handle(req("/api/now-spinning/library", { token: DISPLAY }), env);
+    expect(await res.json()).toEqual({
+      records: [
+        {
+          id: 5, title: "An Invented Record", artist: "Depeche Mode", letter: "D", hue: expect.any(Number), coverUrl: cover_image,
+          live: { headline: "We've seen them once", nights: [{ dateLabel: "Feb 3, 2001", text: "An Invented Hall, Los Angeles" }], moreNights: 0 },
+        },
+      ],
+      picks: [{ id: 5, reason: expect.any(String) }],
+    });
+    expect(res.headers.get("Cache-Control")).toBe("no-store");
+    for (const token of [INGEST, EXPORT, undefined]) expect((await handle(req("/api/now-spinning/library", { token }), env)).status).toBe(401);
+  });
+
+  it("gives an empty library until Discogs is set up", async () => {
+    const { env } = makeEnv();
+    expect(await (await handle(req("/api/now-spinning/library", { token: DISPLAY }), env)).json()).toEqual({ records: [], picks: [] });
   });
 
   it("still logs and exports plays when its tables are broken", async () => {

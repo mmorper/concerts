@@ -10,6 +10,7 @@
  *   GET  /api/now-spinning/month   none           this month's totals, for the owner's iPad widget
  *   POST /api/now-spinning/shelf/answer   shelf token   the TV's answer about a record that isn't on the shelf
  *   PUT  /api/now-spinning/recaps/YYYY-MM.(mp4|jpg)   recap token    a monthly recap video or its poster
+ *   GET  /api/now-spinning/library  display token  the owner's records, and which to play tonight, for the TV
  *   GET  /api/now-spinning/recaps  display token  the recaps, newest first, for the TV
  *
  * The archive lookup runs here, before the room is called, so the room only ever stores results.
@@ -23,6 +24,7 @@
 
 import { sameToken, shelfTokenOf, tokenOf, wantsSubprotocol } from "./auth.js";
 import { localDate, lookup, unknownTrack, type Loader } from "./identify.js";
+import { buildLibrary, showsByAct, type ConcertRow, type ShelfRows, type Shows } from "./library.js";
 import { actKey, foldSongTitle } from "./match.js";
 import { playRow } from "./play-log.js";
 import { MAX_POSTER_BYTES, MAX_VIDEO_BYTES, parseRecapName, parseSeconds, RECAP_PREFIX, recapList } from "./recaps.js";
@@ -95,9 +97,21 @@ async function fetchJson(url: string): Promise<unknown | null> {
   }
 }
 
+/** Every show by act, for the library. Kept for the life of the isolate, like the manifest. */
+let showsCache: { at: number; value: Shows } | null = null;
+
+async function loadShows(env: Env, nowMs = Date.now()): Promise<Shows | null> {
+  if (showsCache && nowMs - showsCache.at < CACHE_TTL_S * 1000) return showsCache.value;
+  const [manifest, file] = await Promise.all([makeLoader(env)("manifest.json"), fetchJson(`${env.DATA_BASE_URL}/concerts.json`)]);
+  const value = showsByAct(manifest, (file as { concerts?: ConcertRow[] } | null)?.concerts);
+  if (value) showsCache = { at: nowMs, value };
+  return value;
+}
+
 /** For tests. */
 export function resetManifestCache(): void {
   manifestCache = null;
+  showsCache = null;
 }
 
 // ── Requests ───────────────────────────────────────────────────────────────────
@@ -237,6 +251,16 @@ export async function handle(req: Request, env: Env): Promise<Response> {
     if (!env.MEDIA_BUCKET || !env.MEDIA_BASE_URL) return json({ recaps: [] });
     const listed = await env.MEDIA_BUCKET.list({ prefix: RECAP_PREFIX, include: ["customMetadata"] } as R2ListOptions);
     return json({ recaps: recapList(listed.objects, env.MEDIA_BASE_URL) });
+  }
+  if (path === `${BASE}/library`) {
+    if (!env.DISCOGS_TOKEN) return json({ records: [], picks: [] });
+    const [rows, shows] = await Promise.all([callRoom(env)("/shelf/library") as Promise<ShelfRows>, loadShows(env)]);
+    return json(
+      buildLibrary(rows, shows, {
+        today: localDate(Date.now(), env.DISPLAY_TZ || "America/Los_Angeles"),
+        names: { me: env.NOW_SPINNING_NAME_ME, wife: env.NOW_SPINNING_NAME_WIFE },
+      }),
+    );
   }
   if (path === `${BASE}/health`) return json(await (await room(env).fetch(roomUrl("/health"))).json());
   if (path === `${BASE}/ws`) {

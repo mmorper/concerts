@@ -183,6 +183,8 @@ export interface Offer {
   line: string;
   /** Why this one: "The last 5 songs all fit it." */
   evidence: string;
+  /** To ask about once its record is over: not since he said "Not now", unless it has played again. */
+  ask: boolean;
   /** At most two others it might be. */
   others: { title: string; year?: string; note: string; coverUrl?: string; hue: number }[];
   /** One question that tells its versions apart. `result` reads after "Got it: ". */
@@ -196,4 +198,28 @@ export interface ShelfState {
   waiting: Offer[];
   /** The offer to show while its record plays. */
   now?: number;
+}
+
+/** One record in the owner's library. */
+export interface LibraryRecord {
+  id: number;
+  title: string;
+  artist: string;
+  year?: string;
+  /** From Discogs. */
+  coverUrl?: string;
+  /** For the drawn sleeve and the spine. */
+  hue: number;
+  /** Where it's filed: A–Z, or "#". */
+  letter: string;
+  /** The act's shows, for the closer look. Absent when the archive can't say. */
+  live?: { headline: string; nights: { dateLabel: string; text: string }[]; moreNights: number };
+}
+
+/** GET /library: what the TV shows while nothing plays. */
+export interface Library {
+  /** In the order they're filed. */
+  records: LibraryRecord[];
+  /** Records to play tonight, to be shown three at a time in this order. */
+  picks: { id: number; reason: string }[];
 }

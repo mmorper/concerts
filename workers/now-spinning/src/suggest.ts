@@ -14,7 +14,7 @@
 import type { Choice, Guess, Question, Song } from "./guess.js";
 import { accentHue } from "./identify.js";
 import type { Sql } from "./play-log.js";
-import { actKeys, cleanName, getMeta, setMeta, shelfStatus, songKeys, type ListedRecord } from "./shelf.js";
+import { actKeys, cleanName, getMeta, putSleeve, setMeta, shelfStatus, songKeys, type ListedRecord } from "./shelf.js";
 import type { Offer, ShelfState } from "./types.js";
 
 /** Different songs before asking: while the act is still playing, and once it isn't. */
@@ -264,8 +264,15 @@ export function refreshHeard(sql: Sql, sessionId?: number): void {
 // ── On screen ──────────────────────────────────────────────────────────────────
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const day = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`;
+export const day = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`;
 const songs = (n: number) => (n === 1 ? "1 song" : `${n} songs`);
+
+/** Whether an unplaced song of this record's has played in a later listen. */
+const playedSince = (sql: Sql, session: number, acts: string[], keys: Set<string>): boolean =>
+  sql
+    .exec("SELECT p.title, p.shazam_artist, p.shazam_title FROM plays p LEFT JOIN play_records r ON r.play_id = p.id WHERE r.play_id IS NULL AND p.session_id > ? ORDER BY p.id DESC LIMIT 200", session)
+    .toArray()
+    .some((p) => shared(actKeys(String(p.shazam_artist)), acts) && [String(p.shazam_title), String(p.title)].flatMap(songKeys).some((k) => keys.has(k)));
 
 /** The shelf's part of the state: how many records, and what is waiting for an answer. */
 export function shelfState(sql: Sql, nowMs: number): ShelfState {
@@ -308,6 +315,7 @@ export function shelfState(sql: Sql, nowMs: number): ShelfState {
           : `${heard} of the ${songs(asked)} so far fit it.`
         : `${songs(heard)} matched on ${day(String(r.local_date))}.`,
       others: others.map((c) => ({ title: c.title, ...(c.year ? { year: String(c.year) } : {}), note: c.note, ...cover(c), hue: accentHue(c.title) })),
+      ask: r.put_off_in === null || playedSince(sql, Number(r.put_off_in), acts, keys),
       ...(question ? { question: { text: question.text, options: question.options.map(({ label, note, result }) => ({ label, note, result })) } } : {}),
     };
   });
@@ -431,12 +439,13 @@ export function added(sql: Sql, id: number, instance: number | null, nowIso: str
   const c = choices[picked];
   if (picked > 0) sql.exec("UPDATE suggestions SET keys = ? WHERE id = ?", JSON.stringify(c.keys), id);
   const before = sql.exec("SELECT gone_at FROM shelf_records WHERE id = ?", release).toArray()[0];
-  const rec: ListedRecord = { id: release, master: c.master, title: c.title, artists: c.artists, year: c.year };
+  const rec: ListedRecord = { id: release, master: c.master, title: c.title, artists: c.artists, year: c.year, cover: c.cover };
   sql.exec(
     `INSERT INTO shelf_records (id, master, title, artist, acts, year) VALUES (?, ?, ?, ?, ?, ?)
      ON CONFLICT (id) DO UPDATE SET gone_at = NULL, tries = 0`,
     rec.id, rec.master, rec.title, rec.artists.map(cleanName).join(", "), JSON.stringify(rec.artists), rec.year,
   );
+  putSleeve(sql, rec);
   sql.exec("UPDATE suggestions SET status = 'added', added_at = ?, added_instance = ?, prior_gone_at = ? WHERE id = ?", nowIso, instance, before ? before.gone_at : null, id);
 }
 

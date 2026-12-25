@@ -15,7 +15,8 @@ import { apply as applyLog, emptyCursor, exportYear, logSummary, monthSummary, S
 import { Relay, toResponse, type RelayRequest } from "./relay.js";
 import { emptyListener, initialRoom, reduce, type Listener, type RoomEvent, type RoomState } from "./room-logic.js";
 import type { Guess } from "./guess.js";
-import { getMeta, matchSession, missingTracks, putList, putTracks, rematch, setMeta, shelfStatus, SHELF_SCHEMA, withRecords, type ListedRecord, type TrackList } from "./shelf.js";
+import { getMeta, matchSession, missingArtists, missingTracks, putArtists, putList, putTracks, rematch, setMeta, shelfStatus, SHELF_SCHEMA, withRecords, type ListedRecord, type TrackList } from "./shelf.js";
+import { shelfRows } from "./library.js";
 import { added, addedSince, claim, failed, lookAgain, putCovers, putGuess, refreshHeard, shelfState, staleCovers, SUGGEST_SCHEMA, tidy, undone, wanted, type Answer, type Wanted } from "./suggest.js";
 import type { NowSpinningState } from "./types.js";
 
@@ -165,6 +166,10 @@ export class NowSpinningRoom {
           return json({ ...shelfStatus(sql), listTriedAt: getMeta(sql, "list_tried_at"), relay: this.relay.online });
         case "/shelf/missing":
           return json(missingTracks(sql, Number(url.searchParams.get("limit")) || 1));
+        case "/shelf/artists":
+          return json(missingArtists(sql, Number(url.searchParams.get("limit")) || 1));
+        case "/shelf/library":
+          return json(shelfRows(sql, nowMs));
         case "/shelf/wanted":
           // One guess at a time: a slow one may still be going when the next run starts.
           if (nowMs - Date.parse(getMeta(sql, "guessing_since") ?? "") < GUESS_MS) return json(null);
@@ -196,6 +201,9 @@ export class NowSpinningRoom {
       }
       case "/shelf/tracks":
         write(() => (putTracks(sql, body as TrackList[]), lookAgain(sql)));
+        return json({ ok: true });
+      case "/shelf/artists":
+        write(() => putArtists(sql, (body as { artists: { id: number; person: boolean | null }[] }).artists));
         return json({ ok: true });
       case "/shelf/rematch":
         return json({ more: write(() => rematch(sql)) });
