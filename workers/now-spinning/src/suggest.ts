@@ -14,7 +14,7 @@
 import type { Choice, Guess, Question, Song } from "./guess.js";
 import { accentHue } from "./identify.js";
 import type { Sql } from "./play-log.js";
-import { actKeys, getMeta, setMeta, shelfStatus, songKeys, type ListedRecord } from "./shelf.js";
+import { actKeys, cleanName, getMeta, setMeta, shelfStatus, songKeys, type ListedRecord } from "./shelf.js";
 import type { Offer, ShelfState } from "./types.js";
 
 /** Different songs before asking: while the act is still playing, and once it isn't. */
@@ -260,8 +260,6 @@ export function refreshHeard(sql: Sql, sessionId?: number): void {
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const day = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`;
 const songs = (n: number) => (n === 1 ? "1 song" : `${n} songs`);
-/** Discogs' " (2)" and "*" on a name are its bookkeeping, not the name. */
-const cleanName = (a: string) => a.replace(/\*$/, "").replace(/ \(\d+\)$/, "");
 
 /** The shelf's part of the state: how many records, and what is waiting for an answer. */
 export function shelfState(sql: Sql, nowMs: number): ShelfState {
@@ -293,7 +291,7 @@ export function shelfState(sql: Sql, nowMs: number): ShelfState {
     return {
       id,
       title: top.title,
-      artist: top.artists.map(cleanName).join(", "),
+      artist: top.artist,
       ...(top.year ? { year: String(top.year) } : {}),
       ...cover(top),
       hue: accentHue(top.title),

@@ -11,7 +11,7 @@
  * Only GETs, through the caller's `get`. suggest.ts decides when to ask, and keeps the answer.
  */
 
-import { actKeys, closeTitles, looseTitle, songKeys, type ListedTrack } from "./shelf.js";
+import { actKeys, cleanName, closeTitles, looseTitle, songKeys, type ListedTrack } from "./shelf.js";
 import { arr, names, obj, text, trackList } from "./discogs-json.js";
 
 /** Reads one path of Discogs' API. Throws if it can't. */
@@ -29,6 +29,9 @@ export interface Choice {
   release: number;
   master: number | null;
   title: string;
+  /** For the screen. */
+  artist: string;
+  /** As Discogs has them, for the shelf. */
   artists: string[];
   year: number | null;
   /** "Album, 1985", under a cover. */
@@ -155,10 +158,10 @@ async function read(get: Get, c: Candidate, songs: Song[]): Promise<Album> {
   const body = await get(c.master ? `/masters/${c.master}` : `/releases/${[...c.releases.keys()][0]}`);
   const tracks = trackList(body);
   const keys = new Set(tracks.flatMap((t) => songKeys(t.title)));
-  const loose = tracks.map((t) => looseTitle(t.title));
+  const loose = tracks.flatMap((t) => t.title.split(" = ")).map(looseTitle);
   return {
     ...c,
-    title: text(body.title),
+    title: text(body.title).split(" = ")[0],
     artists: names(body.artists),
     year: Number(body.year) || null,
     tracks,
@@ -181,6 +184,10 @@ async function versions(get: Get, master: number, pagesAtMost: number): Promise<
   }
   return out.sort((a, b) => b.have - a.have);
 }
+
+/** The sleeve's name for the act, or the one just played if the sleeve's is in another script. */
+const shownArtist = (artists: string[], played: string) =>
+  artists.some((a) => /[a-z]/i.test(a)) || !artists.length ? artists.map(cleanName).join(", ") || played : played;
 
 const total = (vs: Version[]) => vs.reduce((n, v) => n + v.have, 0);
 
@@ -274,7 +281,7 @@ export async function guess(get: Get, artist: string, songs: Song[], owned: numb
       continue;
     }
     if (a === best) question = await ask(get, a, vs);
-    choices.push({ release: vs[0].id, master: a.master, title: a.title, artists: a.artists, year: a.year, note: [a.kind, a.year].filter(Boolean).join(", "), cover: a.cover });
+    choices.push({ release: vs[0].id, master: a.master, title: a.title, artist: shownArtist(a.artists, artist), artists: a.artists, year: a.year, note: [a.kind, a.year].filter(Boolean).join(", "), cover: a.cover });
   }
   return { choices, question, keys: [...new Set([...best.tracks.flatMap((t) => songKeys(t.title)), ...best.held.flatMap((s) => s.keys)])] };
 }

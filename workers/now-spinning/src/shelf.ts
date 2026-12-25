@@ -68,15 +68,19 @@ CREATE TABLE IF NOT EXISTS shelf_meta (
 const anyScript = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 export function songKeys(title: string): string[] {
+  // Discogs' "original = translation", as one title: it answers to either.
+  if (title.includes(" = ")) return [...new Set(title.split(" = ").flatMap(songKeys))];
   const keys = titleKeys(title).map((k) => k.replace(/ /g, "")).filter(Boolean);
   if (keys.length) return [...new Set(keys)];
   const k = anyScript(title.replace(/\s*[([][^)\]]*[)\]]/g, " ")) || anyScript(title);
   return k ? [k] : [];
 }
 
-/** Keys for an act. Discogs adds " (2)" to tell namesakes apart, and "*" to a credited variation. */
+/** Discogs adds " (2)" to a name to tell namesakes apart, and "*" to a credited variation. */
+export const cleanName = (name: string): string => name.replace(/\*$/, "").replace(/ \(\d+\)$/, "");
+
 export function actKeys(name: string): string[] {
-  const clean = name.replace(/\*$/, "").replace(/ \(\d+\)$/, "");
+  const clean = cleanName(name);
   const keys = actKeysFor(clean);
   if (keys.length) return keys;
   const k = anyScript(clean);
@@ -240,7 +244,7 @@ export function putList(sql: Sql, list: ListedRecord[], nowIso: string, justAdde
       r.id,
       r.master,
       r.title,
-      r.artists.map((a) => a.replace(/ \(\d+\)$/, "")).join(", "),
+      r.artists.map(cleanName).join(", "),
       JSON.stringify(r.artists),
       r.year,
     );
