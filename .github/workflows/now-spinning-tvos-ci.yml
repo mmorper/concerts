@@ -87,6 +87,16 @@ jobs:
             -destination "platform=tvOS Simulator,id=$id" \
             CODE_SIGNING_ALLOWED=NO | grep -E "error:|Test Case|\*\* TEST|Executed" ; exit "${PIPESTATUS[0]}"
 
+      - name: Temporary, print the screenshots
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/shots"
+          for f in 9-*.png 1[0-9]-*.png; do
+            sips -s format jpeg -s formatOptions 70 -Z 1280 "$f" --out "${f%.png}.jpg" >/dev/null
+            echo "SHOT ${f%.png} $(base64 -i "${f%.png}.jpg" | tr -d '\n')"
+            rm "${f%.png}.jpg"
+          done
+
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4

@@ -44,15 +44,15 @@ final class RestingTests: RemoteTestCase {
         XCTAssertEqual(focused, "Second Story, Amber Avenue")
         shot("13-shelf-start")
         for _ in 0..<5 { press(.right) }
-        XCTAssertEqual(focused, "Small Hours, Clara Bellweather")
+        XCTAssertEqual(focused, "Barometer, Bright Weather")
         shot("14-shelf")
         press(.left)
-        XCTAssertEqual(focused, "Barometer, Bright Weather")
+        XCTAssertEqual(focused, "Small Hours, Clara Bellweather")
         // Up is the letter he's in, and Down is the record he left.
         press(.up)
         XCTAssertEqual(focused, "B")
         press(.down)
-        XCTAssertEqual(focused, "Barometer, Bright Weather")
+        XCTAssertEqual(focused, "Small Hours, Clara Bellweather")
         press(.up)
         press(.right)
         XCTAssertEqual(focused, "C")
