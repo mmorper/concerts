@@ -51,6 +51,7 @@ describe("A to Z", () => {
     ["Nils van Ostrand", true, "van Ostrand Nils"],
     ["Van Ostrand", true, "Ostrand Van"],
     ["Ed Quill Jr.", true, "Quill Ed Jr."],
+    ["Ed Quill, Jr.", true, "Quill Ed Jr."],
     ["DJ Lantern", true, "DJ Lantern"],
     ["Quill", true, "Quill"],
     ["King Marsh And The Fern Wizard", false, "King Marsh"],
@@ -110,6 +111,9 @@ describe("what to play", () => {
     const { picks } = build(Array.from({ length: 5 }, (_, i) => row(`Act ${i}`, "A", { played: "2027-05-22" })));
     expect(picks.map((p) => p.reason)).toEqual(["", "", ""]);
     expect(new Set(picks.map((p) => p.id)).size).toBe(3);
+    // One that wasn't played this week comes before any that was.
+    const rested = row("Act 9", "B", { unsure: true });
+    expect(build([row("Act 8", "A", { played: "2027-05-22" }), rested]).picks).toEqual([{ id: rested.id, reason: "" }]);
   });
 
   it("puts three different reasons together, by three acts, and repeats no record", () => {

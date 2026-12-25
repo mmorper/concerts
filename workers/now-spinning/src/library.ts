@@ -176,8 +176,8 @@ export function filedAs(artist: string, person: boolean | null): string {
 }
 
 function bySurname(name: string): string {
-  if (name.includes(",")) return name;
-  const words = name.split(/\s+/);
+  const words = name.replace(/,(?= (jr|sr|ii|iii)\.?$)/i, "").split(/\s+/);
+  if (words.some((w) => w.endsWith(","))) return name;
   const tail = /^(jr|sr|ii|iii)\.?$/i.test(words[words.length - 1]) ? words.splice(-1) : [];
   // "Booker T." has no surname to go by.
   if (words.length < 2 || TITLES.test(words[0]) || /^.\.?$/.test(words[words.length - 1])) return [...words, ...tail].join(" ");
@@ -199,6 +199,8 @@ const times = (n: number) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times
 const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
 /** "April 23", with the year when it isn't clear: more than `clear` days from today. */
 const dayOf = (iso: string, today: string, clear: number) => (Math.abs(daysBetween(iso, today)) > clear ? `${day(iso)}, ${iso.slice(0, 4)}` : day(iso));
+
+const isRested = (r: ShelfRow, today: string) => !r.played || daysBetween(r.played, today) >= REST_DAYS;
 
 type Kind = "day" | "coming" | "lapsed" | "seen" | "unplayed";
 
@@ -234,9 +236,8 @@ export function buildLibrary(shelf: ShelfRows, shows: Shows | null, opts: Librar
       coming = who.solo ? `${who.S} is seeing ${them} ${when}` : `Seeing ${them} ${when}`;
     }
 
-    const rested = !r.played || daysBetween(r.played, today) >= REST_DAYS;
     const suggest = (kind: Kind, reason: string) => {
-      if (!rested) return;
+      if (!isRested(r, today)) return;
       const list = reasons.get(kind) ?? [];
       list.push({ id: r.id, act: filed, reason });
       reasons.set(kind, list);
@@ -277,11 +278,12 @@ export function buildLibrary(shelf: ShelfRows, shows: Shows | null, opts: Librar
   records.sort((a, b) => (a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : a.record.id - b.record.id));
   const picks = choose(reasons, random);
   // Nothing to say of any of them: three all the same, without a reason, so the shelf can be reached.
-  return { records: records.map((r) => r.record), picks: picks.length ? picks : anyThree(shelf.rows, random) };
+  return { records: records.map((r) => r.record), picks: picks.length ? picks : anyThree(shelf.rows, today, random) };
 }
 
-function anyThree(rows: ShelfRow[], random: () => number): Library["picks"] {
-  const left = [...rows];
+function anyThree(rows: ShelfRow[], today: string, random: () => number): Library["picks"] {
+  const rested = rows.filter((r) => isRested(r, today));
+  const left = rested.length ? rested : [...rows];
   return Array.from({ length: Math.min(3, left.length) }, () => ({ id: left.splice(Math.floor(random() * left.length), 1)[0].id, reason: "" }));
 }
 
