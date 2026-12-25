@@ -194,6 +194,9 @@ describe("his answer", () => {
   it("undoes only the copy it added, for ten minutes, and offers it again", () => {
     const id = offered();
     claim(sql, { id, answer: "add", choice: 1 }, NOW);
+    failed(sql, id);
+    // A failure doesn't reorder them: the same press means the same record.
+    expect(claim(sql, { id, answer: "add", choice: 1 }, NOW)).toEqual({ do: "add", release: 70 });
     added(sql, id, 555, iso());
     expect(claim(sql, { id, answer: "undo" }, NOW + UNDO_MS + 1)).toMatchObject({ status: 409 });
     expect(claim(sql, { id, answer: "undo" }, NOW + 1000)).toEqual({ do: "undo", release: 70, instance: 555 });

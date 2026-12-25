@@ -21,3 +21,13 @@ import SwiftUI
 #Preview("gap (faded)") { StageView(display: Fixtures.display("gap")) }
 #Preview("unmatched") { StageView(display: Fixtures.display("unmatched")) }
 #Preview("idle, recap ready") { StageView(display: Fixtures.display("idle"), recapReady: "December 2026 recap is ready · press Play") }
+#Preview("new-record") {
+    let display = Fixtures.display("new-record")
+    StageView(display: display, newRecord: display.shelf?.nowOffer?.line)
+}
+#Preview("idle-waiting") { StageView(display: Fixtures.display("idle-waiting"), waiting: 2) }
+#Preview("add to the shelf") {
+    let desk = ShelfDesk { _, _ in .ok(count: 101, canUndo: true) }
+    AddToShelf(desk: desk, isPlaying: false)
+        .onAppear { if let offer = Fixtures.all["new-record"]?.shelf?.nowOffer { desk.open(offer, fromIdle: false) } }
+}

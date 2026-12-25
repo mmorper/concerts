@@ -389,11 +389,6 @@ export function claim(sql: Sql, a: Answer, nowMs: number): Claim {
     setMeta(sql, "adds", `${today}|${adds + 1}`);
     const release = option?.release ?? choice.release;
     sql.exec("UPDATE suggestions SET status = 'adding', claimed_at = ?, added_release = ?, added_instance = NULL WHERE id = ?", nowIso, release, a.id);
-    // The one he picked goes first: it is what an undo puts back.
-    if (a.choice > 0) {
-      const cs = list<Choice>(r.choices);
-      sql.exec("UPDATE suggestions SET choices = ?, question = NULL WHERE id = ?", JSON.stringify([choice, ...cs.filter((c) => c !== cs[a.choice])]), a.id);
-    }
     return { do: "add", release };
   }
 
@@ -421,7 +416,14 @@ export function added(sql: Sql, id: number, instance: number | null, nowIso: str
   const r = sql.exec("SELECT choices, added_release FROM suggestions WHERE id = ? AND status = 'adding'", id).toArray()[0];
   if (!r) return;
   const release = Number(r.added_release);
-  const c = list<Choice>(r.choices)[0];
+  const choices = list<Choice>(r.choices);
+  // If he picked one of the others, it goes first from here on: it is what an undo offers again.
+  // Not sooner, so that trying again after a failure still means the same record.
+  const picked = Math.max(0, choices.findIndex((x) => x.release === release));
+  const c = choices[picked];
+  if (picked > 0) {
+    sql.exec("UPDATE suggestions SET choices = ?, question = NULL WHERE id = ?", JSON.stringify([c, ...choices.filter((x) => x !== c)]), id);
+  }
   const before = sql.exec("SELECT gone_at FROM shelf_records WHERE id = ?", release).toArray()[0];
   const rec: ListedRecord = { id: release, master: c.master, title: c.title, artists: c.artists, year: c.year };
   sql.exec(

@@ -1,7 +1,8 @@
 name: Now Spinning tvOS CI
 
-# Builds the tvOS app (now-spinning/tvos, #698) for the tvOS Simulator, unsigned, so every change
-# to it proves it compiles. A Code session writes the Swift but can't build it; this is the check.
+# Builds the tvOS app (now-spinning/tvos, #698) for the tvOS Simulator, unsigned, then runs its UI
+# tests there: they drive the new-record screens with the remote. A Code session writes the Swift but
+# can't build it; this is the check.
 #
 # XcodeGen generates the project from project.yml first, exactly as on the owner's Mac. There is
 # no Secrets.xcconfig here, so the build has no token, which is fine: the app compiles the same.
@@ -31,7 +32,7 @@ permissions:
 
 jobs:
   build:
-    name: Build for the tvOS Simulator
+    name: Build and test on the tvOS Simulator
     runs-on: macos-26
     timeout-minutes: 45
     steps:
@@ -70,3 +71,30 @@ jobs:
             -destination 'generic/platform=tvOS Simulator' \
             -quiet \
             CODE_SIGNING_ALLOWED=NO
+
+      - name: Drive it with the remote
+        working-directory: now-spinning/tvos
+        env:
+          TEST_RUNNER_SHOTS_DIR: ${{ runner.temp }}/shots
+        run: |
+          mkdir -p "$RUNNER_TEMP/shots"
+          id=$(xcrun simctl list devices available --json | python3 -c 'import json,sys; print(next(d["udid"] for r, ds in json.load(sys.stdin)["devices"].items() if "tvOS" in r for d in ds))')
+          xcodebuild test \
+            -project NowSpinning.xcodeproj \
+            -scheme NowSpinning \
+            -destination "platform=tvOS Simulator,id=$id" \
+            CODE_SIGNING_ALLOWED=NO | grep -E "error:|Test Case|\*\* TEST|Executed" ; exit "${PIPESTATUS[0]}"
+
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tvos-screens
+          path: ${{ runner.temp }}/shots
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: TEMP print screenshots
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/shots" && for f in *.png; do sips -Z 960 -s format jpeg -s formatOptions 55 "$f" --out "${f%.png}.jpg" >/dev/null; echo "SHOT ${f%.png}"; base64 -i "${f%.png}.jpg" -b 4000; echo "ENDSHOT"; done

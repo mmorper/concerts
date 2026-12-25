@@ -23,6 +23,8 @@ final class Display {
     private(set) var flipped: Bool
     /// Changes each time a different track is drawn, so the views can replay their entrance.
     private(set) var trackChange = 0
+    /// The owner's shelf, and the records waiting to be added to it.
+    private(set) var shelf: Shelf?
     /// The last state the Worker sent, for logging.
     private(set) var lastState: NowSpinningState = .idle
 
@@ -44,6 +46,7 @@ final class Display {
 
     func apply(_ state: NowSpinningState) {
         lastState = state
+        if shelf != state.shelf { shelf = state.shelf }
         gapTask?.cancel()
         gapTask = nil
 
