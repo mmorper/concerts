@@ -6,7 +6,7 @@ export const obj = (x: unknown): Record<string, unknown> => (x && typeof x === "
 export const arr = (x: unknown): Record<string, unknown>[] => (Array.isArray(x) ? x.map(obj) : []);
 export const text = (x: unknown): string => (typeof x === "string" ? x.trim() : "");
 
-export const names = (artists: unknown): string[] => arr(artists).map((a) => text(a.name)).filter(Boolean);
+export const names = (artists: unknown): string[] => [...new Set(arr(artists).map((a) => text(a.name)))].filter(Boolean);
 
 /** A release's or master's tracks, with a medley's parts as tracks of their own. Headings aren't songs. */
 export function trackList(release: unknown): ListedTrack[] {
