@@ -36,6 +36,21 @@ step below keeps them:
 A few steps here do change the system the UniFi runbook owns: the new user in step 3, updates
 and firmware in step 4, the log settings and (rarely) `config.txt` in step 5. Each is marked
 **Record this in the UniFi runbook**, so that runbook stays the full account of this machine.
+Routine system updates and restarts are handled in the Unifi Administration project. This project
+looks after the Now Spinning code and its updates (step 12).
+
+**A widget watches Now Spinning.** The "Pi Health" widget, also in the Unifi Administration
+project, shows whether Now Spinning is working. A separate user on the Pi, `pi-health`, runs a
+status script for it. The script only reads; it changes nothing. The widget relies on three things
+from this project:
+
+- the service's name, `now-spinning.service`
+- the audio input's name, `Blackjack` (step 6)
+- `https://concerts.morperhaus.org/api/now-spinning/month`, for the "last heard" date. It
+  comes from this month's daily play counts, so there is no date until the month's first play.
+
+**Tell the Unifi Administration project before changing any of these,** or the widget may report
+a problem that isn't there.
 
 ---
 
@@ -184,19 +199,11 @@ Wait a minute and SSH in again. Then check the clock, since recognition and logs
 timedatectl          # "System clock synchronized: yes" and your time zone
 ```
 
-Let the Pi install security updates by itself, so it doesn't need regular visits. The UniFi
-runbook's rule that nothing updates by itself is about its pinned MCP servers, which these
-updates don't touch. A reboot is safe for them too: they only run while a chat is using them.
+**Automatic updates are off for now, on purpose.** Don't install `unattended-upgrades`. System
+updates, security patches included, are run by hand from the Unifi Administration project. A
+reboot is safe for the UniFi servers: they only run while a chat is using them.
 
-**Record this in the UniFi runbook:** the date of this upgrade, any firmware update, and that
-automatic security updates are now on. Its maintenance table says the OS is upgraded by hand
-each month; that still applies to everything that isn't a security patch.
-
-```bash
-# Pi
-sudo apt install -y unattended-upgrades
-sudo dpkg-reconfigure -plow unattended-upgrades     # answer Yes
-```
+**Record this in the UniFi runbook:** the date of this upgrade and any firmware update.
 
 ---
 
