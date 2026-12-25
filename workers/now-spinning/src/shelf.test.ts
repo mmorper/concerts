@@ -5,12 +5,9 @@ import { actKeys, matchPlays, matchSession, missingTracks, putList, putTracks, r
 import { fakeSql } from "./test-sql.js";
 
 // Every act and record here is invented: the owner's real collection never goes in this repo.
-const rec = (id: number, act: string, titles: string[], various = false): ShelfRecord => ({
+const rec = (id: number, act: string, titles: string[]): ShelfRecord => ({
   id,
-  acts: actKeys(act),
-  various,
-  keys: new Set(titles.flatMap(songKeys)),
-  titles,
+  tracks: titles.map((title) => ({ title, keys: songKeys(title), acts: actKeys(act) })),
 });
 const plays = (act: string, ...titles: string[]): PlayToMatch[] => titles.map((t, i) => ({ id: i + 1, artist: act, titles: [t] }));
 const ids = (m: Map<number, number | null>) => [...m.values()];
@@ -54,8 +51,31 @@ describe("matchPlays", () => {
     expect(ids(matchPlays(plays("Paper Lanterns", "Гавань", "Прилив"), [r]))).toEqual([null, null]);
   });
 
-  it("lets any act be on a various-artists record", () => {
-    expect(ids(matchPlays(plays("Paper Lanterns", "Harbor"), [rec(40, "Various", ["Harbor", "Zither"], true)]))).toEqual([40]);
+  it("goes by the track's own act on a various-artists record", () => {
+    const { tracks } = rec(40, "Paper Lanterns", ["Harbor"]);
+    const compilation = { id: 40, tracks: [...tracks, ...rec(0, "A Stranger", ["Home"]).tracks] };
+    expect(ids(matchPlays(plays("Paper Lanterns", "Harbor", "Home"), [compilation]))).toEqual([40, null]);
+  });
+
+  it("never gives a song to another act's record, even right beside it", () => {
+    for (const title of ["Harbor", "Harbour"]) {
+      const p = plays("Paper Lanterns", "Slow Tide", title);
+      p[1].artist = "A Stranger";
+      expect(ids(matchPlays(p, [ALBUM]))).toEqual([10, null]);
+      // But an act Shazam names in another script for a clip joins the record it's on.
+      p[1].artist = "纸灯笼";
+      expect(ids(matchPlays(p, [ALBUM]))).toEqual([10, 10]);
+    }
+  });
+
+  it("doesn't take Part 2 for Part 1", () => {
+    expect(ids(matchPlays(plays("X", "Opening", "Lanterns Part 1"), [rec(1, "X", ["Opening", "Lanterns Part 2"])]))).toEqual([1, null]);
+  });
+
+  it("lets the record a play already has win a tie, but not against a better fit", () => {
+    const p = plays("Paper Lanterns", "Harbor", "Night Bus").map((x) => ({ ...x, current: 10 }));
+    expect(ids(matchPlays(p, [ALBUM, HITS]))).toEqual([10, 10]);
+    expect(ids(matchPlays([...p, ...plays("Paper Lanterns", "Matinee").map((x) => ({ ...x, id: 3 }))], [ALBUM, HITS]))).toEqual([20, 20, 20]);
   });
 
   it("reads Discogs' names for namesakes", () => {
@@ -65,7 +85,7 @@ describe("matchPlays", () => {
 
 const T = "2027-03-06T03:30:00.000Z";
 const item = (id: number, title: string, artist = "The Paper Lanterns", master: number | null = null): ListedRecord => ({ id, master, title, artists: [artist], year: 1999 });
-const tracks = (...titles: string[]) => titles.map((title, i) => ({ position: `A${i + 1}`, title }));
+const tracks = (...titles: string[]) => titles.map((title, i) => ({ position: `A${i + 1}`, title, artists: [] as string[] }));
 
 function db() {
   const sql = fakeSql();
@@ -145,6 +165,27 @@ describe("the shelf's tables", () => {
     expect(shelfStatus(sql).records).toBe(1);
   });
 
+  it("keeps the record on earlier plays when it's swapped for another pressing", () => {
+    const { sql, session, records } = db();
+    putList(sql, [item(10, "Album"), item(20, "Other")], T);
+    putTracks(sql, [{ id: 10, tracks: tracks("Harbor") }, { id: 20, tracks: tracks("Zither") }]);
+    session(T, "Paper Lanterns", "Harbor");
+    rematch(sql);
+    putList(sql, [item(12, "Album"), item(20, "Other")], "2027-04-01T00:00:00.000Z");
+    putTracks(sql, [{ id: 12, tracks: tracks("Harbor") }]);
+    expect(rematch(sql)).toBe(false);
+    expect(records()).toEqual([[1, 10]]);
+  });
+
+  it("reads a compilation's track credits back", () => {
+    const { sql, session, records } = db();
+    putList(sql, [item(10, "Sampler", "Various")], T);
+    putTracks(sql, [{ id: 10, tracks: [{ position: "A1", title: "Harbor", artists: ["The Paper Lanterns"] }, { position: "A2", title: "Home", artists: ["A Stranger"] }] }]);
+    session(T, "Paper Lanterns", "Harbor", "Home");
+    matchSession(sql);
+    expect(records()).toEqual([[1, 10]]);
+  });
+
   it("refuses a list that has lost more than half the shelf", () => {
     const { sql } = db();
     const all = [1, 2, 3, 4].map((id) => item(id, `R${id}`));
@@ -160,6 +201,8 @@ describe("the shelf's tables", () => {
     for (let i = 0; i < 5; i++) putTracks(sql, [{ id: 1, tracks: null }]);
     expect(missingTracks(sql, 10)).toEqual([]);
     expect(shelfStatus(sql).missing).toBe(0);
+    putList(sql, [item(1, "R")], T); // the next list gives it another chance
+    expect(shelfStatus(sql).missing).toBe(1);
   });
 
   it("names the record on exported plays, with nulls where there is none", () => {
@@ -186,6 +229,8 @@ describe("the shelf's tables", () => {
       return exec(q, ...b);
     };
     matchSession(sql);
+    expect(records()).toHaveLength(30); // live, only the latest plays
+    matchSession(sql, 1);
     expect(records()).toHaveLength(240);
   });
 });
@@ -203,8 +248,8 @@ describe("reading Discogs", () => {
 
   it("flattens a medley and drops headings", () => {
     expect(
-      trackList({ tracklist: [{ type_: "heading", title: "Side one" }, { type_: "index", position: "A1", title: "Suite", sub_tracks: [{ type_: "track", position: "A1a", title: "Part" }] }] }),
-    ).toEqual([{ position: "A1", title: "Suite" }, { position: "A1a", title: "Part" }]);
+      trackList({ tracklist: [{ type_: "heading", title: "Side one" }, { type_: "index", position: "A1", title: "Suite", sub_tracks: [{ type_: "track", position: "A1a", title: "Part", artists: [{ name: "Guest" }] }] }] }),
+    ).toEqual([{ position: "A1", title: "Suite", artists: [] }, { position: "A1a", title: "Part", artists: ["Guest"] }]);
   });
 
   function setup(answers: (path: string) => unknown, status: { listedAt: string | null }, missing: number[] = []) {
@@ -235,7 +280,7 @@ describe("reading Discogs", () => {
 
   it("reads every page of the list when it's four hours old, and not before", async () => {
     const answers = (p: string) =>
-      p === "/oauth/identity" ? { username: "some one" } : { pagination: { pages: 2 }, releases: [basic(p.endsWith("page=2") ? 2 : 1), basic(9, "CD")] };
+      p === "/oauth/identity" ? { username: "some one" } : { pagination: { pages: 2, items: 4 }, releases: [basic(p.endsWith("page=2") ? 2 : 1), basic(9, "CD")] };
     const old = setup(answers, { listedAt: new Date(Date.parse(T) - LIST_EVERY_MS).toISOString() });
     await old.run("t");
     expect(old.asked).toHaveLength(3);
@@ -251,8 +296,27 @@ describe("reading Discogs", () => {
     const s = setup((p) => (p === "/releases/1" ? { tracklist: [{ type_: "track", position: "A1", title: "Harbor" }] } : p === "/releases/2" ? 404 : 429), { listedAt: T }, [1, 2, 3, 4]);
     await s.run("secret-token");
     expect(s.asked).toHaveLength(3);
-    expect(s.sent["/shelf/tracks"]).toEqual([{ id: 1, tracks: [{ position: "A1", title: "Harbor" }] }, { id: 2, tracks: null }]);
+    expect(s.sent["/shelf/tracks"]).toEqual([{ id: 1, tracks: [{ position: "A1", title: "Harbor", artists: [] }] }, { id: 2, tracks: null }]);
     expect(log.mock.calls).toEqual([["now-spinning: shelf refresh stopped (Discogs answered 429)"]]);
+    log.mockRestore();
+  });
+
+  it("moves past one release that fails, and stops at a second", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const s = setup((p) => (["/releases/1", "/releases/3"].includes(p) ? 500 : { tracklist: [] }), { listedAt: T }, [1, 2, 3, 4]);
+    await s.run("t");
+    expect(s.sent["/shelf/tracks"]).toEqual([{ id: 1, tracks: null }, { id: 2, tracks: [] }, { id: 3, tracks: null }]);
+    expect(s.sent["/shelf/rematch"]).toBeDefined();
+    log.mockRestore();
+  });
+
+  it("never passes on an incomplete list", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    for (const pagination of [undefined, { pages: 1, items: 3 }]) {
+      const s = setup((p) => (p === "/oauth/identity" ? { username: "u" } : { pagination, releases: [basic(1)] }), { listedAt: null });
+      await s.run("t");
+      expect(s.sent).toEqual({});
+    }
     log.mockRestore();
   });
 });

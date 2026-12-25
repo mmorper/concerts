@@ -4,8 +4,8 @@
  *
  * Shazam knows the song but guesses the album, so a play is matched by track list: the records by
  * that act that hold the song, settled by the songs played around it. When nothing fits, or two
- * records fit equally well, the play is left without a record. A later song can settle it, so a
- * whole session is matched again each time a song is added to it.
+ * records fit equally well, the play is left without a record. A later song can settle it, so the
+ * songs just played are matched again each time a new one starts.
  *
  * The rules are pure (matchPlays); the rest reads and writes the room's own SQLite database, next
  * to the play log. discogs.ts fetches the collection.
@@ -21,6 +21,9 @@ import type { Sql } from "./play-log.js";
 const WINDOW = 8;
 /** Plays on each side of an unplaced one whose records it may join (second pass). */
 const NEAR = 4;
+/** Live, only the latest plays are looked at, and of those only the last can still change. */
+const LIVE_PLAYS = 60;
+const LIVE_CHANGES = 30;
 /** Without a matching act name, a record must hold this many of the songs around a play. */
 const MIN_SONGS_ANY_ACT = 3;
 
@@ -41,6 +44,7 @@ CREATE TABLE IF NOT EXISTS shelf_tracks (
   seq INTEGER NOT NULL,
   position TEXT NOT NULL,
   title TEXT NOT NULL,
+  acts TEXT NOT NULL DEFAULT '[]',
   PRIMARY KEY (record_id, seq)
 );
 CREATE TABLE IF NOT EXISTS shelf_keys (
@@ -92,24 +96,30 @@ function editDistance(a: string, b: string): number {
   return row[b.length];
 }
 
-/** One slip per six letters, two at most: "Horseman" and "Horsemen", but not "Fire" and "Five". */
+/**
+ * One slip per six letters, two at most: "Horseman" and "Horsemen", but not "Fire" and "Five". A
+ * different number is a different song ("Part 1", "Part 2").
+ */
 function closeTitles(a: string, b: string): boolean {
   if (a === b) return a.length > 0;
+  if (a.replace(/\D/g, "") !== b.replace(/\D/g, "")) return false;
   const most = Math.min(2, Math.floor(Math.max(a.length, b.length) / 6));
   return Math.abs(a.length - b.length) <= most && editDistance(a, b) <= most;
 }
 
 // ── Matching ───────────────────────────────────────────────────────────────────
 
+export interface ShelfTrack {
+  title: string;
+  /** `songKeys` of the title. */
+  keys: string[];
+  /** Keys of who plays it: the track's own credit (compilations have one), else the sleeve's. */
+  acts: string[];
+}
+
 export interface ShelfRecord {
   id: number;
-  /** Keys of every act on the sleeve. */
-  acts: string[];
-  /** A compilation by various artists: any act may be on it. */
-  various: boolean;
-  /** `songKeys` of every track. */
-  keys: Set<string>;
-  titles: string[];
+  tracks: ShelfTrack[];
 }
 
 export interface PlayToMatch {
@@ -118,14 +128,17 @@ export interface PlayToMatch {
   artist: string;
   /** Every spelling we have: the screen's and Shazam's. */
   titles: string[];
+  /** The record it was matched to before, if any. It wins a tie, so a match isn't lost to a new arrival. */
+  current?: number | null;
 }
 
 /** The record each play of one session came from, in play order; null where it can't be settled. */
 export function matchPlays(plays: PlayToMatch[], shelf: ShelfRecord[]): Map<number, number | null> {
   const ps = plays.map((p) => ({ ...p, acts: actKeys(p.artist), keys: [...new Set(p.titles.flatMap(songKeys))] }));
   type P = (typeof ps)[number];
-  const holds = (r: ShelfRecord, p: P) => p.keys.some((k) => r.keys.has(k));
-  const sameAct = (a: P, b: P) => a.acts.some((k) => b.acts.includes(k));
+  const shared = (a: string[], b: string[]) => a.some((k) => b.includes(k));
+  const holds = (r: ShelfRecord, p: P) => r.tracks.some((t) => shared(p.keys, t.keys));
+  const holdsByAct = (r: ShelfRecord, p: P) => r.tracks.some((t) => shared(p.keys, t.keys) && shared(p.acts, t.acts));
 
   // The different songs by the same act around a play, itself included.
   const around = (i: number): P[] => {
@@ -134,7 +147,7 @@ export function matchPlays(plays: PlayToMatch[], shelf: ShelfRecord[]): Map<numb
       let found = 0;
       for (let j = i + dir; j >= 0 && j < ps.length && found < WINDOW; j += dir) {
         const key = ps[j].keys[0];
-        if (!key || !sameAct(ps[i], ps[j]) || songs.has(key)) continue;
+        if (!key || !shared(ps[i].acts, ps[j].acts) || songs.has(key)) continue;
         songs.set(key, ps[j]);
         found++;
       }
@@ -148,24 +161,28 @@ export function matchPlays(plays: PlayToMatch[], shelf: ShelfRecord[]): Map<numb
     if (!holding.length) return undefined;
     const songs = around(i);
     const score = (r: ShelfRecord) => songs.filter((s) => holds(r, s)).length;
-    const byAct = holding.filter((r) => r.various || r.acts.some((a) => p.acts.includes(a)));
+    const byAct = holding.filter((r) => holdsByAct(r, p));
     // The act may be spelled in another script on the sleeve. Then only several songs will do.
     const pool = byAct.length ? byAct : holding.filter((r) => score(r) >= MIN_SONGS_ANY_ACT);
     if (!pool.length) return undefined;
     const best = Math.max(...pool.map(score));
     const top = pool.filter((r) => score(r) === best);
-    return top.length === 1 ? top[0] : null;
+    return top.length === 1 ? top[0] : (top.find((r) => r.id === p.current) ?? null);
   });
 
   // Second pass: a song nothing fits may only be spelled differently. It joins a record playing
-  // right around it, if exactly one of those has a title that close.
+  // right around it, if exactly one of those has a title that close by the same act. Shazam also
+  // names an act in another script for a clip or two; then the title alone has to do.
   return new Map(
     ps.map((p, i) => {
       const r = first[i];
       if (r !== undefined) return [p.id, r?.id ?? null];
       const nearby = new Set(first.slice(Math.max(0, i - NEAR), i + NEAR + 1).filter((x): x is ShelfRecord => !!x));
       const loose = p.titles.map(looseTitle);
-      const hits = [...nearby].filter((x) => x.titles.some((t) => loose.some((l) => closeTitles(l, looseTitle(t)))));
+      const anyAct = !actKeysFor(p.artist).length;
+      const hits = [...nearby].filter((x) =>
+        x.tracks.some((t) => (anyAct || shared(p.acts, t.acts)) && loose.some((l) => closeTitles(l, looseTitle(t.title)))),
+      );
       return [p.id, hits.length === 1 ? hits[0].id : null];
     }),
   );
@@ -185,10 +202,17 @@ export interface ListedRecord {
 export interface TrackList {
   id: number;
   /** Null when Discogs couldn't give it this time. */
-  tracks: { position: string; title: string }[] | null;
+  tracks: ListedTrack[] | null;
 }
 
-/** After this many failures, a record goes without a track list. */
+export interface ListedTrack {
+  position: string;
+  title: string;
+  /** The track's own credit, where it has one. */
+  artists: string[];
+}
+
+/** After this many failures, a record goes without a track list until the next time the list is read. */
 const MAX_TRIES = 5;
 
 const getMeta = (sql: Sql, name: string): string | null => {
@@ -223,6 +247,7 @@ export function putList(sql: Sql, list: ListedRecord[], nowIso: string): boolean
   for (const { id } of sql.exec("SELECT id FROM shelf_records WHERE gone_at IS NULL").toArray()) {
     if (!ids.has(Number(id))) sql.exec("UPDATE shelf_records SET gone_at = ? WHERE id = ?", nowIso, id);
   }
+  sql.exec("UPDATE shelf_records SET tries = 0 WHERE has_tracks = 0 AND tries > 0");
   setMeta(sql, "listed_at", nowIso);
   return true;
 }
@@ -236,7 +261,9 @@ export function putTracks(sql: Sql, lists: TrackList[]): void {
     }
     sql.exec("DELETE FROM shelf_tracks WHERE record_id = ?", id);
     sql.exec("DELETE FROM shelf_keys WHERE record_id = ?", id);
-    tracks.forEach((t, i) => sql.exec("INSERT INTO shelf_tracks (record_id, seq, position, title) VALUES (?, ?, ?, ?)", id, i, t.position, t.title));
+    tracks.forEach((t, i) => 
+      sql.exec("INSERT INTO shelf_tracks (record_id, seq, position, title, acts) VALUES (?, ?, ?, ?, ?)", id, i, t.position, t.title, JSON.stringify(t.artists)),
+    );
     for (const k of new Set(tracks.flatMap((t) => songKeys(t.title)))) sql.exec("INSERT INTO shelf_keys (key, record_id) VALUES (?, ?)", k, id);
     sql.exec("UPDATE shelf_records SET has_tracks = 1 WHERE id = ?", id);
   }
@@ -285,45 +312,51 @@ function recordsHolding(sql: Sql, keys: string[], atIso: string): ShelfRecord[] 
   const rows = selectIn(sql, (m) => `SELECT id, master, acts, gone_at FROM shelf_records WHERE id IN (${m})`, ids)
     .filter((r) => r.gone_at === null || String(r.gone_at) > atIso)
     .sort((a, b) => Number(a.id) - Number(b.id));
-  const titles = new Map<number, string[]>();
-  for (const t of selectIn(sql, (m) => `SELECT record_id, title FROM shelf_tracks WHERE record_id IN (${m}) ORDER BY record_id, seq`, rows.map((r) => Number(r.id)))) {
+  const tracks = new Map<number, Record<string, unknown>[]>();
+  for (const t of selectIn(sql, (m) => `SELECT record_id, title, acts FROM shelf_tracks WHERE record_id IN (${m}) ORDER BY record_id, seq`, rows.map((r) => Number(r.id)))) {
     const id = Number(t.record_id);
-    titles.set(id, [...(titles.get(id) ?? []), String(t.title)]);
+    const list = tracks.get(id);
+    if (list) list.push(t);
+    else tracks.set(id, [t]);
   }
   const groups = new Map<string, ShelfRecord>();
   for (const r of rows) {
     const id = Number(r.id);
-    const artists = JSON.parse(String(r.acts)) as string[];
+    const sleeve = (JSON.parse(String(r.acts)) as string[]).flatMap(actKeys);
     const group = r.master ? `m${r.master}` : `r${id}`;
-    const g = groups.get(group) ?? { id, acts: [], various: false, keys: new Set<string>(), titles: [] };
-    g.acts.push(...artists.flatMap(actKeys));
-    g.various ||= artists.some((a) => /^various( artists)?$/i.test(a));
-    for (const t of titles.get(id) ?? []) {
-      g.titles.push(t);
-      songKeys(t).forEach((k) => g.keys.add(k));
+    const g = groups.get(group) ?? { id, tracks: [] };
+    for (const t of tracks.get(id) ?? []) {
+      const own = (JSON.parse(String(t.acts)) as string[]).flatMap(actKeys);
+      g.tracks.push({ title: String(t.title), keys: songKeys(String(t.title)), acts: own.length ? own : sleeve });
     }
     groups.set(group, g);
   }
   return [...groups.values()];
 }
 
-/** Match one session's plays (the latest, by default) and save what changed. Returns its play count. */
+/**
+ * Match one session's plays and save what changed. Returns how many it looked at. With no id, the
+ * latest session as a song starts: only its last plays, so a long day costs no more than a short one.
+ */
 export function matchSession(sql: Sql, sessionId?: number): number {
   const session = sql
     .exec(sessionId === undefined ? "SELECT id, started_at FROM sessions ORDER BY id DESC LIMIT 1" : "SELECT id, started_at FROM sessions WHERE id = ?", ...(sessionId === undefined ? [] : [sessionId]))
     .toArray()[0];
   if (!session) return 0;
+  const live = sessionId === undefined;
   const rows = sql
     .exec(
       `SELECT p.id, p.title, p.shazam_artist, p.shazam_title, r.record_id FROM plays p LEFT JOIN play_records r ON r.play_id = p.id
-       WHERE p.session_id = ? ORDER BY p.id`,
+       WHERE p.session_id = ? ORDER BY p.id DESC LIMIT ?`,
       Number(session.id),
+      live ? LIVE_PLAYS : -1,
     )
-    .toArray();
-  const plays = rows.map((r): PlayToMatch => ({ id: Number(r.id), artist: String(r.shazam_artist), titles: [...new Set([String(r.title), String(r.shazam_title)])] }));
+    .toArray()
+    .reverse();
+  const plays = rows.map((r): PlayToMatch => ({ id: Number(r.id), artist: String(r.shazam_artist), titles: [...new Set([String(r.title), String(r.shazam_title)])], current: r.record_id === null ? null : Number(r.record_id) }));
   const shelf = recordsHolding(sql, [...new Set(plays.flatMap((p) => p.titles.flatMap(songKeys)))], String(session.started_at));
   const matched = matchPlays(plays, shelf);
-  for (const r of rows) {
+  for (const r of live && rows.length === LIVE_PLAYS ? rows.slice(-LIVE_CHANGES) : rows) {
     const id = Number(r.id);
     const now = matched.get(id) ?? null;
     const before = r.record_id === null ? null : Number(r.record_id);

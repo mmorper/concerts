@@ -10,7 +10,7 @@
  * so it stays in this Worker: never in a response, a log line or a display.
  */
 
-import type { ListedRecord, ShelfStatus, TrackList } from "./shelf.js";
+import type { ListedRecord, ListedTrack, ShelfStatus, TrackList } from "./shelf.js";
 
 export const LIST_EVERY_MS = 4 * 60 * 60_000;
 /** Discogs allows 60 requests a minute. */
@@ -23,10 +23,12 @@ const MAX_PAGES = 50;
 export type RoomCall = (path: string, body?: unknown) => Promise<unknown>;
 
 class DiscogsError extends Error {
-  constructor(readonly status: number) {
+  constructor(readonly status: number | string) {
     super(`Discogs answered ${status}`);
   }
 }
+
+class RoomError extends Error {}
 
 const obj = (x: unknown): Record<string, unknown> => (x && typeof x === "object" ? (x as Record<string, unknown>) : {});
 const arr = (x: unknown): Record<string, unknown>[] => (Array.isArray(x) ? x.map(obj) : []);
@@ -42,16 +44,18 @@ export function listed(item: unknown): ListedRecord | null {
     id,
     master: Number(b.master_id) || null,
     title: text(b.title),
-    artists: arr(b.artists).map((a) => text(a.name)).filter(Boolean),
+    artists: names(b.artists),
     year: Number(b.year) || null,
   };
 }
 
+const names = (artists: unknown): string[] => arr(artists).map((a) => text(a.name)).filter(Boolean);
+
 /** A release's tracks, with a medley's parts as tracks of their own. Headings aren't songs. */
-export function trackList(release: unknown): { position: string; title: string }[] {
-  const flat = (list: unknown): { position: string; title: string }[] =>
+export function trackList(release: unknown): ListedTrack[] {
+  const flat = (list: unknown): ListedTrack[] =>
     arr(list).flatMap((t) => [
-      ...(text(t.type_) === "heading" || !text(t.title) ? [] : [{ position: text(t.position), title: text(t.title) }]),
+      ...(text(t.type_) === "heading" || !text(t.title) ? [] : [{ position: text(t.position), title: text(t.title), artists: names(t.artists) }]),
       ...flat(t.sub_tracks),
     ]);
   return flat(obj(release).tracklist);
@@ -76,40 +80,55 @@ export async function refreshShelf(
     return obj(await res.json());
   };
 
+  const inRoom: RoomCall = async (path, body) => {
+    try {
+      return await room(path, body);
+    } catch {
+      throw new RoomError("the room failed");
+    }
+  };
+
   try {
-    const status = (await room("/shelf")) as ShelfStatus;
+    const status = (await inRoom("/shelf")) as ShelfStatus;
     if (!status.listedAt || nowMs - Date.parse(status.listedAt) >= LIST_EVERY_MS) {
       const user = encodeURIComponent(text((await get("/oauth/identity")).username));
       const items: unknown[] = [];
       for (let page = 1, pages = 1; page <= pages; page++) {
         const body = await get(`/users/${user}/collection/folders/0/releases?per_page=100&page=${page}`);
-        pages = Math.min(MAX_PAGES, Number(obj(body.pagination).pages) || 1);
+        const { pages: of, items: total } = obj(body.pagination);
         items.push(...arr(body.releases));
+        pages = Math.min(MAX_PAGES, Number(of));
+        // A short list would mark the rest of the shelf as gone.
+        if (!(page < pages) && items.length !== total) throw new DiscogsError("with an incomplete list");
       }
       const records = items.map(listed).filter((r): r is ListedRecord => !!r);
-      const { ok } = (await room("/shelf/list", records)) as { ok: boolean };
+      const { ok } = (await inRoom("/shelf/list", records)) as { ok: boolean };
       if (!ok) console.error("now-spinning: the Discogs list had lost over half the shelf; kept the old one");
     }
 
     const lists: TrackList[] = [];
     let stopped: unknown = null;
-    for (const id of (await room(`/shelf/missing?limit=${TRACKS_PER_RUN}`)) as number[]) {
+    let failed = 0;
+    for (const id of (await inRoom(`/shelf/missing?limit=${TRACKS_PER_RUN}`)) as number[]) {
       try {
         lists.push({ id, tracks: trackList(await get(`/releases/${id}`)) });
       } catch (e) {
-        // Only an answer about this one release counts against it. Anything else ends the run.
-        if (!(e instanceof DiscogsError && e.status === 404)) {
+        // Too fast, or a refused token: nothing to do with this release, so it doesn't count
+        // against it. Otherwise it does, and it goes to the back of the queue. Two in one run looks
+        // like an outage.
+        const about = !(e instanceof DiscogsError && [401, 403, 429].includes(Number(e.status)));
+        if (about) lists.push({ id, tracks: null });
+        if (!about || ++failed === 2) {
           stopped = e;
           break;
         }
-        lists.push({ id, tracks: null });
       }
     }
-    if (lists.length) await room("/shelf/tracks", lists);
-    await room("/shelf/rematch", {});
+    if (lists.length) await inRoom("/shelf/tracks", lists);
+    await inRoom("/shelf/rematch", {});
     if (stopped) throw stopped;
   } catch (e) {
     // The status only: never a title, the username or the token.
-    console.error(`now-spinning: shelf refresh stopped (${e instanceof DiscogsError ? e.message : "no answer"})`);
+    console.error(`now-spinning: shelf refresh stopped (${e instanceof DiscogsError || e instanceof RoomError ? e.message : "no answer from Discogs"})`);
   }
 }

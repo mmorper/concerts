@@ -72,9 +72,10 @@ adds `record_id` (Discogs' release id), `record_title` and `record_artist`, all 
 tell.
 
 - It looks at records by that act that hold the song, and the songs around it settle which one. A
-  tie stays blank. The whole session is matched again with each new song, so a later song can settle
-  an earlier one.
-- A song nothing fits joins the record around it if that record has a nearly identical title.
+  tie goes to the record the play already had, or stays blank. The latest songs are matched again
+  with each new one, so a later song can settle an earlier one.
+- A song nothing fits joins the record around it if that record has a nearly identical title by the
+  same act. On a compilation, the act is the track's own credit.
 - A schedule (every 15 minutes, usually with nothing to do) lists the collection every four hours,
   reads new records' track lists a few at a time, then goes back over the whole log. It only reads
   Discogs, and it's off until `DISCOGS_TOKEN` is set.

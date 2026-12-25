@@ -262,7 +262,7 @@ describe("the shelf", () => {
     const site = globalThis.fetch;
     vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
       if (!url.startsWith("https://api.discogs.com")) return site(url, init);
-      return Response.json(url.includes("/oauth/") ? { username: "u" } : url.includes("/releases/5") ? { tracklist } : { pagination: { pages: 1 }, releases: [item] });
+      return Response.json(url.includes("/oauth/") ? { username: "u" } : url.includes("/releases/5") ? { tracklist } : { pagination: { pages: 1, items: 1 }, releases: [item] });
     });
     vi.useFakeTimers({ toFake: ["setTimeout"], shouldAdvanceTime: true, advanceTimeDelta: 2000 });
     await refresh(env);
