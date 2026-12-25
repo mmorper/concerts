@@ -6,7 +6,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { handle, resetManifestCache, type Env } from "./index.js";
+import { handle, refresh, resetManifestCache, type Env } from "./index.js";
 import { NowSpinningRoom } from "./room.js";
 import { FIXTURE_DIR } from "./test-loader.js";
 import { fakeSql } from "./test-sql.js";
@@ -244,6 +244,54 @@ describe("ingest", () => {
     vi.useRealTimers();
     const state = (await (await handle(req("/api/now-spinning", { token: DISPLAY }), env)).json()) as { kind: string };
     expect(state.kind).toBe("idle");
+  });
+});
+
+describe("the shelf", () => {
+  const tracklist = [{ type_: "track", position: "A1", title: "Enjoy the Silence" }];
+  const item = { basic_information: { id: 5, master_id: 0, title: "An Invented Record", artists: [{ name: "Depeche Mode" }], formats: [{ name: "Vinyl" }] } };
+  const exported = async (env: Env) => {
+    const year = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", year: "numeric" }).format(Date.now());
+    return ((await (await handle(req(`/api/now-spinning/plays?year=${year}`, { token: EXPORT }), env)).json()) as { plays: Record<string, unknown>[] }).plays;
+  };
+
+  it("fills from Discogs on the schedule, and names the record on plays before and after", async () => {
+    const { env } = makeEnv({ DISCOGS_TOKEN: "t" });
+    await handle(post({ event: "track", artist: "Depeche Mode", title: "Enjoy the Silence", shazamId: "1" }), env);
+    expect((await exported(env))[0].record_id).toBeNull();
+    const site = globalThis.fetch;
+    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+      if (!url.startsWith("https://api.discogs.com")) return site(url, init);
+      return Response.json(url.includes("/oauth/") ? { username: "u" } : url.includes("/releases/5") ? { tracklist } : { pagination: { pages: 1 }, releases: [item] });
+    });
+    vi.useFakeTimers({ toFake: ["setTimeout"], shouldAdvanceTime: true, advanceTimeDelta: 2000 });
+    await refresh(env);
+    vi.useRealTimers();
+    await handle(post({ event: "stopped" }), env);
+    await handle(post({ event: "track", artist: "Depeche Mode", title: "Enjoy the Silence", shazamId: "1" }), env);
+    expect((await exported(env)).map((p) => p.record_title)).toEqual(["An Invented Record", "An Invented Record"]);
+    const h = (await (await handle(req("/api/now-spinning/health", { token: DISPLAY }), env)).json()) as { shelf: unknown };
+    expect(h.shelf).toMatchObject({ records: 1, missing: 0 });
+  });
+
+  it("can't be read or written from outside", async () => {
+    const { env } = makeEnv();
+    for (const token of [INGEST, DISPLAY, EXPORT]) {
+      for (const path of ["/shelf", "/shelf/missing", "/shelf/list", "/shelf/tracks", "/shelf/rematch"]) {
+        expect((await handle(req(`/api/now-spinning${path}`, { token }), env)).status).toBeGreaterThanOrEqual(400);
+        expect((await handle(req(`/api/now-spinning${path}`, { method: "POST", token, body: "[]" }), env)).status).toBe(405);
+      }
+    }
+  });
+
+  it("still logs and exports plays when its tables are broken", async () => {
+    const { env, storage } = makeEnv();
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    storage.sql.exec("DROP TABLE play_records");
+    const r = await handle(post({ event: "track", artist: "Depeche Mode", title: "Enjoy the Silence" }), env);
+    expect(((await r.json()) as { kind: string }).kind).toBe("track");
+    expect(await exported(env)).toHaveLength(1);
+    log.mockRestore();
   });
 });
 

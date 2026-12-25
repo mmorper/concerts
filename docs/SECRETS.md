@@ -126,6 +126,15 @@ uploads alone answer `503`. No R2 API token is involved.
 |--------|-------|-------|
 | `NOW_SPINNING_RECAP_TOKEN` | 1Password (the copy to restore from) · prod `wrangler secret` (now-spinning) · the private memories repository's Actions secrets (its "Monthly Now Spinning recap" workflow) | Rotating it: set the new value in both places, then run that workflow by hand; until they match, recaps still render but don't reach the TV. |
 
+`DISCOGS_TOKEN` reads the owner's Discogs collection, so each play can name the record it came
+from. It is a Discogs personal token, which Discogs doesn't offer with limits: it can do anything in
+the account, so it is never sent to a display. Until it is set, matching plays to records is off and
+nothing else changes.
+
+| Secret | Homes | Notes |
+|--------|-------|-------|
+| `DISCOGS_TOKEN` | 1Password (the copy to restore from) · prod `wrangler secret` (now-spinning) · the private memories repository's Actions secrets (its matching test) | Generate it at Discogs → Settings → Developers. Generating a new one ends the old one at once, so set both places straight away; until then the shelf keeps its last copy. |
+
 The same Worker reads two more secrets, `NOW_SPINNING_NAME_ME` and `NOW_SPINNING_NAME_WIFE`: the
 two first names the screen uses for "just <name>". They are not credentials. They are secrets
 only so that they stay out of this public repository; `wrangler.toml` is committed, so they must

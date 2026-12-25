@@ -3,7 +3,7 @@
  * listener's health, and every display's WebSocket.
  *
  * A thin shell around room-logic.ts and play-log.ts. It stores three keys ("state", "listener",
- * and "log", the play log's cursor), writes the play log's two tables, broadcasts changes, and
+ * and "log", the play log's cursor), writes the play log's two tables and the shelf's, broadcasts changes, and
  * keeps one alarm set to the earliest of its deadlines. WebSockets use hibernation, so
  * an idle evening with a display connected costs nothing.
  *
@@ -13,6 +13,7 @@
 import { SUBPROTOCOL } from "./auth.js";
 import { apply as applyLog, emptyCursor, exportYear, logSummary, monthSummary, SCHEMA, step, type LogCursor, type LogEvent } from "./play-log.js";
 import { emptyListener, initialRoom, reduce, type Listener, type RoomEvent, type RoomState } from "./room-logic.js";
+import { matchSession, missingTracks, putList, putTracks, rematch, shelfStatus, SHELF_SCHEMA, withRecords, type ListedRecord, type TrackList } from "./shelf.js";
 import type { NowSpinningState } from "./types.js";
 
 export interface RoomEnv {
@@ -41,6 +42,12 @@ export class NowSpinningRoom {
       ctx.storage.sql.exec(SCHEMA);
     } catch {
       console.error("now-spinning: play log setup failed");
+    }
+    // The shelf's tables, apart from the log's: a failure here must not touch the log either.
+    try {
+      ctx.storage.sql.exec(SHELF_SCHEMA);
+    } catch {
+      console.error("now-spinning: shelf setup failed");
     }
   }
 
@@ -88,9 +95,35 @@ export class NowSpinningRoom {
       if (!out.ops.length && JSON.stringify(out.cursor) === JSON.stringify(cursor)) return;
       this.ctx.storage.transactionSync(() => applyLog(this.ctx.storage.sql, out.ops, this.tz()));
       await this.ctx.storage.put("log", out.cursor);
+      if (out.ops.some((o) => o.op === "openPlay" || o.op === "improvePlay")) this.matchLatest();
     } catch {
       console.error("now-spinning: play log write failed");
     }
+  }
+
+  /** Say which records this session's plays came from. The log is already saved; this may fail. */
+  private matchLatest(): void {
+    try {
+      this.ctx.storage.transactionSync(() => matchSession(this.ctx.storage.sql));
+    } catch {
+      console.error("now-spinning: matching a play to the shelf failed");
+    }
+  }
+
+  /** The schedule's calls (discogs.ts). index.ts never routes a request from outside to these. */
+  private async shelf(req: Request, url: URL): Promise<Response> {
+    const sql = this.ctx.storage.sql;
+    const write = <T>(fn: () => T): T => this.ctx.storage.transactionSync(fn);
+    if (req.method === "GET") {
+      if (url.pathname === "/shelf") return json(shelfStatus(sql));
+      if (url.pathname === "/shelf/missing") return json(missingTracks(sql, Number(url.searchParams.get("limit")) || 1));
+    } else {
+      const body = await req.json();
+      if (url.pathname === "/shelf/list") return json({ ok: write(() => putList(sql, body as ListedRecord[], new Date().toISOString())) });
+      if (url.pathname === "/shelf/tracks") return json({ ok: write(() => (putTracks(sql, body as TrackList[]), true)) });
+      if (url.pathname === "/shelf/rematch") return json({ more: write(() => rematch(sql)) });
+    }
+    return new Response("Not found", { status: 404 });
   }
 
   private broadcast(msg: NowSpinningState): void {
@@ -127,7 +160,13 @@ export class NowSpinningRoom {
       } catch {
         // The play log is unreadable: say so with null, and keep the listener's health.
       }
-      return json({ online, ...listener, log });
+      let shelf: ReturnType<typeof shelfStatus> | null = null;
+      try {
+        shelf = shelfStatus(this.ctx.storage.sql);
+      } catch {
+        // Counts and a time only, like the log's; null if unreadable.
+      }
+      return json({ online, ...listener, log, shelf });
     }
 
     if (url.pathname === "/month") {
@@ -142,11 +181,19 @@ export class NowSpinningRoom {
       const year = url.searchParams.get("year") ?? "";
       const n = (k: string) => Math.max(0, Number.parseInt(url.searchParams.get(k) ?? "0", 10) || 0);
       try {
-        return json(exportYear(this.ctx.storage.sql, year, n("afterPlay"), n("afterSession")));
+        const page = exportYear(this.ctx.storage.sql, year, n("afterPlay"), n("afterSession"));
+        try {
+          page.plays = withRecords(this.ctx.storage.sql, page.plays);
+        } catch {
+          console.error("now-spinning: exporting without records");
+        }
+        return json(page);
       } catch {
         return json({ error: "play log unavailable" }, 503);
       }
     }
+
+    if (url.pathname === "/shelf" || url.pathname.startsWith("/shelf/")) return this.shelf(req, url);
 
     if (url.pathname === "/ws" && req.headers.get("Upgrade")?.toLowerCase() === "websocket") {
       const pair = new WebSocketPair();

@@ -25,6 +25,7 @@ import { actKey, foldSongTitle } from "./match.js";
 import { playRow } from "./play-log.js";
 import { MAX_POSTER_BYTES, MAX_VIDEO_BYTES, parseRecapName, parseSeconds, RECAP_PREFIX, recapList } from "./recaps.js";
 import { json, NowSpinningRoom } from "./room.js";
+import { refreshShelf } from "./discogs.js";
 import type { RoomEvent } from "./room-logic.js";
 import type { TrackInput } from "./types.js";
 
@@ -43,6 +44,8 @@ export interface Env {
   MEDIA_BUCKET?: R2Bucket;
   /** Where that bucket is served from. */
   MEDIA_BASE_URL?: string;
+  /** Reads the owner's Discogs collection, for matching plays to records. Unset, that's off. */
+  DISCOGS_TOKEN?: string;
   DATA_BASE_URL: string;
   DISPLAY_TZ?: string;
   /**
@@ -271,6 +274,16 @@ async function putRecap(req: Request, env: Env, name: string, token: string | nu
   return json({ ok: true, key: `${RECAP_PREFIX}${name}` });
 }
 
+/** The schedule: keep the shelf in step with Discogs (discogs.ts). */
+export async function refresh(env: Env): Promise<void> {
+  await refreshShelf(env.DISCOGS_TOKEN, async (path, body) => {
+    const res = await room(env).fetch(roomUrl(path), body === undefined ? undefined : { method: "POST", body: JSON.stringify(body) });
+    if (!res.ok) throw new Error(`the room answered ${res.status}`);
+    return res.json();
+  });
+}
+
 export default {
   fetch: (req: Request, env: Env) => handle(req, env),
+  scheduled: (_: ScheduledController, env: Env) => refresh(env),
 } satisfies ExportedHandler<Env>;

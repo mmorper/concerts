@@ -49,6 +49,11 @@ class_name = "NowSpinningRoom"
 tag = "v1"
 new_sqlite_classes = ["NowSpinningRoom"]
 
+# Keeps the shelf in step with the owner's Discogs collection (src/discogs.ts). Does nothing until
+# DISCOGS_TOKEN is set (docs/SECRETS.md). Most runs only check whether four hours have passed.
+[triggers]
+crons = ["*/15 * * * *"]
+
 # Workers Paid since 2026-11-26 (#692): over-limit use is billed, not refused. This caps any one
 # request (and any Durable Object call) at 100 ms of CPU, about 10x what these Workers ran under on
 # the free tier, so a runaway bug or abuse fails fast instead of running up CPU.

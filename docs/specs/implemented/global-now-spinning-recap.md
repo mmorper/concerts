@@ -66,12 +66,28 @@ month's totals (plays, minutes, days, heard live, plays per day) and its top fiv
 and top four albums with cover URLs, with no token, for his iPad Home Screen widget. No time of day
 and no full play list. Cached two minutes in the Worker's edge cache.
 
+**Which record it was.** Shazam's album name is often wrong for a compilation, so the Worker matches
+each play to the owner's Discogs collection by track list (`shelf.ts`, `discogs.ts`), and the export
+adds `record_id` (Discogs' release id), `record_title` and `record_artist`, all null when it can't
+tell.
+
+- It looks at records by that act that hold the song, and the songs around it settle which one. A
+  tie stays blank. The whole session is matched again with each new song, so a later song can settle
+  an earlier one.
+- A song nothing fits joins the record around it if that record has a nearly identical title.
+- A schedule (every 15 minutes, usually with nothing to do) lists the collection every four hours,
+  reads new records' track lists a few at a time, then goes back over the whole log. It only reads
+  Discogs, and it's off until `DISCOGS_TOKEN` is set.
+- A record that leaves the collection stays on the plays from before it left.
+- The collection never leaves the Worker except as the record named on each exported play. Health
+  carries `shelf: { records, listedAt, missing }`: counts and a time.
+
 **The private copy.** A scheduled workflow in the owner's private repository runs once a day,
 fetches the current year (and the previous one during the first week of January) and commits
 `plays/YYYY.json` when it changed. It refuses to overwrite a file with fewer rows than it holds.
 
-**Limits, said plainly.** Shazam identifies songs, not the physical record, so "top albums" is a
-best guess from the songs. Songs Shazam can't identify count only as time. The listener can't
+**Limits, said plainly.** Shazam identifies songs, not the physical record, so `album` is a best
+guess from the song. `record_title` is better, but only for records in the Discogs collection. Songs Shazam can't identify count only as time. The listener can't
 know who is in the room.
 
 ## Phase 2: noticing a log that has stopped
