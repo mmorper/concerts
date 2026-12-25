@@ -693,5 +693,151 @@
     "kind": "unmatched",
     "at": "2026-11-21T20:00:00.000Z",
     "now": "2026-11-21T20:01:30.000Z"
+  },
+  "new-record": {
+    "v": 1,
+    "kind": "track",
+    "at": "2026-11-21T20:00:00.000Z",
+    "now": "2026-11-21T20:01:30.000Z",
+    "track": {
+      "title": "Harbor",
+      "artist": "The Paper Lanterns",
+      "album": {
+        "title": "Night Boats"
+      },
+      "accentHue": 323,
+      "screen": "none",
+      "headline": "Not in the archive. Yet.",
+      "lines": [
+        "No The Paper Lanterns show on the books, and nobody we've seen has played one of their songs either.",
+        "Maybe this is the one we go see next."
+      ],
+      "nights": [],
+      "moreNights": 0,
+      "photos": []
+    },
+    "shelf": {
+      "count": 100,
+      "waiting": [
+        {
+          "id": 2,
+          "title": "Night Boats",
+          "artist": "The Paper Lanterns",
+          "year": "1984",
+          "hue": 210,
+          "line": "New record? Looks like Night Boats.",
+          "evidence": "The last 5 songs all fit it.",
+          "others": [
+            {
+              "title": "Harbor Lights: The Best Of",
+              "year": "1995",
+              "note": "Compilation, 1995",
+              "hue": 262
+            },
+            {
+              "title": "Weathervane",
+              "year": "1987",
+              "note": "Album, 1987",
+              "hue": 24
+            }
+          ],
+          "question": {
+            "text": "How old is your copy?",
+            "options": [
+              {
+                "label": "From the 1980s",
+                "note": "It looks its age",
+                "result": "an original from the 1980s"
+              },
+              {
+                "label": "A newer reissue",
+                "note": "Made years later",
+                "result": "a later reissue"
+              },
+              {
+                "label": "Not sure",
+                "note": "We’ll pick the one most people own",
+                "result": "the version most people own"
+              }
+            ]
+          }
+        },
+        {
+          "id": 1,
+          "title": "Салют",
+          "artist": "Northern Post",
+          "year": "2018",
+          "hue": 40,
+          "line": "New record? Looks like Салют.",
+          "evidence": "9 songs matched on November 14.",
+          "others": []
+        }
+      ],
+      "now": 2
+    }
+  },
+  "idle-waiting": {
+    "v": 1,
+    "kind": "idle",
+    "at": "2026-11-21T20:00:00.000Z",
+    "now": "2026-11-21T20:01:30.000Z",
+    "shelf": {
+      "count": 100,
+      "waiting": [
+        {
+          "id": 2,
+          "title": "Night Boats",
+          "artist": "The Paper Lanterns",
+          "year": "1984",
+          "hue": 210,
+          "line": "New record? Looks like Night Boats.",
+          "evidence": "The last 5 songs all fit it.",
+          "others": [
+            {
+              "title": "Harbor Lights: The Best Of",
+              "year": "1995",
+              "note": "Compilation, 1995",
+              "hue": 262
+            },
+            {
+              "title": "Weathervane",
+              "year": "1987",
+              "note": "Album, 1987",
+              "hue": 24
+            }
+          ],
+          "question": {
+            "text": "How old is your copy?",
+            "options": [
+              {
+                "label": "From the 1980s",
+                "note": "It looks its age",
+                "result": "an original from the 1980s"
+              },
+              {
+                "label": "A newer reissue",
+                "note": "Made years later",
+                "result": "a later reissue"
+              },
+              {
+                "label": "Not sure",
+                "note": "We’ll pick the one most people own",
+                "result": "the version most people own"
+              }
+            ]
+          }
+        },
+        {
+          "id": 1,
+          "title": "Салют",
+          "artist": "Northern Post",
+          "year": "2018",
+          "hue": 40,
+          "line": "New record? Looks like Салют.",
+          "evidence": "9 songs matched on November 14.",
+          "others": []
+        }
+      ]
+    }
   }
 }

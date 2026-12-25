@@ -55,7 +55,7 @@ function makeEnv(overrides: Partial<Env> = {}) {
     acceptWebSocket: () => {},
     setWebSocketAutoResponse: (pair: FakePair) => (autoResponse.pair = pair),
   } as unknown as DurableObjectState;
-  const roomObj = new NowSpinningRoom(ctx, { DISPLAY_TZ: "America/Los_Angeles" });
+  const roomObj = new NowSpinningRoom(ctx, { DISPLAY_TZ: "America/Los_Angeles", ...overrides });
   const ns = {
     idFromName: () => "living-room",
     get: () => ({ fetch: (url: string, init?: RequestInit) => roomObj.fetch(new Request(url, init)) }),
@@ -264,10 +264,8 @@ describe("the shelf", () => {
       if (!url.startsWith("https://api.discogs.com")) return site(url, init);
       return Response.json(url.includes("/oauth/") ? { username: "u" } : url.includes("/releases/5") ? { tracklist } : { pagination: { pages: 1, items: 1 }, releases: [item] });
     });
-    vi.useFakeTimers({ toFake: ["setTimeout"], shouldAdvanceTime: true, advanceTimeDelta: 2000 });
-    await refresh(env); // the list
-    await refresh(env); // the track lists
-    vi.useRealTimers();
+    await refresh(env, async () => {}); // the list
+    await refresh(env, async () => {}); // the track lists
     await handle(post({ event: "stopped" }), env);
     await handle(post({ event: "track", artist: "Depeche Mode", title: "Enjoy the Silence", shazamId: "1" }), env);
     expect((await exported(env)).map((p) => p.record_title)).toEqual(["An Invented Record", "An Invented Record"]);
@@ -278,7 +276,7 @@ describe("the shelf", () => {
   it("can't be read or written from outside", async () => {
     const { env } = makeEnv();
     for (const token of [INGEST, DISPLAY, EXPORT]) {
-      for (const path of ["/shelf", "/shelf/missing", "/shelf/list", "/shelf/tracks", "/shelf/rematch"]) {
+      for (const path of ["/shelf", "/shelf/missing", "/shelf/list", "/shelf/tracks", "/shelf/rematch", "/shelf/wanted", "/shelf/claim", "/shelf/added"]) {
         expect((await handle(req(`/api/now-spinning${path}`, { token }), env)).status).toBeGreaterThanOrEqual(400);
         expect((await handle(req(`/api/now-spinning${path}`, { method: "POST", token, body: "[]" }), env)).status).toBe(405);
       }
@@ -292,6 +290,113 @@ describe("the shelf", () => {
     const r = await handle(post({ event: "track", artist: "Depeche Mode", title: "Enjoy the Silence" }), env);
     expect(((await r.json()) as { kind: string }).kind).toBe("track");
     expect(await exported(env)).toHaveLength(1);
+    log.mockRestore();
+  });
+});
+
+describe("adding a record from the TV", () => {
+  const SHELF = "e".repeat(64);
+  const songs = ["Enjoy the Silence", "Policy of Truth", "World in My Eyes", "Halo", "Clean"];
+  const tracklist = songs.map((title) => ({ type_: "track", position: "", title }));
+  const mine = { basic_information: { id: 5, master_id: 0, title: "An Invented Record", artists: [{ name: "Nobody" }], formats: [{ name: "Vinyl" }] } };
+  const say = (body: unknown, token = SHELF) => req("/api/now-spinning/shelf/answer", { method: "POST", token, body: JSON.stringify(body) });
+  type State = { shelf?: { count: number; now?: number; waiting: { id: number; title: string }[] } };
+
+  /** An invented Discogs that keeps what it's told, and five songs played from a record he lacks. */
+  async function played(overrides: Partial<Env> = {}) {
+    const { env, storage } = makeEnv({ DISCOGS_TOKEN: "t", NOW_SPINNING_SHELF_TOKEN: SHELF, ...overrides });
+    const site = globalThis.fetch;
+    const discogs = { instances: [] as number[], writes: [] as string[], fail: 0 };
+    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+      if (!url.startsWith("https://api.discogs.com")) return site(url, init);
+      const { pathname: p } = new URL(url);
+      const method = init?.method ?? "GET";
+      if (method !== "GET") {
+        discogs.writes.push(`${method} ${p}`);
+        if (discogs.fail) return new Response("{}", { status: discogs.fail });
+        if (method === "DELETE") return ((discogs.instances = []), new Response(null, { status: 204 }));
+        discogs.instances = [777];
+        return Response.json({ instance_id: 777 }, { status: 201 });
+      }
+      if (p === "/oauth/identity") return Response.json({ username: "u" });
+      if (p === "/users/u/collection/releases/42") return Response.json({ releases: discogs.instances.map((instance_id) => ({ instance_id })) });
+      if (p.startsWith("/users/")) return Response.json({ pagination: { pages: 1, items: 1 }, releases: [mine] });
+      if (p === "/database/search") return Response.json({ results: [{ id: 42, master_id: 0, title: "Depeche Mode - Invented Album", format: ["Vinyl", "LP"], community: { have: 10 } }] });
+      return Response.json(p === "/releases/42" ? { title: "Invented Album", artists: [{ name: "Depeche Mode" }], year: 1990, tracklist } : { tracklist: [] });
+    });
+    for (const [i, title] of songs.entries()) await handle(post({ event: "track", artist: "Depeche Mode", title, shazamId: String(i) }), env);
+    for (let i = 0; i < 3; i++) await refresh(env, async () => {}); // the list, the track lists, the guess
+    const state = async () => (await (await handle(req("/api/now-spinning", { token: DISPLAY }), env)).json()) as State;
+    return { env, storage, discogs, state };
+  }
+
+  it("offers it while it plays, adds it when he says so, and takes it back out", async () => {
+    const { env, discogs, state } = await played();
+    const { shelf } = await state();
+    expect(shelf).toMatchObject({ count: 1, waiting: [{ title: "Invented Album" }] });
+    const id = shelf!.now!;
+    expect(discogs.writes).toEqual([]);
+    const r = await handle(say({ id, answer: "add" }), env);
+    expect([r.status, await r.json()]).toEqual([200, { ok: true, undo: true, count: 2 }]);
+    expect(discogs.writes).toEqual(["POST /users/u/collection/folders/1/releases/42"]);
+    expect((await state()).shelf).toEqual({ count: 2, waiting: [] });
+    // Pressed twice: still one copy.
+    expect((await handle(say({ id, answer: "add" }), env)).status).toBe(200);
+    expect(discogs.writes).toHaveLength(1);
+    const u = await handle(say({ id, answer: "undo" }), env);
+    expect(await u.json()).toEqual({ ok: true, count: 1 });
+    expect(discogs.writes[1]).toBe("DELETE /users/u/collection/folders/1/releases/42/instances/777");
+    expect((await state()).shelf?.waiting).toHaveLength(1);
+  });
+
+  it("doesn't add a second copy of one that's already there", async () => {
+    const { env, discogs, state } = await played();
+    discogs.instances = [1];
+    const r = await handle(say({ id: (await state()).shelf!.now, answer: "add" }), env);
+    expect(await r.json()).toEqual({ ok: true, undo: false, count: 2 });
+    expect(discogs.writes).toEqual([]);
+  });
+
+  it("puts the offer back when Discogs refuses, and logs only the status", async () => {
+    const { env, discogs, state } = await played();
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    discogs.fail = 500;
+    const id = (await state()).shelf!.now;
+    expect((await handle(say({ id, answer: "add" }), env)).status).toBe(502);
+    expect(log.mock.calls).toEqual([["now-spinning: a shelf add failed (Discogs answered 500)"]]);
+    log.mockRestore();
+    expect((await state()).shelf).toMatchObject({ count: 1, now: id });
+  });
+
+  it("takes answers only with the shelf token, which can do nothing else", async () => {
+    const { env, discogs } = await played();
+    for (const token of [INGEST, DISPLAY, EXPORT, "x"]) expect((await handle(say({ id: 1, answer: "add" }, token), env)).status).toBe(401);
+    expect((await handle(req("/api/now-spinning", { token: SHELF }), env)).status).toBe(401);
+    expect((await handle(post({ event: "alive" }, SHELF), env)).status).toBe(401);
+    for (const body of [null, {}, { id: 1 }, { id: "1", answer: "add" }, { id: 1, answer: "add", choice: -1 }, { id: 1, answer: "add", option: "0" }, { id: 1, answer: "delete" }]) {
+      expect((await handle(say(body), env)).status).toBe(400);
+    }
+    expect(discogs.writes).toEqual([]);
+  });
+
+  it("is off, and says nothing of the shelf, until both secrets are set and the token is its own", async () => {
+    for (const NOW_SPINNING_SHELF_TOKEN of [undefined, "", INGEST, DISPLAY, EXPORT]) {
+      const { env } = makeEnv({ DISCOGS_TOKEN: "t", NOW_SPINNING_SHELF_TOKEN });
+      expect((await handle(say({ id: 1, answer: "add" }, NOW_SPINNING_SHELF_TOKEN || SHELF), env)).status).toBe(503);
+    }
+    const { env } = makeEnv({ NOW_SPINNING_SHELF_TOKEN: SHELF });
+    expect((await handle(say({ id: 1, answer: "add" }), env)).status).toBe(503);
+    expect(((await (await handle(req("/api/now-spinning", { token: DISPLAY }), env)).json()) as State).shelf).toBeUndefined();
+  });
+
+  it("keeps the song on screen when its tables are broken", async () => {
+    const { env, storage, state } = await played();
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    storage.sql.exec("DROP TABLE suggestions");
+    const s = await state();
+    expect(s).toMatchObject({ kind: "track" });
+    expect(s.shelf).toBeUndefined();
+    expect((await handle(post({ event: "track", artist: "Depeche Mode", title: "Sweetest Perfection" }), env)).status).toBe(200);
     log.mockRestore();
   });
 });

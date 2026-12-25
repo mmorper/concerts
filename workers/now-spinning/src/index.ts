@@ -323,7 +323,8 @@ const callRoom =
   };
 
 /** The schedule: keep the shelf in step with Discogs, and look for records to add (discogs.ts). */
-export const refresh = (env: Env): Promise<void> => refreshShelf(env.DISCOGS_TOKEN, callRoom(env), !!env.NOW_SPINNING_SHELF_TOKEN);
+export const refresh = (env: Env, sleep?: (ms: number) => Promise<void>): Promise<void> =>
+  refreshShelf(env.DISCOGS_TOKEN, callRoom(env), !!env.NOW_SPINNING_SHELF_TOKEN, Date.now(), sleep);
 
 export default {
   fetch: (req: Request, env: Env) => handle(req, env),

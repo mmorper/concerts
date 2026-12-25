@@ -12,13 +12,39 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { lookup, unknownTrack } from "./identify.js";
 import { fixtureLoader } from "./test-loader.js";
-import type { NowSpinningState, Track } from "./types.js";
+import type { NowSpinningState, Offer, Track } from "./types.js";
 
 const FILE = join(__dirname, "..", "..", "..", "test", "fixtures", "now-spinning-states.json");
 const AT = "2026-11-21T20:00:00.000Z";
 const NOW = "2026-11-21T20:01:30.000Z";
 
 const track = (t: Track): NowSpinningState => ({ v: 1, kind: "track", at: AT, now: NOW, track: t });
+
+/** Invented records: the real shelf stays out of this repository. */
+const offers: Offer[] = [
+  {
+    id: 2,
+    title: "Night Boats",
+    artist: "The Paper Lanterns",
+    year: "1984",
+    hue: 210,
+    line: "New record? Looks like Night Boats.",
+    evidence: "The last 5 songs all fit it.",
+    others: [
+      { title: "Harbor Lights: The Best Of", year: "1995", note: "Compilation, 1995", hue: 262 },
+      { title: "Weathervane", year: "1987", note: "Album, 1987", hue: 24 },
+    ],
+    question: {
+      text: "How old is your copy?",
+      options: [
+        { label: "From the 1980s", note: "It looks its age", result: "an original from the 1980s" },
+        { label: "A newer reissue", note: "Made years later", result: "a later reissue" },
+        { label: "Not sure", note: "We’ll pick the one most people own", result: "the version most people own" },
+      ],
+    },
+  },
+  { id: 1, title: "Салют", artist: "Northern Post", year: "2018", hue: 40, line: "New record? Looks like Салют.", evidence: "9 songs matched on November 14.", others: [] },
+];
 
 async function produce(): Promise<Record<string, NowSpinningState>> {
   const l = (artist: string, title: string, album?: string) => lookup({ artist, title, album }, fixtureLoader);
@@ -39,6 +65,8 @@ async function produce(): Promise<Record<string, NowSpinningState>> {
     "idle-recognition": { v: 1, kind: "idle", at: AT, now: NOW, notice: "Song recognition isn't working right now." },
     gap: { v: 1, kind: "gap", at: AT, now: NOW, track: heard },
     unmatched: { v: 1, kind: "unmatched", at: AT, now: NOW },
+    "new-record": { ...track(await l("The Paper Lanterns", "Harbor", "Night Boats")), shelf: { count: 100, waiting: offers, now: 2 } },
+    "idle-waiting": { v: 1, kind: "idle", at: AT, now: NOW, shelf: { count: 100, waiting: offers } },
   };
 }
 

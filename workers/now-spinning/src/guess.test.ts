@@ -1,0 +1,121 @@
+import { describe, expect, it } from "vitest";
+import { coverOf, guess, isColored, type Song } from "./guess.js";
+import { songKeys } from "./shelf.js";
+
+const song = (title: string): Song => ({ title, keys: songKeys(title) });
+const tracks = (titles: string[]) => titles.map((title) => ({ type_: "track", position: "", title }));
+
+interface Fake {
+  master?: number;
+  title: string;
+  act?: string;
+  tracks: string[];
+  year?: number;
+  format?: string[];
+  versions?: { id: number; year: string; have: number; color?: string }[];
+}
+
+/** An invented Discogs: a search finds a record by any song on it, or by its act. */
+function discogs(records: Fake[]) {
+  const asked: string[] = [];
+  const act = (r: Fake) => r.act ?? "The Paper Lanterns";
+  const get = async (path: string): Promise<Record<string, unknown>> => {
+    asked.push(path);
+    const url = new URL(path, "https://x");
+    if (url.pathname === "/database/search") {
+      const track = url.searchParams.get("track");
+      const by = url.searchParams.get("artist") ?? url.searchParams.get("q");
+      return {
+        results: records
+          .filter((r) => act(r).includes(by!) && (!track || r.tracks.includes(track)))
+          .flatMap((r) => (r.versions ?? []).map((v) => ({ id: v.id, master_id: r.master ?? 0, title: `${act(r)} - ${r.title}`, format: r.format ?? ["Vinyl", "LP", "Album"], community: { have: v.have } }))),
+      };
+    }
+    const [, kind, id, sub] = url.pathname.split("/");
+    const r = records.find((x) => (kind === "masters" ? x.master === Number(id) : x.versions?.some((v) => v.id === Number(id))))!;
+    if (sub === "versions") {
+      return { pagination: { pages: 1 }, versions: (r.versions ?? []).map((v) => ({ id: v.id, released: v.year, stats: { community: { in_collection: v.have } } })) };
+    }
+    const v = r.versions?.find((x) => x.id === Number(id));
+    return { title: r.title, artists: act(r).split(" = ").slice(0, 1).map((name) => ({ name })), year: r.year ?? 0, tracklist: tracks(r.tracks), images: [{ type: "primary", uri: "https://i/x.jpg" }], formats: [{ name: "Vinyl", text: v?.color ?? "" }] };
+  };
+  return { get, asked };
+}
+
+const LP = ["Harbor", "Lamplight", "Tin Roof", "Low Tide", "Ferry", "North"];
+const album: Fake = { master: 1, title: "Night Boats", year: 1984, tracks: LP, versions: [{ id: 11, year: "1984", have: 500 }, { id: 12, year: "2016", have: 900 }] };
+const hits: Fake = { master: 2, title: "Best Of", year: 1995, format: ["Vinyl", "Compilation"], tracks: ["Harbor", "Ferry", "Snow", "Glass"], versions: [{ id: 21, year: "1995", have: 4000 }] };
+
+describe("guess", () => {
+  it("picks the record that holds the most of the songs, with the version most people own", async () => {
+    const g = await guess(discogs([hits, album]).get, "The Paper Lanterns", LP.slice(0, 5).map(song));
+    expect(g?.choices.map((c) => [c.title, c.release, c.note])).toEqual([["Night Boats", 12, "Album, 1984"], ["Best Of", 21, "Compilation, 1995"]]);
+    expect(g?.choices[0]).toMatchObject({ artist: "The Paper Lanterns", cover: "https://i/x.jpg", master: 1 });
+    expect(g?.keys).toContain("north");
+  });
+
+  it("asks how old the copy is when both originals and reissues are out there", async () => {
+    const g = await guess(discogs([album]).get, "The Paper Lanterns", LP.map(song));
+    expect(g?.question?.text).toBe("How old is your copy?");
+    expect(g?.question?.options.map((o) => [o.label, o.release])).toEqual([["From the 1980s", 11], ["A newer reissue", 12], ["Not sure", 12]]);
+  });
+
+  it("asks for the colour when age doesn't tell them apart, and nothing when neither does", async () => {
+    const one = { ...album, versions: [{ id: 11, year: "1984", have: 9 }, { id: 12, year: "1985", have: 5, color: "Translucent Blue" }] };
+    const g = await guess(discogs([one]).get, "The Paper Lanterns", LP.map(song));
+    expect(g?.question?.options.map((o) => o.release)).toEqual([11, 12, 11]);
+    const same = { ...album, versions: [{ id: 11, year: "1984", have: 9 }, { id: 12, year: "1985", have: 5 }] };
+    expect((await guess(discogs([same]).get, "The Paper Lanterns", LP.map(song)))?.question).toBeNull();
+  });
+
+  it("prefers the famous record when a rare one holds only one song more", async () => {
+    const common = { ...album, tracks: LP.slice(1), versions: [{ id: 11, year: "1984", have: 90000 }] };
+    const box = { master: 3, title: "Everything, Boxed", tracks: [...LP, ...Array.from({ length: 60 }, (_, i) => `Outtake ${i}`)], versions: [{ id: 31, year: "2014", have: 300 }] };
+    const g = await guess(discogs([box, common]).get, "The Paper Lanterns", LP.map(song));
+    expect(g?.choices.map((c) => c.title)).toEqual(["Night Boats", "Everything, Boxed"]);
+  });
+
+  it("says nothing when too few songs fit, when it's a record he owns, or when he has said it isn't that", async () => {
+    const d = discogs([album]);
+    expect(await guess(d.get, "The Paper Lanterns", [song("Harbor"), song("Ferry")])).toBeNull();
+    expect(await guess(d.get, "The Paper Lanterns", [...LP.slice(0, 3), "A", "B", "C", "D"].map(song))).toBeNull();
+    expect(await guess(d.get, "The Paper Lanterns", LP.map(song), [1])).toBeNull();
+    expect(await guess(d.get, "The Paper Lanterns", LP.map(song), [], [1])).toBeNull();
+    expect(await guess(discogs([]).get, "The Paper Lanterns", LP.map(song))).toBeNull();
+  });
+
+  it("offers a release Discogs hasn't grouped, and never a bootleg", async () => {
+    const single = { ...album, master: undefined, versions: [{ id: 11, year: "1984", have: 9 }] };
+    const g = await guess(discogs([single]).get, "The Paper Lanterns", LP.map(song));
+    expect(g?.choices).toMatchObject([{ release: 11, master: null }]);
+    expect(await guess(discogs([single]).get, "The Paper Lanterns", LP.map(song), [-11])).toBeNull();
+    expect(await guess(discogs([{ ...album, format: ["Vinyl", "LP", "Unofficial Release"] }]).get, "The Paper Lanterns", LP.map(song))).toBeNull();
+  });
+
+  it("finds an act whose sleeve is in another script, and shows the name it was played under", async () => {
+    const cyr: Fake = { master: 5, title: "Лодки = Lodki", act: "Бумага = The Paper Lanterns", year: 2018, tracks: ["Lodka", "Zima", "More"], versions: [{ id: 51, year: "2018", have: 9 }] };
+    const g = await guess(discogs([cyr]).get, "The Paper Lanterns", ["Лодка", "Зима", "Море"].map(song));
+    expect(g?.choices[0]).toMatchObject({ title: "Лодки", artist: "The Paper Lanterns", artists: ["Бумага"] });
+  });
+
+  it("asks Discogs for no more than one run can pace", async () => {
+    const many = Array.from({ length: 30 }, (_, i): Fake => ({ master: i + 1, title: `Night Boats ${i}`, year: 1984, tracks: LP, versions: [{ id: 100 + i, year: "1984", have: i }] }));
+    const d = discogs(many);
+    await guess(d.get, "The Paper Lanterns", LP.map(song));
+    expect(d.asked.length).toBeLessThanOrEqual(25);
+  });
+});
+
+describe("reading a release", () => {
+  it("tells colour from the format's own text", () => {
+    expect(isColored({ formats: [{ name: "Vinyl", text: "Clear With Red Splatter", descriptions: ["LP"] }] })).toBe(true);
+    expect(isColored({ formats: [{ name: "Vinyl", text: "180 Gram", descriptions: ["LP", "Album", "Reissue"] }] })).toBe(false);
+    expect(isColored({})).toBe(false);
+  });
+
+  it("takes only an https cover", () => {
+    expect(coverOf({ images: [{ type: "secondary", uri: "https://i/b.jpg" }, { type: "primary", uri: "https://i/a.jpg" }] })).toBe("https://i/a.jpg");
+    expect(coverOf({ images: [{ type: "primary", uri: "http://i/a.jpg" }] })).toBeNull();
+    expect(coverOf({})).toBeNull();
+  });
+});
