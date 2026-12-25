@@ -452,6 +452,8 @@ describe("shows that haven't happened yet", () => {
     expect(r.screen).toBe("none");
     expect(r.count).toBeUndefined();
     expect(r.lines).toEqual(["The first The Band show on the books is Mar 10, 2027, and nobody we've seen has played one of their songs."]);
+    const cover = describeTrack({ artist: "The Band", title: "The Song" }, act, [coverRow("both", "2015-01-01")], { today: TODAY });
+    expect(cover).toMatchObject({ screen: "cover-of-this", lines: ["The first The Band show on the books is Mar 10, 2027."] });
   });
 
   it("a cover at a show still to come is not counted", () => {
