@@ -28,6 +28,8 @@ export interface Choice {
   /** The version that is added. */
   release: number;
   master: number | null;
+  /** Without a master: every release that is taken for this record. */
+  versions?: number[];
   title: string;
   /** For the screen. */
   artist: string;
@@ -90,7 +92,11 @@ const isIn = (c: Candidate, ids: number[]) => (c.master ? ids.includes(c.master)
 /** Its songs, in its own spelling and, for those just played, in Shazam's. */
 const keysOf = (a: Album) => [...new Set([...a.tracks.flatMap((t) => songKeys(t.title)), ...a.held.flatMap((s) => s.keys)])];
 
-const sameAct = (a: Album, b: Album) => a.artists.flatMap(actKeys).some((k) => b.artists.flatMap(actKeys).includes(k));
+/**
+ * Are two releases without a master the same record? By name, as Discogs writes it: its "(2)" tells
+ * two acts of one name apart. "Various" tells nothing, so those are never taken for each other.
+ */
+const sameRecord = (a: Album, b: Album) => a === b || (!b.master && a.title === b.title && a.artists.some((n) => n !== "Various" && b.artists.includes(n)));
 
 interface Version {
   id: number;
@@ -250,9 +256,8 @@ async function ask(get: Get, album: Album, vs: Version[]): Promise<Question | nu
 
 /**
  * The guess for these songs by this act, or null when no record holds enough of them. `skip` holds
- * the records he has already said it isn't, `owned` those on his shelf (masters, and releases without one
- * as negative ids): if the best guess is one of
- * his own, there is nothing to add.
+ * the records he has already said it isn't, `owned` those on his shelf (masters, and releases without
+ * one as negative ids): if the best guess is one of his own, there is nothing to add.
  */
 export async function guess(get: Get, artist: string, songs: Song[], owned: number[] = [], skip: number[] = []): Promise<Guess | null> {
   const acts = actKeys(artist);
@@ -281,7 +286,7 @@ export async function guess(get: Get, artist: string, songs: Song[], owned: numb
     const vs = a.master
       ? await versions(get, a.master, a === best ? MAX_VERSION_PAGES : 1)
       : albums
-          .filter((b) => !b.master && b.title === a.title && sameAct(a, b))
+          .filter((b) => sameRecord(a, b))
           .flatMap((b) => [...b.releases].map(([id, have]) => ({ id, year: b.year, have })))
           .sort((x, y) => y.have - x.have);
     if (!vs.length) {
@@ -289,7 +294,7 @@ export async function guess(get: Get, artist: string, songs: Song[], owned: numb
       continue;
     }
     if (a === best) question = await ask(get, a, vs);
-    choices.push({ release: vs[0].id, master: a.master, title: a.title, artist: shownArtist(a.artists, artist), artists: a.artists, year: a.year, note: [a.kind, a.year].filter(Boolean).join(", "), cover: a.cover, keys: keysOf(a) });
+    choices.push({ release: vs[0].id, master: a.master, ...(a.master ? {} : { versions: vs.map((v) => v.id) }), title: a.title, artist: shownArtist(a.artists, artist), artists: a.artists, year: a.year, note: [a.kind, a.year].filter(Boolean).join(", "), cover: a.cover, keys: keysOf(a) });
   }
   return { choices, question };
 }

@@ -212,8 +212,8 @@ extension ShelfDesk {
     static func worker(base: URL, token: String?) -> Send? {
         guard let token else { return nil }
         let config = URLSessionConfiguration.ephemeral
-        // The Worker waits up to 10 s for each of Discogs' three answers.
-        config.timeoutIntervalForRequest = 35
+        // The Worker waits up to 10 s for each of Discogs' answers, four at most.
+        config.timeoutIntervalForRequest = 45
         let session = URLSession(configuration: config)
         return { offer, answer in
             var body: [String: Any] = ["id": offer]

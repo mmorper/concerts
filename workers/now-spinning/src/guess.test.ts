@@ -103,6 +103,25 @@ describe("guess", () => {
     expect(await guess(d.get, "The Paper Lanterns", LP.map(song), [], [-11])).toBeNull();
   });
 
+  it("tells acts of one name apart, and never merges compilations by various acts", async () => {
+    for (const [mine, theirs] of [["The Paper Lanterns", "The Paper Lanterns (2)"], ["Various", "Various"]]) {
+      const d = discogs([
+        { title: "Live Tapes", act: mine, tracks: LP, versions: [{ id: 11, year: "1984", have: 10 }] },
+        { title: "Live Tapes", act: theirs, tracks: ["Harbor"], versions: [{ id: 99, year: "1984", have: 500 }] },
+      ]);
+      const get = (path: string) => d.get(path.replace(/artist=[^&]*/, "artist="));
+      expect((await guess(get, "The Paper Lanterns", LP.map(song)))?.choices[0]).toMatchObject({ release: 11, versions: [11] });
+    }
+  });
+
+  it("names every ungrouped pressing of a record, so that none of them is offered after a no", async () => {
+    const pressing = (id: number, have: number): Fake => ({ title: "Live Tapes", tracks: LP, versions: [{ id, year: "1984", have }] });
+    const d = discogs([pressing(11, 10), pressing(12, 20)]);
+    const g = await guess(d.get, "The Paper Lanterns", LP.map(song));
+    expect(g?.choices.map((c) => c.versions)).toEqual([[12, 11]]);
+    expect(await guess(d.get, "The Paper Lanterns", LP.map(song), [], [-12, -11])).toBeNull();
+  });
+
   it("finds an act whose sleeve is in another script, and shows the name it was played under", async () => {
     const cyr: Fake = { master: 5, title: "Лодки = Lodki", act: "Бумага = The Paper Lanterns", year: 2018, tracks: ["Lodka", "Zima", "More"], versions: [{ id: 51, year: "2018", have: 9 }] };
     const g = await guess(discogs([cyr]).get, "The Paper Lanterns", ["Лодка", "Зима", "Море"].map(song));

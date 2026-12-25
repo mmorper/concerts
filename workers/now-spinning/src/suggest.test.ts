@@ -137,6 +137,8 @@ describe("noticing a record that isn't on the shelf", () => {
     expect(wanted(sql, NOW)).toMatchObject({ skip: [1, 7] });
     sql.exec("UPDATE suggestions SET choices = REPLACE(choices, '\"master\":7', '\"master\":null')");
     expect(wanted(sql, NOW)).toMatchObject({ skip: [1, -70] });
+    sql.exec("UPDATE suggestions SET choices = REPLACE(choices, '\"master\":null', '\"master\":null,\"versions\":[70,71]')");
+    expect(wanted(sql, NOW)).toMatchObject({ skip: [1, -70, -71] });
   });
 });
 
@@ -179,6 +181,17 @@ describe("the offer on screen", () => {
 });
 
 describe("his answer", () => {
+  it("means the same record when another choice is pressed again after a lost reply", () => {
+    const id = offered();
+    expect(claim(sql, { id, answer: "add", choice: 1 }, NOW)).toEqual({ do: "add", release: 70 });
+    added(sql, id, 555, iso());
+    for (let i = 0; i < 2; i++) expect(claim(sql, { id, answer: "add", choice: 1 }, NOW)).toEqual({ do: "nothing", status: 200, undo: true });
+    expect(claim(sql, { id, answer: "add", choice: 0 }, NOW)).toMatchObject({ status: 409 });
+    // The first guess wasn't added, so it can still be offered when it is played.
+    putGuess(sql, { session: 1, acts: [ACT.toLowerCase()], artist: ACT, songs: [], what: "left", owned: [], skip: [] }, found(), iso());
+    expect(shelfState(sql, NOW).waiting.map((o) => o.title)).toEqual(["Night Boats"]);
+  });
+
   it("adds the version he settled on, once, and places the songs already played", () => {
     const id = offered();
     expect(claim(sql, { id, answer: "add", choice: 0, option: 1 }, NOW)).toEqual({ do: "add", release: 12 });

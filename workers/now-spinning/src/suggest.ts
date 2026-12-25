@@ -181,7 +181,7 @@ export function wanted(sql: Sql, nowMs: number): Wanted | null {
       songs: what === "all" ? g.songs : left,
       what,
       owned: sql.exec("SELECT DISTINCT COALESCE(master, -id) AS m FROM shelf_records WHERE gone_at IS NULL").toArray().map((r) => Number(r.m)),
-      skip: mine.filter((m) => m.status === "wrong").flatMap((m) => m.choices.map((c) => c.master ?? -c.release)),
+      skip: mine.filter((m) => m.status === "wrong").flatMap((m) => m.choices.flatMap((c) => (c.master ? [c.master] : (c.versions ?? [c.release]).map((id) => -id)))),
     };
   }
   setMeta(sql, "suggest_look", null);
@@ -213,12 +213,16 @@ export function putGuess(sql: Sql, w: Wanted, g: Guess | null | "failed", nowIso
 
   const top = g.choices[0];
   const { keys } = top;
-  const same = (c: Choice) => (top.master ? c.master === top.master : c.release === top.release);
+  const same = (c: Choice) => (top.master ? c.master === top.master : (c.versions ?? [c.release]).includes(top.release));
   const holds = (keys: string[]) => w.songs.filter((s) => shared(s.keys, keys)).length;
-  const mine = sql.exec("SELECT id, session_id, acts, status, choices, keys FROM suggestions WHERE status != 'wrong'").toArray().filter((r) => shared(list<string>(r.acts), w.acts));
+  const mine = sql.exec("SELECT id, session_id, acts, status, choices, keys, added_release FROM suggestions WHERE status != 'wrong'").toArray().filter((r) => shared(list<string>(r.acts), w.acts));
 
   // He has been asked about this very record: his answer, or the open question, stands.
-  const already = mine.find((r) => same(list<Choice>(r.choices)[0]));
+  const about = (r: Record<string, unknown>) => {
+    const choices = list<Choice>(r.choices);
+    return (r.status === "added" && choices.find((c) => c.release === r.added_release)) || choices[0];
+  };
+  const already = mine.find((r) => same(about(r)));
   if (already) {
     sql.exec("UPDATE suggestions SET keys = ? WHERE id = ?", JSON.stringify([...new Set([...list<string>(already.keys), ...keys])]), Number(already.id));
     refreshHeard(sql, w.session);
@@ -421,13 +425,11 @@ export function added(sql: Sql, id: number, instance: number | null, nowIso: str
   if (!r) return;
   const release = Number(r.added_release);
   const choices = list<Choice>(r.choices);
-  // If he picked one of the others, it goes first from here on: it is what an undo offers again.
-  // Not sooner, so that trying again after a failure still means the same record.
+  // If he picked one of the others, the offer now stands for that one's songs. The order stays, so
+  // that the same press after a lost reply still means the same record.
   const picked = Math.max(0, choices.findIndex((x) => x.release === release));
   const c = choices[picked];
-  if (picked > 0) {
-    sql.exec("UPDATE suggestions SET choices = ?, keys = ?, question = NULL WHERE id = ?", JSON.stringify([c, ...choices.filter((x) => x !== c)]), JSON.stringify(c.keys), id);
-  }
+  if (picked > 0) sql.exec("UPDATE suggestions SET keys = ? WHERE id = ?", JSON.stringify(c.keys), id);
   const before = sql.exec("SELECT gone_at FROM shelf_records WHERE id = ?", release).toArray()[0];
   const rec: ListedRecord = { id: release, master: c.master, title: c.title, artists: c.artists, year: c.year };
   sql.exec(
@@ -440,13 +442,17 @@ export function added(sql: Sql, id: number, instance: number | null, nowIso: str
 
 /** Discogs took it back out. The shelf forgets it, unless he used to own it. */
 export function undone(sql: Sql, id: number): void {
-  const r = sql.exec("SELECT session_id, added_release, prior_gone_at FROM suggestions WHERE id = ? AND status = 'undoing'", id).toArray()[0];
+  const r = sql.exec("SELECT session_id, choices, added_release, prior_gone_at FROM suggestions WHERE id = ? AND status = 'undoing'", id).toArray()[0];
   if (!r) return;
   const release = Number(r.added_release);
   if (r.prior_gone_at !== null) sql.exec("UPDATE shelf_records SET gone_at = ? WHERE id = ?", r.prior_gone_at, release);
   else {
     for (const t of ["shelf_records WHERE id", "shelf_tracks WHERE record_id", "shelf_keys WHERE record_id"]) sql.exec(`DELETE FROM ${t} = ?`, release);
   }
+  // What is offered again is what he picked.
+  const choices = list<Choice>(r.choices);
+  const c = choices.find((x) => x.release === release);
+  if (c && c !== choices[0]) sql.exec("UPDATE suggestions SET choices = ?, question = NULL WHERE id = ?", JSON.stringify([c, ...choices.filter((x) => x !== c)]), id);
   sql.exec("DELETE FROM play_records WHERE record_id = ?", release);
   setMeta(sql, "rematch_after", "0");
   sql.exec("UPDATE suggestions SET status = 'waiting', added_at = NULL, added_instance = NULL, prior_gone_at = NULL WHERE id = ?", id);

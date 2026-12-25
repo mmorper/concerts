@@ -405,6 +405,20 @@ describe("adding a record from the TV", () => {
     expect(((await (await handle(req("/api/now-spinning", { token: DISPLAY }), env)).json()) as State).shelf).toBeUndefined();
   });
 
+  it("asks Discogs for one guess at a time, and again if the first never came back", async () => {
+    const { env, storage } = await played();
+    const room = (path: string) => env.NOW_SPINNING_ROOM.get(env.NOW_SPINNING_ROOM.idFromName("living-room")).fetch(`https://room${path}`);
+    const want = async () => (await room("/shelf/wanted")).json();
+    storage.sql.exec("DELETE FROM suggestions");
+    storage.sql.exec("DELETE FROM suggestion_tries");
+    storage.sql.exec("INSERT OR REPLACE INTO shelf_meta (name, value) VALUES ('suggest_look', '1')");
+    expect(await want()).toMatchObject({ artist: "Depeche Mode" });
+    expect(await want()).toBeNull();
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 4 * 60_000);
+    expect(await want()).toMatchObject({ artist: "Depeche Mode" });
+    vi.mocked(Date.now).mockRestore();
+  });
+
   it("keeps the song on screen when its tables are broken", async () => {
     const { env, storage, state } = await played();
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
