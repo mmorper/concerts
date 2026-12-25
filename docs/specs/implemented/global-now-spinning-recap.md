@@ -97,8 +97,8 @@ collection, the TV says which one it looks like and offers to add it. `suggest.t
   Uncategorized folder, and places the songs already played. Undo, for ten minutes, removes only the
   copy it added. Answers need their own token, `NOW_SPINNING_SHELF_TOKEN` (`docs/SECRETS.md`); the
   display token still can't write.
-- Covers come from Discogs, whose terms allow nothing older than six hours on screen and ask for the
-  line "Data provided by Discogs." They are read again after five hours and dropped at six.
+- Covers come from Discogs, whose terms allow nothing older than six hours on screen. They are read
+  again after five hours and dropped at six.
 
 **The private copy.** A scheduled workflow in the owner's private repository runs once a day,
 fetches the current year (and the previous one during the first week of January) and commits

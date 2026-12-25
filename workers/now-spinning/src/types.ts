@@ -175,7 +175,7 @@ export interface Offer {
   title: string;
   artist: string;
   year?: string;
-  /** From Discogs: show "Data provided by Discogs." with it. */
+  /** From Discogs. */
   coverUrl?: string;
   /** For the drawn sleeve. */
   hue: number;

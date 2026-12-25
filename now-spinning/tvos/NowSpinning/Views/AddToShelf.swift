@@ -94,7 +94,6 @@ private struct OfferPage: View {
             .padding(.top, 50)
         }
         .infoColumn()
-        Credit()
     }
 }
 
@@ -128,7 +127,6 @@ private struct OffPage: View {
             .padding(.top, 44)
         }
         .infoColumn()
-        Credit()
     }
 }
 
@@ -179,7 +177,6 @@ private struct OthersPage: View {
         }
         .buttonStyle(CoverButton())
         .place(x: 120, y: 400, width: 1680, height: 540)
-        Credit()
     }
 }
 
@@ -206,7 +203,6 @@ private struct VersionPage: View {
             .padding(.top, 44)
         }
         .infoColumn()
-        Credit()
     }
 }
 
@@ -248,7 +244,6 @@ private struct DonePage: View {
         .place(x: 120, y: 110, width: 1680, height: 400, alignment: .leading)
         Spines(count: desk.count)
             .place(x: 120, y: 530, width: 1680, height: 380)
-        Credit()
     }
 }
 
@@ -341,16 +336,6 @@ private struct CoverTile<Sleeve: View>: View {
                 .foregroundStyle(Theme.dim)
         }
         .frame(width: 385, alignment: .leading)
-    }
-}
-
-/// Discogs asks for this wherever its data is shown.
-private struct Credit: View {
-    var body: some View {
-        Text("Data provided by Discogs.")
-            .font(Theme.sans(22))
-            .foregroundStyle(Theme.faint)
-            .place(x: 120, y: 972, width: 620, height: 36)
     }
 }
 
