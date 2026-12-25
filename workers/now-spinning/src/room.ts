@@ -12,6 +12,7 @@
 
 import { shelfTokenOf, SUBPROTOCOL } from "./auth.js";
 import { apply as applyLog, emptyCursor, exportYear, logSummary, monthSummary, SCHEMA, step, type LogCursor, type LogEvent } from "./play-log.js";
+import { Relay, toResponse, type RelayRequest } from "./relay.js";
 import { emptyListener, initialRoom, reduce, type Listener, type RoomEvent, type RoomState } from "./room-logic.js";
 import type { Guess } from "./guess.js";
 import { getMeta, matchSession, missingTracks, putList, putTracks, rematch, setMeta, shelfStatus, SHELF_SCHEMA, withRecords, type ListedRecord, type TrackList } from "./shelf.js";
@@ -44,10 +45,13 @@ export const PING = "ping";
 export const PONG = "pong";
 
 export class NowSpinningRoom {
+  private readonly relay: Relay;
+
   constructor(
     private readonly ctx: DurableObjectState,
     private readonly env: RoomEnv,
   ) {
+    this.relay = new Relay(ctx);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair(PING, PONG));
     // The play log's tables. Like every play log write, a failure here must not take the room down.
     try {
@@ -158,7 +162,7 @@ export class NowSpinningRoom {
       switch (url.pathname) {
         case "/shelf":
           if (write(() => tidy(sql, nowMs))) await this.pushShelf();
-          return json({ ...shelfStatus(sql), listTriedAt: getMeta(sql, "list_tried_at") });
+          return json({ ...shelfStatus(sql), listTriedAt: getMeta(sql, "list_tried_at"), relay: this.relay.online });
         case "/shelf/missing":
           return json(missingTracks(sql, Number(url.searchParams.get("limit")) || 1));
         case "/shelf/wanted":
@@ -228,6 +232,7 @@ export class NowSpinningRoom {
   private broadcast(msg: NowSpinningState): void {
     const text = JSON.stringify(msg);
     for (const ws of this.ctx.getWebSockets()) {
+      if (this.relay.owns(ws)) continue;
       try {
         ws.send(text);
       } catch {
@@ -265,7 +270,8 @@ export class NowSpinningRoom {
       } catch {
         // Counts and a time only, like the log's; null if unreadable.
       }
-      return json({ online, ...listener, log, shelf });
+      // relay: the Pi is connected to ask Discogs for the shelf (relay.ts).
+      return json({ online, ...listener, log, shelf, relay: this.relay.online });
     }
 
     if (url.pathname === "/month") {
@@ -292,6 +298,15 @@ export class NowSpinningRoom {
       }
     }
 
+    // Waits for the Pi, and answers with what Discogs said.
+    if (url.pathname === "/relay" && req.method === "POST") return toResponse(await this.relay.send((await req.json()) as RelayRequest));
+
+    if (url.pathname === "/relay" && req.headers.get("Upgrade")?.toLowerCase() === "websocket") {
+      const [client, server] = Object.values(new WebSocketPair());
+      this.relay.accept(server);
+      return new Response(null, { status: 101, webSocket: client });
+    }
+
     if (url.pathname === "/shelf" || url.pathname.startsWith("/shelf/")) return this.shelf(req, url);
 
     if (url.pathname === "/ws" && req.headers.get("Upgrade")?.toLowerCase() === "websocket") {
@@ -312,8 +327,10 @@ export class NowSpinningRoom {
     await this.apply({ event: "alarm" });
   }
 
-  // Displays only listen. Anything they send is ignored.
-  async webSocketMessage(): Promise<void> {}
+  // Displays only listen. Anything they send is ignored; what the Pi sends is Discogs' answers.
+  async webSocketMessage(ws: WebSocket, data: string | ArrayBuffer): Promise<void> {
+    if (this.relay.owns(ws)) this.relay.message(data);
+  }
 
   async webSocketClose(ws: WebSocket, code: number, reason: string): Promise<void> {
     try {

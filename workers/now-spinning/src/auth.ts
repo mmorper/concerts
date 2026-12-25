@@ -1,7 +1,8 @@
 /**
  * Two tokens: the ingest token lets the Pi write, the display token lets a display read. A display
- * can't write, and a leaked Pi token can't read. Reading needs a token at all because the current
- * state says what's playing in the house, and that someone is home.
+ * can't write. The Pi's token can't read the state, but it does open the relay (relay.ts), which
+ * hands the Pi the Discogs token with each request: guard the two alike. Reading needs a token at all
+ * because the current state says what's playing in the house, and that someone is home.
  *
  * Tokens travel in `Authorization: Bearer`. A browser can't set headers on a WebSocket, so the web
  * page sends its token as the second WebSocket subprotocol (`now-spinning.v1, <token>`), which is

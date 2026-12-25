@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { Send } from "./relay.js";
 import { listed, LIST_EVERY_MS, refreshShelf, trackList } from "./discogs.js";
 import { SCHEMA } from "./play-log.js";
 import { actKeys, matchPlays, matchSession, missingTracks, putList, putTracks, rematch, SHELF_SCHEMA, shelfStatus, songKeys, withRecords, type ListedRecord, type PlayToMatch, type ShelfRecord } from "./shelf.js";
@@ -236,8 +237,6 @@ describe("the shelf's tables", () => {
 });
 
 describe("reading Discogs", () => {
-  afterEach(() => vi.unstubAllGlobals());
-
   const basic = (id: number, format = "Vinyl") => ({ basic_information: { id, master_id: 0, title: `R${id}`, year: 0, artists: [{ name: "The Paper Lanterns" }], formats: [{ name: format }] } });
 
   it("takes vinyl only", () => {
@@ -252,23 +251,23 @@ describe("reading Discogs", () => {
     ).toEqual([{ position: "A1", title: "Suite", artists: [] }, { position: "A1a", title: "Part", artists: ["Guest"] }]);
   });
 
-  function setup(answers: (path: string) => unknown, status: { listedAt: string | null; listTriedAt?: string }, missing: number[] = []) {
+  function setup(answers: (path: string) => unknown, status: { listedAt: string | null; listTriedAt?: string; relay?: boolean }, missing: number[] = []) {
     const asked: string[] = [];
     const sent: Record<string, unknown> = {};
-    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
-      expect(init?.method ?? "GET").toBe("GET");
-      const path = url.replace("https://api.discogs.com", "");
+    const send: Send = async ({ method, path, auth }) => {
+      expect([method, auth]).toEqual(["GET", expect.stringMatching(/^Discogs token=./)]);
       asked.push(path);
       const a = answers(path);
-      return typeof a === "number" ? new Response("{}", { status: a }) : new Response(JSON.stringify(a));
-    });
+      if (a === "offline" || a === "lost") return a;
+      return typeof a === "number" ? { status: a, body: "<html>" } : { status: 200, body: JSON.stringify(a) };
+    };
     const room = async (path: string, body?: unknown) => {
-      if (path === "/shelf") return { records: 0, missing: 0, ...status };
+      if (path === "/shelf") return { records: 0, missing: 0, relay: true, ...status };
       if (path.startsWith("/shelf/missing")) return missing;
       sent[path] = body;
       return { ok: true };
     };
-    return { asked, sent, run: (token?: string) => refreshShelf(token, room, false, Date.parse(T), async () => {}) };
+    return { asked, sent, run: (token?: string) => refreshShelf(token, room, send, false, Date.parse(T), async () => {}) };
   }
 
   it("does nothing without a token", async () => {
@@ -302,6 +301,21 @@ describe("reading Discogs", () => {
     expect(s.asked).toHaveLength(3);
     expect(s.sent["/shelf/tracks"]).toEqual([{ id: 1, tracks: [{ position: "A1", title: "Harbor", artists: [] }] }, { id: 2, tracks: null }]);
     expect(log.mock.calls).toEqual([["now-spinning: shelf refresh stopped (Discogs answered 429)"]]);
+    log.mockRestore();
+  });
+
+  it("waits, without counting it as a try, while the Pi isn't connected", async () => {
+    const s = setup(() => 500, { listedAt: null, relay: false }, [1]);
+    await s.run("t");
+    expect([s.asked, s.sent]).toEqual([[], {}]);
+  });
+
+  it("holds nothing against a release when the Pi drops off midway", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const s = setup((p) => (p === "/releases/1" ? { tracklist: [] } : "offline"), { listedAt: T }, [1, 2, 3]);
+    await s.run("t");
+    expect(s.asked).toHaveLength(2);
+    expect(s.sent["/shelf/tracks"]).toEqual([{ id: 1, tracks: [] }]);
     log.mockRestore();
   });
 

@@ -4,6 +4,7 @@
  *   POST /api/now-spinning         ingest token   the listener reports a track, a gap, a stop, a heartbeat
  *   GET  /api/now-spinning         display token  the current state (polling fallback, debugging)
  *   GET  /api/now-spinning/ws      display token  WebSocket: the current state, then each change
+ *   GET  /api/now-spinning/relay   ingest token   WebSocket: the Pi, asking Discogs for this Worker (relay.ts)
  *   GET  /api/now-spinning/health  display token  the listener's health; no song data
  *   GET  /api/now-spinning/plays   export token   one page of a year's play log, for the private copy job
  *   GET  /api/now-spinning/month   none           this month's totals, for the owner's iPad widget
@@ -25,6 +26,7 @@ import { localDate, lookup, unknownTrack, type Loader } from "./identify.js";
 import { actKey, foldSongTitle } from "./match.js";
 import { playRow } from "./play-log.js";
 import { MAX_POSTER_BYTES, MAX_VIDEO_BYTES, parseRecapName, parseSeconds, RECAP_PREFIX, recapList } from "./recaps.js";
+import { fromResponse, type Send } from "./relay.js";
 import { json, NowSpinningRoom } from "./room.js";
 import { answer, refreshShelf, type RoomCall } from "./discogs.js";
 import type { RoomEvent } from "./room-logic.js";
@@ -206,6 +208,12 @@ export async function handle(req: Request, env: Env): Promise<Response> {
 
   if (req.method !== "GET") return json({ error: "method not allowed" }, 405);
 
+  if (path === `${BASE}/relay`) {
+    if (!sameToken(token, ingestToken)) return json({ error: "unauthorized" }, 401);
+    if (req.headers.get("Upgrade")?.toLowerCase() !== "websocket") return json({ error: "expected a WebSocket upgrade" }, 426);
+    return room(env).fetch(roomUrl("/relay"), { headers: req.headers });
+  }
+
   if (path === `${BASE}/plays`) {
     const exportToken = env.NOW_SPINNING_EXPORT_TOKEN;
     if (!exportToken || exportToken === ingestToken || exportToken === displayToken) return json({ error: "not configured" }, 503);
@@ -309,7 +317,7 @@ async function shelfAnswer(req: Request, env: Env, token: string | null): Promis
     // Not JSON: the same answer as any other bad body.
   }
   if (!parsed) return json({ error: "invalid answer" }, 400);
-  const { status, body } = await answer(env.DISCOGS_TOKEN, callRoom(env), parsed);
+  const { status, body } = await answer(env.DISCOGS_TOKEN, callRoom(env), throughPi(env), parsed);
   return json(body, status);
 }
 
@@ -321,9 +329,15 @@ const callRoom =
     return res.json();
   };
 
+/** A request to Discogs, made by the Pi. */
+const throughPi =
+  (env: Env): Send =>
+  async (req) =>
+    fromResponse(await room(env).fetch(roomUrl("/relay"), { method: "POST", body: JSON.stringify(req) }));
+
 /** The schedule: keep the shelf in step with Discogs, and look for records to add (discogs.ts). */
 export const refresh = (env: Env, sleep?: (ms: number) => Promise<void>): Promise<void> =>
-  refreshShelf(env.DISCOGS_TOKEN, callRoom(env), !!shelfTokenOf(env), Date.now(), sleep);
+  refreshShelf(env.DISCOGS_TOKEN, callRoom(env), throughPi(env), !!shelfTokenOf(env), Date.now(), sleep);
 
 export default {
   fetch: (req: Request, env: Env) => handle(req, env),

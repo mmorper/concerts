@@ -79,6 +79,10 @@ tell.
 - A schedule (every minute, usually with nothing to do) lists the collection every four hours,
   reads new records' track lists a few at a time, then goes back over the whole log. It's off until
   `DISCOGS_TOKEN` is set.
+- The Worker asks Discogs through the Pi (`relay.ts`, `now-spinning/pi/now_spinning/relay.py`).
+  Discogs counts requests by IP address and Workers share one: from it, 12 of 12 test requests got
+  `429` on 2026-12-25, while the house's own allowance was unused. While the Pi isn't connected, the
+  schedule waits.
 - A record that leaves the collection stays on the plays from before it left.
 - The collection never leaves the Worker except as the record named on each exported play. Health
   carries `shelf: { records, listedAt, missing }`: counts and a time.

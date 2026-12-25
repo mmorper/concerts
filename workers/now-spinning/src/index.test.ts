@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { handle, refresh, resetManifestCache, type Env } from "./index.js";
+import { fromResponse } from "./relay.js";
 import { NowSpinningRoom } from "./room.js";
 import { FIXTURE_DIR } from "./test-loader.js";
 import { fakeSql } from "./test-sql.js";
@@ -49,9 +50,11 @@ class FakePair {
 function makeEnv(overrides: Partial<Env> = {}) {
   const storage = new FakeStorage();
   const autoResponse: { pair: FakePair | null } = { pair: null };
+  const sockets: { ws: WebSocket; tags: string[] }[] = [];
   const ctx = {
     storage,
-    getWebSockets: () => [],
+    getWebSockets: (tag?: string) => sockets.filter((s) => !tag || s.tags.includes(tag)).map((s) => s.ws),
+    getTags: (ws: WebSocket) => sockets.find((s) => s.ws === ws)?.tags ?? [],
     acceptWebSocket: () => {},
     setWebSocketAutoResponse: (pair: FakePair) => (autoResponse.pair = pair),
   } as unknown as DurableObjectState;
@@ -75,7 +78,20 @@ function makeEnv(overrides: Partial<Env> = {}) {
     DISPLAY_TZ: "America/Los_Angeles",
     ...overrides,
   };
-  return { env, storage, roomObj, autoResponse };
+  /** The Pi, connected: it asks the test's Discogs (the stubbed fetch) for what the room sends it. */
+  const heardByPi: string[] = [];
+  const pi = {
+    readyState: 1,
+    send: (text: string) => {
+      heardByPi.push(text);
+      const { id, method, path, auth } = JSON.parse(text) as Record<string, string>;
+      void fetch(`https://api.discogs.com${path}`, { method, headers: { Authorization: auth } })
+        .then(async (r) => `${JSON.stringify({ id, status: r.status })}\n${await r.text()}`, () => `${JSON.stringify({ id, status: 0 })}\n`)
+        .then((answer) => roomObj.webSocketMessage(pi as unknown as WebSocket, answer));
+    },
+  };
+  sockets.push({ ws: pi as unknown as WebSocket, tags: ["relay"] });
+  return { env, storage, roomObj, autoResponse, sockets, pi, heardByPi };
 }
 
 const req = (path: string, init: RequestInit & { token?: string } = {}) => {
@@ -300,6 +316,67 @@ describe("the shelf", () => {
   });
 });
 
+describe("the relay to Discogs through the Pi", () => {
+  const upgrade = (token?: string) => req("/api/now-spinning/relay", { token, headers: { Upgrade: "websocket" } });
+
+  it("opens only for the Pi's token", async () => {
+    const { env } = makeEnv();
+    for (const token of [undefined, DISPLAY, EXPORT, "x"]) expect((await handle(upgrade(token), env)).status).toBe(401);
+    expect((await handle(req("/api/now-spinning/relay", { token: INGEST }), env)).status).toBe(426);
+    expect((await handle(req("/api/now-spinning/relay", { method: "POST", token: INGEST, body: "{}" }), env)).status).toBe(405);
+  });
+
+  const ask = { method: "GET", path: "/x", auth: "a", timeoutMs: 50 } as const;
+  const relayed = async (roomObj: NowSpinningRoom) => fromResponse(await roomObj.fetch(new Request("https://room/relay", { method: "POST", body: JSON.stringify(ask) })));
+
+  it("passes on what Discogs said, and tells no answer from never asked", async () => {
+    const { roomObj, pi } = makeEnv();
+    const answer = (make: (id: string) => string) => (pi.send = (text) => void roomObj.webSocketMessage(pi as unknown as WebSocket, make((JSON.parse(text) as { id: string }).id)));
+    answer((id) => `{"id":"${id}","status":404}\nline one\nline two`);
+    expect(await relayed(roomObj)).toEqual({ status: 404, body: "line one\nline two" });
+    answer((id) => `{"id":"${id}","status":204}\n`);
+    expect(await relayed(roomObj)).toEqual({ status: 204, body: "" });
+    answer((id) => `{"id":"${id}","status":0}\n`);
+    expect(await relayed(roomObj)).toBe("lost");
+    pi.send = () => {
+      throw new Error("closed");
+    };
+    expect(await relayed(roomObj)).toBe("offline");
+    pi.readyState = 3;
+    expect(await relayed(roomObj)).toBe("offline");
+  });
+
+  it("gives up on an answer that never comes, and ignores nonsense and late ones", async () => {
+    vi.useFakeTimers();
+    try {
+      const { roomObj, pi } = makeEnv();
+      let id = "";
+      pi.send = (text) => void (id = (JSON.parse(text) as { id: string }).id);
+      const waiting = relayed(roomObj);
+      await vi.advanceTimersByTimeAsync(10);
+      const say = (data: string) => roomObj.webSocketMessage(pi as unknown as WebSocket, data);
+      for (const junk of ["", "ping", "null\n", "{\n", '{"id":"other","status":200}\nx']) await say(junk);
+      await vi.advanceTimersByTimeAsync(5_000);
+      expect(await waiting).toBe("lost");
+      await say(`{"id":"${id}","status":200}\nlate`);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("never listens to a display", async () => {
+    const { roomObj, sockets, pi } = makeEnv();
+    const display = { readyState: 1, send: vi.fn() } as unknown as WebSocket;
+    sockets.push({ ws: display, tags: [] });
+    pi.send = (text) => {
+      const { id } = JSON.parse(text) as { id: string };
+      void roomObj.webSocketMessage(display, `{"id":"${id}","status":200}\nforged`);
+      void roomObj.webSocketMessage(pi as unknown as WebSocket, `{"id":"${id}","status":200}\nreal`);
+    };
+    expect(await relayed(roomObj)).toEqual({ status: 200, body: "real" });
+  });
+});
+
 describe("adding a record from the TV", () => {
   const SHELF = "e".repeat(64);
   const songs = ["Enjoy the Silence", "Policy of Truth", "World in My Eyes", "Halo", "Clean"];
@@ -310,7 +387,7 @@ describe("adding a record from the TV", () => {
 
   /** An invented Discogs that keeps what it's told, and five songs played from a record he lacks. */
   async function played(overrides: Partial<Env> = {}) {
-    const { env, storage } = makeEnv({ DISCOGS_TOKEN: "t", NOW_SPINNING_SHELF_TOKEN: SHELF, ...overrides });
+    const { env, storage, pi, heardByPi } = makeEnv({ DISCOGS_TOKEN: "t", NOW_SPINNING_SHELF_TOKEN: SHELF, ...overrides });
     const site = globalThis.fetch;
     const discogs = { instances: [] as number[], writes: [] as string[], fail: 0, drop: false };
     vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
@@ -334,7 +411,7 @@ describe("adding a record from the TV", () => {
     for (const [i, title] of songs.entries()) await handle(post({ event: "track", artist: "Depeche Mode", title, shazamId: String(i) }), env);
     for (let i = 0; i < 3; i++) await refresh(env, async () => {}); // the list, the track lists, the guess
     const state = async () => (await (await handle(req("/api/now-spinning", { token: DISPLAY }), env)).json()) as State;
-    return { env, storage, discogs, state };
+    return { env, storage, discogs, state, pi, heardByPi };
   }
 
   it("offers it while it plays, adds it when he says so, and takes it back out", async () => {
@@ -381,6 +458,29 @@ describe("adding a record from the TV", () => {
     expect(log.mock.calls).toEqual([["now-spinning: a shelf add failed (Discogs answered 500)"]]);
     log.mockRestore();
     expect((await state()).shelf).toMatchObject({ count: 1, now: id });
+  });
+
+  it("asks nothing while the Pi is away, and carries on when it's back", async () => {
+    const { env, discogs, state, pi, heardByPi } = await played();
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const before = heardByPi.length;
+    pi.readyState = 3;
+    await refresh(env, async () => {});
+    expect(log).not.toHaveBeenCalled();
+    const id = (await state()).shelf!.now;
+    expect((await handle(say({ id, answer: "add" }), env)).status).toBe(502);
+    expect(log.mock.calls).toEqual([["now-spinning: a shelf add failed (Discogs answered nothing: the Pi isn't connected)"]]);
+    log.mockRestore();
+    expect(heardByPi).toHaveLength(before);
+    pi.readyState = 1;
+    expect((await handle(say({ id, answer: "add" }), env)).status).toBe(200);
+    expect(discogs.writes).toHaveLength(1);
+  });
+
+  it("sends the Pi only requests for Discogs, never the state", async () => {
+    const { heardByPi } = await played();
+    expect(heardByPi.length).toBeGreaterThan(0);
+    for (const text of heardByPi) expect(JSON.parse(text)).toMatchObject({ method: "GET", auth: "Discogs token=t" });
   });
 
   it("takes answers only with the shelf token, which can do nothing else", async () => {

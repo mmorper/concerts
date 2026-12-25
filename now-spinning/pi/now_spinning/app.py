@@ -10,6 +10,7 @@
   Phono, or the receiver unreachable (then it listens on sound alone).
 - every 5 seconds: the receiver's status → the controller (three failures in a row: unreachable)
 - every 5 minutes: the health check-in to the Worker
+- all along: Discogs requests for the Worker, over a connection of their own (relay.py)
 Actions the controller returns are carried out here. With --dry-run they are logged instead,
 and nothing is sent to the receiver, the TV, the Apple TV or the Worker. Events go to the Worker
 in order, one at a time, retried a few times. The journal names event kinds, never songs: the
@@ -24,7 +25,7 @@ import math
 import time
 from collections.abc import Callable
 
-from . import worker
+from . import relay, worker
 from .config import Config
 from .controller import Action, Controller
 from .display import AppleTv, PyatvAppleTv, wake_display
@@ -244,6 +245,8 @@ class Listener:
         last_poll = last_beat = -math.inf
         self._last_reading_at = time.monotonic()
         self._spawn(self.poster())
+        if not self.cfg.dry_run:
+            self._spawn(relay.run(self.cfg))
         while True:
             now = time.monotonic()
             await self.tick(now, readings, restart_audio)
