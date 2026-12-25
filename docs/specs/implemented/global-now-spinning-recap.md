@@ -107,8 +107,8 @@ The owner's rules: photos and videos never crop heads off the top; the monthly r
 year-end framing (the year in review is a separate video, from early 2028); an act whose songs
 were only heard played by others is never described as seen.
 
-A workflow there renders last month at 7 AM Pacific on the 2nd and can re-render any month by
-hand. The year in review comes later and is out of scope here.
+A workflow there renders last month at 7 AM Pacific on the 1st, from a fresh copy of the log, and
+can re-render any month by hand. The year in review comes later and is out of scope here.
 
 ## Phase 4: recaps on the TV
 
