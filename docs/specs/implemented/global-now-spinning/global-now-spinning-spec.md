@@ -437,7 +437,7 @@ States that aren't songs:
 
 | `kind` | When | Screen |
 |---|---|---|
-| `idle` | Nothing playing (the default) | Brand mark, dimmed, and a small "Put a record on." line. No clock or other data. If the listener is offline or can't identify songs, one line under it says so (`notice`). It doesn't stay up: the app hands over to the Apple TV's screensaver, and the web page goes black after 10 minutes (see [Screen care](#screen-care-the-tv-is-an-oled)). |
+| `idle` | Nothing playing (the default) | Brand mark, dimmed, and a small "Put a record on." line. No clock or other data. If the listener is offline, can't identify songs or can't reach the receiver, one line under it says so (`notice`). It doesn't stay up: the app hands over to the Apple TV's screensaver, and the web page goes black after 10 minutes (see [Screen care](#screen-care-the-tv-is-an-oled)). |
 | `gap` | Between tracks or while flipping sides | Keep the last track's screen. After 90 s, fade the text and keep the sleeve and spinning record. |
 | `unmatched` | Sound present, no match after 3 tries | "Listening…" with the generic sleeve, and "Nothing I recognise yet." Never guess. |
 
@@ -488,7 +488,7 @@ interface NowSpinningState {
   kind: 'idle' | 'unmatched' | 'track' | 'gap';
   at: string;          // when this state began (server clock)
   now: string;         // server clock when this message was sent
-  notice?: string;     // idle only: one line the Worker writes when the listener is offline or can't identify
+  notice?: string;     // idle only: one line the Worker writes when the listener is offline, can't identify or can't reach the receiver
   track?: {
     title: string; artist: string;
     album: { title: string; year?: string; coverUrl?: string } | null;
