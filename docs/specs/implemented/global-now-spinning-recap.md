@@ -98,7 +98,8 @@ collection, the TV says which one it looks like and offers to add it. `suggest.t
   versions apart, one question.
 - The offer shows as one line with the song, once a listen. When the record is over, the TV asks
   "Add this to your collection?" by itself, once (each offer's `ask`). "Not now" leaves it until that
-  record plays again, "It isn't mine" ends it, and "None of these" guesses again as more songs play.
+  record plays again, and so does the remote's Back, which also holds the other questions until
+  another record has played. It never opens while he's using the remote. "It isn't mine" ends it, and "None of these" guesses again as more songs play.
 - Only "Add it" changes Discogs. The Worker checks the record isn't already there, adds it to the
   Uncategorized folder, and places the songs already played. Undo, for ten minutes, removes only the
   copy it added. Answers need their own token, `NOW_SPINNING_SHELF_TOKEN` (`docs/SECRETS.md`); the
@@ -113,7 +114,7 @@ their covers, a closer look at any of them, and the whole shelf to browse. `libr
 with a reason each, shown three at a time.
 
 - The reasons: seen on this day, a show coming up, not played since a date, seen live, or not played
-  since the log began. Three together have different reasons and acts where there's a choice. A record
+  since the log began. With nothing to say of any record, three are offered without one. Three together have different reasons and acts where there's a choice. A record
   played in the last 7 days isn't suggested, and nothing is said about plays while the shelf is still
   being matched, or when a song by that act couldn't be placed on a record.
 - The shows come from the site's `concerts.json`, joined through the lookup's manifest, so they don't
@@ -122,7 +123,8 @@ with a reason each, shown three at a time.
   (`/artists/{id}`, asked once for each, when the schedule has nothing else to do). Pressings of one
   album are one record.
 - Covers are the ones in the collection's list, so they cost no extra requests. The list is read every
-  four hours and the TV asks hourly, inside Discogs' six; a cover from an older list isn't sent.
+  four hours. The Worker sends no cover read more than four and a quarter hours ago, and the TV keeps
+  what it's sent for an hour and a half at most, so none is on screen past Discogs' six.
 
 **The private copy.** A scheduled workflow in the owner's private repository runs once a day,
 fetches the current year (and the previous one during the first week of January) and commits

@@ -60,7 +60,8 @@ CREATE TABLE IF NOT EXISTS play_records (
 CREATE TABLE IF NOT EXISTS shelf_sleeves (
   record_id INTEGER PRIMARY KEY,
   artist_id INTEGER,
-  cover TEXT
+  cover TEXT,
+  cover_at TEXT
 );
 CREATE TABLE IF NOT EXISTS shelf_artists (
   id INTEGER PRIMARY KEY,
@@ -248,13 +249,15 @@ export const getMeta = (sql: Sql, name: string): string | null => {
 export const setMeta = (sql: Sql, name: string, value: string | null) =>
   void sql.exec("INSERT INTO shelf_meta (name, value) VALUES (?, ?) ON CONFLICT (name) DO UPDATE SET value = excluded.value", name, value);
 
-export const putSleeve = (sql: Sql, r: ListedRecord) =>
+/** `atIso`: when the cover was read from Discogs. */
+export const putSleeve = (sql: Sql, r: ListedRecord, atIso: string) =>
   void sql.exec(
-    `INSERT INTO shelf_sleeves (record_id, artist_id, cover) VALUES (?, ?, ?)
-     ON CONFLICT (record_id) DO UPDATE SET artist_id = COALESCE(excluded.artist_id, artist_id), cover = excluded.cover`,
+    `INSERT INTO shelf_sleeves (record_id, artist_id, cover, cover_at) VALUES (?, ?, ?, ?)
+     ON CONFLICT (record_id) DO UPDATE SET artist_id = COALESCE(excluded.artist_id, artist_id), cover = excluded.cover, cover_at = excluded.cover_at`,
     r.id,
     r.artistId ?? null,
     r.cover ?? null,
+    atIso,
   );
 
 /**
@@ -279,12 +282,13 @@ export function putList(sql: Sql, list: ListedRecord[], nowIso: string, justAdde
       JSON.stringify(r.artists),
       r.year,
     );
-    putSleeve(sql, r);
+    putSleeve(sql, r, nowIso);
   }
   for (const { id } of sql.exec("SELECT id FROM shelf_records WHERE gone_at IS NULL").toArray()) {
     if (!ids.has(Number(id)) && !justAdded.includes(Number(id))) sql.exec("UPDATE shelf_records SET gone_at = ? WHERE id = ?", nowIso, id);
   }
   sql.exec("UPDATE shelf_records SET tries = 0 WHERE has_tracks = 0 AND tries > 0");
+  sql.exec("UPDATE shelf_artists SET tries = 0 WHERE person IS NULL");
   setMeta(sql, "listed_at", nowIso);
   return true;
 }

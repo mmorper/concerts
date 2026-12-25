@@ -46,7 +46,9 @@ struct RestingView: View {
         .ignoresSafeArea()
         .disabled(!isActive)
         .animation(.easeOut(duration: 0.3), value: library.page)
-        .onChange(of: spot) { _, spot in
+        .onChange(of: spot) { before, spot in
+            // From nothing, it's the screen placing focus and not a press.
+            if before != nil, spot != nil { library.pressed() }
             switch spot {
             case .suggestion, .more, .browse: left = spot!
             case .letter(let l): library.turn(toLetter: l)
@@ -141,11 +143,13 @@ private struct SuggestionTile: View {
                 .foregroundStyle(Theme.ink)
                 .lineLimit(1)
                 .padding(.top, 38)
-            Text(suggestion.reason)
-                .font(Theme.playfair(34, .italic))
-                .foregroundStyle(Theme.accent)
-                .lineLimit(2)
-                .padding(.top, 8)
+            if !suggestion.reason.isEmpty {
+                Text(suggestion.reason)
+                    .font(Theme.playfair(34, .italic))
+                    .foregroundStyle(Theme.accent)
+                    .lineLimit(2)
+                    .padding(.top, 8)
+            }
         }
         .multilineTextAlignment(.leading)
         .frame(width: Self.side, alignment: .leading)
@@ -181,7 +185,7 @@ private struct LookPage: View {
                     .lineLimit(2)
                     .padding(.top, 14)
                 // The shows below say it already when that was the reason.
-                if let reason, reason != record.live?.headline {
+                if let reason, !reason.isEmpty, reason != record.live?.headline {
                     Text(reason)
                         .font(Theme.playfair(40, .italic))
                         .foregroundStyle(Theme.accent)

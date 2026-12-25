@@ -50,6 +50,8 @@ final class ShelfDesk {
     private var answered: Set<Int> = []
     /// Left without an answer. Not asked again until another record has played.
     private var passed: Set<Int> = []
+    /// He backed out of a question, so none of the others is asked until another record has played.
+    private var enough = false
     @ObservationIgnored private var noteTask: Task<Void, Never>?
     @ObservationIgnored private let send: Send?
 
@@ -71,7 +73,7 @@ final class ShelfDesk {
 
     /// The next to ask about when nothing is playing.
     func question(_ shelf: Shelf?) -> Offer? {
-        guard send != nil else { return nil }
+        guard send != nil, !enough else { return nil }
         return shelf?.waiting.first { $0.ask && !answered.contains($0.id) && !passed.contains($0.id) }
     }
 
@@ -81,7 +83,10 @@ final class ShelfDesk {
     }
 
     /// A record is playing, so once it's over he may be asked again.
-    func recordStarted() { passed = [] }
+    func recordStarted() {
+        passed = []
+        enough = false
+    }
 
     func open(_ offer: Offer, fromIdle: Bool) {
         guard !isOpen else { return }
@@ -104,6 +109,10 @@ final class ShelfDesk {
         switch page {
         case .off: page = .offer
         case .others, .version: page = .off
+        case .offer where fromIdle:
+            // Not now, and nor for the rest of them.
+            enough = true
+            leave(.later)
         case .offer:
             pass()
             close()

@@ -12,9 +12,15 @@ import { accentHue, cleanNames, dateLabel, isManifest, voiceOf } from "./identif
 import { actKey, rulesFingerprint } from "./match.js";
 import type { Sql } from "./play-log.js";
 import { actKeys, cleanName, getMeta, latin, shelfStatus } from "./shelf.js";
-import { COVER_MAX_MS, day } from "./suggest.js";
+import { day } from "./suggest.js";
 import type { Library, LibraryRecord, Names, Who } from "./types.js";
 
+/**
+ * A cover read from Discogs longer ago than this isn't sent. The list is read every four hours, and the
+ * TV keeps what it's sent for up to an hour and a half (RecordLibrary.maxAge), so none is on screen
+ * past Discogs' six.
+ */
+export const COVER_SEND_MS = 4.25 * 60 * 60_000;
 /** A record isn't suggested again this soon after it was played. */
 const REST_DAYS = 7;
 /** Ten screens of three. */
@@ -46,23 +52,26 @@ export interface ShelfRows {
 
 /** What the shelf knows of each record. Pressings of one album count as one. */
 export function shelfRows(sql: Sql, nowMs: number): ShelfRows {
-  const fresh = nowMs - Date.parse(getMeta(sql, "listed_at") ?? "") < COVER_MAX_MS;
   const unplaced = new Set(
     sql
       .exec("SELECT DISTINCT p.shazam_artist AS name FROM plays p LEFT JOIN play_records r ON r.play_id = p.id WHERE r.play_id IS NULL")
       .toArray()
       .flatMap((r) => actKeys(String(r.name))),
   );
+  // By album, so that a play counts whichever pressing it was put down to, one he no longer has included.
   const played = new Map(
     sql
-      .exec("SELECT r.record_id AS id, MAX(p.local_date) AS d FROM play_records r JOIN plays p ON p.id = r.play_id GROUP BY r.record_id")
+      .exec(
+        `SELECT COALESCE(NULLIF(s.master, 0), -s.id) AS id, MAX(p.local_date) AS d FROM play_records r
+         JOIN plays p ON p.id = r.play_id JOIN shelf_records s ON s.id = r.record_id GROUP BY 1`,
+      )
       .toArray()
       .map((r) => [Number(r.id), String(r.d)]),
   );
   const albums = new Map<number, ShelfRow>();
   const rows = sql
     .exec(
-      `SELECT r.id, r.master, r.title, r.acts, r.year, s.cover, a.person FROM shelf_records r
+      `SELECT r.id, r.master, r.title, r.acts, r.year, s.cover, s.cover_at, a.person FROM shelf_records r
        LEFT JOIN shelf_sleeves s ON s.record_id = r.id LEFT JOIN shelf_artists a ON a.id = s.artist_id
        WHERE r.gone_at IS NULL ORDER BY r.id`,
     )
@@ -70,12 +79,10 @@ export function shelfRows(sql: Sql, nowMs: number): ShelfRows {
   for (const r of rows) {
     const id = Number(r.id);
     const album = r.master ? Number(r.master) : -id;
-    const cover = fresh && r.cover ? String(r.cover) : null;
-    const last = played.get(id) ?? null;
+    const cover = r.cover && nowMs - Date.parse(String(r.cover_at)) < COVER_SEND_MS ? String(r.cover) : null;
     const same = albums.get(album);
     if (same) {
       same.cover ??= cover;
-      if (last && last > (same.played ?? "")) same.played = last;
       continue;
     }
     const artists = JSON.parse(String(r.acts)) as string[];
@@ -86,7 +93,7 @@ export function shelfRows(sql: Sql, nowMs: number): ShelfRows {
       person: r.person === null ? null : !!r.person,
       year: r.year === null ? null : Number(r.year),
       cover,
-      played: last,
+      played: played.get(album) ?? null,
       unsure: artists.flatMap(actKeys).some((k) => unplaced.has(k)),
     });
   }
@@ -156,19 +163,20 @@ function nightsOf(name: string, shows: Shows): Night[] | null {
 
 const PARTICLES = /^(van|von|de|del|della|der|den|di|du|la|le|ter|st\.?)$/i;
 /** A stage name that opens with one of these is filed as it's written. */
-const TITLES = /^(dj|mc|dr\.?|mr\.?|mrs\.?|ms\.?|lil['’]?|big|kid)$/i;
+const TITLES = /^(dj|mc|dr\.?|mr\.?|mrs\.?|ms\.?|lil['’]?|big|kid|king|queen|me|my|our)$/i;
 
 /** How a record shop files an act: without "The", and a person by surname. */
 export function filedAs(artist: string, person: boolean | null): string {
   const name = cleanName(artist).trim();
   // "Tom Petty and the Heartbreakers": the band is a band, but it's filed by its singer's surname.
-  const front = name.match(/^(\S+ \S.*?)\s+(?:&|\+|and|with)\s+(?:the|his|her)\s/i)?.[1];
+  const front = name.match(/^(\S+ \S.*?)\s+(?:&|\+|and)\s+(?:the|his|her)\s/i)?.[1];
   if (front && !/^the\s/i.test(front)) return bySurname(front);
   if (person) return bySurname(name);
   return name.replace(/^(the|an?)\s+(?=\S)/i, "");
 }
 
 function bySurname(name: string): string {
+  if (name.includes(",")) return name;
   const words = name.split(/\s+/);
   const tail = /^(jr|sr|ii|iii)\.?$/i.test(words[words.length - 1]) ? words.splice(-1) : [];
   // "Booker T." has no surname to go by.
@@ -177,9 +185,11 @@ function bySurname(name: string): string {
   return [...words.slice(at), ...words.slice(0, at), ...tail].join(" ");
 }
 
+/** Letters that don't come apart into a plain one and an accent. */
+const PLAIN: Record<string, string> = { ø: "o", æ: "ae", œ: "oe", đ: "d", ð: "d", þ: "th", ł: "l", ß: "ss", ı: "i", і: "i", ї: "i", є: "e", ґ: "g" };
 /** Plain a–z and 0–9, for sorting; another script's name as it's written. */
 const sortKey = (s: string) => {
-  const plain = latin(s).normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+  const plain = latin(s.toLowerCase().replace(/[øæœđðþłßıіїєґ]/g, (c) => PLAIN[c])).normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
   return plain.replace(/[^\p{L}\p{N}]+/gu, " ").trim() || plain;
 };
 
@@ -265,7 +275,14 @@ export function buildLibrary(shelf: ShelfRows, shows: Shows | null, opts: Librar
     return { record, sort: `${letter === "#" ? "~" : ""}${filed}\u0000${sortKey(r.title)}` };
   });
   records.sort((a, b) => (a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : a.record.id - b.record.id));
-  return { records: records.map((r) => r.record), picks: choose(reasons, random) };
+  const picks = choose(reasons, random);
+  // Nothing to say of any of them: three all the same, without a reason, so the shelf can be reached.
+  return { records: records.map((r) => r.record), picks: picks.length ? picks : anyThree(shelf.rows, random) };
+}
+
+function anyThree(rows: ShelfRow[], random: () => number): Library["picks"] {
+  const left = [...rows];
+  return Array.from({ length: Math.min(3, left.length) }, () => ({ id: left.splice(Math.floor(random() * left.length), 1)[0].id, reason: "" }));
 }
 
 /**

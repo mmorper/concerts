@@ -8,10 +8,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildLibrary, filedAs, shelfRows, showsByAct, type ConcertRow, type ShelfRow, type Shows } from "./library.js";
+import { buildLibrary, COVER_SEND_MS, filedAs, shelfRows, showsByAct, type ConcertRow, type ShelfRow, type Shows } from "./library.js";
 import { actKey, rulesFingerprint } from "./match.js";
 import { SCHEMA } from "./play-log.js";
-import { missingArtists, putArtists, putList, putTracks, rematch, SHELF_SCHEMA, type ListedRecord } from "./shelf.js";
+import { missingArtists, putArtists, putSleeve, putList, putTracks, rematch, SHELF_SCHEMA, type ListedRecord } from "./shelf.js";
 import { fakeSql } from "./test-sql.js";
 
 const FILE = join(__dirname, "..", "..", "..", "test", "fixtures", "now-spinning-records.json");
@@ -53,11 +53,14 @@ describe("A to Z", () => {
     ["Ed Quill Jr.", true, "Quill Ed Jr."],
     ["DJ Lantern", true, "DJ Lantern"],
     ["Quill", true, "Quill"],
+    ["King Marsh And The Fern Wizard", false, "King Marsh"],
+    ["My Day With The Quills", false, "My Day With The Quills"],
+    ["Quill, The Maker", true, "Quill, The Maker"],
   ])("files %s (person: %s) under %s", (name, person, filed) => expect(filedAs(name, person)).toBe(filed));
 
   it("sorts by that, then title, with accents and Cyrillic among the letters and the rest last", () => {
-    const { records } = build([row("99 Ferns", "Z"), row("Ada Quill", "Two", { person: true }), row("Квартал", "Салют"), row("The Quill", "B"), row("Ada Quill", "One", { person: true }), row("Écrin", "E"), row("灯", "X")]);
-    expect(records.map((r) => `${r.letter} ${r.title}`)).toEqual(["E E", "K Салют", "Q B", "Q One", "Q Two", "# Z", "# X"]);
+    const { records } = build([row("99 Ferns", "Z"), row("Ada Quill", "Two", { person: true }), row("Квартал", "Салют"), row("The Quill", "B"), row("Ada Quill", "One", { person: true }), row("Écrin", "E"), row("Øya", "O"), row("Їжак", "I"), row("灯", "X")]);
+    expect(records.map((r) => `${r.letter} ${r.title}`)).toEqual(["E E", "I I", "K Салют", "O O", "Q B", "Q One", "Q Two", "# Z", "# X"]);
   });
 });
 
@@ -98,9 +101,15 @@ describe("what to play", () => {
   });
 
   it("suggests nothing played this week, and says nothing of plays it can't be sure of", () => {
-    expect(reason(row("The Paper Lanterns", "A", { played: "2027-05-20" }))).toBeUndefined();
-    expect(reason(row("Nobody Yet", "A", { unsure: true }))).toBeUndefined();
-    expect(reason(row("Nobody Yet", "A"), shows, false)).toBeUndefined();
+    expect(reason(row("The Paper Lanterns", "A", { played: "2027-05-20" }))).toBe("");
+    expect(reason(row("Nobody Yet", "A", { unsure: true }))).toBe("");
+    expect(reason(row("Nobody Yet", "A"), shows, false)).toBe("");
+  });
+
+  it("still offers three when there's nothing to say of any", () => {
+    const { picks } = build(Array.from({ length: 5 }, (_, i) => row(`Act ${i}`, "A", { played: "2027-05-22" })));
+    expect(picks.map((p) => p.reason)).toEqual(["", "", ""]);
+    expect(new Set(picks.map((p) => p.id)).size).toBe(3);
   });
 
   it("puts three different reasons together, by three acts, and repeats no record", () => {
@@ -162,7 +171,18 @@ describe("from the shelf's tables", () => {
       expect.objectContaining({ id: 3, person: false, played: null, unsure: false }),
       expect.objectContaining({ id: 4, person: null, unsure: true }),
     ]);
-    expect(shelfRows(sql, NOW + 6 * 60 * 60_000).rows[0].cover).toBeNull();
+    expect(shelfRows(sql, NOW + COVER_SEND_MS).rows[0].cover).toBeNull();
+
+    // He swaps his copy for another pressing: the album was still played. The artist Discogs couldn't
+    // speak for is asked about again.
+    putList(sql, [item(5, 7, { master: 50, artists: ["Act 1"] }), item(3, 8), item(4, 9)], new Date(NOW).toISOString());
+    putTracks(sql, [{ id: 5, tracks: [{ position: "A1", title: "Song 1", artists: [] }] }]);
+    rematch(sql);
+    expect(shelfRows(sql, NOW).rows.find((r) => r.id === 5)?.played).toBe("2027-05-01");
+    expect(missingArtists(sql, 10)).toEqual([9]);
+    // Each cover goes by when it was read itself.
+    putSleeve(sql, item(3, 8), new Date(NOW - COVER_SEND_MS).toISOString());
+    expect(shelfRows(sql, NOW).rows.map((r) => r.cover === null)).toEqual([true, false, false]);
   });
 });
 

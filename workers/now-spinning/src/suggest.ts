@@ -429,7 +429,7 @@ export function claim(sql: Sql, a: Answer, nowMs: number): Claim {
 
 /** Discogs has it (`instance` null: it already did, so there is nothing of ours to undo). */
 export function added(sql: Sql, id: number, instance: number | null, nowIso: string): void {
-  const r = sql.exec("SELECT choices, added_release FROM suggestions WHERE id = ? AND status = 'adding'", id).toArray()[0];
+  const r = sql.exec("SELECT choices, covers_at, added_release FROM suggestions WHERE id = ? AND status = 'adding'", id).toArray()[0];
   if (!r) return;
   const release = Number(r.added_release);
   const choices = list<Choice>(r.choices);
@@ -445,7 +445,7 @@ export function added(sql: Sql, id: number, instance: number | null, nowIso: str
      ON CONFLICT (id) DO UPDATE SET gone_at = NULL, tries = 0`,
     rec.id, rec.master, rec.title, rec.artists.map(cleanName).join(", "), JSON.stringify(rec.artists), rec.year,
   );
-  putSleeve(sql, rec);
+  putSleeve(sql, rec, String(r.covers_at));
   sql.exec("UPDATE suggestions SET status = 'added', added_at = ?, added_instance = ?, prior_gone_at = ? WHERE id = ?", nowIso, instance, before ? before.gone_at : null, id);
 }
 

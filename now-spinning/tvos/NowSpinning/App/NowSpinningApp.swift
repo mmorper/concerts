@@ -93,7 +93,7 @@ private struct RootView: View {
     }
     /// The record to ask about, once nothing plays and nothing else is open.
     private var question: Offer? {
-        guard isIdle, !shelf, playing == nil, !desk.isOpen, records.page == .suggestions else { return nil }
+        guard isIdle, !shelf, playing == nil, !desk.isOpen, records.page == .suggestions, !records.inUse else { return nil }
         return desk.question(display.shelf)
     }
     private var isResting: Bool { isIdle && !records.suggestions.isEmpty }
@@ -170,6 +170,8 @@ private struct RootView: View {
             }
         }
         .onChange(of: display.shelf, initial: true) { _, shelf in desk.received(shelf) }
+        // A record added here belongs on the shelf he browses.
+        .onChange(of: display.shelf?.count) { records.refresh() }
         .onChange(of: question?.id, initial: true) { _, _ in
             if let question { desk.open(question, fromIdle: true) }
         }

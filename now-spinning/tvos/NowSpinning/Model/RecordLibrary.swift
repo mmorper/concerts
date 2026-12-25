@@ -44,7 +44,7 @@ struct ShelfRecord: Decodable, Identifiable, Equatable, Sendable {
 ///
 /// The list comes from the Worker (display token) when the app comes to the front, when a record
 /// ends, and hourly: its covers come from Discogs, which allows nothing older than six hours on
-/// screen, and the Worker's own copy may be four hours old.
+/// screen, and the Worker's own copy may be over four hours old.
 @MainActor
 @Observable
 final class RecordLibrary {
@@ -81,21 +81,29 @@ final class RecordLibrary {
 
     static let refreshInterval: Duration = .seconds(3600)
     static let retryInterval: Duration = .seconds(60)
-    /// Older than this, the list comes down rather than show a cover past its time.
-    static let maxAge: TimeInterval = 2 * 3600
+    /// Older than this, the list comes down rather than show a cover past its time: the Worker sends
+    /// none older than four and a quarter hours (COVER_SEND_MS).
+    static let maxAge: TimeInterval = 90 * 60
     /// New suggestions don't replace the ones he's choosing from.
     static let quiet: TimeInterval = 10 * 60
+    /// How long after his last press he's still taken to be using the remote.
+    static let handsOn: Duration = .seconds(20)
 
     /// In the order they're filed.
     private(set) var records: [ShelfRecord] = []
     private(set) var page: Page = .suggestions
     /// The shelf's open record: a position in `records`.
     private(set) var at = 0
+    /// He's using the remote now, so nothing should open under his thumb.
+    private(set) var inUse = false
     private var picks: [Suggestion] = []
     private var round = 0
 
     @ObservationIgnored private var pressedAt = Date.distantPast
     @ObservationIgnored private var loadedAt = Date.distantPast
+    /// When `picks` were made: "on this day" is for that day only.
+    @ObservationIgnored private var pickedAt = Date.distantPast
+    @ObservationIgnored private var inUseTask: Task<Void, Never>?
     @ObservationIgnored private var refreshTask: Task<Void, Never>?
     @ObservationIgnored private let log = Logger(subsystem: "org.morperhaus.nowspinning", category: "library")
     private let base: URL
@@ -164,9 +172,20 @@ final class RecordLibrary {
     func close() {
         page = .suggestions
         pressedAt = .distantPast
+        inUseTask?.cancel()
+        inUse = false
     }
 
-    private func pressed() { pressedAt = Date() }
+    /// Every press counts, moving between the covers included.
+    func pressed() {
+        pressedAt = Date()
+        if !inUse { inUse = true }
+        inUseTask?.cancel()
+        inUseTask = Task {
+            try? await Task.sleep(for: Self.handsOn)
+            if !Task.isCancelled { inUse = false }
+        }
+    }
 
     // MARK: The list
 
@@ -217,11 +236,21 @@ final class RecordLibrary {
         at = records.firstIndex { $0.id == open } ?? 0
         let byID = Dictionary(records.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         if records.isEmpty { page = .suggestions }
-        if page != .suggestions || Date().timeIntervalSince(pressedAt) < Self.quiet, !picks.isEmpty {
-            // The same suggestions, with their covers as they are now.
-            picks = picks.compactMap { p in byID[p.id].map { Suggestion(record: $0, reason: p.reason) } }
+        if case .look(let record, let reason) = page {
+            if let now = byID[record.id] {
+                if now != record { page = .look(now, reason: reason) }
+            } else {
+                page = reason == nil ? .shelf : .suggestions
+            }
+        }
+        let choosing = page != .suggestions || Date().timeIntervalSince(pressedAt) < Self.quiet
+        // The same suggestions, with their covers as they are now.
+        let kept = picks.compactMap { p in byID[p.id].map { Suggestion(record: $0, reason: p.reason) } }
+        if choosing, !kept.isEmpty, Calendar.current.isDateInToday(pickedAt) {
+            picks = kept
             if round * 3 >= picks.count { round = 0 }
         } else {
+            pickedAt = Date()
             picks = (contents?.picks ?? []).compactMap { p in byID[p.id].map { Suggestion(record: $0, reason: p.reason) } }
             round = 0
         }

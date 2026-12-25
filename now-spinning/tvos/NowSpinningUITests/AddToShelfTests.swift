@@ -82,7 +82,7 @@ final class AddToShelfTests: RemoteTestCase {
         see("Add this to your collection?")
         see("Night Boats")
         shot("9-question")
-        // Not now: it moves on to the next one, and Back leaves that for later.
+        // Not now: it moves on to the next one. Back leaves that one too.
         press(.right)
         press(.select)
         see("Салют")
@@ -92,6 +92,15 @@ final class AddToShelfTests: RemoteTestCase {
         press(.select)
         press(.menu)
         see("What should we play?")
+        XCTAssertFalse(shows("Add this to your collection?"))
+    }
+
+    func testBackLeavesAllTheQuestions() {
+        launch("idle-waiting")
+        see("Add this to your collection?")
+        press(.menu)
+        see("What should we play?")
+        Thread.sleep(forTimeInterval: 2)
         XCTAssertFalse(shows("Add this to your collection?"))
     }
 }
