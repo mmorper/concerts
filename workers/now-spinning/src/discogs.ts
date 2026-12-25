@@ -7,13 +7,18 @@
  * track lists still missing; else guess at a record that was played and isn't on the shelf; else
  * read again the covers of offers still waiting. Most runs ask Discogs for nothing.
  *
- * Without DISCOGS_TOKEN it does nothing. The token gives full access to the owner's Discogs account,
- * so it stays in this Worker: never in a response, a log line or a display. Only `answer` ever
+ * Every request goes out through the Raspberry Pi at home (relay.ts says why), so while the Pi isn't
+ * connected the schedule waits and an answer from the TV fails.
+ *
+ * Without DISCOGS_TOKEN it does nothing. The token gives full access to the owner's Discogs account:
+ * only the Pi is ever handed it, a request at a time, and it is never in a response, a log line or a
+ * display. Only `answer` ever
  * changes anything there: it can add a release to his collection, and remove the very copy it added.
  */
 
 import { arr, names, obj, text, trackList } from "./discogs-json.js";
 import { coverOf, guess, type Guess } from "./guess.js";
+import type { Send } from "./relay.js";
 import type { ListedRecord, ShelfStatus, TrackList } from "./shelf.js";
 import type { Answer, Claim, Wanted } from "./suggest.js";
 
@@ -39,20 +44,25 @@ class DiscogsError extends Error {
   }
 }
 
+/** The Pi isn't connected, so nothing was done. */
+class OfflineError extends DiscogsError {
+  constructor() {
+    super("nothing: the Pi isn't connected");
+  }
+}
+
 class RoomError extends Error {}
 
 /** What went wrong, for the log: never a title, the username or the token. */
 const why = (e: unknown) => (e instanceof DiscogsError || e instanceof RoomError ? e.message : "no answer from Discogs");
 
-function client(token: string) {
+function client(token: string, send: Send) {
   return async (method: "GET" | "POST" | "DELETE", path: string, timeoutMs = 20_000): Promise<Record<string, unknown>> => {
-    const res = await fetch(`https://api.discogs.com${path}`, {
-      method,
-      headers: { Authorization: `Discogs token=${token}`, "User-Agent": "NowSpinningShelf/1.0" },
-      signal: AbortSignal.timeout(timeoutMs),
-    });
-    if (!res.ok) throw new DiscogsError(res.status);
-    return res.status === 204 ? {} : obj(await res.json());
+    const res = await send({ method, path, auth: `Discogs token=${token}`, timeoutMs });
+    if (res === "offline") throw new OfflineError();
+    if (res === "lost") throw new Error("no answer");
+    if (res.status > 299) throw new DiscogsError(res.status);
+    return res.status === 204 ? {} : obj(JSON.parse(res.body));
   };
 }
 
@@ -85,12 +95,13 @@ export function listed(item: unknown): ListedRecord | null {
 export async function refreshShelf(
   token: string | undefined,
   room: RoomCall,
+  send: Send,
   offers = false,
   nowMs = Date.now(),
   sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms)),
 ): Promise<void> {
   if (!token) return;
-  const call = client(token);
+  const call = client(token, send);
   let asked = false;
   const get = async (path: string): Promise<Record<string, unknown>> => {
     if (asked) await sleep(PACE_MS);
@@ -100,7 +111,12 @@ export async function refreshShelf(
   const inRoom = guarded(room);
 
   try {
-    const status = (await inRoom("/shelf")) as ShelfStatus & { listTriedAt?: string | null };
+    const status = (await inRoom("/shelf")) as ShelfStatus & { listTriedAt?: string | null; relay: boolean };
+    if (!status.relay) {
+      // Matching plays to the records already here needs nothing from Discogs.
+      await inRoom("/shelf/rematch", {});
+      return;
+    }
     const since = (iso: string | null | undefined) => (iso ? nowMs - Date.parse(iso) : Infinity);
     if (since(status.listedAt) >= LIST_EVERY_MS && since(status.listTriedAt) >= LIST_RETRY_MS) {
       await inRoom("/shelf/listing", {});
@@ -127,10 +143,10 @@ export async function refreshShelf(
       try {
         lists.push({ id, tracks: trackList(await get(`/releases/${id}`)) });
       } catch (e) {
-        // Too fast, or a refused token: nothing to do with this release, so it doesn't count
+        // Too fast, a refused token, or the Pi gone: nothing to do with this release, so it doesn't count
         // against it. Otherwise it does, and it goes to the back of the queue. Two in one run looks
         // like an outage.
-        const about = !(e instanceof DiscogsError && [401, 403, 429].includes(Number(e.status)));
+        const about = !(e instanceof OfflineError || (e instanceof DiscogsError && [401, 403, 429].includes(Number(e.status))));
         if (about) lists.push({ id, tracks: null });
         if (!about || ++failed === 2) {
           stopped = e;
@@ -145,12 +161,13 @@ export async function refreshShelf(
 
     const want = (await inRoom("/shelf/wanted")) as Wanted | null;
     if (want) {
-      let found: Guess | null | "failed" = "failed";
+      let found: Guess | null | "failed" | "unasked" = "failed";
       let error: unknown = null;
       try {
         found = await guess(get, want.artist, want.songs, want.owned, want.skip);
       } catch (e) {
         error = e;
+        if (e instanceof OfflineError) found = "unasked";
       }
       await inRoom("/shelf/guess", { want, guess: found });
       if (error) throw error;
@@ -159,8 +176,16 @@ export async function refreshShelf(
     const stale = (await inRoom("/shelf/stale")) as { id: number; paths: string[] } | null;
     if (stale) {
       const covers: (string | null)[] = [];
-      // A cover that can't be read is dropped: the TV draws a sleeve instead.
-      for (const path of stale.paths) covers.push(await get(path).then(coverOf, () => null));
+      for (const path of stale.paths) {
+        covers.push(
+          await get(path).then(coverOf, (e) => {
+            // A cover that can't be read is dropped: the TV draws a sleeve instead. If the Pi has
+            // gone, the ones showing stay until they're too old.
+            if (e instanceof OfflineError) throw e;
+            return null;
+          }),
+        );
+      }
       await inRoom("/shelf/covers", { id: stale.id, covers });
     }
   } catch (e) {
@@ -176,7 +201,7 @@ const ANSWER_TIMEOUT_MS = 10_000;
  * the room records it. If Discogs doesn't do it, the offer goes back to where it was. An add first
  * checks for the release, so trying again after a lost reply can't add it twice.
  */
-export async function answer(token: string, room: RoomCall, a: Answer): Promise<{ status: number; body: Record<string, unknown> }> {
+export async function answer(token: string, room: RoomCall, send: Send, a: Answer): Promise<{ status: number; body: Record<string, unknown> }> {
   const inRoom = guarded(room);
   const say = (status: number, body: Record<string, unknown>) => ({ status, body });
   let c: Claim & { count?: number };
@@ -187,7 +212,7 @@ export async function answer(token: string, room: RoomCall, a: Answer): Promise<
   }
   if (c.do === "nothing") return say(c.status, c.error ? { error: c.error } : { ok: true, undo: c.undo, count: c.count });
 
-  const call = client(token);
+  const call = client(token, send);
   try {
     const user = encodeURIComponent(text((await call("GET", "/oauth/identity", ANSWER_TIMEOUT_MS)).username));
     if (!user) throw new DiscogsError("with no username");
@@ -204,7 +229,7 @@ export async function answer(token: string, room: RoomCall, a: Answer): Promise<
     if (!(await copies()).length) {
       const made = await call("POST", `/users/${user}/collection/folders/${FOLDER}/releases/${release}`, ANSWER_TIMEOUT_MS).catch(async (e) => {
         // No reply isn't a no: there was no copy a moment ago, so one there now is this add's.
-        const [copy] = e instanceof DiscogsError ? [] : await copies();
+        const [copy] = e instanceof DiscogsError ? [] : await copies().catch(() => []);
         if (!copy) throw e;
         return copy;
       });

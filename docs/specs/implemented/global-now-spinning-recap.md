@@ -79,8 +79,13 @@ tell.
 - A schedule (every minute, usually with nothing to do) lists the collection every four hours,
   reads new records' track lists a few at a time, then goes back over the whole log. It's off until
   `DISCOGS_TOKEN` is set.
+- The Worker asks Discogs through the Pi (`relay.ts`, `now-spinning/pi/now_spinning/relay.py`).
+  Discogs counts requests by IP address and Workers share one: from it, 12 of 12 test requests got
+  `429` on 2026-12-25, while the house's own allowance was unused. While the Pi isn't connected, the
+  schedule waits.
 - A record that leaves the collection stays on the plays from before it left.
-- The collection never leaves the Worker except as the record named on each exported play. Health
+- The collection passes through the Pi, which keeps none of it, and otherwise leaves the Worker only
+  as the record named on each exported play. Health
   carries `shelf: { records, listedAt, missing }`: counts and a time.
 
 **Add to the shelf** (owner, 2026-12-25). When the songs come from a record that isn't in the
@@ -97,8 +102,9 @@ collection, the TV says which one it looks like and offers to add it. `suggest.t
   Uncategorized folder, and places the songs already played. Undo, for ten minutes, removes only the
   copy it added. Answers need their own token, `NOW_SPINNING_SHELF_TOKEN` (`docs/SECRETS.md`); the
   display token still can't write.
-- Covers come from Discogs, whose terms allow nothing older than six hours on screen and ask for the
-  line "Data provided by Discogs." They are read again after five hours and dropped at six.
+- Covers come from Discogs, whose terms allow nothing older than six hours on screen. They are read
+  again after five hours and dropped at six. The terms also ask for the line "Data provided by
+  Discogs."; the owner leaves it off, since this only shows on the TV at home.
 
 **The private copy.** A scheduled workflow in the owner's private repository runs once a day,
 fetches the current year (and the previous one during the first week of January) and commits

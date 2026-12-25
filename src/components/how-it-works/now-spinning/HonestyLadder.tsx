@@ -42,7 +42,7 @@ const RUNGS: Record<RungId, { q: string; rule: string }> = {
   },
   none: {
     q: 'None of the above.',
-    rule: 'Say “Not in the archive. Yet.”',
+    rule: 'Say “Never seen them live. Yet.”',
   },
 }
 

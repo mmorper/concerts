@@ -89,7 +89,9 @@ Rotate all three together, or GitHub's reports get 401 and stop arriving. Unset 
 
 The Now Spinning Worker (`workers/now-spinning`) takes two tokens. The **ingest** token lets the
 Pi write; the **display** token lets a display read. Neither can do the other's job, so a leaked
-Pi token can't read what's playing and a display can't post a song. Until **both** are set, the
+Pi token can't read what's playing and a display can't post a song. The Pi's token also opens the
+relay to Discogs (below), which hands over `DISCOGS_TOKEN` with each request, so if it leaks,
+replace both. Until **both** are set, the
 Worker answers `503` to everything.
 
 Generate each with `openssl rand -hex 32`, and make them different. Hex, not base64: the web
@@ -128,7 +130,8 @@ uploads alone answer `503`. No R2 API token is involved.
 
 `DISCOGS_TOKEN` reads the owner's Discogs collection, so each play can name the record it came
 from. It is a Discogs personal token, which Discogs doesn't offer with limits: it can do anything in
-the account, so it is never sent to a display. Until it is set, matching plays to records is off and
+the account, so it is never sent to a display. The Pi is handed it with each request it makes to
+Discogs for the Worker (`now-spinning/pi/now_spinning/relay.py`); it keeps no copy. Until it is set, matching plays to records is off and
 nothing else changes.
 
 `NOW_SPINNING_SHELF_TOKEN` lets the TV app answer about a record that was played and isn't in that

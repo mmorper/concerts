@@ -704,7 +704,7 @@ Within 5 minutes the page's `#debug` panel shows the listener online, with song 
 **Adding song recognition (4b) to a Pi that runs 4a.** Run the update below; nothing else is needed,
 since recognition is on unless `/etc/now-spinning/env` says `NS_RECOGNIZER=off`. Then:
 1. Put a record on and run step 4's check: the `shazam:` line should name it.
-2. Within 5 minutes the `#debug` panel shows song recognition **`ok`** and version `pi-0.5.0`.
+2. Within 5 minutes the `#debug` panel shows song recognition **`ok`** and version `pi-0.6.0`.
 3. With the page open (`#debug` too), run the "Acceptance: the listener" checks on #697: the screen
    changes within about 30 seconds of the needle landing, keeps the last song through a side flip,
    goes idle 3 minutes after the needle is lifted, and recovers by itself after the Pi's power is
@@ -724,6 +724,11 @@ restarts the service:
 # Pi
 cd ~/concerts && git pull && cd now-spinning/pi && sudo ./install.sh
 ```
+
+**Discogs goes through the Pi** (version `pi-0.6.0` on). It needs no setup: after the update the
+journal says `relay: connected`, and `/health` says `"relay": true`. While the Pi is off or can't
+connect, the screens keep working, but the shelf isn't refreshed, no new record is offered, and "Add
+it" fails and can be tried again later.
 
 **Stopping it.** `sudo systemctl disable --now now-spinning`. Zone 2 then stays as it is; switch
 it off from the Marantz app if needed.

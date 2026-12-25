@@ -29,6 +29,10 @@ equipment since 2026-11-27:
   `NS_RECOGNIZER=off` turns recognition off and leaves the 4a listener.
 - The return to the Apple TV input still follows loudness alone, so it works when Shazam doesn't.
 
+**Discogs, for the Worker:** Discogs refuses requests from the address Cloudflare Workers share, so the
+Pi keeps a WebSocket open to the Worker and makes them from here (`relay.py`). The listener doesn't
+depend on it. Nothing to set up: it uses the ingest token, and the Discogs token comes with each request.
+
 The rules and their reasons are in the spec, `docs/specs/implemented/global-now-spinning/global-now-spinning-spec.md`
 §Pi listener. Installing, updating and checking it on the Pi: `docs/NOW_SPINNING_OPERATIONS.md` §12.
 
@@ -43,6 +47,7 @@ The rules and their reasons are in the spec, `docs/specs/implemented/global-now-
 | `now_spinning/receiver.py` | The AV7703's telnet control: short connections, replies read to a deadline |
 | `now_spinning/display.py` | Wake-on-LAN, and the Apple TV over pyatv |
 | `now_spinning/worker.py` | The health check-in |
+| `now_spinning/relay.py` | The Worker's Discogs requests, made from the house |
 | `now_spinning/audio.py` | One RMS reading a second from the Blackjack, and the last 12 s in memory for a clip |
 | `now_spinning/app.py` | The loop that ties them together |
 | `now-spinning.service`, `install.sh`, `env.example` | Installing it on the Pi |

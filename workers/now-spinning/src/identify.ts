@@ -369,6 +369,9 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
     };
   }
 
+  // An act whose only show is still to come is in the index, with no night that counts yet.
+  const next = act?.nights.filter((n) => !happened(n.d)).sort((a, b) => cmp(a.d, b.d))[0];
+
   // 4. never seen the act, but someone else played this song
   if (coverOfThis.length) {
     const v = voiceOf(coverOfThis, names);
@@ -377,7 +380,7 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
       screen: "cover-of-this",
       count: { n: coverOfThis.length, times: true },
       headline: `We've never seen ${artist}. But ${v.have} heard this one live, played by ${listOf(performers(coverOfThis))}.`,
-      lines: [...(v.split ? [v.split] : []), "Not in the archive yet. This song is, though."],
+      lines: [...(v.split ? [v.split] : []), next ? `The first ${artist} show on the books is ${dateLabel(next.d)}.` : "They're not in the concert archive yet. This song is, though."],
       ...coverNights(coverOfThis, (r) => r.by, v),
       photos: photosOf(coverOfThis),
     };
@@ -400,12 +403,10 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
   }
 
   // 6. no connection
-  // An act whose only show is still to come is in the index, with no night that counts yet.
-  const next = act?.nights.filter((n) => !happened(n.d)).sort((a, b) => cmp(a.d, b.d))[0];
   return {
     ...base,
     screen: "none",
-    headline: "Not in the archive. Yet.",
+    headline: "Never seen them live. Yet.",
     lines: next
       ? [`The first ${artist} show on the books is ${dateLabel(next.d)}, and nobody we've seen has played one of their songs.`]
       : [

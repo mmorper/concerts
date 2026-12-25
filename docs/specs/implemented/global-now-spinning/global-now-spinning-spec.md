@@ -407,7 +407,7 @@ Checked in this order. Headlines are the mock's; all were run against the real a
 | 3 | `seen` | Act seen, song not found anywhere | Three wordings. Near miss: "Something close to it is on the setlist from …". Every night has a setlist and no near miss: "…but never heard this one live." Otherwise: the "maybe" copy about missing setlists. | every night the act was seen |
 | 4 | `cover-of-this` | Act never seen, someone else played this song | "We've never seen X. But we've heard this one live, played by Y." | those nights |
 | 5 | `covers` | Act never seen, others played other songs of theirs | "…we've heard N of their songs live, in other hands." | those nights |
-| 6 | `none` | No connection | "Not in the archive. Yet." | none (the screen takes its colour from the record) |
+| 6 | `none` | No connection | "Never seen them live. Yet." | none (the screen takes its colour from the record) |
 | 7 | `unknown` | The index couldn't be loaded | Song, artist and Shazam's album only. No archive line. | none |
 
 **Who is speaking (added after the mock).** The screen is in the household's living room, so it
@@ -478,7 +478,8 @@ New self-contained Worker, matching `workers/mcp-server`: its own `package.json`
 | `POST /api/now-spinning` | ingest token | `{ event: "track", artist, title, album?, artworkUrl?, isrc?, shazamId? }`, or `{ event: "gap" \| "unmatched" \| "stopped" \| "alive" }`, or `{ event: "status", recognizer, receiver, appleTv, version }`. Body ≤ 2 KB. Returns the new state. `400` on a bad body. |
 | `GET /api/now-spinning` | display token | Current state (polling fallback, debugging) |
 | `GET /api/now-spinning/ws` | display token | WebSocket. Sends the current state on connect, then each change. Answers the text `ping` with `pong` (the heartbeat). Uses DO WebSocket hibernation, so an idle evening costs nothing. |
-| `GET /api/now-spinning/health` | display token | `{ online, lastSeenAt, recognizer, receiver, appleTv, version }`. No song data. Since 2026-12-13 also `log: { playsThisMonth, lastPlayDate } \| null`, a count and a date only ([recap spec](../global-now-spinning-recap.md) §Phase 2), and `shelf: { records, listedAt, missing } \| null`, counts and a time (same spec, §The play log). |
+| `GET /api/now-spinning/health` | display token | `{ online, lastSeenAt, recognizer, receiver, appleTv, version }`. No song data. Since 2026-12-13 also `log: { playsThisMonth, lastPlayDate } \| null`, a count and a date only ([recap spec](../global-now-spinning-recap.md) §Phase 2), and `shelf: { records, listedAt, missing } \| null`, counts and a time (same spec, §The play log). `relay`: whether the Pi is connected for Discogs (next row). |
+| `GET /api/now-spinning/relay` | ingest token | Since 2026-12-25: WebSocket. The Pi asks Discogs for the Worker, because Discogs refuses the address Workers share ([recap spec](../global-now-spinning-recap.md) §The play log). The messages: `workers/now-spinning/src/relay.ts`. |
 | `POST /api/now-spinning/shelf/answer` | shelf token | Since 2026-12-25: `{ id, answer: "add", choice?, option? }`, or `answer: "later" \| "wrong" \| "never" \| "undo"`. The TV's answer about a record to add to the owner's collection ([recap spec](../global-now-spinning-recap.md) §The play log, "Add to the shelf"). `409` when there's nothing left to answer, `502` when Discogs didn't do it. |
 
 ### The state contract
@@ -602,7 +603,8 @@ Add both to `docs/SECRETS.md`'s matrix. Generate each with `openssl rand -hex 32
 differ. Hex on purpose: the web page sends its token as a WebSocket subprotocol, which may not
 contain the `/` or `=` that base64 produces. Rotating the display token signs every display out until it is given the new one.
 
-- Two tokens, so a display can't write and a leaked Pi token can't read. The display token
+- Two tokens, so a display can't write and a leaked Pi token can't read the state. (Since 2026-12-25 the
+  Pi's token does open the relay, which hands out the Discogs token: `docs/SECRETS.md`.) The display token
   exists because the current state says what's playing in the house, and that someone is home.
 - `POST` and `GET` take `Authorization: Bearer`. A native WebSocket client sends the same header
   on the upgrade request. A browser can't set headers on a WebSocket, so the web page sends

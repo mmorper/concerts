@@ -166,7 +166,7 @@ describe("never seen the act", () => {
 
   it("none: Fleetwood Mac, with Shazam's album", async () => {
     const r = await look("Fleetwood Mac", "Dreams", "Rumours");
-    expect(r).toMatchObject({ screen: "none", headline: "Not in the archive. Yet.", album: { title: "Rumours" } });
+    expect(r).toMatchObject({ screen: "none", headline: "Never seen them live. Yet.", album: { title: "Rumours" } });
     expect(r.count).toBeUndefined();
   });
 
@@ -422,7 +422,7 @@ describe("who was there: the other screens", () => {
       describeTrack({ artist: "Nobody Seen", title: "The Song" }, null, whos.map((w, i) => coverRow(w, `201${i}-01-01`)), { names, today: TODAY });
     expect(cot(["both"]).headline).toBe("We've never seen Nobody Seen. But we've heard this one live, played by Someone Else.");
     expect(cot(["wife"], NAMES).headline).toBe("We've never seen Nobody Seen. But Her has heard this one live, played by Someone Else.");
-    expect(cot(["both", "me"], NAMES).lines).toEqual(["1 together, 1 just Him.", "Not in the archive yet. This song is, though."]);
+    expect(cot(["both", "me"], NAMES).lines).toEqual(["1 together, 1 just Him.", "They're not in the concert archive yet. This song is, though."]);
     const covers = (whos: Who[], names = {}) =>
       describeTrack({ artist: "Nobody Seen", title: "A Different Song" }, null, whos.map((w, i) => coverRow(w, `201${i}-01-01`)), { names, today: TODAY });
     expect(covers(["both"]).headline).toBe("We've never seen Nobody Seen, but we've heard one of their songs live, in other hands.");
@@ -452,6 +452,8 @@ describe("shows that haven't happened yet", () => {
     expect(r.screen).toBe("none");
     expect(r.count).toBeUndefined();
     expect(r.lines).toEqual(["The first The Band show on the books is Mar 10, 2027, and nobody we've seen has played one of their songs."]);
+    const cover = describeTrack({ artist: "The Band", title: "The Song" }, act, [coverRow("both", "2015-01-01")], { today: TODAY });
+    expect(cover).toMatchObject({ screen: "cover-of-this", lines: ["The first The Band show on the books is Mar 10, 2027."] });
   });
 
   it("a cover at a show still to come is not counted", () => {
