@@ -1,0 +1,17 @@
+@font-face{font-family:"Playfair Display";src:url(fonts/PlayfairDisplay-Bold.ttf);font-weight:700}
+@font-face{font-family:"Playfair Display";src:url(fonts/PlayfairDisplay-Medium.ttf);font-weight:500}
+@font-face{font-family:"Playfair Display";src:url(fonts/PlayfairDisplay-MediumItalic.ttf);font-weight:500;font-style:italic}
+@font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-Regular.ttf);font-weight:400}
+@font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-SemiBold.ttf);font-weight:600}
+@font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0}
+body{background:#0b0918;overflow:hidden}
+#root{position:relative;overflow:hidden;color:#f5f3ff;font-family:"Source Sans 3",sans-serif;background:linear-gradient(#181334,#1e1b4b 40%,#241253 78%,#2c1660)}
+#root div,#root svg{position:absolute}
+.h{font-family:"Playfair Display",serif;font-weight:700;line-height:1.08;letter-spacing:-.01em}
+.i{font-family:"Playfair Display",serif;font-weight:500;font-style:italic;line-height:1.25;color:#c4b5fd}
+.w{display:inline-block;white-space:pre}
+.k{font-weight:700;letter-spacing:.2em;color:#c4b5fd}
+.b{border-radius:44px;background:rgba(245,243,255,.13);font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.on{background:#fff;color:#1e1b4b}
+.sp{border-radius:2px;transform-origin:50% 100%}

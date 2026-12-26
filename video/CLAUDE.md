@@ -47,8 +47,8 @@ https://hyperframes.heygen.com/llms.txt
 See [README.md](README.md) for the full directory layout and conventions. Key agent-relevant facts:
 
 - `index.html` — master composition (root timeline, currently monolithic/inline)
-- `compositions/{slug}/` — per-video source data (`payload.json`, `build-payload.mjs`). No sub-composition HTMLs are currently used.
-- `scripts/render.mjs` — wrapper for rendering. **Use this**, not `npx hyperframes render` directly, so output naming stays consistent.
+- `compositions/{slug}/` — for the pilot, source data (`payload.json`, `build-payload.mjs`). Each later video is a whole project here, with its own `index.html` and `render.sh`: lint and render it from its own folder.
+- `scripts/render.mjs` — wrapper for rendering the pilot. **Use this**, not `npx hyperframes render` directly, so output naming stays consistent.
 - `assets/` — shared across all videos (flat).
 - `renders/` — deliverables only, named `YYYYMMDD-{slug}.mp4`. No intermediate artifacts here.
 

@@ -1,6 +1,6 @@
 # Morperhaus Video Project
 
-HyperFrames-based video production workspace. One HyperFrames project, currently one active video.
+HyperFrames-based video production workspace. The pilot is the project at the top level; each later video is a project of its own in `compositions/`.
 
 ## Directory layout
 
@@ -28,6 +28,8 @@ video/
 
 ## How to render
 
+This section, "Assets" and "Per-video source folders" describe the pilot, `index.html`. A later video has its own project and render script: see "More than one video".
+
 Use the wrapper (not `hyperframes render` directly) so the output lands with the correct filename:
 
 ```bash
@@ -36,7 +38,7 @@ node scripts/render.mjs --slug {video-slug}              # high quality (default
 node scripts/render.mjs --slug {video-slug} --quality standard   # faster iteration
 ```
 
-The wrapper runs `npx hyperframes render` and renames the resulting MP4 to `YYYYMMDD-{video-slug}.mp4`. Slug must be kebab-case (the wrapper rejects anything else). Use the folder name under `compositions/`; the wrapper does not check that the folder exists.
+The wrapper runs `npx hyperframes render` and renames the resulting MP4 to `YYYYMMDD-{video-slug}.mp4`. Slug must be kebab-case (the wrapper rejects anything else). Use the folder name under `compositions/`; the wrapper does not check that the folder exists, but it refuses a video that has its own project.
 
 ## Conventions
 
@@ -72,14 +74,16 @@ Both are reference material. The current master `index.html` has its data inline
 
 Everything in `renders/` is a deliverable. No intermediate frame dumps, no verification screenshots. If a composition needs scratch artifacts during iteration, use `/tmp/` or a gitignored `.scratch/`.
 
-## Multi-video future
+## More than one video
 
-Current workspace is single-project per video — `video/index.html` is THE composition. When a second video is commissioned, we choose one of:
+`video/index.html` is still the pilot. Each later video is its own HyperFrames project inside
+`compositions/{slug}/`, with its own `index.html`, `hyperframes.json` and assets, so that no video can
+break another. It renders into the shared `renders/` under the same name convention.
 
-- **Sibling project**: `video-{slug}/` as its own HyperFrames project. Simplest if videos share little DOM.
-- **Multi-composition**: refactor `video/index.html` to be a router that loads per-video sub-compositions via `data-composition-src`.
-
-Decision deferred until a second video exists. Don't build scaffolding for it now.
+- `compositions/the-missing-record/`: how a record that isn't in the collection gets added from the TV.
+  `./render.sh landscape` and `./render.sh portrait` make its two shapes from the same `film.js`.
+  `python3 audio/make-audio.py` (needs numpy) writes its music and sounds. The film shows
+  real album covers; `get-covers.py` fetches them into `covers/`, which is gitignored.
 
 ## For AI agents
 
