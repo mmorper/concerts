@@ -38,6 +38,9 @@ targets:
       # write and the web page's ?fixture= reads.
       - path: ../../test/fixtures/now-spinning-states.json
         buildPhase: resources
+      # The same for the owner's library, on invented records.
+      - path: ../../test/fixtures/now-spinning-records.json
+        buildPhase: resources
     info:
       path: NowSpinning/Info.plist
       properties:
@@ -66,7 +69,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
         ENABLE_PREVIEWS: YES
 
-  # Drives the new-record screens with the remote, in the Simulator.
+  # Drives the screens that take it with the remote, in the Simulator.
   NowSpinningUITests:
     type: bundle.ui-testing
     platform: tvOS

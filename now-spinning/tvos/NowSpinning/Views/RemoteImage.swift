@@ -5,14 +5,30 @@ import UIKit
 actor ImageCache {
     static let shared = ImageCache()
     private var images: [URL: UIImage] = [:]
+    private var loading: [URL: Task<UIImage?, Never>] = [:]
+    /// Least recently used first.
     private var order: [URL] = []
-    private let limit = 24
+    /// Enough for the covers either side of the shelf's open record. A cover is about 1.4 MB decoded.
+    private let limit = 48
 
     func image(for url: URL) async -> UIImage? {
-        if let hit = images[url] { return hit }
-        guard let (data, response) = try? await URLSession.shared.data(from: url),
-              (response as? HTTPURLResponse)?.statusCode == 200,
-              let image = UIImage(data: data) else { return nil }
+        if let hit = images[url] {
+            order.removeAll { $0 == url }
+            order.append(url)
+            return hit
+        }
+        if let task = loading[url] { return await task.value }
+        let task = Task<UIImage?, Never> {
+            guard let (data, response) = try? await URLSession.shared.data(from: url),
+                  (response as? HTTPURLResponse)?.statusCode == 200,
+                  let image = UIImage(data: data) else { return nil }
+            // Decoded here, so that scrolling past a cover doesn't wait for it.
+            return await image.byPreparingForDisplay() ?? image
+        }
+        loading[url] = task
+        let image = await task.value
+        loading[url] = nil
+        guard let image else { return nil }
         images[url] = image
         order.append(url)
         if order.count > limit { images[order.removeFirst()] = nil }

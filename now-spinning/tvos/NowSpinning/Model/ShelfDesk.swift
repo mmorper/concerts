@@ -39,7 +39,7 @@ final class ShelfDesk {
     /// "Record 101".
     private(set) var count = 0
     private(set) var canUndo = false
-    /// Opened from the idle screen's list, not while the record plays.
+    /// Asked once the record was over, not while it plays.
     private(set) var fromIdle = false
     /// One line along the bottom, for a few seconds.
     private(set) var note: String?
@@ -48,6 +48,10 @@ final class ShelfDesk {
 
     /// Answered here, before the Worker's next state says so.
     private var answered: Set<Int> = []
+    /// Left without an answer. Not asked again until another record has played.
+    private var passed: Set<Int> = []
+    /// He backed out of a question, so none of the others is asked until another record has played.
+    private var enough = false
     @ObservationIgnored private var noteTask: Task<Void, Never>?
     @ObservationIgnored private let send: Send?
 
@@ -67,12 +71,21 @@ final class ShelfDesk {
         return o
     }
 
-    /// The idle screen's list.
-    func waiting(_ shelf: Shelf?) -> [Offer] { send == nil ? [] : shelf?.waiting ?? [] }
+    /// The next to ask about when nothing is playing.
+    func question(_ shelf: Shelf?) -> Offer? {
+        guard send != nil, !enough else { return nil }
+        return shelf?.waiting.first { $0.ask && !answered.contains($0.id) && !passed.contains($0.id) }
+    }
 
     /// The Worker has caught up with an answer once it no longer offers the record.
     func received(_ shelf: Shelf?) {
-        answered = answered.filter { $0 == shelf?.now }
+        answered = answered.filter { id in id == shelf?.now || shelf?.waiting.contains { $0.id == id && $0.ask } == true }
+    }
+
+    /// A record is playing, so once it's over he may be asked again.
+    func recordStarted() {
+        passed = []
+        enough = false
     }
 
     func open(_ offer: Offer, fromIdle: Bool) {
@@ -96,8 +109,19 @@ final class ShelfDesk {
         switch page {
         case .off: page = .offer
         case .others, .version: page = .off
-        case .offer, .done: close()
+        case .offer where fromIdle:
+            // Not now, and nor for the rest of them.
+            enough = true
+            leave(.later)
+        case .offer:
+            pass()
+            close()
+        case .done: close()
         }
+    }
+
+    private func pass() {
+        if let id = offer?.id { passed.insert(id) }
     }
 
     func go(_ page: Page) {
@@ -125,8 +149,10 @@ final class ShelfDesk {
             case .ok(let count, let canUndo):
                 self.count = count ?? 0
                 self.canUndo = canUndo
+                if let id = offer?.id { answered.insert(id) }
                 page = .done
             case .gone:
+                pass()
                 close()
                 say("That guess has just changed. Have another look.")
             case .tooMany:
@@ -143,6 +169,7 @@ final class ShelfDesk {
                 say(reply == .gone ? "It’s too late to undo that here." : "Couldn’t reach Discogs. Try again.")
                 return
             }
+            if let id = offer?.id { answered.remove(id) }
             // The Worker now offers the one he picked first, so do the same.
             if pick > 0, var o = offer {
                 o.choices.insert(o.choices.remove(at: pick), at: 0)
@@ -162,11 +189,12 @@ final class ShelfDesk {
         switch answer {
         case .wrong: say("Okay. We’ll try again as more songs play.")
         case .never: say("Okay. We won’t ask about that one again.")
-        default: say("Okay. It’ll wait on the idle screen.")
+        default: say("Okay. We’ll ask again next time it plays.")
         }
         Task {
             if await send(id, answer) == .failed {
                 answered.remove(id)
+                passed.insert(id)
                 say("That didn’t reach the Worker, so it may ask again.")
             }
         }

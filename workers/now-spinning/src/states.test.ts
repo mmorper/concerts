@@ -30,6 +30,7 @@ const offers: Offer[] = [
     hue: 210,
     line: "New record? Looks like Night Boats.",
     evidence: "The last 5 songs all fit it.",
+    ask: true,
     others: [
       { title: "Harbor Lights: The Best Of", year: "1995", note: "Compilation, 1995", hue: 262 },
       { title: "Weathervane", year: "1987", note: "Album, 1987", hue: 24 },
@@ -43,7 +44,7 @@ const offers: Offer[] = [
       ],
     },
   },
-  { id: 1, title: "Салют", artist: "Northern Post", year: "2018", hue: 40, line: "New record? Looks like Салют.", evidence: "9 songs matched on November 14.", others: [] },
+  { id: 1, title: "Салют", artist: "Northern Post", year: "2018", hue: 40, line: "New record? Looks like Салют.", evidence: "9 songs matched on November 14.", ask: true, others: [] },
 ];
 
 async function produce(): Promise<Record<string, NowSpinningState>> {

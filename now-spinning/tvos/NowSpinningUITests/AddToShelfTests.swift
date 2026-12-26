@@ -1,46 +1,8 @@
 import XCTest
 
-/// The new-record questions, driven with the remote as he'd drive them, on the contract's examples
-/// (`-demo`, see Demo.swift). Compiling proves little here: focus is what breaks on tvOS.
+/// The new-record questions.
 @MainActor
-final class AddToShelfTests: XCTestCase {
-    private var app: XCUIApplication!
-    private let remote = XCUIRemote.shared
-
-    override func setUp() async throws {
-        continueAfterFailure = false
-    }
-
-    private func launch(_ demo: String) {
-        app = XCUIApplication()
-        app.launchArguments = ["-demo", demo]
-        app.launch()
-    }
-
-    private func see(_ text: String, line: UInt = #line) {
-        let found = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
-        XCTAssertTrue(found.waitForExistence(timeout: 10), "“\(text)” isn't on screen", line: line)
-        // Focus moves 50 ms after a page appears.
-        Thread.sleep(forTimeInterval: 0.6)
-    }
-
-    private func press(_ button: XCUIRemote.Button) {
-        remote.press(button)
-        Thread.sleep(forTimeInterval: 0.6)
-    }
-
-    /// Kept with the test results, and in SHOTS_DIR when it's set.
-    private func shot(_ name: String) {
-        let image = XCUIScreen.main.screenshot()
-        let attachment = XCTAttachment(screenshot: image)
-        attachment.name = name
-        attachment.lifetime = .keepAlways
-        add(attachment)
-        if let dir = ProcessInfo.processInfo.environment["SHOTS_DIR"] {
-            try? image.pngRepresentation.write(to: URL(fileURLWithPath: dir).appendingPathComponent("\(name).png"))
-        }
-    }
-
+final class AddToShelfTests: RemoteTestCase {
     func testAddsTheGuessAndUndoesIt() {
         launch("new-record")
         see("Looks like Night Boats")
@@ -110,21 +72,35 @@ final class AddToShelfTests: XCTestCase {
         press(.right)
         press(.right)
         press(.select)
-        see("It’ll wait on the idle screen")
+        see("We’ll ask again next time it plays")
         shot("8-not-now")
         see("Harbor")
     }
 
-    func testOpensTheListFromIdle() {
+    func testAsksOnceTheRecordIsOver() {
         launch("idle-waiting")
-        see("2 records to add to your shelf")
-        shot("9-idle")
+        see("Add this to your collection?")
+        see("Night Boats")
+        shot("9-question")
+        // Not now: it moves on to the next one. Back leaves that one too.
+        press(.right)
         press(.select)
-        see("Is this the one?")
+        see("Салют")
         press(.menu)
-        see("Put a record on.")
-        // And Select still works after coming back.
+        see("What should we play?")
+        // And it isn't asked again.
         press(.select)
-        see("Is this the one?")
+        press(.menu)
+        see("What should we play?")
+        XCTAssertFalse(shows("Add this to your collection?"))
+    }
+
+    func testBackLeavesAllTheQuestions() {
+        launch("idle-waiting")
+        see("Add this to your collection?")
+        press(.menu)
+        see("What should we play?")
+        Thread.sleep(forTimeInterval: 2)
+        XCTAssertFalse(shows("Add this to your collection?"))
     }
 }

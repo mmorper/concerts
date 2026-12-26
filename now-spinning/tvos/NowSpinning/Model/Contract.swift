@@ -236,12 +236,14 @@ struct Offer: Decodable, Equatable, Sendable, Identifiable {
     /// "New record? Looks like …"
     let line: String
     let evidence: String
+    /// To ask about once its record is over.
+    let ask: Bool
     /// The guess, then at most two others. The Worker is answered by position in this list.
     var choices: [Choice]
     /// Tells the guess's versions apart.
     var question: Question?
 
-    private enum CodingKeys: String, CodingKey { case id, title, artist, year, coverUrl, hue, line, evidence, others, question, note }
+    private enum CodingKeys: String, CodingKey { case id, title, artist, year, coverUrl, hue, line, evidence, ask, others, question, note }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -249,6 +251,7 @@ struct Offer: Decodable, Equatable, Sendable, Identifiable {
         artist = (try? c.decode(String.self, forKey: .artist)) ?? ""
         line = (try? c.decode(String.self, forKey: .line)) ?? ""
         evidence = (try? c.decode(String.self, forKey: .evidence)) ?? ""
+        ask = (try? c.decode(Bool.self, forKey: .ask)) ?? false
         question = try? c.decode(Question.self, forKey: .question)
         choices = [try Self.choice(c)]
         // All or none: dropping one would shift the positions of the rest.
@@ -277,13 +280,13 @@ struct Offer: Decodable, Equatable, Sendable, Identifiable {
 }
 
 /// Decodes an element if it can, or nil, without failing the list it's in.
-private struct Lenient<T: Decodable>: Decodable {
+struct Lenient<T: Decodable>: Decodable {
     let value: T?
     init(from decoder: Decoder) throws { value = try? T(from: decoder) }
 }
 
 /// Only https images go on screen.
-private func httpsURL(_ s: String?) -> URL? {
+func httpsURL(_ s: String?) -> URL? {
     guard let s, let url = URL(string: s), url.scheme == "https" else { return nil }
     return url
 }

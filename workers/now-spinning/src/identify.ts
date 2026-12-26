@@ -122,7 +122,7 @@ interface Voice {
   tag: (who: Who | undefined) => string;
 }
 
-function voiceOf(list: { who?: Who }[], names: Names): Voice {
+export function voiceOf(list: { who?: Who }[], names: Names): Voice {
   const count = (w: Who | undefined) => list.filter((x) => x.who === w).length;
   const both = count("both");
   const me = count("me");
@@ -162,7 +162,7 @@ function voiceOf(list: { who?: Who }[], names: Names): Voice {
 
 // ── The lookup ─────────────────────────────────────────────────────────────────
 
-function isManifest(x: unknown): x is Manifest {
+export function isManifest(x: unknown): x is Manifest {
   const m = x as Manifest | null;
   return (
     !!m &&

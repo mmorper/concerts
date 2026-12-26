@@ -53,13 +53,20 @@ private struct OfferPage: View {
 
     private var asking: String {
         if let i = desk.option, let q = offer.question { return "Got it: \(q.options[i].result)." }
-        return desk.pick > 0 ? "This one, then?" : "Is this the one?"
+        if desk.pick > 0 { return "This one, then?" }
+        return desk.fromIdle ? "It isn’t in your Discogs collection." : "Is this the one?"
     }
 
     var body: some View {
         RecordDeck(offer: offer, choice: choice)
         VStack(alignment: .leading, spacing: 0) {
-            Kicker(text: "Add to the shelf")
+            if desk.fromIdle {
+                Text("Add this to your collection?")
+                    .font(Theme.sans(40, .semibold))
+                    .foregroundStyle(Theme.accent)
+            } else {
+                Kicker(text: "Add to the shelf")
+            }
             Heading(text: choice.title)
             Text(offer.artist)
                 .font(Theme.sans(40, .semibold))
@@ -83,17 +90,22 @@ private struct OfferPage: View {
             HStack(spacing: 26) {
                 Button(desk.busy ? "Adding…" : "Add it") { desk.add() }
                     .focused(focused, equals: 0)
+                if desk.fromIdle { notNow }
                 if !desk.settled {
                     Button("Not quite") { desk.go(.off) }
                         .focused(focused, equals: 1)
                 }
-                Button("Not now") { desk.leave(.later) }
-                    .focused(focused, equals: 2)
+                if !desk.fromIdle { notNow }
             }
             .buttonStyle(ShelfButton())
             .padding(.top, 50)
         }
         .infoColumn()
+    }
+
+    private var notNow: some View {
+        Button("Not now") { desk.leave(.later) }
+            .focused(focused, equals: 2)
     }
 }
 
@@ -378,7 +390,7 @@ private struct Spines: View {
     }
 }
 
-private struct ShelfButton: ButtonStyle {
+struct ShelfButton: ButtonStyle {
     /// As wide as the column, for a list of answers.
     var fills = false
 
@@ -400,7 +412,7 @@ private struct ShelfButton: ButtonStyle {
                 .padding(.horizontal, 38)
                 .padding(.vertical, 24)
                 .frame(maxWidth: fills ? .infinity : nil, alignment: .leading)
-                .background(isFocused ? Color.white : Theme.ink.opacity(0.13), in: RoundedRectangle(cornerRadius: 16))
+                .background(isFocused ? Color.white : Theme.ink.opacity(0.13), in: RoundedRectangle(cornerRadius: fills ? 16 : 44))
                 .scaleEffect(isFocused && !pressed ? 1.05 : 1)
                 .animation(.easeOut(duration: 0.16), value: isFocused)
         }

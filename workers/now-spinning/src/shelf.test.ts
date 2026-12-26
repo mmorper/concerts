@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Send } from "./relay.js";
-import { listed, LIST_EVERY_MS, refreshShelf, trackList } from "./discogs.js";
+import { isPerson, listed, LIST_EVERY_MS, refreshShelf, trackList } from "./discogs.js";
 import { SCHEMA } from "./play-log.js";
 import { actKeys, matchPlays, matchSession, missingTracks, putList, putTracks, rematch, SHELF_SCHEMA, shelfStatus, songKeys, withRecords, type ListedRecord, type PlayToMatch, type ShelfRecord } from "./shelf.js";
 import { fakeSql } from "./test-sql.js";
@@ -240,9 +240,35 @@ describe("reading Discogs", () => {
   const basic = (id: number, format = "Vinyl") => ({ basic_information: { id, master_id: 0, title: `R${id}`, year: 0, artists: [{ name: "The Paper Lanterns" }], formats: [{ name: format }] } });
 
   it("takes vinyl only", () => {
-    expect(listed(basic(1))).toEqual({ id: 1, master: null, title: "R1", artists: ["The Paper Lanterns"], year: null });
+    expect(listed(basic(1))).toEqual({ id: 1, master: null, title: "R1", artists: ["The Paper Lanterns"], year: null, artistId: null, cover: null });
     expect(listed(basic(1, "CD"))).toBeNull();
     expect(listed({})).toBeNull();
+  });
+
+  it("takes the sleeve's picture and the artist's id, https only", () => {
+    const [plain, secure] = ["http://i/1.jpg", "https://i/1.jpg"].map((cover_image) => {
+      const { basic_information: b } = basic(1);
+      return listed({ basic_information: { ...b, cover_image, artists: [{ name: "The Paper Lanterns", id: 7 }] } });
+    });
+    expect(plain).toMatchObject({ artistId: 7, cover: null });
+    expect(secure).toMatchObject({ cover: "https://i/1.jpg" });
+  });
+
+  it("tells a person from a band", () => {
+    expect(isPerson({ realname: "Ada Marie Quill" })).toBe(true);
+    expect(isPerson({ groups: [{ name: "The Ferns" }] })).toBe(true);
+    expect(isPerson({ realname: "Fern Ltd", members: [{ name: "Ada Quill" }] })).toBe(false);
+    expect(isPerson({})).toBe(false);
+  });
+
+  it("asks who's a person once there's nothing else to do, and only then", async () => {
+    const page = (p: string) => (p === "/artists/7" ? { realname: "Ada Quill" } : p === "/artists/8" ? 404 : { tracklist: [] });
+    const idle = setup(page, { listedAt: T }, [], [7, 8]);
+    await idle.run("t");
+    expect(idle.sent["/shelf/artists"]).toEqual({ artists: [{ id: 7, person: true }, { id: 8, person: null }] });
+    const busy = setup(page, { listedAt: T }, [1], [7]);
+    await busy.run("t");
+    expect(busy.asked).toEqual(["/releases/1"]);
   });
 
   it("flattens a medley and drops headings", () => {
@@ -251,7 +277,7 @@ describe("reading Discogs", () => {
     ).toEqual([{ position: "A1", title: "Suite", artists: [] }, { position: "A1a", title: "Part", artists: ["Guest"] }]);
   });
 
-  function setup(answers: (path: string) => unknown, status: { listedAt: string | null; listTriedAt?: string; relay?: boolean }, missing: number[] = []) {
+  function setup(answers: (path: string) => unknown, status: { listedAt: string | null; listTriedAt?: string; relay?: boolean }, missing: number[] = [], artists: number[] = []) {
     const asked: string[] = [];
     const sent: Record<string, unknown> = {};
     const send: Send = async ({ method, path, auth }) => {
@@ -264,6 +290,7 @@ describe("reading Discogs", () => {
     const room = async (path: string, body?: unknown) => {
       if (path === "/shelf") return { records: 0, missing: 0, relay: true, ...status };
       if (path.startsWith("/shelf/missing")) return missing;
+      if (path.startsWith("/shelf/artists?")) return artists;
       sent[path] = body;
       return { ok: true };
     };

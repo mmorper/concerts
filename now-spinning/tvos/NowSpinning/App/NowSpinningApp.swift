@@ -5,17 +5,19 @@ import UIKit
 ///
 /// The record screen only displays. The Pi listener identifies the song, the Worker looks it up
 /// and writes every word, and this app lays the result out, exactly as the web page at
-/// /now-spinning does. The remote does two things:
-/// - The monthly recaps, on the idle screen: Play/Pause plays the newest, Up raises the shelf of
-///   every month (RecapShelf). A record always wins: when a song is identified, a recap stops and
-///   the song is shown.
+/// /now-spinning does. The remote does three things:
+/// - Choosing a record, while nothing plays (RestingView): three to pick from, and the whole shelf.
+/// - The monthly recaps, from there: Play/Pause plays the newest, Up raises the shelf of every month
+///   (RecapShelf).
 /// - Adding a record to the owner's collection (AddToShelf): Select, when the song playing comes
-///   from one that isn't in it, or on the idle screen while any are waiting.
+///   from one that isn't in it. Once that record is over, it's asked.
+/// A record always wins: when a song is identified, all of that closes and the song is shown.
 @main
 struct NowSpinningApp: App {
     @State private var display: Display
     @State private var room: Room
     @State private var library: RecapLibrary
+    @State private var records: RecordLibrary
     @State private var desk: ShelfDesk
     @Environment(\.scenePhase) private var phase
 
@@ -26,6 +28,7 @@ struct NowSpinningApp: App {
             _desk = State(initialValue: demo.desk)
             _room = State(initialValue: Room(base: Config.base, token: nil) { _ in })
             _library = State(initialValue: RecapLibrary(base: Config.base, token: nil))
+            _records = State(initialValue: demo.records)
             return
         }
         #endif
@@ -37,11 +40,12 @@ struct NowSpinningApp: App {
             display.apply(state)
         })
         _library = State(initialValue: RecapLibrary(base: Config.base, token: Config.displayToken))
+        _records = State(initialValue: RecordLibrary(base: Config.base, token: Config.displayToken))
     }
 
     var body: some Scene {
         WindowGroup {
-            RootView(display: display, library: library, desk: desk)
+            RootView(display: display, library: library, records: records, desk: desk)
                 // Playing keeps the Apple TV awake; idle hands over to its screensaver (OLED care).
                 .onChange(of: display.keepsScreenAwake, initial: true) { _, awake in
                     UIApplication.shared.isIdleTimerDisabled = awake
@@ -52,9 +56,11 @@ struct NowSpinningApp: App {
                     case .active:
                         room.start()
                         library.start()
+                        records.start()
                     case .background:
                         room.stop()
                         library.stop()
+                        records.stop()
                     default: break
                     }
                 }
@@ -62,11 +68,13 @@ struct NowSpinningApp: App {
     }
 }
 
-/// The stage, with the recaps and the new-record questions over it.
+/// The stage, with the owner's records, the recaps and the new-record questions over it.
 private struct RootView: View {
     let display: Display
     let library: RecapLibrary
+    let records: RecordLibrary
     let desk: ShelfDesk
+    /// The recaps' shelf is up.
     @State private var shelf = false
     @State private var playing: Recap?
     /// Focus on the idle stage, handed back when the shelf closes: like the shelf opening, tvOS
@@ -83,13 +91,18 @@ private struct RootView: View {
         if case .track = display.screen { return desk.nowOffer(display.shelf) }
         return nil
     }
-    private var waiting: [Offer] { isIdle ? desk.waiting(display.shelf) : [] }
+    /// The record to ask about, once nothing plays and nothing else is open.
+    private var question: Offer? {
+        guard isIdle, !shelf, playing == nil, !desk.isOpen, records.page == .suggestions, !records.inUse else { return nil }
+        return desk.question(display.shelf)
+    }
+    private var isResting: Bool { isIdle && !records.suggestions.isEmpty }
 
     /// The stage takes the remote only when there is something for it to do, so that otherwise Menu
     /// still leaves the app as before.
     private var stageListens: Bool {
-        guard !shelf, !desk.isOpen else { return false }
-        return isIdle ? !library.recaps.isEmpty || !waiting.isEmpty : nowOffer != nil
+        guard !shelf, !desk.isOpen, !isResting else { return false }
+        return isIdle ? !library.recaps.isEmpty : nowOffer != nil
     }
 
     private var readyLine: String? {
@@ -99,26 +112,21 @@ private struct RootView: View {
 
     var body: some View {
         ZStack {
-            StageView(display: display, recapReady: shelf ? nil : readyLine, newRecord: nowOffer?.line, waiting: shelf ? 0 : waiting.count)
+            StageView(display: display, recapReady: shelf ? nil : readyLine, newRecord: nowOffer?.line)
                 .focusable(stageListens)
                 .focusEffectDisabled()
                 .focused($stageFocused)
                 .onTapGesture {
-                    guard stageListens else { return }
-                    if let offer = nowOffer {
-                        withAnimation(.easeOut(duration: 0.3)) { desk.open(offer, fromIdle: false) }
-                    } else if let offer = waiting.first {
-                        withAnimation(.easeOut(duration: 0.3)) { desk.open(offer, fromIdle: true) }
-                    }
+                    guard stageListens, let offer = nowOffer else { return }
+                    withAnimation(.easeOut(duration: 0.3)) { desk.open(offer, fromIdle: false) }
                 }
-                .onPlayPauseCommand {
-                    guard isIdle, !shelf, !desk.isOpen, playing == nil, let newest = library.newest else { return }
-                    playing = newest
-                }
-                .onMoveCommand { direction in
-                    guard direction == .up, isIdle, !shelf, !desk.isOpen, !library.recaps.isEmpty else { return }
-                    withAnimation(.easeOut(duration: 0.3)) { shelf = true }
-                }
+                .onPlayPauseCommand(perform: playNewest)
+                .onMoveCommand { if $0 == .up { raiseRecaps() } }
+            if isResting {
+                RestingView(library: records, line: restingLine, isActive: !shelf && !desk.isOpen && playing == nil, openRecaps: raiseRecaps)
+                    .onPlayPauseCommand(perform: playNewest)
+                    .transition(.opacity)
+            }
             if shelf {
                 // The idle screen steps back, so the shelf reads as a page of its own.
                 Theme.night.opacity(0.8)
@@ -152,6 +160,7 @@ private struct RootView: View {
         }
         .animation(.easeOut(duration: 0.3), value: desk.isOpen)
         .animation(.easeOut(duration: 0.3), value: desk.note)
+        .animation(.easeOut(duration: 0.6), value: isResting)
         .onExitCommand(perform: exit)
         .onChange(of: stageListens) { _, listens in
             guard listens else { return }
@@ -161,13 +170,23 @@ private struct RootView: View {
             }
         }
         .onChange(of: display.shelf, initial: true) { _, shelf in desk.received(shelf) }
+        // A record added here belongs on the shelf he browses.
+        .onChange(of: display.shelf?.count) { records.refresh() }
+        .onChange(of: question?.id, initial: true) { _, _ in
+            if let question { desk.open(question, fromIdle: true) }
+        }
         .fullScreenCover(isPresented: Binding(get: { playing != nil }, set: { if !$0 { playing = nil } })) {
             RecapPlayer(library: library, recap: $playing)
                 .ignoresSafeArea()
         }
         // A record always wins.
         .onChange(of: display.screen) { _, screen in
-            if case .idle = screen { return }
+            if case .idle = screen {
+                records.refresh()
+                return
+            }
+            records.close()
+            desk.recordStarted()
             playing = nil
             shelf = false
             // Opened while a record played, it stays: the next song is part of the same record.
@@ -175,10 +194,27 @@ private struct RootView: View {
         }
     }
 
+    /// The listener's trouble before a new recap: it's the one that needs him.
+    private var restingLine: String? {
+        if case .idle(let notice?) = display.screen { return notice }
+        return readyLine
+    }
+
+    private func playNewest() {
+        guard isIdle, !shelf, !desk.isOpen, playing == nil, let newest = library.newest else { return }
+        playing = newest
+    }
+
+    private func raiseRecaps() {
+        guard isIdle, !shelf, !desk.isOpen, !library.recaps.isEmpty else { return }
+        withAnimation(.easeOut(duration: 0.3)) { shelf = true }
+    }
+
     /// What Menu closes. Nil when nothing is open, so that it leaves the app.
     private var exit: (() -> Void)? {
         if desk.isOpen { return { desk.back() } }
         if shelf { return { withAnimation(.easeIn(duration: 0.25)) { shelf = false } } }
+        if isResting, records.canGoBack { return { records.back() } }
         return nil
     }
 }

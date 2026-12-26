@@ -146,7 +146,7 @@ describe("the offer on screen", () => {
   it("shows while that record plays, with the Worker's words, and then waits", () => {
     const id = offered();
     const s = shelfState(sql, NOW);
-    expect(s).toMatchObject({ count: 1, now: id });
+    expect(s).toMatchObject({ count: 1, now: id, waiting: [{ ask: true }] });
     expect(s.waiting[0]).toMatchObject({ line: "New record? Looks like Night Boats.", evidence: "The last 5 songs all fit it.", year: "1984", coverUrl: "https://i/a.jpg" });
     // Release ids stay here: the TV answers by position.
     expect(JSON.stringify(s)).not.toContain('"release"');
@@ -163,11 +163,12 @@ describe("the offer on screen", () => {
     expect(claim(sql, { id, answer: "later" }, NOW)).toMatchObject({ do: "nothing", status: 200 });
     play(["North"]);
     expect(shelfState(sql, NOW).now).toBeUndefined();
-    expect(shelfState(sql, NOW).waiting).toHaveLength(1);
+    expect(shelfState(sql, NOW).waiting).toMatchObject([{ ask: false }]);
     sql.exec("UPDATE sessions SET ended_at = ?", iso());
     session();
+    expect(shelfState(sql, NOW).waiting).toMatchObject([{ ask: false }]);
     play(["Harbor"]);
-    expect(shelfState(sql, NOW).now).toBe(id);
+    expect(shelfState(sql, NOW)).toMatchObject({ now: id, waiting: [{ ask: true }] });
   });
 
   it("drops covers at six hours, and has them read again before then", () => {
