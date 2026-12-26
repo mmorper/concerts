@@ -28,6 +28,8 @@ video/
 
 ## How to render
 
+This section, "Assets" and "Per-video source folders" describe the pilot, `index.html`. A later video has its own project and render script: see "More than one video".
+
 Use the wrapper (not `hyperframes render` directly) so the output lands with the correct filename:
 
 ```bash
@@ -36,7 +38,7 @@ node scripts/render.mjs --slug {video-slug}              # high quality (default
 node scripts/render.mjs --slug {video-slug} --quality standard   # faster iteration
 ```
 
-The wrapper runs `npx hyperframes render` and renames the resulting MP4 to `YYYYMMDD-{video-slug}.mp4`. Slug must be kebab-case (the wrapper rejects anything else). Use the folder name under `compositions/`; the wrapper does not check that the folder exists.
+The wrapper runs `npx hyperframes render` and renames the resulting MP4 to `YYYYMMDD-{video-slug}.mp4`. Slug must be kebab-case (the wrapper rejects anything else). Use the folder name under `compositions/`; the wrapper does not check that the folder exists, but it refuses a video that has its own project.
 
 ## Conventions
 

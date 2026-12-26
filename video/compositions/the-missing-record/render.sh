@@ -7,8 +7,10 @@ set -e
 here=${0:a:h}; [[ -d $here/covers ]] || python3 $here/get-covers.py
 shape=${1:-landscape}; [[ $# -gt 0 ]] && shift
 out=${here:h:h}/renders; mkdir -p $out
+[[ $shape == (landscape|portrait) ]] || { print -u2 "Usage: render.sh landscape|portrait [options]"; exit 1; }
 if [[ $shape == portrait ]]; then
-  dir=$(mktemp -d)/the-missing-record; cp -R $here $dir
+  tmp=$(mktemp -d); [[ -z $PREP_ONLY ]] && trap "rm -rf $tmp" EXIT
+  dir=$tmp/the-missing-record; cp -R $here $dir
   sed -i '' -e 's/1920/WIDE/g; s/1080/1920/g; s/WIDE/1080/g' $dir/index.html
   name=the-missing-record-portrait
 else dir=$here; name=the-missing-record; fi

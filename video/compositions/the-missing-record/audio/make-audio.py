@@ -3,7 +3,7 @@
 Needs numpy and ffmpeg:  python3 make-audio.py   -> mix.mp3
 UK new wave, 1983: a sequenced synth bass, a drum machine with a gated snare, string machine,
 chorused guitar and a square-wave lead, in A minor at 112 bpm. No bells.
-Times are in beats and match film.js. Each clue brings in a part; the music stops with the record.
+Times are in beats and match film.js. The groove never stops, but for one beat as the record falls.
 """
 import os, subprocess, wave
 from functools import lru_cache
@@ -109,39 +109,37 @@ def sing(at, tune, g, end=99):
         prev = n
 
 # ── The film ──────────────────────────────────────────────────────────────────
-# The shelf fills: a muted sequencer, a long way off
-for i in range(4, 50): put(lp(seq(45 if i % 8 not in (3, 6) else 52 if i % 8 == 3 else 48, 0.25), 900), i / 4, 0.02 + 0.0018 * i, (-1) ** i * 0.3, 0.3)
-put(strings((45, 52, 57), 12, 700), 0, 0.22, rev=0.4)
-put(stab((57, 60, 63), 0.9), 6.56, 0.10, rev=0.6, dly=0.5)                         # "Almost."
-put(sweep(1.2), 10.2, 0.30, bus=fx)
-put(lp(strings((33, 40), 5, 500), 400), 11.7, 0.25)
-# The needle
-put(kick(), 15.5, 0.35, bus=fx); put(hp(noise(0.06), 900) * np.exp(-t(0.06) * 90), 15.5, 0.12, bus=fx)
+# The band plays from the first frame to the last. Until the needle lands it is heard as if through a wall.
+NEEDLE, HOLD, LAND = 15.5, 59.25, 60
+play(0, 16, VERSE, {"strings": 0, "bass": 0, "hat": 0, "kick": 4, "snare": 8})
+put(stab((57, 60, 63), 0.9), 6.56, 0.16, rev=0.6, dly=0.5)                         # "Almost."
+put(sweep(1.2), 10.2, 0.16, bus=fx)
+# The needle: the music opens up
+put(kick(), NEEDLE, 0.35, bus=fx); put(hp(noise(0.06), 900) * np.exp(-t(0.06) * 90), NEEDLE, 0.12, bus=fx)
 crackle = np.zeros(N)
 for p in rng.uniform(15.5 * B, 56 * B, int(40.5 * B * 16)): crackle[int(p * SR)] += rng.normal() * 0.9
 crackle = np.convolve(crackle, np.exp(-np.arange(60) / 9))[:N]; gate = (np.arange(N) > 15.5 * B * SR) & (np.arange(N) < 56 * B * SR)
 put(crackle + hp(rng.normal(size=N), 2500) * 0.006 * gate, 0, 0.07, bus=fx)
-# The record plays. Clues land on 23, 25, 27, 29, 31, and each brings in a part.
-play(16, 32, VERSE, {"strings": 16, "kick": 23, "bass": 25, "snare": 27, "hat": 27, "guitar": 29})
-for w, n in zip((23, 25, 27, 29, 31), ((57, 64), (60, 67), (62, 69), (64, 71), (69, 76))): put(stab(n), w, 0.13, 0, 0.4, 0.45)
+# Clues land on 23, 25, 27, 29, 31, each with a stab; the guitar joins on the third, the lead after the fifth.
+play(16, 32, VERSE, {"strings": 16, "bass": 16, "kick": 16, "hat": 16, "snare": 16, "guitar": 27})
+for w, n in zip((23, 25, 27, 29, 31), ((57, 64), (60, 67), (62, 69), (64, 71), (69, 76))): put(stab(n), w, 0.16, 0, 0.4, 0.45)
 for w, f in ((31, 190), (31.25, 190), (31.5, 140), (31.75, 105)): put(tom(f), w, 0.40, (190 - f) / 170 - 0.2); put(tom(f), w, 0.3, bus=gated)
-sing(32, HOOK, 0.105, 47.9)
-# The record is over: only the run-out groove
-for w in (49.5, 52.4, 55.2): put(kick(), w, 0.09, bus=fx)
-put(stab((57, 64, 69), 1.2), 49.75, 0.09, rev=0.8, dly=0.6); put(lp(strings((45, 52), 5, 600), 600), 50.5, 0.13, rev=0.4)
+sing(32, HOOK, 0.105)
+# The question: the lead rests, the band keeps going
+play(48, 11.25, VERSE, {"strings": 48, "bass": 48, "kick": 48, "hat": 48, "snare": 48, "guitar": 48})
 # One press
 a = t(0.09); put(lp(hp(noise(0.09), 1500) * np.exp(-a * 150) * 0.6 + np.sin(2 * np.pi * 1500 * a) * np.exp(-a * 110) * 0.7 + np.sin(2 * np.pi * 200 * a) * np.exp(-a * 55), 9000), 56, 0.62, rev=0.4, bus=fx)
-put(sweep(2.0), 56.5, 0.34, bus=fx)
-for i, w in enumerate((58, 58.5, 59, 59.25, 59.5, 59.75)): put(tom(100 + 14 * i), w, 0.22 + 0.04 * i, -0.4 + 0.16 * i); put(tom(100 + 14 * i), w, 0.24, bus=gated)
+put(sweep(1.6), 56.4, 0.22, bus=fx)
+for i, w in enumerate((58, 58.25, 58.5, 58.75, 59)): put(tom(100 + 16 * i), w, 0.26 + 0.04 * i, -0.4 + 0.2 * i); put(tom(100 + 16 * i), w, 0.24, bus=gated)
+# The one pause: the band holds its breath while the record falls (HOLD to LAND, cut at the desk)
 # On the shelf: the whole band
 a = t(1.6); put(np.sin(2 * np.pi * (40 * a + 5 * (1 - np.exp(-a * 14)))) * np.exp(-a * 3), 60, 0.45, bus=fx); put(hp(noise(1.6), 4000) * np.exp(-a * 3.2), 60, 0.10, rev=0.3)
 play(60, 20, LIFT, dict.fromkeys(("strings", "kick", "bass", "snare", "hat", "guitar"), 60), 1.12)
 sing(60, HOOK2, 0.13)
 for i, w in enumerate((79, 79.25, 79.5, 79.75)): put(tom(190 - 28 * i), w, 0.4, -0.3 + 0.2 * i); put(tom(190 - 28 * i), w, 0.3, bus=gated)
-# The close: one held chord, and the first notes of the hook in echo
-put(kick(), 80, 0.6); put(snare(), 80, 0.5, bus=gated); put(stab((57, 64, 69, 72), 1.4), 80, 0.16, rev=0.6, dly=0.4)
-put(strings((45, 57, 60, 64, 69), 12, 1900), 80, 0.36, rev=0.5)
-for i in range(40): put(seq(33 if i % 4 != 2 else 45, 0.5), 80 + i / 4, 0.12 * (1 - i / 40))
+# The close: the band plays on under the end card, with the hook's first notes in echo
+play(80, 13, [VERSE[0], VERSE[1], VERSE[0], VERSE[0]], {"strings": 80, "bass": 80, "kick": 80, "hat": 80, "snare": 80})
+put(stab((57, 64, 69, 72), 1.4), 80, 0.16, rev=0.6, dly=0.4)
 sing(84, [(0, 69, .5), (.5, 72, .5), (1, 71, .75), (1.75, 67, .75), (2.5, 69, 3)], 0.09)
 
 # ── The desk ──────────────────────────────────────────────────────────────────
@@ -149,12 +147,17 @@ def conv(x, ir):
     size = 2 ** int(np.ceil(np.log2(len(x) + len(ir)))); return np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(ir, size), size)[:len(x)]
 def room(d, decay, bright):
     ir = lp(rng.normal(size=int(SR * d)), bright) * np.exp(-t(d) * decay); return ir / np.sqrt((ir ** 2).sum())
-out = music + fx
+beats = np.arange(N) / SR / B
+breath = np.interp(beats, [HOLD - 0.05, HOLD, LAND - 0.01, LAND], [1, 0, 0, 1])[:, None]
+music *= breath; verb *= breath; echo *= breath; gated *= breath
+out = music.copy()
 step = int(0.75 * B * SR)                           # dotted-eighth echo, side to side
 for k in range(1, 6): out[k * step:] += np.roll(echo, k, axis=1)[:-k * step] * 0.62 ** k * (1 if k % 2 else 0.9)
 for c in range(2):
     out[:, c] += 0.5 * conv(verb[:, c], room(1.8, 3.2, 5000))
     plate = room(0.23, 1.5, 6000); plate[-400:] *= np.linspace(1, 0, 400); out[:, c] += 0.55 * conv(gated[:, c], plate)   # the gated snare
+open_ = np.interp(beats, [NEEDLE, NEEDLE + 0.1], [0, 1])[:, None]
+out = out * open_ + 1.25 * np.stack([lp(out[:, c], 1100) for c in range(2)], 1) * (1 - open_) + fx
 out *= np.clip((DUR - np.arange(N) / SR) / 2.2, 0, 1)[:, None]
 out = np.tanh(out * 1.3 / np.quantile(np.abs(out), 0.9992)) / np.tanh(1.3)
 here = os.path.dirname(os.path.abspath(__file__)); tmp = os.path.join(here, "mix.wav")

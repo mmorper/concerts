@@ -1,21 +1,22 @@
-/* "The missing record": one film, two shapes. index.html is landscape, portrait.html is the phone.
+/* "The missing record": one film, two shapes. index.html is landscape; render.sh swaps its sides for the phone.
    Every position comes from the layout for that shape (L); every time is shared. Times are
    written at 96 bpm (0.625 s a beat) and the whole film plays at 112, the tempo audio/make-audio.py is in. */
 (() => {
   const root = document.getElementById("root");
   const W = +root.dataset.width, H = +root.dataset.height, tall = H > W;
+  // The phone layout keeps words and buttons between y 220 and 1470, clear of app buttons and captions.
   const L = tall
     ? {
         shelf: { rows: 4, margin: 60, top: 800, h: 230, gap: 46, hole: 98 },
         cap1: [80, 250, 920, 108, "left"], cap1b: [80, 625, 920, 66, "left"],
         disc: [-110, 680, 1300], arm: [1200, 520, 937, 73.9, 73.9],
         cap2: [80, 250, 760, 124, "left"], cap2b: [80, 540, 920, 58, "left"],
-        core: [540, 660, 440], spread: [430, 390],
-        cap3: [80, 1150, 690, 104, "left"], clues: [84, 1410, 78, 50],
+        core: [540, 440, 360], spread: [430, 290],
+        cap3: [80, 870, 940, 96, "left"], clues: [84, 1020, 84, 52],
         tv: [40, 380, 1000], cap4: [80, 1080, 920, 100, "left"], cap4b: [80, 1330, 920, 54, "left"],
-        ask: [240, 400, 600], cap5: [0, 230, 1080, 84, "center"], remote: [457, 1530, 1.1],
+        ask: [315, 345, 450], cap5: [0, 220, 1080, 84, "center"], remote: [457, 1260, 1.1],
         rec: [0, 330, 1080, 170], recK: [0, 260, 1080, 32],
-        big: [80, 230, 520], cap7: [80, 820, 920, 100, "left"], cap7b: [80, 1060, 920, 56, "left"], nights: [80, 1190, 96, 52, 170],
+        big: [80, 230, 440], cap7: [80, 715, 920, 100, "left"], cap7b: [80, 950, 920, 56, "left"], nights: [80, 1070, 94, 52, 170],
         close: [560, 170, 790, 72, 1240],
       }
     : {
@@ -114,7 +115,7 @@
      <div style="top:222px;font-size:44px;font-weight:600">Tears for Fears</div><div class="i" style="top:282px;font-size:34px">1983</div><div class="i" style="top:380px;font-size:46px;white-space:nowrap">It isn’t in your Discogs collection.</div>
      <div class="b on addit" style="top:500px;left:0;width:190px;height:92px;font-size:36px">Add it</div><div class="b" style="top:500px;left:220px;width:210px;height:92px;font-size:36px">Not now</div><div class="b" style="top:500px;left:460px;width:220px;height:92px;font-size:36px">Not quite</div>`;
   const ask = tall
-    ? el(root, "left:0;top:1060px;width:1080px;height:400px", `<div style="width:1080px;text-align:center;font-size:50px;font-weight:600;color:#c4b5fd">Add this to your collection?</div><div class="h" style="top:76px;width:1080px;text-align:center;font-size:124px">The Hurting</div><div class="b on addit" style="left:400px;top:258px;width:280px;height:122px;border-radius:61px;font-size:52px">Add it</div>`)
+    ? el(root, "left:0;top:840px;width:1080px;height:400px", `<div style="width:1080px;text-align:center;font-size:50px;font-weight:600;color:#c4b5fd">Add this to your collection?</div><div class="h" style="top:76px;width:1080px;text-align:center;font-size:124px">The Hurting</div><div class="b on addit" style="left:400px;top:258px;width:280px;height:122px;border-radius:61px;font-size:52px">Add it</div>`)
     : el(screen, col, askHtml);
   const addIt = ask.querySelector(".addit");
 
@@ -143,7 +144,7 @@
   const c7 = words(L.cap7, "And it remembers the nights.", "h"), c7b = words(L.cap7b, "Seen live four times.", "i");
   const [nx, ny, ns, nf, nw] = L.nights;
   const thread = el(root, box(nx + 8, ny + nf * 0.6, 4, ns * 3) + "background:#c084fc;transform-origin:50% 0");
-  const nights = [["1985", "Pacific Amphitheatre"], ["1993", "Universal Amphitheatre"], ["2005", "Universal Amphitheatre"], ["2022", "Kia Forum"]].map(([y, v], i) =>
+  const nights = [["1985", "Pacific Amphitheatre"], ["1993", "Universal Amphitheater"], ["2005", "Universal Amphitheater"], ["2022", "Kia Forum"]].map(([y, v], i) =>
     el(root, `left:${nx}px;top:${ny + i * ns}px;font-size:${nf}px;line-height:1.2;white-space:nowrap;width:850px;height:${ns}px`, `<div class="nd" style="left:0;top:${nf * 0.6 - 10}px;width:20px;height:20px;border-radius:50%;background:#c084fc;box-shadow:0 0 24px #c084fc"></div><div style="left:56px;color:#c4b5fd;font-weight:600">${y}</div><div style="left:${56 + nw}px">${v}</div>`));
   const [y1, f1, y2, f2, y3] = L.close;
   const c8 = words([0, y1, W, f1, "center"], "Play it once.", "h"), c8b = words([0, y2, W, f2, "center"], "It’s on the shelf.", "i");
@@ -278,7 +279,7 @@
   tl.to(hero, { x: W / 2, y: H / 2, scaleX: 0.01, scaleY: 0.01, duration: 0.75, ease: "power3.in" }, 49.6);
   tl.set(hero, { opacity: 0 }, 50.35);
 
-  // 0:50 The close, shared with the Now Spinning film
+  // 0:50 The close
   tl.set(sky, { opacity: 0.34 }, 50.3);
   tl.fromTo(sky.querySelectorAll(".st"), { x: (i) => W / 2 - pts[i][0], y: (i) => H / 2 - pts[i][1], opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1.5, ease: "power3.out", stagger: { amount: 0.3 }, immediateRender: true }, 50.3);
   tl.fromTo(sky.querySelectorAll(".ln"), { opacity: 0 }, { opacity: 1, duration: 1.2, stagger: { amount: 0.8 }, immediateRender: true }, 51.4);

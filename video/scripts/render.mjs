@@ -7,7 +7,7 @@
 //   node scripts/render.mjs --slug social-distortion-thread --quality standard
 
 import { execSync } from 'node:child_process';
-import { mkdirSync, readdirSync, renameSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, renameSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,6 +29,12 @@ if (!slug || typeof slug !== 'string') {
 }
 if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
   console.error(`Invalid slug: "${slug}". Use lowercase kebab-case (e.g. social-distortion-thread).`);
+  process.exit(1);
+}
+
+// This wrapper renders video/index.html. A video with its own project has its own render script.
+if (existsSync(join(projectRoot, 'compositions', slug, 'index.html'))) {
+  console.error(`${slug} is its own project. Render it with compositions/${slug}/render.sh.`);
   process.exit(1);
 }
 
