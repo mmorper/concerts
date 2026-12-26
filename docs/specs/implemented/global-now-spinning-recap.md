@@ -96,7 +96,7 @@ collection, the TV says which one it looks like and offers to add it. `suggest.t
   The guess is the record holding most of them, with some weight for how many people own it, in the
   vinyl version most people own. It comes with up to two others and, where age or colour tells the
   versions apart, one question.
-- The offer shows as one line with the song, once a listen. When the record is over, the TV asks
+- The offer shows with the song as one line and a button, once a listen. When the record is over, the TV asks
   "Add this to your collection?" by itself, once (each offer's `ask`). "Not now" leaves it until that
   record plays again, and so does the remote's Back, which also holds the other questions until
   another record has played. It never opens while he's using the remote. "It isn't mine" ends it, and "None of these" guesses again as more songs play.

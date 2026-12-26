@@ -517,6 +517,7 @@ private struct NewRecordLine: View {
                 .font(Theme.sans(28))
                 .foregroundStyle(Theme.ink)
                 .lineLimit(1)
+                .minimumScaleFactor(0.8)
                 .truncationMode(.tail)
         }
     }
