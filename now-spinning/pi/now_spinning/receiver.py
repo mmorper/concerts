@@ -38,7 +38,8 @@ KEEP = ("PW", "ZM", "SI", "Z2")
 WEB_PORT = 8080
 WEB_TIMEOUT_S = 3.0
 TELNET_RETRY_S = 300  # on the web control: how often to see whether telnet answers again
-WEB_RETRY_S = 30  # after the web control fails too: how long before it is asked again
+WEB_FAILURES = 3  # in a row, before the web control is left alone for WEB_RETRY_S; one hiccup isn't an outage
+WEB_RETRY_S = 30
 WEB_MAIN = "formMainZone_MainZoneXmlStatusLite.xml"
 WEB_ZONE2 = "formZone2_Zone2XmlStatusLite.xml"
 
@@ -130,6 +131,7 @@ class Receiver:
         self.host, self.port, self.reply_window_s, self.web_port = host, port, reply_window_s, web_port
         self.on_web = False  # telnet failed and the web control answered
         self._telnet_retry_at = self._web_retry_at = -math.inf
+        self._web_failures = 0  # in a row
 
     async def _exchange(self, commands: list[str], gap_s: float = 0.0) -> list[str]:
         reader, writer = await asyncio.wait_for(asyncio.open_connection(self.host, self.port), CONNECT_TIMEOUT_S)
@@ -176,7 +178,8 @@ class Receiver:
         except (OSError, asyncio.TimeoutError) as e:
             log.debug("receiver: %s", e)
             st = None
-        if st is None:
+        self._web_failures = 0 if st is not None else self._web_failures + 1
+        if self._web_failures >= WEB_FAILURES:
             self._web_retry_at = time.monotonic() + WEB_RETRY_S
         return st
 
@@ -187,7 +190,7 @@ class Receiver:
         """Telnet, or the web control while telnet is silent. Raises or returns None when both fail.
 
         The caller's loop also reads the loudness, once a second, so this must not hang for long:
-        the web control is asked at most once per call, and not again for WEB_RETRY_S once it fails."""
+        the web control is asked at most once per call, and not for WEB_RETRY_S after WEB_FAILURES in a row."""
         now = time.monotonic()
         ask_web = now >= self._web_retry_at
         if self.on_web and ask_web and now < self._telnet_retry_at:

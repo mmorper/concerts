@@ -725,7 +725,7 @@ restarts the service:
 cd ~/concerts && git pull && cd now-spinning/pi && sudo ./install.sh
 ```
 
-**Discogs goes through the Pi** (version `pi-0.7.0` on). It needs no setup: after the update the
+**Discogs goes through the Pi** (version `pi-0.6.0` on). It needs no setup: after the update the
 journal says `relay: connected`, and `/health` says `"relay": true`. While the Pi is off or can't
 connect, the screens keep working, but the shelf isn't refreshed, no new record is offered, and "Add
 it" fails and can be tried again later.

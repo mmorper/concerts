@@ -5,6 +5,7 @@ status lines it streams while the Marantz app is connected.
 """
 
 import asyncio
+import time
 
 from aiohttp import web
 
@@ -270,15 +271,23 @@ def test_both_silent_is_no_status():
     with_both(t)
 
 
-def test_a_failed_web_control_is_asked_once_then_left_alone_for_a_while():
+def test_a_web_control_that_keeps_failing_is_left_alone_for_a_while():
     async def t(rx, av, fake, telnet):
         telnet["answers"] = False
         await rx.status()
         assert rx.on_web
-        fake.up, fake.asked = False, 0
-        for _ in range(3):
-            assert await rx.status() is None  # each poll still tries telnet
-        assert fake.asked == 1 and telnet["connections"] == 4
+
+        fake.up = False
+        assert await rx.status() is None
+        fake.up = True
+        assert (await rx.status()) is not None  # one hiccup: asked again at the very next poll
+
+        fake.up, fake.asked, telnet["connections"] = False, 0, 0
+        for _ in range(5):
+            assert await rx.status() is None
+        assert fake.asked == 3 and telnet["connections"] == 5  # asked once a poll, then not; telnet always
+        assert 20 < rx._web_retry_at - time.monotonic() <= 30
+
         fake.up, rx._web_retry_at = True, 0
         assert (await rx.status()) is not None
 

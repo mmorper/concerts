@@ -747,7 +747,7 @@ see the network and the cameras, so nothing of Now Spinning's may be able to rea
   gave the true status. So when a telnet poll fails, the listener reads each zone's status page
   (`/goform/form…XmlStatusLite.xml`; `AppCommand.xml` answers empty here), sends the same command
   codes to `/goform/formiPhoneAppDirect.xml`, and tries telnet again every 5 minutes. If
-  the web control fails too, it is left alone for 30 seconds at a time. The
+  the web control fails three times in a row too, it is left alone for 30 seconds at a time. The
   receiver counts as unreachable when both fail, or when the web control answers but Zone 2 stays
   off through three more polls after being turned on. `Z2ON` and `Z2OFF` were confirmed over the web
   control on the receiver, though not while telnet was silent; `ZMON`, `SIMPLAY` and `PWSTANDBY`
