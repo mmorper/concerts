@@ -64,6 +64,35 @@ final class PhotosTests: RemoteTestCase {
         XCTAssertTrue(isChoosing)
     }
 
+    func testStaysOnThePhotoWhenTheNextSongHasItToo() {
+        launch("heard,seen,idle")
+        see("Everything Counts")
+        press(.right)
+        press(.select)
+        see("Song 7 of 23 that night")
+        // The same night's photo, with a song that wasn't played.
+        XCTAssertTrue(app.staticTexts["Playing now"].waitForExistence(timeout: 25))
+        XCTAssertTrue(app.staticTexts["1 of 1"].exists)
+        shot("26-photo-next-song")
+        // The record is over.
+        XCTAssertTrue(app.staticTexts["What should we play?"].waitForExistence(timeout: 25))
+    }
+
+    func testClosesWhenTheNextSongHasOtherPhotos() {
+        launch("seen-cover,cover-of-this")
+        see("Only a Lad")
+        press(.right)
+        press(.select)
+        see("that night")
+        XCTAssertTrue(app.staticTexts["Let's Dance"].waitForExistence(timeout: 25))
+        Thread.sleep(forTimeInterval: 1)
+        XCTAssertFalse(shows("that night"))
+        XCTAssertFalse(isChoosing)
+        // The song has the remote again.
+        press(.right)
+        XCTAssertTrue(isChoosing)
+    }
+
     func testLetsGoWhenLeftAlone() {
         launch("seen-cover")
         see("Only a Lad")

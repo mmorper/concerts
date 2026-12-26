@@ -168,9 +168,8 @@ private struct NowPlaying: View {
             PhotoBackdrop(photos: photos, index: browser.at, quick: browser.mode != .resting)
             screen
                 .opacity(isOpen ? 0 : 1)
-            if isOpen, let track {
-                PhotoScreen(browser: browser, title: track.title, spot: $spot)
-                    .transition(.scale(scale: 0.94).combined(with: .opacity))
+            if let track {
+                PhotoScreen(browser: browser, title: track.title, isOpen: isOpen, spot: $spot)
             }
         }
         .animation(.easeOut(duration: 0.35), value: isOpen)
@@ -706,7 +705,7 @@ private struct Strip: View {
     let faded: Bool
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 22) {
+        HStack(alignment: .bottom, spacing: browser.mode == .resting ? 22 : 36) {
             if flipped {
                 Brand(alignment: .leading)
                 Spacer(minLength: 0)

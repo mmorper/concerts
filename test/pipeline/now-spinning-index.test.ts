@@ -103,6 +103,21 @@ describe("Now Spinning index (real data)", () => {
     for (const c of covers) for (const r of c.rows) check(r.at, `${r.by} "${r.n}"`);
   });
 
+  it("counts a song nobody could name in the set, without listing it", () => {
+    // Fishbone's 2010-02-22 setlist has one song with an empty name, before the last.
+    const inputs = readInputs(DATA);
+    const show = inputs.concerts.find((c) => c.date === "2010-02-22")!;
+    const played = inputs.setlists.find((s) => s.concertId === show.id && s.artistName === "Fishbone")!
+      .setlist!.sets!.set!.flatMap((s) => s.song ?? []).filter((s) => !s.tape);
+    expect(played.some((s) => !s.name?.trim())).toBe(true);
+    const act = acts.find((a) => a.slug === "fishbone")!;
+    const night = act.nights.findIndex((n) => n.d === show.date);
+    const song = act.songs.find((s) => s.n === "Party at Ground Zero")!;
+    const place = played.findIndex((s) => s.name === "Party at Ground Zero") + 1;
+    expect(song.at![song.on.indexOf(night)]).toEqual([place, played.length]);
+    expect(act.songs.every((s) => s.n)).toBe(true);
+  });
+
   it("gives every photo a 4:5 thumbnail box inside the image, around the centre of Mike's crop", () => {
     const media = new Map(readInputs(DATA).media.map((m) => [m.url, m]));
     for (const a of acts) {

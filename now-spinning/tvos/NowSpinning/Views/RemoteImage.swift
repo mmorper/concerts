@@ -35,7 +35,7 @@ actor ImageCache {
             return hit
         }
         if let task = loading[key] { return await task.value }
-        let task = Task<UIImage?, Never> {
+        let task = Task<UIImage?, Never>.detached(priority: .userInitiated) {
             guard let (data, response) = try? await URLSession.shared.data(from: url),
                   (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
             if detail == .small { return Self.small(data) }

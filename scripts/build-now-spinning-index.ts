@@ -153,12 +153,13 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
     photos.set(key, list);
   }
 
-  // Setlists by "concertId|billing", performed songs only.
+  // Setlists by "concertId|billing", performed songs only. A song nobody could name is on
+  // setlist.fm with an empty name: it keeps its place in the set, and is no song to look up.
   const setlistOf = new Map<string, SetlistSong[]>();
   for (const e of inp.setlists ?? []) {
     const songs: SetlistSong[] = [];
-    for (const set of e.setlist?.sets?.set ?? []) for (const s of set.song ?? []) if (s.name?.trim() && !s.tape) songs.push(s);
-    if (songs.length) setlistOf.set(`${e.concertId}|${normalizeArtistName(e.artistName)}`, songs);
+    for (const set of e.setlist?.sets?.set ?? []) for (const s of set.song ?? []) if (!s.tape) songs.push(s);
+    if (songs.some((s) => s.name?.trim())) setlistOf.set(`${e.concertId}|${normalizeArtistName(e.artistName)}`, songs);
   }
 
   // Acts and their nights, billings merged into the canonical act.
@@ -201,7 +202,8 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
       }
     }
     for (const [j, s] of (setlist ?? []).entries()) {
-      const title = s.name!.trim();
+      const title = s.name?.trim();
+      if (!title) continue;
       const k = titleKeys(title);
       if (!k.length) {
         problems.push({ kind: "no-key", what: `${name} — "${title}" (${c.date})` });
@@ -243,16 +245,17 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
     const setlist = setlistOf.get(`${c.id}|${billing}`) ?? [];
     for (const [j, s] of setlist.entries()) {
       const original = s.cover?.name?.trim();
-      if (!original) continue;
+      const title = s.name?.trim();
+      if (!original || !title) continue;
       const key = actKey(original);
       if (!key) continue;
       const originalAct = keyToAct.get(key);
       if (originalAct && originalAct === canon(billing)) continue; // an act playing its own song
-      const k = titleKeys(s.name!.trim());
+      const k = titleKeys(title);
       if (!k.length) continue;
       const list = coverRows.get(key) ?? [];
       const who = whoOf(c);
-      const row: CoverRow = { n: s.name!.trim(), ...(who ? { who } : {}), k, by: name, bySlug: canon(billing), d: c.date, venue: c.venue, city: c.city, at: [j + 1, setlist.length], photos: photos.get(`${c.date}|${billing}`) ?? [] };
+      const row: CoverRow = { n: title, ...(who ? { who } : {}), k, by: name, bySlug: canon(billing), d: c.date, venue: c.venue, city: c.city, at: [j + 1, setlist.length], photos: photos.get(`${c.date}|${billing}`) ?? [] };
       if (!list.some((r) => r.n === row.n && r.bySlug === row.bySlug && r.d === row.d)) list.push(row);
       coverRows.set(key, list);
     }

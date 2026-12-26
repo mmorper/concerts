@@ -87,14 +87,37 @@ struct PhotoScreen: View {
     let browser: PhotoBrowser
     /// The song that's playing.
     let title: String
+    let isOpen: Bool
     let spot: FocusState<PhotoSpot?>.Binding
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            // Focus needs something to hold; the whole page is it.
+            // Focus needs something to hold; the whole page is it. It stays when the photo closes, as a
+            // page fading away holds on to focus and the thumbnails don't get it.
             Color.clear.contentShape(Rectangle())
+            if isOpen {
+                page
+                    .transition(reduceMotion ? .opacity : .scale(scale: 0.94).combined(with: .opacity))
+            }
+        }
+        .frame(width: Theme.stageSize.width, height: Theme.stageSize.height)
+        .animation(.easeOut(duration: 0.35), value: isOpen)
+        .focusable(isOpen)
+        .focusEffectDisabled()
+        .focused(spot, equals: .photo)
+        .onMoveCommand { direction in
+            switch direction {
+            case .left: browser.step(-1)
+            case .right: browser.step(1)
+            default: break
+            }
+        }
+    }
+
+    private var page: some View {
+        ZStack(alignment: .topLeading) {
             LinearGradient(
                 stops: [
                     .init(color: Theme.night.opacity(0.1), location: 0.45),
@@ -115,16 +138,6 @@ struct PhotoScreen: View {
         }
         .frame(width: Theme.stageSize.width, height: Theme.stageSize.height)
         .animation(.easeOut(duration: 0.35), value: browser.at)
-        .focusable()
-        .focusEffectDisabled()
-        .focused(spot, equals: .photo)
-        .onMoveCommand { direction in
-            switch direction {
-            case .left: browser.step(-1)
-            case .right: browser.step(1)
-            default: break
-            }
-        }
     }
 
     private func words(_ photo: Track.Photo) -> some View {
@@ -163,11 +176,10 @@ struct PhotoScreen: View {
                     Text(title)
                         .font(Theme.sans(28, .semibold))
                         .lineLimit(2)
-                    if let song = photo.song {
-                        Text(song)
-                            .font(Theme.sans(24))
-                            .foregroundStyle(Theme.ink.opacity(0.8))
-                    }
+                    // Without its place in the set, it wasn't played that night, or nobody knows.
+                    Text(photo.song ?? "Playing now")
+                        .font(Theme.sans(24))
+                        .foregroundStyle(Theme.ink.opacity(0.8))
                 }
             }
             .padding(.top, 32)
