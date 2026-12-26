@@ -59,6 +59,9 @@ private struct Thumb: View {
     var body: some View {
         let lit = on && awake
         image
+            // Accessibility counts what's cropped off too: a landscape photo's button had focus, and
+            // didn't say so.
+            .accessibilityHidden(true)
             .frame(width: size.width, height: size.height)
             .clipShape(RoundedRectangle(cornerRadius: 6))
             .overlay {
