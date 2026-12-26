@@ -33,7 +33,7 @@ import { fileURLToPath } from "node:url";
 import { normalizeArtistName } from "../src/utils/normalize.ts";
 import { lookupSongAlbum, type SongAlbumLookupContext } from "./utils/song-album-lookup.ts";
 import { actKey, nearKeys, rulesFingerprint, titleKeys } from "../workers/now-spinning/src/match.ts";
-import { INDEX_VERSION, type ActFile, type Album, type Box, type CoverRow, type CoversFile, type Manifest, type Night, type Photo, type Who } from "../workers/now-spinning/src/types.ts";
+import { INDEX_VERSION, type ActFile, type Album, type Box, type CoverRow, type CoversFile, type Manifest, type Night, type Photo, type Place, type Who } from "../workers/now-spinning/src/types.ts";
 
 // ── Inputs ─────────────────────────────────────────────────────────────────────
 
@@ -95,7 +95,8 @@ export interface BuiltIndex {
   files: Record<string, unknown>;
 }
 
-const MAX_PHOTOS_PER_NIGHT = 3;
+/** More than any night has. The Worker sends a track at most this many in all (`MAX_PHOTOS`). */
+const MAX_PHOTOS_PER_NIGHT = 24;
 const round = (n: number) => Math.round(n * 1000) / 1000;
 
 /**
@@ -152,12 +153,13 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
     photos.set(key, list);
   }
 
-  // Setlists by "concertId|billing", performed songs only.
+  // Setlists by "concertId|billing", performed songs only. A song nobody could name is on
+  // setlist.fm with an empty name: it keeps its place in the set, and is no song to look up.
   const setlistOf = new Map<string, SetlistSong[]>();
   for (const e of inp.setlists ?? []) {
     const songs: SetlistSong[] = [];
-    for (const set of e.setlist?.sets?.set ?? []) for (const s of set.song ?? []) if (s.name?.trim() && !s.tape) songs.push(s);
-    if (songs.length) setlistOf.set(`${e.concertId}|${normalizeArtistName(e.artistName)}`, songs);
+    for (const set of e.setlist?.sets?.set ?? []) for (const s of set.song ?? []) if (!s.tape) songs.push(s);
+    if (songs.some((s) => s.name?.trim())) setlistOf.set(`${e.concertId}|${normalizeArtistName(e.artistName)}`, songs);
   }
 
   // Acts and their nights, billings merged into the canonical act.
@@ -186,6 +188,7 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
       act.nightByDate.set(c.date, i);
       const who = whoOf(c);
       act.nights.push({ d: c.date, ...(who ? { who } : {}), billing, venue: c.venue, city: c.city, role, setlist: !!setlist, photos: photos.get(`${c.date}|${billing}`) ?? [] });
+      if (act.nights[i].photos.length) act.nights[i].as = name;
     } else {
       // Two billings of one act on one night: one night, headlining if either was.
       const n = act.nights[i];
@@ -193,17 +196,24 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
       // Two shows on one date that disagree about who went: say nothing rather than pick one.
       if (n.who !== whoOf(c)) delete n.who;
       n.setlist ||= !!setlist;
-      if (!n.photos.length) n.photos = photos.get(`${c.date}|${billing}`) ?? [];
+      if (!n.photos.length) {
+        n.photos = photos.get(`${c.date}|${billing}`) ?? [];
+        if (n.photos.length) n.as = name;
+      }
     }
-    for (const s of setlist ?? []) {
-      const title = s.name!.trim();
+    for (const [j, s] of (setlist ?? []).entries()) {
+      const title = s.name?.trim();
+      if (!title) continue;
       const k = titleKeys(title);
       if (!k.length) {
         problems.push({ kind: "no-key", what: `${name} — "${title}" (${c.date})` });
         continue;
       }
-      const song = act.songs.get(title) ?? { n: title, k, nk: nearKeys(title), on: [], album: albumFor(inp, name, title) };
-      if (!song.on.includes(i)) song.on.push(i);
+      const song = act.songs.get(title) ?? { n: title, k, nk: nearKeys(title), on: [], at: [] as Place[], album: albumFor(inp, name, title) };
+      if (!song.on.includes(i)) {
+        song.on.push(i);
+        song.at!.push([j + 1, setlist!.length]);
+      }
       act.songs.set(title, song);
     }
   }
@@ -232,18 +242,20 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
   // Covers: songs by an act that someone else played, filed under the original act's key.
   const coverRows = new Map<string, CoverRow[]>();
   for (const { c, billing, name } of billingInfo) {
-    for (const s of setlistOf.get(`${c.id}|${billing}`) ?? []) {
+    const setlist = setlistOf.get(`${c.id}|${billing}`) ?? [];
+    for (const [j, s] of setlist.entries()) {
       const original = s.cover?.name?.trim();
-      if (!original) continue;
+      const title = s.name?.trim();
+      if (!original || !title) continue;
       const key = actKey(original);
       if (!key) continue;
       const originalAct = keyToAct.get(key);
       if (originalAct && originalAct === canon(billing)) continue; // an act playing its own song
-      const k = titleKeys(s.name!.trim());
+      const k = titleKeys(title);
       if (!k.length) continue;
       const list = coverRows.get(key) ?? [];
       const who = whoOf(c);
-      const row: CoverRow = { n: s.name!.trim(), ...(who ? { who } : {}), k, by: name, bySlug: canon(billing), d: c.date, venue: c.venue, city: c.city, photos: photos.get(`${c.date}|${billing}`) ?? [] };
+      const row: CoverRow = { n: title, ...(who ? { who } : {}), k, by: name, bySlug: canon(billing), d: c.date, venue: c.venue, city: c.city, at: [j + 1, setlist.length], photos: photos.get(`${c.date}|${billing}`) ?? [] };
       if (!list.some((r) => r.n === row.n && r.bySlug === row.bySlug && r.d === row.d)) list.push(row);
       coverRows.set(key, list);
     }
@@ -252,9 +264,11 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
   const files: Record<string, unknown> = {};
   for (const act of acts.values()) {
     const names = [...act.billingNames.values()];
+    const name = act.billingNames.get(act.slug) ?? names[0];
+    for (const n of act.nights) if (n.as === name) delete n.as;
     const file: ActFile = {
       slug: act.slug,
-      name: act.billingNames.get(act.slug) ?? names[0],
+      name,
       names,
       nights: act.nights,
       songs: [...act.songs.values()].sort((a, b) => a.n.localeCompare(b.n)),

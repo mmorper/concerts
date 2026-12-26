@@ -5,12 +5,14 @@ import UIKit
 ///
 /// The record screen only displays. The Pi listener identifies the song, the Worker looks it up
 /// and writes every word, and this app lays the result out, exactly as the web page at
-/// /now-spinning does. The remote does three things:
+/// /now-spinning does. The remote does four things:
 /// - Choosing a record, while nothing plays (RestingView): three to pick from, and the whole shelf.
 /// - The monthly recaps, from there: Play/Pause plays the newest, Up raises the shelf of every month
 ///   (RecapShelf).
 /// - Adding a record to the owner's collection (AddToShelf): Select, when the song playing comes
 ///   from one that isn't in it. Once that record is over, it's asked.
+/// - Looking through the photos from the nights behind the song (PhotoBrowser): left and right along
+///   the thumbnails, Select for the whole photo.
 /// A record always wins: when a song is identified, all of that closes and the song is shown.
 @main
 struct NowSpinningApp: App {
@@ -77,6 +79,7 @@ private struct RootView: View {
     /// The recaps' shelf is up.
     @State private var shelf = false
     @State private var playing: Recap?
+    @State private var browser = PhotoBrowser()
     /// Focus on the idle stage, handed back when the shelf closes: like the shelf opening, tvOS
     /// doesn't move it there by itself.
     @FocusState private var stageFocused: Bool
@@ -101,8 +104,8 @@ private struct RootView: View {
     /// The stage takes the remote only when there is something for it to do, so that otherwise Menu
     /// still leaves the app as before.
     private var stageListens: Bool {
-        guard !shelf, !desk.isOpen, !isResting else { return false }
-        return isIdle ? !library.recaps.isEmpty : nowOffer != nil
+        guard !shelf, !desk.isOpen, !isResting, browser.mode == .resting else { return false }
+        return isIdle ? !library.recaps.isEmpty : nowOffer != nil || !browser.photos.isEmpty
     }
 
     private var readyLine: String? {
@@ -112,16 +115,25 @@ private struct RootView: View {
 
     var body: some View {
         ZStack {
-            StageView(display: display, recapReady: shelf ? nil : readyLine, newRecord: nowOffer?.line)
-                .focusable(stageListens)
-                .focusEffectDisabled()
-                .focused($stageFocused)
-                .onTapGesture {
-                    guard stageListens, let offer = nowOffer else { return }
-                    withAnimation(.easeOut(duration: 0.3)) { desk.open(offer, fromIdle: false) }
-                }
-                .onPlayPauseCommand(perform: playNewest)
-                .onMoveCommand { if $0 == .up { raiseRecaps() } }
+            StageView(display: display, recapReady: shelf ? nil : readyLine, newRecord: nowOffer?.line, browser: browser)
+            // The stage's focus, beside it and not around it: the thumbnails in it take focus themselves,
+            // and it is gone while they have it.
+            if stageListens {
+                Color.clear
+                    .contentShape(Rectangle())
+                    .ignoresSafeArea()
+                    .focusable()
+                    .focusEffectDisabled()
+                    .focused($stageFocused)
+                    .onTapGesture {
+                        guard let offer = nowOffer else { return browser.wake() }
+                        withAnimation(.easeOut(duration: 0.3)) { desk.open(offer, fromIdle: false) }
+                    }
+                    .onPlayPauseCommand(perform: playNewest)
+                    .onMoveCommand { direction in
+                        if direction == .up { raiseRecaps() } else if !isIdle { browser.wake() }
+                    }
+            }
             if isResting {
                 RestingView(library: records, line: restingLine, isActive: !shelf && !desk.isOpen && playing == nil, openRecaps: raiseRecaps)
                     .onPlayPauseCommand(perform: playNewest)
@@ -169,6 +181,11 @@ private struct RootView: View {
                 stageFocused = true
             }
         }
+        .task(id: browser.presses) {
+            guard browser.mode != .resting else { return }
+            try? await Task.sleep(for: browser.mode == .open ? PhotoBrowser.openPatience : PhotoBrowser.choosingPatience)
+            if !Task.isCancelled { withAnimation(.easeOut(duration: 0.35)) { browser.rest() } }
+        }
         .onChange(of: display.shelf, initial: true) { _, shelf in desk.received(shelf) }
         // A record added here belongs on the shelf he browses.
         .onChange(of: display.shelf?.count) { records.refresh() }
@@ -182,6 +199,7 @@ private struct RootView: View {
         // A record always wins.
         .onChange(of: display.screen) { _, screen in
             if case .idle = screen {
+                browser.show([])
                 records.refresh()
                 return
             }
@@ -213,6 +231,7 @@ private struct RootView: View {
     /// What Menu closes. Nil when nothing is open, so that it leaves the app.
     private var exit: (() -> Void)? {
         if desk.isOpen { return { desk.back() } }
+        if browser.mode != .resting { return { browser.back() } }
         if shelf { return { withAnimation(.easeIn(duration: 0.25)) { shelf = false } } }
         if isResting, records.canGoBack { return { records.back() } }
         return nil

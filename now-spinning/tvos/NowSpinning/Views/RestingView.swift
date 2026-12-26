@@ -412,7 +412,7 @@ private struct Spine: View {
 // MARK: - Buttons
 
 /// Only what's inside it: the label shows its own focus.
-private struct BareButton: ButtonStyle {
+struct BareButton: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View { configuration.label }
 }
 

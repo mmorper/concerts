@@ -8,11 +8,12 @@ struct StageView: View {
     var recapReady: String? = nil
     /// "New record? Looks like …", with the song that's playing.
     var newRecord: String? = nil
+    var browser = PhotoBrowser()
 
     var body: some View {
         GeometryReader { geo in
             let scale = min(geo.size.width / Theme.stageSize.width, geo.size.height / Theme.stageSize.height)
-            Stage(display: display, recapReady: recapReady, newRecord: newRecord)
+            Stage(display: display, recapReady: recapReady, newRecord: newRecord, browser: browser)
                 .frame(width: Theme.stageSize.width, height: Theme.stageSize.height)
                 .scaleEffect(scale)
                 .position(x: geo.size.width / 2, y: geo.size.height / 2)
@@ -26,6 +27,7 @@ private struct Stage: View {
     let display: Display
     let recapReady: String?
     let newRecord: String?
+    let browser: PhotoBrowser
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -34,9 +36,9 @@ private struct Stage: View {
             case .idle(let notice):
                 IdleView(notice: notice, recapReady: recapReady)
             case .unmatched:
-                NowPlaying(content: .unmatched, flipped: display.flipped, faded: false, change: display.trackChange)
+                NowPlaying(content: .unmatched, flipped: display.flipped, faded: false, change: display.trackChange, browser: browser)
             case .track(let track):
-                NowPlaying(content: .track(track), flipped: display.flipped, faded: display.faded, change: display.trackChange, newRecord: newRecord)
+                NowPlaying(content: .track(track), flipped: display.flipped, faded: display.faded, change: display.trackChange, newRecord: newRecord, browser: browser)
             }
         }
         .frame(width: Theme.stageSize.width, height: Theme.stageSize.height)
@@ -146,9 +148,11 @@ private struct NowPlaying: View {
     /// Changes when a different track arrives: replays the record's slide and the text's entrance.
     let change: Int
     var newRecord: String? = nil
+    let browser: PhotoBrowser
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var photoIndex = 0
+    /// Set as he moves between the thumbnails and the photo: tvOS doesn't move focus into a view that
+    /// has just appeared (RecapShelf).
+    @FocusState private var spot: PhotoSpot?
 
     private var track: Track? {
         if case .track(let t) = content { return t }
@@ -159,8 +163,52 @@ private struct NowPlaying: View {
     private var hue: Double { track?.accentHue ?? 255 }
 
     var body: some View {
+        let isOpen = browser.mode == .open
         ZStack(alignment: .topLeading) {
-            PhotoBackdrop(photos: photos, index: photoIndex)
+            PhotoBackdrop(photos: photos, index: browser.at, quick: browser.mode != .resting)
+            screen
+                .opacity(isOpen ? 0 : 1)
+                .animation(.easeOut(duration: 0.35), value: isOpen)
+            if let track {
+                PhotoScreen(browser: browser, title: track.title, isOpen: isOpen, spot: $spot)
+            }
+        }
+        .onChange(of: change, initial: true) { browser.show(photos) }
+        .onChange(of: spot) { _, spot in
+            if case .thumb(let id) = spot { browser.choose(id) }
+        }
+        .task(id: browser.mode) {
+            guard browser.mode != .resting else { return }
+            // Again once a photo has faded away, should tvOS have passed over the first.
+            for wait in [50, 400] {
+                try? await Task.sleep(for: .milliseconds(wait))
+                guard !Task.isCancelled, let photo = browser.photo else { return }
+                if browser.mode == .open { spot = .photo } else if !thumbHasFocus { spot = .thumb(photo.id) }
+            }
+        }
+        .task(id: Turning(change: change, resting: browser.mode == .resting)) {
+            // Background photos crossfade every 7 s.
+            guard browser.mode == .resting, photos.count > 1 else { return }
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(7))
+                guard !Task.isCancelled else { return }
+                browser.turn()
+            }
+        }
+    }
+
+    private var thumbHasFocus: Bool {
+        if case .thumb = spot { return true }
+        return false
+    }
+
+    private struct Turning: Equatable {
+        let change: Int
+        let resting: Bool
+    }
+
+    private var screen: some View {
+        ZStack(alignment: .topLeading) {
             Veil(flipped: flipped)
             // With no photos, the room takes its colour from the record.
             Glow(color: glowColor,
@@ -171,25 +219,16 @@ private struct NowPlaying: View {
             Deck(content: content, flipped: flipped, change: change)
                 .place(x: flipped ? 1920 - 120 - 620 : 120, y: 150, width: 620, height: 620)
 
-            InfoColumn(content: content, newRecord: newRecord)
+            InfoColumn(content: content, newRecord: newRecord, offerSelected: browser.mode == .resting)
                 .id(change)
                 .opacity(faded ? 0.2 : 1)
                 .animation(.easeInOut(duration: 1.2), value: faded)
                 .place(x: flipped ? 110 : 930, y: 150, width: 880, height: 820)
 
-            Strip(track: track, photos: photos, index: photoIndex, flipped: flipped, faded: faded)
+            Strip(track: track, browser: browser, spot: $spot, thumbHasFocus: thumbHasFocus, flipped: flipped, faded: faded && browser.mode == .resting)
                 .place(x: flipped ? 110 : 120, y: 1080 - 70 - 140, width: 1690, height: 140, alignment: .bottomLeading)
         }
-        .task(id: change) {
-            // Background photos crossfade every 7 s.
-            photoIndex = 0
-            guard photos.count > 1 else { return }
-            while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(7))
-                guard !Task.isCancelled else { return }
-                photoIndex = (photoIndex + 1) % photos.count
-            }
-        }
+        .frame(width: Theme.stageSize.width, height: Theme.stageSize.height)
     }
 
     private var glowColor: Color {
@@ -202,19 +241,29 @@ private struct NowPlaying: View {
 private struct PhotoBackdrop: View {
     let photos: [Track.Photo]
     let index: Int
+    /// He is moving through them, and not waiting for them to turn.
+    let quick: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// The one showing and those either side of it, round the ends: a night can have twenty.
+    private var near: [(offset: Int, element: Track.Photo)] {
+        photos.enumerated().filter { i, _ in
+            let away = abs(i - index)
+            return min(away, photos.count - away) <= 1
+        }
+    }
 
     var body: some View {
         ZStack {
-            ForEach(Array(photos.enumerated()), id: \.element.id) { i, photo in
-                FocalImage(url: photo.url, fx: photo.fx, fy: photo.fy)
+            ForEach(near, id: \.element.id) { i, photo in
+                FocalImage(url: photo.url, fx: photo.fx, fy: photo.fy, detail: .small)
                     .frame(width: 2000, height: 1160)
                     .blur(radius: 22)
                     .saturation(1.2)
                     .colorMultiply(Color(white: 0.55))
                     .scaleEffect(1.08)
                     .opacity(i == index ? 1 : 0)
-                    .animation(reduceMotion ? nil : .easeInOut(duration: 2.2), value: index)
+                    .animation(reduceMotion ? nil : .easeInOut(duration: quick ? 0.6 : 2.2), value: index)
             }
         }
         .frame(width: 1920, height: 1080)
@@ -424,6 +473,8 @@ private struct Rings: View {
 private struct InfoColumn: View {
     let content: NowPlaying.Content
     let newRecord: String?
+    /// The remote is on the offer, and not among the photos.
+    let offerSelected: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shown = false
@@ -455,7 +506,7 @@ private struct InfoColumn: View {
                         .padding(.top, 8)
                 }
                 if let newRecord {
-                    NewRecordLine(text: newRecord)
+                    NewRecordLine(text: newRecord, selected: offerSelected)
                         .padding(.top, 26)
                         .transition(.opacity)
                 }
@@ -498,20 +549,22 @@ private struct Kicker: View {
     }
 }
 
-/// The offer to add the record that's playing. The button is the screen's only one, so it's drawn as
-/// ShelfButton is with focus; the stage itself hears the press (RootView), because this column is
-/// rebuilt with every song and would drop the focus.
+/// The offer to add the record that's playing. It's drawn as ShelfButton is, with focus unless he is
+/// among the photos; the stage itself hears the press (RootView), because this column is rebuilt with
+/// every song and would drop the focus.
 private struct NewRecordLine: View {
     let text: String
+    let selected: Bool
 
     var body: some View {
         HStack(spacing: 16) {
             Text("Add to collection")
                 .font(Theme.sans(26, .semibold))
-                .foregroundStyle(ShelfButton.focusedInk)
+                .foregroundStyle(selected ? ShelfButton.focusedInk : Theme.ink)
                 .padding(.horizontal, 24)
                 .padding(.vertical, 9)
-                .background(.white, in: Capsule())
+                .background(selected ? Color.white : Theme.ink.opacity(0.16), in: Capsule())
+                .animation(.easeOut(duration: 0.16), value: selected)
                 .fixedSize()
             Text(text)
                 .font(Theme.sans(28))
@@ -648,14 +701,14 @@ private struct Nights: View {
 
 private struct Strip: View {
     let track: Track?
-    let photos: [Track.Photo]
-    let index: Int
+    let browser: PhotoBrowser
+    let spot: FocusState<PhotoSpot?>.Binding
+    let thumbHasFocus: Bool
     let flipped: Bool
     let faded: Bool
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 22) {
+        HStack(alignment: .bottom, spacing: browser.mode == .resting ? 22 : 36) {
             if flipped {
                 Brand(alignment: .leading)
                 Spacer(minLength: 0)
@@ -670,42 +723,24 @@ private struct Strip: View {
         }
     }
 
-    private var thumbs: some View {
-        HStack(spacing: 14) {
-            ForEach(Array(photos.enumerated()), id: \.element.id) { i, photo in
-                thumbnail(photo)
-                    .frame(width: 104, height: 130)
-                    .clipShape(RoundedRectangle(cornerRadius: 6))
-                    .overlay(RoundedRectangle(cornerRadius: 6).stroke(.white.opacity(i == index ? 0.8 : 0), lineWidth: 2))
-                    .shadow(color: .black.opacity(0.5), radius: 15, y: 10)
-                    .opacity(i == index ? 1 : 0.55)
-                    .offset(y: i == index ? -6 : 0)
-                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.6), value: index)
-            }
-        }
-        .opacity(faded ? 0 : 1)
-        .animation(.easeInOut(duration: 1.2), value: faded)
-    }
-
-    /// Mike's 4:5 crop, exactly; around the focal point if the Worker sent no box.
-    @ViewBuilder private func thumbnail(_ photo: Track.Photo) -> some View {
-        if let box = photo.thumb {
-            BoxImage(url: photo.url, box: box)
-        } else {
-            FocalImage(url: photo.url, fx: photo.fx, fy: photo.fy)
+    @ViewBuilder private var thumbs: some View {
+        if !browser.photos.isEmpty {
+            ThumbRow(browser: browser, spot: spot, hasFocus: thumbHasFocus)
+                .opacity(faded ? 0 : 1)
+                .animation(.easeInOut(duration: 1.2), value: faded)
         }
     }
 
     @ViewBuilder private var caption: some View {
         Group {
-            if !photos.isEmpty {
-                let parts = photos[min(index, photos.count - 1)].caption.components(separatedBy: " · ")
+            if let photo = browser.photo {
                 VStack(alignment: flipped ? .trailing : .leading, spacing: 0) {
                     Text("From the night")
                     HStack(spacing: 0) {
-                        Text(parts.first ?? "").font(Theme.sans(22, .semibold)).foregroundStyle(Theme.ink)
-                        if parts.count > 1 { Text(" · " + parts.dropFirst().joined(separator: " · ")) }
+                        Text(photo.date).font(Theme.sans(22, .semibold)).foregroundStyle(Theme.ink)
+                        if !photo.venue.isEmpty { Text(" · " + photo.venue) }
                     }
+                    if browser.mode != .resting { Text(browser.place) }
                 }
             } else if let track, track.screen != nil, !track.nights.isEmpty {
                 Text("No photos from these nights yet")

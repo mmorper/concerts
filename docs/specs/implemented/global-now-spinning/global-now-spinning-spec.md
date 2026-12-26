@@ -311,9 +311,9 @@ The exact shapes live in code, not here: **`workers/now-spinning/src/types.ts`**
 - `manifest.json`: `v`, `generatedAt`, `rules`, `acts` (the `actKey` of every billing name → the
   act's file slug), `covers` (the `actKey`s with a covers file), `ambiguous`, `problems`.
 - `acts/<slug>.json`: the act's display `name`, every billing `names`, its `nights` (date, billing,
-  venue, city, opener or headliner, whether there's a setlist, up to 3 photos with focal points),
+  venue, city, opener or headliner, whether there's a setlist, all its photos with focal points),
   and its `songs` (the setlist's spelling, strict keys `k`, near-miss keys `nk`, the nights it was
-  played `on`, and its album).
+  played `on` and its place in each night's set, and its album).
 - `covers/<actKey>.json`: `rows`, each a song by that act someone else played at a show Mike was
   at: the song, its keys, the performer, the night and its photos.
 
@@ -501,10 +501,12 @@ interface NowSpinningState {
     nights: { date: string; dateLabel: string; text: string; hasPhotos: boolean }[]; // max 4, newest first
                                              // hasPhotos is sent but no display draws it (2026-11-24)
     moreNights: number;
-    photos: {                                // absolute URLs, max 5
+    photos: {                                // absolute URLs, max 24, newest night first
       url: string; caption: string;
       fx: number; fy: number;                // focal point: the centre of Mike's crop (the backdrop)
       thumb?: { x: number; y: number; w: number; h: number }; // the thumbnail's 4:5 box, 0–1 of the image
+      artist: string; city: string;          // who is in it, and where, for the photo on its own
+      song?: string;                         // "Song 2 of 21 that night": where this track came in that set
     }[];
     accentHue: number;                       // hue() from the mock, for the generated sleeve and glow
   };
@@ -874,7 +876,7 @@ laptop, a phone or an iPad.
   scaled to fit. Colours match the site's dark scenes (`.claude/skills/design-system/SKILL.md`).
 - Motion: record at 33⅓ rpm (1.8 s a turn), slide-out and back on a new track (0.9 s), text
   fade-up (0.9 s), background photos crossfade every 7 s. Honour `prefers-reduced-motion`.
-- Photos keep the crop Mike chose. The strip's thumbnails are 4:5 (104×130) and show `thumb`
+- Photos keep the crop Mike chose. The page shows the first five. The strip's thumbnails are 4:5 (104×130) and show `thumb`
   exactly: his crop from the media pipeline, widened to 4:5 where the photo allows, so nothing
   he framed is cut. The blurred full-screen backdrop is centred on `fx`/`fy`. A photo without
   `thumb` (an older Worker) crops its thumbnail around `fx`/`fy`.
@@ -969,7 +971,10 @@ TV's home screen). SwiftUI, tvOS 26, bundle `org.morperhaus.nowspinning`.
   is a single personal build.
 - `isIdleTimerDisabled` is set while `kind` is `track`, `gap` or `unmatched`, and cleared on
   `idle`, so the Apple TV's own screensaver takes over when nothing is playing.
-- The Menu button exits. Nothing else is interactive.
+- The Menu button exits, or goes one step back. What else the remote does is in
+  `now-spinning/tvos/README.md`.
+- Three thumbnails show at a time. Left and right move along them all, and Select shows one whole, with its night
+  beside it (2026-12-26; approved mockup, "details beside the photo").
 - Reduce Motion in tvOS turns the motion off.
 
 **App icon.** The same network mark the site and its social accounts use. It is not redrawn.

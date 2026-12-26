@@ -36,6 +36,20 @@ While nothing plays, once the Worker has sent the owner's records
 
 A song being identified closes all of it.
 
+## The remote: the night's photos
+
+While a song with photos plays, the thumbnails along the bottom turn by themselves until he picks
+them up:
+
+| Where | The remote |
+|---|---|
+| The song | Left, right or Down (or Select, with no "Add to collection" showing) picks up the photo that's showing |
+| The thumbnails | Left and right along them, three at a time. Select shows one whole. Up or Menu goes back to the song |
+| One photo | Left and right for the others. Menu goes back to the thumbnails |
+
+Without a press the thumbnails settle after 15 seconds, and a photo after two minutes. The next song
+closes them, unless the photo goes with that song too.
+
 ## The remote: monthly recaps
 
 On the idle screen, once the Worker lists any recaps
@@ -66,7 +80,7 @@ Once the record is over, the app asks by itself, once: Add it, Not now (until it
 While a record plays, two minutes without a press brings its screen back.
 
 `NowSpinningUITests` drives these screens with the remote in the Simulator. To look at one yourself,
-launch with `-demo new-record`, `-demo idle-waiting` or `-demo idle` (Debug builds only); nothing is sent anywhere.
+launch with `-demo new-record`, `-demo seen-cover` (photos), `-demo new-record-photos`, `-demo idle-waiting` or `-demo idle` (Debug builds only); nothing is sent anywhere.
 
 ## Previews
 
@@ -85,6 +99,7 @@ load from the site, so the Mac needs a network connection.
 | `NowSpinning/Model/Display.swift` | What's on screen: mirroring each new record, the gap fade, keeping the Apple TV awake |
 | `NowSpinning/Model/Recaps.swift` | The recap list (hourly, display token) and how far each was watched |
 | `NowSpinning/Model/ShelfDesk.swift`, `Views/AddToShelf.swift` | Adding a record: where he is in the questions and what is sent, and the screens |
+| `NowSpinning/Model/PhotoBrowser.swift`, `Views/PhotoViews.swift` | The night's photos: where he is among them, and the thumbnails and the whole photo |
 | `NowSpinning/Model/RecordLibrary.swift`, `Views/RestingView.swift` | The owner's records (hourly, display token) and where he is among them, and the screens while nothing plays |
 | `NowSpinning/Views/RecapShelf.swift`, `RecapPlayer.swift` | The episode shelf, and Apple's player with its Episodes tab and Next action |
 | `NowSpinning/Model/Room.swift` | The WebSocket with its heartbeat (ping every 30 s), polling every 10 s while it's down, and the token |

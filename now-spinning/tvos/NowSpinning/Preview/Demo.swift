@@ -1,6 +1,8 @@
 #if DEBUG
 import Foundation
 
+/// `-demo <state>,<state>` moves on to the next one every 20 seconds.
+///
 /// `-demo <state>` on launch shows one of the contract's examples, with nobody to talk to: answers
 /// succeed on the spot and go nowhere. While nothing plays, the records are invented ones. For the UI tests, and for looking at a screen in the Simulator.
 @MainActor
@@ -11,7 +13,14 @@ struct Demo {
 
     static var fromLaunch: Demo? {
         guard let name = UserDefaults.standard.string(forKey: "demo") else { return nil }
-        let display = Fixtures.display(name)
+        let states = name.components(separatedBy: ",")
+        let display = Fixtures.display(states[0])
+        Task {
+            for next in states.dropFirst() {
+                try? await Task.sleep(for: .seconds(20))
+                display.apply(Fixtures.all[next] ?? .idle)
+            }
+        }
         let count = display.shelf?.count ?? 0
         return Demo(display: display, desk: ShelfDesk { _, answer in
             switch answer {

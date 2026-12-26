@@ -85,6 +85,39 @@ describe("Now Spinning index (real data)", () => {
     for (const a of acts) for (const n of a.nights) for (const p of n.photos) expect(published.has(p.u), p.u).toBe(true);
   });
 
+  it("carries every published photo of every act on every night", () => {
+    const media = readInputs(DATA).media.filter((m) => m.kind === "image" && m.subject === "artist" && m.artistNormalized);
+    const sent = new Set(acts.flatMap((a) => a.nights).flatMap((n) => n.photos).map((p) => p.u));
+    expect(media.filter((m) => !sent.has(m.url)).map((m) => m.url)).toEqual([]);
+  });
+
+  it("places every song in its night's set", () => {
+    const check = (at: number[] | undefined, what: string) => {
+      expect(at, what).toHaveLength(2);
+      expect(at![0] >= 1 && at![0] <= at![1], what).toBe(true);
+    };
+    for (const a of acts) for (const s of a.songs) {
+      expect(s.at, `${a.slug} "${s.n}"`).toHaveLength(s.on.length);
+      for (const at of s.at!) check(at, `${a.slug} "${s.n}"`);
+    }
+    for (const c of covers) for (const r of c.rows) check(r.at, `${r.by} "${r.n}"`);
+  });
+
+  it("counts a song nobody could name in the set, without listing it", () => {
+    // Fishbone's 2010-02-22 setlist has one song with an empty name, before the last.
+    const inputs = readInputs(DATA);
+    const show = inputs.concerts.find((c) => c.date === "2010-02-22")!;
+    const played = inputs.setlists.find((s) => s.concertId === show.id && s.artistName === "Fishbone")!
+      .setlist!.sets!.set!.flatMap((s) => s.song ?? []).filter((s) => !s.tape);
+    expect(played.some((s) => !s.name?.trim())).toBe(true);
+    const act = acts.find((a) => a.slug === "fishbone")!;
+    const night = act.nights.findIndex((n) => n.d === show.date);
+    const song = act.songs.find((s) => s.n === "Party at Ground Zero")!;
+    const place = played.findIndex((s) => s.name === "Party at Ground Zero") + 1;
+    expect(song.at![song.on.indexOf(night)]).toEqual([place, played.length]);
+    expect(act.songs.every((s) => s.n)).toBe(true);
+  });
+
   it("gives every photo a 4:5 thumbnail box inside the image, around the centre of Mike's crop", () => {
     const media = new Map(readInputs(DATA).media.map((m) => [m.url, m]));
     for (const a of acts) {
