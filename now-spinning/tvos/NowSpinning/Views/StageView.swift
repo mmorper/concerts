@@ -195,6 +195,11 @@ private struct NowPlaying: View {
         }
     }
 
+    private var thumbHasFocus: Bool {
+        if case .thumb = spot { return true }
+        return false
+    }
+
     private struct Turning: Equatable {
         let change: Int
         let resting: Bool
@@ -218,7 +223,7 @@ private struct NowPlaying: View {
                 .animation(.easeInOut(duration: 1.2), value: faded)
                 .place(x: flipped ? 110 : 930, y: 150, width: 880, height: 820)
 
-            Strip(track: track, browser: browser, spot: $spot, flipped: flipped, faded: faded && browser.mode == .resting)
+            Strip(track: track, browser: browser, spot: $spot, thumbHasFocus: thumbHasFocus, flipped: flipped, faded: faded && browser.mode == .resting)
                 .place(x: flipped ? 110 : 120, y: 1080 - 70 - 140, width: 1690, height: 140, alignment: .bottomLeading)
         }
         .frame(width: Theme.stageSize.width, height: Theme.stageSize.height)
@@ -696,6 +701,7 @@ private struct Strip: View {
     let track: Track?
     let browser: PhotoBrowser
     let spot: FocusState<PhotoSpot?>.Binding
+    let thumbHasFocus: Bool
     let flipped: Bool
     let faded: Bool
 
@@ -717,7 +723,7 @@ private struct Strip: View {
 
     @ViewBuilder private var thumbs: some View {
         if !browser.photos.isEmpty {
-            ThumbRow(browser: browser, spot: spot)
+            ThumbRow(browser: browser, spot: spot, hasFocus: thumbHasFocus)
                 .opacity(faded ? 0 : 1)
                 .animation(.easeInOut(duration: 1.2), value: faded)
         }

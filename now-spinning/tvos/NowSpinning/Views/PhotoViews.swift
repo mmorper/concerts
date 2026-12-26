@@ -12,6 +12,9 @@ enum PhotoSpot: Hashable {
 struct ThumbRow: View {
     let browser: PhotoBrowser
     let spot: FocusState<PhotoSpot?>.Binding
+    /// One of the thumbnails has focus. Until then only the selected one can take it: tvOS would pick
+    /// its own. Passed in, because this view isn't drawn again when only the binding's value changes.
+    let hasFocus: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -24,12 +27,6 @@ struct ThumbRow: View {
     private var first: Int { min(max(browser.at - 1, 0), browser.photos.count - shown) }
     private var width: CGFloat { CGFloat(shown) * step - (step - size.width) }
 
-    /// Until the selected one has focus, only it can take it: tvOS would pick its own.
-    private var placed: Bool {
-        if case .thumb = spot.wrappedValue { return true }
-        return false
-    }
-
     var body: some View {
         ZStack {
             ForEach(Array(browser.photos.enumerated()), id: \.element.id) { i, photo in
@@ -39,7 +36,7 @@ struct ThumbRow: View {
                 }
                 .buttonStyle(BareButton())
                 .focused(spot, equals: .thumb(photo.id))
-                .disabled(browser.mode != .choosing || !(on || placed))
+                .disabled(browser.mode != .choosing || !(on || hasFocus))
                 .onMoveCommand { if $0 == .up { browser.rest() } }
                 .accessibilityLabel("Photo \(i + 1) of \(browser.photos.count)")
                 .opacity(i >= first && i < first + shown ? 1 : 0)

@@ -18,6 +18,7 @@ final class PhotosTests: RemoteTestCase {
         for _ in 1..<7 { press(.left) }
         XCTAssertEqual(focused, "Photo 1 of 7")
         press(.right)
+        XCTAssertEqual(focused, "Photo 2 of 7")
         press(.right)
         XCTAssertEqual(focused, "Photo 3 of 7")
         shot("21-photos-choosing")

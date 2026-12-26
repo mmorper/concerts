@@ -116,22 +116,24 @@ private struct RootView: View {
     var body: some View {
         ZStack {
             StageView(display: display, recapReady: shelf ? nil : readyLine, newRecord: nowOffer?.line, browser: browser)
-            // The stage's focus, beside it and not around it: the thumbnails in it take focus themselves.
-            Color.clear
-                .contentShape(Rectangle())
-                .ignoresSafeArea()
-                .focusable(stageListens)
-                .focusEffectDisabled()
-                .focused($stageFocused)
-                .onTapGesture {
-                    guard stageListens else { return }
-                    guard let offer = nowOffer else { return browser.wake() }
-                    withAnimation(.easeOut(duration: 0.3)) { desk.open(offer, fromIdle: false) }
-                }
-                .onPlayPauseCommand(perform: playNewest)
-                .onMoveCommand { direction in
-                    if direction == .up { raiseRecaps() } else if !isIdle { browser.wake() }
-                }
+            // The stage's focus, beside it and not around it: the thumbnails in it take focus themselves,
+            // and it is gone while they have it.
+            if stageListens {
+                Color.clear
+                    .contentShape(Rectangle())
+                    .ignoresSafeArea()
+                    .focusable()
+                    .focusEffectDisabled()
+                    .focused($stageFocused)
+                    .onTapGesture {
+                        guard let offer = nowOffer else { return browser.wake() }
+                        withAnimation(.easeOut(duration: 0.3)) { desk.open(offer, fromIdle: false) }
+                    }
+                    .onPlayPauseCommand(perform: playNewest)
+                    .onMoveCommand { direction in
+                        if direction == .up { raiseRecaps() } else if !isIdle { browser.wake() }
+                    }
+            }
             if isResting {
                 RestingView(library: records, line: restingLine, isActive: !shelf && !desk.isOpen && playing == nil, openRecaps: raiseRecaps)
                     .onPlayPauseCommand(perform: playNewest)
