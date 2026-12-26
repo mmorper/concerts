@@ -23,8 +23,12 @@ const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; ch
     for (const k of Object.keys(screens)) {
       const tab = await browser.newPage(), hero = k === "hold";
       await tab.setViewport({ width: 1920, height: 1080, deviceScaleFactor: hero ? 2 : 1 });
+      const images = [];
+      tab.on("requestfinished", (q) => q.resourceType() === "image" && images.push(q.response().status()));
+      tab.on("requestfailed", (q) => q.resourceType() === "image" && images.push(0));
       await tab.goto(`http://127.0.0.1:${server.address().port}/film-screen?s=${k}`, { waitUntil: "networkidle2", timeout: 40000 });
       await new Promise((r) => setTimeout(r, 3500));
+      if (!images.length || images.some((s) => !s || s >= 400)) throw new Error(`The ${k} screen has a missing picture (${images.join(", ") || "none loaded"})`);
       await tab.screenshot({ path: at("tv", `${k}.jpg`), type: "jpeg", quality: 92 });
       if (!hero) continue;
       await tab.frames()[1].addStyleTag({ content: ".deck,.info,.strip{opacity:0!important;transition:none!important}" });

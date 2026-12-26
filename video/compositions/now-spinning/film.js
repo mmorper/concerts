@@ -12,7 +12,7 @@
         year: [70, 700, 330], when: [80, 1175, 56], base: 1120,
         photo: [0, 0, 1080, 1920], fade: "linear-gradient(#000 60%,transparent 96%)", year2: [70, 980, 330], when2: [80, 1452, 56], cap6: [80, 1536, 920, 62, "left"], base2: 1400,
         tv: [40, 700, 1000], push: [-928, 330, 2040], cap7: [80, 250, 920, 118, "left"],
-        cap8: [80, 190, 920, 104, "left"], three: [[280, 480, 520], [280, 860, 520], [280, 1240, 520]], lab: 48,
+        cap8: [80, 190, 920, 104, "left"], three: [[295, 480, 490], [295, 875, 490], [295, 1270, 490]], lab: 48,
         ring: [540, 860, 490], close: [660, 104, 960],
       }
     : {
@@ -114,7 +114,7 @@
   const bx = tall ? 130 : 300, bead = el(root, box(bx - 60, L.base - 60, 120, 120) + `border-radius:50%;background:radial-gradient(closest-side,#fff 0 30%,rgba(196,181,253,.45) 34% 78%,transparent 80%)`);
   const streakR = rng(5), streaks = Array.from({ length: 26 }, () => el(root, box(0, streakR() * H, 260 + streakR() * 620, 3 + streakR() * 4) + `border-radius:4px;background:linear-gradient(90deg,transparent,${V})`));
 
-  // The TV: the app's own screen, shown a part at a time (tv/ comes from prepare.sh).
+  // The TV: the app's own screen, shown a part at a time (tv/ comes from prepare.cjs).
   const tv = el(root, "left:0;top:0;width:1920px;height:1080px;transform-origin:0 0");
   el(tv, "inset:-22px;border-radius:22px;background:#050409;box-shadow:0 0 260px 50px rgba(124,92,230,.5)");
   const screen = el(tv, "inset:0;overflow:hidden;background:url(tv/bg.jpg) 0 0/1920px 1080px");
@@ -123,7 +123,7 @@
   const thumb = [120, 874, 104, 130];
   const three = L.three.map(([x, y, w], i) => {
     const t = el(root, `left:${x}px;top:${y}px;width:${w}px;height:${(w * 9) / 16}px;transform-origin:50% 50%`, `<div style="inset:-8px;border-radius:10px;background:#050409;box-shadow:0 0 110px rgba(124,92,230,.45)"></div><div style="inset:0;background:url(tv/${["hold", "ring", "none"][i]}.jpg) 0 0/cover"></div>`);
-    const l = el(root, `left:${x}px;top:${y + (w * 9) / 16 + (tall ? 18 : 46)}px;width:${w}px;text-align:center;font-size:${L.lab}px;font-weight:600`, ["Twice, 42 years apart.", "Six times.", "Never. Yet."][i]);
+    const l = el(root, `left:${x}px;top:${y + (w * 9) / 16 + (tall ? 14 : 46)}px;width:${w}px;text-align:center;font-size:${L.lab}px;font-weight:600`, ["Twice, 42 years apart.", "Six times.", "Never. Yet."][i]);
     return [t, l];
   });
 
@@ -228,7 +228,7 @@
   say(c7, 37.9);
   tl.to(tv, { ...place(L.push), duration: 1.6, ease: "power2.inOut" }, tall ? 40.4 : 41); if (!tall) hush(c7, 41, 0.4);
   if (!tall) tl.to(tv, { scale: 1650 / 1920, x: 135, y: -50, duration: 2.2, ease: "none" }, 42.6);
-  else { hush(c7, 40.4, 0.4); tl.to(tv, { x: "-=18", duration: 2.6, ease: "none" }, 42); }
+  else { hush([c7, strip], 40.4, 0.4); tl.to(tv, { x: "-=18", duration: 2.6, ease: "none" }, 42); }
 
   // 0:45 Every record gets an answer
   tl.to(tv, { opacity: 0, scale: "*=0.94", duration: 0.4, ease: "power2.in" }, 44.6);

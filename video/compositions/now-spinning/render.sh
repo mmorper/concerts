@@ -4,7 +4,7 @@
 # A project may hold only one index.html, so the phone version is the same page with its sides swapped,
 # built in a scratch copy.
 set -e
-here=${0:a:h}; [[ -d $here/tv && -d $here/photos ]] || node $here/prepare.cjs
+here=${0:a:h}; node $here/prepare.cjs
 shape=${1:-landscape}; [[ $# -gt 0 ]] && shift
 out=${here:h:h}/renders; mkdir -p $out
 [[ $shape == (landscape|portrait) ]] || { print -u2 "Usage: render.sh landscape|portrait [options]"; exit 1; }
