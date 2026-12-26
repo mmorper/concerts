@@ -93,7 +93,9 @@ collection, the TV says which one it looks like and offers to add it. `suggest.t
 `guess.ts` makes the guess.
 
 - It asks at five different unplaced songs by an act while that act plays, or three once it's over.
-  The guess is the record holding most of them, with some weight for how many people own it, in the
+  A hits album's songs are partly on albums he has, so songs matched to a record of his that isn't really on
+  (fewer than three of them, or under 60% of the stretch) count too, as long as two songs are on nothing
+  he has. The guess is the record holding most of them, with some weight for how many people own it, in the
   vinyl version most people own. It comes with up to two others and, where age or colour tells the
   versions apart, one question.
 - The offer shows with the song as one line and a button, once a listen. When the record is over, the TV asks

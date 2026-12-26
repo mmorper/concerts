@@ -2,8 +2,9 @@
  * Records that were played but aren't on the shelf: noticing them, keeping the guess at what they
  * are, and the owner's answer.
  *
- * Songs that match nothing on the shelf are gathered by act and listen. Five of them while the act
- * is playing, or three once it's over, are worth a guess (guess.ts, through discogs.ts). A guess
+ * Songs that match nothing on the shelf are gathered by act and listen, with the strays among them:
+ * a hits album's songs are partly on albums he has, so some of it lands here and there on those. Five
+ * songs while the act is playing, or three once it's over, are worth a guess (guess.ts, through discogs.ts). A guess
  * becomes an offer on the TV: one line while that record plays, then a place on the idle screen's
  * list until he answers it. Nothing is added to Discogs unless he says so on the remote.
  *
@@ -20,6 +21,11 @@ import type { Offer, ShelfState } from "./types.js";
 /** Different songs before asking: while the act is still playing, and once it isn't. */
 const SONGS_LIVE = 5;
 const SONGS_OVER = 3;
+/** Of those, at least this many must be on nothing he has: strays alone are his own records. */
+const SONGS_NEW = 2;
+/** A record of his is really on if this many of its songs played, making up this much of the stretch they're in. */
+const FIRM_SONGS = 3;
+const FIRM_SHARE = 0.6;
 /** This many songs a standing guess doesn't hold are a reason to guess again from all of them. */
 const SONGS_REGUESS = 2;
 const LOOK_BACK_MS = 60 * 24 * 60 * 60_000;
@@ -85,12 +91,17 @@ const list = <T>(json: unknown): T[] => JSON.parse(String(json)) as T[];
 
 // ── Noticing ───────────────────────────────────────────────────────────────────
 
+/** `stray`: it's matched to a record of his that isn't the one playing. */
+export interface HeardSong extends Song {
+  stray?: boolean;
+}
+
 /** Songs by one act, in one listen, that need a guess. */
 export interface Wanted {
   session: number;
   acts: string[];
   artist: string;
-  songs: Song[];
+  songs: HeardSong[];
   /** "all": guess again from everything he played by them. "left": the songs no guess holds. */
   what: "all" | "left";
   /** Masters on the shelf, and releases without one as negative ids. */
@@ -102,20 +113,43 @@ export interface Wanted {
 /** Something was played, or the shelf changed: look again at the next run. */
 export const lookAgain = (sql: Sql) => setMeta(sql, "suggest_look", "1");
 
+interface HeardPlay {
+  title: string;
+  keys: string[];
+  /** The record of his it's matched to, or null. */
+  record: number | null;
+}
+
 interface Group {
   session: number;
   acts: string[];
   artists: string[];
-  songs: Song[];
+  plays: HeardPlay[];
+  songs: HeardSong[];
 }
 
-/** Unplaced songs by listen and act, newest listen first, each song once. */
+/** Which of his records were really on, among one listen's plays by one act, in play order. */
+function firmRecords(plays: HeardPlay[]): Set<number> {
+  const firm = new Set<number>();
+  for (const id of new Set(plays.map((p) => p.record))) {
+    if (id === null) continue;
+    const at = plays.flatMap((p, i) => (p.record === id ? [i] : []));
+    const count = (ps: HeardPlay[]) => new Set(ps.map((p) => p.keys[0])).size;
+    const own = count(at.map((i) => plays[i]));
+    if (own >= FIRM_SONGS && own >= FIRM_SHARE * count(plays.slice(at[0], at[at.length - 1] + 1))) firm.add(id);
+  }
+  return firm;
+}
+
+/** Songs from no record of his that was really on, by listen and act, newest listen first, each song once. */
 function unplaced(sql: Sql, sinceIso: string): Group[] {
   const groups: Group[] = [];
   const rows = sql
     .exec(
-      `SELECT p.session_id, p.title, p.shazam_artist, p.shazam_title FROM plays p LEFT JOIN play_records r ON r.play_id = p.id
-       WHERE r.play_id IS NULL AND p.session_id >= (SELECT MIN(id) FROM sessions WHERE started_at > ?) ORDER BY p.session_id DESC, p.id LIMIT 1000`,
+      `SELECT p.session_id, p.title, p.shazam_artist, p.shazam_title, r.record_id FROM plays p LEFT JOIN play_records r ON r.play_id = p.id
+       WHERE p.session_id IN (SELECT u.session_id FROM plays u LEFT JOIN play_records m ON m.play_id = u.id
+                              WHERE m.play_id IS NULL AND u.session_id >= (SELECT MIN(id) FROM sessions WHERE started_at > ?))
+       ORDER BY p.session_id DESC, p.id LIMIT 2000`,
       sinceIso,
     )
     .toArray();
@@ -126,15 +160,30 @@ function unplaced(sql: Sql, sinceIso: string): Group[] {
     const keys = [...new Set([String(r.shazam_title), String(r.title)].flatMap(songKeys))];
     if (!acts.length || !keys.length) continue;
     let g = groups.find((x) => x.session === session && shared(x.acts, acts));
-    if (!g) groups.push((g = { session, acts, artists: [], songs: [] }));
+    if (!g) groups.push((g = { session, acts, artists: [], plays: [], songs: [] }));
     g.artists.push(artist);
-    if (!g.songs.some((s) => shared(s.keys, keys))) g.songs.push({ title: String(r.shazam_title), keys });
+    g.plays.push({ title: String(r.shazam_title), keys, record: r.record_id === null ? null : Number(r.record_id) });
+  }
+  for (const g of groups) {
+    const firm = firmRecords(g.plays);
+    for (const { title, keys, record } of g.plays) {
+      if (record !== null && firm.has(record)) continue;
+      const same = g.songs.find((s) => shared(s.keys, keys));
+      if (!same) g.songs.push({ title, keys, ...(record !== null ? { stray: true } : {}) });
+      else if (record === null) delete same.stray;
+    }
   }
   return groups;
 }
 
+interface NowPlay extends HeardPlay {
+  acts: string[];
+  /** Matched to a record of his that isn't the one playing. */
+  stray: boolean;
+}
+
 /** The listen still going and its last plays, latest first; null when nothing is on. */
-function current(sql: Sql): { session: number; plays: { acts: string[]; keys: string[]; placed: boolean }[] } | null {
+function current(sql: Sql): { session: number; plays: NowPlay[] } | null {
   const s = sql.exec("SELECT id, ended_at FROM sessions ORDER BY id DESC LIMIT 1").toArray()[0];
   if (!s || s.ended_at !== null) return null;
   const plays = sql
@@ -142,11 +191,12 @@ function current(sql: Sql): { session: number; plays: { acts: string[]; keys: st
       `SELECT p.title, p.shazam_artist, p.shazam_title, r.record_id FROM plays p LEFT JOIN play_records r ON r.play_id = p.id
        WHERE p.session_id = ? ORDER BY p.id DESC LIMIT ?`,
       Number(s.id),
-      STILL_ON,
+      200,
     )
     .toArray()
-    .map((p) => ({ acts: actKeys(String(p.shazam_artist)), keys: [String(p.shazam_title), String(p.title)].flatMap(songKeys), placed: p.record_id !== null }));
-  return { session: Number(s.id), plays };
+    .map((p) => ({ title: String(p.shazam_title), acts: actKeys(String(p.shazam_artist)), keys: [String(p.shazam_title), String(p.title)].flatMap(songKeys), record: p.record_id === null ? null : Number(p.record_id) }));
+  const firm = firmRecords(plays.filter((p) => p.keys.length && shared(p.acts, plays[0].acts)).reverse());
+  return { session: Number(s.id), plays: plays.slice(0, STILL_ON).map((p) => ({ ...p, stray: p.record !== null && !firm.has(p.record) })) };
 }
 
 const mostCommon = (xs: string[]) => [...new Set(xs)].sort((a, b) => xs.filter((x) => x === b).length - xs.filter((x) => x === a).length)[0];
@@ -171,8 +221,9 @@ export function wanted(sql: Sql, nowMs: number): Wanted | null {
     const left = g.songs.filter((s) => !mine.some((m) => m.status !== "wrong" && s.keys.some((k) => m.keys.has(k))));
     const tried = (what: string) => Math.max(0, ...g.acts.map((a) => tries.get(`${g.session}|${a}|${what}`) ?? 0));
     const on = now?.session === g.session && !!now.plays[0] && shared(now.plays[0].acts, g.acts);
-    const again = left.length >= SONGS_REGUESS && left.length < g.songs.length && mine.some((m) => m.session === g.session && m.status === "waiting");
-    const what = again && g.songs.length > tried("all") ? "all" : left.length >= (on ? SONGS_LIVE : SONGS_OVER) && left.length > tried("left") ? "left" : null;
+    const fresh = left.filter((s) => !s.stray).length;
+    const again = fresh >= SONGS_REGUESS && left.length < g.songs.length && mine.some((m) => m.session === g.session && m.status === "waiting");
+    const what = again && g.songs.length > tried("all") ? "all" : fresh >= SONGS_NEW && left.length >= (on ? SONGS_LIVE : SONGS_OVER) && left.length > tried("left") ? "left" : null;
     if (!what) continue;
     return {
       session: g.session,
@@ -210,6 +261,8 @@ export function putGuess(sql: Sql, w: Wanted, g: Guess | null | "failed", nowIso
     w.session, act, w.what, w.songs.length,
   );
   if (!g) return false;
+  // One that holds only what his own records do explains nothing new.
+  if (w.songs.some((s) => s.stray) && w.songs.filter((s) => !s.stray && shared(s.keys, g.choices[0].keys)).length < SONGS_NEW) return false;
 
   const top = g.choices[0];
   const { keys } = top;
@@ -295,8 +348,9 @@ export function shelfState(sql: Sql, nowMs: number): ShelfState {
     const asked = Number(r.asked);
     const here = !!on && Number(r.session_id) === on.session;
     // Offered while that record plays, once: not after he has put it off in this listen.
+    const open = (p: NowPlay) => p.record === null || (here && p.stray);
     const playing =
-      !!on?.plays[0] && !on.plays[0].placed && shared(on.plays[0].acts, acts) && on.plays.some((p) => !p.placed && shared(p.acts, acts) && p.keys.some((k) => keys.has(k)));
+      !!on?.plays[0] && open(on.plays[0]) && shared(on.plays[0].acts, acts) && on.plays.some((p) => open(p) && shared(p.acts, acts) && p.keys.some((k) => keys.has(k)));
     if (playing && Number(r.put_off_in ?? 0) !== on?.session) now ??= id;
     const fresh = nowMs - Date.parse(String(r.covers_at)) < COVER_MAX_MS;
     const cover = (c: Choice) => (fresh && c.cover ? { coverUrl: c.cover } : {});
