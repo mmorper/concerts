@@ -16,7 +16,7 @@ interface Fake {
 }
 
 /** An invented Discogs: a search finds a record by any song on it, or by its act. */
-function discogs(records: Fake[]) {
+function discogs(records: Fake[], perSearch = 100) {
   const asked: string[] = [];
   const act = (r: Fake) => r.act ?? "The Paper Lanterns";
   const get = async (path: string): Promise<Record<string, unknown>> => {
@@ -27,8 +27,9 @@ function discogs(records: Fake[]) {
       const by = url.searchParams.get("artist") ?? url.searchParams.get("q");
       return {
         results: records
-          .filter((r) => act(r).includes(by!) && (!track || r.tracks.includes(track)))
-          .flatMap((r) => (r.versions ?? []).map((v) => ({ id: v.id, master_id: r.master ?? 0, title: `${act(r)} - ${r.title}`, format: r.format ?? ["Vinyl", "LP", "Album"], community: { have: v.have } }))),
+          .filter((r) => act(r).includes(by!) && (!track || r.tracks.includes(track)) && (r.format ?? ["Vinyl", "LP"]).includes(url.searchParams.get("format")!))
+          .flatMap((r) => (r.versions ?? []).map((v) => ({ id: v.id, master_id: r.master ?? 0, title: `${act(r)} - ${r.title}`, format: r.format ?? ["Vinyl", "LP", "Album"], community: { have: v.have } })))
+          .slice(0, perSearch),
       };
     }
     const [, kind, id, sub] = url.pathname.split("/");
@@ -59,6 +60,19 @@ describe("guess", () => {
     const shuffled: Fake = { master: 8, title: "Shuffled", tracks: ["Ferry", "Harbor", "Low Tide", "Lamplight", "Tin Roof", "North"], versions: [{ id: 81, year: "1990", have: 900 }] };
     const g = await guess(discogs([shuffled, album]).get, "The Paper Lanterns", songs.map(song));
     expect(g?.choices.map((c) => c.title)).toEqual(["Night Boats", "Shuffled"]);
+  });
+
+  it("finds an album behind more singles than a search returns", async () => {
+    const singles: Fake[] = Array.from({ length: 12 }, (_, i) => ({ master: 100 + i, title: `Single ${i}`, format: ["Vinyl", '7"', "Single"], tracks: [LP[i % 6]], versions: [{ id: 1000 + i, year: "1984", have: 9999 }] }));
+    const few = discogs([...singles, album], 2);
+    expect((await guess(few.get, "The Paper Lanterns", LP.map(song)))?.choices[0].title).toBe("Night Boats");
+  });
+
+  it("gives strays only to a record that holds nearly everything", async () => {
+    const songs = LP.slice(0, 5).map((t, i) => ({ ...song(t), stray: i > 1 }));
+    const some: Fake = { ...album, tracks: LP.slice(0, 3) };
+    expect(await guess(discogs([some]).get, "The Paper Lanterns", songs)).toBeNull();
+    expect((await guess(discogs([album, some]).get, "The Paper Lanterns", songs))?.choices[0].title).toBe("Night Boats");
   });
 
   it("asks how old the copy is when both originals and reissues are out there", async () => {

@@ -12,7 +12,7 @@
  * Only GETs, through the caller's `get`. suggest.ts decides when to ask, and keeps the answer.
  */
 
-import { actKeys, cleanName, closeTitles, followsOrder, looseTitle, songKeys, type ListedTrack } from "./shelf.js";
+import { actKeys, cleanName, followsOrder, placeOn, songKeys, type ListedTrack } from "./shelf.js";
 import { arr, names, obj, text, trackList } from "./discogs-json.js";
 
 /** Reads one path of Discogs' API. Throws if it can't. */
@@ -22,6 +22,8 @@ export interface Song {
   title: string;
   /** Both spellings' `songKeys`. */
   keys: string[];
+  /** It's also on a record of his, though that one doesn't seem to be on. */
+  stray?: boolean;
 }
 
 /** One record the owner may be offered. */
@@ -61,6 +63,8 @@ const LOOK_FOUND = 4;
 const LOOK_OWNED = 4;
 /** The guess must hold at least this many of the songs, and at least half of them. */
 const MIN_HELD = 3;
+/** Where some are strays, a record earns them only by holding nearly everything. */
+const STRAYS_HELD = 0.75;
 /** Releases read for their colour, when age doesn't tell the versions apart. */
 const COLOR_LOOK = 6;
 const MAX_VERSION_PAGES = 3;
@@ -142,12 +146,14 @@ const isBy = (title: string, acts: string[]) =>
 
 /**
  * Vinyl releases, grouped by album. Discogs can search albums directly, but then leaves out those
- * whose first release was a CD.
+ * whose first release was a CD. A hit has more singles than a search returns, so the searches by
+ * song ask for LPs, and one more takes any vinyl.
  */
 async function candidates(get: Get, artist: string, songs: Song[]): Promise<Candidate[]> {
   const acts = actKeys(artist);
   const all = new Map<number, Candidate>();
   let searches = 0;
+  const byTrack = (s: Song, format: string) => search({ artist, track: plain(s.title), format }, false);
   const search = async (by: Record<string, string>, onlyAct: boolean) => {
     const n = searches++;
     let found = false;
@@ -165,7 +171,8 @@ async function candidates(get: Get, artist: string, songs: Song[]): Promise<Cand
     }
     return found;
   };
-  for (const s of spread(songs, SEARCHES)) await search({ artist, track: plain(s.title) }, false);
+  for (const s of spread(songs, SEARCHES)) await byTrack(s, "LP");
+  await byTrack(songs[0], "Vinyl");
   // By name alone: an album whose songs Discogs spells differently, or an act known by two names.
   if (!(await search({ artist }, true))) await search({ q: artist }, true);
   const byFound = [...all.values()].filter((c) => c.found.size).sort((a, b) => b.found.size - a.found.size || haveOf(b) - haveOf(a)).slice(0, LOOK_FOUND);
@@ -176,12 +183,7 @@ async function candidates(get: Get, artist: string, songs: Song[]): Promise<Cand
 async function read(get: Get, c: Candidate, songs: Song[]): Promise<Album> {
   const body = await get(c.master ? `/masters/${c.master}` : `/releases/${[...c.releases.keys()][0]}`);
   const tracks = trackList(body);
-  const keys = tracks.map((t) => songKeys(t.title));
-  const loose = tracks.map((t) => t.title.split(" = ").map(looseTitle));
-  const placeOf = (s: Song) => {
-    const exact = keys.findIndex((ks) => ks.some((k) => s.keys.includes(k)));
-    return exact >= 0 ? exact : loose.findIndex((ls) => ls.some((l) => closeTitles(l, looseTitle(s.title))));
-  };
+  const placeOf = placeOn(tracks.map((t) => t.title));
   const placed = songs.map((song) => ({ song, at: placeOf(song) })).filter((p) => p.at >= 0);
   return {
     ...c,
@@ -272,7 +274,12 @@ async function ask(get: Get, album: Album, vs: Version[]): Promise<Question | nu
  */
 export async function guess(get: Get, artist: string, songs: Song[], owned: number[] = [], skip: number[] = []): Promise<Guess | null> {
   const acts = actKeys(artist);
-  const need = Math.max(MIN_HELD, Math.ceil(songs.length / 2));
+  const half = (all: Song[], held: Song[]) => held.length >= Math.max(MIN_HELD, all.length / 2);
+  const fresh = (ss: Song[]) => ss.filter((s) => !s.stray);
+  const fits = (a: Album) =>
+    isIn(a, owned) || !songs.some((s) => s.stray)
+      ? half(songs, a.held)
+      : half(fresh(songs), fresh(a.held)) || (half(songs, a.held) && a.held.length >= STRAYS_HELD * songs.length);
   const albums: Album[] = [];
   for (const c of await candidates(get, artist, songs)) {
     if (isIn(c, skip)) continue;
@@ -283,7 +290,7 @@ export async function guess(get: Get, artist: string, songs: Song[], owned: numb
   const score = (a: Album) => a.held.length * (1 + Math.log10(haveOf(a) + 1) / 10 + ORDER_WEIGHT * a.order) - a.tracks.length / 50;
   // The searches also find other acts' compilations; those go last.
   albums.sort((a, b) => own(b) - own(a) || score(b) - score(a));
-  const best = albums.find((a) => a.held.length >= need);
+  const best = albums.find(fits);
   if (!best) return null;
   if (isIn(best, owned)) return null;
 

@@ -15,7 +15,7 @@
 import type { Choice, Guess, Question, Song } from "./guess.js";
 import { accentHue } from "./identify.js";
 import type { Sql } from "./play-log.js";
-import { actKeys, cleanName, follows, getMeta, putSleeve, setMeta, shelfStatus, songKeys, type ListedRecord } from "./shelf.js";
+import { actKeys, cleanName, follows, getMeta, placeOn, putSleeve, setMeta, shelfStatus, songKeys, type ListedRecord } from "./shelf.js";
 import type { Offer, ShelfState } from "./types.js";
 
 /** Different songs before asking: while the act is still playing, and once it isn't. */
@@ -94,17 +94,12 @@ const list = <T>(json: unknown): T[] => JSON.parse(String(json)) as T[];
 
 // ── Noticing ───────────────────────────────────────────────────────────────────
 
-/** `stray`: it's matched to a record of his that isn't the one playing. */
-export interface HeardSong extends Song {
-  stray?: boolean;
-}
-
 /** Songs by one act, in one listen, that need a guess. */
 export interface Wanted {
   session: number;
   acts: string[];
   artist: string;
-  songs: HeardSong[];
+  songs: Song[];
   /** "all": guess again from everything he played by them. "left": the songs no guess holds. */
   what: "all" | "left";
   /** Masters on the shelf, and releases without one as negative ids. */
@@ -128,7 +123,7 @@ interface Group {
   acts: string[];
   artists: string[];
   plays: HeardPlay[];
-  songs: HeardSong[];
+  songs: Song[];
 }
 
 /** Which of one listen's plays by one act, in play order, are from a record of his that was really on. */
@@ -136,20 +131,24 @@ function firmPlays(sql: Sql, plays: HeardPlay[]): Set<HeardPlay> {
   const firm = new Set<HeardPlay>();
   for (const id of new Set(plays.map((p) => p.record))) {
     if (id === null) continue;
-    const tracks = sql.exec("SELECT title FROM shelf_tracks WHERE record_id = ? ORDER BY seq", id).toArray().map((t) => songKeys(String(t.title)));
+    const tracks = sql.exec("SELECT title FROM shelf_tracks WHERE record_id = ? ORDER BY seq", id).toArray().map((t) => String(t.title));
+    const placeOf = placeOn(tracks);
     const enough = Math.max(2, Math.min(FIRM_SONGS, tracks.length));
-    // The same song again, one of the next few, or, side two first, back round to the start.
-    const onward = (from: number, to: number) => from === to || follows(from, to) || follows(from, to + tracks.length);
     let run: HeardPlay[] = [];
+    let first = 0;
     let last = { at: 0, place: 0 };
+    // The same song again, one of the next few, or, when it began with side two, on to side one.
+    const onward = (to: number) => to === last.place || follows(last.place, to) || (to < first && follows(last.place, to + tracks.length));
     const close = () => {
       if (new Set(run.map((p) => p.keys[0])).size >= enough) run.forEach((p) => firm.add(p));
       run = [];
     };
     plays.forEach((p, at) => {
       if (p.record !== id) return;
-      const place = tracks.findIndex((keys) => shared(keys, p.keys));
-      if (at - last.at > FIRM_GAP + 1 || !onward(last.place, place)) close();
+      const found = placeOf(p);
+      const place = found < 0 ? last.place : found;
+      if (at - last.at > FIRM_GAP + 1 || !onward(place)) close();
+      if (!run.length) first = place;
       run.push(p);
       last = { at, place };
     });

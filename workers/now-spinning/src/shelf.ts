@@ -143,6 +143,16 @@ export function followsOrder(places: (number | null)[]): number | null {
   return known.slice(1).filter((p, i) => follows(known[i], p)).length / (known.length - 1);
 }
 
+/** Finds a song's place on a record with these tracks, by its spelling or else a close one; -1 when it isn't there. */
+export function placeOn(titles: string[]): (song: { title: string; keys: string[] }) => number {
+  const keys = titles.map(songKeys);
+  const loose = titles.map((t) => t.split(" = ").map(looseTitle));
+  return (song) => {
+    const exact = keys.findIndex((ks) => ks.some((k) => song.keys.includes(k)));
+    return exact >= 0 ? exact : loose.findIndex((ls) => ls.some((l) => closeTitles(l, looseTitle(song.title))));
+  };
+}
+
 // ── Matching ───────────────────────────────────────────────────────────────────
 
 export interface ShelfTrack {

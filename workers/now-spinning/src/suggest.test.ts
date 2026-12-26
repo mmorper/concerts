@@ -193,6 +193,23 @@ describe("a hits album, with some of its songs on records he has", () => {
     expect(wanted(sql, NOW)).toBeNull();
   });
 
+  it("leaves it alone with four songs heard, a close spelling, one played twice, or a short record", () => {
+    const heard = (...titles: string[]) => {
+      play([...titles, "Misheard", "Garbled"]);
+      sql.exec("UPDATE sessions SET ended_at = ?", iso());
+      expect(wanted(sql, NOW)).toBeNull();
+      session();
+    };
+    heard("Signal", "Vesper", "Wolves", "Atlas");
+    putTracks(sql, [
+      { id: 2, tracks: tracks("Signal", "Vesper", "Horsemen Riding", "Atlas", "Union", "Orbit") },
+      { id: 3, tracks: tracks("Mirror", "Moon") },
+    ]);
+    heard("Signal", "Vesper", "Horseman Riding", "Atlas");
+    heard("Signal", "Vesper", "Vesper", "Atlas", "Union");
+    heard("Mirror", "Moon");
+  });
+
   it("goes by the order when most of the songs are on one of his", () => {
     // Four of six are on "On Stage", but not as it has them.
     play(["Orbit", "Dive", "Vesper", "Signal", "Plain Day", "Union"]);
@@ -205,9 +222,8 @@ describe("a hits album, with some of its songs on records he has", () => {
 
   it("still notices it straight after one of those records, played through", () => {
     play(["Signal", "Vesper", "Wolves", "Atlas", "Union", "Orbit"]);
-    // Its first song could still be the other one starting over.
-    play(HITS.slice(0, 6));
-    expect(wanted(sql, NOW)?.songs.map((s) => s.title)).toEqual(HITS.slice(1, 6));
+    play(HITS.slice(0, 5));
+    expect(wanted(sql, NOW)?.songs.map((s) => s.title)).toEqual(HITS.slice(0, 5));
   });
 
   it("notices one in order of date, three songs from each", () => {
