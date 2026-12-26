@@ -168,20 +168,23 @@ private struct NowPlaying: View {
             PhotoBackdrop(photos: photos, index: browser.at, quick: browser.mode != .resting)
             screen
                 .opacity(isOpen ? 0 : 1)
+                .animation(.easeOut(duration: 0.35), value: isOpen)
             if let track {
                 PhotoScreen(browser: browser, title: track.title, isOpen: isOpen, spot: $spot)
             }
         }
-        .animation(.easeOut(duration: 0.35), value: isOpen)
         .onChange(of: change, initial: true) { browser.show(photos) }
         .onChange(of: spot) { _, spot in
             if case .thumb(let id) = spot { browser.choose(id) }
         }
         .task(id: browser.mode) {
             guard browser.mode != .resting else { return }
-            try? await Task.sleep(for: .milliseconds(50))
-            guard !Task.isCancelled, let photo = browser.photo else { return }
-            spot = browser.mode == .open ? .photo : .thumb(photo.id)
+            // Again once a photo has faded away, should tvOS have passed over the first.
+            for wait in [50, 400] {
+                try? await Task.sleep(for: .milliseconds(wait))
+                guard !Task.isCancelled, let photo = browser.photo else { return }
+                if browser.mode == .open { spot = .photo } else if !thumbHasFocus { spot = .thumb(photo.id) }
+            }
         }
         .task(id: Turning(change: change, resting: browser.mode == .resting)) {
             // Background photos crossfade every 7 s.

@@ -94,26 +94,36 @@ struct PhotoScreen: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            // Focus needs something to hold; the whole page is it. It stays when the photo closes, as a
-            // page fading away holds on to focus and the thumbnails don't get it.
-            Color.clear.contentShape(Rectangle())
-            if isOpen {
-                page
-                    .transition(reduceMotion ? .opacity : .scale(scale: 0.94).combined(with: .opacity))
+            ZStack {
+                if isOpen {
+                    page
+                        .transition(reduceMotion ? .opacity : .scale(scale: 0.94).combined(with: .opacity))
+                }
             }
+            .animation(.easeOut(duration: 0.35), value: isOpen)
+            // What holds the focus is apart from the page, and goes at once when the photo closes: while
+            // the page fades it would keep the focus, and if it stayed it would cover the thumbnails.
+            ZStack {
+                if isOpen { remote }
+            }
+            .transaction { $0.animation = nil }
         }
         .frame(width: Theme.stageSize.width, height: Theme.stageSize.height)
-        .animation(.easeOut(duration: 0.35), value: isOpen)
-        .focusable(isOpen)
-        .focusEffectDisabled()
-        .focused(spot, equals: .photo)
-        .onMoveCommand { direction in
-            switch direction {
-            case .left: browser.step(-1)
-            case .right: browser.step(1)
-            default: break
+    }
+
+    private var remote: some View {
+        Color.clear
+            .contentShape(Rectangle())
+            .focusable()
+            .focusEffectDisabled()
+            .focused(spot, equals: .photo)
+            .onMoveCommand { direction in
+                switch direction {
+                case .left: browser.step(-1)
+                case .right: browser.step(1)
+                default: break
+                }
             }
-        }
     }
 
     private var page: some View {
