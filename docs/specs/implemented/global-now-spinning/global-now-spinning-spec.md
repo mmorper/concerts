@@ -973,7 +973,7 @@ TV's home screen). SwiftUI, tvOS 26, bundle `org.morperhaus.nowspinning`.
   `idle`, so the Apple TV's own screensaver takes over when nothing is playing.
 - The Menu button exits, or goes one step back. What else the remote does is in
   `now-spinning/tvos/README.md`.
-- Left and right move along the photos' thumbnails, and Select shows one whole, with its night
+- Three thumbnails show at a time. Left and right move along them all, and Select shows one whole, with its night
   beside it (2026-12-26; approved mockup, "details beside the photo").
 - Reduce Motion in tvOS turns the motion off.
 

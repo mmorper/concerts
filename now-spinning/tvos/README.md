@@ -44,7 +44,7 @@ them up:
 | Where | The remote |
 |---|---|
 | The song | Left, right or Down (or Select, with no "Add to collection" showing) picks up the photo that's showing |
-| The thumbnails | Left and right along them, five at a time. Select shows one whole. Up or Menu goes back to the song |
+| The thumbnails | Left and right along them, three at a time. Select shows one whole. Up or Menu goes back to the song |
 | One photo | Left and right for the others. Menu goes back to the thumbnails |
 
 Without a press the thumbnails settle after 15 seconds, and a photo after two minutes. The next song

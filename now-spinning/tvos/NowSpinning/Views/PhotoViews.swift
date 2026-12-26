@@ -7,26 +7,22 @@ enum PhotoSpot: Hashable {
     case photo
 }
 
-/// The thumbnails along the bottom, five at most at a time. Left alone they are small and turn by
-/// themselves; with the remote they grow, and the row follows the one with focus.
+/// The thumbnails along the bottom, three at most at a time. Left alone they are small and turn by
+/// themselves; with the remote they grow, and the row follows the one with focus, keeping it in the middle.
 struct ThumbRow: View {
     let browser: PhotoBrowser
     let spot: FocusState<PhotoSpot?>.Binding
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private static let fits = 5
-    /// Room around the row for the selected photo's size and shadow.
-    private static let margin: CGFloat = 60
+    private static let fits = 3
 
     private var awake: Bool { browser.mode != .resting }
     private var size: CGSize { awake ? CGSize(width: 132, height: 165) : CGSize(width: 104, height: 130) }
     private var step: CGFloat { size.width + (awake ? 28 : 14) }
     private var shown: Int { min(Self.fits, browser.photos.count) }
-    private var first: Int { min(max(browser.at - 2, 0), browser.photos.count - shown) }
-    private var hasMore: Bool { browser.photos.count > shown }
-    /// Part of the next one shows, when there are more.
-    private var width: CGFloat { CGFloat(shown) * step - (step - size.width) + (hasMore ? 50 : 0) }
+    private var first: Int { min(max(browser.at - 1, 0), browser.photos.count - shown) }
+    private var width: CGFloat { CGFloat(shown) * step - (step - size.width) }
 
     /// Until the selected one has focus, only it can take it: tvOS would pick its own.
     private var placed: Bool {
@@ -46,28 +42,14 @@ struct ThumbRow: View {
                 .disabled(browser.mode != .choosing || !(on || placed))
                 .onMoveCommand { if $0 == .up { browser.rest() } }
                 .accessibilityLabel("Photo \(i + 1) of \(browser.photos.count)")
+                .opacity(i >= first && i < first + shown ? 1 : 0)
                 .position(x: CGFloat(i - first) * step + size.width / 2, y: size.height / 2)
                 .zIndex(on ? 1 : 0)
             }
         }
         .frame(width: width, height: size.height)
-        .mask { fade.padding(-Self.margin) }
         .animation(reduceMotion ? nil : .easeOut(duration: awake ? 0.25 : 0.6), value: browser.at)
         .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: awake)
-    }
-
-    /// The row fades at whichever end has more.
-    private var fade: some View {
-        let whole = width + Self.margin * 2
-        let moreBefore = first > 0, moreAfter = first + shown < browser.photos.count
-        return LinearGradient(
-            stops: [
-                .init(color: moreBefore ? .clear : .black, location: (Self.margin - 32) / whole),
-                .init(color: .black, location: (Self.margin + 2) / whole),
-                .init(color: .black, location: (whole - Self.margin - 50) / whole),
-                .init(color: moreAfter ? .clear : .black, location: (whole - Self.margin) / whole),
-            ],
-            startPoint: .leading, endPoint: .trailing)
     }
 }
 
