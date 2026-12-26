@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Send } from "./relay.js";
 import { isPerson, listed, LIST_EVERY_MS, refreshShelf, trackList } from "./discogs.js";
 import { SCHEMA } from "./play-log.js";
-import { actKeys, matchPlays, matchSession, missingTracks, putList, putTracks, rematch, SHELF_SCHEMA, shelfStatus, songKeys, withRecords, type ListedRecord, type PlayToMatch, type ShelfRecord } from "./shelf.js";
+import { actKeys, followsOrder, matchPlays, matchSession, missingTracks, putList, putTracks, rematch, SHELF_SCHEMA, shelfStatus, songKeys, withRecords, type ListedRecord, type PlayToMatch, type ShelfRecord } from "./shelf.js";
 import { fakeSql } from "./test-sql.js";
 
 // Every act and record here is invented: the owner's real collection never goes in this repo.
@@ -15,6 +15,18 @@ const ids = (m: Map<number, number | null>) => [...m.values()];
 
 const ALBUM = rec(10, "The Paper Lanterns", ["Harbor", "Slow Tide", "Copper Wire", "Night Bus"]);
 const HITS = rec(20, "The Paper Lanterns", ["Harbor", "Weathervane", "Night Bus", "Matinee"]);
+
+describe("the order of play", () => {
+  it.each([
+    [[0, 1, 2, 3], 1],
+    [[0, 2, 5, 6], 1],
+    [[5, 6, 7, 0, 1], 0.75],
+    [[0, 3, 1], 0.5],
+    [[7, 2, 5, 0], 1 / 3],
+    [[0, 0, 1, null, 2], 1],
+    [[0, 1], null],
+  ])("%j follows the record's by %s", (places, by) => expect(followsOrder(places)).toBe(by));
+});
 
 describe("matchPlays", () => {
   it("settles a song on two records by the songs around it, later ones included", () => {

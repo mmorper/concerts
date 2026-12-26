@@ -142,6 +142,116 @@ describe("noticing a record that isn't on the shelf", () => {
   });
 });
 
+describe("a hits album, with some of its songs on records he has", () => {
+  const tracks = (...titles: string[]) => titles.map((title) => ({ position: "", title, artists: [] }));
+  const HITS = ["Signal", "Mirror", "Dive", "Plain Day", "Vesper", "Delta", "Wolves", "Reel"];
+  beforeEach(() => {
+    putList(sql, [
+      { id: 1, master: 900, title: "Owned", artists: ["Someone Else"], year: 1990 },
+      { id: 2, master: 901, title: "On Stage", artists: [ACT], year: 1984 },
+      { id: 3, master: 902, title: "Tigers", artists: [ACT], year: 1983 },
+    ], iso());
+    putTracks(sql, [
+      { id: 2, tracks: tracks("Signal", "Vesper", "Wolves", "Atlas", "Union", "Orbit") },
+      { id: 3, tracks: tracks("Mirror", "Moon", "Shadow", "Union") },
+    ]);
+    rematch(sql);
+    session();
+  });
+  const hits = () => found("Greatest", 4, HITS);
+
+  it("counts the ones that landed here and there on his, and shows the offer through all of it", () => {
+    play(HITS.slice(0, 4));
+    expect(wanted(sql, NOW)).toBeNull();
+    play(HITS.slice(4, 5));
+    const w = wanted(sql, NOW)!;
+    expect(w.songs.map((s) => [s.title, !!s.stray])).toEqual([["Signal", true], ["Mirror", true], ["Dive", false], ["Plain Day", false], ["Vesper", true]]);
+    putGuess(sql, w, hits(), iso());
+    for (const title of HITS.slice(5)) {
+      play([title]);
+      expect(shelfState(sql, NOW)).toMatchObject({ now: expect.any(Number), waiting: [{ title: "Greatest" }] });
+    }
+    expect(shelfState(sql, NOW).waiting[0].evidence).toBe("The last 8 songs all fit it.");
+    expect(wanted(sql, NOW)).toBeNull();
+  });
+
+  it("puts every song on it once it's added", () => {
+    play(HITS.slice(0, 7));
+    putGuess(sql, wanted(sql, NOW)!, hits(), iso());
+    const [{ id }] = shelfState(sql, NOW).waiting;
+    claim(sql, { id, answer: "add", choice: 0 }, NOW);
+    added(sql, id, 5, iso());
+    putTracks(sql, [{ id: 40, tracks: tracks(...HITS) }]);
+    rematch(sql);
+    expect(sql.exec("SELECT DISTINCT record_id FROM play_records").toArray()).toEqual([{ record_id: 40 }]);
+  });
+
+  it("leaves his own record alone, with a song or two misheard", () => {
+    play(["Signal", "Vesper", "Misheard", "Wolves", "Atlas", "Garbled", "Union"]);
+    expect(wanted(sql, NOW)).toBeNull();
+    sql.exec("UPDATE sessions SET ended_at = ?", iso());
+    expect(wanted(sql, NOW)).toBeNull();
+  });
+
+  it("leaves it alone with four songs heard, a close spelling, one played twice, or a short record", () => {
+    const heard = (...titles: string[]) => {
+      play([...titles, "Misheard", "Garbled"]);
+      sql.exec("UPDATE sessions SET ended_at = ?", iso());
+      expect(wanted(sql, NOW)).toBeNull();
+      session();
+    };
+    heard("Signal", "Vesper", "Wolves", "Atlas");
+    putTracks(sql, [
+      { id: 2, tracks: tracks("Signal", "Vesper", "Wolves", "Horsemen Riding", "Atlas", "Orbit") },
+      { id: 3, tracks: tracks("Mirror", "Moon") },
+    ]);
+    rematch(sql);
+    heard("Signal", "Vesper", "Horseman Riding", "Atlas");
+    heard("Signal", "Vesper", "Vesper", "Wolves", "Atlas");
+    heard("Mirror", "Moon");
+  });
+
+  it("goes by the order when most of the songs are on one of his", () => {
+    // Four of six are on "On Stage", but not as it has them.
+    play(["Orbit", "Dive", "Vesper", "Signal", "Plain Day", "Union"]);
+    expect(wanted(sql, NOW)?.songs).toHaveLength(6);
+    // The same songs in its order, side two first: it's his.
+    session();
+    play(["Atlas", "Dive", "Union", "Orbit", "Signal", "Plain Day", "Vesper", "Wolves"], ACT);
+    expect(wanted(sql, NOW)?.session).toBe(1);
+  });
+
+  it("still notices it straight after one of those records, played through", () => {
+    play(["Signal", "Vesper", "Wolves", "Atlas", "Union", "Orbit"]);
+    play(HITS.slice(0, 5));
+    expect(wanted(sql, NOW)?.songs.map((s) => s.title)).toEqual(HITS.slice(0, 5));
+  });
+
+  it("notices one in order of date, three songs from each", () => {
+    play(["Signal", "Vesper", "Wolves", "Mirror", "Moon", "Shadow", "Dive"]);
+    expect(wanted(sql, NOW)).toBeNull();
+    play(["Delta"]);
+    expect(wanted(sql, NOW)?.songs).toHaveLength(8);
+  });
+
+  it("doesn't take strays alone for a new record, or a guess that holds only those", () => {
+    play(["Signal", "Mirror", "Vesper", "Moon", "Dive"]);
+    expect(wanted(sql, NOW)).toBeNull();
+    play(["Delta"]);
+    putGuess(sql, wanted(sql, NOW)!, found("Other", 5, ["Signal", "Mirror", "Vesper", "Moon"]), iso());
+    expect(shelfState(sql, NOW).waiting).toEqual([]);
+  });
+
+  it("doesn't show an old offer when his own record of the same songs is put on", () => {
+    play(HITS.slice(0, 5));
+    putGuess(sql, wanted(sql, NOW)!, hits(), iso());
+    sql.exec("UPDATE sessions SET ended_at = ?", iso());
+    session();
+    play(["Signal"]);
+    expect(shelfState(sql, NOW).now).toBeUndefined();
+  });
+});
+
 describe("the offer on screen", () => {
   it("shows while that record plays, with the Worker's words, and then waits", () => {
     const id = offered();

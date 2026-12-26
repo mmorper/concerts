@@ -16,7 +16,7 @@ interface Fake {
 }
 
 /** An invented Discogs: a search finds a record by any song on it, or by its act. */
-function discogs(records: Fake[]) {
+function discogs(records: Fake[], perSearch = 100) {
   const asked: string[] = [];
   const act = (r: Fake) => r.act ?? "The Paper Lanterns";
   const get = async (path: string): Promise<Record<string, unknown>> => {
@@ -28,7 +28,9 @@ function discogs(records: Fake[]) {
       return {
         results: records
           .filter((r) => act(r).includes(by!) && (!track || r.tracks.includes(track)))
-          .flatMap((r) => (r.versions ?? []).map((v) => ({ id: v.id, master_id: r.master ?? 0, title: `${act(r)} - ${r.title}`, format: r.format ?? ["Vinyl", "LP", "Album"], community: { have: v.have } }))),
+          .flatMap((r) => (r.versions ?? []).map((v) => ({ id: v.id, master_id: r.master ?? 0, title: `${act(r)} - ${r.title}`, format: r.format ?? ["Vinyl", "LP", "Album"], community: { have: v.have } })))
+          .sort((a, b) => (url.searchParams.get("sort") === "have" ? b.community.have - a.community.have : 0))
+          .slice(0, perSearch),
       };
     }
     const [, kind, id, sub] = url.pathname.split("/");
@@ -52,6 +54,39 @@ describe("guess", () => {
     expect(g?.choices.map((c) => [c.title, c.release, c.note])).toEqual([["Night Boats", 12, "Album, 1984"], ["Best Of", 21, "Compilation, 1995"]]);
     expect(g?.choices[0]).toMatchObject({ artist: "The Paper Lanterns", cover: "https://i/x.jpg", master: 1 });
     expect(g?.choices[0].keys).toContain("north");
+  });
+
+  it("tells two records with the same songs apart by their order", async () => {
+    const songs = LP.slice(0, 5);
+    const shuffled: Fake = { master: 8, title: "Shuffled", tracks: ["Ferry", "Harbor", "Low Tide", "Lamplight", "Tin Roof", "North"], versions: [{ id: 81, year: "1990", have: 900 }] };
+    const g = await guess(discogs([shuffled, album]).get, "The Paper Lanterns", songs.map(song));
+    expect(g?.choices.map((c) => c.title)).toEqual(["Night Boats", "Shuffled"]);
+  });
+
+  it("finds an album behind more singles than a search returns", async () => {
+    const singles: Fake[] = Array.from({ length: 12 }, (_, i) => ({ master: 100 + i, title: `Single ${i}`, format: ["Vinyl", '7"', "Single"], tracks: [LP[i % 6]], versions: [{ id: 1000 + i, year: "1984", have: 99 }] }));
+    const few = discogs([...singles, album], 2);
+    expect((await guess(few.get, "The Paper Lanterns", LP.map(song)))?.choices[0].title).toBe("Night Boats");
+  });
+
+  it("finds an EP or a 12-inch single by an act with many albums, its first song misheard", async () => {
+    const albums: Fake[] = Array.from({ length: 9 }, (_, i) => ({ master: 200 + i, title: `Album ${i}`, tracks: ["Snow"], versions: [{ id: 2000 + i, year: "1984", have: 9999 }] }));
+    for (const format of [["Vinyl", "EP"], ["Vinyl", '12"', "Single"]])
+      expect((await guess(discogs([...albums, { ...album, format }]).get, "The Paper Lanterns", ["Garbled", ...LP.slice(0, 4)].map(song)))?.choices[0].title).toBe("Night Boats");
+  });
+
+  it("goes by the new songs alone when there are enough, unless one of his own holds half of it all", async () => {
+    const songs = [...["Snow", "Glass", "Frost"].map((t) => ({ ...song(t), stray: true })), ...LP.slice(0, 4).map(song)];
+    expect((await guess(discogs([album]).get, "The Paper Lanterns", songs))?.choices[0].title).toBe("Night Boats");
+    const his: Fake = { master: 9, title: "His", tracks: ["Snow", "Glass", "Frost", "Harbor"], versions: [{ id: 91, year: "1984", have: 90000 }] };
+    expect(await guess(discogs([album, his]).get, "The Paper Lanterns", songs, [9])).toBeNull();
+  });
+
+  it("gives strays only to a record that holds nearly everything", async () => {
+    const songs = LP.slice(0, 5).map((t, i) => ({ ...song(t), stray: i > 1 }));
+    const some: Fake = { ...album, tracks: LP.slice(0, 3) };
+    expect(await guess(discogs([some]).get, "The Paper Lanterns", songs)).toBeNull();
+    expect((await guess(discogs([album, some]).get, "The Paper Lanterns", songs))?.choices[0].title).toBe("Night Boats");
   });
 
   it("asks how old the copy is when both originals and reissues are out there", async () => {

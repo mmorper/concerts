@@ -130,6 +130,29 @@ export function closeTitles(a: string, b: string): boolean {
   return Math.abs(a.length - b.length) <= most && editDistance(a, b) <= most;
 }
 
+/** This many tracks further on still follows: Shazam misses songs. */
+const NEXT_FEW = 3;
+export const follows = (from: number, to: number) => to > from && to <= from + NEXT_FEW;
+/**
+ * How well songs played one after another follow a record's own order, from 0 to 1, given each one's
+ * place on it (null: not known). Turning to the other side breaks it once. Null: too few to say.
+ */
+export function followsOrder(places: (number | null)[]): number | null {
+  const known = places.filter((p, i): p is number => p !== null && p !== places[i - 1]);
+  if (known.length < 3) return null;
+  return known.slice(1).filter((p, i) => follows(known[i], p)).length / (known.length - 1);
+}
+
+/** Finds a song's place on a record with these tracks, by its spelling or else a close one; -1 when it isn't there. */
+export function placeOn(titles: string[]): (song: { title: string; keys: string[] }) => number {
+  const keys = titles.map(songKeys);
+  const loose = titles.map((t) => t.split(" = ").map(looseTitle));
+  return (song) => {
+    const exact = keys.findIndex((ks) => ks.some((k) => song.keys.includes(k)));
+    return exact >= 0 ? exact : loose.findIndex((ls) => ls.some((l) => closeTitles(l, looseTitle(song.title))));
+  };
+}
+
 // ── Matching ───────────────────────────────────────────────────────────────────
 
 export interface ShelfTrack {

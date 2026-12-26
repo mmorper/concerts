@@ -93,9 +93,14 @@ collection, the TV says which one it looks like and offers to add it. `suggest.t
 `guess.ts` makes the guess.
 
 - It asks at five different unplaced songs by an act while that act plays, or three once it's over.
-  The guess is the record holding most of them, with some weight for how many people own it, in the
-  vinyl version most people own. It comes with up to two others and, where age or colour tells the
-  versions apart, one question.
+  A hits album's songs are partly on albums he has, so songs matched to a record of his that isn't
+  really on count too, as long as two songs are on nothing he has. A record is really on where four
+  of its songs (or all of a shorter one's) play in its own order, with at most two others between any
+  two and at most two of its tracks skipped. A hits album that happens to do that is noticed by its
+  other songs only. A guess earns songs that are on his records only by holding nearly everything. It
+  is the record holding most of them, with some weight for how many people own it and for songs
+  played in its order, in the vinyl version most people own. It comes with up to two others and,
+  where age or colour tells the versions apart, one question.
 - The offer shows with the song as one line and a button, once a listen. When the record is over, the TV asks
   "Add this to your collection?" by itself, once (each offer's `ask`). "Not now" leaves it until that
   record plays again, and so does the remote's Back, which also holds the other questions until
