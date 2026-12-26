@@ -56,7 +56,7 @@ describe("guess", () => {
 
   it("tells two records with the same songs apart by their order", async () => {
     const songs = LP.slice(0, 5);
-    const shuffled: Fake = { master: 8, title: "Shuffled", tracks: ["Ferry", "Harbor", "Low Tide", "Lamplight", "Tin Roof", "North"], versions: [{ id: 81, year: "1990", have: 9000 }] };
+    const shuffled: Fake = { master: 8, title: "Shuffled", tracks: ["Ferry", "Harbor", "Low Tide", "Lamplight", "Tin Roof", "North"], versions: [{ id: 81, year: "1990", have: 900 }] };
     const g = await guess(discogs([shuffled, album]).get, "The Paper Lanterns", songs.map(song));
     expect(g?.choices.map((c) => c.title)).toEqual(["Night Boats", "Shuffled"]);
   });

@@ -64,8 +64,8 @@ const MIN_HELD = 3;
 /** Releases read for their colour, when age doesn't tell the versions apart. */
 const COLOR_LOOK = 6;
 const MAX_VERSION_PAGES = 3;
-/** Songs all in a record's order are worth this much more: as much as a thousand times the owners. */
-const ORDER_WEIGHT = 0.3;
+/** Songs all in a record's order are worth this much more: as much as some thirty times the owners. */
+const ORDER_WEIGHT = 0.15;
 
 interface Candidate {
   /** Null for a release Discogs hasn't grouped with others; it stands for itself. */

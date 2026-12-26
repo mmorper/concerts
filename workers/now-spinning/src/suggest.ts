@@ -15,7 +15,7 @@
 import type { Choice, Guess, Question, Song } from "./guess.js";
 import { accentHue } from "./identify.js";
 import type { Sql } from "./play-log.js";
-import { actKeys, cleanName, followsOrder, getMeta, putSleeve, setMeta, shelfStatus, songKeys, type ListedRecord } from "./shelf.js";
+import { actKeys, cleanName, follows, getMeta, putSleeve, setMeta, shelfStatus, songKeys, type ListedRecord } from "./shelf.js";
 import type { Offer, ShelfState } from "./types.js";
 
 /** Different songs before asking: while the act is still playing, and once it isn't. */
@@ -24,12 +24,11 @@ const SONGS_OVER = 3;
 /** Of those, at least this many must be on nothing he has: strays alone are his own records. */
 const SONGS_NEW = 2;
 /**
- * A record of his is really on if this many of its songs played, making up this much of the stretch
- * they're in, and at least half of them followed the one before as they do on the record.
+ * A record of his is really on where this many of its songs played in its own order (or all of a
+ * shorter one's), with no more than this many other songs, likely misheard, between two of them.
  */
-const FIRM_SONGS = 3;
-const FIRM_SHARE = 0.5;
-const FIRM_ORDER = 0.5;
+const FIRM_SONGS = 4;
+const FIRM_GAP = 2;
 /** This many songs a standing guess doesn't hold are a reason to guess again from all of them. */
 const SONGS_REGUESS = 2;
 const LOOK_BACK_MS = 60 * 24 * 60 * 60_000;
@@ -132,18 +131,29 @@ interface Group {
   songs: HeardSong[];
 }
 
-/** Which of his records were really on, among one listen's plays by one act, in play order. */
-function firmRecords(sql: Sql, plays: HeardPlay[]): Set<number> {
-  const firm = new Set<number>();
+/** Which of one listen's plays by one act, in play order, are from a record of his that was really on. */
+function firmPlays(sql: Sql, plays: HeardPlay[]): Set<HeardPlay> {
+  const firm = new Set<HeardPlay>();
   for (const id of new Set(plays.map((p) => p.record))) {
     if (id === null) continue;
-    const at = plays.flatMap((p, i) => (p.record === id ? [i] : []));
-    const count = (ps: HeardPlay[]) => new Set(ps.map((p) => p.keys[0])).size;
-    const own = count(at.map((i) => plays[i]));
-    if (own < FIRM_SONGS || own < FIRM_SHARE * count(plays.slice(at[0], at[at.length - 1] + 1))) continue;
     const tracks = sql.exec("SELECT title FROM shelf_tracks WHERE record_id = ? ORDER BY seq", id).toArray().map((t) => songKeys(String(t.title)));
-    const order = followsOrder(at.map((i) => tracks.findIndex((keys) => shared(keys, plays[i].keys))).map((n) => (n < 0 ? null : n)));
-    if (order === null || order >= FIRM_ORDER) firm.add(id);
+    const enough = Math.max(2, Math.min(FIRM_SONGS, tracks.length));
+    // The same song again, one of the next few, or, side two first, back round to the start.
+    const onward = (from: number, to: number) => from === to || follows(from, to) || follows(from, to + tracks.length);
+    let run: HeardPlay[] = [];
+    let last = { at: 0, place: 0 };
+    const close = () => {
+      if (new Set(run.map((p) => p.keys[0])).size >= enough) run.forEach((p) => firm.add(p));
+      run = [];
+    };
+    plays.forEach((p, at) => {
+      if (p.record !== id) return;
+      const place = tracks.findIndex((keys) => shared(keys, p.keys));
+      if (at - last.at > FIRM_GAP + 1 || !onward(last.place, place)) close();
+      run.push(p);
+      last = { at, place };
+    });
+    close();
   }
   return firm;
 }
@@ -172,9 +182,10 @@ function unplaced(sql: Sql, sinceIso: string): Group[] {
     g.plays.push({ title: String(r.shazam_title), keys, record: r.record_id === null ? null : Number(r.record_id) });
   }
   for (const g of groups) {
-    const firm = firmRecords(sql, g.plays);
-    for (const { title, keys, record } of g.plays) {
-      if (record !== null && firm.has(record)) continue;
+    const firm = firmPlays(sql, g.plays);
+    for (const play of g.plays) {
+      if (firm.has(play)) continue;
+      const { title, keys, record } = play;
       const same = g.songs.find((s) => shared(s.keys, keys));
       if (!same) g.songs.push({ title, keys, ...(record !== null ? { stray: true } : {}) });
       else if (record === null) delete same.stray;
@@ -202,8 +213,8 @@ function current(sql: Sql): { session: number; plays: NowPlay[] } | null {
     )
     .toArray()
     .map((p) => ({ title: String(p.shazam_title), acts: actKeys(String(p.shazam_artist)), keys: [String(p.shazam_title), String(p.title)].flatMap(songKeys), record: p.record_id === null ? null : Number(p.record_id) }));
-  const firm = firmRecords(sql, plays.filter((p) => p.keys.length && shared(p.acts, plays[0].acts)).reverse());
-  return { session: Number(s.id), plays: plays.slice(0, STILL_ON).map((p) => ({ ...p, stray: p.record !== null && !firm.has(p.record) })) };
+  const firm = firmPlays(sql, plays.filter((p) => p.keys.length && shared(p.acts, plays[0].acts)).reverse());
+  return { session: Number(s.id), plays: plays.slice(0, STILL_ON).map((p) => ({ ...p, stray: p.record !== null && !firm.has(p) })) };
 }
 
 const mostCommon = (xs: string[]) => [...new Set(xs)].sort((a, b) => xs.filter((x) => x === b).length - xs.filter((x) => x === a).length)[0];

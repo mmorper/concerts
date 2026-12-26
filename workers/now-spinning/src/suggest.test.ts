@@ -203,6 +203,20 @@ describe("a hits album, with some of its songs on records he has", () => {
     expect(wanted(sql, NOW)?.session).toBe(1);
   });
 
+  it("still notices it straight after one of those records, played through", () => {
+    play(["Signal", "Vesper", "Wolves", "Atlas", "Union", "Orbit"]);
+    // Its first song could still be the other one starting over.
+    play(HITS.slice(0, 6));
+    expect(wanted(sql, NOW)?.songs.map((s) => s.title)).toEqual(HITS.slice(1, 6));
+  });
+
+  it("notices one in order of date, three songs from each", () => {
+    play(["Signal", "Vesper", "Wolves", "Mirror", "Moon", "Shadow", "Dive"]);
+    expect(wanted(sql, NOW)).toBeNull();
+    play(["Delta"]);
+    expect(wanted(sql, NOW)?.songs).toHaveLength(8);
+  });
+
   it("doesn't take strays alone for a new record, or a guess that holds only those", () => {
     play(["Signal", "Mirror", "Vesper", "Moon", "Dive"]);
     expect(wanted(sql, NOW)).toBeNull();
