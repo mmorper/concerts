@@ -80,7 +80,8 @@ def test_a_web_control_that_ignores_zone2_counts_as_unreachable():
         assert lis.receiver_ok and lis.zone2_ignored == 0
 
         # It doesn't: asked, then still off at three more polls. Keeps asking; recovers when it's on.
-        rx = FakeReceiver([st(False)] * 4 + [st(True)], on_web=True)
+        off_phono = ReceiverStatus(power_on=True, main_on=True, source="MPLAY", zone2_on=False, zone2_source="PHONO")
+        rx = FakeReceiver([st(False)] * 4 + [off_phono, st(True)], on_web=True)
         lis = Listener(CFG, receiver=rx, apple_tv=FakeAtv())
         for i in range(3):
             await lis.poll_receiver(i)
@@ -88,7 +89,17 @@ def test_a_web_control_that_ignores_zone2_counts_as_unreachable():
         await lis.poll_receiver(3)
         assert not lis.receiver_ok and lis.controller.on_phono and len(rx.sent) == 4
         await lis.poll_receiver(4)
+        assert not lis.receiver_ok  # leaving Phono isn't a recovery
+        await lis.poll_receiver(5)
         assert lis.receiver_ok
+
+        # Over telnet, or in a dry run (nothing is sent), Zone 2 staying off says nothing about this.
+        dry = Config(**{**CFG.__dict__, "dry_run": True})
+        for cfg, on_web in ((CFG, False), (dry, True)):
+            lis = Listener(cfg, receiver=FakeReceiver([st(False)] * 6, on_web=on_web), apple_tv=FakeAtv())
+            for i in range(6):
+                await lis.poll_receiver(i)
+            assert lis.receiver_ok
 
     asyncio.run(go())
 

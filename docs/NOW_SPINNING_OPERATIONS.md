@@ -704,7 +704,7 @@ Within 5 minutes the page's `#debug` panel shows the listener online, with song 
 **Adding song recognition (4b) to a Pi that runs 4a.** Run the update below; nothing else is needed,
 since recognition is on unless `/etc/now-spinning/env` says `NS_RECOGNIZER=off`. Then:
 1. Put a record on and run step 4's check: the `shazam:` line should name it.
-2. Within 5 minutes the `#debug` panel shows song recognition **`ok`** and version `pi-0.6.0`.
+2. Within 5 minutes the `#debug` panel shows song recognition **`ok`** and version `pi-0.7.0`.
 3. With the page open (`#debug` too), run the "Acceptance: the listener" checks on #697: the screen
    changes within about 30 seconds of the needle landing, keeps the last song through a side flip,
    goes idle 3 minutes after the needle is lifted, and recovers by itself after the Pi's power is
@@ -725,7 +725,7 @@ restarts the service:
 cd ~/concerts && git pull && cd now-spinning/pi && sudo ./install.sh
 ```
 
-**Discogs goes through the Pi** (version `pi-0.6.0` on). It needs no setup: after the update the
+**Discogs goes through the Pi** (version `pi-0.7.0` on). It needs no setup: after the update the
 journal says `relay: connected`, and `/health` says `"relay": true`. While the Pi is off or can't
 connect, the screens keep working, but the shelf isn't refreshed, no new record is offered, and "Add
 it" fails and can be tried again later.
@@ -821,7 +821,7 @@ The panel shows:
 | The right song | The app won't open at all | The app's signing has expired (about a year after it was installed) | Run it from Xcode again to reinstall it (#701). Set the next reminder. |
 | The right song | The app, but garbled or cut off | The tvOS app | Compare with the page. The app may be older than a newer screen type; rebuild and reinstall it (#701). |
 | Idle while a record plays | Idle | The Pi listener | The panel's listener lines. Offline: is the Pi powered and on the network? Online but not identifying: is Zone 2 on Phono, and does the meter in step 7 move? |
-| "Can't reach the receiver. Turn on Multi Zone by hand." | The same | The AV7703 is answering neither way the listener asks, over telnet or over its web control (port 8080), so the listener can't turn Zone 2 on and hears nothing. The notice can take five minutes to appear, and to clear. | Turn on MULTI ZONE with Phono as its source, and songs show again. If the receiver stopped answering before you chose Phono, the listener won't wake the TV or return the receiver to the Apple TV input either, so do those by hand. Then check that the receiver has power and its usual address, and try step 9's commands. If those get no answer either, unplug it for a minute. |
+| "Can't reach the receiver. Turn on Multi Zone by hand." | The same | The AV7703 answers neither over telnet nor over its web control (port 8080), or its web control answers but Zone 2 stays off when told to turn on. Either way the listener can't turn Zone 2 on, so it hears nothing. The notice can take five minutes to appear, and to clear. | Turn on MULTI ZONE with Phono as its source, and songs show again. If the receiver stopped answering before you chose Phono, the listener won't wake the TV or return the receiver to the Apple TV input either, so do those by hand. Then check that the receiver has power and its usual address, and try step 9's commands. If those get no answer either, unplug it for a minute. |
 | "Listening…" that never resolves | The same | Song recognition | The panel's recognition line. If it says failing, Shazam is refusing or unreachable. If it says ok, Shazam doesn't know this record. |
 | The right song, wrong history | The same | The Worker's lookup, or the archive data | The raw state in the panel. Note the artist and title Shazam sent and open an issue. |
 | "The archive isn't answering right now." | The same | The index file | It is rebuilt on every site deploy. Check the latest deploy succeeded. |
@@ -859,8 +859,12 @@ cable is loose. While that lasts the listener decides nothing on sound (it won't
 to the Apple TV input) and tries again every minute. `audio: readings are back` means it recovered.
 
 `receiver: no answer over telnet; using its web control` means the AV7703's usual control channel went
-silent, as it did on 2026-12-25, and the listener is working through the other one. Nothing to do: it
-tries telnet again every five minutes, and says `receiver: telnet answers again` when it's back.
+silent, as it did on 2026-12-25, and the listener is working through the other one. It
+tries telnet again every five minutes, and says `receiver: telnet answers again` when it's back. Until
+then, check after a record that the receiver went back to the Apple TV input: Zone 2's commands are
+known to work this way, but the ones for that return haven't been tried on the receiver.
+`receiver: its web control isn't turning Zone 2 on` means the other channel gives the status but
+ignores commands: turn on MULTI ZONE by hand.
 
 ## Troubleshooting the Pi setup
 

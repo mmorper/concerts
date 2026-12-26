@@ -164,9 +164,10 @@ class FakeWeb:
     """The web control over the same state as FakeAV, taking the same commands."""
 
     def __init__(self, av: FakeAV) -> None:
-        self.av, self.up = av, True
+        self.av, self.up, self.asked = av, True, 0
 
     async def status(self, request: web.Request) -> web.Response:
+        self.asked += 1
         if not self.up:
             return web.Response(status=500)
         s = self.av.state
@@ -175,6 +176,8 @@ class FakeWeb:
         return web.Response(text=xml, content_type="text/xml")
 
     async def command(self, request: web.Request) -> web.Response:
+        if not self.up:
+            return web.Response(status=500)
         cmd = request.raw_path.partition("?")[2]
         self.av.received.append(f"web {cmd}")
         self.av.answer(cmd)
@@ -263,5 +266,34 @@ def test_both_silent_is_no_status():
     async def t(rx, av, fake, telnet):
         telnet["answers"], fake.up = False, False
         assert await rx.status() is None and not rx.on_web
+
+    with_both(t)
+
+
+def test_a_failed_web_control_is_asked_once_then_left_alone_for_a_while():
+    async def t(rx, av, fake, telnet):
+        telnet["answers"] = False
+        await rx.status()
+        assert rx.on_web
+        fake.up, fake.asked = False, 0
+        for _ in range(3):
+            assert await rx.status() is None  # each poll still tries telnet
+        assert fake.asked == 1 and telnet["connections"] == 4
+        fake.up, rx._web_retry_at = True, 0
+        assert (await rx.status()) is not None
+
+    with_both(t)
+
+
+def test_a_command_the_web_control_refuses_raises():
+    async def t(rx, av, fake, telnet):
+        telnet["answers"] = False
+        await rx.status()
+        fake.up = False
+        try:
+            await rx.send("Z2ON", gap_s=0)
+        except OSError:
+            return
+        raise AssertionError("a refused command looked like it worked")
 
     with_both(t)

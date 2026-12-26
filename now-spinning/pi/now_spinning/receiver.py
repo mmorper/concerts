@@ -38,6 +38,7 @@ KEEP = ("PW", "ZM", "SI", "Z2")
 WEB_PORT = 8080
 WEB_TIMEOUT_S = 3.0
 TELNET_RETRY_S = 300  # on the web control: how often to see whether telnet answers again
+WEB_RETRY_S = 30  # after the web control fails too: how long before it is asked again
 WEB_MAIN = "formMainZone_MainZoneXmlStatusLite.xml"
 WEB_ZONE2 = "formZone2_Zone2XmlStatusLite.xml"
 
@@ -128,7 +129,7 @@ class Receiver:
     ) -> None:
         self.host, self.port, self.reply_window_s, self.web_port = host, port, reply_window_s, web_port
         self.on_web = False  # telnet failed and the web control answered
-        self._telnet_retry_at = -math.inf
+        self._telnet_retry_at = self._web_retry_at = -math.inf
 
     async def _exchange(self, commands: list[str], gap_s: float = 0.0) -> list[str]:
         reader, writer = await asyncio.wait_for(asyncio.open_connection(self.host, self.port), CONNECT_TIMEOUT_S)
@@ -171,19 +172,28 @@ class Receiver:
 
     async def _web_status(self) -> ReceiverStatus | None:
         try:
-            return parse_web(await self._web(WEB_MAIN), await self._web(WEB_ZONE2))
+            st = parse_web(await self._web(WEB_MAIN), await self._web(WEB_ZONE2))
         except (OSError, asyncio.TimeoutError) as e:
             log.debug("receiver: %s", e)
-            return None
+            st = None
+        if st is None:
+            self._web_retry_at = time.monotonic() + WEB_RETRY_S
+        return st
 
     async def _telnet_status(self) -> ReceiverStatus | None:
         return parse(await self._exchange(["PW?", "ZM?", "SI?", "Z2?"], gap_s=0.05))
 
     async def status(self) -> ReceiverStatus | None:
-        """Telnet, or the web control while telnet is silent. Raises or returns None when both fail."""
-        if self.on_web and time.monotonic() < self._telnet_retry_at:
+        """Telnet, or the web control while telnet is silent. Raises or returns None when both fail.
+
+        The caller's loop also reads the loudness, once a second, so this must not hang for long:
+        the web control is asked at most once per call, and not again for WEB_RETRY_S once it fails."""
+        now = time.monotonic()
+        ask_web = now >= self._web_retry_at
+        if self.on_web and ask_web and now < self._telnet_retry_at:
             if (st := await self._web_status()) is not None:
                 return st
+            ask_web = False
         error: Exception | None = None
         try:
             st = await self._telnet_status()
@@ -194,7 +204,7 @@ class Receiver:
                 log.info("receiver: telnet answers again")
                 self.on_web = False
             return st
-        if (st := await self._web_status()) is not None:
+        if ask_web and (st := await self._web_status()) is not None:
             if not self.on_web:
                 log.warning("receiver: no answer over telnet; using its web control")
             self.on_web, self._telnet_retry_at = True, time.monotonic() + TELNET_RETRY_S

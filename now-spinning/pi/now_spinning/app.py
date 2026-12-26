@@ -106,7 +106,11 @@ class Listener:
         actions = self.controller.on_status(now, st)
         # The web control can report the truth and still not act on a command. Zone 2 asked for and
         # still off, poll after poll, is as bad as no answer: say so, and the idle screen will.
-        self.zone2_ignored = self.zone2_ignored + 1 if self.receiver.on_web and Action.ZONE2_ON in actions else 0
+        # Leaving Phono proves nothing, so the count stays until Zone 2 is on or telnet is back.
+        if not self.receiver.on_web or (st.main_on_phono and Action.ZONE2_ON not in actions):
+            self.zone2_ignored = 0
+        elif Action.ZONE2_ON in actions and not self.cfg.dry_run:
+            self.zone2_ignored += 1
         if self.receiver_ok and not was_ok:
             log.info("receiver: reachable again")
         elif was_ok and not self.receiver_ok:
