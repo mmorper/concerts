@@ -54,6 +54,13 @@ describe("guess", () => {
     expect(g?.choices[0].keys).toContain("north");
   });
 
+  it("tells two records with the same songs apart by their order", async () => {
+    const songs = LP.slice(0, 5);
+    const shuffled: Fake = { master: 8, title: "Shuffled", tracks: ["Ferry", "Harbor", "Low Tide", "Lamplight", "Tin Roof", "North"], versions: [{ id: 81, year: "1990", have: 9000 }] };
+    const g = await guess(discogs([shuffled, album]).get, "The Paper Lanterns", songs.map(song));
+    expect(g?.choices.map((c) => c.title)).toEqual(["Night Boats", "Shuffled"]);
+  });
+
   it("asks how old the copy is when both originals and reissues are out there", async () => {
     const g = await guess(discogs([album]).get, "The Paper Lanterns", LP.map(song));
     expect(g?.question?.text).toBe("How old is your copy?");

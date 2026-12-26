@@ -130,6 +130,18 @@ export function closeTitles(a: string, b: string): boolean {
   return Math.abs(a.length - b.length) <= most && editDistance(a, b) <= most;
 }
 
+/** This many tracks further on still follows: Shazam misses songs. */
+const NEXT_FEW = 3;
+/**
+ * How well songs played one after another follow a record's own order, from 0 to 1, given each one's
+ * place on it (null: not known). Turning to the other side breaks it once. Null: too few to say.
+ */
+export function followsOrder(places: (number | null)[]): number | null {
+  const known = places.filter((p, i): p is number => p !== null && p !== places[i - 1]);
+  if (known.length < 3) return null;
+  return known.slice(1).filter((p, i) => p > known[i] && p <= known[i] + NEXT_FEW).length / (known.length - 1);
+}
+
 // ── Matching ───────────────────────────────────────────────────────────────────
 
 export interface ShelfTrack {

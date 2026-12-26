@@ -15,7 +15,7 @@
 import type { Choice, Guess, Question, Song } from "./guess.js";
 import { accentHue } from "./identify.js";
 import type { Sql } from "./play-log.js";
-import { actKeys, cleanName, getMeta, putSleeve, setMeta, shelfStatus, songKeys, type ListedRecord } from "./shelf.js";
+import { actKeys, cleanName, followsOrder, getMeta, putSleeve, setMeta, shelfStatus, songKeys, type ListedRecord } from "./shelf.js";
 import type { Offer, ShelfState } from "./types.js";
 
 /** Different songs before asking: while the act is still playing, and once it isn't. */
@@ -23,9 +23,13 @@ const SONGS_LIVE = 5;
 const SONGS_OVER = 3;
 /** Of those, at least this many must be on nothing he has: strays alone are his own records. */
 const SONGS_NEW = 2;
-/** A record of his is really on if this many of its songs played, making up this much of the stretch they're in. */
+/**
+ * A record of his is really on if this many of its songs played, making up this much of the stretch
+ * they're in, and at least half of them followed the one before as they do on the record.
+ */
 const FIRM_SONGS = 3;
-const FIRM_SHARE = 0.6;
+const FIRM_SHARE = 0.5;
+const FIRM_ORDER = 0.5;
 /** This many songs a standing guess doesn't hold are a reason to guess again from all of them. */
 const SONGS_REGUESS = 2;
 const LOOK_BACK_MS = 60 * 24 * 60 * 60_000;
@@ -129,14 +133,17 @@ interface Group {
 }
 
 /** Which of his records were really on, among one listen's plays by one act, in play order. */
-function firmRecords(plays: HeardPlay[]): Set<number> {
+function firmRecords(sql: Sql, plays: HeardPlay[]): Set<number> {
   const firm = new Set<number>();
   for (const id of new Set(plays.map((p) => p.record))) {
     if (id === null) continue;
     const at = plays.flatMap((p, i) => (p.record === id ? [i] : []));
     const count = (ps: HeardPlay[]) => new Set(ps.map((p) => p.keys[0])).size;
     const own = count(at.map((i) => plays[i]));
-    if (own >= FIRM_SONGS && own >= FIRM_SHARE * count(plays.slice(at[0], at[at.length - 1] + 1))) firm.add(id);
+    if (own < FIRM_SONGS || own < FIRM_SHARE * count(plays.slice(at[0], at[at.length - 1] + 1))) continue;
+    const tracks = sql.exec("SELECT title FROM shelf_tracks WHERE record_id = ? ORDER BY seq", id).toArray().map((t) => songKeys(String(t.title)));
+    const order = followsOrder(at.map((i) => tracks.findIndex((keys) => shared(keys, plays[i].keys))).map((n) => (n < 0 ? null : n)));
+    if (order === null || order >= FIRM_ORDER) firm.add(id);
   }
   return firm;
 }
@@ -165,7 +172,7 @@ function unplaced(sql: Sql, sinceIso: string): Group[] {
     g.plays.push({ title: String(r.shazam_title), keys, record: r.record_id === null ? null : Number(r.record_id) });
   }
   for (const g of groups) {
-    const firm = firmRecords(g.plays);
+    const firm = firmRecords(sql, g.plays);
     for (const { title, keys, record } of g.plays) {
       if (record !== null && firm.has(record)) continue;
       const same = g.songs.find((s) => shared(s.keys, keys));
@@ -195,7 +202,7 @@ function current(sql: Sql): { session: number; plays: NowPlay[] } | null {
     )
     .toArray()
     .map((p) => ({ title: String(p.shazam_title), acts: actKeys(String(p.shazam_artist)), keys: [String(p.shazam_title), String(p.title)].flatMap(songKeys), record: p.record_id === null ? null : Number(p.record_id) }));
-  const firm = firmRecords(plays.filter((p) => p.keys.length && shared(p.acts, plays[0].acts)).reverse());
+  const firm = firmRecords(sql, plays.filter((p) => p.keys.length && shared(p.acts, plays[0].acts)).reverse());
   return { session: Number(s.id), plays: plays.slice(0, STILL_ON).map((p) => ({ ...p, stray: p.record !== null && !firm.has(p.record) })) };
 }
 

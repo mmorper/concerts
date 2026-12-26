@@ -193,6 +193,16 @@ describe("a hits album, with some of its songs on records he has", () => {
     expect(wanted(sql, NOW)).toBeNull();
   });
 
+  it("goes by the order when most of the songs are on one of his", () => {
+    // Four of six are on "On Stage", but not as it has them.
+    play(["Orbit", "Dive", "Vesper", "Signal", "Plain Day", "Union"]);
+    expect(wanted(sql, NOW)?.songs).toHaveLength(6);
+    // The same songs in its order, side two first: it's his.
+    session();
+    play(["Atlas", "Dive", "Union", "Orbit", "Signal", "Plain Day", "Vesper", "Wolves"], ACT);
+    expect(wanted(sql, NOW)?.session).toBe(1);
+  });
+
   it("doesn't take strays alone for a new record, or a guess that holds only those", () => {
     play(["Signal", "Mirror", "Vesper", "Moon", "Dive"]);
     expect(wanted(sql, NOW)).toBeNull();
