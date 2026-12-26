@@ -743,8 +743,17 @@ see the network and the cameras, so nothing of Now Spinning's may be able to rea
     switches the receiver to the Apple TV by hand. Accepted by the owner, 2026-11-26.
 - **Telnet, a short connection per poll, every 5 s** (`PW?`, `ZM?`, `SI?`, `Z2?`), closed each
   time, so the listener never holds the port. Phase 0 check 6 showed the receiver answers more
-  than one client at a time, and check 6b tested every command used here, so the HTTP control
-  this spec first preferred isn't needed.
+  than one client at a time, and check 6b tested every command used here.
+- **The web control when telnet is silent.** On 2026-12-25 telnet accepted connections but answered
+  nothing for hours, even after the receiver was unplugged, while its web control (port 8080) still
+  gave the true status. So when a telnet poll fails, the listener reads each zone's status page
+  (`/goform/form…XmlStatusLite.xml`; `AppCommand.xml` answers empty here), sends the same command
+  codes to `/goform/formiPhoneAppDirect.xml`, and tries telnet again every 5 minutes. If
+  the web control fails three times in a row too, it is left alone for 30 seconds at a time. The
+  receiver counts as unreachable when both fail, or when the web control answers but Zone 2 stays
+  off through three more polls after being turned on. `Z2ON` and `Z2OFF` were confirmed over the web
+  control on the receiver, though not while telnet was silent; `ZMON`, `SIMPLAY` and `PWSTANDBY`
+  haven't been tried that way.
 - **Receiver unreachable.** After three failed polls, stop gating and listen on sound alone. If
   Zone 2 is off there is only silence, so nothing is posted. Report `receiver: "unreachable"`
   in the status heartbeat and keep polling.

@@ -15,8 +15,8 @@ CFG = Config(
 
 
 class FakeReceiver:
-    def __init__(self, statuses):
-        self.statuses, self.sent = list(statuses), []
+    def __init__(self, statuses, on_web=False):
+        self.statuses, self.sent, self.on_web = list(statuses), [], on_web
 
     async def status(self):
         st = self.statuses.pop(0)
@@ -64,6 +64,42 @@ def test_receiver_is_unreachable_after_three_failed_polls_and_recovers():
         assert not lis.receiver_ok
         await lis.poll_receiver(3)
         assert lis.receiver_ok
+
+    asyncio.run(go())
+
+
+def test_a_web_control_that_ignores_zone2_counts_as_unreachable():
+    def st(zone2_on):
+        return ReceiverStatus(power_on=True, main_on=True, source="PHONO", zone2_on=zone2_on, zone2_source="PHONO")
+
+    async def go():
+        # It obeys: asked once, on at the next poll.
+        lis = Listener(CFG, receiver=FakeReceiver([st(False), st(True)], on_web=True), apple_tv=FakeAtv())
+        for i in range(2):
+            await lis.poll_receiver(i)
+        assert lis.receiver_ok and lis.zone2_ignored == 0
+
+        # It doesn't: asked, then still off at three more polls. Keeps asking; recovers when it's on.
+        off_phono = ReceiverStatus(power_on=True, main_on=True, source="MPLAY", zone2_on=False, zone2_source="PHONO")
+        rx = FakeReceiver([st(False)] * 4 + [off_phono, st(True)], on_web=True)
+        lis = Listener(CFG, receiver=rx, apple_tv=FakeAtv())
+        for i in range(3):
+            await lis.poll_receiver(i)
+        assert lis.receiver_ok
+        await lis.poll_receiver(3)
+        assert not lis.receiver_ok and lis.controller.on_phono and len(rx.sent) == 4
+        await lis.poll_receiver(4)
+        assert not lis.receiver_ok  # leaving Phono isn't a recovery
+        await lis.poll_receiver(5)
+        assert lis.receiver_ok
+
+        # Over telnet, or in a dry run (nothing is sent), Zone 2 staying off says nothing about this.
+        dry = Config(**{**CFG.__dict__, "dry_run": True})
+        for cfg, on_web in ((CFG, False), (dry, True)):
+            lis = Listener(cfg, receiver=FakeReceiver([st(False)] * 6, on_web=on_web), apple_tv=FakeAtv())
+            for i in range(6):
+                await lis.poll_receiver(i)
+            assert lis.receiver_ok
 
     asyncio.run(go())
 
