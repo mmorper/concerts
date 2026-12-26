@@ -25,6 +25,16 @@ import SwiftUI
     let display = Fixtures.display("new-record")
     StageView(display: display, newRecord: display.shelf?.nowOffer?.line)
 }
+#Preview("photos, choosing") {
+    let browser = PhotoBrowser()
+    StageView(display: Fixtures.display("seen-cover"), browser: browser)
+        .task { browser.wake() }
+}
+#Preview("photos, one open") {
+    let browser = PhotoBrowser()
+    StageView(display: Fixtures.display("seen-cover"), browser: browser)
+        .task { browser.wake(); browser.open() }
+}
 #Preview("what should we play") { RestingView(library: Fixtures.library(), line: nil, isActive: true) {} }
 #Preview("browse your records") {
     let library = Fixtures.library()

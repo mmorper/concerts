@@ -27,6 +27,7 @@ import {
   type Names,
   type Night,
   type Photo,
+  type Place,
   type Track,
   type TrackInput,
   type Who,
@@ -37,7 +38,8 @@ export type Loader = (path: string) => Promise<unknown | null>;
 
 export const SITE = "https://concerts.morperhaus.org";
 const MAX_NIGHTS = 4;
-const MAX_PHOTOS = 5;
+/** Enough for every photo of any night so far, and a bound for an act seen many times. */
+const MAX_PHOTOS = 24;
 
 // ── Formatting ─────────────────────────────────────────────────────────────────
 
@@ -235,6 +237,8 @@ interface HeardNight {
   night: Night;
   /** Heard only inside a medley that night. */
   medley: boolean;
+  /** Where the song came in that night's set. */
+  at?: Place;
 }
 
 /** Pure: everything after the files are loaded. Exported for tests. */
@@ -251,12 +255,17 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
   const matches = act && t ? act.songs.filter((s) => s.k.includes(t)) : [];
   const whole = matches.find((s) => foldSongTitle(s.n) === t) ?? null;
   const byNight = new Map<number, boolean>();
+  const placeOn = new Map<number, Place>();
   for (const s of matches) {
     const part = foldSongTitle(s.n) !== t;
-    for (const i of s.on) byNight.set(i, byNight.has(i) ? byNight.get(i)! && part : part);
+    s.on.forEach((i, j) => {
+      byNight.set(i, byNight.has(i) ? byNight.get(i)! && part : part);
+      // The song itself, over a medley it was also in.
+      if (s.at?.[j] && (!part || !placeOn.has(i))) placeOn.set(i, s.at[j]);
+    });
   }
   const heard: HeardNight[] = [...byNight.entries()]
-    .map(([i, medley]) => ({ night: act!.nights[i], medley }))
+    .map(([i, medley]) => ({ night: act!.nights[i], medley, at: placeOn.get(i) }))
     .filter((h) => h.night && happened(h.night.d))
     .sort((a, b) => cmp(a.night.d, b.night.d));
 
@@ -294,7 +303,7 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
       headline: n === 1 ? `${v.S} heard this one live, once.` : `${v.Have} heard this one live ${n} times.`,
       lines,
       ...ownNights(heard, v),
-      photos: photosOf(heard.map((h) => ({ d: h.night.d, venue: h.night.venue, photos: h.night.photos }))),
+      photos: photosOf(heard.map((h) => ownPhotos(act!, h.night, h.at))),
     };
   }
 
@@ -365,7 +374,7 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
       headline,
       lines: [...(vSeen.split ? [vSeen.split] : []), ...(line ? [line] : [])],
       ...ownNights(nights, vSeen),
-      photos: photosOf(pastNights),
+      photos: photosOf(pastNights.map((n) => ownPhotos(act, n))),
     };
   }
 
@@ -398,7 +407,8 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
       headline: `We've never seen ${artist}, but ${v.have} heard ${songs.length === 1 ? "one of their songs" : `${songs.length} of their songs`} live, in other hands.`,
       lines: [],
       ...coverNights(covers, (r) => `“${r.n.replace(/"/g, "")}” · ${r.by}`, v),
-      photos: photosOf(covers),
+      // These nights had other songs of theirs, so there is no place in the set for this one.
+      photos: photosOf(covers.map((r) => ({ ...r, at: undefined }))),
     };
   }
 
@@ -456,12 +466,24 @@ function boxOf(t: unknown): { x: number; y: number; w: number; h: number } | nul
   return { x, y, w, h };
 }
 
+interface PhotoNight {
+  d: string;
+  /** Who is in the photos. */
+  by: string;
+  venue: string;
+  city: string;
+  at?: Place;
+  photos: Photo[];
+}
+
+const ownPhotos = (act: ActFile, n: Night, at?: Place): PhotoNight => ({ d: n.d, by: n.as ?? act.name, venue: n.venue, city: n.city, at, photos: n.photos });
+
 /**
  * Photos from these nights, newest night first. Every caption names the night it is from.
  * Cover rows are one per song, so a night that supplied several songs arrives several times,
  * each carrying the same photos: each photo is sent once.
  */
-function photosOf(nights: { d: string; venue: string; photos: Photo[] }[]): Track["photos"] {
+function photosOf(nights: PhotoNight[]): Track["photos"] {
   const out: Track["photos"] = [];
   const sent = new Set<string>();
   for (const n of [...nights].sort((a, b) => cmp(b.d, a.d))) {
@@ -469,7 +491,16 @@ function photosOf(nights: { d: string; venue: string; photos: Photo[] }[]): Trac
       if (sent.has(p.u)) continue;
       sent.add(p.u);
       const thumb = boxOf(p.t);
-      out.push({ url: `${SITE}${p.u}`, caption: `${dateLabel(n.d)} · ${n.venue}`, fx: p.fx, fy: p.fy, ...(thumb ? { thumb } : {}) });
+      out.push({
+        url: `${SITE}${p.u}`,
+        caption: `${dateLabel(n.d)} · ${n.venue}`,
+        fx: p.fx,
+        fy: p.fy,
+        ...(thumb ? { thumb } : {}),
+        artist: n.by,
+        city: n.city,
+        ...(n.at ? { song: `Song ${n.at[0]} of ${n.at[1]} that night` } : {}),
+      });
       if (out.length === MAX_PHOTOS) return out;
     }
   }

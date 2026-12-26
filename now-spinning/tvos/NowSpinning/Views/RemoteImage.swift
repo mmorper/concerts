@@ -1,38 +1,76 @@
+import ImageIO
 import SwiftUI
 import UIKit
 
 /// Images from the site and from Shazam, kept for the life of the app.
 actor ImageCache {
     static let shared = ImageCache()
-    private var images: [URL: UIImage] = [:]
-    private var loading: [URL: Task<UIImage?, Never>] = [:]
-    /// Least recently used first.
-    private var order: [URL] = []
-    /// Enough for the covers either side of the shelf's open record. A cover is about 1.4 MB decoded.
-    private let limit = 48
 
-    func image(for url: URL) async -> UIImage? {
-        if let hit = images[url] {
-            order.removeAll { $0 == url }
-            order.append(url)
+    enum Detail {
+        /// As it was sent.
+        case whole
+        /// At most 1200 pixels a side: a thumbnail or a blurred backdrop. A night can have twenty
+        /// photos, and a whole one is about 12 MB decoded.
+        case small
+    }
+    private struct Key: Hashable {
+        let url: URL
+        let detail: Detail
+    }
+
+    private var images: [Key: UIImage] = [:]
+    private var loading: [Key: Task<UIImage?, Never>] = [:]
+    /// Least recently used first.
+    private var order: [Key] = []
+    /// Decoded. Enough for a night's thumbnails, or the covers either side of the shelf's open record
+    /// (about 1.4 MB each), with the last few whole photos.
+    private let limit = 240_000_000
+    private var bytes = 0
+
+    func image(for url: URL, detail: Detail = .whole) async -> UIImage? {
+        let key = Key(url: url, detail: detail)
+        if let hit = images[key] {
+            order.removeAll { $0 == key }
+            order.append(key)
             return hit
         }
-        if let task = loading[url] { return await task.value }
+        if let task = loading[key] { return await task.value }
         let task = Task<UIImage?, Never> {
             guard let (data, response) = try? await URLSession.shared.data(from: url),
-                  (response as? HTTPURLResponse)?.statusCode == 200,
-                  let image = UIImage(data: data) else { return nil }
+                  (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+            if detail == .small { return Self.small(data) }
+            guard let image = UIImage(data: data) else { return nil }
             // Decoded here, so that scrolling past a cover doesn't wait for it.
             return await image.byPreparingForDisplay() ?? image
         }
-        loading[url] = task
+        loading[key] = task
         let image = await task.value
-        loading[url] = nil
+        loading[key] = nil
         guard let image else { return nil }
-        images[url] = image
-        order.append(url)
-        if order.count > limit { images[order.removeFirst()] = nil }
+        images[key] = image
+        order.append(key)
+        bytes += Self.size(of: image)
+        while bytes > limit, order.count > 1, let old = images.removeValue(forKey: order.removeFirst()) {
+            bytes -= Self.size(of: old)
+        }
         return image
+    }
+
+    private static func size(of image: UIImage) -> Int {
+        guard let cg = image.cgImage else { return 0 }
+        return cg.bytesPerRow * cg.height
+    }
+
+    private static func small(_ data: Data) -> UIImage? {
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceShouldCacheImmediately: true,
+            kCGImageSourceThumbnailMaxPixelSize: 1200,
+        ]
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+        return UIImage(cgImage: image)
     }
 }
 
@@ -42,6 +80,7 @@ struct FocalImage: View {
     let url: URL
     var fx: Double = 0.5
     var fy: Double = 0.5
+    var detail: ImageCache.Detail = .whole
     @State private var image: UIImage?
 
     var body: some View {
@@ -60,7 +99,7 @@ struct FocalImage: View {
             }
         }
         .clipped()
-        .task(id: url) { image = await ImageCache.shared.image(for: url) }
+        .task(id: url) { image = await ImageCache.shared.image(for: url, detail: detail) }
     }
 }
 
@@ -72,6 +111,7 @@ struct FocalImage: View {
 struct BoxImage: View {
     let url: URL
     let box: CGRect
+    var detail: ImageCache.Detail = .whole
     @State private var image: UIImage?
 
     var body: some View {
@@ -87,11 +127,34 @@ struct BoxImage: View {
                         .frame(width: w, height: h)
                         .offset(x: -box.minX * w, y: -box.minY * h)
                 } else {
-                    FocalImage(url: url, fx: box.midX, fy: box.midY)
+                    FocalImage(url: url, fx: box.midX, fy: box.midY, detail: detail)
                 }
             }
         }
         .clipped()
-        .task(id: url) { image = await ImageCache.shared.image(for: url) }
+        .task(id: url) { image = await ImageCache.shared.image(for: url, detail: detail) }
+    }
+}
+
+/// An image as large as fits in its frame, uncropped. The small one stands in until the whole one is
+/// here.
+struct WholeImage: View {
+    let url: URL
+    @State private var image: UIImage?
+
+    var body: some View {
+        ZStack {
+            if let image {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .shadow(color: .black.opacity(0.55), radius: 45, y: 40)
+            }
+        }
+        .task(id: url) {
+            image = await ImageCache.shared.image(for: url, detail: .small)
+            if let whole = await ImageCache.shared.image(for: url) { image = whole }
+        }
     }
 }

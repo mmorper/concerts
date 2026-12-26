@@ -67,6 +67,8 @@ async function produce(): Promise<Record<string, NowSpinningState>> {
     gap: { v: 1, kind: "gap", at: AT, now: NOW, track: heard },
     unmatched: { v: 1, kind: "unmatched", at: AT, now: NOW },
     "new-record": { ...track(await l("The Paper Lanterns", "Harbor", "Night Boats")), shelf: { count: 100, waiting: offers, now: 2 } },
+    // The same offer over a track with photos, so the TV's button and thumbnails are both there.
+    "new-record-photos": { ...track(await l("Oingo Boingo", "Only a Lad")), shelf: { count: 100, waiting: offers, now: 2 } },
     "idle-waiting": { v: 1, kind: "idle", at: AT, now: NOW, shelf: { count: 100, waiting: offers } },
   };
 }

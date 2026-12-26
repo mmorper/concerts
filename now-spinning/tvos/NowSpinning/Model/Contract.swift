@@ -104,7 +104,16 @@ struct Track: Decodable, Equatable, Sendable {
         /// The thumbnail's 4:5 box, in fractions of the image: Mike's crop. Nil from an older
         /// Worker; the thumbnail then crops around the focal point.
         var thumb: CGRect? = nil
+        /// For the photo on its own: who is in it, where, and where the song playing came in that
+        /// night's set ("Song 2 of 21 that night"). Nil from an older Worker.
+        var artist: String? = nil
+        var city: String? = nil
+        var song: String? = nil
         var id: URL { url }
+
+        /// The caption is "Nov 20, 2025 · Dolby Theatre".
+        var date: String { caption.components(separatedBy: " · ").first ?? "" }
+        var venue: String { caption.components(separatedBy: " · ").dropFirst().joined(separator: " · ") }
     }
 
     let title: String
@@ -126,7 +135,7 @@ struct Track: Decodable, Equatable, Sendable {
         case title, artist, album, screen, count, headline, lines, nights, moreNights, photos, accentHue
     }
     private enum AlbumKeys: String, CodingKey { case title, year, coverUrl }
-    private enum PhotoKeys: String, CodingKey { case url, caption, fx, fy, thumb }
+    private enum PhotoKeys: String, CodingKey { case url, caption, fx, fy, thumb, artist, city, song }
     private enum BoxKeys: String, CodingKey { case x, y, w, h }
 
     init(from decoder: Decoder) throws {
@@ -163,12 +172,15 @@ struct Track: Decodable, Equatable, Sendable {
                         caption: (try? p.decode(String.self, forKey: .caption)) ?? "",
                         fx: Self.unit(try? p.decode(Double.self, forKey: .fx)),
                         fy: Self.unit(try? p.decode(Double.self, forKey: .fy)),
-                        thumb: Self.box(try? p.nestedContainer(keyedBy: BoxKeys.self, forKey: .thumb))
+                        thumb: Self.box(try? p.nestedContainer(keyedBy: BoxKeys.self, forKey: .thumb)),
+                        artist: try? p.decode(String.self, forKey: .artist),
+                        city: try? p.decode(String.self, forKey: .city),
+                        song: try? p.decode(String.self, forKey: .song)
                     ))
                 }
             }
         }
-        photos = Array(list.prefix(5))
+        photos = list
     }
 
     /// A box inside the image, or nil: anything else would draw the wrong part of the photo.

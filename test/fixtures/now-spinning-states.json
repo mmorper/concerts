@@ -62,7 +62,10 @@
             "y": 0,
             "w": 1,
             "h": 0.938
-          }
+          },
+          "artist": "Depeche Mode",
+          "city": "Inglewood",
+          "song": "Song 7 of 23 that night"
         }
       ]
     }
@@ -145,7 +148,10 @@
             "y": 0.046,
             "w": 1,
             "h": 0.938
-          }
+          },
+          "artist": "Danny Elfman",
+          "city": "Silver Spring",
+          "song": "Song 19 of 21 that night"
         },
         {
           "url": "https://concerts.morperhaus.org/images/shows/2026-09-14-danny-elfman-03.jpg",
@@ -157,7 +163,10 @@
             "y": 0,
             "w": 1,
             "h": 0.938
-          }
+          },
+          "artist": "Danny Elfman",
+          "city": "Silver Spring",
+          "song": "Song 19 of 21 that night"
         },
         {
           "url": "https://concerts.morperhaus.org/images/shows/2026-09-14-danny-elfman-04.jpg",
@@ -169,7 +178,55 @@
             "y": 0.062,
             "w": 1,
             "h": 0.938
-          }
+          },
+          "artist": "Danny Elfman",
+          "city": "Silver Spring",
+          "song": "Song 19 of 21 that night"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2026-09-14-danny-elfman-05.jpg",
+          "caption": "Sep 14, 2026 · The Fillmore Silver Spring",
+          "fx": 0.5,
+          "fy": 0.516,
+          "thumb": {
+            "x": 0,
+            "y": 0.048,
+            "w": 1,
+            "h": 0.938
+          },
+          "artist": "Danny Elfman",
+          "city": "Silver Spring",
+          "song": "Song 19 of 21 that night"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2026-09-14-danny-elfman-06.jpg",
+          "caption": "Sep 14, 2026 · The Fillmore Silver Spring",
+          "fx": 0.5,
+          "fy": 0.519,
+          "thumb": {
+            "x": 0,
+            "y": 0.051,
+            "w": 1,
+            "h": 0.937
+          },
+          "artist": "Danny Elfman",
+          "city": "Silver Spring",
+          "song": "Song 19 of 21 that night"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2026-09-14-danny-elfman-08.jpg",
+          "caption": "Sep 14, 2026 · The Fillmore Silver Spring",
+          "fx": 0.5,
+          "fy": 0.469,
+          "thumb": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 0.938
+          },
+          "artist": "Danny Elfman",
+          "city": "Silver Spring",
+          "song": "Song 19 of 21 that night"
         },
         {
           "url": "https://concerts.morperhaus.org/images/shows/2022-10-28-danny-elfman-01.jpg",
@@ -181,7 +238,10 @@
             "y": 0.199,
             "w": 0.4,
             "h": 0.667
-          }
+          },
+          "artist": "Danny Elfman",
+          "city": "Hollywood",
+          "song": "Song 20 of 30 that night"
         }
       ]
     }
@@ -246,7 +306,9 @@
             "y": 0,
             "w": 1,
             "h": 0.938
-          }
+          },
+          "artist": "Depeche Mode",
+          "city": "Inglewood"
         }
       ]
     }
@@ -296,7 +358,9 @@
             "y": 0.167,
             "w": 0.534,
             "h": 0.833
-          }
+          },
+          "artist": "Devo",
+          "city": "Inglewood"
         },
         {
           "url": "https://concerts.morperhaus.org/images/shows/2023-11-16-devo-01.jpg",
@@ -308,7 +372,9 @@
             "y": 0.166,
             "w": 0.5,
             "h": 0.834
-          }
+          },
+          "artist": "Devo",
+          "city": "Inglewood"
         },
         {
           "url": "https://concerts.morperhaus.org/images/shows/2023-11-16-devo-02.jpg",
@@ -320,7 +386,23 @@
             "y": 0.166,
             "w": 0.8,
             "h": 0.75
-          }
+          },
+          "artist": "Devo",
+          "city": "Inglewood"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2023-11-16-devo-03.jpg",
+          "caption": "Nov 16, 2023 · YouTube Theatre",
+          "fx": 0.522,
+          "fy": 0.5,
+          "thumb": {
+            "x": 0.222,
+            "y": 0,
+            "w": 0.6,
+            "h": 1
+          },
+          "artist": "Devo",
+          "city": "Inglewood"
         }
       ]
     }
@@ -421,7 +503,10 @@
             "y": 0,
             "w": 0.5,
             "h": 0.833
-          }
+          },
+          "artist": "Nile Rodgers",
+          "city": "Costa Mesa",
+          "song": "Song 24 of 25 that night"
         },
         {
           "url": "https://concerts.morperhaus.org/images/shows/2026-07-31-nile-rodgers-04.jpg",
@@ -433,7 +518,10 @@
             "y": 0,
             "w": 0.6,
             "h": 1
-          }
+          },
+          "artist": "Nile Rodgers",
+          "city": "Costa Mesa",
+          "song": "Song 24 of 25 that night"
         },
         {
           "url": "https://concerts.morperhaus.org/images/shows/2026-07-31-nile-rodgers-05.jpg",
@@ -445,7 +533,70 @@
             "y": 0,
             "w": 0.75,
             "h": 0.703
-          }
+          },
+          "artist": "Nile Rodgers",
+          "city": "Costa Mesa",
+          "song": "Song 24 of 25 that night"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2026-07-31-nile-rodgers-07.jpg",
+          "caption": "Jul 31, 2026 · Pacific Amphitheatre",
+          "fx": 0.41,
+          "fy": 0.523,
+          "thumb": {
+            "x": 0.185,
+            "y": 0.148,
+            "w": 0.45,
+            "h": 0.75
+          },
+          "artist": "Nile Rodgers",
+          "city": "Costa Mesa",
+          "song": "Song 24 of 25 that night"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2026-07-31-nile-rodgers-08.jpg",
+          "caption": "Jul 31, 2026 · Pacific Amphitheatre",
+          "fx": 0.536,
+          "fy": 0.5,
+          "thumb": {
+            "x": 0.311,
+            "y": 0,
+            "w": 0.45,
+            "h": 1
+          },
+          "artist": "Nile Rodgers",
+          "city": "Costa Mesa",
+          "song": "Song 24 of 25 that night"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2026-07-31-nile-rodgers-09.jpg",
+          "caption": "Jul 31, 2026 · Pacific Amphitheatre",
+          "fx": 0.5,
+          "fy": 0.472,
+          "thumb": {
+            "x": 0.295,
+            "y": 0.017,
+            "w": 0.41,
+            "h": 0.911
+          },
+          "artist": "Nile Rodgers",
+          "city": "Costa Mesa",
+          "song": "Song 24 of 25 that night"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2026-07-31-nile-rodgers-10.jpg",
+          "caption": "Jul 31, 2026 · Pacific Amphitheatre",
+          "fx": 0.306,
+          "fy": 0.5,
+          "thumb": {
+            "x": 0.081,
+            "y": 0,
+            "w": 0.45,
+            "h": 1
+          },
+          "artist": "Nile Rodgers",
+          "city": "Costa Mesa",
+          "song": "Song 24 of 25 that night"
         }
       ]
     }
@@ -505,7 +656,9 @@
             "y": 0.167,
             "w": 0.534,
             "h": 0.833
-          }
+          },
+          "artist": "Devo",
+          "city": "Inglewood"
         },
         {
           "url": "https://concerts.morperhaus.org/images/shows/2023-11-16-devo-01.jpg",
@@ -517,7 +670,9 @@
             "y": 0.166,
             "w": 0.5,
             "h": 0.834
-          }
+          },
+          "artist": "Devo",
+          "city": "Inglewood"
         },
         {
           "url": "https://concerts.morperhaus.org/images/shows/2023-11-16-devo-02.jpg",
@@ -529,7 +684,23 @@
             "y": 0.166,
             "w": 0.8,
             "h": 0.75
-          }
+          },
+          "artist": "Devo",
+          "city": "Inglewood"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2023-11-16-devo-03.jpg",
+          "caption": "Nov 16, 2023 · YouTube Theatre",
+          "fx": 0.522,
+          "fy": 0.5,
+          "thumb": {
+            "x": 0.222,
+            "y": 0,
+            "w": 0.6,
+            "h": 1
+          },
+          "artist": "Devo",
+          "city": "Inglewood"
         },
         {
           "url": "https://concerts.morperhaus.org/images/shows/2017-10-12-foo-fighters-01.jpg",
@@ -541,19 +712,9 @@
             "y": 0.081,
             "w": 1,
             "h": 0.903
-          }
-        },
-        {
-          "url": "https://concerts.morperhaus.org/images/shows/2017-10-12-foo-fighters-02.jpg",
-          "caption": "Oct 12, 2017 · The Anthem",
-          "fx": 0.503,
-          "fy": 0.593,
-          "thumb": {
-            "x": 0.053,
-            "y": 0.187,
-            "w": 0.9,
-            "h": 0.813
-          }
+          },
+          "artist": "Foo Fighters",
+          "city": "Washington"
         }
       ]
     }
@@ -683,7 +844,10 @@
             "y": 0,
             "w": 1,
             "h": 0.938
-          }
+          },
+          "artist": "Depeche Mode",
+          "city": "Inglewood",
+          "song": "Song 7 of 23 that night"
         }
       ]
     }
@@ -715,6 +879,210 @@
       "nights": [],
       "moreNights": 0,
       "photos": []
+    },
+    "shelf": {
+      "count": 100,
+      "waiting": [
+        {
+          "id": 2,
+          "title": "Night Boats",
+          "artist": "The Paper Lanterns",
+          "year": "1984",
+          "hue": 210,
+          "line": "New record? Looks like Night Boats.",
+          "evidence": "The last 5 songs all fit it.",
+          "ask": true,
+          "others": [
+            {
+              "title": "Harbor Lights: The Best Of",
+              "year": "1995",
+              "note": "Compilation, 1995",
+              "hue": 262
+            },
+            {
+              "title": "Weathervane",
+              "year": "1987",
+              "note": "Album, 1987",
+              "hue": 24
+            }
+          ],
+          "question": {
+            "text": "How old is your copy?",
+            "options": [
+              {
+                "label": "From the 1980s",
+                "note": "It looks its age",
+                "result": "an original from the 1980s"
+              },
+              {
+                "label": "A newer reissue",
+                "note": "Made years later",
+                "result": "a later reissue"
+              },
+              {
+                "label": "Not sure",
+                "note": "We’ll pick the one most people own",
+                "result": "the version most people own"
+              }
+            ]
+          }
+        },
+        {
+          "id": 1,
+          "title": "Салют",
+          "artist": "Northern Post",
+          "year": "2018",
+          "hue": 40,
+          "line": "New record? Looks like Салют.",
+          "evidence": "9 songs matched on November 14.",
+          "ask": true,
+          "others": []
+        }
+      ],
+      "now": 2
+    }
+  },
+  "new-record-photos": {
+    "v": 1,
+    "kind": "track",
+    "at": "2026-11-21T20:00:00.000Z",
+    "now": "2026-11-21T20:01:30.000Z",
+    "track": {
+      "title": "Only a Lad",
+      "artist": "Oingo Boingo",
+      "album": null,
+      "accentHue": 132,
+      "screen": "seen-cover",
+      "count": {
+        "n": 2,
+        "times": true
+      },
+      "headline": "One of us has seen Oingo Boingo 2 times, and we heard Danny Elfman play this one 2 times.",
+      "lines": [
+        "It isn't on the 1 Oingo Boingo setlist I have. 1 night has no setlist."
+      ],
+      "nights": [
+        {
+          "date": "2026-09-14",
+          "dateLabel": "Sep 14, 2026",
+          "text": "Danny Elfman · The Fillmore Silver Spring",
+          "hasPhotos": true
+        },
+        {
+          "date": "2022-10-28",
+          "dateLabel": "Oct 28, 2022",
+          "text": "Danny Elfman · Hollywood Bowl",
+          "hasPhotos": true
+        }
+      ],
+      "moreNights": 0,
+      "photos": [
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2026-09-14-danny-elfman-07.jpg",
+          "caption": "Sep 14, 2026 · The Fillmore Silver Spring",
+          "fx": 0.5,
+          "fy": 0.515,
+          "thumb": {
+            "x": 0,
+            "y": 0.046,
+            "w": 1,
+            "h": 0.938
+          },
+          "artist": "Danny Elfman",
+          "city": "Silver Spring",
+          "song": "Song 19 of 21 that night"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2026-09-14-danny-elfman-03.jpg",
+          "caption": "Sep 14, 2026 · The Fillmore Silver Spring",
+          "fx": 0.5,
+          "fy": 0.469,
+          "thumb": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 0.938
+          },
+          "artist": "Danny Elfman",
+          "city": "Silver Spring",
+          "song": "Song 19 of 21 that night"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2026-09-14-danny-elfman-04.jpg",
+          "caption": "Sep 14, 2026 · The Fillmore Silver Spring",
+          "fx": 0.5,
+          "fy": 0.531,
+          "thumb": {
+            "x": 0,
+            "y": 0.062,
+            "w": 1,
+            "h": 0.938
+          },
+          "artist": "Danny Elfman",
+          "city": "Silver Spring",
+          "song": "Song 19 of 21 that night"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2026-09-14-danny-elfman-05.jpg",
+          "caption": "Sep 14, 2026 · The Fillmore Silver Spring",
+          "fx": 0.5,
+          "fy": 0.516,
+          "thumb": {
+            "x": 0,
+            "y": 0.048,
+            "w": 1,
+            "h": 0.938
+          },
+          "artist": "Danny Elfman",
+          "city": "Silver Spring",
+          "song": "Song 19 of 21 that night"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2026-09-14-danny-elfman-06.jpg",
+          "caption": "Sep 14, 2026 · The Fillmore Silver Spring",
+          "fx": 0.5,
+          "fy": 0.519,
+          "thumb": {
+            "x": 0,
+            "y": 0.051,
+            "w": 1,
+            "h": 0.937
+          },
+          "artist": "Danny Elfman",
+          "city": "Silver Spring",
+          "song": "Song 19 of 21 that night"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2026-09-14-danny-elfman-08.jpg",
+          "caption": "Sep 14, 2026 · The Fillmore Silver Spring",
+          "fx": 0.5,
+          "fy": 0.469,
+          "thumb": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 0.938
+          },
+          "artist": "Danny Elfman",
+          "city": "Silver Spring",
+          "song": "Song 19 of 21 that night"
+        },
+        {
+          "url": "https://concerts.morperhaus.org/images/shows/2022-10-28-danny-elfman-01.jpg",
+          "caption": "Oct 28, 2022 · Hollywood Bowl",
+          "fx": 0.509,
+          "fy": 0.532,
+          "thumb": {
+            "x": 0.309,
+            "y": 0.199,
+            "w": 0.4,
+            "h": 0.667
+          },
+          "artist": "Danny Elfman",
+          "city": "Hollywood",
+          "song": "Song 20 of 30 that night"
+        }
+      ]
     },
     "shelf": {
       "count": 100,

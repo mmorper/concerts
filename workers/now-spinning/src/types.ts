@@ -66,8 +66,14 @@ export interface Night {
   role: "h" | "o";
   /** Is there a setlist for this act on this night? */
   setlist: boolean;
+  /** The name on the bill, on a night with photos where it isn't the act's `name`. */
+  as?: string;
+  /** All of the night's photos, in the order they're shown. */
   photos: Photo[];
 }
+
+/** Where a song came in a night's set: `[place, songs in the set]`, counting from 1. */
+export type Place = [number, number];
 
 /** public/data/now-spinning/acts/<slug>.json — one act, its billings merged. */
 export interface ActFile {
@@ -86,6 +92,8 @@ export interface ActFile {
     nk: string[];
     /** Indexes into `nights`. */
     on: number[];
+    /** Its place in the set on each of those nights. Absent from an older index. */
+    at?: Place[];
     album: Album | null;
   }[];
 }
@@ -102,6 +110,8 @@ export interface CoverRow {
   d: string;
   venue: string;
   city: string;
+  /** Absent from an older index. */
+  at?: Place;
   photos: Photo[];
 }
 
@@ -144,10 +154,21 @@ export interface Track {
   nights: { date: string; dateLabel: string; text: string; hasPhotos: boolean }[];
   moreNights: number;
   /**
-   * Absolute URLs, newest night first, at most 5. `fx`/`fy` place the blurred backdrop; `thumb`,
-   * when present, is the 4:5 box the strip shows (the index's `t`).
+   * Absolute URLs, newest night first, at most 24. `fx`/`fy` place the blurred backdrop; `thumb`,
+   * when present, is the 4:5 box the strip shows (the index's `t`). The rest is for the photo on
+   * its own: who is in it, the city, and `song`, where this track came in that night's set.
    */
-  photos: { url: string; caption: string; fx: number; fy: number; thumb?: { x: number; y: number; w: number; h: number } }[];
+  photos: {
+    url: string;
+    caption: string;
+    fx: number;
+    fy: number;
+    thumb?: { x: number; y: number; w: number; h: number };
+    artist: string;
+    city: string;
+    /** "Song 2 of 21 that night" */
+    song?: string;
+  }[];
   /** For the generated sleeve and the glow. */
   accentHue: number;
 }

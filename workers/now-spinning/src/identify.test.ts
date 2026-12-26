@@ -210,18 +210,57 @@ describe("photos", () => {
       expect(p.url).toMatch(/^https:\/\/concerts\.morperhaus\.org\//);
       expect(p.caption).toMatch(/^[A-Z][a-z]{2} \d{1,2}, \d{4} · /);
     }
-    expect(r.photos.length).toBeLessThanOrEqual(5);
+    expect(r.photos.length).toBeLessThanOrEqual(24);
   });
 
   it("never repeat a photo when one night supplies several covered songs", async () => {
     // Nile Rodgers played two Bowie songs on 2026-07-31; each cover row carries that night's
-    // three photos. Before the fix the strip showed them twice (A B C A B), as it did for
+    // photos. Before the fix the strip showed them twice (A B C A B), as it did for
     // Alison Moyet's four Yazoo songs at the Hollywood Bowl.
     const r = await look("David Bowie", "Ashes to Ashes");
     expect(r.screen).toBe("covers");
     const urls = r.photos.map((p) => p.url);
     expect(urls.length).toBeGreaterThan(3);
     expect(new Set(urls).size).toBe(urls.length);
+  });
+
+  it("say who is in them, where, and where this song came in the set", async () => {
+    // Oingo Boingo's song, in Danny Elfman's hands: the photos are of Danny Elfman.
+    const cover = await look("Oingo Boingo", "Only a Lad");
+    expect(cover.photos.length).toBeGreaterThan(5);
+    for (const p of cover.photos) {
+      expect(p.artist).toBe("Danny Elfman");
+      expect(p.city).toMatch(p.caption.includes("Hollywood Bowl") ? /^Hollywood$/ : /^Silver Spring$/);
+      expect(p.song).toMatch(/^Song \d+ of \d+ that night$/);
+    }
+    // One act under several names: each night has the name it was billed as.
+    const own = await look("Brian Setzer", "Rock This Town");
+    expect(new Set(own.photos.map((p) => p.artist)).size).toBeGreaterThan(1);
+  });
+
+  it("claim no place in the set for a song that wasn't played that night", async () => {
+    for (const [artist, title] of [["Depeche Mode", "Barrel of a Gun"], ["David Bowie", "Ashes to Ashes"]]) {
+      const r = await look(artist, title);
+      expect(r.photos.length).toBeGreaterThan(0);
+      for (const p of r.photos) expect(p.song).toBeUndefined();
+    }
+  });
+
+  it("still come from an index built before places in the set", async () => {
+    const loader = alteredLoader({
+      "acts/brian-setzer.json": (a) => ({ ...a, songs: a.songs.map(({ at: _, ...s }: { at?: unknown }) => s) }),
+    });
+    const r = await lookup({ artist: "Brian Setzer", title: "Rock This Town" }, loader);
+    expect(r.photos.length).toBeGreaterThan(0);
+    for (const p of r.photos) expect(p.song).toBeUndefined();
+  });
+
+  it("stop at 24, keeping the newest", () => {
+    const act = actWith(["both", "both"]);
+    act.nights.forEach((n, i) => (n.photos = Array.from({ length: 20 }, (_, j) => ({ u: `/${i}-${j}.jpg`, fx: 0.5, fy: 0.5 }))));
+    const r = describeTrack({ artist: "The Band", title: "The Song" }, act, [], { today: TODAY });
+    expect(r.photos).toHaveLength(24);
+    expect(r.photos.filter((p) => p.url.includes("/1-"))).toHaveLength(20);
   });
 
   it("carry the index's 4:5 thumbnail box as `thumb`", async () => {
