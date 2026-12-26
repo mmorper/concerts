@@ -746,8 +746,9 @@ see the network and the cameras, so nothing of Now Spinning's may be able to rea
   nothing for hours, even after the receiver was unplugged, while its web control (port 8080) still
   gave the true status. So when a telnet poll fails, the listener reads each zone's status page
   (`/goform/form…XmlStatusLite.xml`; `AppCommand.xml` answers empty here), sends the same command
-  codes to `/goform/formiPhoneAppDirect.xml`, and tries telnet again every 5 minutes. Only when
-  both fail is the receiver unreachable.
+  codes to `/goform/formiPhoneAppDirect.xml`, and tries telnet again every 5 minutes. The
+  receiver counts as unreachable when both fail, or when the web control answers but Zone 2 stays
+  off through three more polls after being turned on.
 - **Receiver unreachable.** After three failed polls, stop gating and listen on sound alone. If
   Zone 2 is off there is only silence, so nothing is posted. Report `receiver: "unreachable"`
   in the status heartbeat and keep polling.
