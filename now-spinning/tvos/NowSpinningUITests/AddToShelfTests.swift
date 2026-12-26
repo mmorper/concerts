@@ -6,6 +6,8 @@ final class AddToShelfTests: RemoteTestCase {
     func testAddsTheGuessAndUndoesIt() {
         launch("new-record")
         see("Looks like Night Boats")
+        see("Add to collection")
+        XCTAssertFalse(shows("Press Select"))
         shot("1-now-playing")
         press(.select)
         see("Is this the one?")

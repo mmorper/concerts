@@ -394,6 +394,8 @@ struct ShelfButton: ButtonStyle {
     /// As wide as the column, for a list of answers.
     var fills = false
 
+    static let focusedInk = Color(red: 0x1e / 255, green: 0x1b / 255, blue: 0x4b / 255)
+
     func makeBody(configuration: Configuration) -> some View {
         Face(label: configuration.label, pressed: configuration.isPressed, fills: fills)
     }
@@ -408,7 +410,7 @@ struct ShelfButton: ButtonStyle {
         var body: some View {
             label
                 .font(Theme.sans(32, .semibold))
-                .foregroundStyle(isFocused ? Color(red: 0x1e / 255, green: 0x1b / 255, blue: 0x4b / 255) : Theme.ink)
+                .foregroundStyle(isFocused ? ShelfButton.focusedInk : Theme.ink)
                 .padding(.horizontal, 38)
                 .padding(.vertical, 24)
                 .frame(maxWidth: fills ? .infinity : nil, alignment: .leading)

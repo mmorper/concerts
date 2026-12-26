@@ -53,12 +53,12 @@ is kept on the Apple TV only.
 ## The remote: adding a record
 
 When the songs come from a record that isn't in the owner's Discogs collection, the Worker guesses
-which it is, and the record screen shows one line, "New record? Looks like …"
+which it is, and the record screen shows one button, "Add to collection", beside "New record? Looks like …"
 (`docs/specs/implemented/global-now-spinning-recap.md`, "Add to the shelf").
 
 | Button | Does |
 |---|---|
-| Select, with that line showing | Opens the guess: Add it, Not quite (other records, or one question about the version), Not now |
+| Select, with that button showing | Opens the guess: Add it, Not quite (other records, or one question about the version), Not now |
 | Menu | One step back |
 
 Once the record is over, the app asks by itself, once: Add it, Not now (until it plays again), Not quite.

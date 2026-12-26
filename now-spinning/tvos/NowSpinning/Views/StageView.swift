@@ -455,7 +455,7 @@ private struct InfoColumn: View {
                         .padding(.top, 8)
                 }
                 if let newRecord {
-                    PressSelect(text: newRecord)
+                    NewRecordLine(text: newRecord)
                         .padding(.top, 26)
                         .transition(.opacity)
                 }
@@ -498,18 +498,20 @@ private struct Kicker: View {
     }
 }
 
-/// What Select does here, in one quiet line.
-private struct PressSelect: View {
+/// The offer to add the record that's playing. The button is the screen's only one, so it's drawn as
+/// ShelfButton is with focus; the stage itself hears the press (RootView), because this column is
+/// rebuilt with every song and would drop the focus.
+private struct NewRecordLine: View {
     let text: String
 
     var body: some View {
         HStack(spacing: 16) {
-            Text("Press Select")
+            Text("Add to collection")
                 .font(Theme.sans(26, .semibold))
-                .foregroundStyle(Theme.accent)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 5)
-                .background(Theme.accent.opacity(0.2), in: Capsule())
+                .foregroundStyle(ShelfButton.focusedInk)
+                .padding(.horizontal, 24)
+                .padding(.vertical, 9)
+                .background(.white, in: Capsule())
                 .fixedSize()
             Text(text)
                 .font(Theme.sans(28))
