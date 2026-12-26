@@ -1,6 +1,6 @@
 # Roadmap
 
-## Current State (v7.0.0)
+## Current State (v7.1.0)
 
 - **186 concerts** spanning 1984-2027
 - **261 artists** (including openers) with 100% imagery coverage
@@ -11,11 +11,20 @@
 - **Standalone pages**: /liner-notes, /whats-playing, /how-it-works (landing; chapters /how-it-works/the-archive and /how-it-works/now-spinning), /about, /about-mcp, /dashboard
 - **Syndication**: a liner note a day plus On This Day, on Bluesky and Mastodon
 - **Now Spinning**: a record on the turntable at home shows on the TV with the nights it was heard live (a Raspberry Pi listener, a Worker, a tvOS app)
-- **Latest**: Now Spinning — the archive answers the turntable, on the TV, in about twenty seconds
+- **Latest**: Now Spinning on the TV — look through a night's photos with the remote, and pick what to play from the shelf
 
 ---
 
 ## Recently Completed
+
+### ✅ Now Spinning on the TV: Photos, the Shelf & What to Play (v7.1.0)
+
+**Status**: Released 2026-12-26 — #838–#842, #844
+**Spec**: [global-now-spinning-spec.md](specs/implemented/global-now-spinning/global-now-spinning-spec.md)
+
+Look through a night's photos with the remote and open one full screen, with the act, the venue, the date and where the song came in the set. When nothing plays, the TV offers three records to play and a shelf to browse A to Z. Each play is matched to a record in the owner's Discogs collection, and a record that isn't there can be added from the remote.
+
+---
 
 ### ✅ Now Spinning (v7.0.0)
 

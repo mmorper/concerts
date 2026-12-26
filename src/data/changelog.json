@@ -1,6 +1,19 @@
 {
   "releases": [
     {
+      "version": "7.1.0",
+      "date": "2026-12-26",
+      "title": "The Night, On the Big Screen",
+      "description": "Put a record on, and my photos from the nights I heard that song are now there to look through from the couch. Move along them with the remote and press one to fill the screen, with the band, the venue, the date and where the song came in the set beside it. And when nothing is playing, the TV has a question of its own: what should we play?",
+      "route": "/how-it-works/now-spinning",
+      "highlights": [
+        "Look through up to 24 photos from a night, and open one to see whose set it was, where and when, and where the song came in it",
+        "“What should we play?” picks three records and says why, and the whole collection is a shelf to browse A to Z, with a way to add a record that isn’t in it yet",
+        "A short recap of each month’s records, lined up on the TV like episodes of a show",
+        "The liner notes were edited back to what the archive can back up, some were retired, and new ones tell longer stories"
+      ]
+    },
+    {
       "version": "7.0.0",
       "date": "2026-11-27",
       "title": "Now Spinning",
