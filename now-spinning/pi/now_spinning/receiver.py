@@ -203,6 +203,7 @@ class Receiver:
         except (OSError, asyncio.TimeoutError) as e:
             st, error = None, e
         if st is not None:
+            self._web_failures = 0  # an old outage doesn't count towards the next one
             if self.on_web:
                 log.info("receiver: telnet answers again")
                 self.on_web = False

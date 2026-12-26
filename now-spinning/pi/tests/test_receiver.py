@@ -294,6 +294,23 @@ def test_a_web_control_that_keeps_failing_is_left_alone_for_a_while():
     with_both(t)
 
 
+def test_web_failures_from_an_old_outage_are_forgotten_once_telnet_answers():
+    async def t(rx, av, fake, telnet):
+        telnet["answers"], fake.up = False, False
+        for _ in range(3):
+            await rx.status()
+        telnet["answers"] = True
+        assert (await rx.status()) is not None
+
+        rx._web_retry_at = 0  # days later: telnet is silent again, and the web control has one hiccup
+        telnet["answers"] = False
+        assert await rx.status() is None
+        fake.up = True
+        assert (await rx.status()) is not None
+
+    with_both(t)
+
+
 def test_a_command_the_web_control_refuses_raises():
     async def t(rx, av, fake, telnet):
         telnet["answers"] = False
