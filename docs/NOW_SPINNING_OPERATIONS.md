@@ -821,7 +821,7 @@ The panel shows:
 | The right song | The app won't open at all | The app's signing has expired (about a year after it was installed) | Run it from Xcode again to reinstall it (#701). Set the next reminder. |
 | The right song | The app, but garbled or cut off | The tvOS app | Compare with the page. The app may be older than a newer screen type; rebuild and reinstall it (#701). |
 | Idle while a record plays | Idle | The Pi listener | The panel's listener lines. Offline: is the Pi powered and on the network? Online but not identifying: is Zone 2 on Phono, and does the meter in step 7 move? |
-| "Can't reach the receiver. Turn on Multi Zone by hand." | The same | The AV7703 isn't answering over the network, so the listener can't turn Zone 2 on and hears nothing. The notice can take five minutes to appear, and to clear. | Turn on MULTI ZONE with Phono as its source, and songs show again. If the receiver stopped answering before you chose Phono, the listener won't wake the TV or return the receiver to the Apple TV input either, so do those by hand. Then check that the receiver has power and its usual address, and try step 9's commands. If it connects but answers nothing, as on 2026-12-25, try unplugging it for a minute. |
+| "Can't reach the receiver. Turn on Multi Zone by hand." | The same | The AV7703 is answering neither way the listener asks, over telnet or over its web control (port 8080), so the listener can't turn Zone 2 on and hears nothing. The notice can take five minutes to appear, and to clear. | Turn on MULTI ZONE with Phono as its source, and songs show again. If the receiver stopped answering before you chose Phono, the listener won't wake the TV or return the receiver to the Apple TV input either, so do those by hand. Then check that the receiver has power and its usual address, and try step 9's commands. If those get no answer either, unplug it for a minute. |
 | "Listening…" that never resolves | The same | Song recognition | The panel's recognition line. If it says failing, Shazam is refusing or unreachable. If it says ok, Shazam doesn't know this record. |
 | The right song, wrong history | The same | The Worker's lookup, or the archive data | The raw state in the panel. Note the artist and title Shazam sent and open an issue. |
 | "The archive isn't answering right now." | The same | The index file | It is rebuilt on every site deploy. Check the latest deploy succeeded. |
@@ -857,6 +857,10 @@ journalctl -u now-spinning -n 50     # its last 50 log lines
 A line starting `audio:` means the Blackjack stopped delivering sound: it's unplugged, or its USB
 cable is loose. While that lasts the listener decides nothing on sound (it won't return the receiver
 to the Apple TV input) and tries again every minute. `audio: readings are back` means it recovered.
+
+`receiver: no answer over telnet; using its web control` means the AV7703's usual control channel went
+silent, as it did on 2026-12-25, and the listener is working through the other one. Nothing to do: it
+tries telnet again every five minutes, and says `receiver: telnet answers again` when it's back.
 
 ## Troubleshooting the Pi setup
 

@@ -32,8 +32,10 @@ from .recognition import CLIP_S, RecognitionError, ShazamRecognizer, wav_bytes
 
 
 async def check(cfg: config.Config) -> int:
-    st = await Receiver(cfg.receiver_host).status()
-    print(f"receiver {cfg.receiver_host}: {st if st else 'no complete reply'}")
+    receiver = Receiver(cfg.receiver_host)
+    st = await receiver.status()
+    how = " (web control: telnet didn't answer)" if receiver.on_web else ""
+    print(f"receiver {cfg.receiver_host}{how}: {st if st else 'no complete reply'}")
     loop = asyncio.get_running_loop()
     stream = LevelStream(cfg.audio_device, loop)
     stream.start()
