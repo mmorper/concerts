@@ -27,8 +27,9 @@ function discogs(records: Fake[], perSearch = 100) {
       const by = url.searchParams.get("artist") ?? url.searchParams.get("q");
       return {
         results: records
-          .filter((r) => act(r).includes(by!) && (!track || r.tracks.includes(track)) && (r.format ?? ["Vinyl", "LP"]).includes(url.searchParams.get("format")!))
+          .filter((r) => act(r).includes(by!) && (!track || r.tracks.includes(track)))
           .flatMap((r) => (r.versions ?? []).map((v) => ({ id: v.id, master_id: r.master ?? 0, title: `${act(r)} - ${r.title}`, format: r.format ?? ["Vinyl", "LP", "Album"], community: { have: v.have } })))
+          .sort((a, b) => (url.searchParams.get("sort") === "have" ? b.community.have - a.community.have : 0))
           .slice(0, perSearch),
       };
     }
@@ -63,9 +64,22 @@ describe("guess", () => {
   });
 
   it("finds an album behind more singles than a search returns", async () => {
-    const singles: Fake[] = Array.from({ length: 12 }, (_, i) => ({ master: 100 + i, title: `Single ${i}`, format: ["Vinyl", '7"', "Single"], tracks: [LP[i % 6]], versions: [{ id: 1000 + i, year: "1984", have: 9999 }] }));
+    const singles: Fake[] = Array.from({ length: 12 }, (_, i) => ({ master: 100 + i, title: `Single ${i}`, format: ["Vinyl", '7"', "Single"], tracks: [LP[i % 6]], versions: [{ id: 1000 + i, year: "1984", have: 99 }] }));
     const few = discogs([...singles, album], 2);
     expect((await guess(few.get, "The Paper Lanterns", LP.map(song)))?.choices[0].title).toBe("Night Boats");
+  });
+
+  it("finds an EP or a 12-inch single by an act with many albums, its first song misheard", async () => {
+    const albums: Fake[] = Array.from({ length: 9 }, (_, i) => ({ master: 200 + i, title: `Album ${i}`, tracks: ["Snow"], versions: [{ id: 2000 + i, year: "1984", have: 9999 }] }));
+    for (const format of [["Vinyl", "EP"], ["Vinyl", '12"', "Single"]])
+      expect((await guess(discogs([...albums, { ...album, format }]).get, "The Paper Lanterns", ["Garbled", ...LP.slice(0, 4)].map(song)))?.choices[0].title).toBe("Night Boats");
+  });
+
+  it("goes by the new songs alone when there are enough, unless one of his own holds half of it all", async () => {
+    const songs = [...["Snow", "Glass", "Frost"].map((t) => ({ ...song(t), stray: true })), ...LP.slice(0, 4).map(song)];
+    expect((await guess(discogs([album]).get, "The Paper Lanterns", songs))?.choices[0].title).toBe("Night Boats");
+    const his: Fake = { master: 9, title: "His", tracks: ["Snow", "Glass", "Frost", "Harbor"], versions: [{ id: 91, year: "1984", have: 90000 }] };
+    expect(await guess(discogs([album, his]).get, "The Paper Lanterns", songs, [9])).toBeNull();
   });
 
   it("gives strays only to a record that holds nearly everything", async () => {

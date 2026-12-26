@@ -146,35 +146,32 @@ const isBy = (title: string, acts: string[]) =>
 
 /**
  * Vinyl releases, grouped by album. Discogs can search albums directly, but then leaves out those
- * whose first release was a CD. A hit has more singles than a search returns, so the searches by
- * song ask for LPs, and one more takes any vinyl.
+ * whose first release was a CD. A hit is on more singles and bootlegs than a search returns, so the
+ * most owned come first (Discogs takes the sort, though its API documentation doesn't mention it).
  */
 async function candidates(get: Get, artist: string, songs: Song[]): Promise<Candidate[]> {
   const acts = actKeys(artist);
   const all = new Map<number, Candidate>();
-  let searches = 0;
-  const byTrack = (s: Song, format: string) => search({ artist, track: plain(s.title), format }, false);
-  const search = async (by: Record<string, string>, onlyAct: boolean) => {
-    const n = searches++;
+  /** `n`: which song it's by; without one, by name alone. */
+  const search = async (by: Record<string, string>, n?: number) => {
     let found = false;
-    for (const r of arr((await get(`/database/search?${new URLSearchParams({ type: "release", format: "Vinyl", per_page: "100", ...by })}`)).results)) {
+    for (const r of arr((await get(`/database/search?${new URLSearchParams({ type: "release", format: "Vinyl", per_page: "100", sort: "have", sort_order: "desc", ...by })}`)).results)) {
       const id = Number(r.id);
       const formats = Array.isArray(r.format) ? r.format.map(String) : [];
       if (!Number.isInteger(id) || id <= 0 || formats.includes("Unofficial Release")) continue;
-      if (onlyAct && !isBy(text(r.title), acts)) continue;
+      if (n === undefined && !isBy(text(r.title), acts)) continue;
       found = true;
       const master = Number(r.master_id) || null;
       const c = all.get(master ?? -id) ?? { master, releases: new Map(), found: new Set(), kind: kindOf(formats) };
       c.releases.set(id, Number(obj(r.community).have) || 0);
-      if (!onlyAct) c.found.add(n);
+      if (n !== undefined) c.found.add(n);
       all.set(master ?? -id, c);
     }
     return found;
   };
-  for (const s of spread(songs, SEARCHES)) await byTrack(s, "LP");
-  await byTrack(songs[0], "Vinyl");
+  for (const [n, s] of spread(songs, SEARCHES).entries()) await search({ artist, track: plain(s.title) }, n);
   // By name alone: an album whose songs Discogs spells differently, or an act known by two names.
-  if (!(await search({ artist }, true))) await search({ q: artist }, true);
+  if (!(await search({ artist }))) await search({ q: artist });
   const byFound = [...all.values()].filter((c) => c.found.size).sort((a, b) => b.found.size - a.found.size || haveOf(b) - haveOf(a)).slice(0, LOOK_FOUND);
   const byOwned = [...all.values()].filter((c) => c.kind !== "Single" && !byFound.includes(c)).sort((a, b) => haveOf(b) - haveOf(a)).slice(0, LOOK_OWNED);
   return [...byFound, ...byOwned];

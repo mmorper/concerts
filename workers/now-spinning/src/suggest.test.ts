@@ -202,11 +202,12 @@ describe("a hits album, with some of its songs on records he has", () => {
     };
     heard("Signal", "Vesper", "Wolves", "Atlas");
     putTracks(sql, [
-      { id: 2, tracks: tracks("Signal", "Vesper", "Horsemen Riding", "Atlas", "Union", "Orbit") },
+      { id: 2, tracks: tracks("Signal", "Vesper", "Wolves", "Horsemen Riding", "Atlas", "Orbit") },
       { id: 3, tracks: tracks("Mirror", "Moon") },
     ]);
+    rematch(sql);
     heard("Signal", "Vesper", "Horseman Riding", "Atlas");
-    heard("Signal", "Vesper", "Vesper", "Atlas", "Union");
+    heard("Signal", "Vesper", "Vesper", "Wolves", "Atlas");
     heard("Mirror", "Moon");
   });
 
