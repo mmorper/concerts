@@ -2,9 +2,9 @@
 
 ## Quick Start
 
-**Version:** v7.0.2 (Production)
+**Version:** v7.1.0 (Production)
 **Status:** Live at concerts.morperhaus.org
-**Last Sync:** 2026-11-27
+**Last Sync:** 2026-12-26
 
 ### Commands
 
@@ -147,11 +147,11 @@ docs/
 
 **Recent Releases:**
 
+- **v7.1.0** (2026-12-26): The night, on the big screen — the Now Spinning TV app grows up. Browse a night's photos with the remote and open them full screen; the index and Worker now carry up to 24 photos a night with per-photo act, city and song place (#844). "What should we play?" and Browse your records (#841). Each play matched to a record in the Discogs collection, with new ones added from the TV (#838, #842); the Worker reaches Discogs through the Pi's WebSocket (#840). Idle-screen notice when the receiver can't be reached (#839). The photo index `data/now-spinning` is built with the site, so photo changes need a site deploy; the TV app is installed by hand from the Mac
 - **v7.0.2** (2026-11-27): Polish after How It Works (PR #737–#739). Share cards for every How It Works page, driven by one list (`public/data/how-it-works.json`, read by the site, the meta-injector at request time, and `npm run og:how-it-works`); the desktop scene rail adapts its tone to each scene (light on Timeline, dark elsewhere, frosted over Artists, sliding active pill); one `PageHeader` for every standalone page, How It Works chapters included. No liner-notes entry
 - **v7.0.1** (2026-11-27): How It Works — a section with two chapters (PR #733, #734). Now Spinning explained with playable diagrams (`src/components/how-it-works/now-spinning/`); How the Archive Is Built replaces the Enrichment Cascade (`/cascade` redirects): one row followed from sheet to site with a live fact tally (`archive/facts.ts`), real street maps, and three questions that open Ask. Menus: text-free desktop rail (Ask magnifier, six dots, a “more” menu), phone bar Ask · Liner Notes · How It Works · About, PageNav with the current page underlined. No liner-notes entry
 - **v7.0.0** (2026-11-27): Now Spinning — a record on the turntable at home shows on the TV with the nights it was heard live (epic #687). Raspberry Pi listener (`now-spinning/pi/`, Shazam fingerprint, receiver control, display wake, return to the Apple TV input; #724–#726), Worker + Durable Object (`workers/now-spinning`, #705; Workers Paid #722/#723), web display (#707), tvOS app (`now-spinning/tvos/`, #708). Opening acts counted in most-played songs (#703); artist photo fixes (#680/#683). Follow-ups in v7.0.x: #697
 - **v6.3.0** (2026-11-02): The whole night — Photos panel with 150 photos and 22 clips from 46 nights; Ask rebuilt search-first with media playing inside it; shareable answers with subject previews; follow-up chips; one share icon and the share sheet on iPad
-- **v6.2.0** (2026-10-31): Ask the Archive answers with pictures — photos, album sleeves, venue photos; album/discography/night/era/shape/songs cards and a photo viewer (#593)
 
 ---
 
@@ -270,4 +270,4 @@ See `.claude/commands/commands.md` for full documentation.
 
 ---
 
-*Last updated: 2026-11-27 by Claude Code for v7.0.2 release*
+*Last updated: 2026-12-26 by Claude Code for v7.1.0 release*

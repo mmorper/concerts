@@ -812,6 +812,6 @@ Concert enthusiast since 1984. This archive documents personal attendance histor
 
 ---
 
-**Last Updated:** 2026-12-21
-**Version:** v7.0.2
+**Last Updated:** 2026-12-26
+**Version:** v7.1.0
 **Total Content:** 186 concerts | 261 artists | 80 venues | 11,682+ albums | 1984-2027
