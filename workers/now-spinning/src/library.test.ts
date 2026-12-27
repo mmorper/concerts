@@ -91,6 +91,7 @@ describe("the shows", () => {
     expect(build([row("Бумага (2)", "Салют")], s).records[0].live?.headline).toBe("We've seen them once");
     expect(build([row("Лодка", "L")], s).records[0].live).toBeUndefined();
     expect(build([row("灯", "X")], s).records[0].live).toBeUndefined();
+    expect(build([row("Лодка (RUS)", "L")], s).records[0].live).toBeUndefined();
   });
 
   it("trusts only an archive built with the same rules", () => {

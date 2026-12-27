@@ -213,10 +213,11 @@ describe("never a false 'none'", () => {
     expect(inCyrillic).toEqual(await look("Devo", "Whip It"));
     expect(inCyrillic.artist).toBe("Devo");
     expect(inCyrillic.nights.length).toBeGreaterThan(0);
+    expect(await look("Дево feat. Лодка", "Whip It")).toEqual(inCyrillic);
   });
 
   // It may be filed under another spelling, so "never seen them" would be a guess.
-  it.each(["Бумажные Фонари", "紙灯籠"])("never says never of a name in another script that it can't find: %s", async (artist) => {
+  it.each(["Бумажные Фонари", "紙灯籠", "Лодка (RUS)", "Лодка 2000", "紙灯籠 (Japan)"])("never says never of a name in another script that it can't find: %s", async (artist) => {
     const r = await look(artist, "Гавань");
     expect(r.screen).toBe("unknown");
     expect(r.headline).toBe("Can't match this artist to the archive.");

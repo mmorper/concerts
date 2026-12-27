@@ -40,6 +40,14 @@ describe("acts", () => {
     expect(archiveKeysFor("Бумага")).toEqual({ keys: ["bumaga"], sure: false });
     expect(archiveKeysFor("The Paper Lanterns")).toEqual({ keys: ["paperlanterns"], sure: true });
     expect(archiveKeysFor("灯").keys).toEqual([]);
+    expect(archiveKeysFor("Мой".normalize("NFD")).keys).toEqual(["moy"]);
+  });
+
+  it("isn't sure of a name only partly in a–z, but is of one with accents or odd punctuation", () => {
+    expect(archiveKeysFor("Бумага feat. X")).toEqual({ keys: ["bumagafeatx", "bumaga", "featx"], sure: false });
+    expect(archiveKeysFor("Бумага 2")).toEqual({ keys: ["bumaga2", "2"], sure: false });
+    expect(archiveKeysFor("灯 (Japan)")).toEqual({ keys: ["japan"], sure: false });
+    for (const name of ["Tone-Lōc", "Björk", "Go\u02bcs + “Stops” 2", "Bjo\u0308rk"]) expect(archiveKeysFor(name).sure, name).toBe(true);
   });
 
   it("keeps '&' in a displayed name, dropping only a featured act", () => {

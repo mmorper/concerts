@@ -75,16 +75,21 @@ const CYRILLIC: Record<string, string> = {
   р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h", ц: "c", ч: "ch", ш: "sh", щ: "sch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya",
 };
 /** Cyrillic in Latin letters, as Discogs often lists a song that Shazam names in Cyrillic. */
-export const latin = (s: string) => s.toLowerCase().replace(/[а-яё]/g, (c) => CYRILLIC[c]);
+export const latin = (s: string) => s.normalize("NFC").toLowerCase().replace(/[а-яё]/g, (c) => CYRILLIC[c]);
+
+/** A letter of another script. Marks, digits and punctuation shared between scripts don't count. */
+const OTHER_SCRIPT = /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u;
 
 /**
  * The keys to look an act up in the archive by. The archive files acts under a–z, so a name written in
- * Cyrillic has no key of its own and is spelled out: "Бумага" is looked up as "bumaga". There is more
- * than one way to spell a name out, so when `sure` is false a hit is a hit, but a miss proves nothing.
+ * Cyrillic, even in part, is spelled out: "Бумага" is looked up as "bumaga". There is more than one way
+ * to spell a name out, so when `sure` is false a hit is a hit, but a miss proves nothing. What a–z the
+ * name has of its own is tried last ("Бумага (Paper)" may be filed as "Paper").
  */
 export function archiveKeysFor(artist: string): { keys: string[]; sure: boolean } {
   const keys = actKeysFor(artist);
-  return keys.length ? { keys, sure: true } : { keys: actKeysFor(latin(artist)), sure: false };
+  if (!OTHER_SCRIPT.test(artist)) return { keys, sure: true };
+  return { keys: [...new Set([...actKeysFor(latin(artist)), ...keys])], sure: false };
 }
 
 /** Drop a featured or paired act. Matching fallback only; never used for display. */

@@ -377,7 +377,8 @@ shape and all its copy; the matching follows the rules above.
 
 1. **Act.** `actKey` of the name exactly as Shazam gives it. Only if that matches nothing,
    `actKey(cleanArtist(name))`. So "Echo & the Bunnymen" matches "Echo and the Bunnymen", and
-   "Depeche Mode feat. X" still finds Depeche Mode.
+   "Depeche Mode feat. X" still finds Depeche Mode. A name with Cyrillic in it is spelled out in
+   a–z first, and if a name with letters of any other script finds nothing, the answer is `unknown`.
 2. **Title.** Shazam's title is compared whole: `foldSongTitle(title)`. A setlist entry answers to
    the fold of its whole name and to each part `songIndexKeys` gives. So "Head Over Heels /
    Broken" answers to "Head Over Heels", and that night is flagged `medley`. "Smart Patrol/Mr.
