@@ -11,7 +11,10 @@ body{background:#0b0918;overflow:hidden}
 .h{font-family:"Playfair Display",serif;font-weight:700;line-height:1.08;letter-spacing:-.01em}
 .i{font-family:"Playfair Display",serif;font-weight:500;font-style:italic;line-height:1.25;color:#c4b5fd}
 .w{display:inline-block;white-space:pre}
-.k{font-weight:700;letter-spacing:.2em;color:#c4b5fd}
+.mk{position:relative;display:inline-block;width:.8em;height:.8em;margin-right:.24em;vertical-align:-.07em}
+.mk svg{inset:0;width:100%;height:100%;overflow:visible}
+.k{font-weight:700;letter-spacing:.16em;line-height:1.2;color:#c4b5fd}
 .b{border-radius:44px;background:rgba(245,243,255,.13);font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap}
 .on{background:#fff;color:#1e1b4b}
 .sp{border-radius:2px;transform-origin:50% 100%}
+.tag{padding:.4em .7em;border-radius:.4em;background:rgba(20,14,48,.78);line-height:1.2}

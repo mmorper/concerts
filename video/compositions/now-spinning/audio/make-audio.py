@@ -3,15 +3,17 @@
 Needs numpy and ffmpeg:  python3 make-audio.py   -> mix.mp3
 The same band as "The missing record" (sequenced bass, drum machine with a gated snare, string
 machine, chorused guitar, square-wave lead) playing a different song: E minor into D major, 120 bpm.
-Two beats are one second, and every cut in film.js lands on a beat. The song starts when the needle
-lands and never stops until the film does: scenes change the arrangement, not whether it plays.
+Two beats are one second, and every cut in film.js lands on a beat. The song plays from the
+first frame to the last: scenes change the arrangement, not whether it plays.
 """
 import os, subprocess, wave
 from functools import lru_cache
 import numpy as np
 
-SR, DUR, B = 44100, 57.0, 60 / 120
+SR, DUR, B = 44100, 71.0, 60 / 120
 N = int(SR * DUR)
+OPEN = 24   # beats in the opening. Beat 0 is where the story starts, so the opening counts from -24.
+LATE = 0   # beats added to everything placed after the 1985 stop (set below)
 rng = np.random.default_rng(84)
 music, verb, echo, fx, gated = (np.zeros((N, 2)) for _ in range(5))
 
@@ -22,7 +24,7 @@ def lp(x, c):
 def hp(x, c): return x - lp(x, c)
 def noise(d): return rng.normal(size=int(SR * d))
 def put(x, beat, g=1.0, pan=0.0, rev=0.0, dly=0.0, bus=None):
-    i = int(beat * B * SR)
+    i = int((beat + OPEN + LATE) * B * SR)
     if i >= N: return
     x = x[: N - i] * g
     st = np.stack([x * np.cos((pan + 1) * np.pi / 4), x * np.sin((pan + 1) * np.pi / 4)], 1)
@@ -112,14 +114,23 @@ def sing(at, tune, g, end=99):
 
 # ── The film ──────────────────────────────────────────────────────────────────
 ALL = ("strings", "kick", "bass", "snare", "hat", "guitar")
-# 0:00 The room before the record: a hum. Then the needle, at 0:02, and the song starts with it.
-put(lp(noise(2.6), 160) * np.minimum(1, t(2.6) / 0.6), 0, 0.10, bus=fx)
-put(kick(), 4, 0.42, bus=fx); put(hp(noise(0.06), 900) * np.exp(-t(0.06) * 90), 4, 0.16, bus=fx)
+# (Times are the story's, which starts twelve seconds in.)
+# -0:12 Didn't we see them live? A record is playing at home: strings and a soft bass, then the guitar
+play(-24, 12, VERSE, {"strings": -24, "bass": -24, "guitar": -20}, 0.72)
+put(guitar(71), -19.2, 0.1, 0.3, 0.5, 0.5); put(guitar(74), -18.7, 0.1, 0.4, 0.5, 0.5); put(sweep(1.0), -14, 0.14, bus=fx)
+# -0:06 This is Now Spinning: the bass, strings and guitar of the song, with a small tune, before the drums arrive
+play(-12, 16, VERSE, {"strings": -12, "bass": -12, "guitar": -12, "hat": -8}, 0.9)
+sing(-12, QUIET, 0.075); sing(-4, QUIET[:4], 0.075)
+put(sweep(0.8), -9.4, 0.12, bus=fx); put(stab((64, 71, 76), 1.0), -8, 0.16, 0.4, 0.5, 0.5)      # the TV answers
+put(sweep(2.0), 0, 0.26, bus=fx)
+for i, w in enumerate((3, 3.25, 3.5, 3.75)): put(tom(130 + 20 * i), w, 0.3, -0.3 + 0.2 * i)
 crackle = np.zeros(N)
-for p in rng.uniform(4 * B, 100 * B, 760): crackle[int(p * SR)] += rng.normal() * 0.9
+for p in rng.uniform(0, 124 * B, 930): crackle[int(p * SR)] += rng.normal() * 0.9
 crackle = np.convolve(crackle, np.exp(-np.arange(60) / 9))[:N]
-put(crackle * np.interp(np.arange(N) / SR, [2, 5, 12, 50], [1, 1, .35, .2]), 0, 0.08, bus=fx)
-play(4, 8, VERSE[2:], {"strings": 4, "bass": 4, "kick": 8, "hat": 10}, 0.9)
+put(crackle * np.interp(np.arange(N) / SR, [0, 17, 24, 62], [1, 1, .35, .2]), -OPEN, 0.08, bus=fx)
+# 0:02 The needle lands, and the drums with it
+put(kick(), 4, 0.42, bus=fx); put(hp(noise(0.06), 900) * np.exp(-t(0.06) * 90), 4, 0.16, bus=fx)
+play(4, 8, VERSE[2:], {"strings": 4, "bass": 4, "kick": 4, "hat": 4, "guitar": 4, "snare": 8}, 0.95)
 # 0:06 It listens: twelve ticks, one a beat
 play(12, 12, VERSE, {"strings": 12, "bass": 12, "kick": 12, "snare": 12, "hat": 12, "guitar": 16})
 for i in range(12): put(np.sin(2 * np.pi * hz(83 if i < 11 else 88) * t(0.12)) * np.exp(-t(0.12) * 38), 12 + i, 0.10, -0.6 + 0.11 * i, 0.3, 0.2, bus=fx)
@@ -128,13 +139,16 @@ put(sweep(0.9), 23, 0.22, bus=fx)
 play(24, 12, VERSE, dict.fromkeys(ALL, 0))
 for i, n in enumerate((64, 67, 71, 74, 76, 79)): put(guitar(n), 28 + i / 4, 0.12, -0.5 + 0.2 * i, 0.4, 0.4)
 put(stab((59, 64, 67, 71), 1.0), 30, 0.17, rev=0.5, dly=0.5); put(sweep(0.8), 28.4, 0.2, bus=fx)
-# 0:18 Were we there? Two shows light up, at 0:21 and 0:22
+# 0:18 Were we there? Three shows light up, at 0:21, 0:21.5 and 0:22
 play(36, 12, VERSE, dict.fromkeys(ALL, 0))
 put(sweep(1.0), 35, 0.2, bus=fx)
-for w, ns in ((42, (62, 69)), (44, (66, 74))): put(stab(ns, 1.0), w, 0.16, -0.5 if w == 42 else 0.5, 0.6, 0.6)
+for w, ns in ((42, (62, 69)), (43, (64, 71)), (44, (66, 74))): put(stab(ns, 1.0), w, 0.16, -0.5 if w < 44 else 0.5, 0.6, 0.6)
 # 0:24 1984. The drums step back; the bass, strings and a small tune carry on
-play(48, 8, VERSE, {"strings": 48, "bass": 48, "kick": 48, "guitar": 52}, 0.92)
+play(48, 12, VERSE, {"strings": 48, "bass": 48, "kick": 48, "guitar": 52}, 0.92)
 put(tom(82, 0.9), 48, 0.5, rev=0.5); sing(48, QUIET, 0.085)
+# 0:27 1985: a second hit, and the tune starts again
+put(tom(98, 0.9), 54, 0.4, rev=0.5); put(stab((61, 64, 69), 1.0), 54, 0.12, rev=0.5, dly=0.4); sing(56, QUIET[:4], 0.085)
+LATE = 4
 # 0:28 The years race by
 play(56, 4, [VERSE[3]], dict.fromkeys(ALL, 0))
 put(sweep(2.0), 56, 0.42, bus=fx)
