@@ -22,7 +22,7 @@
 
 import type { LinerNotesPost } from "../../src/types/liner-notes.ts";
 import { DRIP_ZONE, dripState, localTime, planDrip } from "./drip.ts";
-import { backlogSlugs } from "./ledger.ts";
+import { backlogSlugs, REEL_PREFIX } from "./ledger.ts";
 import type { SyndicationLedger } from "./types.ts";
 
 /** How far back "what went out" reaches. The weekly email uses seven of these days. */
@@ -57,7 +57,7 @@ export interface DeskChannel {
   configured: boolean;
 }
 
-/** One post reaching one channel: a liner note, or an On This Day post (slug `otd-…`). */
+/** One post reaching one channel: a liner note, an On This Day post (slug `otd-…`) or a Reel (`reel-…`). */
 export interface DeskDelivery {
   slug: string;
   channel: string;
@@ -178,7 +178,7 @@ export function deriveDesk(input: {
     if (e.status !== "posted" || !e.postedAt) continue;
     if (Date.parse(e.postedAt) < since) continue;
     deliveries.push({ slug: e.slug, channel: e.platform, at: e.postedAt });
-    if (e.slug.startsWith("otd-")) continue;
+    if (e.slug.startsWith("otd-") || e.slug.startsWith(REEL_PREFIX)) continue;
     const item = went.get(e.slug) ?? { slug: e.slug, headline: bySlug.get(e.slug)?.headline ?? e.slug, at: e.postedAt, channels: [] };
     if (e.postedAt < item.at) item.at = e.postedAt;
     if (!item.channels.includes(e.platform)) item.channels.push(e.platform);

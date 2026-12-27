@@ -800,6 +800,8 @@ describe("the posting desk in the email", () => {
       { channel: "Mastodon", items: [{ kind: "Liner note", label: "A note", at: "2026-12-04T19:20:00Z" }] },
     ]);
     expect(byChannel(d, null, WEEK)![0].items[0].label).toBe("for Wed 2 Dec");
+    const reel = desk({ deliveries: [{ slug: "reel-now-spinning", channel: "instagram", at: "2026-12-04T19:07:00Z" }] });
+    expect(byChannel(reel, null, WEEK)![0].items).toEqual([{ kind: "Reel", label: "now spinning", at: "2026-12-04T19:07:00Z" }]);
   });
 
   it("plans the coming week per channel: queued notes and approved On This Day posts, nothing to a paused channel", () => {

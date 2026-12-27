@@ -163,6 +163,57 @@ identifiers move into the row's `corrections` history rather than disappearing.
 
 ---
 
+## 🎬 Post a video
+
+One video at a time, to Instagram only, always by hand. Nothing schedules it.
+
+Each post is a file in `data/reels/`: the caption, the video's and the cover's public
+addresses, and `approved`. The code is `scripts/syndication/reel.ts`.
+
+1. **Get the owner's approval** of the caption, the video, the cover and putting the files
+   online. This repo and its Actions logs are public, so a draft caption never goes in either.
+2. **Host the files**, on the owner's Mac (its `.env` has the `R2_MEDIA_` keys). Write the
+   approved `caption` to `data/reels/<slug>.json`, then
+   `npm run reel -- now-spinning --upload film.mp4 cover.jpg`. Run `npm run reel -- now-spinning`
+   for the approval code, add `"approved": { "on": "YYYY-MM-DD", "of": "<code>" }`, and only then
+   commit the file. The code is made from the caption and both files, so changing any of them
+   voids the approval.
+3. **Dry run:** Actions → Syndicate → mode `reel-dry-run`, slug `now-spinning` (or
+   `npm run reel -- now-spinning`). It fetches both files, checks them against their recorded
+   hashes, prints every field Instagram would get, and lists anything still in the way. It is
+   given no Instagram credentials, so it can't post.
+4. **Post:** the same dialog with mode `reel`. It refuses without a matching approval, while
+   posting is paused, if the ledger already has the video, if anything else has posted that
+   day, or on a day kept for an On This Day post.
+
+**A known recording in the video.** Instagram checks the upload before it is published and says
+whether it found a copyright match. By default a match, or no clear answer, stops the run with
+nothing published. If the owner has said to publish anyway, add `"evenIfFlagged": true` to
+`approved`, then run the dry run again: that choice changes the approval code. A clean check is not a promise: Instagram can still mute or block a Reel later.
+
+**Look before you post.** Instagram's API has refused every delete, so a bad post has to be
+deleted in the app. Mode `retract` with slug `reel-now-spinning` then records that it is gone.
+A retracted slug never posts again, so a corrected video needs a new one.
+
+The files must meet [Instagram's Reel limits](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media):
+H.264 MP4 with the index at the front and no edit lists, AAC at 128 kbps, 3 seconds to
+15 minutes, under 300 MB; the cover a JPEG under 8 MB, 9:16. The code checks size, the index
+and the JPEG; check the rest with `ffprobe` (`-v trace` shows an `elst` box if there is an
+edit list). Reels take no alt text through the API.
+
+**If the run posts but fails to save the ledger, run it again straight away.** It finds the
+live post by its caption and records it. Days later it might not, and would post twice.
+Post after that day's 10:00 UTC run has finished: that run doesn't check whether a Reel has
+already gone out before it sends a brand-new note.
+
+A video counts as that day's post, so no archived note goes out the same day, and the next
+one is spaced from it.
+
+**Bluesky and Mastodon have no video support here yet.** Checked 2026-12-27: Bluesky takes
+10 minutes and 300 MB, and mastodon.social takes about 104 MB, so both films fit as they are.
+
+---
+
 ## What posts, where, when
 
 ### Two content streams

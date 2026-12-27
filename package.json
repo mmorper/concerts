@@ -75,6 +75,7 @@
     "write:social": "tsx scripts/liner-notes/write-social.ts",
     "interview:brief": "tsx scripts/liner-notes/interview-brief.ts",
     "syndicate": "tsx scripts/syndication/index.ts",
+    "reel": "tsx scripts/syndication/reel.ts",
     "harvest:handles": "tsx scripts/syndication/harvest-handles.ts",
     "contact-sheet": "tsx scripts/syndication/contact-sheet.ts",
     "generate:on-this-day": "tsx scripts/on-this-day/index.ts",

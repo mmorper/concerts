@@ -276,6 +276,8 @@ goes in GitHub Actions. A new worktree needs its own copy of `.env`.
 | `R2_MEDIA_BUCKET` | local | `concerts-media`. Configuration, not a secret. |
 | `R2_MEDIA_PUBLIC_URL` | local | `https://media.morperhaus.org`. Configuration, not a secret. |
 
+`npm run reel -- <slug> --upload` uses them too, under `social/`.
+
 These are separate from the `R2_` values above on purpose. A token is scoped to one bucket, so
 sharing names would mean one job's credentials could reach the other's objects.
 

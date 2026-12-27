@@ -136,6 +136,12 @@ describe('what went out', () => {
     ])
   })
 
+  it('lists a video as a delivery, not as a liner note', () => {
+    const out = desk({ ledger: ledgerOf(rows('reel-now-spinning', 'posted', '2026-12-04T19:07:00Z')) })
+    expect(out.posted).toEqual([])
+    expect(out.deliveries).toHaveLength(2)
+  })
+
   it('passes the channels and their pause state through, and writes none when given none', () => {
     const channels = [{ channel: 'bluesky', paused: false, configured: true }, { channel: 'mastodon', paused: true, configured: false }]
     expect(desk({ channels }).channels).toEqual(channels)

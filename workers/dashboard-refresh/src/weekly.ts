@@ -197,7 +197,7 @@ export function askedSummary(rows: AskRow[], archiveNames: string[], week: Week)
 // ──────────────────────────── what went out ─────────────────────────────
 
 export interface WentOutItem {
-  kind: "Liner note" | "On This Day";
+  kind: "Liner note" | "On This Day" | "Reel";
   label: string;
   at: string;
 }
@@ -263,6 +263,7 @@ export function byChannel(
   const headline = new Map(desk.posted.filter((p) => p.slug).map((p) => [p.slug!, p.headline]));
   const otdBySlug = new Map((otd ?? []).filter((p) => p.slug).map((p) => [p.slug!, p]));
   const label = (slug: string): Pick<WentOutItem, "kind" | "label"> => {
+    if (slug.startsWith("reel-")) return { kind: "Reel", label: slug.slice(5).replace(/-/g, " ") };
     if (!slug.startsWith("otd-")) return { kind: "Liner note", label: headline.get(slug) ?? slug };
     const p = otdBySlug.get(slug);
     const year = p?.showDate?.slice(0, 4);
