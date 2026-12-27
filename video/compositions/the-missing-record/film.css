@@ -15,3 +15,6 @@ body{background:#0b0918;overflow:hidden}
 .b{border-radius:44px;background:rgba(245,243,255,.13);font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap}
 .on{background:#fff;color:#1e1b4b}
 .sp{border-radius:2px;transform-origin:50% 100%}
+.mk{position:relative;display:inline-block;width:.8em;height:.8em;margin-right:.24em;vertical-align:-.07em}
+.mk svg{inset:0;width:100%;height:100%;overflow:visible}
+.eb{font-weight:700;letter-spacing:.16em;line-height:1.2;color:#c4b5fd;text-transform:uppercase;white-space:nowrap}
