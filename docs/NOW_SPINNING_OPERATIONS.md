@@ -825,6 +825,7 @@ The panel shows:
 | "Listening…" that never resolves | The same | Song recognition | The panel's recognition line. If it says failing, Shazam is refusing or unreachable. If it says ok, Shazam doesn't know this record. |
 | The right song, wrong history | The same | The Worker's lookup, or the archive data | The raw state in the panel. Note the artist and title Shazam sent and open an issue. |
 | "The archive isn't answering right now." | The same | The index file | It is rebuilt on every site deploy. Check the latest deploy succeeded. |
+| "Can't match this artist to the archive." | The same | Nothing is broken. The artist's name can't be looked up in the archive, such as one Shazam gave in Chinese characters. | If one artist always does this, open an issue with the name Shazam sent. |
 | Nothing loads, or the panel says reconnecting | Anything | The Worker, or your network | Other pages on the site. The Cloudflare dashboard for the Worker. |
 | The panel says `reconnecting · polling every 10 s`, and songs still change | Anything | The WebSocket only. The Worker itself is answering. | The Cloudflare dashboard for the Worker. Songs still reach the page, up to 10 seconds late. |
 | The panel says `token refused` | Anything | The display token on this device is wrong, or it was rotated | Open the page once more with the current token (`#token=…&debug`). The TV needs it too: rebuild the app with the new `Secrets.xcconfig` (#701). |

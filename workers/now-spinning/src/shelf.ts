@@ -15,7 +15,7 @@
  * repo never use the real collection.
  */
 
-import { actKeysFor, nearKey, titleKeys } from "./match.js";
+import { actKeysFor, latin, nearKey, titleKeys } from "./match.js";
 import type { Sql } from "./play-log.js";
 
 /** Songs on each side of a play, by the same act, that help settle its record. */
@@ -78,13 +78,6 @@ CREATE TABLE IF NOT EXISTS shelf_meta (
 
 /** Letters and digits of any script, for names the archive's own keys (a–z only) reduce to nothing. */
 const anyScript = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-
-const CYRILLIC: Record<string, string> = {
-  а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p",
-  р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h", ц: "c", ч: "ch", ш: "sh", щ: "sch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya",
-};
-/** Cyrillic in Latin letters, as Discogs often lists a song that Shazam names in Cyrillic. */
-export const latin = (s: string) => s.toLowerCase().replace(/[а-яё]/g, (c) => CYRILLIC[c]);
 
 export function songKeys(title: string): string[] {
   // Discogs' "original = translation", as one title: it answers to either.
