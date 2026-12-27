@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ChevronRight, Play } from 'lucide-react'
 import { analytics } from '../../../services/analytics'
 import { FILM_IN_WORDS, type Film } from './film'
@@ -12,6 +12,12 @@ export function FilmPlayer({ film }: { film: Film }) {
   const [started, setStarted] = useState(false)
   const [failed, setFailed] = useState(false)
   const counted = useRef(false)
+  const playButton = useRef<HTMLButtonElement>(null)
+
+  // After a failed try, hand the keyboard back to the play button that has just returned.
+  useEffect(() => {
+    if (failed && document.activeElement === video.current) playButton.current?.focus()
+  }, [failed])
 
   return (
     <div className="mt-8 lg:-mx-24">
@@ -46,13 +52,15 @@ export function FilmPlayer({ film }: { film: Film }) {
           />
           {!started && (
             <button
-              type="button"
+              ref={playButton}
+            type="button"
               className="hiw-film-play"
               aria-label={`Play the video, ${film.length}, with music`}
               onClick={() => {
                 // Focus moves to the video, because this button is about to disappear.
                 video.current?.focus()
                 if (failed) video.current?.load()
+              setFailed(false) // so a second failure is announced again
                 video.current?.play().catch(() => {}) // onError reports a file that won't load
               }}
             >

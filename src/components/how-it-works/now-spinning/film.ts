@@ -14,8 +14,8 @@ export interface Film {
 }
 
 export const FILM: Film = {
-  src: 'https://media.morperhaus.org/site/now-spinning-5d5765537ec5.mp4',
-  poster: 'https://media.morperhaus.org/site/now-spinning-88c6efbc2e3d.jpg',
+  src: 'https://media.morperhaus.org/site/now-spinning-4527fa6e5e97.mp4',
+  poster: 'https://media.morperhaus.org/site/now-spinning-75d730d7d3f6.jpg',
   length: '1 minute 17 seconds',
 }
 
