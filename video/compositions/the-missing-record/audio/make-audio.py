@@ -114,7 +114,7 @@ def sing(at, tune, g, end=99):
 NEEDLE, HOLD, LAND = 15.5, 59.25, 60
 play(-OPEN, OPEN, [VERSE[0], VERSE[1], VERSE[3]], {"strings": -12, "bass": -12, "kick": -12, "hat": -12, "snare": -8, "guitar": -8})
 play(0, 16, VERSE, dict.fromkeys(("strings", "bass", "hat", "kick", "snare"), 0))
-put(stab((57, 60, 63), 0.9), 6.56, 0.16, rev=0.6, dly=0.5)                         # "Almost."
+put(stab((57, 60, 63), 0.9), 4.64, 0.16, rev=0.6, dly=0.5)                         # "What happens when …?"
 put(sweep(1.2), 10.2, 0.16, bus=fx)
 # The needle: the music opens up
 put(kick(), NEEDLE, 0.35, bus=fx); put(hp(noise(0.06), 900) * np.exp(-t(0.06) * 90), NEEDLE, 0.12, bus=fx)

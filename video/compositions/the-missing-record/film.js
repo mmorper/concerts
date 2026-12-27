@@ -259,7 +259,7 @@
   show(now.querySelector(".offer"), 25, { y: 20 }, { y: 0 });
   tl.fromTo(now.querySelector(".b"), { scale: 1 }, { scale: 1.06, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 25.6);
   tl.to(now.querySelector(".dot"), { opacity: 0.3, duration: 0.625, yoyo: true, repeat: 9, ease: "sine.inOut" }, 23.75);
-  tag(eb.c4, 23.80); say(c4, 24.1); say(c4b, 26.4);
+  tag(eb.c4, 22.70); say(c4, 23.8); say(c4b, 26.4);
   hush([eb.c4, c4, c4b], 29.7);
 
   // 0:30 The question. The record has ended.
@@ -291,8 +291,9 @@
   hush([eb.c5, c5, remote, ask], 35.45, 0.4);
   if (!tall) tl.to(tv, { opacity: 0, scale: (L.tv5[2] / 1920) * 0.94, duration: 0.5, ease: "power2.in" }, 35.45);
 
-  // The record leaves the screen, turns edge on, and drops into the gap.
-  const lift = [slot.x + slot.w / 2 - 190, tall ? 250 : 40, 380];
+  // The record leaves the screen, turns edge on, and drops into the gap. The press has already added it.
+  tag(eb.rec, 35.75);
+  const lift = [slot.x + slot.w / 2 - 190, tall ? 340 : 40, 380];
   tl.to(hero, { ...heroAt(lift), duration: 0.95, ease: "power3.inOut" }, 35.35);
   tl.set(shelf, { scale: 1, y: 160 }, 35.4);
   tl.to(shelf, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 35.6);
@@ -305,7 +306,7 @@
   tl.to(shelf, { y: 9, duration: 0.07, yoyo: true, repeat: 1 }, 37.5);
   spines.filter((s) => +s.dataset.near > 0).forEach((s) => tl.fromTo(s, { y: 0 }, { y: -26 * s.dataset.near, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 37.52 + (1 - s.dataset.near) * 0.12));
   tl.to(shine, { opacity: 0.5, duration: 2.2 }, 37.9);
-  tag(eb.rec, 37.40); show(rec, 37.5, { scale: 0.8 }, { scale: 1, duration: 0.7, ease: "back.out(1.8)" });
+  show(rec, 37.5, { scale: 0.8 }, { scale: 1, duration: 0.7, ease: "back.out(1.8)" });
   hush([eb.rec, rec], 42.1);
 
   // 0:42 The surprise
