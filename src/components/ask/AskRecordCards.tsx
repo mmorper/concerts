@@ -295,7 +295,7 @@ export function ShowCard({ exhibit, archive }: { exhibit: ShowExhibit; archive: 
       : ''
   const heading = [
     exhibit.isOpener ? `${exhibit.performer}’s opening set` : 'The setlist',
-    exhibit.songs.length ? `${exhibit.songs.length} ${exhibit.songs.length === 1 ? 'song' : 'songs'}` : '',
+    exhibit.partial ? 'incomplete, order unknown' : exhibit.songs.length ? `${exhibit.songs.length} ${exhibit.songs.length === 1 ? 'song' : 'songs'}` : '',
     touring ? `${touring.title} tour` : '',
   ]
     .filter(Boolean)
@@ -347,7 +347,7 @@ export function ShowCard({ exhibit, archive }: { exhibit: ShowExhibit; archive: 
             <ol className="ask-set-cols" style={{ ['--rows' as string]: Math.ceil(exhibit.songs.length / 2) }}>
               {exhibit.songs.map((s, i) => (
                 <li key={`${i}-${s.title}`}>
-                  <span className="n">{i + 1}</span>
+                  <span className="n">{exhibit.partial ? '•' : i + 1}</span>
                   <span className="t">
                     {s.title}
                     {s.coverOf && <span className="cv"> ({s.coverOf} cover)</span>}

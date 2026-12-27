@@ -309,6 +309,8 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
 
   const seen = pastNights.length;
   const withSetlist = pastNights.filter((x) => x.setlist).length;
+  // "No setlist" would be wrong of a night that has part of one.
+  const none = pastNights.some((x) => x.partial) ? "no full" : "no";
   const vSeen = voiceOf(pastNights, names);
 
   // 2. seen the act, heard this song from someone else
@@ -318,8 +320,8 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
       withSetlist === seen
         ? `${artist} didn't play it ${seen === 1 ? "the night" : "on the nights"} ${vSeen.s} saw them.`
         : withSetlist === 0
-          ? `There's no ${artist} setlist from ${seen === 1 ? "that night" : "those nights"}, so maybe they played it too.`
-          : `It isn't on the ${withSetlist} ${artist} ${plural(withSetlist, "setlist", "setlists")} I have. ${seen - withSetlist} ${plural(seen - withSetlist, "night has", "nights have")} no setlist.`;
+          ? `There's ${none} ${artist} setlist from ${seen === 1 ? "that night" : "those nights"}, so maybe they played it too.`
+          : `It isn't on the ${withSetlist} ${artist} ${plural(withSetlist, "setlist", "setlists")} I have. ${seen - withSetlist} ${plural(seen - withSetlist, "night has", "nights have")} ${none} setlist.`;
     const vCover = voiceOf(coverOfThis, names);
     // The second half's subject. The same person as the first half: not repeated. Two different
     // people with no names set: "the other", so it doesn't read as one person.
@@ -363,8 +365,8 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
       headline = `${vSeen.Have} seen ${artist} ${timesPhrase(seen)}.`;
       line =
         withSetlist === 0
-          ? `There's no setlist from ${seen === 1 ? "that night" : "those nights"}, so maybe ${vSeen.s} did.`
-          : `It isn't on the ${withSetlist} ${plural(withSetlist, "setlist", "setlists")} I have. ${seen - withSetlist} ${plural(seen - withSetlist, "night has", "nights have")} no setlist.`;
+          ? `There's ${none} setlist from ${seen === 1 ? "that night" : "those nights"}, so maybe ${vSeen.s} did.`
+          : `It isn't on the ${withSetlist} ${plural(withSetlist, "setlist", "setlists")} I have. ${seen - withSetlist} ${plural(seen - withSetlist, "night has", "nights have")} ${none} setlist.`;
     }
     const nights = pastNights.map((night) => ({ night, medley: false }));
     return {

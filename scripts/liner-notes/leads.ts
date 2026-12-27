@@ -29,7 +29,8 @@ export interface LeadSetlistSong {
 export interface LeadSetlist {
   artistName: string;
   date: string;
-  setlist?: { sets?: { set?: Array<{ song?: LeadSetlistSong[] }> } } | null;
+  /** `partial`: the owner added a song setlist.fm was missing, so it isn't the whole set. */
+  setlist?: { sets?: { set?: Array<{ song?: LeadSetlistSong[] }> }; partial?: boolean } | null;
 }
 
 export interface LeadPhoto {

@@ -25,23 +25,41 @@ export interface SetlistAddition {
   songs: string[]
 }
 
-/** Shown under the song on the site and in Ask, so it isn't credited to setlist.fm. */
+/** Shown under the song on the site and in Ask, and how an added song is told from setlist.fm's. */
 export const ADDED_SONG_NOTE = 'Added from my own memory of the night'
-/** setlist.fm's own wording for a set it has only part of. The site prints it above the songs. */
-export const PARTIAL_NOTE = 'Setlist incomplete'
 
 interface Song {
   name: string
   info?: string
+  tape?: boolean
+}
+interface SongSet {
+  encore?: number
+  song: Song[]
 }
 interface Entry {
   date: string
   artistName: string
-  setlist: { sets: { set: { song: Song[] }[] }; info?: string; partial?: boolean } | null
+  setlist: { sets: { set: SongSet[] }; partial?: boolean } | null
 }
 
 export function readSetlistAdditions(): SetlistAddition[] {
   return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'setlist-additions.json'), 'utf-8')).additions
+}
+
+/**
+ * The entry as setlist.fm gave it. Additions are always taken out before anything else is
+ * decided, so a corrected or deleted row leaves nothing behind, and an empty page that gained a
+ * song here still counts as empty when the pre-fetch decides whether to ask setlist.fm again.
+ */
+export function withoutAdditions<T extends Entry>(entry: T): T {
+  if (!entry.setlist?.partial) return entry
+  const { partial: _partial, ...setlist } = entry.setlist
+  const set = setlist.sets.set.flatMap((s) => {
+    const song = s.song.filter((x) => x.info !== ADDED_SONG_NOTE)
+    return song.length || !s.song.length ? [{ ...s, song }] : []
+  })
+  return { ...entry, setlist: { ...setlist, sets: { ...setlist.sets, set } } }
 }
 
 /** Returns new entries, plus the additions that found no setlist page to go on. */
@@ -49,7 +67,7 @@ export function applySetlistAdditions<T extends Entry>(
   entries: T[],
   additions: SetlistAddition[],
 ): { entries: T[]; unplaced: SetlistAddition[] } {
-  const out = [...entries]
+  const out = entries.map(withoutAdditions)
   const unplaced: SetlistAddition[] = []
   for (const add of additions) {
     const i = out.findIndex(
@@ -61,19 +79,23 @@ export function applySetlistAdditions<T extends Entry>(
       continue
     }
     const sets = setlist.sets?.set ?? []
-    const listed = new Set(sets.flatMap((s) => s.song ?? []).map((s) => foldSongTitle(s.name)))
-    const missing = add.songs.filter((name) => !listed.has(foldSongTitle(name)))
-    if (!missing.length) continue
+    // A tape entry is a recording played to the room, so it isn't the song being performed.
+    const listed = new Set(sets.flatMap((s) => s.song ?? []).filter((s) => !s.tape).map((s) => foldSongTitle(s.name)))
+    const songs: Song[] = []
+    for (const name of add.songs) {
+      const key = foldSongTitle(name)
+      if (listed.has(key)) continue
+      listed.add(key)
+      songs.push({ name, info: ADDED_SONG_NOTE })
+    }
+    if (!songs.length) continue
 
-    const songs = missing.map((name) => ({ name, info: ADDED_SONG_NOTE }))
-    // Into the main set, not after an encore: where it came in the night isn't known.
-    const set = sets.length
-      ? sets.map((s, j) => (j === 0 ? { ...s, song: [...(s.song ?? []), ...songs] } : s))
-      : [{ song: songs }]
-    const info = !setlist.info
-      ? PARTIAL_NOTE
-      : /incomplete/i.test(setlist.info) ? setlist.info : `${setlist.info}. ${PARTIAL_NOTE}`
-    out[i] = { ...out[i], setlist: { ...setlist, sets: { ...setlist.sets, set }, info, partial: true } }
+    // Into the main set, never an encore: where it came in the night isn't known.
+    const main = sets.findIndex((s) => !s.encore)
+    const set = main < 0
+      ? [{ song: songs }, ...sets]
+      : sets.map((s, j) => (j === main ? { ...s, song: [...(s.song ?? []), ...songs] } : s))
+    out[i] = { ...out[i], setlist: { ...setlist, sets: { ...setlist.sets, set }, partial: true } }
   }
   return { entries: out, unplaced }
 }

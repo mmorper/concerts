@@ -66,6 +66,8 @@ export interface Night {
   role: "h" | "o";
   /** Is there a whole setlist for this act on this night? False when songs are known to be missing. */
   setlist: boolean;
+  /** There is a setlist, but not a whole one. */
+  partial?: true;
   /** The name on the bill, on a night with photos where it isn't the act's `name`. */
   as?: string;
   /** All of the night's photos, in the order they're shown. */

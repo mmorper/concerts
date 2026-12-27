@@ -376,6 +376,7 @@ export function showExhibit(sel: SetlistSelection): Exhibit {
     performer: sel.performer,
     isOpener: sel.isOpener,
     songs: sel.songs.map((s) => ({ title: s.title, ...(s.coverOf ? { coverOf: s.coverOf } : {}), album: albumId(s.album) })),
+    ...(sel.partial ? { partial: true } : {}),
     touring: albumId(sel.touring),
   };
 }

@@ -124,6 +124,8 @@ export interface SetlistSet {
 export interface Setlist {
   tour?: { name?: string };
   sets?: { set?: SetlistSet[] };
+  /** The owner added a song setlist.fm was missing (data/setlist-additions.json): not the whole set. */
+  partial?: boolean;
 }
 
 export interface SetlistEntry {

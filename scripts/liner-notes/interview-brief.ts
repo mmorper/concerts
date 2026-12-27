@@ -41,8 +41,10 @@ const longDate = (date: string) =>
     weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
   });
 
+/** Empty for a partial set: its first, last and count aren't the night's. */
 function songs(setlists: LeadSetlist[], date: string, act: string): string[] {
   const entry = setlists.find(s => s.date === date && s.artistName.toLowerCase() === act.toLowerCase());
+  if (entry?.setlist?.partial) return [];
   return (entry?.setlist?.sets?.set ?? []).flatMap(s => s.song ?? []).filter(s => s.name && !s.tape).map(s => s.name!);
 }
 

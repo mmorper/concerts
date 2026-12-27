@@ -193,7 +193,7 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
       i = act.nights.length;
       act.nightByDate.set(c.date, i);
       const who = whoOf(c);
-      act.nights.push({ d: c.date, ...(who ? { who } : {}), billing, venue: c.venue, city: c.city, role, setlist: whole, photos: photos.get(`${c.date}|${billing}`) ?? [] });
+      act.nights.push({ d: c.date, ...(who ? { who } : {}), billing, venue: c.venue, city: c.city, role, setlist: whole, ...(setlist && !whole ? { partial: true as const } : {}), photos: photos.get(`${c.date}|${billing}`) ?? [] });
       if (act.nights[i].photos.length) act.nights[i].as = name;
     } else {
       // Two billings of one act on one night: one night, headlining if either was.
@@ -202,6 +202,8 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
       // Two shows on one date that disagree about who went: say nothing rather than pick one.
       if (n.who !== whoOf(c)) delete n.who;
       n.setlist ||= whole;
+      if (n.setlist) delete n.partial;
+      else if (setlist) n.partial = true;
       if (!n.photos.length) {
         n.photos = photos.get(`${c.date}|${billing}`) ?? [];
         if (n.photos.length) n.as = name;

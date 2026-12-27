@@ -21,7 +21,7 @@ import { fileURLToPath } from 'url'
 import { config as dotenvConfig } from 'dotenv'
 import { createBackup } from './utils/backup.js'
 import { normalizeVenueName } from '../src/utils/normalize.js'
-import { applySetlistAdditions, readSetlistAdditions, warnUnplaced } from './utils/setlist-additions.js'
+import { applySetlistAdditions, readSetlistAdditions, warnUnplaced, withoutAdditions } from './utils/setlist-additions.js'
 
 // Load environment variables from .env file
 dotenvConfig()
@@ -490,7 +490,8 @@ async function main(options: { forceRefresh?: boolean } = {}) {
   // Build map of existing cache entries using composite key (concertId:artistName)
   const existingEntries = new Map<string, SetlistCacheEntry>()
   if (existingCache && !forceRefresh) {
-    for (const entry of existingCache.entries) {
+    // As setlist.fm gave them: an empty page the owner added a song to is still asked about again
+    for (const entry of existingCache.entries.map(withoutAdditions)) {
       // Use composite key to support multiple artists per concert
       const cacheKey = `${entry.concertId}:${entry.artistName}`
       existingEntries.set(cacheKey, entry)

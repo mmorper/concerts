@@ -119,6 +119,8 @@ export interface ShowExhibit {
   performer: string
   isOpener: boolean
   songs: SetSong[]
+  /** `songs` is only part of the set, in no known order. */
+  partial?: true
   touring: AlbumIdentity | null
 }
 
