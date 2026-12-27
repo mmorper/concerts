@@ -15,7 +15,7 @@
  * repo never use the real collection.
  */
 
-import { actKeysFor, latin, nearKey, titleKeys } from "./match.js";
+import { actKeysFor, cleanName, latin, nearKey, titleKeys } from "./match.js";
 import type { Sql } from "./play-log.js";
 
 /** Songs on each side of a play, by the same act, that help settle its record. */
@@ -87,9 +87,6 @@ export function songKeys(title: string): string[] {
   const k = anyScript(title.replace(/\s*[([][^)\]]*[)\]]/g, " ")) || anyScript(title);
   return k ? [...new Set([k, latin(k)])] : [];
 }
-
-/** Discogs adds " (2)" to a name to tell namesakes apart, and "*" to a credited variation. */
-export const cleanName = (name: string): string => name.replace(/\*$/, "").replace(/ \(\d+\)$/, "");
 
 export function actKeys(name: string): string[] {
   const clean = cleanName(name);

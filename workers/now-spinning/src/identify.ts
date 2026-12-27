@@ -18,7 +18,7 @@
  * Spec: docs/specs/implemented/global-now-spinning/global-now-spinning-spec.md §Lookup, §Screen states
  */
 
-import { actKey, archiveKeysFor, foldSongTitle, nearKey, rulesFingerprint, stripFeat, tidyTitle } from "./match.js";
+import { actKey, archiveKeysFor, foldSongTitle, rulesFingerprint, stripFeat, tidyTitle, titleMatcher } from "./match.js";
 import {
   INDEX_VERSION,
   type ActFile,
@@ -249,7 +249,9 @@ interface HeardNight {
 
 /** Pure: everything after the files are loaded. Exported for tests. */
 export function describe(input: TrackInput, act: ActFile | null, allCovers: CoverRow[], opts: LookupOptions = {}): Track {
-  const t = foldSongTitle(input.title);
+  const { key: t, near: nk, sure: sureTitle, fold } = titleMatcher(input.title);
+  const answers = (keys: string[], k: string) => keys.some((x) => fold(x) === k);
+  const isWhole = (n: string) => fold(foldSongTitle(n)) === t;
   const names = cleanNames(opts.names);
   // A show counts once its date has passed. The index lists upcoming shows too.
   const today = opts.today ?? new Date().toISOString().slice(0, 10);
@@ -258,12 +260,12 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
   const pastNights = act ? act.nights.filter((n) => happened(n.d)) : [];
 
   // Strict matches on the act's own setlists.
-  const matches = act && t ? act.songs.filter((s) => s.k.includes(t)) : [];
-  const whole = matches.find((s) => foldSongTitle(s.n) === t) ?? null;
+  const matches = act && t ? act.songs.filter((s) => answers(s.k, t)) : [];
+  const whole = matches.find((s) => isWhole(s.n)) ?? null;
   const byNight = new Map<number, boolean>();
   const placeOn = new Map<number, Place>();
   for (const s of matches) {
-    const part = foldSongTitle(s.n) !== t;
+    const part = !isWhole(s.n);
     s.on.forEach((i, j) => {
       byNight.set(i, byNight.has(i) ? byNight.get(i)! && part : part);
       // The song itself, over a medley it was also in.
@@ -275,12 +277,12 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
     .filter((h) => h.night && happened(h.night.d))
     .sort((a, b) => cmp(a.night.d, b.night.d));
 
-  const coverOfThis = t ? covers.filter((r) => r.k.includes(t)) : [];
-  const nk = nearKey(input.title);
+  const coverOfThis = t ? covers.filter((r) => answers(r.k, t)) : [];
   const nearOn = (s: ActFile["songs"][number]) => s.on.filter((i) => act!.nights[i] && happened(act!.nights[i].d));
-  const near = act && !matches.length && nk.length >= 4 ? act.songs.filter((s) => s.nk.includes(nk) && nearOn(s).length) : [];
+  const near = act && !matches.length && nk.length >= 4 ? act.songs.filter((s) => answers(s.nk, nk) && nearOn(s).length) : [];
 
-  const title = whole ? whole.n : tidyTitle(input.title);
+  // A title in another script stays as the record has it.
+  const title = whole && sureTitle ? whole.n : tidyTitle(input.title);
   const artist = act ? act.name : stripFeat(input.artist);
   const archiveAlbum = (whole ?? matches.find((s) => s.album))?.album ?? null;
   const album = archiveAlbum
@@ -322,8 +324,9 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
   // 2. seen the act, heard this song from someone else
   if (act && seen && coverOfThis.length) {
     const k = coverOfThis.length;
-    const own =
-      withSetlist === seen
+    const own = !sureTitle
+      ? null
+      : withSetlist === seen
         ? `${artist} didn't play it ${seen === 1 ? "the night" : "on the nights"} ${vSeen.s} saw them.`
         : withSetlist === 0
           ? `There's ${none} ${artist} setlist from ${seen === 1 ? "that night" : "those nights"}, so maybe they played it too.`
@@ -345,7 +348,7 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
       headline: `${vSeen.Have} seen ${artist} ${timesPhrase(seen)}, and ${heardBy}heard ${listOf(performers(coverOfThis))} play this one${k > 1 ? ` ${k} times` : ""}.`,
       // Two counts on this screen, so the split names the one it belongs to: the act's own nights.
       // The other act's nights are tagged in the list below.
-      lines: [own, ...(vSeen.split ? [`${artist}: ${vSeen.split}`] : [])],
+      lines: [...(own ? [own] : []), ...(vSeen.split ? [`${artist}: ${vSeen.split}`] : [])],
       ...coverNights(coverOfThis, (r) => r.by, vCover),
       photos: photosOf(coverOfThis),
     };
@@ -356,8 +359,9 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
     const nearNights = new Set(near.flatMap(nearOn)).size;
     let headline: string;
     let line: string | null;
-    if (!t) {
-      // The title has no key ("!!!", or empty), so nothing was compared: say only what's known.
+    if (!t || (!sureTitle && !near.length)) {
+      // The title has no key ("!!!", or empty), or may be spelled otherwise on the setlist: say only
+      // what's known.
       headline = `${vSeen.Have} seen ${artist} ${timesPhrase(seen)}.`;
       line = null;
     } else if (near.length) {

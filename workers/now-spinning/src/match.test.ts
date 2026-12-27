@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { actKeysFor, archiveKeysFor, cleanArtist, fnv1a, nearKey, nearKeys, rulesFingerprint, stripFeat, tidyTitle, titleKeys } from "./match.js";
+import { actKeysFor, archiveKeysFor, discogsKeysFor, cleanArtist, fnv1a, nearKey, nearKeys, rulesFingerprint, stripFeat, tidyTitle, titleKeys, titleMatcher } from "./match.js";
 
 describe("titleKeys", () => {
   it("uses the archive's own folding: version markers go, title-bearing brackets stay", () => {
@@ -50,6 +50,21 @@ describe("acts", () => {
     for (const name of ["Tone-Lōc", "Björk", "Go\u02bcs + “Stops” 2", "Bjo\u0308rk"]) expect(archiveKeysFor(name).sure, name).toBe(true);
   });
 
+  it("knows an act by both its names, but not one of several that share a name", () => {
+    for (const name of ["Yaz", "Yazoo", "Yazoo feat. X"]) expect(archiveKeysFor(name).keys, name).toEqual(expect.arrayContaining(["yaz", "yazoo"]));
+    expect(archiveKeysFor("Orchestral Manoeuvres in the Dark")).toEqual({ keys: ["omd", "orchestralmanoeuvresindark"], sure: true });
+    expect(archiveKeysFor("The Beat")).toEqual({ keys: ["beat"], sure: false });
+    expect(archiveKeysFor("The English Beat")).toEqual({ keys: ["englishbeat"], sure: true });
+  });
+
+  it("tells namesakes apart by Discogs' number", () => {
+    expect(discogsKeysFor("The Beat (2)")).toEqual({ keys: ["englishbeat"], sure: true });
+    expect(discogsKeysFor("The Beat (2)*").keys).toEqual(["englishbeat"]);
+    for (const name of ["The Beat", "The Beat (3)", "The Beat (22)"]) expect(discogsKeysFor(name), name).toEqual({ keys: ["beat"], sure: false });
+    expect(discogsKeysFor("constructor").keys).toEqual(["constructor"]);
+    expect(discogsKeysFor("Glass Harbor (2)").keys).toEqual(["glassharbor"]);
+  });
+
   it("keeps '&' in a displayed name, dropping only a featured act", () => {
     expect(stripFeat("Kool & the Gang")).toBe("Kool & the Gang");
     expect(stripFeat("Depeche Mode feat. X")).toBe("Depeche Mode");
@@ -61,6 +76,32 @@ describe("tidyTitle", () => {
     expect(tidyTitle("Let's Dance - 2018 Remaster")).toBe("Let's Dance");
     expect(tidyTitle("Blind Vision - Single Version")).toBe("Blind Vision");
     expect(tidyTitle("(Don't Fear) The Reaper")).toBe("(Don't Fear) The Reaper");
+  });
+});
+
+describe("titleMatcher", () => {
+  const same = (theirs: string, setlist: string) => {
+    const m = titleMatcher(theirs);
+    return titleKeys(setlist).some((k) => m.fold(k) === m.key);
+  };
+
+  it.each([
+    ["Цветы", "Tsvety"], ["Цветы", "Cvety"], ["Лодка (Юрий Рыжов)", "Lodka (Yuryi Ryzhov)"], ["Море", "More"],
+  ])("finds %s as %s", (theirs, setlist) => expect(same(theirs, setlist)).toBe(true));
+
+  it("compares nothing when a letter can't be spelled out, rather than drop it", () => {
+    for (const title of ["Є море", "Мій дім", "Море ў"]) expect(titleMatcher(title), title).toMatchObject({ key: "", near: "", sure: false });
+    expect(archiveKeysFor("Є Бумага")).toEqual({ keys: [], sure: false });
+  });
+
+  it("compares another script's title by the a–z it has", () => {
+    expect(titleMatcher("灯 (Lantern)")).toMatchObject({ key: "lantern", sure: false });
+  });
+
+  it("isn't loose otherwise", () => {
+    expect(same("Море", "Gore")).toBe(false);
+    expect(same("Its", "Ic")).toBe(false);
+    expect(titleMatcher("Tsvety")).toMatchObject({ key: "tsvety", sure: true });
   });
 });
 

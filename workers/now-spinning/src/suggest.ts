@@ -15,7 +15,8 @@
 import type { Choice, Guess, Question, Song } from "./guess.js";
 import { accentHue } from "./identify.js";
 import type { Sql } from "./play-log.js";
-import { actKeys, cleanName, follows, getMeta, placeOn, putSleeve, setMeta, shelfStatus, songKeys, type ListedRecord } from "./shelf.js";
+import { cleanName } from "./match.js";
+import { actKeys, follows, getMeta, placeOn, putSleeve, setMeta, shelfStatus, songKeys, type ListedRecord } from "./shelf.js";
 import type { Offer, ShelfState } from "./types.js";
 
 /** Different songs before asking: while the act is still playing, and once it isn't. */

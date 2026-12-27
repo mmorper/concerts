@@ -7,7 +7,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { describe as describeTrack, localDate, lookup } from "./identify.js";
-import { rulesFingerprint } from "./match.js";
+import { nearKeys, rulesFingerprint, titleKeys } from "./match.js";
 import { alteredLoader, fixtureLoader } from "./test-loader.js";
 import type { ActFile, CoverRow, Who } from "./types.js";
 
@@ -552,5 +552,40 @@ describe("CPU on a cold isolate", () => {
     // @types/node 26 no longer accepts where it expects its own (#710).
     const src = readFileSync(join(__dirname, "identify.ts"), "utf8");
     expect(src.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "")).not.toMatch(/localeCompare|Intl\.Collator/);
+  });
+});
+
+describe("a song title in Cyrillic", () => {
+  const song = (n: string, on = [0]) => ({ n, k: titleKeys(n), nk: nearKeys(n), on, at: on.map(() => [1, 9] as [number, number]), album: null });
+  const act: ActFile = {
+    slug: "bumaga", name: "Bumaga", names: ["Bumaga"],
+    nights: [{ d: "2023-05-24", who: "both", billing: "bumaga", venue: "The Orchard", city: "Los Angeles", role: "h", setlist: true, photos: [] }],
+    songs: [song("Tsvety"), song("More / Lodka"), song("Zima (Kolybel)")],
+  };
+  const at = (title: string) => describeTrack({ artist: "Bumaga", title }, act, [], { today: "2027-01-01" });
+
+  it("is found on a setlist in a–z, and shown as the record has it", () => {
+    expect(at("Цветы")).toMatchObject({ screen: "heard", title: "Цветы", headline: "We heard this one live, once." });
+    expect(at("Лодка").nights[0].text).toBe("The Orchard · in a medley");
+  });
+
+  it("says only that the act was seen when it isn't found: it may be spelled another way", () => {
+    expect(at("Дискотека")).toMatchObject({ screen: "seen", headline: "We've seen Bumaga once.", lines: [] });
+    expect(at("Diskoteka").headline).toBe("We've seen Bumaga once, but never heard this one live.");
+  });
+
+  it("is found among covers, without saying the act didn't play it", () => {
+    const cover: CoverRow = { n: "Tsirk", who: "both", k: titleKeys("Tsirk"), by: "Tin Harvest", bySlug: "tin-harvest", d: "2024-02-02", venue: "The Foundry", city: "Los Angeles", photos: [] };
+    const r = (title: string) => describeTrack({ artist: "Bumaga", title }, act, [cover], { today: "2027-01-01" });
+    expect(r("Цирк")).toMatchObject({ screen: "seen-cover", lines: [] });
+    expect(r("Tsirk").lines).toEqual(["Bumaga didn't play it the night we saw them."]);
+  });
+
+  it("claims nothing for a title it can't spell out", () => {
+    expect(at("Є цветы")).toMatchObject({ screen: "seen", headline: "We've seen Bumaga once.", lines: [] });
+  });
+
+  it("softens to a near miss, as other titles do", () => {
+    expect(at("Зима").lines).toEqual(["Something close to it is on the setlist from May 24, 2023: “Zima (Kolybel)”."]);
   });
 });
