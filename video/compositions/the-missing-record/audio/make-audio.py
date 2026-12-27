@@ -3,13 +3,14 @@
 Needs numpy and ffmpeg:  python3 make-audio.py   -> mix.mp3
 UK new wave, 1983: a sequenced synth bass, a drum machine with a gated snare, string machine,
 chorused guitar and a square-wave lead, in A minor at 112 bpm. No bells.
-Times are in beats and match film.js. The groove never stops, but for one beat as the record falls.
+Times are in beats and match film.js. The groove never stops, but for a short breath as the record falls.
 """
 import os, subprocess, wave
 from functools import lru_cache
 import numpy as np
 
-SR, DUR, B = 44100, 50.0, 60 / 112
+OPEN = 12   # beats of opening before the film's beat 0
+SR, DUR, B = 44100, 56.5, 60 / 112
 N = int(SR * DUR)
 rng = np.random.default_rng(83)
 music, verb, echo, fx, gated = (np.zeros((N, 2)) for _ in range(5))
@@ -21,7 +22,7 @@ def lp(x, c):
 def hp(x, c): return x - lp(x, c)
 def noise(d): return rng.normal(size=int(SR * d))
 def put(x, beat, g=1.0, pan=0.0, rev=0.0, dly=0.0, bus=None):
-    i = int(beat * B * SR)
+    i = int((beat + OPEN) * B * SR)
     if i >= N: return
     x = x[: N - i] * g
     st = np.stack([x * np.cos((pan + 1) * np.pi / 4), x * np.sin((pan + 1) * np.pi / 4)], 1)
@@ -109,9 +110,10 @@ def sing(at, tune, g, end=99):
         prev = n
 
 # ── The film ──────────────────────────────────────────────────────────────────
-# The band plays from the first frame to the last. Until the needle lands it is heard as if through a wall.
+# The band plays from the first frame to the last. While the shelf shows, before the needle, it is a little muffled.
 NEEDLE, HOLD, LAND = 15.5, 59.25, 60
-play(0, 16, VERSE, {"strings": 0, "bass": 0, "hat": 0, "kick": 4, "snare": 8})
+play(-OPEN, OPEN, [VERSE[0], VERSE[1], VERSE[3]], {"strings": -12, "bass": -12, "kick": -12, "hat": -12, "snare": -8, "guitar": -8})
+play(0, 16, VERSE, dict.fromkeys(("strings", "bass", "hat", "kick", "snare"), 0))
 put(stab((57, 60, 63), 0.9), 6.56, 0.16, rev=0.6, dly=0.5)                         # "Almost."
 put(sweep(1.2), 10.2, 0.16, bus=fx)
 # The needle: the music opens up
@@ -147,7 +149,7 @@ def conv(x, ir):
     size = 2 ** int(np.ceil(np.log2(len(x) + len(ir)))); return np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(ir, size), size)[:len(x)]
 def room(d, decay, bright):
     ir = lp(rng.normal(size=int(SR * d)), bright) * np.exp(-t(d) * decay); return ir / np.sqrt((ir ** 2).sum())
-beats = np.arange(N) / SR / B
+beats = np.arange(N) / SR / B - OPEN
 breath = np.interp(beats, [HOLD - 0.05, HOLD, LAND - 0.01, LAND], [1, 0, 0, 1])[:, None]
 music *= breath; verb *= breath; echo *= breath; gated *= breath
 out = music.copy()
@@ -156,8 +158,8 @@ for k in range(1, 6): out[k * step:] += np.roll(echo, k, axis=1)[:-k * step] * 0
 for c in range(2):
     out[:, c] += 0.5 * conv(verb[:, c], room(1.8, 3.2, 5000))
     plate = room(0.23, 1.5, 6000); plate[-400:] *= np.linspace(1, 0, 400); out[:, c] += 0.55 * conv(gated[:, c], plate)   # the gated snare
-open_ = np.interp(beats, [NEEDLE, NEEDLE + 0.1], [0, 1])[:, None]
-out = out * open_ + 1.25 * np.stack([lp(out[:, c], 1100) for c in range(2)], 1) * (1 - open_) + fx
+open_ = np.interp(beats, [-0.2, 0.2, NEEDLE, NEEDLE + 0.1], [1, 0, 0, 1])[:, None]
+out = out * open_ + 1.1 * np.stack([lp(out[:, c], 2600) for c in range(2)], 1) * (1 - open_) + fx
 out *= np.clip((DUR - np.arange(N) / SR) / 2.2, 0, 1)[:, None]
 out = np.tanh(out * 1.3 / np.quantile(np.abs(out), 0.9992)) / np.tanh(1.3)
 here = os.path.dirname(os.path.abspath(__file__)); tmp = os.path.join(here, "mix.wav")
