@@ -379,10 +379,14 @@ shape and all its copy; the matching follows the rules above.
    `actKey(cleanArtist(name))`. So "Echo & the Bunnymen" matches "Echo and the Bunnymen", and
    "Depeche Mode feat. X" still finds Depeche Mode. A name with Cyrillic in it is spelled out in
    a–z first, and if a name with letters of any other script finds nothing, the answer is `unknown`.
+   An act the archive has under another name altogether (Yaz, Yazoo) is in a short list in
+   `match.ts`, and so is a name several acts share ("The Beat"), which is never guessed at.
 2. **Title.** Shazam's title is compared whole: `foldSongTitle(title)`. A setlist entry answers to
    the fold of its whole name and to each part `songIndexKeys` gives. So "Head Over Heels /
    Broken" answers to "Head Over Heels", and that night is flagged `medley`. "Smart Patrol/Mr.
    DNA" has no spaced slash, so it answers only as a whole, which is how Shazam names that track.
+   A title in Cyrillic is spelled out in a–z to compare it; if that finds nothing, the screen says
+   only that the act was seen, not that the song was never heard.
 3. **Billings.** Collect every billing of the canonical act (Brian Setzer has four).
 4. **Other hands, always.** Look up who else played this act's songs **whether or not Mike
    has seen the act**, under every name the act goes by, full name first. Setlist.fm's `cover`

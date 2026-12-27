@@ -12,7 +12,8 @@
  * Only GETs, through the caller's `get`. suggest.ts decides when to ask, and keeps the answer.
  */
 
-import { actKeys, cleanName, followsOrder, placeOn, songKeys, type ListedTrack } from "./shelf.js";
+import { cleanName } from "./match.js";
+import { actKeys, followsOrder, placeOn, songKeys, type ListedTrack } from "./shelf.js";
 import { arr, names, obj, text, trackList } from "./discogs-json.js";
 
 /** Reads one path of Discogs' API. Throws if it can't. */

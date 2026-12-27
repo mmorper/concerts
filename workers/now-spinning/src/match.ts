@@ -81,15 +81,47 @@ export const latin = (s: string) => s.normalize("NFC").toLowerCase().replace(/[�
 const OTHER_SCRIPT = /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u;
 
 /**
+ * One act under two names, as `actKey`s, where nothing in the spelling says so: the archive has the one,
+ * and records or Shazam the other. Only names that no other act of note goes by.
+ */
+const SAME_ACT = [
+  ["omd", "orchestralmanoeuvresindark"],
+  ["yaz", "yazoo"],
+];
+/** The archive's name for an act whose Discogs name is shared, by the exact Discogs name, number included. */
+const DISCOGS_NAMES: Record<string, string> = { "The Beat (2)": "The English Beat" };
+/** Names more than one act goes by. "The Beat" is The English Beat at home, and an American band too. */
+const SHARED_NAMES = ["beat"];
+
+/**
  * The keys to look an act up in the archive by. The archive files acts under a–z, so a name written in
  * Cyrillic, even in part, is spelled out: "Бумага" is looked up as "bumaga". There is more than one way
  * to spell a name out, so when `sure` is false a hit is a hit, but a miss proves nothing. What a–z the
- * name has of its own is tried last ("Бумага (Paper)" may be filed as "Paper").
+ * name has of its own is tried last ("Бумага (Paper)" may be filed as "Paper"). Nor does a miss prove
+ * anything for a name that several acts share.
  */
 export function archiveKeysFor(artist: string): { keys: string[]; sure: boolean } {
-  const keys = actKeysFor(artist);
-  if (!OTHER_SCRIPT.test(artist)) return { keys, sure: true };
-  return { keys: [...new Set([...actKeysFor(latin(artist)), ...keys])], sure: false };
+  const own = actKeysFor(artist);
+  const other = OTHER_SCRIPT.test(artist);
+  const keys = (other ? [...actKeysFor(latin(artist)), ...own] : own).flatMap((k) => SAME_ACT.find((names) => names.includes(k)) ?? k);
+  return { keys: [...new Set(keys)], sure: !other && !keys.some((k) => SHARED_NAMES.includes(k)) };
+}
+
+/** `archiveKeysFor` a name as Discogs gives it, whose number tells namesakes apart. */
+export const discogsKeysFor = (name: string) => archiveKeysFor(DISCOGS_NAMES[name.replace(/\*$/, "")] ?? cleanName(name));
+
+/** Discogs adds " (2)" to a name to tell namesakes apart, and "*" to a credited variation. */
+export const cleanName = (name: string): string => name.replace(/\*$/, "").replace(/ \(\d+\)$/, "");
+
+/**
+ * Compares a song's title with setlist titles. Setlists name songs in a–z, so a title in Cyrillic is
+ * spelled out and both sides are brought to one spelling where two are common ("Tsvety" and "Cvety",
+ * "Ryzhyi" and "Ryzhiy"). As with an act's name, a miss then proves nothing (`sure`).
+ */
+export function titleMatcher(title: string): { key: string; near: string; sure: boolean; fold: (key: string) => string } {
+  if (!OTHER_SCRIPT.test(title)) return { key: foldSongTitle(title), near: nearKey(title), sure: true, fold: (k) => k };
+  const fold = (k: string) => k.replace(/ts/g, "c").replace(/y/g, "i");
+  return { key: fold(foldSongTitle(latin(title))), near: fold(nearKey(latin(title))), sure: false, fold };
 }
 
 /** Drop a featured or paired act. Matching fallback only; never used for display. */
