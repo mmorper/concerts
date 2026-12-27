@@ -1,7 +1,7 @@
 /** Posting one video to Instagram by hand. No network: hosting and Graph are fakes. */
 
 import { createHash } from "crypto";
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { InstagramAdapter, reelFields } from "../../scripts/syndication/adapters/instagram.ts";
 import { loadLedger } from "../../scripts/syndication/ledger.ts";
 import { ROOT } from "../../scripts/syndication/payload.ts";
-import { captionProblems, reelPath, runReel, type ReelFile } from "../../scripts/syndication/reel.ts";
+import { approvalCode, captionProblems, reelPath, runReel, type ReelFile } from "../../scripts/syndication/reel.ts";
 
 const box = (type: string) => {
   const b = Buffer.alloc(8);
@@ -23,7 +23,7 @@ const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
 
 const approved = (over: Partial<ReelFile> = {}): ReelFile => ({
   caption: "Three nights, one song.",
-  approvedOn: "2026-12-28",
+  approved: { on: "2026-12-28", of: approvalCode("Three nights, one song.", sha(VIDEO), sha(COVER)) },
   video: { url: "https://media.example/v.mp4", sha256: sha(VIDEO) },
   cover: { url: "https://media.example/c.jpg", sha256: sha(COVER) },
   ...over,
@@ -36,6 +36,7 @@ const deps = (files: Record<string, Buffer> = { "/v.mp4": VIDEO, "/c.jpg": COVER
   poster,
   ledgerPath: join(dir, "ledger.json"),
   pausePath: join(dir, "pause.json"),
+  heldForOnThisDay: () => false,
   log: (l: string) => void lines.push(l),
   fetchImpl: (async (url: string) => {
     const body = files[new URL(url).pathname];
@@ -75,7 +76,9 @@ describe("runReel", () => {
   });
 
   const refusals: Array<[string, Partial<ReelFile>, Record<string, Buffer> | undefined, RegExp]> = [
-    ["without the owner's approval", { approvedOn: undefined }, undefined, /not approved/],
+    ["without the owner's approval", { approved: undefined }, undefined, /not approved/],
+    ["when the caption changed after approval", { caption: "Something else." }, undefined, /changed since the owner approved/],
+    ["when a file changed after approval", { cover: { url: "https://media.example/c.jpg", sha256: sha(Buffer.concat([COVER, COVER])) } }, { "/v.mp4": VIDEO, "/c.jpg": Buffer.concat([COVER, COVER]) }, /changed since the owner approved/],
     ["before the files are uploaded", { video: undefined }, undefined, /not uploaded/],
     ["when the video online has changed", {}, { "/v.mp4": Buffer.concat([VIDEO, box("free")]), "/c.jpg": COVER }, /not the file that was recorded/],
     ["when a file is missing", {}, { "/v.mp4": VIDEO }, /cover answered 404/],
@@ -88,6 +91,17 @@ describe("runReel", () => {
     });
   }
 
+  it("refuses on a day kept for On This Day, or that already had a post", async () => {
+    await expect(runReel("x", approved(), true, { ...deps(), heldForOnThisDay: () => true })).rejects.toThrow(/On This Day/);
+    // 23:30 on the 3rd in Los Angeles is already the 4th in UTC: the local day is what counts.
+    const row = { slug: "a-note", platform: "bluesky", status: "posted", postedAt: "2026-12-04T07:30:00Z" };
+    writeFileSync(join(dir, "ledger.json"), JSON.stringify({ version: 1, updatedAt: "", entries: [row] }));
+    await expect(runReel("x", approved(), true, { ...deps(), now: new Date("2026-12-03T18:00:00Z") })).rejects.toThrow(/already posted today/);
+    expect(poster.postReel).not.toHaveBeenCalled();
+    await runReel("x", approved(), true, { ...deps(), now: new Date("2026-12-04T18:00:00Z") });
+    expect(poster.postReel).toHaveBeenCalledTimes(1);
+  });
+
   it("refuses while posting is paused, for every channel or only Instagram", async () => {
     for (const state of [{ paused: true }, { paused: false, channels: { instagram: { paused: true } } }]) {
       writeFileSync(join(dir, "pause.json"), JSON.stringify(state));
@@ -98,10 +112,12 @@ describe("runReel", () => {
 });
 
 describe("the committed posts", () => {
-  it("have captions Instagram accepts", () => {
+  it("are approved exactly as committed: this file is public, so no drafts", () => {
+    if (!existsSync(join(ROOT, "data/reels"))) return;
     for (const name of readdirSync(join(ROOT, "data/reels"))) {
       const reel = JSON.parse(readFileSync(join(ROOT, "data/reels", name), "utf8")) as ReelFile;
       expect(captionProblems(reel.caption), name).toEqual([]);
+      expect(reel.approved?.on, name).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });
 

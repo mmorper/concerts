@@ -6,12 +6,14 @@
  *   npm run reel -- now-spinning --upload film.mp4 cover.jpg  # host the files (owner's Mac)
  *   npm run reel -- now-spinning --post                     # post it
  *
- * The post lives in `data/reels/<slug>.json`. `approvedOn` is set by hand on the owner's
- * word for that video and that caption, never by a model's own judgment, and `--post`
- * refuses without it. Instagram's API has refused every delete, so a bad post has to be
- * removed in the app: the dry run is the default for that reason.
+ * The post lives in `data/reels/<slug>.json`, which is public, so a caption is written there
+ * only once the owner has approved that exact text. `approved` is set by hand on his word,
+ * never by a model's own judgment, and `--post` refuses without it. Instagram's API has
+ * refused every delete, so a bad post has to be removed in the app: the dry run is the
+ * default for that reason.
  *
- * Both files are pinned by SHA-256. What was approved is what goes out, or nothing does.
+ * `approved.of` is a code made from the caption and both files. Change any of them and the
+ * approval no longer matches: what was approved is what goes out, or nothing does.
  */
 
 import { config } from "dotenv";
@@ -25,11 +27,15 @@ import { pathToFileURL } from "url";
 import { isFaststart } from "../media/web-video.ts";
 import { InstagramAdapter, reelFields, type ReelPost } from "./adapters/instagram.ts";
 import type { PostResult } from "./adapters/types.ts";
+import { attendedShows } from "../on-this-day/brief.ts";
+import { publishableDays } from "../on-this-day/detect.ts";
 import { CHANNEL_LIMITS } from "./budgets.ts";
+import { localTime } from "./drip.ts";
 import { hostConfigFromEnv, R2Host } from "./host.ts";
 import { findEntry, LEDGER_PATH, loadLedger, recordPost, REEL_PREFIX, saveLedger } from "./ledger.ts";
 import { isChannelPaused, PAUSE_PATH, readPause } from "./pause.ts";
 import { ROOT } from "./payload.ts";
+import { loadArchive } from "./run.ts";
 
 export interface HostedFile {
   url: string;
@@ -38,8 +44,8 @@ export interface HostedFile {
 
 export interface ReelFile {
   caption: string;
-  /** YYYY-MM-DD the owner approved this video with this caption. Absent = not approved. */
-  approvedOn?: string;
+  /** The day the owner approved it, and the `approvalCode` of what he approved. */
+  approved?: { on: string; of: string };
   video?: HostedFile;
   cover?: HostedFile;
 }
@@ -50,6 +56,11 @@ const MAX_COVER_BYTES = 8_000_000;
 const MAX_HASHTAGS = 30;
 
 const sha256 = (b: Buffer) => createHash("sha256").update(b).digest("hex");
+
+/** Identifies one caption with one video and one cover. The dry run prints it. */
+export function approvalCode(caption: string, videoSha: string, coverSha: string): string {
+  return sha256(Buffer.from(JSON.stringify([caption, videoSha, coverSha]))).slice(0, 16);
+}
 
 export function reelPath(slug: string): string {
   if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`"${slug}" is not a video slug, such as now-spinning`);
@@ -88,6 +99,13 @@ export interface ReelDeps {
   ledgerPath?: string;
   pausePath?: string;
   log?: (line: string) => void;
+  now?: Date;
+  /** Whether a local day is kept for an On This Day post. */
+  heldForOnThisDay?: (day: string) => boolean;
+}
+
+function heldForOnThisDay(day: string): boolean {
+  return publishableDays(attendedShows(loadArchive().sources.concerts, day), day, 1).length > 0;
 }
 
 async function checkHosted(
@@ -109,6 +127,7 @@ async function checkHosted(
 /** Print the post, then send it if `post` is set and nothing stands in the way. */
 export async function runReel(slug: string, reel: ReelFile, post: boolean, deps: ReelDeps = {}): Promise<PostResult | undefined> {
   const { fetchImpl = fetch, ledgerPath = LEDGER_PATH, pausePath = PAUSE_PATH, log = console.log } = deps;
+  const today = localTime(deps.now ?? new Date()).day;
   const ledgerSlug = `${REEL_PREFIX}${slug}`;
   const ledger = loadLedger(ledgerPath);
 
@@ -117,9 +136,17 @@ export async function runReel(slug: string, reel: ReelFile, post: boolean, deps:
     checkHosted("cover", reel.cover, coverProblems, fetchImpl),
   ]);
   const blockers = [...captionProblems(reel.caption), ...video.found, ...cover.found];
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(reel.approvedOn ?? "")) blockers.push("the owner has not approved it (no approvedOn date)");
+  const code = approvalCode(reel.caption, reel.video?.sha256 ?? "", reel.cover?.sha256 ?? "");
+  if (!reel.approved?.on) blockers.push("the owner has not approved it");
+  else if (reel.approved.of !== code) blockers.push("the caption or a file has changed since the owner approved it");
   const row = findEntry(ledger, ledgerSlug, "instagram");
   if (row) blockers.push(`it is already in the ledger as ${row.status}`);
+  // A day gets one post, and On This Day has the day when both could go: a Reel would
+  // make Syndicate skip that day's post, which then expires.
+  if (ledger.entries.some((e) => e.status === "posted" && e.postedAt && localTime(new Date(e.postedAt)).day === today)) {
+    blockers.push("something else was already posted today, and a day gets one post");
+  }
+  if ((deps.heldForOnThisDay ?? heldForOnThisDay)(today)) blockers.push("today is kept for an On This Day post");
   const pause = readPause(pausePath);
   if (isChannelPaused("instagram", pause)) blockers.push(`posting is paused: ${pause.detail || pause.channels.instagram}`);
 
@@ -132,7 +159,7 @@ export async function runReel(slug: string, reel: ReelFile, post: boolean, deps:
   for (const [name, text] of Object.entries(reelFields(request))) {
     log(name === "caption" ? `caption (${text.length} characters):\n---\n${text}\n---` : `${name}: ${text || "(none yet)"}`);
   }
-  log(`\nvideo ${(video.bytes / 1e6).toFixed(1)} MB, cover ${(cover.bytes / 1e6).toFixed(1)} MB`);
+  log(`\nvideo ${(video.bytes / 1e6).toFixed(1)} MB, cover ${(cover.bytes / 1e6).toFixed(1)} MB\napproval code: ${code}`);
   log(blockers.length ? `\nNot ready to post:\n${blockers.map((b) => `  - ${b}`).join("\n")}` : "\nReady to post.");
 
   if (!post) {
@@ -164,14 +191,13 @@ async function upload(slug: string, reel: ReelFile, videoFile: string, coverFile
     await host.put(key, bytes, type);
     return { url: `${hosting.publicUrl}/${key}`, sha256: hash };
   };
-  // A new file is a new post to approve.
   const next: ReelFile = {
-    caption: reel.caption,
+    ...reel,
     video: await put(video, "mp4", "video/mp4"),
     cover: await put(cover, "jpg", "image/jpeg"),
   };
   writeFileSync(reelPath(slug), JSON.stringify(next, null, 2) + "\n");
-  console.log(`Uploaded. Addresses written to data/reels/${slug}.json; approvedOn is cleared.`);
+  console.log(`Uploaded. Addresses written to data/reels/${slug}.json.`);
 }
 
 async function main(args: string[]): Promise<void> {

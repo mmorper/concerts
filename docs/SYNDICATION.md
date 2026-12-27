@@ -168,26 +168,33 @@ identifiers move into the row's `corrections` history rather than disappearing.
 One video at a time, to Instagram only, always by hand. Nothing schedules it.
 
 Each post is a file in `data/reels/`: the caption, the video's and the cover's public
-addresses, and `approvedOn`, the day the owner approved that video with that caption. It is
-set by hand on his word, never by a model. The code is `scripts/syndication/reel.ts`.
+addresses, and `approved`. The code is `scripts/syndication/reel.ts`.
 
-1. **Host the files**, on the owner's Mac (its `.env` has the `R2_MEDIA_` keys). This makes
+1. **Get the owner's approval** of the caption, the video and the cover. This repo and its
+   Actions logs are public, so a draft caption never goes in either. Once he has approved the
+   exact text, commit `data/reels/<slug>.json` with `caption` and
+   `approved: { "on": "YYYY-MM-DD", "of": "<code>" }`. The code comes from the caption and both
+   files (`approvalCode`; the dry run prints it), so changing any of them voids the approval.
+2. **Host the files**, on the owner's Mac (its `.env` has the `R2_MEDIA_` keys). This makes
    them public, so it waits for his go-ahead:
    `npm run reel -- now-spinning --upload film.mp4 cover.jpg`. Commit the changed file.
-2. **Dry run:** Actions → Syndicate → mode `reel-dry-run`, slug `now-spinning` (or
+3. **Dry run:** Actions → Syndicate → mode `reel-dry-run`, slug `now-spinning` (or
    `npm run reel -- now-spinning`). It fetches both files, checks them against their recorded
    hashes, prints every field Instagram would get, and lists anything still in the way. It is
    given no Instagram credentials, so it can't post.
-3. **Post:** the same dialog with mode `reel`. It refuses without `approvedOn`, while posting
-   is paused, or if the ledger already has the video.
+4. **Post:** the same dialog with mode `reel`. It refuses without a matching approval, while
+   posting is paused, if the ledger already has the video, if anything else has posted that
+   day, or on a day kept for an On This Day post.
 
 **Look before you post.** Instagram's API has refused every delete, so a bad post has to be
-deleted in the app. `--retract reel-now-spinning` then records that it is gone.
+deleted in the app. Mode `retract` with slug `reel-now-spinning` then records that it is gone.
+A retracted slug never posts again, so a corrected video needs a new one.
 
 The files must meet [Instagram's Reel limits](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media):
 H.264 MP4 with the index at the front and no edit lists, AAC at 128 kbps, 3 seconds to
 15 minutes, under 300 MB; the cover a JPEG under 8 MB, 9:16. The code checks size, the index
-and the JPEG; check the rest with `ffprobe`. Reels take no alt text through the API.
+and the JPEG; check the rest with `ffprobe` (`-v trace` shows an `elst` box if there is an
+edit list). Reels take no alt text through the API.
 
 A video counts as that day's post, so no archived note goes out the same day, and the next
 one is spaced from it.

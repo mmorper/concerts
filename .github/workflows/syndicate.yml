@@ -55,7 +55,7 @@ on:
         type: string
         default: ''
       channels:
-        description: 'Comma-separated channels; blank = all implemented'
+        description: 'Comma-separated channels; blank = all implemented (the reel modes only ever use Instagram)'
         type: string
         default: ''
       reason:
@@ -285,6 +285,7 @@ jobs:
         if: inputs.mode == 'reel-dry-run'
         env:
           SLUG: ${{ inputs.slug }}
+          SYNDICATION_PAUSED: ${{ vars.SYNDICATION_PAUSED }}
         run: npm run reel -- "$SLUG"
 
       - name: Post one Reel
