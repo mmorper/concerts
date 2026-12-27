@@ -632,10 +632,18 @@ describe("get_concert_setlist", () => {
     const text = concertSetlist(archive(), part, { concertId: "concert-5" }, TOP_TRACKS);
     expect(text).toContain("only have part of this setlist");
     expect(text).toContain("- Ball and Chain");
-    expect(text).not.toContain("songs identified");
     expect(text).not.toMatch(/^\d+\. /m);
     expect(setlistSelection(archive(), part, { concertId: "concert-5" })!.partial).toBe(true);
     expect(setlistSelection(archive(), SETLISTS, { concertId: "concert-5" })).not.toHaveProperty("partial");
+
+    // "1 of 3 songs identified" is a claim about a whole set.
+    const albums = {
+      version: "1",
+      songs: { "social-distortion::ball-and-chain": { songTitle: "Ball and Chain", albumTitle: "Social Distortion", mbid: "m", releaseDate: "1990-03-27", coverAvailable: false, matchTier: 0 } },
+    } as unknown as SongAlbums;
+    const withAlbums = (sl: SetlistsCache) => concertSetlist(archive(), sl, { concertId: "concert-5" }, TOP_TRACKS, null, albums);
+    expect(withAlbums(SETLISTS)).toContain("1 of 3 songs identified");
+    expect(withAlbums(part)).not.toContain("songs identified");
   });
 
   it("prefers the headliner's set when an opener also has one", () => {
