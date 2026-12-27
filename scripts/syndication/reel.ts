@@ -63,8 +63,10 @@ const MAX_HASHTAGS = 30;
 const sha256 = (b: Buffer) => createHash("sha256").update(b).digest("hex");
 
 /** Identifies one caption with one video and one cover. The dry run prints it. */
-export function approvalCode(caption: string, videoSha: string, coverSha: string): string {
-  return sha256(Buffer.from(JSON.stringify([caption, videoSha, coverSha]))).slice(0, 16);
+export function approvalCode(caption: string, videoSha: string, coverSha: string, evenIfFlagged = false): string {
+  // "Publish even if flagged" is part of what he approves, so it can't carry over to another video.
+  const parts = [caption, videoSha, coverSha, ...(evenIfFlagged ? ["even-if-flagged"] : [])];
+  return sha256(Buffer.from(JSON.stringify(parts))).slice(0, 16);
 }
 
 export function reelPath(slug: string): string {
@@ -142,9 +144,11 @@ export async function runReel(slug: string, reel: ReelFile, post: boolean, deps:
   ]);
   const blockers = [...captionProblems(reel.caption), ...video.found, ...cover.found];
   // No code until both files are recorded: one made from a gap would never match later.
-  const code = reel.video && reel.cover && approvalCode(reel.caption, reel.video.sha256, reel.cover.sha256);
+  const evenIfFlagged = reel.approved?.evenIfFlagged === true;
+  const code =
+    reel.video && reel.cover && approvalCode(reel.caption, reel.video.sha256, reel.cover.sha256, evenIfFlagged);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(reel.approved?.on ?? "")) blockers.push("the owner has not approved it");
-  else if (reel.approved?.of !== code) blockers.push("the caption or a file has changed since the owner approved it");
+  else if (reel.approved?.of !== code) blockers.push("the caption, a file or the copyright choice has changed since the owner approved it");
   const row = findEntry(ledger, ledgerSlug, "instagram");
   if (row) blockers.push(`it is already in the ledger as ${row.status}`);
   // A day gets one post, and On This Day has the day when both could go: a Reel would
@@ -160,16 +164,14 @@ export async function runReel(slug: string, reel: ReelFile, post: boolean, deps:
     videoUrl: reel.video?.url ?? "",
     coverUrl: reel.cover?.url ?? "",
     caption: reel.caption,
-    ...(reel.approved?.evenIfFlagged === true ? { evenIfFlagged: true } : {}),
+    ...(evenIfFlagged ? { evenIfFlagged } : {}),
   };
   log(`Instagram Reel: ${slug}\n`);
   for (const [name, text] of Object.entries(reelFields(request))) {
     log(name === "caption" ? `caption (${text.length} characters):\n---\n${text}\n---` : `${name}: ${text || "(none yet)"}`);
   }
   log(
-    request.evenIfFlagged
-      ? "\nIf Instagram's copyright check finds a match: publish anyway"
-      : "\nIf Instagram's copyright check finds a match: stop, publish nothing"
+    `\nIf Instagram's copyright check finds a match or can't tell: ${evenIfFlagged ? "publish anyway" : "stop, publish nothing"}`
   );
   log(`video ${(video.bytes / 1e6).toFixed(1)} MB, cover ${(cover.bytes / 1e6).toFixed(1)} MB\napproval code: ${code ?? "(none until both files are uploaded)"}`);
   log(blockers.length ? `\nNot ready to post:\n${blockers.map((b) => `  - ${b}`).join("\n")}` : "\nReady to post.");

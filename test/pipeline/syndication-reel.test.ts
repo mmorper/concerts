@@ -68,9 +68,19 @@ describe("runReel", () => {
 
   it("passes on the owner's choice about a copyright match, and prints it", async () => {
     const reel = approved();
-    await runReel("x", { ...reel, approved: { ...reel.approved!, evenIfFlagged: true } }, true, deps());
+    // Adding the choice to an approval that didn't include it voids the approval.
+    await expect(runReel("x", { ...reel, approved: { ...reel.approved!, evenIfFlagged: true } }, true, deps())).rejects.toThrow(/changed since/);
+    const of = approvalCode(reel.caption, sha(VIDEO), sha(COVER), true);
+    lines = [];
+    await runReel("x", { ...reel, approved: { on: "2026-12-28", of, evenIfFlagged: true } }, true, deps());
     expect(poster.postReel).toHaveBeenCalledWith(expect.objectContaining({ evenIfFlagged: true }));
     expect(lines.join("\n")).toContain("publish anyway");
+  });
+
+  it("stops on a copyright match unless told otherwise, and prints that", async () => {
+    await runReel("x", approved(), true, deps());
+    expect(poster.postReel).toHaveBeenCalledWith({ videoUrl: "https://media.example/v.mp4", coverUrl: "https://media.example/c.jpg", caption: "Three nights, one song." });
+    expect(lines.join("\n")).toContain("stop, publish nothing");
   });
 
   it("offers no approval code until both files are recorded", async () => {
@@ -185,6 +195,7 @@ describe("InstagramAdapter.postReel", () => {
   const unclear: Array<[string, unknown]> = [
     ["finds a match", { status: "completed", matches_found: true }],
     ["fails", { status: "error" }],
+    ["finishes without saying", { status: "completed" }],
     ["never finishes", { status: "in_progress" }],
     ["is missing from the answer", undefined],
   ];

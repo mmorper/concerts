@@ -189,7 +189,7 @@ addresses, and `approved`. The code is `scripts/syndication/reel.ts`.
 **A known recording in the video.** Instagram checks the upload before it is published and says
 whether it found a copyright match. By default a match, or no clear answer, stops the run with
 nothing published. If the owner has said to publish anyway, add `"evenIfFlagged": true` to
-`approved`. A clean check is not a promise: Instagram can still mute or block a Reel later.
+`approved`, then run the dry run again: that choice changes the approval code. A clean check is not a promise: Instagram can still mute or block a Reel later.
 
 **Look before you post.** Instagram's API has refused every delete, so a bad post has to be
 deleted in the app. Mode `retract` with slug `reel-now-spinning` then records that it is gone.
