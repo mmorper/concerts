@@ -145,6 +145,9 @@ describe('prefetch-setlists.ts', () => {
       if (filePath.toString().includes('setlists-cache.json')) {
         return JSON.stringify(mockExistingCache)
       }
+      if (filePath.toString().includes('setlist-additions.json')) {
+        return JSON.stringify({ additions: [{ date: '2024-01-15', artist: 'Depeche Mode', songs: ['Never Let Me Down Again'] }] })
+      }
       throw new Error(`File not found: ${filePath}`)
     })
 
@@ -233,6 +236,20 @@ describe('prefetch-setlists.ts', () => {
       // Should fetch all artists (3 headliners + 1 opener = 4 total)
       expect(mockFetch).toHaveBeenCalled()
       expect(mockFetch.mock.calls.length).toBeGreaterThanOrEqual(3)
+    })
+
+    it('force-refresh keeps the songs the owner added (data/setlist-additions.json)', async () => {
+      const prefetchSetlists = (await import('../../scripts/prefetch-setlists.ts')).default
+
+      await prefetchSetlists({ forceRefresh: true })
+
+      const writeCall = vi.mocked(fs.writeFileSync).mock.calls.find(call => call[0] === CACHE_PATH)
+      const { entries } = JSON.parse(writeCall![1] as string)
+      const { setlist } = entries.find((e: { artistName: string }) => e.artistName === 'Depeche Mode')
+      expect(setlist.sets.set[0].song.map((s: { name: string }) => s.name)).toEqual([
+        'Walking in My Shoes', 'Personal Jesus', 'Enjoy the Silence', 'Never Let Me Down Again'
+      ])
+      expect(setlist.partial).toBe(true)
     })
 
     it('handles missing cache file gracefully', async () => {
@@ -611,6 +628,7 @@ describe('prefetch-setlists.ts', () => {
             ]
           })
         }
+        if (filePath.toString().includes('setlist-additions.json')) return JSON.stringify({ additions: [] })
         return JSON.stringify(mockExistingCache)
       })
 

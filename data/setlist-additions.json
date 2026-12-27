@@ -1,0 +1,19 @@
+{
+  "$comment": [
+    "HAND-MAINTAINED. Songs the archive owner heard that setlist.fm doesn't list for that",
+    "night. Add a row only for a song he has confirmed, and nothing else from the set.",
+    "",
+    "The setlist pre-fetch (scripts/prefetch-setlists.ts) applies this file on every run,",
+    "including a forced refresh, so an edit here survives where a hand edit to",
+    "public/data/setlists-cache.json would not. After editing, run",
+    "`npm run apply:setlist-additions` and commit the files it rewrites.",
+    "",
+    "Matched on date + artist, never concertId, which can change on re-import. A song",
+    "setlist.fm already lists is left alone. A set that gains a song is marked partial:",
+    "its running order and length are unknown. See docs/DATA_PIPELINE.md, step 6."
+  ],
+  "additions": [
+    { "date": "1984-05-12", "artist": "Thompson Twins", "songs": ["In the Name of Love"] },
+    { "date": "1985-11-02", "artist": "Thompson Twins", "songs": ["Hold Me Now"] }
+  ]
+}

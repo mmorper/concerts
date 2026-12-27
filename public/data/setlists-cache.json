@@ -98,12 +98,18 @@
                 },
                 {
                   "name": "Doctor! Doctor!"
+                },
+                {
+                  "name": "In the Name of Love",
+                  "info": "Added from my own memory of the night"
                 }
               ]
             }
           ]
         },
-        "url": "https://www.setlist.fm/setlist/thompson-twins/1984/irvine-meadows-amphitheatre-irvine-ca-33d94c35.html"
+        "url": "https://www.setlist.fm/setlist/thompson-twins/1984/irvine-meadows-amphitheatre-irvine-ca-33d94c35.html",
+        "info": "Setlist incomplete",
+        "partial": true
       },
       "fetchedAt": "2026-01-03T23:24:09.902Z"
     },
@@ -1126,9 +1132,20 @@
           "name": "Tour for Future Days"
         },
         "sets": {
-          "set": []
+          "set": [
+            {
+              "song": [
+                {
+                  "name": "Hold Me Now",
+                  "info": "Added from my own memory of the night"
+                }
+              ]
+            }
+          ]
         },
-        "url": "https://www.setlist.fm/setlist/thompson-twins/1985/irvine-meadows-amphitheatre-irvine-ca-3bdc3c8c.html"
+        "url": "https://www.setlist.fm/setlist/thompson-twins/1985/irvine-meadows-amphitheatre-irvine-ca-3bdc3c8c.html",
+        "info": "Setlist incomplete",
+        "partial": true
       },
       "fetchedAt": "2026-01-05T05:40:40.885Z"
     },
