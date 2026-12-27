@@ -927,6 +927,10 @@ function SetlistOverlay({
               <p className="text-sm text-gray-400 italic">"{setlist.info}"</p>
             )}
 
+            {setlist.partial && (
+              <p className="text-sm text-gray-400 italic">Setlist incomplete. The order isn't known.</p>
+            )}
+
             {/* Sets */}
             {setlist.sets?.set?.map((set, setIdx) => {
               let setName = 'SET'
@@ -947,7 +951,7 @@ function SetlistOverlay({
                     {set.song.map((song, songIdx) => (
                       <li key={songIdx} className="flex items-baseline gap-3 text-sm text-white">
                         <span className="text-xs text-gray-500 min-w-[20px] tabular-nums">
-                          {songIdx + 1}.
+                          {setlist.partial ? '•' : `${songIdx + 1}.`}
                         </span>
                         <span className="flex-1">
                           {song.name}
@@ -980,7 +984,7 @@ function SetlistOverlay({
             {/* Attribution */}
             <div className="pt-4 border-t border-white/10 flex items-center justify-between">
               <p className="text-[11px] text-gray-600">via setlist.fm</p>
-              {totalSongs > 0 && (
+              {totalSongs > 0 && !setlist.partial && (
                 <p className="text-[11px] text-gray-600">
                   {totalSongs} {totalSongs === 1 ? 'song' : 'songs'}
                 </p>

@@ -91,14 +91,17 @@ describe("Now Spinning index (real data)", () => {
     expect(media.filter((m) => !sent.has(m.url)).map((m) => m.url)).toEqual([]);
   });
 
-  it("places every song in its night's set", () => {
+  it("places every song in its night's set, unless the set isn't whole", () => {
     const check = (at: number[] | undefined, what: string) => {
       expect(at, what).toHaveLength(2);
       expect(at![0] >= 1 && at![0] <= at![1], what).toBe(true);
     };
     for (const a of acts) for (const s of a.songs) {
       expect(s.at, `${a.slug} "${s.n}"`).toHaveLength(s.on.length);
-      for (const at of s.at!) check(at, `${a.slug} "${s.n}"`);
+      s.at!.forEach((at, j) => {
+        if (a.nights[s.on[j]].setlist) check(at ?? undefined, `${a.slug} "${s.n}"`);
+        else expect(at, `${a.slug} "${s.n}"`).toBeNull();
+      });
     }
     for (const c of covers) for (const r of c.rows) check(r.at, `${r.by} "${r.n}"`);
   });

@@ -147,6 +147,8 @@ export interface AlbumExhibit {
     venue: EntityRef;
     /** Whose set this is — an opener's when the song came from their set. */
     performer: string;
+    /** `songs` is only part of the set, in no known order. */
+    partial?: true;
     songs: SetSong[];
   };
 }
@@ -175,6 +177,8 @@ export interface ShowExhibit {
   isOpener: boolean;
   /** Empty when no setlist is on record — the card still shows the night. */
   songs: SetSong[];
+  /** `songs` is only part of the set, in no known order. */
+  partial?: true;
   /** The record the headliner was touring, even if nothing from it was played. */
   touring: AlbumIdentity | null;
 }

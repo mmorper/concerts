@@ -13,6 +13,7 @@
  * as trustworthy as the data it was built from.
  */
 
+import { ADDED_SONG_NOTE } from "../utils/setlist-additions.ts";
 import { normalizeArtistName } from "../../src/utils/normalize.ts";
 import { songsFor, guestAppearances, type GuestAppearance, type SetlistIndex, type SetlistSong } from "./setlists.ts";
 import { EMPTY_ALIAS_MAP, relatedActs, sharedMemberOf, type AliasMap } from "./artist-aliases.ts";
@@ -279,7 +280,7 @@ function setlistSection(artists: string[], sources: FactSheetSources): string[] 
       if (!songs.length) continue;
       const roleNote = role === "opener" ? ` (opening for ${concert.headliner})` : "";
       lines.push(
-        `  • ${concert.date}${roleNote}: ${songs.map((s) => describeSongWithGuest(s)).join(", ")}`
+        `  • ${concert.date}${roleNote}${songs.some((s) => s.info === ADDED_SONG_NOTE) ? " (incomplete: the rest of the set and the order are unknown)" : ""}: ${songs.map((s) => describeSongWithGuest(s)).join(", ")}`
       );
     }
   }

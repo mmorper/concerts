@@ -934,6 +934,8 @@ export interface ResolvedSetlist {
   tour?: string;
   isOpener: boolean;
   artistName?: string;
+  /** Songs are known to be missing, and the order isn't known. */
+  partial?: boolean;
 }
 
 // A single concert can have several cache entries — the headliner AND each opener get
@@ -966,6 +968,7 @@ function resolveSetlistEntry(
     tour: chosen.e.setlist?.tour?.name,
     isOpener: normalizeName(chosen.e.artistName) !== headlinerNormalized,
     artistName: chosen.e.artistName,
+    ...(chosen.e.setlist?.partial ? { partial: true } : {}),
   };
 }
 
@@ -1245,6 +1248,10 @@ export function concertSetlist(
     lines.push("");
   }
 
+  if (sl.partial) {
+    lines.push("I only have part of this setlist, and not the order they played it in.", "");
+  }
+
   // v6.0 (#277 §6a): the album each song came off, when we know it.
   //
   // Covers are deliberately NOT annotated. songLine() already prints
@@ -1260,7 +1267,7 @@ export function concertSetlist(
     return a && !a.isCover ? a.albumTitle : null;
   };
 
-  const numbered = sl.songs.map((song, i) => `${i + 1}. ${songLine(song)}`);
+  const numbered = sl.songs.map((song, i) => `${sl.partial ? "-" : `${i + 1}.`} ${songLine(song)}`);
   const identified = sl.songs.filter((_, i) => albumOf(i) !== null).length;
 
   // Column width for the annotations, capped so one long title cannot push the
@@ -1285,7 +1292,8 @@ export function concertSetlist(
   // Only when something was actually identified. With the data file absent —
   // or present and matching nothing — this whole block is silent and the output
   // is byte-identical to v5.4.
-  if (identified > 0) {
+  // Not for part of a set: "1 of 1" would read as all of it.
+  if (identified > 0 && !sl.partial) {
     const performed = sl.songs.filter((s) => !s.tape).length;
     const counts = new Map<string, number>();
     sl.songs.forEach((_, i) => {
@@ -1318,6 +1326,8 @@ export interface SetlistSelection {
   isOpener: boolean;
   /** Empty when no setlist is on record. Tape intros are left out. */
   songs: SelectedSong[];
+  /** `songs` is only part of the set, in no known order. */
+  partial?: boolean;
   /** The record the headliner was touring; null for an opener's set or no era data. */
   touring: AlbumRef | null;
 }
@@ -1361,6 +1371,7 @@ export function setlistSelection(
     performer: billing,
     isOpener: sl.isOpener,
     songs,
+    ...(sl.partial ? { partial: true } : {}),
     touring: sl.isOpener ? null : (eras?.concerts[c.id]?.currentAlbum ?? null),
   };
 }

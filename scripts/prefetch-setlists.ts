@@ -21,6 +21,7 @@ import { fileURLToPath } from 'url'
 import { config as dotenvConfig } from 'dotenv'
 import { createBackup } from './utils/backup.js'
 import { normalizeVenueName } from '../src/utils/normalize.js'
+import { applySetlistAdditions, readSetlistAdditions, warnUnplaced, withoutAdditions } from './utils/setlist-additions.js'
 
 // Load environment variables from .env file
 dotenvConfig()
@@ -86,6 +87,8 @@ export interface Setlist {
     }>
   }
   info?: string
+  /** Ours, not setlist.fm's: the owner added a song it was missing (data/setlist-additions.json). */
+  partial?: boolean
   url: string
 }
 
@@ -451,6 +454,9 @@ async function main(options: { forceRefresh?: boolean } = {}) {
     process.exit(1)
   }
 
+  // Read before any fetching, so a typo in the file fails at once
+  const additions = readSetlistAdditions()
+
   // Read concerts.json
   const concertsPath = path.resolve(__dirname, '../public/data/concerts.json')
   const concertsData = JSON.parse(fs.readFileSync(concertsPath, 'utf-8'))
@@ -484,7 +490,8 @@ async function main(options: { forceRefresh?: boolean } = {}) {
   // Build map of existing cache entries using composite key (concertId:artistName)
   const existingEntries = new Map<string, SetlistCacheEntry>()
   if (existingCache && !forceRefresh) {
-    for (const entry of existingCache.entries) {
+    // As setlist.fm gave them: an empty page the owner added a song to is still asked about again
+    for (const entry of existingCache.entries.map(withoutAdditions)) {
       // Use composite key to support multiple artists per concert
       const cacheKey = `${entry.concertId}:${entry.artistName}`
       existingEntries.set(cacheKey, entry)
@@ -621,11 +628,15 @@ async function main(options: { forceRefresh?: boolean } = {}) {
     }
   }
 
+  // Songs the owner heard that setlist.fm doesn't list. Last, so a refresh can't drop them.
+  const { entries, unplaced } = applySetlistAdditions(cacheEntries, additions)
+  warnUnplaced(unplaced)
+
   // Generate cache file
   const cache: SetlistCache = {
     version: '1.0.0',
     generatedAt: new Date().toISOString(),
-    entries: cacheEntries
+    entries
   }
 
   // Ensure output directory exists

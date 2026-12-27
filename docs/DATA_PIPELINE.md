@@ -708,6 +708,7 @@ Cache: public/data/venue-photos-cache.json
 - Tries setlist.fm's other billings for an act when the archive's name finds nothing (`SETLISTFM_BILLINGS`): the reunion Thompson Twins are filed as "Thompson Twins' Tom Bailey". The cache entry keeps the archive's name, so readers are unchanged.
 - Supports incremental updates (reuses existing cache). A setlist with songs is reused forever; a miss is always retried; an **empty** event page is retried until it was fetched more than 30 days after the show. setlist.fm creates the page before the night and fans fill it in later — the 2026-06-04 Hollywood Bowl bill was fetched two days early and its three empty pages were otherwise reused for good (`canReuseCachedSetlist`).
 - Handles force refresh to update existing setlists
+- Adds the songs the owner heard that setlist.fm doesn't list, from the hand-maintained `data/setlist-additions.json`, on every run, forced or not. A set that gains one is marked `partial`: the site, Ask and the writers' briefs call it incomplete, and Now Spinning counts its songs but never gives their place in the set or treats a missing song as unplayed. After adding, correcting or removing a row: `npm run apply:setlist-additions` (no API key needed).
 
 **Data Source**: setlist.fm API
 - Free API with rate limiting (~1 request per second)

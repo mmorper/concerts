@@ -320,6 +320,12 @@ function SetlistContent({ setlist }: { setlist: Setlist }) {
         </div>
       )}
 
+      {setlist.partial && (
+        <p className="font-sans text-sm text-[#5a5a50] italic leading-relaxed pb-2">
+          Setlist incomplete. The order isn't known.
+        </p>
+      )}
+
       {/* Sets */}
       {setlist.sets && setlist.sets.set && setlist.sets.set.length > 0 ? (
         setlist.sets.set.map((set, setIdx) => {
@@ -348,7 +354,7 @@ function SetlistContent({ setlist }: { setlist: Setlist }) {
                     className="flex items-baseline gap-3 font-sans text-[0.9375rem] text-[#2a2a25]"
                   >
                     <span className="font-sans text-[0.875rem] font-medium text-[#8a8a80] min-w-[20px] tabular-nums">
-                      {songIdx + 1}.
+                      {setlist.partial ? '•' : `${songIdx + 1}.`}
                     </span>
                     <span className="flex-1">
                       {song.name}
@@ -391,7 +397,7 @@ function SetlistContent({ setlist }: { setlist: Setlist }) {
           <p className="font-sans text-[0.6875rem] text-[#8a8a80]">
             via setlist.fm
           </p>
-          {totalSongs > 0 && (
+          {totalSongs > 0 && !setlist.partial && (
             <p className="font-sans text-[0.6875rem] text-[#8a8a80]">
               {totalSongs} {totalSongs === 1 ? 'song' : 'songs'}
             </p>

@@ -135,7 +135,8 @@ function setlistLine(s: LeadSetlist): string | null {
     const marks = [cover, song.with ? `with ${song.with.name}` : ""].filter(Boolean);
     return marks.length ? `${song.name} (${marks.join(", ")})` : song.name!;
   });
-  return `${s.artistName}: ${names.join("; ")}`;
+  const partial = s.setlist?.partial ? " (incomplete: the rest of the set and the order are unknown)" : "";
+  return `${s.artistName}${partial}: ${names.join("; ")}`;
 }
 
 /** A proposal that names a show missing from the archive cannot be briefed. */

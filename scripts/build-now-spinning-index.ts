@@ -57,7 +57,7 @@ interface SetlistEntry {
   concertId: string;
   artistName: string;
   date: string;
-  setlist: { sets?: { set?: { song?: SetlistSong[] }[] } } | null;
+  setlist: { sets?: { set?: { song?: SetlistSong[] }[] }; partial?: boolean } | null;
 }
 interface SongAlbumRow {
   albumTitle?: string;
@@ -156,10 +156,15 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
   // Setlists by "concertId|billing", performed songs only. A song nobody could name is on
   // setlist.fm with an empty name: it keeps its place in the set, and is no song to look up.
   const setlistOf = new Map<string, SetlistSong[]>();
+  // Sets known to be missing songs (data/setlist-additions.json). Their songs count as heard, but
+  // the night has no whole setlist: "never heard this one live" and "song 3 of 3" can't be said.
+  const partial = new Set<string>();
   for (const e of inp.setlists ?? []) {
     const songs: SetlistSong[] = [];
     for (const set of e.setlist?.sets?.set ?? []) for (const s of set.song ?? []) if (!s.tape) songs.push(s);
-    if (songs.some((s) => s.name?.trim())) setlistOf.set(`${e.concertId}|${normalizeArtistName(e.artistName)}`, songs);
+    const key = `${e.concertId}|${normalizeArtistName(e.artistName)}`;
+    if (songs.some((s) => s.name?.trim())) setlistOf.set(key, songs);
+    if (e.setlist?.partial) partial.add(key);
   }
 
   // Acts and their nights, billings merged into the canonical act.
@@ -182,12 +187,13 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
     acts.set(slug, act);
     if (!act.billingNames.has(billing)) act.billingNames.set(billing, name);
     const setlist = setlistOf.get(`${c.id}|${billing}`);
+    const whole = !!setlist && !partial.has(`${c.id}|${billing}`);
     let i = act.nightByDate.get(c.date);
     if (i === undefined) {
       i = act.nights.length;
       act.nightByDate.set(c.date, i);
       const who = whoOf(c);
-      act.nights.push({ d: c.date, ...(who ? { who } : {}), billing, venue: c.venue, city: c.city, role, setlist: !!setlist, photos: photos.get(`${c.date}|${billing}`) ?? [] });
+      act.nights.push({ d: c.date, ...(who ? { who } : {}), billing, venue: c.venue, city: c.city, role, setlist: whole, ...(setlist && !whole ? { partial: true as const } : {}), photos: photos.get(`${c.date}|${billing}`) ?? [] });
       if (act.nights[i].photos.length) act.nights[i].as = name;
     } else {
       // Two billings of one act on one night: one night, headlining if either was.
@@ -195,7 +201,9 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
       if (role === "h") n.role = "h";
       // Two shows on one date that disagree about who went: say nothing rather than pick one.
       if (n.who !== whoOf(c)) delete n.who;
-      n.setlist ||= !!setlist;
+      n.setlist ||= whole;
+      if (n.setlist) delete n.partial;
+      else if (setlist) n.partial = true;
       if (!n.photos.length) {
         n.photos = photos.get(`${c.date}|${billing}`) ?? [];
         if (n.photos.length) n.as = name;
@@ -209,10 +217,10 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
         problems.push({ kind: "no-key", what: `${name} — "${title}" (${c.date})` });
         continue;
       }
-      const song = act.songs.get(title) ?? { n: title, k, nk: nearKeys(title), on: [], at: [] as Place[], album: albumFor(inp, name, title) };
+      const song = act.songs.get(title) ?? { n: title, k, nk: nearKeys(title), on: [], at: [] as (Place | null)[], album: albumFor(inp, name, title) };
       if (!song.on.includes(i)) {
         song.on.push(i);
-        song.at!.push([j + 1, setlist!.length]);
+        song.at!.push(whole ? [j + 1, setlist!.length] : null);
       }
       act.songs.set(title, song);
     }
@@ -255,7 +263,7 @@ export function buildIndex(inp: IndexInputs, generatedAt = new Date().toISOStrin
       if (!k.length) continue;
       const list = coverRows.get(key) ?? [];
       const who = whoOf(c);
-      const row: CoverRow = { n: title, ...(who ? { who } : {}), k, by: name, bySlug: canon(billing), d: c.date, venue: c.venue, city: c.city, at: [j + 1, setlist.length], photos: photos.get(`${c.date}|${billing}`) ?? [] };
+      const row: CoverRow = { n: title, ...(who ? { who } : {}), k, by: name, bySlug: canon(billing), d: c.date, venue: c.venue, city: c.city, ...(partial.has(`${c.id}|${billing}`) ? {} : { at: [j + 1, setlist.length] as Place }), photos: photos.get(`${c.date}|${billing}`) ?? [] };
       if (!list.some((r) => r.n === row.n && r.bySlug === row.bySlug && r.d === row.d)) list.push(row);
       coverRows.set(key, list);
     }

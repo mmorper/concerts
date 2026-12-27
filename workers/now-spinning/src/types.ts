@@ -64,8 +64,10 @@ export interface Night {
   venue: string;
   city: string;
   role: "h" | "o";
-  /** Is there a setlist for this act on this night? */
+  /** Is there a whole setlist for this act on this night? False when songs are known to be missing. */
   setlist: boolean;
+  /** There is a setlist, but not a whole one. */
+  partial?: true;
   /** The name on the bill, on a night with photos where it isn't the act's `name`. */
   as?: string;
   /** All of the night's photos, in the order they're shown. */
@@ -92,8 +94,8 @@ export interface ActFile {
     nk: string[];
     /** Indexes into `nights`. */
     on: number[];
-    /** Its place in the set on each of those nights. Absent from an older index. */
-    at?: Place[];
+    /** Its place in the set on each of those nights, null where the set isn't whole. Absent from an older index. */
+    at?: (Place | null)[];
     album: Album | null;
   }[];
 }

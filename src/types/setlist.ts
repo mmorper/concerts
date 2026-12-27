@@ -97,6 +97,7 @@ export interface Setlist {
     set: SetlistSet[]
   }
   info?: string // Show notes/description
+  partial?: boolean // Ours: the owner added a song setlist.fm was missing, so the set isn't whole
   url: string // setlist.fm URL for this setlist
 }
 
