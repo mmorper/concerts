@@ -45,7 +45,12 @@ export interface HostedFile {
 export interface ReelFile {
   caption: string;
   /** The day the owner approved it, and the `approvalCode` of what he approved. */
-  approved?: { on: string; of: string };
+  approved?: {
+    on: string;
+    of: string;
+    /** He also said to publish if Instagram's copyright check finds a match or can't tell. */
+    evenIfFlagged?: true;
+  };
   video?: HostedFile;
   cover?: HostedFile;
 }
@@ -155,12 +160,18 @@ export async function runReel(slug: string, reel: ReelFile, post: boolean, deps:
     videoUrl: reel.video?.url ?? "",
     coverUrl: reel.cover?.url ?? "",
     caption: reel.caption,
+    ...(reel.approved?.evenIfFlagged === true ? { evenIfFlagged: true } : {}),
   };
   log(`Instagram Reel: ${slug}\n`);
   for (const [name, text] of Object.entries(reelFields(request))) {
     log(name === "caption" ? `caption (${text.length} characters):\n---\n${text}\n---` : `${name}: ${text || "(none yet)"}`);
   }
-  log(`\nvideo ${(video.bytes / 1e6).toFixed(1)} MB, cover ${(cover.bytes / 1e6).toFixed(1)} MB\napproval code: ${code ?? "(none until both files are uploaded)"}`);
+  log(
+    request.evenIfFlagged
+      ? "\nIf Instagram's copyright check finds a match: publish anyway"
+      : "\nIf Instagram's copyright check finds a match: stop, publish nothing"
+  );
+  log(`video ${(video.bytes / 1e6).toFixed(1)} MB, cover ${(cover.bytes / 1e6).toFixed(1)} MB\napproval code: ${code ?? "(none until both files are uploaded)"}`);
   log(blockers.length ? `\nNot ready to post:\n${blockers.map((b) => `  - ${b}`).join("\n")}` : "\nReady to post.");
 
   if (!post) {

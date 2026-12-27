@@ -66,6 +66,13 @@ describe("runReel", () => {
     expect(loadLedger(join(dir, "ledger.json")).entries).toEqual([]);
   });
 
+  it("passes on the owner's choice about a copyright match, and prints it", async () => {
+    const reel = approved();
+    await runReel("x", { ...reel, approved: { ...reel.approved!, evenIfFlagged: true } }, true, deps());
+    expect(poster.postReel).toHaveBeenCalledWith(expect.objectContaining({ evenIfFlagged: true }));
+    expect(lines.join("\n")).toContain("publish anyway");
+  });
+
   it("offers no approval code until both files are recorded", async () => {
     await runReel("now-spinning", approved({ cover: undefined }), false, deps());
     expect(lines.join("\n")).toContain("approval code: (none until both files are uploaded)");
@@ -134,12 +141,16 @@ describe("the committed posts", () => {
 
 describe("InstagramAdapter.postReel", () => {
   const reel = { videoUrl: "https://media.example/v.mp4", coverUrl: "https://media.example/c.jpg", caption: "Hello" };
-  function graph(opts: { recent?: unknown[]; status?: string } = {}) {
+  function graph(opts: { recent?: unknown[]; status?: string; checks?: unknown[] } = {}) {
     const calls: Array<{ method: string; path: string; body: URLSearchParams }> = [];
+    const checks = [...(opts.checks ?? [{ status: "completed", matches_found: false }])];
     const impl = (async (input: URL, init: RequestInit) => {
       const path = new URL(String(input)).pathname.replace(/^\/v[\d.]+/, "");
       calls.push({ method: init.method!, path, body: new URLSearchParams(String(init.body ?? "")) });
       if (path === "/123/media") return Response.json(init.method === "GET" ? { data: opts.recent ?? [] } : { id: "box-1" });
+      if (path === "/box-1" && new URL(String(input)).searchParams.get("fields") === "copyright_check_status") {
+        return Response.json({ copyright_check_status: checks.length > 1 ? checks.shift() : checks[0] });
+      }
       if (path === "/box-1") return Response.json({ status_code: opts.status ?? "FINISHED", status: "Error: 2207026" });
       if (path === "/123/media_publish") return Response.json({ id: "media-9" });
       return Response.json({ permalink: "https://instagram.com/reel/x" });
@@ -162,6 +173,34 @@ describe("InstagramAdapter.postReel", () => {
     expect((await adapter.postReel(reel)).uri).toBe("old");
     expect(calls.some((c) => c.method === "POST")).toBe(false);
   });
+
+  it("waits for the copyright check, then publishes", async () => {
+    const { calls, adapter } = graph({
+      checks: [{ status: "not_started" }, { status: "in_progress", matches_found: false }, { status: "completed", matches_found: false }],
+    });
+    await adapter.postReel(reel);
+    expect(calls.some((c) => c.path === "/123/media_publish")).toBe(true);
+  });
+
+  const unclear: Array<[string, unknown]> = [
+    ["finds a match", { status: "completed", matches_found: true }],
+    ["fails", { status: "error" }],
+    ["never finishes", { status: "in_progress" }],
+    ["is missing from the answer", undefined],
+  ];
+  for (const [name, check] of unclear) {
+    it(`publishes nothing when the copyright check ${name}, unless the owner said to`, async () => {
+      const stopped = graph({ checks: [check] });
+      await expect(stopped.adapter.postReel(reel)).rejects.toThrow(/copyright.*Nothing was published/);
+      expect(stopped.calls.some((c) => c.path === "/123/media_publish")).toBe(false);
+
+      const told = graph({ checks: [check] });
+      await told.adapter.postReel({ ...reel, evenIfFlagged: true });
+      expect(told.calls.some((c) => c.path === "/123/media_publish")).toBe(true);
+      const create = told.calls.find((c) => c.method === "POST" && c.path === "/123/media")!;
+      expect(Object.fromEntries(create.body)).toEqual(reelFields(reel));
+    });
+  }
 
   it("publishes nothing, and says why, when Instagram rejects the video", async () => {
     const { calls, adapter } = graph({ status: "ERROR" });

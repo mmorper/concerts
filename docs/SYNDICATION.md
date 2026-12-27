@@ -186,6 +186,11 @@ addresses, and `approved`. The code is `scripts/syndication/reel.ts`.
    posting is paused, if the ledger already has the video, if anything else has posted that
    day, or on a day kept for an On This Day post.
 
+**A known recording in the video.** Instagram checks the upload before it is published and says
+whether it found a copyright match. By default a match, or no clear answer, stops the run with
+nothing published. If the owner has said to publish anyway, add `"evenIfFlagged": true` to
+`approved`. A clean check is not a promise: Instagram can still mute or block a Reel later.
+
 **Look before you post.** Instagram's API has refused every delete, so a bad post has to be
 deleted in the app. Mode `retract` with slug `reel-now-spinning` then records that it is gone.
 A retracted slug never posts again, so a corrected video needs a new one.
@@ -196,7 +201,7 @@ H.264 MP4 with the index at the front and no edit lists, AAC at 128 kbps, 3 seco
 and the JPEG; check the rest with `ffprobe` (`-v trace` shows an `elst` box if there is an
 edit list). Reels take no alt text through the API.
 
-**If the run posts but fails to save the ledger, run it again the same day.** It finds the
+**If the run posts but fails to save the ledger, run it again straight away.** It finds the
 live post by its caption and records it. Days later it might not, and would post twice.
 Post after that day's 10:00 UTC run has finished: that run doesn't check whether a Reel has
 already gone out before it sends a brand-new note.

@@ -52,6 +52,8 @@ export interface ReelPost {
   videoUrl: string;
   coverUrl: string;
   caption: string;
+  /** The owner chose to publish even if Instagram finds a copyright match. Never sent to Instagram. */
+  evenIfFlagged?: boolean;
 }
 
 /**
@@ -142,6 +144,7 @@ export class InstagramAdapter implements Adapter {
 
     const container = await this.graph<{ id: string }>("POST", `/${user}/media`, reelFields(reel));
     await this.waitUntilFinished(container.id, REEL_POLL_LIMIT, REEL_POLL_INTERVAL_MS);
+    if (!reel.evenIfFlagged) await this.requireNoCopyrightMatch(container.id);
     const published = await this.graph<{ id: string }>("POST", `/${user}/media_publish`, {
       creation_id: container.id,
     });
@@ -249,6 +252,31 @@ export class InstagramAdapter implements Adapter {
       await this.sleep(intervalMs);
     }
     throw new Error(`Instagram container ${containerId} still processing after ${limit} checks`);
+  }
+
+  /**
+   * Instagram checks an uploaded video for known recordings before it is published, and says
+   * whether it found one. Only a finished check with no match passes: a published Reel can't be
+   * deleted through the API, while an unpublished container just expires after a day.
+   */
+  private async requireNoCopyrightMatch(containerId: string): Promise<void> {
+    type Check = { status?: string; matches_found?: boolean };
+    let last: Check | undefined;
+    for (let i = 0; i < REEL_POLL_LIMIT; i++) {
+      const res = await this.graph<{ copyright_check_status?: Check }>("GET", `/${containerId}`, {
+        fields: "copyright_check_status",
+      });
+      last = res.copyright_check_status;
+      if (last?.matches_found === true) {
+        throw new Error("Instagram found a copyright match in this video. Nothing was published.");
+      }
+      if (last?.status === "completed" && last.matches_found === false) return;
+      if (last?.status !== "in_progress" && last?.status !== "not_started") break;
+      await this.sleep(REEL_POLL_INTERVAL_MS);
+    }
+    throw new Error(
+      `Instagram's copyright check gave no clear answer (${last?.status ?? "none"}). Nothing was published.`
+    );
   }
 
   private async permalink(mediaId: string): Promise<string | undefined> {
