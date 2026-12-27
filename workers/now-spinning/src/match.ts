@@ -81,6 +81,15 @@ export const latin = (s: string) => s.normalize("NFC").toLowerCase().replace(/[�
 const OTHER_SCRIPT = /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u;
 
 /**
+ * A Cyrillic name or title spelled out, or null when part of it can't be: a letter Russian doesn't have
+ * ("Є", "ї") would be dropped, and what's left could be another name altogether.
+ */
+function spelledOut(s: string): string | null {
+  const plain = latin(s);
+  return OTHER_SCRIPT.test(plain) ? null : plain;
+}
+
+/**
  * One act under two names, as `actKey`s, where nothing in the spelling says so: the archive has the one,
  * and records or Shazam the other. Only names that no other act of note goes by.
  */
@@ -89,7 +98,7 @@ const SAME_ACT = [
   ["yaz", "yazoo"],
 ];
 /** The archive's name for an act whose Discogs name is shared, by the exact Discogs name, number included. */
-const DISCOGS_NAMES: Record<string, string> = { "The Beat (2)": "The English Beat" };
+const DISCOGS_NAMES = new Map([["The Beat (2)", "The English Beat"]]);
 /** Names more than one act goes by. "The Beat" is The English Beat at home, and an American band too. */
 const SHARED_NAMES = ["beat"];
 
@@ -103,12 +112,12 @@ const SHARED_NAMES = ["beat"];
 export function archiveKeysFor(artist: string): { keys: string[]; sure: boolean } {
   const own = actKeysFor(artist);
   const other = OTHER_SCRIPT.test(artist);
-  const keys = (other ? [...actKeysFor(latin(artist)), ...own] : own).flatMap((k) => SAME_ACT.find((names) => names.includes(k)) ?? k);
+  const keys = (other ? [...actKeysFor(spelledOut(artist) ?? ""), ...own] : own).flatMap((k) => SAME_ACT.find((names) => names.includes(k)) ?? k);
   return { keys: [...new Set(keys)], sure: !other && !keys.some((k) => SHARED_NAMES.includes(k)) };
 }
 
 /** `archiveKeysFor` a name as Discogs gives it, whose number tells namesakes apart. */
-export const discogsKeysFor = (name: string) => archiveKeysFor(DISCOGS_NAMES[name.replace(/\*$/, "")] ?? cleanName(name));
+export const discogsKeysFor = (name: string) => archiveKeysFor(DISCOGS_NAMES.get(name.replace(/\*$/, "")) ?? cleanName(name));
 
 /** Discogs adds " (2)" to a name to tell namesakes apart, and "*" to a credited variation. */
 export const cleanName = (name: string): string => name.replace(/\*$/, "").replace(/ \(\d+\)$/, "");
@@ -120,8 +129,11 @@ export const cleanName = (name: string): string => name.replace(/\*$/, "").repla
  */
 export function titleMatcher(title: string): { key: string; near: string; sure: boolean; fold: (key: string) => string } {
   if (!OTHER_SCRIPT.test(title)) return { key: foldSongTitle(title), near: nearKey(title), sure: true, fold: (k) => k };
+  // Another script's title is compared by the a–z it has of its own, as in "灯 (Lantern)".
+  if (!/\p{Script=Cyrillic}/u.test(title)) return { key: foldSongTitle(title), near: nearKey(title), sure: false, fold: (k) => k };
+  const plain = spelledOut(title) ?? "";
   const fold = (k: string) => k.replace(/ts/g, "c").replace(/y/g, "i");
-  return { key: fold(foldSongTitle(latin(title))), near: fold(nearKey(latin(title))), sure: false, fold };
+  return { key: fold(foldSongTitle(plain)), near: fold(nearKey(plain)), sure: false, fold };
 }
 
 /** Drop a featured or paired act. Matching fallback only; never used for display. */

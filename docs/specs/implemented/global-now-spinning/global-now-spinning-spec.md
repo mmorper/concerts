@@ -385,7 +385,8 @@ shape and all its copy; the matching follows the rules above.
    the fold of its whole name and to each part `songIndexKeys` gives. So "Head Over Heels /
    Broken" answers to "Head Over Heels", and that night is flagged `medley`. "Smart Patrol/Mr.
    DNA" has no spaced slash, so it answers only as a whole, which is how Shazam names that track.
-   A title in Cyrillic is spelled out in a–z to compare it; if that finds nothing, the screen says
+   A title in Cyrillic is spelled out in a–z to compare it, unless it has a letter Russian
+   doesn't; if that finds nothing, the screen says
    only that the act was seen, not that the song was never heard.
 3. **Billings.** Collect every billing of the canonical act (Brian Setzer has four).
 4. **Other hands, always.** Look up who else played this act's songs **whether or not Mike

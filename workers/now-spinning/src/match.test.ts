@@ -61,6 +61,7 @@ describe("acts", () => {
     expect(discogsKeysFor("The Beat (2)")).toEqual({ keys: ["englishbeat"], sure: true });
     expect(discogsKeysFor("The Beat (2)*").keys).toEqual(["englishbeat"]);
     for (const name of ["The Beat", "The Beat (3)", "The Beat (22)"]) expect(discogsKeysFor(name), name).toEqual({ keys: ["beat"], sure: false });
+    expect(discogsKeysFor("constructor").keys).toEqual(["constructor"]);
     expect(discogsKeysFor("Glass Harbor (2)").keys).toEqual(["glassharbor"]);
   });
 
@@ -87,6 +88,15 @@ describe("titleMatcher", () => {
   it.each([
     ["Цветы", "Tsvety"], ["Цветы", "Cvety"], ["Лодка (Юрий Рыжов)", "Lodka (Yuryi Ryzhov)"], ["Море", "More"],
   ])("finds %s as %s", (theirs, setlist) => expect(same(theirs, setlist)).toBe(true));
+
+  it("compares nothing when a letter can't be spelled out, rather than drop it", () => {
+    for (const title of ["Є море", "Мій дім", "Море ў"]) expect(titleMatcher(title), title).toMatchObject({ key: "", near: "", sure: false });
+    expect(archiveKeysFor("Є Бумага")).toEqual({ keys: [], sure: false });
+  });
+
+  it("compares another script's title by the a–z it has", () => {
+    expect(titleMatcher("灯 (Lantern)")).toMatchObject({ key: "lantern", sure: false });
+  });
 
   it("isn't loose otherwise", () => {
     expect(same("Море", "Gore")).toBe(false);

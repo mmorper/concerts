@@ -574,6 +574,17 @@ describe("a song title in Cyrillic", () => {
     expect(at("Diskoteka").headline).toBe("We've seen Bumaga once, but never heard this one live.");
   });
 
+  it("is found among covers, without saying the act didn't play it", () => {
+    const cover: CoverRow = { n: "Tsirk", who: "both", k: titleKeys("Tsirk"), by: "Tin Harvest", bySlug: "tin-harvest", d: "2024-02-02", venue: "The Foundry", city: "Los Angeles", photos: [] };
+    const r = (title: string) => describeTrack({ artist: "Bumaga", title }, act, [cover], { today: "2027-01-01" });
+    expect(r("Цирк")).toMatchObject({ screen: "seen-cover", lines: [] });
+    expect(r("Tsirk").lines).toEqual(["Bumaga didn't play it the night we saw them."]);
+  });
+
+  it("claims nothing for a title it can't spell out", () => {
+    expect(at("Є цветы")).toMatchObject({ screen: "seen", headline: "We've seen Bumaga once.", lines: [] });
+  });
+
   it("softens to a near miss, as other titles do", () => {
     expect(at("Зима").lines).toEqual(["Something close to it is on the setlist from May 24, 2023: “Zima (Kolybel)”."]);
   });
