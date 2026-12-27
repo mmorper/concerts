@@ -33,6 +33,9 @@ const GRAPH_VERSION = process.env.INSTAGRAM_GRAPH_VERSION ?? "v23.0";
 /** Container processing is normally a few seconds; a minute means something is wrong. */
 const POLL_INTERVAL_MS = 3_000;
 const POLL_LIMIT = 20;
+/** Video takes minutes, not seconds: check every 10 seconds, for 10 minutes at most. */
+const REEL_POLL_INTERVAL_MS = 10_000;
+const REEL_POLL_LIMIT = 60;
 
 export function composeInstagramCaption(payload: SyndicationPayload): string {
   // The same words the other channels use ("Read the note →", "Setlist and the full
@@ -42,6 +45,28 @@ export function composeInstagramCaption(payload: SyndicationPayload): string {
     : "Link in bio.";
   const tags = tagsForChannel(payload.tags, "instagram");
   return [payload.caption, pointer, tags.join(" ")].filter(Boolean).join("\n\n");
+}
+
+/** A Reel, already on public hosting. Instagram fetches both files itself. */
+export interface ReelPost {
+  videoUrl: string;
+  coverUrl: string;
+  caption: string;
+}
+
+/**
+ * The fields that create a Reel, exactly as they are sent. The dry run prints this same
+ * object, so what the owner approves and what goes out cannot differ.
+ * There is no `alt_text`: the API refuses it on Reels.
+ */
+export function reelFields(reel: ReelPost): Record<string, string> {
+  return {
+    media_type: "REELS",
+    video_url: reel.videoUrl,
+    cover_url: reel.coverUrl,
+    caption: reel.caption,
+    share_to_feed: "true",
+  };
 }
 
 type Fetch = typeof fetch;
@@ -107,6 +132,20 @@ export class InstagramAdapter implements Adapter {
       // Instagram has its own copy once published; on failure there is nothing to keep.
       await host.remove(hosted.key);
     }
+  }
+
+  /** One approved video as a Reel. Only `scripts/syndication/reel.ts` calls this, by hand. */
+  async postReel(reel: ReelPost): Promise<PostResult> {
+    const user = this.userId();
+    const existing = await this.findRecentByCaption(user, reel.caption);
+    if (existing) return existing;
+
+    const container = await this.graph<{ id: string }>("POST", `/${user}/media`, reelFields(reel));
+    await this.waitUntilFinished(container.id, REEL_POLL_LIMIT, REEL_POLL_INTERVAL_MS);
+    const published = await this.graph<{ id: string }>("POST", `/${user}/media_publish`, {
+      creation_id: container.id,
+    });
+    return { uri: published.id, permalink: await this.permalink(published.id) };
   }
 
   async retract(entry: LedgerEntry): Promise<void> {
@@ -191,18 +230,25 @@ export class InstagramAdapter implements Adapter {
     return { uri: match.id, permalink: match.permalink };
   }
 
-  private async waitUntilFinished(containerId: string): Promise<void> {
-    for (let i = 0; i < POLL_LIMIT; i++) {
-      const { status_code } = await this.graph<{ status_code?: string }>("GET", `/${containerId}`, {
-        fields: "status_code",
-      });
+  private async waitUntilFinished(
+    containerId: string,
+    limit = POLL_LIMIT,
+    intervalMs = POLL_INTERVAL_MS
+  ): Promise<void> {
+    for (let i = 0; i < limit; i++) {
+      // `status` says why a container failed; `status_code` only says that it did.
+      const { status_code, status } = await this.graph<{ status_code?: string; status?: string }>(
+        "GET",
+        `/${containerId}`,
+        { fields: "status_code,status" }
+      );
       if (status_code === "FINISHED") return;
       if (status_code === "ERROR" || status_code === "EXPIRED") {
-        throw new Error(`Instagram container ${containerId} ${status_code}`);
+        throw new Error(`Instagram container ${containerId} ${status_code}${status ? ` (${status})` : ""}`);
       }
-      await this.sleep(POLL_INTERVAL_MS);
+      await this.sleep(intervalMs);
     }
-    throw new Error(`Instagram container ${containerId} still processing after ${POLL_LIMIT} checks`);
+    throw new Error(`Instagram container ${containerId} still processing after ${limit} checks`);
   }
 
   private async permalink(mediaId: string): Promise<string | undefined> {

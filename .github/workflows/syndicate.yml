@@ -46,10 +46,12 @@ on:
           - seed-ledger  # suppress the back catalogue (run this FIRST, once)
           - retract      # delete one slug from every channel it posted to
           - correct      # replace one slug's live posts with its corrected copy
+          - reel-dry-run # print exactly what one video post would send; post nothing
+          - reel         # post one approved video to Instagram (needs slug)
           - pause        # STOP posting. Blank channels = everything
           - resume       # allow posting again
       slug:
-        description: 'Slug to retract or correct (modes "retract" and "correct" only)'
+        description: 'Slug to retract or correct, or the video for the reel modes (now-spinning)'
         type: string
         default: ''
       channels:
@@ -162,7 +164,7 @@ jobs:
       # The install itself is kept — idempotent, and it states out loud that this job
       # needs a browser, which `npm install` alone does not.
       - name: Install the browser the card renderer needs
-        if: inputs.mode != 'pause' && inputs.mode != 'resume'
+        if: inputs.mode != 'pause' && inputs.mode != 'resume' && inputs.mode != 'reel' && inputs.mode != 'reel-dry-run'
         run: npx puppeteer browsers install chrome
 
       # A second, independent layer. The run loop checks the same switch, but a
@@ -199,7 +201,7 @@ jobs:
         # Retraction runs even when paused, as docs/SYNDICATION.md promises: a
         # pause that also disabled the undo is the wrong shape. The run loop
         # already retracts before it checks the switch; this gate has to agree.
-        if: (steps.killswitch.outputs.paused != 'true' || inputs.mode == 'retract') && inputs.mode != 'pause' && inputs.mode != 'resume'
+        if: (steps.killswitch.outputs.paused != 'true' || inputs.mode == 'retract') && inputs.mode != 'pause' && inputs.mode != 'resume' && inputs.mode != 'reel' && inputs.mode != 'reel-dry-run'
         env:
           SYNDICATION_PAUSED: ${{ vars.SYNDICATION_PAUSED }}
           # Owner email (docs/specs/implemented/global-owner-email.md). Every full run
@@ -277,6 +279,23 @@ jobs:
           fi
           npm run syndicate -- $ARGS
 
+      # One approved video, by hand (docs/SYNDICATION.md, "Post a video"). Its own step so
+      # the schedule can never reach it, and so a dry run is given no credentials at all.
+      - name: Show what a Reel would send
+        if: inputs.mode == 'reel-dry-run'
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: npm run reel -- "$SLUG"
+
+      - name: Post one Reel
+        if: inputs.mode == 'reel' && steps.killswitch.outputs.paused != 'true'
+        env:
+          SLUG: ${{ inputs.slug }}
+          SYNDICATION_PAUSED: ${{ vars.SYNDICATION_PAUSED }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: npm run reel -- "$SLUG" --post
+
       - name: Commit the ledger
         # Runs even when the previous step failed: a partial fan-out has
         # already written rows for the channels that succeeded, and losing
@@ -287,7 +306,7 @@ jobs:
         # the same reason: the run that fails is the one whose health matters,
         # and a health file that only survives successful runs would record every
         # state except the one worth alerting on (#337).
-        if: always() && inputs.mode != 'dry-run' && inputs.mode != 'pause' && inputs.mode != 'resume' && (steps.killswitch.outputs.paused != 'true' || inputs.mode == 'retract')
+        if: always() && inputs.mode != 'dry-run' && inputs.mode != 'reel-dry-run' && inputs.mode != 'pause' && inputs.mode != 'resume' && (steps.killswitch.outputs.paused != 'true' || inputs.mode == 'retract')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
