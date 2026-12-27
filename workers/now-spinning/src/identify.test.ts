@@ -185,7 +185,6 @@ describe("never a false 'none'", () => {
     ["the rules fingerprint differs", alteredLoader({ "manifest.json": (m) => ({ ...m, rules: "00000000" }) })],
     ["a listed act file won't load", alteredLoader({ "acts/depeche-mode.json": () => null })],
     ["a listed covers file won't load", alteredLoader({ "covers/depechemode.json": () => null })],
-    ["the act's key is ambiguous", alteredLoader({ "manifest.json": (m) => ({ ...m, ambiguous: ["depechemode"] }) })],
     ["the manifest's acts aren't an object", alteredLoader({ "manifest.json": (m) => ({ ...m, acts: null }) })],
     ["the manifest has no ambiguous list", alteredLoader({ "manifest.json": ({ ambiguous: _a, ...m }) => m })],
   ])("answers unknown when %s", async (_why, loader) => {
@@ -199,6 +198,29 @@ describe("never a false 'none'", () => {
   it.each(["The The", "!!!", "", "   "])("answers unknown for an artist with no key: %j", async (artist) => {
     const r = await look(artist, "This Is the Day");
     expect(r.screen).toBe("unknown");
+    expect(r.headline).toBe("Can't match this artist to the archive.");
+  });
+
+  it("answers unknown when the act's key is ambiguous", async () => {
+    const r = await lookup(input, alteredLoader({ "manifest.json": (m) => ({ ...m, ambiguous: ["depechemode"] }) }));
+    expect(r.screen).toBe("unknown");
+    expect(r.headline).toBe("Can't match this artist to the archive.");
+    expect(r.nights).toEqual([]);
+  });
+
+  it("finds an act by its name in Cyrillic, and shows the archive's spelling", async () => {
+    const inCyrillic = await look("Дево", "Whip It");
+    expect(inCyrillic).toEqual(await look("Devo", "Whip It"));
+    expect(inCyrillic.artist).toBe("Devo");
+    expect(inCyrillic.nights.length).toBeGreaterThan(0);
+    expect(await look("Дево feat. Лодка", "Whip It")).toEqual(inCyrillic);
+  });
+
+  // It may be filed under another spelling, so "never seen them" would be a guess.
+  it.each(["Бумажные Фонари", "紙灯籠", "Лодка (RUS)", "Лодка 2000", "紙灯籠 (Japan)"])("never says never of a name in another script that it can't find: %s", async (artist) => {
+    const r = await look(artist, "Гавань");
+    expect(r.screen).toBe("unknown");
+    expect(r.headline).toBe("Can't match this artist to the archive.");
   });
 });
 

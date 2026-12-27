@@ -85,6 +85,15 @@ describe("the shows", () => {
     expect(build([row("Nobody Yet", "N")], unclear).records[0].live).toBeUndefined();
   });
 
+  it("finds an act whose name on the sleeve is in Cyrillic, and never says never of one it can't find", () => {
+    const s = showsByAct(manifestFor(["Bumaga"]), [{ date: "2023-05-24", headliner: "Bumaga", venue: "The Orchard", city: "Los Angeles", attendedBy: "both" }]);
+    expect(build([row("Бумага", "Салют")], s).records[0].live?.headline).toBe("We've seen them once");
+    expect(build([row("Бумага (2)", "Салют")], s).records[0].live?.headline).toBe("We've seen them once");
+    expect(build([row("Лодка", "L")], s).records[0].live).toBeUndefined();
+    expect(build([row("灯", "X")], s).records[0].live).toBeUndefined();
+    expect(build([row("Лодка (RUS)", "L")], s).records[0].live).toBeUndefined();
+  });
+
   it("trusts only an archive built with the same rules", () => {
     expect(showsByAct(manifestFor([], { rules: "other" }), concerts)).toBeNull();
     expect(showsByAct(null, concerts)).toBeNull();
