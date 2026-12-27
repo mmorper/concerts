@@ -84,6 +84,11 @@ break another. It renders into the shared `renders/` under the same name convent
   `./render.sh landscape` and `./render.sh portrait` make its two shapes from the same `film.js`.
   `python3 audio/make-audio.py` (needs numpy) writes its music and sounds. The film shows
   real album covers; `get-covers.py` fetches them into `covers/`, which is gitignored.
+- `compositions/now-spinning/`: how Now Spinning works. Same `render.sh` and `audio/make-audio.py`
+  as above. `prepare.cjs` collects the concert photos and photographs the real TV page into `photos/`
+  and `tv/`, both gitignored because the screens show real covers. `render.sh` runs it each time; it
+  needs the root `npm ci` and a network connection. The music script needs ffmpeg too. `points.js` holds where the dots
+  sit; `make-points.py` (needs Pillow) writes it.
 
 ## For AI agents
 
