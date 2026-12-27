@@ -1,107 +1,102 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T00:54:31.554Z",
+  "generatedAt": "2026-12-27T02:00:22.819Z",
   "zone": "America/Los_Angeles",
   "queue": [
     {
       "slug": "brian-setzer-under-four-act-names",
       "headline": "Brian Setzer under four act names",
-      "day": "2026-12-26"
+      "day": "2026-12-31"
     },
     {
       "slug": "two-big-bills-at-huntington-state-beach-in-2018",
       "headline": "Two big bills at Huntington State Beach in 2018",
-      "day": "2026-12-31"
-    },
-    {
-      "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
-      "headline": "Colin Hay and Men At Work playing each other's songs",
-      "day": "2027-01-03"
+      "day": "2027-01-05"
     },
     {
       "slug": "being-boiled-from-the-human-league-and-from-heaven-17",
       "headline": "Being Boiled, from The Human League and from Heaven 17",
-      "day": "2027-01-05"
+      "day": "2027-01-10"
     },
     {
       "slug": "terri-nunn-coming-out-with-devo",
       "headline": "Terri Nunn coming out with Devo",
-      "day": "2027-01-07"
+      "day": "2027-01-15"
     },
     {
       "slug": "notorious-from-duran-duran-and-from-nile-rodgers",
       "headline": "Notorious, from Duran Duran and from Nile Rodgers",
-      "day": "2027-01-09"
+      "day": "2027-01-20"
     },
     {
       "slug": "social-distortion-from-the-quad-at-cal-state-fullerton-to-the-belasco",
       "headline": "Social Distortion, from the quad at Cal State Fullerton to The Belasco",
-      "day": "2027-01-13"
+      "day": "2027-01-24"
     },
     {
       "slug": "garbage-six-times-and-the-night-at-the-9-30-club",
       "headline": "Garbage six times, and the night at the 9:30 Club",
-      "day": "2027-01-15"
+      "day": "2027-01-29"
     },
     {
       "slug": "forty-one-years-at-pacific-amphitheatre",
       "headline": "Forty-one years at Pacific Amphitheatre",
-      "day": "2027-01-19"
+      "day": "2027-02-03"
     },
     {
       "slug": "thompson-twins-and-blancmange-on-one-bill-in-glasgow-forty-years-after-irvine",
       "headline": "Thompson Twins and Blancmange on one bill in Glasgow, forty years after Irvine",
-      "day": "2027-01-21"
+      "day": "2027-02-07"
     },
     {
       "slug": "gwen-stefani-at-the-greek-with-the-brian-setzer-orchestra",
       "headline": "Gwen Stefani at the Greek with The Brian Setzer Orchestra",
-      "day": "2027-01-24"
+      "day": "2027-02-12"
     },
     {
       "slug": "the-cure-s-fifteen-act-day-at-hyundai-pavilion",
       "headline": "The Cure's fifteen-act day at Hyundai Pavilion",
-      "day": "2027-01-29"
+      "day": "2027-02-17"
     },
     {
       "slug": "crowded-house-in-carson-in-1993-and-at-the-wiltern-in-2023",
       "headline": "Crowded House in Carson in 1993 and at The Wiltern in 2023",
-      "day": "2027-02-02"
+      "day": "2027-02-21"
     },
     {
       "slug": "vince-clarke-on-stage-twice-and-his-songs-on-seven-other-nights",
       "headline": "Vince Clarke on stage twice, and his songs on seven other nights",
-      "day": "2027-02-07"
+      "day": "2027-02-23"
     },
     {
       "slug": "the-english-beat-headlining-and-under-other-bands",
       "headline": "The English Beat, headlining and under other bands",
-      "day": "2027-02-12"
+      "day": "2027-02-27"
     },
     {
       "slug": "depeche-mode-four-times-and-the-rose-bowl-in-1988",
       "headline": "Depeche Mode four times, and the Rose Bowl in 1988",
-      "day": "2027-02-16"
+      "day": "2027-03-03"
     },
     {
       "slug": "run-dmc-and-the-beastie-boys-a-week-into-their-tour",
       "headline": "Run DMC and the Beastie Boys, a week into their tour",
-      "day": "2027-02-18"
+      "day": "2027-03-05"
     },
     {
       "slug": "new-order-closed-with-love-will-tear-us-apart-at-irvine-meadows",
       "headline": "New Order closed with Love Will Tear Us Apart at Irvine Meadows",
-      "day": "2027-02-21"
+      "day": "2027-03-07"
     },
     {
       "slug": "same-date-same-venue-years-apart",
       "headline": "Same date, same venue, years apart",
-      "day": "2027-02-23"
+      "day": "2027-03-09"
     },
     {
       "slug": "the-one-other-song-i-knew-at-springsteen",
       "headline": "The one other song I knew at Springsteen",
-      "day": "2027-02-27"
+      "day": "2027-03-13"
     }
   ],
   "heldOnSite": 1,
@@ -140,6 +135,16 @@
       "slug": "five-howard-jones-shows-1985-to-2024",
       "headline": "Five Howard Jones shows, 1985 to 2024",
       "at": "2026-12-21T02:44:30.027Z",
+      "channels": [
+        "bluesky",
+        "instagram",
+        "mastodon"
+      ]
+    },
+    {
+      "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
+      "headline": "Colin Hay and Men At Work playing each other's songs",
+      "at": "2026-12-27T01:54:23.271Z",
       "channels": [
         "bluesky",
         "instagram",
@@ -207,6 +212,21 @@
       "slug": "eight-years-of-shows-around-washington",
       "channel": "instagram",
       "at": "2026-12-21T23:24:09.678Z"
+    },
+    {
+      "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
+      "channel": "bluesky",
+      "at": "2026-12-27T01:54:23.271Z"
+    },
+    {
+      "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
+      "channel": "mastodon",
+      "at": "2026-12-27T01:58:23.948Z"
+    },
+    {
+      "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
+      "channel": "instagram",
+      "at": "2026-12-27T02:00:20.521Z"
     }
   ],
   "channels": [

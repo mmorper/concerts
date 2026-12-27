@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T23:24:09.678Z",
+  "updatedAt": "2026-12-27T02:00:20.521Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -213,20 +213,30 @@
     {
       "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
       "platform": "bluesky",
-      "status": "seeded",
-      "seededAt": "2026-12-06T01:05:08.198Z"
+      "status": "posted",
+      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n5mjf2iywp2k",
+      "rkey": "3n5mjf2iywp2k",
+      "postedAt": "2026-12-27T01:54:23.271Z",
+      "tier": 2,
+      "source": "venue-places"
     },
     {
       "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
       "platform": "instagram",
-      "status": "seeded",
-      "seededAt": "2026-12-06T01:05:08.198Z"
+      "status": "posted",
+      "uri": "18132756334993623",
+      "postedAt": "2026-12-27T02:00:20.521Z",
+      "tier": 2,
+      "source": "venue-places"
     },
     {
       "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
       "platform": "mastodon",
-      "status": "seeded",
-      "seededAt": "2026-12-06T01:05:08.198Z"
+      "status": "posted",
+      "uri": "117855794217863917",
+      "postedAt": "2026-12-27T01:58:23.948Z",
+      "tier": 2,
+      "source": "venue-places"
     },
     {
       "slug": "concert-150-my-150th-show",

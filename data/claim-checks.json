@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T07:20:41.054Z",
+  "updatedAt": "2026-12-27T01:54:17.537Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -60,32 +60,32 @@
     },
     {
       "slug": "brian-setzer-under-four-act-names",
-      "hash": "9028ec94f17c9610",
-      "checkedAt": "2026-12-24T02:55:33.562Z",
+      "hash": "f859b366ea0b5973",
+      "checkedAt": "2026-12-27T01:54:02.120Z",
       "issues": [
-        {
-          "field": "hook",
-          "sentence": "I have seen Brian Setzer under four different act names, and my wife was with me every time.",
-          "kind": "contradicted",
-          "severity": "must-fix",
-          "evidence": "Owner-confirmed personal facts state the owner married in July 1995 and that before then his companion was his girlfriend, not his wife; the 1995-03-26 Brian Setzer Orchestra show at Hard Rock Cafe Newport Beach predates the marriage, so 'wife every time' is false.",
-          "replacement": "I have seen Brian Setzer under four different act names, with my girlfriend-turned-wife by my side nearly every time."
-        },
-        {
-          "field": "hook",
-          "sentence": "I have seen Brian Setzer under four different act names, and my wife was with me every time.",
-          "kind": "invented-number",
-          "severity": "must-fix",
-          "evidence": "Fact sheet only documents three distinct act names tied to Brian Setzer: The Brian Setzer Orchestra, Brian Setzer '68 Comeback Special, and Brian Setzer (solo at The Wiltern); 'the Nashvillians' in the caption has no basis in the fact sheet, so 'four' is unsupported.",
-          "replacement": "I have seen Brian Setzer under three different act names, and my wife was with me every time."
-        },
         {
           "field": "caption",
           "sentence": "The Brian Setzer Orchestra, the ’68 Comeback Special, the Nashvillians and Brian Setzer on his own.",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "No act called 'the Nashvillians' appears anywhere in the fact sheet's show listings for Brian Setzer, Stray Cats, or Lee Rocker.",
-          "replacement": "The Brian Setzer Orchestra, the '68 Comeback Special, and Brian Setzer on his own."
+          "evidence": "Fact sheet shows only three Setzer-related act names on record: The Brian Setzer Orchestra, Brian Setzer, and Brian Setzer ’68 Comeback Special (from the 2000-11-17 setlist). There is no 'Nashvillians' act anywhere in the archive.",
+          "replacement": "The Brian Setzer Orchestra, the ’68 Comeback Special and Brian Setzer on his own."
+        },
+        {
+          "field": "hook",
+          "sentence": "I have seen Brian Setzer under four different act names, and my wife was with me every time.",
+          "kind": "contradicted",
+          "severity": "must-fix",
+          "evidence": "Only three distinct Setzer-related act names appear in the archive (The Brian Setzer Orchestra, Brian Setzer, Brian Setzer ’68 Comeback Special), not four.",
+          "replacement": "I have seen Brian Setzer under three different act names, and my wife was with me every time."
+        },
+        {
+          "field": "hook",
+          "sentence": "my wife was with me every time",
+          "kind": "personal-invented",
+          "severity": "review",
+          "evidence": "The fact sheet confirms only that the owner married in July 1995 and that she was his girlfriend before then; there is no record confirming her attendance at each individual Setzer-related show.",
+          "replacement": "my wife was with me most of those times"
         }
       ]
     },
@@ -101,6 +101,29 @@
           "severity": "review",
           "evidence": "The fact sheet contains no set times or show-duration data for this show, so the specific 'three-hour' claim cannot be confirmed from the archive.",
           "replacement": "Legendary marathon shows, relentless touring — and he crossed my path exactly once."
+        }
+      ]
+    },
+    {
+      "slug": "colin-hay-and-men-at-work-playing-each-other-s-songs",
+      "hash": "150f826774a14d85",
+      "checkedAt": "2026-12-27T01:54:17.537Z",
+      "issues": [
+        {
+          "field": "caption",
+          "sentence": "When my wife and I saw Men At Work in Los Angeles in 2023, I noticed two Colin Hay solo songs in their set.",
+          "kind": "personal-invented",
+          "severity": "review",
+          "evidence": "Fact sheet lists only that the owner attended shows by year/state; it does not confirm the wife's presence at the 2023 Men At Work show, and this is not among the OWNER-CONFIRMED PERSONAL FACTS.",
+          "replacement": "When I saw Men At Work in Los Angeles in 2023, I noticed two Colin Hay solo songs in their set."
+        },
+        {
+          "field": "caption",
+          "sentence": "He had sung one of them, Come Tumblin' Down, when we saw him in Washington in 2017.",
+          "kind": "personal-invented",
+          "severity": "review",
+          "evidence": "No record confirms the wife attended the 2017 Colin Hay show at Lincoln Theatre; not in OWNER-CONFIRMED PERSONAL FACTS.",
+          "replacement": "He had sung one of them, Come Tumblin' Down, when I saw him in Washington in 2017."
         }
       ]
     },
@@ -1278,30 +1301,30 @@
     },
     {
       "slug": "two-big-bills-at-huntington-state-beach-in-2018",
-      "hash": "c4e83a6401cf551b",
-      "checkedAt": "2026-12-17T07:08:39.324Z",
+      "hash": "6fa3d443c6484f28",
+      "checkedAt": "2026-12-27T01:54:08.187Z",
       "issues": [
         {
           "field": "hook",
           "sentence": "Two of The Reflexx, a cover band that played the Human League day at the beach, went to my high school.",
-          "kind": "invented-number",
-          "severity": "must-fix",
-          "evidence": "The fact sheet lists openers for 2018-05-12 at Huntington State Beach as The Alarm, Dramarama, The Motels, Naked Eyes, The Untouchables, Gene Loves Jezebel, When In Rome, The Polecats — no act called 'The Reflexx' appears, and no personal fact about high school classmates is in the owner-confirmed facts."
+          "kind": "personal-invented",
+          "severity": "review",
+          "evidence": "The fact sheet lists openers for 2018-05-12 as The Alarm, Dramarama, The Motels, Naked Eyes, The Untouchables, Gene Loves Jezebel, When In Rome, The Polecats — no band called 'The Reflexx' appears, and high school attendance is not an owner-confirmed personal fact."
         },
         {
           "field": "caption",
           "sentence": "a two-day punk show in October with Social Distortion headlining",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "The fact sheet lists a single show on 2018-10-28 at Huntington State Beach (show #132), not a two-day event.",
-          "replacement": "and a punk show in October with Social Distortion headlining"
+          "evidence": "The fact sheet lists only one date, 2018-10-28, for the Social Distortion show at Huntington State Beach — not a two-day event.",
+          "replacement": "and a stacked punk bill in October with Social Distortion headlining"
         },
         {
           "field": "caption",
           "sentence": "My wife came to that one.",
           "kind": "personal-invented",
           "severity": "review",
-          "evidence": "Owner-confirmed personal facts only cover marriage date (July 1995) and residence around 1992; there's no confirmation that the wife attended the 2018-10-28 show."
+          "evidence": "No owner-confirmed personal fact states the wife attended the 2018-10-28 show."
         }
       ]
     },
