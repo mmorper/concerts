@@ -66,6 +66,11 @@ describe("runReel", () => {
     expect(loadLedger(join(dir, "ledger.json")).entries).toEqual([]);
   });
 
+  it("offers no approval code until both files are recorded", async () => {
+    await runReel("now-spinning", approved({ cover: undefined }), false, deps());
+    expect(lines.join("\n")).toContain("approval code: (none until both files are uploaded)");
+  });
+
   it("posts once, records it, and refuses the second time", async () => {
     await runReel("now-spinning", approved(), true, deps());
     expect(loadLedger(join(dir, "ledger.json")).entries).toMatchObject([
@@ -77,6 +82,7 @@ describe("runReel", () => {
 
   const refusals: Array<[string, Partial<ReelFile>, Record<string, Buffer> | undefined, RegExp]> = [
     ["without the owner's approval", { approved: undefined }, undefined, /not approved/],
+    ["when the approval has no real date", { approved: { on: "yes", of: approvalCode("Three nights, one song.", sha(VIDEO), sha(COVER)) } }, undefined, /not approved/],
     ["when the caption changed after approval", { caption: "Something else." }, undefined, /changed since the owner approved/],
     ["when a file changed after approval", { cover: { url: "https://media.example/c.jpg", sha256: sha(Buffer.concat([COVER, COVER])) } }, { "/v.mp4": VIDEO, "/c.jpg": Buffer.concat([COVER, COVER]) }, /changed since the owner approved/],
     ["before the files are uploaded", { video: undefined }, undefined, /not uploaded/],

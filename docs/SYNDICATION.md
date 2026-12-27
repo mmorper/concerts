@@ -170,14 +170,14 @@ One video at a time, to Instagram only, always by hand. Nothing schedules it.
 Each post is a file in `data/reels/`: the caption, the video's and the cover's public
 addresses, and `approved`. The code is `scripts/syndication/reel.ts`.
 
-1. **Get the owner's approval** of the caption, the video and the cover. This repo and its
-   Actions logs are public, so a draft caption never goes in either. Once he has approved the
-   exact text, commit `data/reels/<slug>.json` with `caption` and
-   `approved: { "on": "YYYY-MM-DD", "of": "<code>" }`. The code comes from the caption and both
-   files (`approvalCode`; the dry run prints it), so changing any of them voids the approval.
-2. **Host the files**, on the owner's Mac (its `.env` has the `R2_MEDIA_` keys). This makes
-   them public, so it waits for his go-ahead:
-   `npm run reel -- now-spinning --upload film.mp4 cover.jpg`. Commit the changed file.
+1. **Get the owner's approval** of the caption, the video, the cover and putting the files
+   online. This repo and its Actions logs are public, so a draft caption never goes in either.
+2. **Host the files**, on the owner's Mac (its `.env` has the `R2_MEDIA_` keys). Write the
+   approved `caption` to `data/reels/<slug>.json`, then
+   `npm run reel -- now-spinning --upload film.mp4 cover.jpg`. Run `npm run reel -- now-spinning`
+   for the approval code, add `"approved": { "on": "YYYY-MM-DD", "of": "<code>" }`, and only then
+   commit the file. The code is made from the caption and both files, so changing any of them
+   voids the approval.
 3. **Dry run:** Actions → Syndicate → mode `reel-dry-run`, slug `now-spinning` (or
    `npm run reel -- now-spinning`). It fetches both files, checks them against their recorded
    hashes, prints every field Instagram would get, and lists anything still in the way. It is
@@ -195,6 +195,11 @@ H.264 MP4 with the index at the front and no edit lists, AAC at 128 kbps, 3 seco
 15 minutes, under 300 MB; the cover a JPEG under 8 MB, 9:16. The code checks size, the index
 and the JPEG; check the rest with `ffprobe` (`-v trace` shows an `elst` box if there is an
 edit list). Reels take no alt text through the API.
+
+**If the run posts but fails to save the ledger, run it again the same day.** It finds the
+live post by its caption and records it. Days later it might not, and would post twice.
+Post after that day's 10:00 UTC run has finished: that run doesn't check whether a Reel has
+already gone out before it sends a brand-new note.
 
 A video counts as that day's post, so no archived note goes out the same day, and the next
 one is spaced from it.

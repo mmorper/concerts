@@ -136,9 +136,10 @@ export async function runReel(slug: string, reel: ReelFile, post: boolean, deps:
     checkHosted("cover", reel.cover, coverProblems, fetchImpl),
   ]);
   const blockers = [...captionProblems(reel.caption), ...video.found, ...cover.found];
-  const code = approvalCode(reel.caption, reel.video?.sha256 ?? "", reel.cover?.sha256 ?? "");
-  if (!reel.approved?.on) blockers.push("the owner has not approved it");
-  else if (reel.approved.of !== code) blockers.push("the caption or a file has changed since the owner approved it");
+  // No code until both files are recorded: one made from a gap would never match later.
+  const code = reel.video && reel.cover && approvalCode(reel.caption, reel.video.sha256, reel.cover.sha256);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(reel.approved?.on ?? "")) blockers.push("the owner has not approved it");
+  else if (reel.approved?.of !== code) blockers.push("the caption or a file has changed since the owner approved it");
   const row = findEntry(ledger, ledgerSlug, "instagram");
   if (row) blockers.push(`it is already in the ledger as ${row.status}`);
   // A day gets one post, and On This Day has the day when both could go: a Reel would
@@ -159,7 +160,7 @@ export async function runReel(slug: string, reel: ReelFile, post: boolean, deps:
   for (const [name, text] of Object.entries(reelFields(request))) {
     log(name === "caption" ? `caption (${text.length} characters):\n---\n${text}\n---` : `${name}: ${text || "(none yet)"}`);
   }
-  log(`\nvideo ${(video.bytes / 1e6).toFixed(1)} MB, cover ${(cover.bytes / 1e6).toFixed(1)} MB\napproval code: ${code}`);
+  log(`\nvideo ${(video.bytes / 1e6).toFixed(1)} MB, cover ${(cover.bytes / 1e6).toFixed(1)} MB\napproval code: ${code ?? "(none until both files are uploaded)"}`);
   log(blockers.length ? `\nNot ready to post:\n${blockers.map((b) => `  - ${b}`).join("\n")}` : "\nReady to post.");
 
   if (!post) {
