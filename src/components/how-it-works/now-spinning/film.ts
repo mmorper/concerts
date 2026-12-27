@@ -17,11 +17,11 @@ export const FILM: Film | null = null
 
 /** What happens in the film, for anyone who can't see it. Keep it in step with the final cut. */
 export const FILM_IN_WORDS: string[] = [
-  'A record plays on a turntable beside a dark TV. The words ask, “Didn’t we see them live?” The TV lights up, and the film gives its name: “Now Spinning. When we play a record, the TV tells us if we’ve heard that song live.”',
+  'A record plays on a turntable beside a dark TV. The words ask, “Didn’t we see them live?” and then, “And when was that?” The TV lights up, and the film gives its name: “Now Spinning. When we play a record, the TV tells us if we’ve heard that song live.”',
   'We put a record on. Now Spinning only needs twelve seconds of the song to work out what’s playing. A cloud of dots gathers into the song’s name: “Hold Me Now.”',
   'Next it looks through our concert archive, drawn as rows of dots from 1984 to 2026. Every dot is a concert one or both of us went to, and this song was played at three of them.',
   'The film visits the three nights: May 12, 1984 and November 2, 1985, both at Irvine Meadows, then September 16, 2026 in Glasgow, with photos from that show. “Still playing it, 42 years later.”',
   'On the living-room TV, the Thompson Twins’ album cover appears with all three nights and photos from Glasgow.',
-  'Two other records get their own answers. Social Distortion’s “Ring of Fire”: heard it six times. Jack White’s “Lazaretto”: haven’t seen live yet.',
+  '“Some we’ve heard live, some we haven’t.” Two other records get their own answers. Social Distortion’s “Ring of Fire”: heard it six times. Jack White’s “Lazaretto”: haven’t seen live yet.',
   'It ends on the name again: “Now Spinning. It comes on whenever we play a record.” Below it: “Now Spinning, part of the Morperhaus Concert Archives.”',
 ]

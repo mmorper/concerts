@@ -20,7 +20,7 @@ describe('the Now Spinning film', () => {
   })
 
   it('says how long it is on the play button, and carries the whole story in words', () => {
-    expect(html).toContain('aria-label="Play the film, 1 minute, with music"')
+    expect(html).toContain('aria-label="Play the video, 1 minute, with music"')
     expect(FILM_IN_WORDS.length).toBeGreaterThan(0)
     for (const p of FILM_IN_WORDS) expect(html).toContain(p)
   })

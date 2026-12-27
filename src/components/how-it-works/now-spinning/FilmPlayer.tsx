@@ -10,49 +10,67 @@ import { FILM_IN_WORDS, type Film } from './film'
 export function FilmPlayer({ film }: { film: Film }) {
   const video = useRef<HTMLVideoElement>(null)
   const [started, setStarted] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const counted = useRef(false)
 
   return (
-    <figure className="mt-8 sm:-mx-8 lg:-mx-24">
-      <div className="hiw-film">
-        <video
-          ref={video}
-          src={film.src}
-          poster={film.poster}
-          width={1920}
-          height={1080}
-          preload="none"
-          playsInline
-          controls={started}
-          // Until it starts, the button below is the one way in.
-          tabIndex={started ? 0 : -1}
-          aria-label="Now Spinning, the film"
-          onPlay={() => {
-            if (started) return
-            setStarted(true)
-            analytics.trackEvent('how_it_works_film_played', { chapter: 'now-spinning' })
-          }}
-          onEnded={() => analytics.trackEvent('how_it_works_film_completed', { chapter: 'now-spinning' })}
-        />
-        {!started && (
-          <button
-            type="button"
-            className="hiw-film-play"
-            aria-label={`Play the film, ${film.length}, with music`}
-            onClick={() => {
-              // Focus moves to the video, because this button is about to disappear.
-              video.current?.focus()
-              video.current?.play().catch(() => setStarted(true))
+    <div className="mt-8 lg:-mx-24">
+      <figure>
+        <div className="hiw-film">
+          <video
+            ref={video}
+            src={film.src}
+            poster={film.poster}
+            width={1920}
+            height={1080}
+            preload="none"
+            playsInline
+            controls={started}
+            // Until it starts, the button below is the one way in.
+            tabIndex={started ? 0 : -1}
+            aria-label="The Now Spinning video"
+            onPlay={() => setStarted(true)}
+            // Counted once pictures are moving: `play` fires even when the file never arrives.
+            onPlaying={() => {
+              setFailed(false)
+              if (counted.current) return
+              counted.current = true
+              analytics.trackEvent('how_it_works_film_played', { chapter: 'now-spinning' })
             }}
-          >
-            <span>
-              <Play size={28} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+            onError={() => {
+              // Bring the play button back, so another press tries again.
+              setStarted(false)
+              setFailed(true)
+            }}
+            onEnded={() => analytics.trackEvent('how_it_works_film_completed', { chapter: 'now-spinning' })}
+          />
+          {!started && (
+            <button
+              type="button"
+              className="hiw-film-play"
+              aria-label={`Play the video, ${film.length}, with music`}
+              onClick={() => {
+                // Focus moves to the video, because this button is about to disappear.
+                video.current?.focus()
+                if (failed) video.current?.load()
+                video.current?.play().catch(() => {}) // onError reports a file that won't load
+              }}
+            >
+              <span>
+                <Play size={28} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+              </span>
+            </button>
+          )}
+        </div>
+        <figcaption className="hiw-figcaption mt-3 px-1">
+          Watch the video: {film.length}, with music and no talking.
+          {failed && (
+            <span role="alert" className="block mt-1" style={{ color: 'var(--hiw-ink)' }}>
+              The video didn’t load. Press play to try again, or read it below.
             </span>
-          </button>
-        )}
-      </div>
-      <figcaption className="hiw-figcaption mt-3 px-1">
-        Watch the video: {film.length}, with music and no talking.
-      </figcaption>
+          )}
+        </figcaption>
+      </figure>
       <details
         className="hiw-hood mt-4"
         onToggle={(e) => {
@@ -69,6 +87,6 @@ export function FilmPlayer({ film }: { film: Film }) {
           ))}
         </div>
       </details>
-    </figure>
+    </div>
   )
 }
