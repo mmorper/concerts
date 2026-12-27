@@ -9,11 +9,35 @@
 import { motion, MotionConfig } from 'framer-motion'
 import { PageNav } from '../../liner-notes/PageNav'
 import { ChapterHeader, Hood, MoreChapters, Prose, Section, usePageTitle, Wide } from '../shared'
+import { FILM } from './film'
+import { FilmPlayer } from './FilmPlayer'
 import { RoundTrip } from './RoundTrip'
 import { Fingerprint } from './Fingerprint'
 import { HonestyLadder } from './HonestyLadder'
 import { Memory } from './Memory'
 import { Heartbeat } from './Heartbeat'
+
+/** The real screen in the real room. */
+function LivingRoom() {
+  return (
+    <motion.figure initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }} className="mt-8">
+      <picture>
+        <source srcSet="/images/how-it-works/now-spinning-living-room.webp" type="image/webp" />
+        <img
+          src="/images/how-it-works/now-spinning-living-room.jpg"
+          width={1280}
+          height={960}
+          alt="A turntable and speakers on a sideboard under a wall-mounted TV. The Royal Blood album leans on the centre speaker. On the TV: Now Spinning, “Out of the Black” by Royal Blood. You’ve heard this one live 3 times: May 7, 2022 at the House of Blues Anaheim, and June 6, 2017 and June 10, 2015 at the 9:30 Club."
+          className="block w-full h-auto"
+          style={{ borderRadius: 16, border: '1px solid var(--hiw-panel-line)' }}
+        />
+      </picture>
+      <figcaption className="hiw-figcaption mt-3 px-1">
+        Royal Blood’s “Out of the Black” is playing. The TV shows the three nights we heard them play it.
+      </figcaption>
+    </motion.figure>
+  )
+}
 
 export function NowSpinningChapter() {
   usePageTitle('How Now Spinning Works | Morperhaus Concert Archives')
@@ -29,22 +53,7 @@ export function NowSpinningChapter() {
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <ChapterHeader id="now-spinning" dek="Play a record, and the TV shows the concerts in my archive where that song was played." />
 
-          <motion.figure initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }} className="mt-8">
-            <picture>
-              <source srcSet="/images/how-it-works/now-spinning-living-room.webp" type="image/webp" />
-              <img
-                src="/images/how-it-works/now-spinning-living-room.jpg"
-                width={1280}
-                height={960}
-                alt="A turntable and speakers on a sideboard under a wall-mounted TV. The Royal Blood album leans on the centre speaker. On the TV: Now Spinning, “Out of the Black” by Royal Blood. You’ve heard this one live 3 times: May 7, 2022 at the House of Blues Anaheim, and June 6, 2017 and June 10, 2015 at the 9:30 Club."
-                className="block w-full h-auto"
-                style={{ borderRadius: 16, border: '1px solid var(--hiw-panel-line)' }}
-              />
-            </picture>
-            <figcaption className="hiw-figcaption mt-3 px-1">
-              Royal Blood’s “Out of the Black” is playing. The TV shows the three nights we heard them play it.
-            </figcaption>
-          </motion.figure>
+          {FILM ? <FilmPlayer film={FILM} /> : <LivingRoom />}
 
           <div className="mt-12">
             <Prose>
@@ -60,6 +69,8 @@ export function NowSpinningChapter() {
               </p>
             </Prose>
           </div>
+
+          {FILM && <LivingRoom />}
 
           <Section id="round-trip" title="From the record to the TV">
             <Prose>
