@@ -53,7 +53,7 @@ export function NowSpinningChapter() {
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <ChapterHeader id="now-spinning" dek="Play a record, and the TV shows the concerts in my archive where that song was played." />
 
-          {FILM ? <FilmPlayer film={FILM} /> : <LivingRoom />}
+          <FilmPlayer film={FILM} />
 
           <div className="mt-12">
             <Prose>
@@ -70,7 +70,7 @@ export function NowSpinningChapter() {
             </Prose>
           </div>
 
-          {FILM && <LivingRoom />}
+          <LivingRoom />
 
           <Section id="round-trip" title="From the record to the TV">
             <Prose>

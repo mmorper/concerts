@@ -25,8 +25,8 @@ describe('the Now Spinning film', () => {
     for (const p of FILM_IN_WORDS) expect(html).toContain(p)
   })
 
-  it.skipIf(!FILM)('is served from the media bucket under a hashed name', () => {
-    expect(FILM!.src).toMatch(/^https:\/\/media\.morperhaus\.org\/.+-[0-9a-f]{8,}\.mp4$/)
-    expect(FILM!.poster).toMatch(/^https:\/\/media\.morperhaus\.org\/.+-[0-9a-f]{8,}\.jpg$/)
+  it('is served from the media bucket under a hashed name', () => {
+    expect(FILM.src).toMatch(/^https:\/\/media\.morperhaus\.org\/.+-[0-9a-f]{8,}\.mp4$/)
+    expect(FILM.poster).toMatch(/^https:\/\/media\.morperhaus\.org\/.+-[0-9a-f]{8,}\.jpg$/)
   })
 })
