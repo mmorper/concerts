@@ -147,6 +147,8 @@ export interface AlbumExhibit {
     venue: EntityRef;
     /** Whose set this is — an opener's when the song came from their set. */
     performer: string;
+    /** `songs` is only part of the set, in no known order. */
+    partial?: true;
     songs: SetSong[];
   };
 }

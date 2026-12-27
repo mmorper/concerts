@@ -1292,7 +1292,8 @@ export function concertSetlist(
   // Only when something was actually identified. With the data file absent —
   // or present and matching nothing — this whole block is silent and the output
   // is byte-identical to v5.4.
-  if (identified > 0) {
+  // Not for part of a set: "1 of 1" would read as all of it.
+  if (identified > 0 && !sl.partial) {
     const performed = sl.songs.filter((s) => !s.tape).length;
     const counts = new Map<string, number>();
     sl.songs.forEach((_, i) => {

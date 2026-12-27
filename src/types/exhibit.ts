@@ -99,6 +99,8 @@ export interface AlbumExhibit {
     headliner: EntityRef
     venue: EntityRef
     performer: string
+    /** `songs` is only part of the set, in no known order. */
+    partial?: true
     songs: SetSong[]
   }
 }

@@ -297,6 +297,7 @@ function heardLive(
       headliner: { entity: "artist", slug: c.headlinerNormalized, name: c.headliner, deepLink: artistDeepLink(c.headlinerNormalized) },
       venue: { entity: "venue", slug: c.venueNormalized, name: c.venue, deepLink: venueDeepLink(c.venueNormalized) },
       performer: entry.artistName,
+      ...(entry.setlist?.partial ? { partial: true } : {}),
       // Covers carry no album — the record is another act's, the same rule the setlist prose follows.
       songs: set.map((s) => ({
         title: s.title,

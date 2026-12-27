@@ -89,8 +89,10 @@ describe('the shipped archive', () => {
       expect(track(title)).toMatchObject({ screen: 'heard', count: { n: song.on.length } })
     })
 
-    it.runIf(act.nights[night].partial)(`claims nothing more about ${date} than the songs it has`, () => {
-      expect(act.nights[night].setlist).toBe(false)
+    // From the cache, not the index, so an index that lost the flag fails rather than skips.
+    const partial = inputs.setlists.find((s) => s.date === date && s.artistName === artist)!.setlist!.partial
+    it.runIf(partial)(`claims nothing more about ${date} than the songs it has`, () => {
+      expect(act.nights[night]).toMatchObject({ setlist: false, partial: true })
       for (const s of act.songs) if (s.on.includes(night)) expect(s.at![s.on.indexOf(night)]).toBeNull()
       const unheard = track('A Song On No Setlist')
       expect(unheard.headline).not.toMatch(/never heard/)
