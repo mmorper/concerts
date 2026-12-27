@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { actKeysFor, cleanArtist, fnv1a, nearKey, nearKeys, rulesFingerprint, stripFeat, tidyTitle, titleKeys } from "./match.js";
+import { actKeysFor, archiveKeysFor, cleanArtist, fnv1a, nearKey, nearKeys, rulesFingerprint, stripFeat, tidyTitle, titleKeys } from "./match.js";
 
 describe("titleKeys", () => {
   it("uses the archive's own folding: version markers go, title-bearing brackets stay", () => {
@@ -34,6 +34,12 @@ describe("acts", () => {
     expect(actKeysFor("Echo & the Bunnymen")[0]).toBe("echobunnymen");
     expect(actKeysFor("Depeche Mode feat. X")).toEqual(["depechemodefeatx", "depechemode"]);
     expect(cleanArtist("Queen & David Bowie")).toBe("Queen");
+  });
+
+  it("spells out a name in Cyrillic to look it up, and says it isn't sure", () => {
+    expect(archiveKeysFor("Бумага")).toEqual({ keys: ["bumaga"], sure: false });
+    expect(archiveKeysFor("The Paper Lanterns")).toEqual({ keys: ["paperlanterns"], sure: true });
+    expect(archiveKeysFor("灯").keys).toEqual([]);
   });
 
   it("keeps '&' in a displayed name, dropping only a featured act", () => {

@@ -10,6 +10,7 @@
  *     not counted.
  *   - If the index can't be trusted (missing, wrong version, built with different rules, or a file
  *     it lists won't load), the answer is `unknown` — never `none`, which would be a false claim.
+ *     So it is when the act's name can't be looked up, with a headline that says that instead.
  *
  * `lookup` takes a loader rather than fetching, so the same code runs in the Worker (cached
  * fetches) and in tests (an in-memory index).
@@ -17,7 +18,7 @@
  * Spec: docs/specs/implemented/global-now-spinning/global-now-spinning-spec.md §Lookup, §Screen states
  */
 
-import { actKey, actKeysFor, foldSongTitle, nearKey, rulesFingerprint, stripFeat, tidyTitle } from "./match.js";
+import { actKey, archiveKeysFor, foldSongTitle, nearKey, rulesFingerprint, stripFeat, tidyTitle } from "./match.js";
 import {
   INDEX_VERSION,
   type ActFile,
@@ -178,8 +179,11 @@ export function isManifest(x: unknown): x is Manifest {
   );
 }
 
-/** What the screen shows when the archive can't be trusted: the song, and nothing about history. */
-export function unknownTrack(input: TrackInput): Track {
+/** The archive is fine, but this name can't be looked up in it, or not for certain. */
+const NO_MATCH = "Can't match this artist to the archive.";
+
+/** What the screen shows when nothing can be said: the song, why, and nothing about history. */
+export function unknownTrack(input: TrackInput, headline = "The archive isn't answering right now."): Track {
   const title = tidyTitle(input.title);
   const album = input.album ? { title: input.album, ...(input.artworkUrl ? { coverUrl: input.artworkUrl } : {}) } : null;
   return {
@@ -187,7 +191,7 @@ export function unknownTrack(input: TrackInput): Track {
     artist: stripFeat(input.artist),
     album,
     screen: "unknown",
-    headline: "The archive isn't answering right now.",
+    headline,
     lines: [],
     nights: [],
     moreNights: 0,
@@ -202,19 +206,21 @@ export async function lookup(input: TrackInput, load: Loader, opts: LookupOption
 
   // A name with no key ("The The" drops both its words; "!!!" has no letters) can't be looked up,
   // so nothing can be said about it. Saying "not in the archive" would be a guess.
-  const actKeys = actKeysFor(input.artist);
-  if (!actKeys.length) return unknownTrack(input);
+  const { keys: actKeys, sure } = archiveKeysFor(input.artist);
+  if (!actKeys.length) return unknownTrack(input, NO_MATCH);
 
   // The act: the full name first, then with a featured act dropped.
   let act: ActFile | null = null;
   for (const key of actKeys) {
-    if (manifest.ambiguous.includes(key)) return unknownTrack(input);
+    if (manifest.ambiguous.includes(key)) return unknownTrack(input, NO_MATCH);
     const slug = manifest.acts[key];
     if (!slug) continue;
     act = (await load(`acts/${slug}.json`)) as ActFile | null;
     if (!act || !Array.isArray(act.nights) || !Array.isArray(act.songs)) return unknownTrack(input);
     break;
   }
+
+  if (!act && !sure) return unknownTrack(input, NO_MATCH);
 
   // Who else played this act's songs, under every name it goes by.
   const coverKeys = new Set<string>(actKeys);

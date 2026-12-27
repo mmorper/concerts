@@ -6,6 +6,7 @@
  * the same song. This file adds only what Shazam's input needs:
  *
  *   - `actKeysFor`: try the act name as given, then with a featured act dropped
+ *   - `archiveKeysFor`: the same, for a name that may be written in Cyrillic
  *   - `tidyTitle` / `stripFeat`: tidy what goes on screen
  *   - `nearKeys`: looser keys that may only ever SOFTEN a "never heard" claim
  *   - `rulesFingerprint`: lets the Worker tell when the index was built with different rules
@@ -67,6 +68,23 @@ export function nearKey(title: string): string {
 export function actKeysFor(artist: string): string[] {
   const keys = [actKey(artist), actKey(cleanArtist(artist))].filter(Boolean);
   return [...new Set(keys)];
+}
+
+const CYRILLIC: Record<string, string> = {
+  а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p",
+  р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h", ц: "c", ч: "ch", ш: "sh", щ: "sch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya",
+};
+/** Cyrillic in Latin letters, as Discogs often lists a song that Shazam names in Cyrillic. */
+export const latin = (s: string) => s.toLowerCase().replace(/[а-яё]/g, (c) => CYRILLIC[c]);
+
+/**
+ * The keys to look an act up in the archive by. The archive files acts under a–z, so a name written in
+ * Cyrillic has no key of its own and is spelled out: "Бумага" is looked up as "bumaga". There is more
+ * than one way to spell a name out, so when `sure` is false a hit is a hit, but a miss proves nothing.
+ */
+export function archiveKeysFor(artist: string): { keys: string[]; sure: boolean } {
+  const keys = actKeysFor(artist);
+  return keys.length ? { keys, sure: true } : { keys: actKeysFor(latin(artist)), sure: false };
 }
 
 /** Drop a featured or paired act. Matching fallback only; never used for display. */

@@ -408,7 +408,7 @@ Checked in this order. Headlines are the mock's; all were run against the real a
 | 4 | `cover-of-this` | Act never seen, someone else played this song | "We've never seen X. But we've heard this one live, played by Y." | those nights |
 | 5 | `covers` | Act never seen, others played other songs of theirs | "…we've heard N of their songs live, in other hands." | those nights |
 | 6 | `none` | No connection | "Never seen them live. Yet." | none (the screen takes its colour from the record) |
-| 7 | `unknown` | The index couldn't be loaded | Song, artist and Shazam's album only. No archive line. | none |
+| 7 | `unknown` | The index couldn't be loaded, or the act's name can't be looked up in it | Song, artist and Shazam's album, and which of the two it was. Nothing about the archive's history. | none |
 
 **Who is speaking (added after the mock).** The screen is in the household's living room, so it
 says "we". The index carries who was at each night (`who`: `me`, `wife` or `both`, from
@@ -1166,6 +1166,7 @@ its shape:
 | Manifest missing, not JSON, `v` other than 1, or `rules` not matching | `unknown`, never `none` |
 | An act the manifest lists, whose file won't load | `unknown`, never `none` |
 | An act whose key is listed in `ambiguous` | `unknown` |
+| An act named in Cyrillic | found by its name spelled out in a–z; `unknown`, never `none`, if that finds nothing |
 | Shazam's album when the archive has none | passed through |
 
 API and room-logic tests: `401` without a token, `401` for the wrong token on each route, `503`

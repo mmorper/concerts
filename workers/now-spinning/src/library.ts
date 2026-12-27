@@ -9,9 +9,9 @@
  */
 
 import { accentHue, cleanNames, dateLabel, isManifest, voiceOf } from "./identify.js";
-import { actKey, rulesFingerprint } from "./match.js";
+import { actKey, archiveKeysFor, latin, rulesFingerprint } from "./match.js";
 import type { Sql } from "./play-log.js";
-import { actKeys, cleanName, getMeta, latin, shelfStatus } from "./shelf.js";
+import { actKeys, cleanName, getMeta, shelfStatus } from "./shelf.js";
 import { day } from "./suggest.js";
 import type { Library, LibraryRecord, Names, Who } from "./types.js";
 
@@ -149,14 +149,14 @@ export function showsByAct(manifest: unknown, concerts: ConcertRow[] | undefined
 
 /** The nights with a record's act. Null: it can't be said. Empty: never. */
 function nightsOf(name: string, shows: Shows): Night[] | null {
-  const keys = actKeys(name);
+  const { keys, sure } = archiveKeysFor(cleanName(name));
   if (!keys.length || /^various\b/i.test(name)) return null;
   for (const key of keys) {
     if (shows.ambiguous.includes(key)) return null;
     const slug = shows.acts[key];
     if (slug) return shows.nights.get(slug) ?? null;
   }
-  return [];
+  return sure ? [] : null;
 }
 
 // ── A to Z ─────────────────────────────────────────────────────────────────────
