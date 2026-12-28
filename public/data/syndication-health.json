@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T23:43:23.062Z",
-  "lastRunAt": "2026-12-27T23:43:23.062Z",
+  "generatedAt": "2026-12-28T01:18:15.761Z",
+  "lastRunAt": "2026-12-28T01:18:15.761Z",
   "paused": false,
   "ledger": {
-    "total": 319,
-    "posted": 55,
+    "total": 320,
+    "posted": 56,
     "seeded": 160,
     "retracted": 104
   },
@@ -24,8 +24,8 @@
     },
     {
       "channel": "instagram",
-      "lastSuccessAt": "2026-12-27T02:00:20.521Z",
-      "postedCount": 7,
+      "lastSuccessAt": "2026-12-28T00:17:05.104Z",
+      "postedCount": 8,
       "consecutiveFailures": 0
     }
   ],
