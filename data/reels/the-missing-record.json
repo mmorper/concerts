@@ -1,0 +1,16 @@
+{
+  "caption": "When we play a record at home, the TV shows what's playing. If it's a record we haven't added to our list yet, Now Spinning works out the album after a few songs, and the TV asks if we want to add it.\n\n#NowSpinning #VinylRecords #RecordCollection",
+  "video": {
+    "url": "https://media.morperhaus.org/social/the-missing-record-e6b18461dfe0.mp4",
+    "sha256": "e6b18461dfe02f12c635bf78e3e91b7989e9713b2b1bc63b85b7ebecc8c5bf45"
+  },
+  "cover": {
+    "url": "https://media.morperhaus.org/social/the-missing-record-d96cd5f5a2bb.jpg",
+    "sha256": "d96cd5f5a2bbc2ffef40165bd8515745a63b33011fc1aaec7f841185ca3a01fb"
+  },
+  "approved": {
+    "on": "2026-12-28",
+    "of": "b69284222466d60c",
+    "postOn": "2027-01-04"
+  }
+}
