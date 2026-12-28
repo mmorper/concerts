@@ -31,11 +31,18 @@ if (!existsSync(film)) throw new Error(`The film is missing: ${film}`)
 // The sleeve isn't ours to publish, so it is gitignored: save a square one, 1200 px or so, before the first render.
 if (!existsSync(join(here, 'cover.jpg'))) throw new Error('Save the US sleeve of You and Me Both as cover.jpg in this folder first')
 
+// The phone filmed in HDR (HLG). Without a conversion to normal color, faces and hair come out gray. This needs an
+// ffmpeg with zscale, which Homebrew's lacks. The web copy of the film is already converted, so it skips this.
+const transfer = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_transfer', '-of', 'csv=p=0', film]).toString().trim()
+const toNormalColor = transfer.startsWith('arib-std-b67')
+  ? 'zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,'
+  : ''
+
 // The stage lights washed the film out a little: more contrast brings it back.
 const filmDir = freshDir('film')
 const filmFrames = Math.round((end + .4 - cut) * FPS) + 1
 ffmpeg('-ss', String(cut), '-i', film, '-frames:v', String(filmFrames), '-vf',
-  `fps=${FPS},scale=1080:1920:flags=lanczos,eq=contrast=1.16:gamma=.86:saturation=1.12,unsharp=5:5:.6`,
+  `fps=${FPS},${toNormalColor}scale=1080:1920:flags=lanczos,eq=contrast=1.16:gamma=.86:saturation=1.12,unsharp=5:5:.6,scale=out_color_matrix=bt601:out_range=pc,format=yuvj420p`,
   '-q:v', '2', join(filmDir, '%04d.jpg'))
 
 const out = freshDir(at ? 'stills' : 'frames')
@@ -61,7 +68,7 @@ else {
   const target = join(renders, `${new Date().toLocaleDateString('sv').replaceAll('-', '')}-nobodys-diary.mp4`)
   mkdirSync(renders, { recursive: true })
   ffmpeg('-framerate', String(FPS), '-i', join(out, '%04d.jpg'), '-i', film, '-map', '0:v', '-map', '1:a',
-    '-af', 'aresample=48000,volume=2.6dB,afade=t=in:d=0.03,afade=t=out:st=34:d=2,alimiter=limit=0.8:level=0,apad', '-t', String(SECONDS),
+    '-af', 'aresample=48000,volume=2.6dB,afade=t=in:d=0.03,afade=t=out:st=34:d=2,alimiter=limit=0.74:level=0,apad', '-t', String(SECONDS),
     '-c:v', 'libx264', '-crf', '18', '-maxrate', '12M', '-bufsize', '18M', '-c:a', 'aac', '-b:a', '128k', '-ac', '2',
     '-vf', 'scale=in_range=pc:in_color_matrix=bt601:out_color_matrix=bt709:out_range=tv,format=yuv420p',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
