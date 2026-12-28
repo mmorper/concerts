@@ -97,19 +97,19 @@ describe('deriveArchiveStats — against the real archive', () => {
   const stats = deriveArchiveStats(data.concerts)
 
   it('agrees with every published surface', () => {
-    // 186 and 261 since 2026-11-23: Royal Blood at The Belasco (2027-04-23) was
-    // added, and its opener, Bodega, is a billing the archive had not seen.
-    expect(stats.concerts).toBe(186)
-    expect(stats.artists).toBe(261)
-    expect(stats.venues).toBe(80)
+    // 187, 263 and 81 since 2026-12-28: Madness at the Fillmore Auditorium
+    // (2027-05-13) was added. The headliner, the opener and the venue are all new.
+    expect(stats.concerts).toBe(187)
+    expect(stats.artists).toBe(263)
+    expect(stats.venues).toBe(81)
   })
 
   it('does NOT agree with concerts.json metadata, and that is the point', () => {
-    // metadata.uniqueArtists counts distinct headliners (107). Both numbers are
+    // metadata.uniqueArtists counts distinct headliners (109). Both numbers are
     // defensible; only one is what this archive means by "artists". If this
     // ever starts passing, someone has changed a definition — decide which one
     // is right before making them agree.
-    expect(data.metadata.uniqueArtists).toBe(108)
+    expect(data.metadata.uniqueArtists).toBe(109)
     expect(stats.artists).not.toBe(data.metadata.uniqueArtists)
 
     // Venues and concerts DO agree, so the disagreement above is a real
@@ -120,7 +120,7 @@ describe('deriveArchiveStats — against the real archive', () => {
 
   it('counts BILLINGS, while the Artists scene counts ACTS — both live (#295)', () => {
     // The Artists scene alias-collapses (#227), so Brian Setzer is one card
-    // rather than four billings: 258 there against 261 everywhere else. Pinned
+    // rather than four billings: 260 there against 263 everywhere else. Pinned
     // so the gap stays a recorded decision rather than a surprise, and so that
     // closing it is a deliberate edit to this test.
     const billings = new Set<string>()
@@ -130,10 +130,10 @@ describe('deriveArchiveStats — against the real archive', () => {
     }
 
     expect(stats.artists).toBe(billings.size)
-    expect(stats.artists).toBe(261)
+    expect(stats.artists).toBe(263)
 
     const setzer = [...billings].filter((b) => /setzer/i.test(b))
-    expect(setzer.length).toBe(4) // 261 - 3 = the 258 the mosaic shows
+    expect(setzer.length).toBe(4) // 263 - 3 = the 260 the mosaic shows
   })
 
   it('includes dated-but-unplayed shows', () => {

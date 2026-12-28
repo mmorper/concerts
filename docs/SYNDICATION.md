@@ -165,7 +165,8 @@ identifiers move into the row's `corrections` history rather than disappearing.
 
 ## 🎬 Post a video
 
-One video at a time, to Instagram only, always by hand. Nothing schedules it.
+One video at a time, to Instagram only. The owner approves each exact post once. It then
+posts itself on the day he approved, or someone starts it by hand.
 
 Each post is a file in `data/reels/`: the caption, the video's and the cover's public
 addresses, and `approved`. The code is `scripts/syndication/reel.ts`.
@@ -176,15 +177,25 @@ addresses, and `approved`. The code is `scripts/syndication/reel.ts`.
    approved `caption` to `data/reels/<slug>.json`, then
    `npm run reel -- now-spinning --upload film.mp4 cover.jpg`. Run `npm run reel -- now-spinning`
    for the approval code, add `"approved": { "on": "YYYY-MM-DD", "of": "<code>" }`, and only then
-   commit the file. The code is made from the caption and both files, so changing any of them
-   voids the approval.
+   commit the file. To queue it, put `"postOn": "YYYY-MM-DD"` in `approved` before that run. The
+   code is made from the caption, both files and the day, so changing any of them voids the
+   approval.
 3. **Dry run:** Actions → Syndicate → mode `reel-dry-run`, slug `now-spinning` (or
    `npm run reel -- now-spinning`). It fetches both files, checks them against their recorded
    hashes, prints every field Instagram would get, and lists anything still in the way. It is
    given no Instagram credentials, so it can't post.
-4. **Post:** the same dialog with mode `reel`. It refuses without a matching approval, while
-   posting is paused, if the ledger already has the video, if anything else has posted that
-   day, or on a day kept for an On This Day post.
+4. **Post now** (a video with no `postOn`, or on its day): the same dialog with mode `reel`.
+   It refuses without a matching approval, while posting is paused, if the ledger already has
+   the video, if anything else has posted that day, or on a day kept for an On This Day post.
+
+**Queued videos.** The hourly Syndicate runs post a video on its `postOn` day, from 09:00
+Los Angeles time, and never on another day. No note goes out that day, new, archived or
+being retried, and the plan moves around it. Pick a day that isn't kept for On This Day: the dry
+run checks. If a show added later makes it an On This Day day, that post keeps the day and the
+owner is told by email that the video needs a new one. A
+network failure, or a copyright check that hasn't finished, is tried again on the next run. A copyright stop is not: the run writes
+`stopped` into the file, and removing it takes the owner's decision. Either way, a video that
+didn't go out reaches the owner by email (once posting resumes, if everything was paused). To take one out of the queue, delete its file.
 
 **A known recording in the video.** Instagram checks the upload before it is published and says
 whether it found a copyright match. By default a match, or no clear answer, stops the run with
@@ -203,8 +214,8 @@ edit list). Reels take no alt text through the API.
 
 **If the run posts but fails to save the ledger, run it again straight away.** It finds the
 live post by its caption and records it. Days later it might not, and would post twice.
-Post after that day's 10:00 UTC run has finished: that run doesn't check whether a Reel has
-already gone out before it sends a brand-new note.
+When posting by hand, wait until that day's 10:00 UTC run has finished: that run doesn't check
+whether a Reel has already gone out before it sends a brand-new note.
 
 A video counts as that day's post, so no archived note goes out the same day, and the next
 one is spaced from it.
@@ -705,13 +716,19 @@ obvious from the code.
 
 ## How much a run posts
 
-**The 10:00 run posts at most 3 per channel.** Liner notes and On This Day
-share that cap. It never sends an archived note.
+**A day gets one post.** Liner notes, On This Day posts and videos share it, and
+days are California days. An On This Day post or a scheduled video has its day
+to itself: every note waits, even one retrying a channel that failed. On any
+other day, if something has already gone out, a new note waits for the next day.
+Two new notes ready at once go out a day apart.
+
+**The 10:00 run looks at up to 3 and sends one.** It never sends an archived
+note.
 
 **A drip run posts at most 1.** It runs with `--limit 0 --drip`, so it leaves
 the normal queue alone and sends one archived note or nothing.
 
-**By hand, the ceiling is `3 + backlog`.** `-f backlog=N` on a dispatch (or
+**By hand, `backlog` ignores the one-a-day rule, and the ceiling is `3 + backlog`.** `-f backlog=N` on a dispatch (or
 `--backlog N` on a machine) sends N archived notes at once on top of the normal
 queue, and ignores the spacing below. `--backlog 2` once posted five: two
 archived notes and three anniversaries that were already due. It is there for

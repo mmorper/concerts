@@ -79,6 +79,9 @@ export interface InstagramDeps {
   sleep?: (ms: number) => Promise<void>;
 }
 
+/** Instagram's copyright check did not clear the video. Trying again would not change that. */
+export class CopyrightStop extends Error {}
+
 export class InstagramAdapter implements Adapter {
   readonly channel = "instagram" as const;
   private readonly fetchImpl: Fetch;
@@ -271,16 +274,17 @@ export class InstagramAdapter implements Adapter {
       });
       last = res.copyright_check_status;
       if (last?.matches_found === true) {
-        throw new Error("Instagram found a copyright match in this video. Nothing was published.");
+        throw new CopyrightStop("Instagram found a copyright match in this video. Nothing was published.");
       }
       const finished = last?.status === "complete" || last?.status === "completed";
       if (finished && last?.matches_found === false) return;
       if (last?.status !== "in_progress" && last?.status !== "not_started") break;
       await this.sleep(REEL_POLL_INTERVAL_MS);
     }
-    throw new Error(
-      `Instagram's copyright check gave no clear answer (${JSON.stringify(last ?? null)}). Nothing was published.`
-    );
+    const message = `Instagram's copyright check gave no clear answer (${JSON.stringify(last ?? null)}). Nothing was published.`;
+    // Still running after every look is worth another try later. Any other answer is final.
+    const unfinished = last?.status === "in_progress" || last?.status === "not_started";
+    throw unfinished ? new Error(message) : new CopyrightStop(message);
   }
 
   private async permalink(mediaId: string): Promise<string | undefined> {

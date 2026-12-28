@@ -245,10 +245,12 @@ export async function reportHealthAlerts(
     run: { dryRun: boolean; channels: readonly Channel[] };
     allChannels: readonly Channel[];
     pausedChannels?: readonly string[];
+    /** Findings from outside the health file: scheduled videos that did not go out. */
+    extra?: readonly Finding[];
     report?: (source: "syndication", findings: Finding[]) => Promise<unknown>;
   }
 ): Promise<{ mode: ReturnType<typeof alertReportMode>; alerts: Finding[] }> {
-  const alerts = alertsFor(health, { now: options.now, pausedChannels: options.pausedChannels });
+  const alerts = [...alertsFor(health, { now: options.now, pausedChannels: options.pausedChannels }), ...(options.extra ?? [])];
   for (const a of alerts) console.warn(`   🔔 ${a.text}`);
   const mode = alertReportMode(options.run, options.allChannels);
   if (mode !== "report") {

@@ -30,13 +30,11 @@ import { deriveDesk, type DraftLite } from "./desk.ts";
 import { BlueskyAdapter } from "./adapters/bluesky.ts";
 import { MastodonAdapter } from "./adapters/mastodon.ts";
 import { InstagramAdapter } from "./adapters/instagram.ts";
-import { latestShowOf, localTime } from "./drip.ts";
-import { attendedShows } from "../on-this-day/brief.ts";
-import { publishableDays } from "../on-this-day/detect.ts";
-import type { Concert } from "../../src/types/concert.ts";
+import { latestShowOf } from "./drip.ts";
 import { deriveHealth, reportHealthAlerts, type SyndicationHealth } from "./health.ts";
 import { loadLedger } from "./ledger.ts";
 import { ROOT, buildPayload } from "./payload.ts";
+import { heldDays, loadReels, onThisDayDays, reelFindings } from "./reel.ts";
 import { CHANNELS, IMPLEMENTED_CHANNELS, type Channel } from "./types.ts";
 import { isChannelPaused, pause, pauseChannel, resume, resumeChannel, readPause, PAUSE_PATH } from "./pause.ts";
 
@@ -254,11 +252,17 @@ async function writeHealth(options: RunOptions, summary: RunSummary): Promise<vo
   writeFileSync(healthPath, JSON.stringify(health, null, 2) + "\n");
   console.log(`   ✓ health written: ${healthPath.replace(ROOT + "/", "")}`);
 
+  const unreadable: string[] = [];
+  const reels = loadReels(undefined, unreadable);
   await reportHealthAlerts(health, {
     now,
     run: options,
     allChannels: DEFAULT_OPTIONS.channels,
     pausedChannels: Object.keys(pause.channels),
+    extra: reelFindings(reels, ledger, new Date(now), {
+      unreadable,
+      onThisDay: onThisDayDays(loadArchive().sources.concerts, new Date(now)),
+    }),
   });
 }
 
@@ -276,15 +280,6 @@ function readDrafts(dir: string): DraftLite[] {
     }
   }
   return out;
-}
-
-/**
- * The days ahead that are kept for an On This Day post, so no note is sent or planned on one.
- * Two hundred days covers the whole planned queue with room to spare.
- */
-function heldDays(concerts: Concert[], now: Date): Set<string> {
-  const today = localTime(now).day;
-  return new Set(publishableDays(attendedShows(concerts, today), today, 200));
 }
 
 /** Write `public/data/posting-desk.json`: the queue, the drafts awaiting approval, what went out. */
@@ -305,7 +300,7 @@ function writeDesk(): void {
     noteDrafts: readDrafts("data/note-drafts"),
     socialDrafts: readDrafts("data/social-drafts"),
     publishedOnThisDay: onThisDay.map((p) => p.slug),
-    heldDays: heldDays(sources.concerts, new Date()),
+    heldDays: heldDays(sources.concerts, new Date(), loadReels()),
     // The same adapters the run builds, asked only whether their credentials are present.
     channels: [new BlueskyAdapter(), new MastodonAdapter(), new InstagramAdapter()]
       .filter((a) => IMPLEMENTED_CHANNELS.includes(a.channel))
@@ -316,8 +311,9 @@ function writeDesk(): void {
   console.log(`   ✓ posting desk written: ${desk.queue.length} queued, ${desk.waiting.length} awaiting approval`);
 }
 
-// On This Day has its day. Worked out here, from the archive, so `run` stays a function of its inputs.
-options.heldDays = heldDays(loadArchive().sources.concerts, new Date());
+// On This Day has its day, and so has a scheduled video. Worked out here, from the archive, so `run` stays a function of its inputs.
+options.heldDays = heldDays(loadArchive().sources.concerts, new Date(), loadReels());
+options.oneADay = !options.backlog;
 
 run(options)
   .then(async (summary) => {
