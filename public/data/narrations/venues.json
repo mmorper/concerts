@@ -718,5 +718,14 @@
     "inputHash": "sha256:663fb2b249edb5f7c5e8e34da97b038e4b2153f7857d3fc4f9e3fc86b800d5f3",
     "generatedAt": "2026-10-26T13:59:37.505Z",
     "promptVersion": 3
+  },
+  "fillmore-auditorium": {
+    "narration": {
+      "context": "I haven't been to a show at the Fillmore Auditorium in Denver yet, so this one's still a blank page in my archive.",
+      "closingArc": "Madness and the Mighty Mighty Bosstones are booked there for May 13, 2027, and that'll be my first night in the room."
+    },
+    "inputHash": "sha256:9c2755afd9d7285894c1963722d13a233833e77feaf1fc3b1f59d338606030e2",
+    "generatedAt": "2026-12-28T17:41:09.963Z",
+    "promptVersion": 3
   }
 }

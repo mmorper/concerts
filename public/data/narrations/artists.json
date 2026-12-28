@@ -970,5 +970,14 @@
     "inputHash": "sha256:4dc30b8b75cb05dfffd13157e7d00861b4ac923982c0458a6a838a7c58a5e420",
     "generatedAt": "2026-10-26T13:59:38.960Z",
     "promptVersion": 3
+  },
+  "madness": {
+    "narration": {
+      "context": "I haven't seen Madness yet, but they're booked to headline the Fillmore Auditorium in Denver on May 13, 2027.",
+      "closingArc": "No history here yet — just a date on the calendar and a reason to show up."
+    },
+    "inputHash": "sha256:6c728048dce18bdc6cc1a777eded445f9395de76b199174a3fd6d7731b760727",
+    "generatedAt": "2026-12-28T17:41:11.341Z",
+    "promptVersion": 3
   }
 }
