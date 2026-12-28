@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T02:00:20.521Z",
+  "updatedAt": "2026-12-28T00:17:05.104Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -1888,6 +1888,13 @@
       "tier": 2,
       "source": "artist-audiodb",
       "retractedAt": "2026-12-04T22:55:38.629Z"
+    },
+    {
+      "slug": "reel-now-spinning",
+      "platform": "instagram",
+      "status": "posted",
+      "uri": "18043408472655636",
+      "postedAt": "2026-12-28T00:17:05.104Z"
     },
     {
       "slug": "run-dmc-and-the-beastie-boys-a-week-into-their-tour",
