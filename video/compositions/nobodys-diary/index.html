@@ -11,7 +11,12 @@ body { width: 1080px; height: 1920px; overflow: hidden; background: #070c1f; }
 section { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; color: #f5f3ff; font-family: S;
   background: radial-gradient(900px 700px at 50% 18%, #3a3277, transparent), linear-gradient(#1e1b4b, #241253 78%, #2c1660); }
 #A { background: radial-gradient(1000px 800px at 60% 12%, #2c4b9a, transparent), linear-gradient(#142556, #0d1738 70%, #080e24); }
-#B { background: linear-gradient(#050a1c, #0e1a44 34%, #2a2a6b 52%, #4a3478 60%, #0a0d20 66%); }
+#B { background: #04060f; }
+#B .g { background: linear-gradient(transparent 34%, rgba(6,8,24,.8) 48%, rgba(6,8,24,.94) 58% 77%, rgba(6,8,24,.55) 90%); }
+#rig img { position: absolute; left: -719px; top: 0; height: 1920px; }
+/* The same photo twice more, showing only its red or only its blue lights, so each set can brighten on its own beat. */
+#red { -webkit-mask: radial-gradient(circle 170px at 873px 250px, #000 25%, transparent), radial-gradient(circle 170px at 870px 420px, #000 25%, transparent), radial-gradient(circle 170px at 1469px 92px, #000 25%, transparent), radial-gradient(circle 170px at 1349px 351px, #000 25%, transparent), radial-gradient(circle 170px at 1087px 461px, #000 25%, transparent); }
+#blue { -webkit-mask: radial-gradient(circle 170px at 904px 314px, #000 25%, transparent), radial-gradient(circle 170px at 863px 512px, #000 25%, transparent), radial-gradient(circle 170px at 1075px 545px, #000 25%, transparent), radial-gradient(circle 170px at 1128px 360px, #000 25%, transparent), radial-gradient(circle 170px at 1155px 82px, #000 25%, transparent), radial-gradient(circle 170px at 1309px 397px, #000 25%, transparent), radial-gradient(circle 170px at 1412px 159px, #000 25%, transparent), radial-gradient(circle 170px at 1610px 215px, #000 25%, transparent), radial-gradient(circle 170px at 1486px 969px, #000 25%, transparent); }
 section > *, .t > * { position: absolute; }
 .t { inset: 0; }
 /* Words stay inside x 65-1015, y 269-1248: Instagram's own buttons and caption cover the rest. */
@@ -54,12 +59,14 @@ h1 { left: 80px; right: 80px; font: 700 92px/1.08 P; }
 <h1 style="top:340px;font-size:104px"><span class=w>Yaz,</span><br><i><span class=w>You</span> <span class=w>and</span> <span class=w>Me</span> <span class=w>Both</span></i></h1></div>
 <div id=a2 class=t><div class=k style="top:290px">ONE SONG FROM IT</div>
 <h1 style="top:330px;font-size:71px"><span class=w>We’ve</span> <span class=w>heard</span><br><span class=w>“Nobody’s</span> <span class=w>Diary”</span><br><span class=w>live</span> <span class=w>three</span> <span class=w>times.</span></h1></div></section>
-<!-- Pacific Amphitheatre at night, drawn: the roofed stage, the light towers, the palms behind. venue() fills it in. -->
-<section id=B><svg id=venue width=1080 height=1920 viewBox="0 0 1080 1920" style="left:0;top:0"></svg>
-<div id=t1 class=t><div class=k style="top:290px">JULY 24, 2008</div>
-<h1 style="top:338px;font-size:104px"><span class=w>The</span> <span class=w>first</span> <span class=w>time.</span></h1>
-<div class=m style="top:478px;font-size:42px">Yaz at Pacific Amphitheatre, Costa Mesa</div>
-<div class=m id=split style="top:552px;font-size:42px;color:#c3cdf5">They split up in 1983, before this album came out.</div></div></section>
+<!-- The owner's own photo of this stage, from another night there (July 30, 2023). The band playing that night sits
+in the dark behind the words, so the picture shows the place and not another act. -->
+<section id=B><div id=rig class=t><img id=base src=../../../public/images/shows/2023-07-30-x-01.jpg><img id=red src=../../../public/images/shows/2023-07-30-x-01.jpg><img id=blue src=../../../public/images/shows/2023-07-30-x-01.jpg></div>
+<div class=g></div>
+<div id=t1 class=t><div class=k style="top:915px">JULY 24, 2008</div>
+<h1 style="top:960px;font-size:104px"><span class=w>The</span> <span class=w>first</span> <span class=w>time.</span></h1>
+<div class=m style="top:1098px;font-size:42px">Yaz at Pacific Amphitheatre, Costa Mesa</div>
+<div class=m id=split style="top:1172px;font-size:42px;color:#c3cdf5">They split up in 1983, before this album came out.</div></div></section>
 <section id=C><img id=photo src=../../../public/images/shows/2017-09-11-alison-moyet-01.jpg><div class=g></div>
 <div id=t2 class=t><div class=k style="top:985px">SEPTEMBER 11, 2017</div>
 <h1 style="top:1030px;font-size:104px"><span class=w>The</span> <span class=w>second</span> <span class=w>time.</span></h1>
@@ -103,88 +110,16 @@ function turntable(t) {
   words($('a2'), t, TURN + .05, .11);
 }
 
-// The same "random" numbers on every run, so every frame draws the same crowd.
-const dice = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const LAMPS = [...Array(8).keys()].map(i => ({ x: 292 + i * 71, color: i % 2 ? '#5b8cff' : '#ff6f7d' }));
-const HEADS = [];
-function venue() {
-  const r = dice(7), sky = [], palm = (x, y, k) => {
-    const leaves = [-168, -140, -112, -80, -48, -20, 6, 186].map(a => {
-      const [c, d] = [Math.cos(a * Math.PI / 180), Math.sin(a * Math.PI / 180)];
-      return `<path d="M0 0Q${c * 34} ${d * 34 - 14} ${c * 62} ${d * 40 + 16}Q${c * 30} ${d * 30 - 2} 0 0"/>`;
-    }).join('');
-    return `<g transform="translate(${x} ${y}) scale(${k})" fill="#0a0f26"><path d="M-3 0Q2 90 -5 240H6Q9 90 4 0z"/>${leaves}</g>`;
-  };
-  for (let i = 0; i < 70; i++) sky.push(`<circle cx="${r() * 1080}" cy="${i % 5 ? r() * 270 : 620 + r() * 90}" r="${.8 + r() * 1.5}" fill="#dfe6ff" opacity="${.2 + r() * .5}"/>`);
-  const tower = x => {
-    let d = `M${x} 660V1200M${x + 62} 660V1200`;
-    for (let y = 660; y < 1180; y += 58) d += `M${x} ${y}H${x + 62}L${x} ${y + 58}`;
-    return `<path d="${d}" stroke="#5a659a" stroke-width="5" fill="none"/><rect x="${x - 12}" y="640" width="86" height="26" rx="4" fill="#69749f"/>`
-      + [0, 1, 2].map(i => `<circle cx="${x + 5 + i * 26}" cy="653" r="8" fill="#fff3d0"/>`).join('');
-  };
-  let truss = 'M236 742H844M236 790H844';
-  for (let x = 236; x < 840; x += 38) truss += `M${x} 790L${x + 19} 742L${x + 38} 790`;
-  // Back rows first: heads get bigger and darker toward us.
-  let crowd = '';
-  for (let row = 0; row < 11; row++) {
-    const size = 8 * 1.24 ** row, y = 1262 + 26 * (1.24 ** row - 1) * 2.05, shade = 46 - row * 3.4, step = size * 2.75;
-    for (let x = -r() * step; x < 1080 + step; x += step * (.86 + r() * .3)) {
-      const h = { y: y + (r() - .5) * size * .7, x, sway: (r() - .5) * size * .22, bounce: size * (.05 + r() * .12), late: r() * .12 };
-      const arms = r() < (row < 7 ? .13 : 0) ? `<path d="M${-size * 1.1} ${size * 2}Q${-size * 1.7} ${-size * .4} ${-size * 1.05} ${-size * 2.1}M${size * 1.1} ${size * 2}Q${size * 1.7} ${-size * .4} ${size * 1.05} ${-size * 2.1}" stroke-width="${size * .5}" stroke-linecap="round" fill="none"/>` : '';
-      const color = `hsl(${232 + r() * 24} 46% ${shade * .5}%)`;
-      crowd += `<g fill="${color}" stroke="${color}" stroke-width="0">${arms}<ellipse rx="${size * .8}" ry="${size}"/><path d="M${-size * 1.75} ${size * 4.4}V${size * 2.4}Q${-size * 1.6} ${size * 1.35} ${-size * .4} ${size * 1.1}V${size * .7}H${size * .4}V${size * 1.1}Q${size * 1.6} ${size * 1.35} ${size * 1.75} ${size * 2.4}V${size * 4.4}z"/>`
-        + `<path d="M${-size * .72} ${-size * .5}A${size * .8} ${size} 0 0 1 ${size * .72} ${-size * .5}" stroke="#8f8be0" stroke-width="${Math.max(1.5, size * .07)}" fill="none" opacity="${.7 - row * .058}"/></g>`;
-      HEADS.push(h);
-    }
-  }
-  $('venue').innerHTML = `<defs>
-<linearGradient id="vb0" gradientUnits="userSpaceOnUse" x1="0" y1="800" x2="0" y2="1200"><stop stop-color="#ff7f8b" stop-opacity="1"/><stop offset="1" stop-color="#ff5a7a" stop-opacity=".22"/></linearGradient>
-<linearGradient id="vb1" gradientUnits="userSpaceOnUse" x1="0" y1="800" x2="0" y2="1200"><stop stop-color="#86aaff" stop-opacity="1"/><stop offset="1" stop-color="#4d7dff" stop-opacity=".22"/></linearGradient>
-<radialGradient id="vg"><stop stop-color="#8d7bff" stop-opacity=".8"/><stop offset="1" stop-color="#8d7bff" stop-opacity="0"/></radialGradient>
-<filter id="soft"><feGaussianBlur stdDeviation="5"/></filter><clipPath id="open"><rect x="236" y="790" width="608" height="412"/></clipPath></defs>
-${sky.join('')}${palm(150, 712, 1.15)}${palm(212, 760, .8)}${palm(868, 700, 1.2)}${palm(935, 770, .8)}
-<ellipse id="haze" cx="540" cy="960" rx="700" ry="420" fill="url(#vg)"/>
-${tower(36)}${tower(982)}
-<path d="M112 812H236V1200H112zM844 812H968V1200H844z" fill="#0b1230" stroke="#2b3870" stroke-width="3"/>
-<rect x="236" y="790" width="608" height="412" fill="#060817"/>
-<g clip-path="url(#open)"><ellipse id="glow" cx="540" cy="1190" rx="420" ry="250" fill="url(#vg)"/>
-${LAMPS.map((l, i) => `<path class="beam" d="M${l.x - 7} 806H${l.x + 7}L${l.x + 62} 1230H${l.x - 62}z" fill="url(#vb${i % 2})" filter="url(#soft)"/>`).join('')}</g>
-<path d="M214 742L262 700H818L866 742z" fill="#141c42" stroke="#46548f" stroke-width="3"/><path d="${truss}" stroke="#8791c0" stroke-width="5" fill="none"/>
-${LAMPS.map(l => `<circle class="lamp" cx="${l.x}" cy="802" r="12" fill="${l.color}"/><circle class="lamp" cx="${l.x}" cy="802" r="6" fill="#fff"/>`).join('')}
-<!-- The two of them: the singer in front, the keyboards behind. -->
-<g fill="#04050f"><g stroke="#04050f" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="M676 1130L666 1200M690 1130L704 1200" stroke-width="15"/><path d="M664 1064L640 1098L650 1112M704 1064L728 1096L716 1112" stroke-width="11"/>
-<path d="M632 1200L736 1122M736 1200L632 1122" stroke-width="6" stroke="#59639a"/>
-<path d="M452 1128L440 1200M472 1128L488 1200" stroke-width="16"/><path d="M482 1064L510 1072L520 1046" stroke-width="11"/><path d="M442 1066L424 1096L436 1120" stroke-width="11"/></g>
-<path d="M677 1040h14v24h-14zM456 1046h13v20h-13z"/><path d="M662 1062Q684 1050 706 1062L700 1136H668z"/><ellipse cx="684" cy="1034" rx="13" ry="16"/>
-<path d="M438 1064Q462 1052 486 1064L478 1136H446z"/><path d="M444 1046Q438 1012 463 1012Q488 1012 481 1046Q474 1056 463 1054Q450 1056 444 1046z"/></g>
-<g fill="#0b0e22" stroke="#aeb6ff" stroke-width="2"><rect x="618" y="1112" width="134" height="13" rx="3"/><rect x="630" y="1088" width="110" height="11" rx="3"/></g>
-<path d="M526 1200V1046L518 1040M508 1200H544" stroke="#aeb6ff" stroke-width="4" fill="none"/><circle cx="518" cy="1040" r="6" fill="#d9d2ff"/>
-<path d="M100 1200H980L1010 1236H70z" fill="#1c2452"/><path d="M100 1200H980" stroke="#aeb6ff" stroke-width="4"/>
-<path d="M0 1236H1080V1920H0z" fill="#080b1c"/><g id="crowd">${crowd}</g>
-<rect id="night" width="1080" height="1920" fill="#03050f"/>`;
-}
-venue();
-
-// The lights come up with the scene. Then the two colors take turns, one beat each, and the crowd moves with them.
-function amphitheatre(t) {
+// The stage lights come up with the scene; then red and blue take turns, one beat each.
+function stageLights(t) {
   const on = t - YAZ, up = ease(on / .45), n = (t - beat(0)) * 129 / 60;
-  const glow = odd => up * (.22 + .78 * Math.exp(-1.3 * (((n - odd) % 2 + 2) % 2)));
-  document.querySelectorAll('.beam').forEach((el, i) => {
-    el.style.opacity = glow(i % 2);
-    el.setAttribute('transform', `rotate(${(i % 2 ? 1 : -1) * 13 * Math.sin(n * Math.PI / 4 + i * .5)} ${LAMPS[i].x} 802)`);
-  });
-  document.querySelectorAll('.lamp').forEach((el, i) => { el.style.opacity = .25 + .75 * glow((i >> 1) % 2); });
-  const hit = up * Math.exp(-2 * (n - Math.floor(n)));
-  $('haze').style.opacity = up * .55 + .25 * hit;
-  $('glow').style.opacity = up * .6 + .4 * hit;
-  $('night').style.opacity = .75 * (1 - up);
-  [...$('crowd').children].forEach((el, i) => {
-    const h = HEADS[i], at = (n - h.late) * Math.PI;
-    el.setAttribute('transform', `translate(${h.x + h.sway * Math.sin(at / 2)} ${h.y - h.bounce * Math.abs(Math.cos(at)) * up})`);
-  });
-  $('venue').style.transformOrigin = '50% 58%';
-  $('venue').style.transform = `scale(${1 + .04 * on / (PHOTO - YAZ)})`;
+  const glow = odd => up * Math.exp(-1.6 * (((n - odd) % 2 + 2) % 2));
+  $('rig').style.transformOrigin = '50% 20%';
+  $('rig').style.transform = `scale(${1 + .06 * on / (PHOTO - YAZ)})`;
+  $('base').style.filter = `brightness(${.1 + .68 * up})`;
+  $('red').style.filter = $('blue').style.filter = 'brightness(1.25)';
+  $('red').style.opacity = glow(0);
+  $('blue').style.opacity = glow(1);
   words($('t1'), t, YAZ + .1, .12);
   $('split').style.opacity = ease((on - 1.2) / .5);
 }
@@ -194,7 +129,7 @@ async function draw(t) {
   const show = { A: t < YAZ, B: t >= YAZ && t < PHOTO, C: t >= PHOTO && t < CUT, F: film, D: t >= END };
   for (const id in show) $(id).style.display = show[id] ? '' : 'none';
   if (show.A) turntable(t);
-  if (show.B) amphitheatre(t);
+  if (show.B) stageLights(t);
   if (show.C) {
     $('photo').style.transform = `scale(${1 + .07 * (t - PHOTO) / (CUT - PHOTO)})`;
     words($('t2'), t, PHOTO + .1, .12);

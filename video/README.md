@@ -99,7 +99,7 @@ break another. It renders into the shared `renders/` under the same name convent
   for stills). The forest is drawn on a canvas. Save the album cover as `cover.jpg` in the folder first; it is
   gitignored.
 - `compositions/nobodys-diary/`: the third one-record clip, built and set up the same way (`--at 2,9,13,20` for
-  stills), with a drawn Pacific Amphitheatre whose lights and crowd move on the beat.
+  stills), with a photo of Pacific Amphitheatre whose stage lights brighten on the beat.
 
 ## For AI agents
 
