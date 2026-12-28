@@ -82,6 +82,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          # The branch as it is now, not as it was when this run was queued: a run that waited
+          # behind another must read the ledger that one just wrote, or it would post it again.
+          ref: ${{ github.ref_name }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -279,8 +283,10 @@ jobs:
           fi
           npm run syndicate -- $ARGS
 
-      # One approved video, by hand (docs/SYNDICATION.md, "Post a video"). Its own step so
-      # the schedule can never reach it, and so a dry run is given no credentials at all.
+      # One approved video (docs/SYNDICATION.md, "Post a video"). The first two are by hand,
+      # and the dry run is given no credentials at all. The third is the schedule's: it posts
+      # only a video whose owner-approved day is today, so most runs find nothing. It comes
+      # after Syndicate, which keeps that day free of notes.
       - name: Show what a Reel would send
         if: inputs.mode == 'reel-dry-run'
         env:
@@ -296,6 +302,14 @@ jobs:
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
         run: npm run reel -- "$SLUG" --post
+
+      - name: Post today's scheduled Reel
+        if: github.event_name == 'schedule' && steps.killswitch.outputs.paused != 'true'
+        env:
+          SYNDICATION_PAUSED: ${{ vars.SYNDICATION_PAUSED }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: npm run reel -- --due --post
 
       - name: Commit the ledger
         # Runs even when the previous step failed: a partial fan-out has
@@ -313,6 +327,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/syndication-log.json 2>/dev/null || true
           git add data/claim-checks.json 2>/dev/null || true
+          git add data/reels 2>/dev/null || true
           git add public/data/syndication-health.json 2>/dev/null || true
           git add public/data/posting-desk.json 2>/dev/null || true
           if git diff --staged --quiet; then

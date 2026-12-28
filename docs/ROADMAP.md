@@ -2,9 +2,9 @@
 
 ## Current State (v7.1.0)
 
-- **186 concerts** spanning 1984-2027
-- **261 artists** (including openers) with 100% imagery coverage
-- **80 unique venues** across 36 cities
+- **187 concerts** spanning 1984-2027
+- **263 artists** (including openers) with 100% imagery coverage
+- **81 unique venues** across 37 cities
 - **11,366 releases** joined against attendance — 178 shows carry album-cycle data
 - **1,716 of 1,912 setlist songs** matched to the studio album they came from (89.7%)
 - **6 interactive scenes**: Timeline, Venues, Geography, Genres, Artists, Ask the Archive
@@ -219,7 +219,7 @@ Click-to-filter year cards, animated genre treemap with timeline slider, mobile-
 **Spec**: [global-social-syndication.md](specs/future/global-social-syndication.md)
 **Decisions**: [Phase 0 — Decisions](specs/future/mocks-social-syndication/DECISIONS.md)
 
-Carries liner notes off the site and onto Bluesky, Mastodon, Instagram and X under a dedicated archive identity, and adds **On This Day** as a second stream — 143 of 366 calendar days have a show, so ~2.8 posts a week that are always genuine rather than a manufactured daily cadence. Opens with a creative investigation phase: the payload schema depends on what a post turns out to look like per channel, so nothing is frozen until the mocks decide it.
+Carries liner notes off the site and onto Bluesky, Mastodon, Instagram and X under a dedicated archive identity, and adds **On This Day** as a second stream — 144 of 366 calendar days have a show, so ~2.8 posts a week that are always genuine rather than a manufactured daily cadence. Opens with a creative investigation phase: the payload schema depends on what a post turns out to look like per channel, so nothing is frozen until the mocks decide it.
 
 **Depends on**: Nothing blocking. Gives #89's video pilot a destination at media level L3.
 

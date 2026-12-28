@@ -78,11 +78,17 @@ export interface RunOptions {
   /** Injected in tests; defaults to the wall clock. Decides whether the drip is due. */
   now?: Date;
   /**
-   * Days in California kept for an On This Day post (`publishableDays`). No note goes out on
-   * one, new or from the spaced drip: a day gets one post, and On This Day has the day. A
+   * Days in California kept for an On This Day post or a scheduled video
+   * (`heldDays` in reel.ts). No note goes out on one, new or from the spaced drip: a day gets
+   * one post, and those have the day. A
    * by-hand `backlog` is an override and is not held back.
    */
   heldDays?: Set<string>;
+  /**
+   * Send one post at most, and none if something else has already gone out today. The real runs
+   * set it (`index.ts`); a by-hand `backlog` is an override and does not.
+   */
+  oneADay?: boolean;
   /** Minutes of jitter between channels. 0 disables it (tests, dry runs). */
   jitterMinutes: number;
   /** Injected in tests. */
@@ -459,6 +465,11 @@ export async function run(options: RunOptions): Promise<RunSummary> {
   // ── Draw ───────────────────────────────────────────────────────────────
   console.log(`🎨 Drawing ${verified.length} card(s)…`);
   const candidates = await renderSelected(verified, summary, options.renderCardFor);
+  if (options.oneADay) {
+    // On This Day first: it expires tonight and a note does not.
+    const isNote = (p: SyndicationPayload) => Number(!onThisDay.some((o) => o.slug === p.slug));
+    candidates.sort((a, b) => isNote(a) - isNote(b));
+  }
   if (!candidates.length) {
     console.log("📭 Nothing left to syndicate — every card failed to draw.");
     return summary;
@@ -470,6 +481,9 @@ export async function run(options: RunOptions): Promise<RunSummary> {
   // ── Fan out ────────────────────────────────────────────────────────────
   const sleep = options.sleep ?? ((ms: number) => new Promise((r) => setTimeout(r, ms)));
   let firstChannel = true;
+  // With one post a day, the first to actually go out has the day. Decided by what posted, not
+  // up front, so one that keeps failing cannot stand in front of the others for good.
+  let todays: string | undefined;
 
   for (const adapter of adapters) {
     if (!adapter.configured()) {
@@ -489,6 +503,7 @@ export async function run(options: RunOptions): Promise<RunSummary> {
     firstChannel = false;
 
     for (const payload of candidates) {
+      if (options.oneADay && todays && payload.slug !== todays) continue;
       // Re-checked per pair, not per post: this is what makes a partial
       // fan-out resume only what failed. Bluesky succeeded and Mastodon 500ed
       // means exactly one row is missing, and only that one is retried.
@@ -496,11 +511,13 @@ export async function run(options: RunOptions): Promise<RunSummary> {
 
       if (options.dryRun) {
         console.log(`   [dry-run] ${adapter.channel} ← ${payload.slug}`);
+        todays = payload.slug;
         continue;
       }
 
       try {
         const result = await adapter.post(payload);
+        todays = payload.slug;
         const card = payload.media.find((m) => m.role === "card");
         recordPost(ledger, {
           slug: payload.slug,
@@ -552,16 +569,29 @@ export function selectCandidates(
   const fresh = posts.filter((p) =>
     options.channels.some((c) => !alreadyHandled(ledger, p.slug, c))
   );
+  // With one post a day, a note that has gone nowhere comes before a retry of one that has, so
+  // a channel that stays broken cannot hold up new notes.
+  if (options.oneADay) {
+    const started = (slug: string) => Number(ledger.entries.some((e) => e.slug === slug && e.status === "posted"));
+    fresh.sort((a, b) => started(a.slug) - started(b.slug));
+  }
 
-  // A day with an On This Day post belongs to that post. A note that has gone nowhere yet
-  // waits for the next run on a free day; one part-way through its channels still finishes.
-  const heldToday = options.heldDays?.has(localTime(options.now ?? new Date()).day) ?? false;
-  const started = (slug: string) => ledger.entries.some((e) => e.slug === slug && e.status === "posted");
+  // A day kept for an On This Day post or a video belongs to that post, which can go out on no
+  // other day. Every note waits for the next free day, including one part-way through its
+  // channels: its retry would count as the day's post and the kept one would never go.
+  const localDay = localTime(options.now ?? new Date()).day;
+  const heldToday = options.heldDays?.has(localDay) ?? false;
+  const postedToday = (slug: string) =>
+    ledger.entries.some((e) => e.status === "posted" && e.postedAt && e.slug !== slug && localTime(new Date(e.postedAt)).day === localDay);
 
   for (const post of fresh) {
     if (payloads.length >= options.limit) break;
-    if (heldToday && !started(post.slug)) {
-      summary.skipped.push({ slug: post.slug, reason: "today is kept for the On This Day post, and a day gets one post" });
+    if (heldToday) {
+      summary.skipped.push({ slug: post.slug, reason: "today is kept for another post, and a day gets one" });
+      continue;
+    }
+    if (options.oneADay && postedToday(post.slug)) {
+      summary.skipped.push({ slug: post.slug, reason: "something else was already posted today, and a day gets one post" });
       continue;
     }
     const payload = buildPayload(post, sources);
@@ -596,11 +626,7 @@ export function selectCandidates(
     // and expires tomorrow. Its own rows do not count, so a channel that failed is
     // retried. The check is here, not in the workflow that asks for the run, because
     // runs are serialised and the ledger read here is the one the last run wrote.
-    const now = options.now ?? new Date();
-    const taken = ledger.entries.some(
-      (e) => e.status === "posted" && e.postedAt && e.slug !== post.slug && localTime(new Date(e.postedAt)).day === localTime(now).day,
-    );
-    if (taken) {
+    if (postedToday(post.slug)) {
       summary.skipped.push({ slug: post.slug, reason: "something else was already posted today, and a day gets one post" });
       continue;
     }
