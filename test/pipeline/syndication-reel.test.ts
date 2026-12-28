@@ -202,6 +202,8 @@ describe("InstagramAdapter.postReel", () => {
     ["finishes without saying", { status: "completed" }],
     ["finishes without saying (live spelling)", { status: "complete" }],
     ["never finishes", { status: "in_progress" }],
+    ["shows no match yet but never finishes", { status: "in_progress", matches_found: false }],
+    ["fails without a match", { status: "error", matches_found: false }],
     ["is missing from the answer", undefined],
   ];
   for (const [name, check] of unclear) {
