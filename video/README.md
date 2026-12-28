@@ -76,7 +76,7 @@ Everything in `renders/` is a deliverable. No intermediate frame dumps, no verif
 
 ## More than one video
 
-`video/index.html` is still the pilot. Each later video is its own HyperFrames project inside
+`video/index.html` is still the pilot. Each later video is its own project (HyperFrames unless noted) inside
 `compositions/{slug}/`, with its own `index.html`, `hyperframes.json` and assets, so that no video can
 break another. It renders into the shared `renders/` under the same name convention.
 

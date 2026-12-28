@@ -4,7 +4,7 @@
 // Needs ffmpeg, the root `npm ci`, and the owner's film of the song, which is not in the repo:
 // video/renders/2025-11-20-david-byrne-01.mp4 (or give its path in FILM).
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import puppeteer from 'puppeteer'
@@ -37,8 +37,10 @@ if (!existsSync(cover)) {
 }
 
 // The stage light turned every face green: colorbalance takes that out.
+// It stops at END: the film cuts to another shot a moment later, and the last frame holds under the end card.
 const filmDir = freshDir('film')
-ffmpeg('-ss', String(cut), '-t', String(end - cut + 0.1), '-i', film, '-vf',
+const filmFrames = Math.round((end - cut) * FPS) + 1
+ffmpeg('-ss', String(cut), '-i', film, '-frames:v', String(filmFrames), '-vf',
   `fps=${FPS},colorbalance=gm=-.14:bm=.13:rm=.045:gh=-.075:bh=.09:rh=.02,eq=contrast=1.1:gamma=.9:saturation=1.05,unsharp=5:5:.5`,
   '-q:v', '2', join(filmDir, '%04d.jpg'))
 
@@ -51,7 +53,7 @@ await Promise.all([...Array(WORKERS).keys()].map(async n => {
   const page = await browser.newPage()
   await page.setViewport({ width: 1080, height: 1920 })
   await page.goto(pathToFileURL(join(here, 'index.html')).href)
-  await page.evaluate(count => { window.filmFrames = count; return document.fonts.ready.then(() => {}) }, readdirSync(filmDir).length)
+  await page.evaluate(count => { window.filmFrames = count; return document.fonts.ready.then(() => {}) }, filmFrames)
   for (const f of frames.filter((_, i) => i % WORKERS === n)) {
     await page.evaluate(t => draw(t), f / FPS)
     await page.screenshot({ path: join(out, `${String(f).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 94 })

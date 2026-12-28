@@ -34,7 +34,7 @@ if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
 
 // This wrapper renders video/index.html. A video with its own project has its own render script.
 if (existsSync(join(projectRoot, 'compositions', slug, 'index.html'))) {
-  console.error(`${slug} is its own project. Render it with compositions/${slug}/render.sh.`);
+  console.error(`${slug} is its own project. Render it from compositions/${slug}/ (video/README.md says how).`);
   process.exit(1);
 }
 
