@@ -1,3 +1,5 @@
 .hyperframes/
 covers/
 covers.part/
+# recordings are never committed
+audio/song.*

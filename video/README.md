@@ -81,14 +81,15 @@ Everything in `renders/` is a deliverable. No intermediate frame dumps, no verif
 break another. It renders into the shared `renders/` under the same name convention.
 
 - `compositions/the-missing-record/`: how a record that isn't in the collection gets added from the TV.
-  `./render.sh landscape` and `./render.sh portrait` make its two shapes from the same `film.js`.
-  `python3 audio/make-audio.py` (needs numpy) writes its music and sounds. The film shows
+  `./render.sh landscape`, `portrait` and `social` make its shapes from the same `film.js`; `social` is the
+  phone shape with its words clear of Instagram's buttons and caption. The music is one of the owner's own
+  recordings, which stay out of the repo: `python3 audio/cut-song.py <recording>` (needs numpy and ffmpeg)
+  writes `audio/song.mp3`, which is gitignored, and `render.sh` stops without it. The film shows
   real album covers; `get-covers.py` fetches them into `covers/`, which is gitignored.
-- `compositions/now-spinning/`: how Now Spinning works. Same `render.sh` and `audio/make-audio.py`
+- `compositions/now-spinning/`: how Now Spinning works. Same `render.sh` and `audio/cut-song.py`
   as above. `prepare.cjs` collects the concert photos and photographs the real TV page into `photos/`
   and `tv/`, both gitignored because the screens show real covers. `render.sh` runs it each time; it
-  needs the root `npm ci` and a network connection. The music script needs ffmpeg too. `points.js` holds where the dots
-  sit; `make-points.py` (needs Pillow) writes it.
+  needs the root `npm ci` and a network connection. `points.js` holds where the dots sit; `make-points.py` (needs Pillow) writes it.
 
 ## For AI agents
 

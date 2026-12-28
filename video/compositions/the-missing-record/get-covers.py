@@ -47,7 +47,13 @@ OMD|Architecture & Morality
 OMD|Dazzle Ships
 Thomas Dolby|The Golden Age of Wireless
 The Psychedelic Furs|Mirror Moves
-ABC|The Lexicon of Love""".splitlines()
+ABC|The Lexicon of Love
+Pet Shop Boys|Actually
+U2|The Joshua Tree
+Devo|Freedom of Choice
+The Cult|Love
+Billy Idol|Rebel Yell
+Run-DMC|Raising Hell""".splitlines()
 
 def key(s): return "".join(c for c in unicodedata.normalize("NFKD", s).lower() if c.isalnum())
 def load(name): return json.load(open(os.path.join(DATA, name), encoding="utf-8"))
