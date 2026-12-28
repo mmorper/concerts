@@ -1,7 +1,7 @@
 // Collects the pictures the film uses into photos/ and tv/, which git ignores: album covers stay out of the repo.
 //   node prepare.cjs
-// tv/ is the real Now Spinning screen (public/now-spinning.html) photographed showing each answer in screens.json,
-// which holds what workers/now-spinning's lookup() returned for the three records.
+// tv/ is the real Now Spinning screen (public/now-spinning.html) photographed showing the answer in screens.json,
+// which holds what workers/now-spinning's lookup() returned for the record.
 // The owner says "Hold Me Now" was also played on 1985-11-02, a night with no setlist in the archive, so that night was
 // added to the song before asking.
 const fs = require("fs"), http = require("http"), path = require("path"), puppeteer = require("puppeteer");

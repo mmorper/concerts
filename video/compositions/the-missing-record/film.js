@@ -1,6 +1,6 @@
 /* "The missing record": one film, two shapes. index.html is landscape; render.sh swaps its sides for the phone.
    Every position comes from the layout for that shape (L); every time is shared. Times are
-   written at 96 bpm (0.625 s a beat) and the whole film plays at 112, the tempo audio/make-audio.py is in.
+   written at 96 bpm (0.625 s a beat) and the whole film plays at the page's data-bpm, the tempo of audio/song.mp3.
    The opening, which says what Now Spinning is, comes before all of that: OPEN beats, in real seconds. */
 (() => {
   const root = document.getElementById("root");
@@ -8,33 +8,47 @@
   // The phone layout keeps words and buttons between y 220 and 1470, clear of app buttons and captions.
   const L = tall
     ? {
-        shelf: { rows: 4, margin: 60, top: 800, h: 230, gap: 46, hole: 98 },
+        wall: { left: 60, top: 800, size: 224, stepX: 246, stepY: 252, gap: [1, 1], rows: [[21, 8, 26, 2], [45, 44, 19], [42, 27, 18, 43], [41, 22, 46, 38]] }, lift: 660,
         title: [80, 288, 980, 112, "left"], titleB: [80, 427, 920, 54, "left"], deck0: [300, 1180, 480], tv0: [90, 625, 900],
-        cap1: [80, 290, 920, 108, "left"], cap1b: [80, 565, 920, 60, "left"],
+        cap1: [80, 290, 920, 98, "left"], cap1b: [80, 530, 920, 60, "left"],
         disc: [40, 680, 860], arm: [980, 730, 580, 16, -5],
-        cap2: [80, 290, 760, 112, "left"], cap2b: [80, 555, 860, 54, "left"],
+        cap2: [80, 290, 820, 112, "left"], cap2b: [80, 555, 860, 54, "left"],
         core: [540, 396, 350], spread: [430, 246],
         cap3: [80, 884, 940, 80, "left"], clues: [84, 1080, 76, 50],
-        tv: [40, 380, 1000], cap4: [80, 1080, 920, 100, "left"], cap4b: [80, 1330, 920, 54, "left"],
+        tv: [40, 380, 1000], cap4: [80, 1080, 920, 92, "left"], cap4b: [80, 1330, 920, 54, "left"],
         ask: [335, 395, 410], cap5: [0, 288, 1080, 72, "center"], remote: [457, 1260, 1.1],
-        rec: [0, 330, 1080, 170], 
-        big: [80, 220, 400], cap7: [80, 716, 940, 80, "left"], cap7b: [80, 915, 920, 56, "left"], nights: [80, 1050, 84, 52, 170],
+        rec: [90, 330, 900, 116],
+        big: [80, 220, 400], cap7: [80, 716, 940, 80, "left"], cap7b: [80, 900, 920, 52, "left"], nights: [80, 1064, 80, 50, 165],
         ring: [540, 860, 490], close: [0, 765, 1080, 108, "center"], bye: [0, 918, 1080, 53, "center"], credit: [1070, 32],
       }
     : {
-        shelf: { rows: 2, margin: 120, top: 470, h: 250, gap: 60, hole: 141 },
+        wall: { left: 80, top: 440, size: 236, stepX: 254, stepY: 282, gap: [1, 3], rows: [[21, 8, 26, 2, 42, 27, 18], [45, 41, 43, 19, 44, 22]] }, lift: 260,
         title: [0, 90, 1920, 116, "center"], titleB: [0, 248, 1920, 52, "center"], deck0: [170, 400, 560], tv0: [870, 410, 900],
-        cap1: [0, 130, 1920, 100, "center"], cap1b: [0, 290, 1920, 62, "center"],
+        cap1: [0, 130, 1920, 90, "center"], cap1b: [0, 272, 1920, 62, "center"],
         disc: [860, 70, 940], arm: [1830, 120, 628, 11, -6],
         cap2: [120, 370, 760, 116, "left"], cap2b: [120, 660, 700, 52, "left"],
         core: [1330, 540, 430], spread: [470, 430],
-        cap3: [120, 190, 640, 88, "left"], clues: [124, 520, 88, 48],
+        cap3: [120, 230, 640, 80, "left"], clues: [124, 480, 88, 48],
         tv: [370, 40, 1180], cap4: [0, 816, 1920, 88, "center"], cap4b: [0, 926, 1920, 48, "center"],
         tv5: [120, 56, 1240], cap5: [120, 872, 1300, 92, "left"], remote: [1560, 240, 1.15],
-        rec: [0, 160, 1920, 160], 
-        big: [150, 190, 700], cap7: [970, 200, 850, 76, "left"], cap7b: [970, 400, 850, 50, "left"], nights: [970, 530, 92, 46, 160],
+        rec: [0, 160, 1920, 130],
+        big: [150, 190, 700], cap7: [970, 200, 850, 76, "left"], cap7b: [970, 400, 850, 50, "left"], nights: [970, 565, 84, 46, 160],
         ring: [960, 540, 460], close: [0, 428, 1920, 100, "center"], bye: [0, 572, 1920, 49, "center"], credit: [718, 30],
       };
+
+  // The social version is the phone shape with its words moved: Instagram's own buttons and caption cover the top 14%,
+  // the bottom 35% and 6% at each side (Meta's figures), so everything to read stays within x 65 to 1015, y 269 to 1248,
+  // and left of x 930 low down, where the like and share buttons sit. Pictures may run outside.
+  if (root.dataset.shape === "social") Object.assign(L, {
+    wall: { ...L.wall, top: 780 }, lift: 640,
+    title: [80, 342, 900, 108, "left"], titleB: [80, 478, 900, 52, "left"], deck0: [330, 1190, 420], tv0: [115, 680, 850],
+    cap1: [80, 342, 900, 96, "left"], cap1b: [80, 576, 850, 56, "left"],
+    disc: [40, 705, 860], arm: [980, 755, 580, 16, -5], cap2: [80, 342, 820, 104, "left"], cap2b: [80, 582, 860, 54, "left"],
+    core: [540, 330, 290], spread: [430, 190], cap3: [80, 731, 900, 80, "left"], clues: [84, 930, 64, 46],
+    tv: [70, 290, 940], cap4: [80, 930, 900, 90, "left"], cap4b: [80, 1160, 900, 52, "left"],
+    ask: [370, 440, 340], askTop: 800, cap5: [0, 342, 1080, 72, "center"], remote: [457, 1205, 1.1], rec: [90, 342, 900, 116],
+    big: [80, 280, 300], cap7: [80, 676, 900, 76, "left"], cap7b: [80, 852, 900, 50, "left"], nights: [80, 1000, 62, 46, 150],
+  });
 
   // ── Building blocks ────────────────────────────────────────────────────────────
   const rng = (a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -50,6 +64,8 @@
     `<span class="mk"><svg viewBox="-50 -50 100 100"><circle class="mr" r="44" fill="none" stroke="#c4b5fd" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="82 18"/><circle class="md" r="13" fill="#f472b6"/></svg></span><span class="w">Now</span> <span class="w">Spinning</span>`, "h");
   // The small label over a scene's main words, also shared: it says what the scene is about.
   const label = ([x, y, w, , align], text) => el(root, `left:${x}px;top:${y - (tall ? 66 : 56)}px;width:${w}px;font-size:${tall ? 34 : 30}px;text-align:${align}`, text, "eb");
+  // Every line says who does what, for people who have never heard of any of this:
+  // Now Spinning figures things out, the TV shows and asks, and the archive holds the concert nights.
   const HUE = 308;  // the TV app's colour for The Hurting, on the record's label
   // Real covers, from get-covers.py. 00 is The Hurting.
   const art = (i) => `<img src="covers/${String(i).padStart(2, "0")}.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;
@@ -72,21 +88,21 @@
   const ringArc = `<g class="rg">${[[20, 0.13, "#c4b5fd"], [9.6, 0.26, "#c4b5fd"], [4, 1, "#e9e2ff"]].map(([sw, o, c]) => `<path pathLength="1000" d="${ringD}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-opacity="${o}" stroke-linecap="round" stroke-dasharray="1000 1100"/>`).join("")}</g>`;
   const sky = el(root, "inset:0;opacity:0", `<svg width="${W}" height="${H}">${pts.map((p) => near(p).map((q) => `<line class="ln" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#6366f1" stroke-width="2" stroke-opacity=".5"/>`).join("")).join("")}${pts.map((p) => `<circle class="st" cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="${p[3]}"/>`).join("")}</svg>`);
 
-  // The shelf: 228 albums, one of them missing.
-  const COUNT = 228, S = L.shelf, per = COUNT / S.rows, step = (W - 2 * S.margin) / per;
-  const shelf = el(root, "inset:0");
-  const spineR = rng(7), spines = [];
-  let slot;
-  for (let i = 0; i < COUNT; i++) {
-    const row = Math.floor(i / per), h = Math.round(S.h * (0.88 + spineR() * 0.12)), hu = Math.floor(185 + spineR() * 160);
-    const x = S.margin + (i % per) * step, y = S.top + row * (S.h + S.gap) + S.h - h;
-    if (i === S.hole) { slot = { x, y, w: step - 2, h }; continue; }
-    const s = el(shelf, box(x, y, step - 3, h) + `background:linear-gradient(90deg,hsl(${hu},45%,20%),hsl(${hu},50%,38%) 45%,hsl(${hu},45%,22%))`, "", "sp");
-    s.dataset.near = Math.max(0, 1 - Math.abs(i - S.hole) / 7);
-    spines.push(s);
-  }
-  for (let r = 0; r < S.rows; r++) el(shelf, box(0, S.top + r * (S.h + S.gap) + S.h, W, 4) + "background:rgba(255,255,255,.22)");
-  const gap = el(shelf, box(slot.x, slot.y, slot.w, slot.h) + "background:linear-gradient(transparent,#c4b5fd);box-shadow:0 0 60px 12px rgba(196,181,253,.5)");
+  // The shelf: some of our records, covers facing out. One row is a record short: its records move apart to open a space.
+  const wall = L.wall, [gapRow, gapCol] = wall.gap, shelf = el(root, "inset:0"), records = [], apart = [];
+  const spot = (r, c) => box(wall.left + c * wall.stepX, wall.top + r * wall.stepY, wall.size, wall.size);
+  wall.rows.forEach((row, r) => {
+    row.forEach((n, c) => {
+      const right = r === gapRow && c >= gapCol;
+      const s = el(shelf, spot(r, right ? c + 1 : c) + "border-radius:4px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.45)", art(n), "sp");
+      s.dataset.near = r === gapRow && (c === gapCol - 1 || c === gapCol) ? 1 : 0;
+      if (r === gapRow) apart.push([s, right ? -0.5 : 0.5]);
+      records.push(s);
+    });
+    el(shelf, box(0, wall.top + r * wall.stepY + wall.size, W, 5) + "background:rgba(255,255,255,.22)");
+  });
+  const slot = { x: wall.left + gapCol * wall.stepX, y: wall.top + gapRow * wall.stepY, w: wall.size, h: wall.size };
+  const gap = el(shelf, spot(gapRow, gapCol) + "border-radius:6px;border:6px dashed #e9e2ff;background:rgba(196,181,253,.16);box-shadow:0 0 60px 8px rgba(196,181,253,.55)");
   const flash = el(shelf, box(slot.x + slot.w / 2 - 260, slot.y + slot.h / 2 - 260, 520, 520) + "border-radius:50%;background:radial-gradient(closest-side,rgba(233,226,255,.9),rgba(196,181,253,.35) 40%,transparent)");
 
   // The record on the turntable.
@@ -126,13 +142,13 @@
   const col = "left:930px;top:150px;width:930px;height:800px";
   const now = el(screen, col,
     `<div class="k" style="font-size:26px;left:36px">NOW SPINNING</div><div class="dot" style="left:0;top:8px;width:18px;height:18px;border-radius:50%;background:#f472b6"></div>
-     <div class="h" style="top:62px;font-size:112px">Change</div><div style="top:214px;font-size:44px;font-weight:600">Tears for Fears</div>
+     <div class="h" style="top:62px;font-size:112px">Pale Shelter</div><div style="top:214px;font-size:44px;font-weight:600">Tears for Fears</div>
      <div class="offer" style="top:330px;width:930px;height:200px"><div class="b on" style="left:0;top:0;width:370px;height:96px;font-size:41px">Add to collection</div><div style="left:0;top:128px;font-size:48px;white-space:nowrap">New record? Looks like The Hurting.</div></div>`);
   const askHtml = `<div style="font-size:42px;font-weight:600;color:#c4b5fd">Add this to your collection?</div><div class="h" style="top:72px;font-size:112px;white-space:nowrap">The Hurting</div>
      <div style="top:222px;font-size:44px;font-weight:600">Tears for Fears</div><div class="i" style="top:282px;font-size:34px">1983</div><div class="i" style="top:380px;font-size:46px;white-space:nowrap">It isn’t in your Discogs collection.</div>
      <div class="b on addit" style="top:500px;left:0;width:190px;height:92px;font-size:36px">Add it</div><div class="b" style="top:500px;left:220px;width:210px;height:92px;font-size:36px">Not now</div><div class="b" style="top:500px;left:460px;width:220px;height:92px;font-size:36px">Not quite</div>`;
   const ask = tall
-    ? el(root, "left:0;top:840px;width:1080px;height:400px", `<div style="width:1080px;text-align:center;font-size:50px;font-weight:600;color:#c4b5fd">Add this to your collection?</div><div class="h" style="top:76px;width:1080px;text-align:center;font-size:124px">The Hurting</div><div class="b on addit" style="left:400px;top:258px;width:280px;height:122px;border-radius:61px;font-size:52px">Add it</div>`)
+    ? el(root, `left:0;top:${L.askTop || 840}px;width:1080px;height:400px`, `<div style="width:1080px;text-align:center;font-size:50px;font-weight:600;color:#c4b5fd">Add this to your collection?</div><div class="h" style="top:76px;width:1080px;text-align:center;font-size:124px">The Hurting</div><div class="b on addit" style="left:400px;top:258px;width:280px;height:122px;border-radius:61px;font-size:52px">Add it</div>`)
     : el(screen, col, askHtml);
   const addIt = ask.querySelector(".addit");
 
@@ -145,42 +161,40 @@
 
   // The hero sleeve.
   const hero = el(root, "left:0;top:0;width:620px;height:620px;transform-origin:0 0;border-radius:6px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.6);" , art(0));
-  const shine = el(hero, "inset:0;background:#fff;opacity:0");  // on the shelf it is a white spine
 
-  // The opening: a record playing, and the TV that hears it. Its title look and motion match the Now Spinning film's.
+  // The opening: a record playing, and the TV beside it. Its title look and motion match the Now Spinning film's.
   const intro = el(root, "inset:0");
   const [dx0, dy0, ds0] = L.deck0, [tx0, ty0, tw0] = L.tv0;
-  const waves = Array.from({ length: 6 }, () => el(intro, box(dx0, dy0, ds0, ds0) + "border-radius:50%;border:5px solid #c4b5fd"));
   const deck0 = vinyl(intro, dx0, dy0, ds0);
   const tv0 = el(intro, `left:${tx0}px;top:${ty0}px;width:1920px;height:1080px;transform-origin:0 0`);
   el(tv0, "inset:-26px;border-radius:24px;background:#050409;box-shadow:0 0 260px 40px rgba(124,92,230,.45)");
   el(tv0, "inset:0;background:radial-gradient(60% 55% at 50% 30%,rgba(140,122,224,.28),transparent 70%),linear-gradient(#181334,#1e1b4b 40%,#241253 78%,#2c1660)");
-  const on0 = el(tv0, "inset:0", `<div style="left:120px;top:210px;width:660px;height:660px;border-radius:6px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.6)">${art(20)}</div>
-     <div class="k" style="left:906px;top:330px;font-size:38px;white-space:nowrap">NOW SPINNING</div><div class="dot" style="left:866px;top:342px;width:24px;height:24px;border-radius:50%;background:#f472b6"></div>
-     <div class="h" style="left:866px;top:410px;font-size:150px;white-space:nowrap">Rio</div><div style="left:866px;top:620px;font-size:64px;font-weight:600;white-space:nowrap">Duran Duran</div>`);
-  const c0 = lockup(L.title), c0b = words(L.titleB, "When a record’s on, the TV shows what’s\u00a0playing.", "i");
+  // It shows only the Now Spinning mark, as in that film's opening, so no band but this record's is ever named.
+  const on0 = el(tv0, "inset:0;overflow:hidden;background:radial-gradient(circle at 50% 50%,#7c5ce6 0,#4c36a8 34%,#2a1c6b 68%,#1c1249 100%)",
+    `<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-160 -90 320 180"><circle class="hum" r="46" fill="none" stroke="#e9e2ff" stroke-width="1.6"/><circle r="46" fill="#c4b5fd" fill-opacity=".1"/><circle class="mr" r="40" fill="none" stroke="#e9e2ff" stroke-width="6.4" stroke-linecap="round" pathLength="100" stroke-dasharray="82 18" style="filter:drop-shadow(0 0 7px rgba(196,181,253,.9))"/><circle class="md" r="12" fill="#f472b6" style="filter:drop-shadow(0 0 6px rgba(244,114,182,.9))"/></svg>`);
+  const c0 = words(L.title, "Now Spinning", "h"), c0b = words(L.titleB, "When a record’s on, the TV shows what’s\u00a0playing.", "i");
 
   // The words.
-  const c1 = words(L.cap1, "It has a list of our\u00a0records.", "h"), c1b = words(L.cap1b, "What happens when we play one that isn’t on\u00a0it?", "i");
-  const c2 = words(L.cap2, "We just put it\u00a0on.", "h"), c2b = words(L.cap2b, "Same as any other\u00a0record.", "i");
+  const c1 = words(L.cap1, "Now Spinning keeps a\u00a0list of our\u00a0records.", "h"), c1b = words(L.cap1b, "The new one isn’t on it\u00a0yet.", "i");
+  const c2 = words(L.cap2, "We put the new\u00a0one\u00a0on.", "h"), c2b = words(L.cap2b, "Same as any other\u00a0record.", "i");
   const c3 = words(L.cap3, "Which album has all these\u00a0songs?", "h");
   const [qx, qy, qs, qf] = L.clues;
-  const clues = ["Mad World", "Pale Shelter", "Memories Fade", "Suffer the Children", "Change"].map((t, i) =>
+  const clues = ["Suffer the Children", "Watch Me Bleed", "Change", "Mad World", "Pale Shelter"].map((t, i) =>
     el(root, `left:${qx}px;top:${qy + i * qs}px;font-size:${qf}px;line-height:1.2;font-weight:600;white-space:nowrap;padding-left:${qf * 1.2}px`, `<div class="cd" style="left:0;top:${qf * 0.36}px;width:${qf * 0.5}px;height:${qf * 0.5}px;border-radius:50%;background:#c4b5fd;box-shadow:0 0 26px #c4b5fd"></div>${t}`));
-  const c4 = words(L.cap4, "It thinks this is The\u00a0Hurting.", "h"), c4b = words(L.cap4b, "All it has to go on is the\u00a0sound.", "i");
-  const c5 = words(L.cap5, "It asks us first. We say yes.", "h");
+  const c4 = words(L.cap4, "Now Spinning thinks it’s\u00a0The\u00a0Hurting.", "h"), c4b = words(L.cap4b, "The first Tears for Fears\u00a0album.", "i");
+  const c5 = words(L.cap5, "The TV asks first. We say yes.", "h");
   const eb = {
-    open: label(L.title, "A project at home"), c1: label(L.cap1, "The problem with new records"), c2: label(L.cap2, "Playing a new record"),
-    c3: label(L.cap3, "Working out the album"), c4: label(L.cap4, "After five songs"), c5: label(L.cap5, "Adding it to the list"),
+    open: label(L.title, "A project at home"), c1: label(L.cap1, "A new record"), c2: label(L.cap2, "Playing a new record"),
+    c3: label(L.cap3, "Now Spinning works out the album"), c4: label(L.cap4, "After five songs"), c5: label(L.cap5, "Adding it to the list"),
     rec: label([...L.rec, "center"], "Added to our records"), c7: label(L.cap7, "Tears for Fears, live"), close: label(L.close, "Made for our living room"),
   };
-  const rec = el(root, `left:${L.rec[0]}px;top:${L.rec[1]}px;width:${L.rec[2]}px;font-size:${L.rec[3]}px;text-align:center`, "Record 228", "h");
-  const c7 = words(L.cap7, "Four of their shows are in\u00a0our concert\u00a0archive.", "h"), c7b = words(L.cap7b, "So the TV shows those nights\u00a0too.", "i");
+  const rec = el(root, `left:${L.rec[0]}px;top:${L.rec[1]}px;width:${L.rec[2]}px;font-size:${L.rec[3]}px;text-align:center`, "That makes 228\u00a0records.", "h");
+  const c7 = words(L.cap7, "Four of their shows are in\u00a0our concert\u00a0archive.", "h"), c7b = words(L.cap7b, "When we play the record, the TV shows those nights\u00a0too.", "i");
   const [nx, ny, ns, nf, nw] = L.nights;
   const thread = el(root, box(nx + 8, ny + nf * 0.6, 4, ns * 3) + "background:#c084fc;transform-origin:50% 0");
   const nights = [["1985", "Pacific Amphitheatre"], ["1993", "Universal Amphitheater"], ["2005", "Universal Amphitheater"], ["2022", "Kia Forum"]].map(([y, v], i) =>
     el(root, `left:${nx}px;top:${ny + i * ns}px;font-size:${nf}px;line-height:1.2;white-space:nowrap;width:850px;height:${ns}px`, `<div class="nd" style="left:0;top:${nf * 0.6 - 10}px;width:20px;height:20px;border-radius:50%;background:#c084fc;box-shadow:0 0 24px #c084fc"></div><div style="left:56px;color:#c4b5fd;font-weight:600">${y}</div><div style="left:${56 + nw}px">${v}</div>`));
-  const bye = lockup(L.close), c8 = words(L.bye, "Next time, it’ll know The\u00a0Hurting.", "i");
+  const bye = lockup(L.close), c8 = words(L.bye, "Now it knows The\u00a0Hurting\u00a0too.", "i");
   const ring = el(root, "inset:0", `<svg width="${W}" height="${H}">${ringArc}</svg>`);
   const credit = el(root, `left:0;top:${L.credit[0]}px;width:${W}px;font-size:${L.credit[1]}px;text-align:center;line-height:1.6`, `Now Spinning, part of the Morperhaus Concert Archives<br><b style="font-weight:600;color:#c4b5fd">concerts.morperhaus.org</b>`);
 
@@ -195,14 +209,16 @@
   tl.fromTo(glow, { xPercent: -6 }, { xPercent: 6, duration: 57.5, ease: "sine.inOut" }, 0);
 
   // 0:00 The gap
-  tl.fromTo(spines, { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "back.out(1.3)", stagger: { amount: 1.7 }, immediateRender: true }, 0.1);
+  tl.fromTo(records, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.06, immediateRender: true }, 0.1);
+  // "Isn't on it yet": the records move apart to leave the space.
+  apart.forEach(([s, by]) => tl.fromTo(s, { x: by * wall.stepX }, { x: 0, duration: 0.9, ease: "power3.inOut", immediateRender: true }, 3.2));
   tag(eb.c1, 0.60); say(c1, 0.9); say(c1b, 2.9, 0.07);
-  tl.fromTo(gap, { opacity: 0 }, { opacity: 1, duration: 0.7, immediateRender: true }, 3.9);
+  tl.fromTo(gap, { opacity: 0 }, { opacity: 1, duration: 0.7, immediateRender: true }, 3.6);
   tl.to(gap, { opacity: 0.55, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, 4.6);
   gsap.set(flash, { opacity: 0 });
   hush([eb.c1, c1, c1b], 6.5);
   gsap.set(shelf, { transformOrigin: `${slot.x + slot.w / 2}px ${slot.y + slot.h / 2}px` });
-  tl.to(shelf, { scale: 7, duration: 1.1, ease: "power3.in" }, 6.5);
+  tl.to(shelf, { scale: 4, duration: 1.1, ease: "power3.in" }, 6.5);
   tl.to(shelf, { opacity: 0, duration: 0.4 }, 7.2);
 
   // 0:07 The needle
@@ -241,10 +257,10 @@
     order.slice(i * (N / 5), (i + 1) * (N / 5)).forEach(({ c, dx, dy, rot }, j) =>
       tl.to(c, { x: tall ? (dx < 0 ? -700 : 700) : dx * 420, y: tall ? Math.min(0, dy) * 420 - 60 : dy * 420 + 160, rotation: rot * 4, opacity: 0, scale: 0.7, duration: 0.85, ease: "power2.in" }, at + 0.05 + j * 0.03));
   });
-  // The fifth song settles it.
+  // The fifth song settles it: the sleeve lands on beat 44 of the film, where the music lifts.
   gsap.set(hero, { ...heroAt([cx - cs / 2, cy - cs / 2, cs]), opacity: 0 });
-  tl.fromTo(hero, { x: cx - cs / 2 - cs * 0.9 }, { x: cx - cs / 2, duration: 0.8, ease: "power3.out", immediateRender: false }, 20.3);
-  tl.to(hero, { opacity: 1, duration: 0.3 }, 20.3);
+  tl.fromTo(hero, { x: cx - cs / 2 - cs * 0.9 }, { x: cx - cs / 2, duration: 0.45, ease: "power2.in", immediateRender: false }, 19.57);
+  tl.to(hero, { opacity: 1, duration: 0.2 }, 19.57);
   hush([eb.c3, c3, ...clues], 22.0);
 
   // 0:22 The hunch
@@ -291,28 +307,25 @@
   hush([eb.c5, c5, remote, ask], 35.45, 0.4);
   if (!tall) tl.to(tv, { opacity: 0, scale: (L.tv5[2] / 1920) * 0.94, duration: 0.5, ease: "power2.in" }, 35.45);
 
-  // The record leaves the screen, turns edge on, and drops into the gap. The press has already added it.
+  // The record leaves the screen, and drops into the gap. The press has already added it.
   tag(eb.rec, 35.75);
-  const lift = [slot.x + slot.w / 2 - 190, tall ? 340 : 40, 380];
+  const lift = [slot.x + slot.w / 2 - 140, L.lift, 280];
   tl.to(hero, { ...heroAt(lift), duration: 0.95, ease: "power3.inOut" }, 35.35);
   tl.set(shelf, { scale: 1, y: 160 }, 35.4);
   tl.to(shelf, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 35.6);
   tl.set(gap, { opacity: 0.9 }, 35.4);
   tl.to(hero, { x: slot.x, scaleX: slot.w / 620, scaleY: slot.h / 620, y: lift[1] + 40, duration: 0.6, ease: "power2.inOut" }, 36.4);
-  tl.to(shine, { opacity: 0.9, duration: 0.2 }, 36.85);
   tl.to(hero, { y: slot.y, duration: 0.42, ease: "power3.in" }, 37.08);
   tl.set(gap, { opacity: 0 }, 37.5);
   tl.fromTo(flash, { opacity: 1, scale: 0.4 }, { opacity: 0, scale: 2.4, duration: 1.4, ease: "power2.out", immediateRender: false }, 37.5);
   tl.to(shelf, { y: 9, duration: 0.07, yoyo: true, repeat: 1 }, 37.5);
-  spines.filter((s) => +s.dataset.near > 0).forEach((s) => tl.fromTo(s, { y: 0 }, { y: -26 * s.dataset.near, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 37.52 + (1 - s.dataset.near) * 0.12));
-  tl.to(shine, { opacity: 0.5, duration: 2.2 }, 37.9);
+  records.filter((s) => +s.dataset.near > 0).forEach((s) => tl.fromTo(s, { y: 0 }, { y: -26, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 37.52));
   show(rec, 37.5, { scale: 0.8 }, { scale: 1, duration: 0.7, ease: "back.out(1.8)" });
   hush([eb.rec, rec], 42.1);
 
   // 0:42 The surprise
   tl.to(shelf, { opacity: 0, duration: 0.6 }, 42.3);
   tl.to(hero, { ...heroAt(L.big), duration: 1.2, ease: "power3.inOut" }, 42.3);
-  tl.to(shine, { opacity: 0, duration: 0.2 }, 42.3);
   tag(eb.c7, 42.80); say(c7, 43.1); say(c7b, 44.4);
   tl.fromTo(thread, { scaleY: 0 }, { scaleY: 1, duration: 1.875, ease: "none", immediateRender: true }, 45);
   nights.forEach((n, i) => {
@@ -325,34 +338,36 @@
 
   window.__timelines = window.__timelines || {};
   const film = gsap.timeline({ paused: true });
-  tl.paused(false).timeScale(112 / 96);
-  const BEAT = 60 / 112, OPEN = 12 * BEAT;
+  const bpm = +root.dataset.bpm || 112;
+  tl.paused(false).timeScale(bpm / 96);
+  const BEAT = 60 / bpm, OPEN = 12 * BEAT;
   film.add(tl, OPEN);
   const up = (nodes, at, gap) => film.fromTo(nodes, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: gap, immediateRender: true }, at);
   const sayName = (node, at, until) => {
-    up(node.querySelectorAll(".w"), at + 0.15, 0.12);
-    film.fromTo(node.querySelector(".mk"), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)", immediateRender: true }, at);
+    up(node.querySelectorAll(".w"), at + 0.15, 0.12); spinMark(node, at, until);
+  };
+  const spinMark = (node, at, until) => {
+    if (node.querySelector(".mk")) film.fromTo(node.querySelector(".mk"), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)", immediateRender: true }, at);
     film.fromTo(node.querySelector(".mr"), { rotation: 0, svgOrigin: "0 0" }, { rotation: 200 * (until - at), svgOrigin: "0 0", duration: until - at, ease: "none" }, at);
     film.fromTo(node.querySelector(".md"), { scale: 1, svgOrigin: "0 0" }, { scale: 1.25, svgOrigin: "0 0", duration: BEAT / 2, repeat: 2 * Math.floor((until - at) / BEAT) - 3, yoyo: true, ease: "sine.inOut" }, at + BEAT);
   };
   const tagIn = (node, at) => film.fromTo(node, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none", immediateRender: true }, at);
-  tagIn(eb.open, 0); sayName(c0, 0.1, OPEN); up(c0b.querySelectorAll(".w"), 1.1, 0.08);
+  tagIn(eb.open, 0); up(c0.querySelectorAll(".w"), 0.25, 0.12); spinMark(on0, 0, OPEN); up(c0b.querySelectorAll(".w"), 1.1, 0.08);
   film.fromTo(deck0.wrap, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out", immediateRender: true }, 0.05);
   film.fromTo(deck0.disc, { rotation: 0 }, { rotation: 200 * OPEN, duration: OPEN, ease: "none", immediateRender: true }, 0);
   film.fromTo(tv0, { opacity: 0, scale: (tw0 / 1920) * 0.94 }, { opacity: 1, scale: tw0 / 1920, duration: 0.7, ease: "power3.out", immediateRender: true }, 2 * BEAT);
-  waves.forEach((w, i) => film.fromTo(w, { opacity: 0.7, scale: 1 }, { opacity: 0, scale: 2.3, duration: 1.3, ease: "power2.out", immediateRender: false }, (2 + i * 1.5) * BEAT));
-  gsap.set(waves, { opacity: 0 });
-  film.fromTo(on0, { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: true }, 2);
+  film.fromTo(on0, { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: true }, 2 * BEAT);
+  for (let i = 0; i < 4; i++) film.fromTo(on0.querySelector(".hum"), { attr: { r: 46 }, opacity: 0.55 }, { attr: { r: 84 }, opacity: 0, duration: 0.95, ease: "power1.out", immediateRender: i === 0 }, (4 + i * 2) * BEAT);
   film.to([intro, eb.open, c0, c0b], { opacity: 0, duration: 0.5, ease: "power1.in" }, OPEN - 0.6);
   film.fromTo(shelf, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: true }, OPEN - 0.1);
 
-  // The close, the last seven seconds: the same shot as the Now Spinning film's.
-  const END = +root.dataset.duration, C = END - 7;
+  // The close, from beat 92: the same shot as the Now Spinning film's.
+  const END = +root.dataset.duration, C = 92 * BEAT;
   gsap.set(sky, { opacity: 0.34 });
   film.fromTo(sky.querySelectorAll(".st"), { x: (i) => rcx - pts[i][0], y: (i) => rcy - pts[i][1], opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1.5, ease: "power3.out", stagger: { amount: 0.3 }, immediateRender: true }, C + 0.1);
   film.fromTo(sky.querySelectorAll(".ln"), { opacity: 0 }, { opacity: 1, duration: 1.2, stagger: { amount: 0.8 }, immediateRender: true }, C + 1.2);
   film.fromTo(ring.querySelectorAll("path"), { strokeDashoffset: 1050 }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.out", immediateRender: true }, C);
-  film.fromTo(ring.querySelector(".rg"), { rotation: 0, svgOrigin: `${rcx} ${rcy}` }, { rotation: 400, svgOrigin: `${rcx} ${rcy}`, duration: 7, ease: "none", immediateRender: true }, C);
+  film.fromTo(ring.querySelector(".rg"), { rotation: 0, svgOrigin: `${rcx} ${rcy}` }, { rotation: 57 * (END - C), svgOrigin: `${rcx} ${rcy}`, duration: END - C, ease: "none", immediateRender: true }, C);
   tagIn(eb.close, C); sayName(bye, C + 0.2, END); up(c8.querySelectorAll(".w"), C + 1.2, 0.1);
   film.fromTo(credit, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", immediateRender: true }, C + 2.2);
   window.__timelines[root.dataset.compositionId] = film;

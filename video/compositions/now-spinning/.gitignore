@@ -1,3 +1,5 @@
 .hyperframes/
 photos/
 tv/
+# recordings are never committed
+audio/song.*

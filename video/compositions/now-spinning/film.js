@@ -1,35 +1,47 @@
 /* "Now Spinning": one film, two shapes. Every position comes from the layout for the shape (L);
-   every time is shared, in seconds at 120 bpm, so each half second is a beat of audio/make-audio.py. */
+   every time is shared, in seconds at 120 bpm, so each half second is a beat. The page's data-bpm plays it at the song's tempo. */
 (() => {
   const root = document.getElementById("root");
   const W = +root.dataset.width, H = +root.dataset.height, tall = H > W;
   const L = tall
     ? {
-        ask: [80, 226, 960, 104, "left"], when0: [80, 462, 920, 54, "left"], title: [80, 226, 960, 112, "left"], line: [80, 365, 920, 50, "left"], tv0: [130, 590, 820], disc0: [499, 1335, 215],
+        ask: [80, 226, 960, 104, "left"], when0: [80, 586, 920, 54, "left"], title: [80, 226, 960, 112, "left"], line: [80, 365, 920, 50, "left"], tv0: [130, 590, 820], disc0: [499, 1335, 215], solo: [483, 1090, 300],
         disc: [466, 1080, 380], cap1: [80, 230, 920, 150, "left"],
         disc2: [0, 1540, 560], amp: 150, wavy: 0.058, flow: 230, ticks: [80, 790, 920], cap2: [80, 300, 940, 112, "left"],
-        cap3: [80, 300, 920, 108, "left"], cloud: [60, 1090, 960, 330], name: [70, 960, 940], artist: [0, 1210, 1080, 58, "center"],
+        cap3: [80, 300, 920, 92, "left"], cloud: [60, 1090, 960, 330], name: [70, 960, 940], artist: [0, 1210, 1080, 58, "center"],
         cap4: [80, 230, 940, 80, "left"], axis: 1410, col: 24,
         year: [70, 700, 330], when: [80, 1175, 56], base: 1120,
         photo: [0, 0, 1080, 1920], fade: "linear-gradient(#000 60%,transparent 96%)", year2: [70, 980, 330], when2: [80, 1452, 56], cap6: [80, 1536, 920, 62, "left"], base2: 1400,
-        tv: [40, 700, 1000], push: [-928, 700, 2040], art: [308, 236, 464], cap7: [80, 230, 920, 96, "left"],
-        cap8: [80, 210, 920, 92, "left"], three: [[295, 480, 490], [295, 875, 490], [295, 1270, 490]], lab: 48,
+        tv: [40, 700, 1000], push: [-928, 700, 2040], art: [308, 236, 464], cap7: [80, 230, 920, 88, "left"], cap7b: [80, 450, 920, 50, "left"],
         ring: [540, 860, 490], close: [0, 765, 1080, 108, "center"], bye: [0, 915, 1080, 46, "center"], credit: [1070, 32],
         from1: [80, 690], from2: [80, 970], eb: [34, 66],
       }
     : {
-        ask: [0, 104, 1920, 116, "center"], when0: [0, 262, 1920, 52, "center"], title: [0, 104, 1920, 116, "center"], line: [0, 262, 1920, 50, "center"], tv0: [960, 420, 800], disc0: [470, 675, 250],
+        ask: [0, 128, 1920, 80, "center"], when0: [0, 262, 1920, 52, "center"], title: [0, 104, 1920, 116, "center"], line: [0, 262, 1920, 50, "center"], tv0: [960, 420, 800], disc0: [470, 675, 250], solo: [908, 690, 268],
         disc: [1215, 545, 430], cap1: [110, 390, 620, 126, "left"],
         disc2: [60, 1160, 620], amp: 160, wavy: 0.046, flow: 330, ticks: [560, 940, 1240], cap2: [760, 150, 1100, 100, "left"],
         cap3: [120, 130, 1100, 112, "left"], cloud: [120, 730, 1680, 300], name: [360, 440, 1200], artist: [0, 740, 1920, 54, "center"],
         cap4: [120, 130, 1740, 80, "left"], axis: 850, col: 34,
         year: [220, 290, 420], when: [350, 905, 48], base: 860,
         photo: [670, 0, 1250, 1080], fade: "linear-gradient(90deg,transparent,#000 46%)", year2: [120, 330, 330], when2: [350, 905, 48], cap6: [120, 170, 620, 62, "left"], base2: 860,
-        tv: [330, 50, 1260], push: [220, 0, 1480], cap7: [0, 934, 1920, 72, "center"],
-        cap8: [0, 170, 1920, 88, "center"], three: [[70, 420, 570], [675, 420, 570], [1280, 420, 570]], lab: 44,
+        tv: [330, 50, 1260], push: [270, 0, 1380], cap7: [0, 874, 1920, 66, "center"], cap7b: [0, 972, 1920, 44, "center"],
         ring: [960, 540, 460], close: [0, 428, 1920, 100, "center"], bye: [0, 574, 1920, 44, "center"], credit: [718, 30],
         from1: [236, 316], from2: [120, 100], eb: [30, 56],
       };
+  // The social version is the phone shape with its words moved: Instagram's own buttons and caption cover the top 14%,
+  // the bottom 35% and 6% at each side (Meta's figures), so everything to read stays within x 65 to 1015, y 269 to 1248,
+  // and left of x 930 low down, where the like and share buttons sit. Pictures may run outside.
+  const social = root.dataset.shape === "social";
+  if (social) Object.assign(L, {
+    ask: [80, 342, 900, 100, "left"], when0: [80, 686, 900, 54, "left"], title: [80, 342, 900, 108, "left"], line: [80, 478, 900, 50, "left"], tv0: [190, 670, 700], disc0: [504, 1300, 190], solo: [497, 1080, 225],
+    disc: [475, 1075, 340], cap1: [80, 342, 900, 140, "left"],
+    disc2: [0, 1500, 560], ticks: [80, 770, 900], cap2: [80, 342, 900, 104, "left"],
+    cap3: [80, 342, 900, 90, "left"], cloud: [60, 920, 960, 330], name: [80, 800, 860], artist: [0, 1030, 1080, 58, "center"],
+    cap4: [80, 342, 900, 76, "left"], axis: 1130,
+    year: [70, 670, 330], when: [80, 1145, 56], base: 1090, from1: [80, 660],
+    photo: [0, -200, 1080, 1920], year2: [70, 718, 270], when2: [80, 1096, 50], cap6: [80, 1168, 850, 56, "left"], base2: 1062, from2: [80, 695],
+    tv: [70, 725, 940], push: [-929, 360, 2130], art: [775, 402, 225], cap7: [80, 342, 900, 88, "left"], cap7b: [80, 554, 900, 48, "left"],
+  });
   const V = "#c4b5fd", PINK = "#f472b6", PALE = "#e9e2ff";
 
   // ── Building blocks ────────────────────────────────────────────────────────────
@@ -110,7 +122,7 @@
   let web = "";
   hubs.forEach((a, i) => { for (let j = i + 1; j < Math.min(44, i + 5); j++) if (dotR() < 0.42) web += `<line class="wb" x1="${a[0]}" y1="${a[1]}" x2="${hubs[j][0]}" y2="${hubs[j][1]}" stroke="${V}" stroke-width="2" stroke-opacity=".45"/>`; });
   const net = svg(root, web);
-  const colX = (k) => (tall ? 90 + (k / 103) * 900 : 140 + (k / 103) * 1640), stepY = tall ? 34 : 34;
+  const colX = (k) => (tall ? 90 + (k / 103) * (social ? 800 : 900) : 140 + (k / 103) * 1640), stepY = tall ? 34 : 34;
   const SHOW = shows.map(([d, k, n]) => [colX(k), L.axis - (n - 1) * stepY - 12]);
   const at = (d) => shows.findIndex((s) => s[0] === d);
   // Which dot becomes which concert: spread them across the name so the flight is even.
@@ -123,12 +135,12 @@
   });
   const title = el(root, `left:${nx}px;top:${ny}px;width:${nw + 60}px;font-size:${em * nw}px;line-height:1.333;letter-spacing:0;white-space:nowrap`, "Hold Me Now", "h");
   const artist = words(L.artist, "Thompson Twins", "i");
-  const A = SHOW[at("1984-05-12")], M = SHOW[at("1985-11-02")], B = SHOW[at("2026-09-16")], top = tall ? 640 : 330;
+  const A = SHOW[at("1984-05-12")], M = SHOW[at("1985-11-02")], B = SHOW[at("2026-09-16")], top = social ? 730 : tall ? 640 : 330;
   const halo = [A, M, B].map(([x, y]) => el(root, box(x - 60, y - 60, 120, 120) + `border-radius:50%;background:radial-gradient(closest-side,#fff 0 22%,rgba(196,181,253,.55) 26%,transparent)`));
   // From the first night to the second, right beside it, and from there across to the third.
   const bow = (P, Q, h, u) => `M${P}C${P[0] + (Q[0] - P[0]) * u} ${h} ${Q[0] - (Q[0] - P[0]) * u} ${h} ${Q}`;
   const link = svg(root, thread("hop", bow(A, M, Math.min(A[1], M[1]) - 90, 0.05), 4) + thread("link", bow(M, B, top, 0.16), 4));
-  const yr = [["1984", A[0], tall ? "left" : "center"], ["2026", B[0], tall ? "right" : "center"]].map(([t, x, al]) => el(root, `left:${tall ? (al === "left" ? 80 : 700) : x - 150}px;top:${L.axis + 34}px;width:300px;text-align:${al};font-size:${tall ? 50 : 42}px;font-weight:600`, t));
+  const yr = [["1984", A[0], tall ? "left" : "center"], ["2026", B[0], tall ? "right" : "center"]].map(([t, x, al]) => el(root, `left:${tall ? (al === "left" ? 80 : social ? 610 : 700) : x - 150}px;top:${L.axis + 34}px;width:300px;text-align:${al};font-size:${tall ? 50 : 42}px;font-weight:600`, t));
 
   // 1984, 1985, the race, and Glasgow.
   const [px, py, pw, ph] = L.photo;
@@ -157,28 +169,24 @@
   const part = (x, y, w, h) => el(screen, box(x, y, w, h) + `background:url(tv/hold.jpg) ${-x}px ${-y}px/1920px 1080px`);
   const sleeve = part(20, 60, 860, 790), songP = part(900, 140, 1000, 320), rule = part(900, 460, 1000, 68), count = part(900, 528, 205, 300), story = part(1105, 528, 795, 145), nights = part(1105, 673, 795, 180), strip = part(60, 851, 1000, 200), brand = part(1500, 930, 400, 120);
   const thumb = [120, 874, 104, 130];
-  const three = L.three.map(([x, y, w], i) => {
-    const t = el(root, `left:${x}px;top:${y}px;width:${w}px;height:${(w * 9) / 16}px;transform-origin:50% 50%`, `<div style="inset:-8px;border-radius:10px;background:#050409;box-shadow:0 0 110px rgba(124,92,230,.45)"></div><div style="inset:0;background:url(tv/${["hold", "ring", "none"][i]}.jpg) 0 0/cover"></div>`);
-    const l = el(root, `left:${x}px;top:${y + (w * 9) / 16 + (tall ? 14 : 46)}px;width:${w}px;text-align:center;font-size:${L.lab}px;font-weight:600`, ["Heard it three times", "Heard it six times", "Haven\u2019t seen live yet"][i]);
-    return [t, l];
-  });
 
   // The opening, shared in shape with "The missing record": the everyday question first, then the name and what it does.
-  const e00 = eyebrow(L.ask, "AT HOME, WITH A RECORD ON"), q0 = words(L.ask, "Didn\u2019t we see them\u00a0live?"), q1 = words(L.when0, "And when was that?", "i");
+  const e00 = eyebrow(L.ask, "AT HOME, WITH A RECORD ON"), q0 = words(L.ask, "How many times have we heard this song\u00a0live?"), q1 = words(L.when0, "Between the two of\u00a0us.", "i");
   const e0 = eyebrow(L.title, "A PROJECT AT HOME");
-  const c0 = lockup(L.title), c00 = words(L.line, "When we play a record, the TV tells us if we\u2019ve heard that song\u00a0live.", "i");
+  const c0 = words(L.title, "Now Spinning"), c00 = words(L.line, "When we play a record, the TV tells us if we\u2019ve heard that song\u00a0live.", "i");
   const [vx, vy, vw] = L.tv0, vh = (vw * 9) / 16, [ox, oy, or] = L.disc0;
   const tv0 = el(root, box(vx, vy, vw, vh), `<div style="inset:-12px;border-radius:14px;background:#050409"></div>`);
-  const on0 = el(tv0, "inset:0;box-shadow:0 0 150px 24px rgba(124,92,230,.5);background:url(tv/ring.jpg) 0 0/cover");
+  // The first time we see the TV it shows only the Now Spinning mark. What it says about a record is kept for the end.
+  const on0 = el(tv0, "inset:0;overflow:hidden;background:radial-gradient(circle at 50% 50%,#7c5ce6 0,#4c36a8 34%,#2a1c6b 68%,#1c1249 100%);box-shadow:0 0 150px 24px rgba(124,92,230,.5)",
+    `<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-160 -90 320 180"><circle class="hum" r="46" fill="none" stroke="${PALE}" stroke-width="1.6"/><circle r="46" fill="#c4b5fd" fill-opacity=".1"/><circle class="mr" r="40" fill="none" stroke="${PALE}" stroke-width="6.4" stroke-linecap="round" pathLength="100" stroke-dasharray="82 18" style="filter:drop-shadow(0 0 7px rgba(196,181,253,.9))"/><circle class="md" r="12" fill="${PINK}" style="filter:drop-shadow(0 0 6px rgba(244,114,182,.9))"/></svg>`);
 
   // The words.
   const c1 = words(L.cap1, "We put a record\u00a0on."), e1 = eyebrow(L.cap1, "HOW IT STARTS");
-  const c2 = words(L.cap2, "It only needs twelve seconds of the\u00a0song."), e2 = eyebrow(L.cap2, "AS THE RECORD PLAYS");
-  const c3 = words(L.cap3, "It works out what\u2019s\u00a0playing."), e3 = eyebrow(L.cap3, "NAMING THE SONG");
-  const c4 = words(L.cap4, "Every dot is a concert one or both of us went\u00a0to.\nThis song was played at three of\u00a0them."), e4 = eyebrow(L.cap4, "LOOKING THROUGH OUR CONCERT ARCHIVE");
+  const c2 = words(L.cap2, "Twelve seconds of the song is all it\u00a0takes."), e2 = eyebrow(L.cap2, "AS THE RECORD PLAYS");
+  const c3 = words(L.cap3, "Now Spinning works out what\u2019s\u00a0playing."), e3 = eyebrow(L.cap3, "NAMING THE SONG");
+  const c4 = words(L.cap4, "Every dot is a concert one or both of us went\u00a0to."), e4 = eyebrow(L.cap4, "LOOKING THROUGH OUR CONCERT ARCHIVE");
   const c6 = words(L.cap6, "Still playing it, 42\u00a0years\u00a0later.", "i");
-  const c7 = words(L.cap7, "It shows all three nights, with photos from\u00a0Glasgow."), e7 = eyebrow(L.cap7, "ON THE LIVING ROOM TV");
-  const c8 = words(L.cap8, "Some we\u2019ve heard live, some we\u00a0haven\u2019t."), e8 = eyebrow(L.cap8, "WITH OTHER RECORDS");
+  const c7 = words(L.cap7, "Three times, between the two of\u00a0us."), c7b = words(L.cap7b, "The TV shows each night, with photos from\u00a0Glasgow.", "i"), e7 = eyebrow(L.cap7, "ON THE LIVING ROOM TV");
   const ring = svg(root, `<g class="rg">${thread("ring", Array.from({ length: 121 }, (_, i) => { const t = -2.4 + (i / 120) * 5.6; return `${i ? "L" : "M"}${(rcx + rr * Math.cos(t)).toFixed(1)} ${(rcy + rr * Math.sin(t)).toFixed(1)}`; }).join(""), 4)}</g>`);
   const from1 = onPhoto(L.from1, "FIRST TIME HEARING IT LIVE"), from1b = onPhoto(L.from1, "SECOND TIME HEARING IT LIVE"), from2 = onPhoto(L.from2, "THIRD TIME HEARING IT LIVE");
   const bye = lockup(L.close), c9 = words(L.bye, "It comes on whenever we play a\u00a0record.", "i"), e9 = eyebrow(L.close, "MADE FOR OUR LIVING ROOM");
@@ -189,9 +197,11 @@
   const ASK = 6, OPEN = 12, film = gsap.timeline({ paused: true }); let tl = film;
   const say = (node, at, gap = 0.09) => tl.fromTo(node.querySelectorAll(".w"), { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: gap, immediateRender: true }, at);
   const sayName = (node, at, until) => {
+    say(node, at + 0.15, 0.12); spinMark(node, at, until);
+  };
+  const spinMark = (node, at, until) => {
     const beats = Math.floor((until - at) / 0.5) - 1;
-    say(node, at + 0.15, 0.12);
-    tl.fromTo(node.querySelector(".mk"), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)", immediateRender: true }, at);
+    if (node.querySelector(".mk")) tl.fromTo(node.querySelector(".mk"), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)", immediateRender: true }, at);
     tl.fromTo(node.querySelector(".mr"), { rotation: 0, svgOrigin: "0 0" }, { rotation: 200 * (until - at), svgOrigin: "0 0", duration: until - at, ease: "none" }, at);
     tl.fromTo(node.querySelector(".md"), { scale: 1, svgOrigin: "0 0" }, { scale: 1.25, svgOrigin: "0 0", duration: 0.25, repeat: beats * 2 - 1, yoyo: true, ease: "sine.inOut" }, at + 0.5);
   };
@@ -202,21 +212,25 @@
   gsap.set([spark, wave, ...streaks, ...photos.slice(1)], { opacity: 0 }); gsap.set(sky, { opacity: 0.34 });
 
   const label = (n, at) => tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none", immediateRender: true }, at);
-  // 0:00 A record is playing, the TV is dark, and somebody asks.
-  gsap.set([plinth, arm0], deckAt(L.disc0));
+  // 0:00 A record is playing, and somebody asks.
   tl.fromTo(disc, { rotation: -1200 }, { rotation: 200 * 19, duration: 25, ease: "none", immediateRender: true }, 0);
   tl.fromTo(sheen, { rotation: -3 }, { rotation: 3, duration: 0.9, repeat: 27, yoyo: true, ease: "sine.inOut" }, 0);
   label(e00, 0.1); say(q0, 0.35, 0.12); say(q1, 2.4, 0.12); hush([e00, q0, q1], ASK - 0.45);
-  // 0:06 Now Spinning: the TV comes up, glow and all, with the answer.
-  label(e0, ASK); sayName(c0, ASK, ASK + 5.8); say(c00, ASK + 1.1, 0.07);
-  show(on0, ASK + 1.8, {}, { duration: 1.2, ease: "sine.inOut" }); tl.fromTo(tv0, { scale: 1 }, { scale: 1.03, duration: 1.4, ease: "sine.inOut" }, ASK + 1.8);
+  // 0:06 Now Spinning: the turntable makes room, and the TV comes in beside it and lights up.
+  if (L.solo) tl.fromTo([plinth, deck, arm0], deckAt(L.solo), { ...deckAt(L.disc0), duration: 1.1, ease: "power3.inOut", immediateRender: true }, ASK - 0.35);
+  else gsap.set([plinth, deck, arm0], deckAt(L.disc0));
+  label(e0, ASK); say(c0, ASK + 0.15, 0.12); say(c00, ASK + 1.1, 0.07);
+  show(tv0, ASK + 0.4, { x: tall ? 0 : 160 }, { x: 0, duration: 0.8 });
+  show(on0, ASK + 0.4, {}, { duration: 0.3, ease: "sine.inOut" });
+  spinMark(on0, ASK, ASK + 5.8);
+  for (let i = 0; i < 5; i++) tl.fromTo(on0.querySelector(".hum"), { attr: { r: 46 }, opacity: 0.55 }, { attr: { r: 84 }, opacity: 0, duration: 0.95, ease: "power1.out", immediateRender: i === 0 }, ASK + 1 + i);
   hush([e0, c0, c00, tv0], ASK + 5.3, 0.4);
   // The arm lifts (its shadow falls away), goes back to its rest, and the same turntable moves up close.
   const DOWN = { x: -6, y: 9 }, UP = { x: -30, y: 44 };
   gsap.set([arm, shade], { rotation: PLAY }); gsap.set(shade, DOWN);
   tl.to(shade, { ...UP, duration: 0.3, ease: "power2.out" }, ASK + 4.9); tl.to(arm, { scale: 1.03, duration: 0.3, ease: "power2.out" }, ASK + 4.9);
   tl.to([arm, shade], { rotation: 0, duration: 0.8, ease: "power2.inOut" }, ASK + 5.15);
-  tl.fromTo([plinth, deck, arm0], deckAt(L.disc0), { ...deckAt(L.disc), duration: 1, ease: "power3.inOut", immediateRender: true }, ASK + 5.4);
+  tl.fromTo([plinth, deck, arm0], deckAt(L.disc0), { ...deckAt(L.disc), duration: 1, ease: "power3.inOut", immediateRender: false }, ASK + 5.4);
 
   tl = gsap.timeline(); film.add(tl, OPEN);
 
@@ -258,7 +272,7 @@
   tl.to(nodes, { opacity: 1, duration: 0.15 }, 17.3); hush([e3, c3, title, artist], 17.4, 0.3);
   const kept = dots.filter((d) => d.show !== undefined), rest = dots.filter((d) => d.show === undefined);
   tl.to(rest.map((d) => d.n), { opacity: 0, y: "+=160", duration: 0.7, ease: "power2.in", stagger: { amount: 0.25 } }, 17.55);
-  tl.to(kept.map((d) => d.n), { x: (i) => SHOW[kept[i].show][0], y: (i) => SHOW[kept[i].show][1], scale: tall ? 0.95 : 1.25, duration: 1.1, ease: "power3.inOut", stagger: { amount: 0.6 } }, 17.5);
+  tl.to(kept.map((d) => d.n), { x: (i) => SHOW[kept[i].show][0], y: (i) => SHOW[kept[i].show][1], scale: social ? 0.85 : tall ? 0.95 : 1.25, duration: 1.1, ease: "power3.inOut", stagger: { amount: 0.6 } }, 17.5);
   tl.to(kept.map((d) => d.n), { backgroundColor: "#8b7fd0", opacity: 0.5, duration: 0.8 }, 19.4);
   label(e4, 18.05); say(c4, 18.3); yr.forEach((n) => show(n, 19.3));
   halo.forEach((h, i) => { tl.fromTo(h, { scale: 3, opacity: 0 }, { scale: tall ? 0.72 : 0.85, opacity: 1, duration: 0.55, ease: "power3.out", immediateRender: true }, 21 + i * 0.5); });
@@ -309,31 +323,30 @@
   show(sleeve, 38, { x: -60 }, { x: 0, duration: 0.7 }); show(songP, 38.5, { y: 20 }, { y: 0 }); show(rule, 39, {}, { duration: 0.4 });
   tl.fromTo(count, { opacity: 0, scale: 1.7, transformOrigin: "40% 40%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out", immediateRender: true }, 39.5);
   show(story, 40, { x: 24 }, { x: 0 }); show(nights, 40.5, { x: 24 }, { x: 0 });
-  label(e7, 37.65); say(c7, 37.9);
-  tl.to(tv, { ...place(L.push), duration: 1.6, ease: "power2.inOut" }, tall ? 40.4 : 41);
-  if (!tall) tl.to(tv, { scale: 1510 / 1920, x: 205, y: -4, duration: 2.2, ease: "none" }, 42.6);
+  label(e7, 37.65); say(c7, 37.9); say(c7b, 39.5, 0.07);
+  tl.to(tv, { ...place(L.push), duration: 1.6, ease: "power2.inOut" }, tall ? 42.4 : 41);  // the phone waits until both lines have been read
+  if (!tall) tl.to(tv, { scale: 1410 / 1920, x: 255, y: -4, duration: 4.2, ease: "none" }, 42.6);
   else {
     // The phone moves in on the words, so the sleeve steps out of the TV and sits above them.
     const [qx, qy, qw] = L.art, from = { x: T[0] + 120 * k, y: T[1] + 150 * k };
     const art = el(root, "left:0;top:0;width:620px;height:620px;transform-origin:0 0;box-shadow:0 30px 90px rgba(0,0,0,.5);background:url(tv/hold.jpg) -120px -150px/1920px 1080px");
-    gsap.set(art, { opacity: 0 }); tl.set(art, { opacity: 1 }, 40.4); tl.set(sleeve, { opacity: 0 }, 40.42);
-    tl.fromTo(art, { x: from.x, y: from.y, scale: k }, { x: qx, y: qy, scale: qw / 620, duration: 1.6, ease: "power2.inOut", immediateRender: true }, 40.4);
-    tl.to(art, { opacity: 0, duration: 0.4, ease: "power2.in" }, 44.6);
-    hush([c7, strip], 40.4, 0.4); tl.to(tv, { x: "-=18", duration: 2.6, ease: "none" }, 42); }
+    gsap.set(art, { opacity: 0 }); tl.set(art, { opacity: 1 }, 42.4); tl.set(sleeve, { opacity: 0 }, 42.42);
+    tl.fromTo(art, { x: from.x, y: from.y, scale: k }, { x: qx, y: qy, scale: qw / 620, duration: 1.6, ease: "power2.inOut", immediateRender: true }, 42.4);
+    tl.to(art, { opacity: 0, duration: 0.4, ease: "power2.in" }, 46.6);
+    hush([c7, c7b, strip], 42.4, 0.4); tl.to(tv, { x: "-=10", duration: 2.6, ease: "none" }, 44); }
 
-  // 0:45 Every record gets an answer
-  hush([e7, ...(tall ? [] : [c7])], 44.4); tl.to(tv, { opacity: 0, scale: "*=0.94", duration: 0.4, ease: "power2.in" }, 44.6);
-  label(e8, 45); say(c8, 45.15);
-  three.forEach(([t, l], i) => { tl.fromTo(t, { opacity: 0, y: 70, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.5)", immediateRender: true }, 46 + i); show(l, 46.2 + i, { y: 16 }, { y: 0, duration: 0.45 }); });
-  hush([e8, c8, ...three.flat()], 49.55, 0.4);
+  // The answer holds, then goes.
+  hush([e7, ...(tall ? [] : [c7, c7b])], 46.4); tl.to(tv, { opacity: 0, scale: "*=0.94", duration: 0.4, ease: "power2.in" }, 46.6);
 
-  // 0:50 The close
-  tl.fromTo(sky.querySelectorAll(".st"), { x: (i) => rcx - pts[i][0], y: (i) => rcy - pts[i][1], opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1.5, ease: "power3.out", stagger: { amount: 0.3 }, immediateRender: true }, 49.9);
-  tl.fromTo(sky.querySelectorAll(".ln"), { opacity: 0 }, { opacity: 1, duration: 1.2, stagger: { amount: 0.8 }, immediateRender: true }, 51);
-  draw(ring, "ring", 49.95, 1.3, "power2.out");
-  tl.fromTo(ring.querySelector(".rg"), { rotation: 0, svgOrigin: `${rcx} ${rcy}` }, { rotation: 400, svgOrigin: `${rcx} ${rcy}`, duration: 7.1, ease: "none", immediateRender: true }, 49.9);
-  label(e9, 49.9); sayName(bye, 50, 57); say(c9, 51, 0.1); show(credit, 52, { y: 24 }, { y: 0, duration: 0.8 });
+  // 0:47 The close
+  tl.fromTo(sky.querySelectorAll(".st"), { x: (i) => rcx - pts[i][0], y: (i) => rcy - pts[i][1], opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1.5, ease: "power3.out", stagger: { amount: 0.3 }, immediateRender: true }, 46.9);
+  tl.fromTo(sky.querySelectorAll(".ln"), { opacity: 0 }, { opacity: 1, duration: 1.2, stagger: { amount: 0.8 }, immediateRender: true }, 48);
+  draw(ring, "ring", 46.95, 1.3, "power2.out");
+  tl.fromTo(ring.querySelector(".rg"), { rotation: 0, svgOrigin: `${rcx} ${rcy}` }, { rotation: 480, svgOrigin: `${rcx} ${rcy}`, duration: 8.6, ease: "none", immediateRender: true }, 46.9);
+  label(e9, 46.9); sayName(bye, 47, 55.5); say(c9, 48, 0.1); show(credit, 49, { y: 24 }, { y: 0, duration: 0.8 });
 
   window.__timelines = window.__timelines || {};
-  window.__timelines[root.dataset.compositionId] = film;
+  // Every time above is written for 120 bpm. data-bpm plays the whole film at another song's speed, so cuts stay on its beats.
+  const bpm = +root.dataset.bpm || 120, whole = bpm === 120 ? film : gsap.timeline({ paused: true }).add(film.paused(false).timeScale(bpm / 120), 0);
+  window.__timelines[root.dataset.compositionId] = whole;
 })();

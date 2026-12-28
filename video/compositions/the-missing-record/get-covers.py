@@ -1,12 +1,13 @@
 """Fetch the album covers the film shows into covers/ (gitignored: the art isn't ours to publish here).
 
-Uses the site's own list, public/data/album-covers.json. Run once before render.sh.
+Uses the site's own list, public/data/album-covers.json. render.sh runs this each time;
+it fetches only when the list below has changed since the last run.
 """
-import json, os, shutil, unicodedata, urllib.request
+import atexit, json, os, shutil, tempfile, unicodedata, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, "../../../public/data")
-COVERS = os.path.join(HERE, "covers"); PART = COVERS + ".part"
+COVERS = os.path.join(HERE, "covers")
 ALBUMS = """Tears for Fears|The Hurting
 Tears for Fears|Songs From the Big Chair
 Thompson Twins|Into the Gap
@@ -47,7 +48,13 @@ OMD|Architecture & Morality
 OMD|Dazzle Ships
 Thomas Dolby|The Golden Age of Wireless
 The Psychedelic Furs|Mirror Moves
-ABC|The Lexicon of Love""".splitlines()
+ABC|The Lexicon of Love
+Pet Shop Boys|Actually
+U2|The Joshua Tree
+Devo|Freedom of Choice
+The Cult|Love
+Billy Idol|Rebel Yell
+Run-DMC|Raising Hell""".splitlines()
 
 def key(s): return "".join(c for c in unicodedata.normalize("NFKD", s).lower() if c.isalnum())
 def load(name): return json.load(open(os.path.join(DATA, name), encoding="utf-8"))
@@ -63,8 +70,13 @@ def fetch(job):
     with urllib.request.urlopen(url, timeout=30) as r: data = r.read()
     with open(os.path.join(PART, f"{i:02d}.jpg"), "wb") as f: f.write(data)
 
-# Fetched to one side first, so covers/ only ever exists complete.
-shutil.rmtree(PART, ignore_errors=True); os.makedirs(PART)
+# The list is kept beside the covers it fetched, so a folder made from an older list is replaced.
+LIST = os.path.join(COVERS, "list.txt")
+if os.path.exists(LIST) and open(LIST, encoding="utf-8").read().splitlines() == ALBUMS: raise SystemExit(0)
+
+# Fetched to one side first, so covers/ only ever exists complete. Each run has its own side folder, so two at once can't mix.
+PART = tempfile.mkdtemp(prefix="covers.part-", dir=HERE); atexit.register(shutil.rmtree, PART, ignore_errors=True)
 with ThreadPoolExecutor(6) as pool: list(pool.map(fetch, enumerate(ALBUMS)))
+with open(os.path.join(PART, "list.txt"), "w", encoding="utf-8") as f: f.write("\n".join(ALBUMS))
 shutil.rmtree(COVERS, ignore_errors=True); os.rename(PART, COVERS)
 print(f"{len(ALBUMS)} covers")
