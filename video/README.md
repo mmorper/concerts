@@ -76,7 +76,7 @@ Everything in `renders/` is a deliverable. No intermediate frame dumps, no verif
 
 ## More than one video
 
-`video/index.html` is still the pilot. Each later video is its own HyperFrames project inside
+`video/index.html` is still the pilot. Each later video is its own project (HyperFrames unless noted) inside
 `compositions/{slug}/`, with its own `index.html`, `hyperframes.json` and assets, so that no video can
 break another. It renders into the shared `renders/` under the same name convention.
 
@@ -90,6 +90,11 @@ break another. It renders into the shared `renders/` under the same name convent
   as above. `prepare.cjs` collects the concert photos and photographs the real TV page into `photos/`
   and `tv/`, both gitignored because the screens show real covers. `render.sh` runs it each time; it
   needs the root `npm ci` and a network connection. `points.js` holds where the dots sit; `make-points.py` (needs Pillow) writes it.
+- `compositions/stop-making-sense/`: the first of the one-record clips for social, upright only. It isn't a
+  HyperFrames project: `index.html` is one page with a `draw(t)` function, and `node render.mjs` steps it
+  frame by frame and adds the sound (`--at 2,11,27` makes stills instead). It needs the root `npm ci`,
+  ffmpeg, and the owner's film of the song, which stays out of the repo; the album cover is fetched and
+  gitignored.
 
 ## For AI agents
 

@@ -1,0 +1,98 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Stop Making Sense</title>
+<style>
+@font-face { font-family: P; font-weight: 700; src: url(../now-spinning/fonts/PlayfairDisplay-Bold.ttf); }
+@font-face { font-family: S; src: url(../now-spinning/fonts/SourceSans3-SemiBold.ttf); }
+@font-face { font-family: S; font-weight: 700; src: url(../now-spinning/fonts/SourceSans3-Bold.ttf); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0918; }
+section { position: absolute; inset: 0; overflow: hidden; color: #f5f3ff; font-family: S;
+  background: radial-gradient(900px 700px at 50% 18%, #3a3277, transparent), linear-gradient(#1e1b4b, #241253 78%, #2c1660); }
+section > *, .t > * { position: absolute; }
+/* Words stay inside x 65-1015, y 269-1248: Instagram's own buttons and caption cover the rest. */
+.k { left: 80px; font-weight: 700; font-size: 32px; letter-spacing: .16em; color: #c4b5fd; }
+.t { inset: 0; }
+.t .k { color: #e4dcff; }
+h1 { left: 80px; right: 80px; font: 700 92px/1.08 P; }
+.m { left: 80px; font-size: 46px; }
+.v { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.g { inset: 0; background: linear-gradient(transparent 36%, rgba(11,9,24,.9) 58%, rgba(11,9,24,.95)); }
+.d { width: 590px; height: 590px; border-radius: 50%; box-shadow: 0 30px 80px #0009;
+  background: conic-gradient(from 20deg, #fff0, #ffffff1f 8%, #fff0 16% 50%, #ffffff1f 58%, #fff0 66%),
+    radial-gradient(circle, #0b0918 0 1.6%, #7c4ddb 1.8% 17%, #111 17.4%, transparent 17.6%),
+    repeating-radial-gradient(circle, #141416 0 3px, #202024 4px 6px); }
+.c { left: 0; right: 0; text-align: center; }
+.w { display: inline-block; }
+</style>
+<section id=A><div class=k style="top:290px">A RECORD WE PLAY AT HOME</div>
+<h1 style="top:350px"><span class=w>David</span> <span class=w>Byrne</span> <span class=w>sang</span> <span class=w>seven</span> <span class=w>songs</span><br><span class=w>from</span> <span class=w>this</span> <span class=w>record.</span></h1>
+<div class=d id=disc style="left:425px;top:700px"></div>
+<img id=cov src=cover.jpg style="left:80px;top:690px;width:610px;box-shadow:0 30px 80px #000a"></section>
+<section id=B><img class=v id=vid><div class=g id=grad></div>
+<div id=t1 class=t><div class=k style="top:985px">NOVEMBER 20, 2025</div>
+<h1 style="top:1030px;font-size:112px"><span class=w>We</span> <span class=w>were</span> <span class=w>there.</span></h1>
+<div class=m style="top:1175px">Dolby Theatre, Los Angeles</div>
+</div>
+<div id=t2 class=t><div class=k style="top:1070px">ONE OF THE SEVEN</div>
+<h1 style="top:1120px;font-size:78px"><span class=w>This</span> <span class=w>Must</span> <span class=w>Be</span> <span class=w>the</span> <span class=w>Place</span></h1>
+</div>
+<div id=t3 class=t><i style="inset:0;background:linear-gradient(transparent 27%,rgba(11,9,24,.78) 42%,rgba(11,9,24,.5) 70%)"></i><div class=k style="top:775px">THE OTHER SIX</div>
+<h1 class=s style="top:822px;font-size:58px">Heaven</h1>
+<h1 class=s style="top:894px;font-size:58px">Slippery People</h1>
+<h1 class=s style="top:966px;font-size:58px">Psycho Killer</h1>
+<h1 class=s style="top:1038px;font-size:58px">Life During Wartime</h1>
+<h1 class=s style="top:1110px;font-size:58px">Once in a Lifetime</h1>
+<h1 class=s style="top:1182px;font-size:58px">Burning Down the House</h1>
+</div>
+</section>
+<section id=D><svg style="left:140px;top:420px" width=800 height=800 viewBox="0 0 800 800" fill=none><circle id=ring pathLength=1000 cx=400 cy=400 r=390 stroke="#ddd6fe" stroke-width=6 stroke-dasharray="0 1000" stroke-linecap=round transform="rotate(20 400 400)"/></svg>
+<div class="c k" style="left:0;top:690px">MADE FOR OUR LIVING ROOM</div>
+<h1 class=c style="left:0;right:0;top:755px;font-size:88px"><svg width=74 height=74 viewBox="0 0 80 80" fill=none style="vertical-align:-10px;margin-right:18px"><circle cx=40 cy=40 r=34 stroke="#c4b5fd" stroke-width=5 stroke-dasharray="170 44" transform="rotate(-60 40 40)"/><circle cx=40 cy=40 r=10 fill="#f472b6"/></svg>Now Spinning</h1>
+<div class=c style="top:910px;font-size:32px;line-height:1.5">Part of the Morperhaus Concert Archives<br>concerts.morperhaus.org</div>
+</section>
+<script>
+// render.mjs calls draw(t) once per frame. t is seconds into the clip, which is also seconds into the
+// concert recording, so the picture and the sound can't drift apart.
+// render.mjs also sets window.filmFrames, the number of frames in .work/film.
+const CUT = 3.7;          // the record scene cuts to the stage; render.mjs takes the film's frames from here
+const END = 35.2;         // the stage lights go out
+const SONGS = 22.6, BEATS = 1.046; // the six songs land on every second beat
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const out = x => 1 - (1 - clamp(x)) ** 3;
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const between = (t, a, b) => ease((t - a) / .5) * (1 - ease((t - b) / .5));
+const rise = (el, p, px) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * px}px)`; };
+const words = (el, t, at, gap) => el.querySelectorAll('.w').forEach((w, i) => rise(w, out((t - at - i * gap) / .5), 26));
+
+async function draw(t) {
+  const record = t < CUT, card = t >= END, stage = !record && t < END + .2;
+  $('A').style.display = record ? '' : 'none';
+  $('B').style.display = stage ? '' : 'none';
+  $('D').style.display = card ? '' : 'none';
+  if (record) {
+    const y = 50 + (1 - out((t + .35) / .9)) * 40;
+    $('cov').style.transform = `translateY(${y}px)`;
+    $('disc').style.transform = `translate(${-335 * (1 - ease((t - .75) / 1.5))}px,${y}px) rotate(${t * 200}deg)`;
+    $('A').querySelector('.k').style.opacity = out((t + .2) / .6);
+    words($('A'), t, .15, .11);
+  }
+  if (stage) {
+    const frame = Math.min(window.filmFrames, Math.round((t - CUT) * 30) + 1);
+    $('vid').src = `.work/film/${String(frame).padStart(4, '0')}.jpg`;
+    await $('vid').decode();
+    const there = between(t, CUT + .25, 8.2), song = between(t, 9.4, 14.6), others = between(t, 22.2, 31);
+    $('grad').style.opacity = Math.max(there, song, others);
+    $('t1').style.opacity = there; $('t2').style.opacity = song; $('t3').style.opacity = others;
+    words($('t1'), t, CUT + .3, .13);
+    words($('t2'), t, 9.45, .1);
+    document.querySelectorAll('.s').forEach((s, i) => rise(s, out((t - SONGS - i * BEATS) / .5), 24));
+  }
+  if (card) {
+    $('D').style.opacity = ease((t - END) / .35);
+    $('ring').setAttribute('stroke-dasharray', `${850 * ease((t - END - .1) / 1.3)} 1000`);
+    [...$('D').children].slice(1).forEach((el, i) => rise(el, out((t - END - .15 - i * .15) / .5), 20));
+  }
+}
+</script>
