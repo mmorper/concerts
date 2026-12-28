@@ -5,7 +5,7 @@
 //   2026-06-04-alison-moyet-01.mp4   the song at the Hollywood Bowl (or give its path in FILM)
 //   2026-12-28-you-and-me-both.mov   the record playing at home (or give its path in RECORD)
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import puppeteer from 'puppeteer'
