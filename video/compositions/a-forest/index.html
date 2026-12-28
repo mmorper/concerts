@@ -1,0 +1,246 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A Forest</title>
+<style>
+@font-face { font-family: P; font-weight: 700; src: url(../now-spinning/fonts/PlayfairDisplay-Bold.ttf); }
+@font-face { font-family: P; font-style: italic; src: url(../now-spinning/fonts/PlayfairDisplay-MediumItalic.ttf); }
+@font-face { font-family: S; src: url(../now-spinning/fonts/SourceSans3-SemiBold.ttf); }
+@font-face { font-family: S; font-weight: 700; src: url(../now-spinning/fonts/SourceSans3-Bold.ttf); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #04100a; }
+section { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; color: #f5f3ff; font-family: S;
+  background: radial-gradient(900px 700px at 50% 18%, #3a3277, transparent), linear-gradient(#1e1b4b, #241253 78%, #2c1660); }
+.f { background: radial-gradient(900px 800px at 60% 12%, #1f6b2c, transparent), linear-gradient(#0c2a14, #071a0d 70%, #04100a); }
+section > *, .t > * { position: absolute; }
+.t, canvas { inset: 0; }
+/* Words stay inside x 65-1015, y 269-1248: Instagram's own buttons and caption cover the rest. */
+.k { left: 80px; font-weight: 700; font-size: 32px; letter-spacing: .16em; color: #c4b5fd; }
+.f .k { color: #a3f0a0; }
+.f .k.bright, .bright { color: #c9ffc4; }
+h1 { left: 80px; right: 80px; font: 700 92px/1.08 P; }
+.m { left: 80px; font-size: 46px; }
+.c { left: 0; right: 0; text-align: center; }
+.w { display: inline-block; }
+.v { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.g { inset: 0; background: linear-gradient(transparent 34%, rgba(3,14,7,.86) 56%, rgba(3,14,7,.95)); }
+#sh { inset: 0; background: linear-gradient(90deg, rgba(3,14,7,.82), rgba(3,14,7,.45) 60%, transparent); }
+#fl { inset: 0; background: radial-gradient(circle at 45% 50%, #d8ffc8, #4dff5a 45%, #0c5a1c); }
+.r { left: 80px; white-space: nowrap; font: 700 96px/1 P; color: #f3fff0; transform-origin: 0 50%; will-change: transform; }
+
+/* The turntable: the grooves, the gaps between songs, the label and the light all turn or hold still separately. */
+#lp, #lab, #shine { border-radius: 50%; }
+#lp, #shine { left: 90px; top: 810px; width: 860px; height: 860px; }
+#lp { background: repeating-radial-gradient(circle, #0d0f0e 0 3px, #1b1f1c 4px 5px); box-shadow: inset 0 0 0 7px #0a0c0b; }
+#lp:after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle, transparent 27.6%, #070908 27.8% 28.6%, transparent 28.8% 38%, #070908 38.2% 38.8%,
+    transparent 39% 52%, #070908 52.2% 52.8%, transparent 53%); }
+#lab { left: 370px; top: 1090px; width: 300px; height: 300px; background: #c8252c; color: #fff; text-align: center;
+  font-size: 27px; letter-spacing: .08em; }
+#lab b { display: block; margin-top: 52px; }
+#lab i { position: absolute; left: 140px; top: 140px; width: 20px; height: 20px; border-radius: 50%; background: #101411; }
+#lab span { position: absolute; left: 0; right: 0; top: 208px; font-size: 22px; }
+#shine { background: conic-gradient(from 25deg, #fff0, #e9ffe626 7%, #fff0 15% 50%, #e9ffe626 57%, #fff0 65%);
+  -webkit-mask: radial-gradient(circle, transparent 25%, #000 25.2%); }
+</style>
+<section id=A class=f><div id=deck class=t><svg width=1080 height=1920 viewBox="0 0 1080 1920" style="left:0;top:0"><defs>
+<linearGradient id=pl x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#26352a"/><stop offset=1 stop-color="#0d1610"/></linearGradient>
+<linearGradient id=ar x1=0 x2=1><stop offset=0 stop-color="#8f9a92"/><stop offset=.45 stop-color="#f4f8f4"/><stop offset=1 stop-color="#7d8880"/></linearGradient></defs>
+<rect x=40 y=690 width=1000 height=1030 rx=44 fill="url(#pl)" stroke="#4d6a54" stroke-width=2 /><circle cx=520 cy=1240 r=452 fill="#59665d"/><circle cx=520 cy=1240 r=446 fill="#141b16"/></svg>
+<div id=lp></div><div id=lab><b>MIXED UP</b><i></i><span>THE CURE</span></div><div id=shine></div>
+<svg width=1080 height=1920 viewBox="0 0 1080 1920" style="left:0;top:0;filter:drop-shadow(-14px 20px 12px #000a)"><circle cx=952 cy=800 r=62 fill="#1c2820" stroke="#6d7d72" stroke-width=3 />
+<g id=arm><rect x=943 y=722 width=18 height=70 rx=8 fill="#5f6b63"/><rect x=930 y=706 width=44 height=46 rx=8 fill="#87938a"/><rect x=946 y=800 width=12 height=420 rx=6 fill="url(#ar)"/><path d="M936 1206h32l5 74q-21 12 -42 0z" fill="#cfd8d1"/><circle cx=952 cy=1276 r=5 fill="#ff5a5f"/></g>
+<circle cx=952 cy=800 r=26 fill="#c3ccc5"/></svg>
+<img id=cov src=cover.jpg style="left:80px;top:610px;width:390px;box-shadow:0 26px 60px #000c"></div>
+<div id=a1 class=t><div class=k style="top:290px">ON OUR TURNTABLE</div>
+<h1 style="top:345px;font-size:104px"><span class=w>The</span> <span class=w>Cure,</span><br><i><span class=w>Mixed</span> <span class=w>Up</span></i></h1></div>
+<div id=a2 class=t><div class=k style="top:290px">ONE SONG FROM IT</div>
+<h1 style="top:350px;font-size:88px"><span class=w>We’ve</span> <span class=w>heard</span><br><span class=w>“A</span> <span class=w>Forest”</span> <span class=w>live</span> <span class=w>twice.</span></h1></div></section>
+<section id=S class=f><canvas id=c width=1080 height=1920></canvas><div id=sh></div>
+<div id=h0 class=t><div class="k bright" style="top:290px">SEPTEMBER 20, 2003</div>
+<h1 style="top:340px;font-size:104px"><span class=w>The</span> <span class=w>first</span> <span class=w>time.</span></h1>
+<div class=m style="top:478px;font-size:42px">Hyundai Pavilion, San Bernardino</div></div></section>
+<section id=F><img class=v id=vid><div class=g id=grad></div>
+<div id=h1 class=t><div class="k bright" style="top:985px">MAY 24, 2023</div>
+<h1 style="top:1030px;font-size:100px"><span class=w>Twenty</span> <span class=w>years</span> <span class=w>later.</span></h1>
+<div class=m style="top:1165px">Hollywood Bowl, Los Angeles</div></div></section>
+<!-- That night's setlist, in order. The songs roll over the forest, and "A Forest" carries on over the film. -->
+<section id=T style="background:none"><div id=fl></div><div id=rows class=t>
+<div class=r>10:15 Saturday Night</div>
+<div class=r id=song>A Forest</div>
+<div class=r>Primary</div>
+<div class=r>One Hundred Years</div>
+<div class=r>The Figurehead</div>
+<div class=r>A Strange Day</div>
+<div class=r>Let’s Go to Bed</div>
+<div class=r>Shake Dog Shake</div>
+<div class=r>In Between Days</div>
+<div class=r>Just Like Heaven</div>
+<div class=r>Pictures of You</div>
+<div class=r>Fascination Street</div>
+<div class=r>Lovesong</div>
+<div class=r>From the Edge of the Deep Green Sea</div>
+<div class=r>Want</div>
+<div class=r>Maybe Someday</div>
+<div class=r>39</div>
+<div class=r>Bloodflowers</div>
+<div class=r>If Only Tonight We Could Sleep</div>
+<div class=r>The Kiss</div>
+<div class=r>Plainsong</div>
+<div class=r>Disintegration</div>
+<div class=r>Boys Don’t Cry</div>
+</div></section>
+<section id=D><svg style="left:140px;top:420px" width=800 height=800 viewBox="0 0 800 800" fill=none><circle id=ring pathLength=1000 cx=400 cy=400 r=390 stroke="#ddd6fe" stroke-width=6 stroke-dasharray="0 1000" stroke-linecap=round transform="rotate(20 400 400)"/></svg>
+<div class="c k" style="left:0;top:690px">MADE FOR OUR LIVING ROOM</div>
+<h1 class=c style="left:0;right:0;top:755px;font-size:88px"><svg width=74 height=74 viewBox="0 0 80 80" fill=none style="vertical-align:-10px;margin-right:18px"><circle cx=40 cy=40 r=34 stroke="#c4b5fd" stroke-width=5 stroke-dasharray="170 44" transform="rotate(-60 40 40)"/><circle cx=40 cy=40 r=10 fill="#f472b6"/></svg>Now Spinning</h1>
+<div class=c style="top:910px;font-size:32px;line-height:1.5">Part of the Morperhaus Concert Archives<br>concerts.morperhaus.org</div></section>
+<script>
+// render.mjs calls draw(t) once per frame. t is seconds into the clip, which is also seconds into the
+// concert recording, so the picture and the sound can't drift apart.
+// render.mjs also sets window.filmFrames, the number of frames in .work/film.
+const TURN = 3.4;         // the opening's second line
+const LIST = 6.5;         // the turntable gives way to the forest, and the setlist starts to rewind
+const LOCK = 11.55;       // the list stops on "A Forest"
+const CUT = 13.09;        // the drawn forest cuts to the film; render.mjs takes the film's frames from here
+const END = 26.78;        // the end card
+const BEAT = .389;        // the song's pulse: the light behind the trees breathes with it
+const LAST = 22;          // rows count from 0, so the list starts on "Boys Don't Cry" and rewinds
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const out = x => 1 - (1 - clamp(x)) ** 3;
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const rise = (el, p, px) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * px}px)`; };
+const words = (el, t, at, gap) => el.querySelectorAll('.w').forEach((w, i) => rise(w, out((t - at - i * gap) / .5), 26));
+const pulse = t => Math.exp(-(((t - LIST) % BEAT + BEAT) % BEAT) * 7);
+
+// The list moves one song per step: four slow ones on the beat, then seventeen quick ones up to LOCK.
+const rows = [...document.querySelectorAll('.r')];
+const FAST = 8.44;
+const steps = [6.9, 7.28, 7.66, 8.05, ...Array.from({ length: 17 }, (_, i) => FAST + i * (LOCK - FAST) / 16)];
+const position = t => LAST - steps.reduce((sum, s, i) => sum + out((t - s + .05) / (i < 4 ? .26 : .17)), 0);
+
+// The forest: tree trunks at (x, z) that we walk between, faster as the list speeds up.
+// A fixed seed, so every render grows the same trees.
+let seed = 7;
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const DEPTH = 22;
+const trees = [...Array(210)].map(() => {
+  const side = random() < .5 ? -1 : 1;
+  return {
+    x: side * (.32 + random() * 5.2), z: random() * DEPTH, width: .07 + random() * .13, lean: -.10 - random() * .09,
+    branches: [...Array(5)].map(() => ({ height: random(), side: random() < .5 ? -1 : 1, length: .25 + random() * .6, lift: random() })),
+  };
+});
+const walked = t => Math.max(0, t - LIST) * .55 + Math.max(0, t - FAST) ** 2 * .24 + Math.max(0, t - LOCK) ** 3 * 1.4;
+const g = $('c').getContext('2d');
+const fill = (gradient, stops) => { stops.forEach(([at, color]) => gradient.addColorStop(at, color)); g.fillStyle = gradient; };
+
+function forest(t) {
+  const lit = ease((t - LOCK) / 1.2), beat = pulse(t);
+  const W = 1080, H = 1920, horizon = 1080, cx = 600;
+  fill(g.createLinearGradient(0, 0, 0, H), [[0, '#06150b'], [.56, '#12401d'], [.62, '#0c2a14'], [1, '#020805']]);
+  g.fillRect(0, 0, W, H);
+  const glow = .34 + .13 * beat + .5 * lit;
+  fill(g.createRadialGradient(cx, horizon - 60, 0, cx, horizon - 60, 900),
+    [[0, `rgba(150,255,130,${glow})`], [.35, `rgba(60,200,70,${glow * .5})`], [1, 'rgba(20,90,30,0)']]);
+  g.fillRect(0, 0, W, H);
+
+  const camera = walked(t);
+  trees.map(tree => ({ tree, d: ((tree.z - camera) % DEPTH + DEPTH) % DEPTH + .35 })).sort((a, b) => b.d - a.d).forEach(({ tree, d }) => {
+    const scale = 900 / d, x = cx + tree.x * scale, w = tree.width * scale;
+    if (x < -900 || x > W + 900) return;
+    // Far trees fade into the green; near ones are almost black.
+    const haze = clamp(d / 20) ** .8, light = lit * .9 + beat * .12;
+    const R = 4 + haze * 62 + light * haze * 90, G = 14 + haze * 140 + light * haze * 110, B = 8 + haze * 66 + light * haze * 70;
+    const top = -80, foot = horizon + scale * .55, lean = tree.lean * (foot - top);
+    g.globalAlpha = clamp((DEPTH + .3 - d) / 3) * clamp((d - .35) / .5);
+    fill(g.createLinearGradient(x - w / 2, 0, x + w / 2, 0), [[0, `rgb(${R * .55},${G * .55},${B * .55})`],
+      [.7, `rgb(${R},${G},${B})`], [1, `rgb(${R * 1.5 + 6},${G * 1.4 + 14},${B * 1.5 + 6})`]]);
+    g.beginPath();
+    g.moveTo(x - w / 2, foot); g.lineTo(x + w / 2, foot); g.lineTo(x + w * .32 + lean, top); g.lineTo(x - w * .32 + lean, top);
+    g.fill();
+    // A soft mound where the trunk meets the ground.
+    const mound = w * 1.5 + 6, earth = `${14 + 30 * lit},${58 + 62 * lit},${26 + 24 * lit}`;
+    g.save();
+    g.translate(x, foot); g.scale(1, .42);
+    fill(g.createRadialGradient(0, 0, mound * .25, 0, 0, mound), [[0, `rgba(${earth},1)`], [1, `rgba(${earth},0)`]]);
+    g.beginPath(); g.arc(0, 0, mound, 0, 7); g.fill();
+    g.restore();
+    g.strokeStyle = `rgb(${R},${G},${B})`;
+    g.lineCap = 'round';
+    g.lineWidth = Math.max(1, w * .14);
+    tree.branches.forEach(({ height, side, length, lift }) => {
+      const y = foot - (foot - top) * (.3 + height * .62), from = x + lean * (foot - y) / (foot - top), l = length * scale * .55;
+      g.beginPath();
+      g.moveTo(from, y); g.quadraticCurveTo(from + side * l * .5, y - l * .1, from + side * l, y - l * (.25 + lift * .5));
+      g.stroke();
+    });
+  });
+  g.globalAlpha = 1;
+  fill(g.createLinearGradient(0, horizon - 120, 0, H),
+    [[0, 'rgba(10,50,20,0)'], [.3, `rgba(30,110,45,${.28 + .2 * lit})`], [1, 'rgba(2,8,5,.92)']]);
+  g.fillRect(0, horizon - 120, W, H);
+}
+
+function turntable(t) {
+  $('lab').style.transform = `rotate(${t * 200 - 20}deg)`; // 200 degrees a second is 33 1/3 rpm
+  $('lp').style.transform = `rotate(${t * 200}deg)`;
+  $('arm').setAttribute('transform', `rotate(${21 + t * .18} 952 800)`);
+  $('deck').style.transformOrigin = '50% 65%';
+  $('deck').style.transform = `scale(${1 + .045 * ease(t / LIST)})`;
+  $('a1').style.opacity = out((t + .45) / .6) * (1 - ease((t - TURN + .35) / .35));
+  $('a2').style.opacity = ease((t - TURN) / .3);
+  words($('a1'), t, -.25, .12);
+  words($('a2'), t, TURN + .05, .11);
+}
+
+function setlist(t) {
+  const at = position(t), grow = ease((t - LOCK - .05) / .9), show = ease((t - LIST - .1) / .4), leave = 1 - ease((t - 14.44) / .45);
+  rows.forEach((row, i) => {
+    const d = i - at, away = Math.abs(d), near = clamp(1 - away), song = row.id === 'song';
+    const y = 930 + d * 84 + Math.sign(d) * Math.min(1, away) * 22;
+    let size = Math.min(.5 + .5 * near ** 1.5, 915 / (row.fullWidth ||= row.offsetWidth)); // long titles shrink to fit
+    let opacity = (.46 + .54 * near) * clamp(((d < 0 ? 3.7 : 4.6) - away) / 1.3) * show;
+    if (song) { size += grow * .75; opacity = Math.max(opacity, grow) * leave; }
+    else opacity *= 1 - ease((t - LOCK) / .35);
+    row.style.opacity = opacity;
+    row.style.transform = `translateY(${y - 48}px) scale(${size})`;
+    row.style.textShadow = song && t > LOCK - .1
+      ? `0 0 ${16 + 12 * pulse(t)}px #4dff5a99, 0 0 ${60 + 40 * pulse(t)}px #4dff5a` : '0 2px 14px #04100a';
+  });
+}
+
+async function draw(t) {
+  const opening = t < LIST, first = !opening && t < CUT, second = t >= CUT && t < END + .4, card = t >= END;
+  $('A').style.display = opening ? '' : 'none';
+  $('S').style.display = first ? '' : 'none';
+  $('F').style.display = second ? '' : 'none';
+  $('T').style.display = !opening && t < 16 ? '' : 'none';
+  $('D').style.display = card ? '' : 'none';
+  if (opening) turntable(t);
+  if (first) {
+    forest(t);
+    $('h0').style.opacity = ease((t - LIST) / .3) * (1 - ease((t - LOCK - .3) / .5));
+    words($('h0'), t, LIST + .05, .12);
+    $('sh').style.opacity = 1 - .7 * ease(t - LOCK);
+  }
+  if (second) {
+    const frame = Math.min(window.filmFrames, Math.round((t - CUT) * 30) + 1);
+    $('vid').src = `.work/film/${String(frame).padStart(4, '0')}.jpg`;
+    await $('vid').decode();
+    const later = ease((t - 15.09) / .5) * (1 - ease((t - 18.9) / .6));
+    $('grad').style.opacity = later * .82;
+    $('h1').style.opacity = later;
+    words($('h1'), t, 15.19, .13);
+  }
+  if (!opening) {
+    // A green flash hides the cut.
+    $('fl').style.opacity = .75 * (t < CUT ? clamp((t - CUT + .13) / .13) : 1 - clamp((t - CUT) / .4)) ** 2;
+    setlist(t);
+  }
+  if (card) {
+    $('D').style.opacity = ease((t - END) / .4);
+    $('ring').setAttribute('stroke-dasharray', `${850 * ease((t - END - .1) / 1.4)} 1000`);
+    [...$('D').children].slice(1).forEach((el, i) => rise(el, out((t - END - .2 - i * .18) / .55), 20));
+  }
+}
+</script>
