@@ -193,7 +193,7 @@ Los Angeles time, and never on another day. No note goes out that day, new or ar
 the plan moves around it. Pick a day that isn't kept for On This Day: the dry run checks. A
 network failure is tried again on the next run. A copyright stop is not: the run writes
 `stopped` into the file, and removing it takes the owner's decision. Either way, a video that
-didn't go out reaches the owner by email. To take one out of the queue, delete its file.
+didn't go out reaches the owner by email (once posting resumes, if everything was paused). To take one out of the queue, delete its file.
 
 **A known recording in the video.** Instagram checks the upload before it is published and says
 whether it found a copyright match. By default a match, or no clear answer, stops the run with

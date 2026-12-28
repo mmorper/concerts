@@ -281,9 +281,10 @@ export class InstagramAdapter implements Adapter {
       if (last?.status !== "in_progress" && last?.status !== "not_started") break;
       await this.sleep(REEL_POLL_INTERVAL_MS);
     }
-    throw new CopyrightStop(
-      `Instagram's copyright check gave no clear answer (${JSON.stringify(last ?? null)}). Nothing was published.`
-    );
+    const message = `Instagram's copyright check gave no clear answer (${JSON.stringify(last ?? null)}). Nothing was published.`;
+    // Still running after every look is worth another try later. Any other answer is final.
+    const unfinished = last?.status === "in_progress" || last?.status === "not_started";
+    throw unfinished ? new Error(message) : new CopyrightStop(message);
   }
 
   private async permalink(mediaId: string): Promise<string | undefined> {

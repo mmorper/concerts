@@ -78,8 +78,8 @@ export interface RunOptions {
   /** Injected in tests; defaults to the wall clock. Decides whether the drip is due. */
   now?: Date;
   /**
-   * Days in California kept for an On This Day post (`publishableDays`) or a scheduled video
-   * (`scheduledReelDays`). No note goes out on one, new or from the spaced drip: a day gets
+   * Days in California kept for an On This Day post or a scheduled video
+   * (`heldDays` in reel.ts). No note goes out on one, new or from the spaced drip: a day gets
    * one post, and those have the day. A
    * by-hand `backlog` is an override and is not held back.
    */

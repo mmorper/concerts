@@ -17,7 +17,7 @@
  * approval no longer matches: what was approved is what goes out, or nothing does.
  *
  * `approved.postOn` puts the video in the queue: the Syndicate schedule posts it that day and
- * no other. The day is part of the code too. No note goes out on it (`scheduledReelDays`), and
+ * no other. The day is part of the code too. No note goes out on it (`heldDays`), and
  * a day that passes without the post becomes an email to the owner (`reelFindings`).
  */
 
@@ -33,6 +33,7 @@ import { isFaststart } from "../media/web-video.ts";
 import { CopyrightStop, InstagramAdapter, reelFields, type ReelPost } from "./adapters/instagram.ts";
 import type { PostResult } from "./adapters/types.ts";
 import type { SyndicationLedger } from "./types.ts";
+import type { Concert } from "../../src/types/concert.ts";
 import type { Finding } from "../utils/owner-alert.ts";
 import { attendedShows } from "../on-this-day/brief.ts";
 import { publishableDays } from "../on-this-day/detect.ts";
@@ -101,10 +102,24 @@ export function reelPath(slug: string): string {
   return join(REELS_DIR, `${slug}.json`);
 }
 
-/** Every committed video post, by slug. */
-export function loadReels(dir: string = REELS_DIR): Map<string, ReelFile> {
+/**
+ * Every committed video post, by slug. A file that can't be read is left out and named in
+ * `unreadable`: these are edited by hand, and one bad comma must not stop the notes or a retraction.
+ */
+export function loadReels(dir: string = REELS_DIR, unreadable: string[] = []): Map<string, ReelFile> {
+  const reels = new Map<string, ReelFile>();
   const names = existsSync(dir) ? readdirSync(dir).filter((n) => n.endsWith(".json")).sort() : [];
-  return new Map(names.map((n) => [n.slice(0, -5), JSON.parse(readFileSync(join(dir, n), "utf8")) as ReelFile]));
+  for (const name of names) {
+    const slug = name.slice(0, -5);
+    try {
+      const reel = JSON.parse(readFileSync(join(dir, name), "utf8")) as ReelFile;
+      if (typeof reel?.caption !== "string") throw new Error("no caption");
+      reels.set(slug, reel);
+    } catch {
+      unreadable.push(slug);
+    }
+  }
+  return reels;
 }
 
 /** Scheduled videos that have no ledger row yet, soonest first. */
@@ -115,19 +130,38 @@ function scheduled(reels: Map<string, ReelFile>, ledger: SyndicationLedger): Arr
     .sort((a, b) => a.day.localeCompare(b.day));
 }
 
-/** Days kept for a scheduled video, so no note is sent or planned on one. */
-export function scheduledReelDays(reels: Map<string, ReelFile>, ledger: SyndicationLedger): string[] {
-  return scheduled(reels, ledger).filter(({ reel }) => !reel.stopped).map(({ day }) => day);
+/**
+ * The days ahead that are kept for an On This Day post or a scheduled video, so no note is
+ * sent or planned on one. Two hundred days covers the whole planned queue with room to spare.
+ * A video keeps its day after it has posted: a later run must not add a note to it.
+ */
+export function heldDays(concerts: Concert[], now: Date, reels: Map<string, ReelFile>): Set<string> {
+  const today = localTime(now).day;
+  return new Set([
+    ...publishableDays(attendedShows(concerts, today), today, 200),
+    ...[...reels.values()].flatMap((r) => (r.approved?.postOn && !r.stopped ? [r.approved.postOn] : [])),
+  ]);
 }
 
 /** Scheduled videos that did not go out, for the owner's email. Each clears once it posts or its file changes. */
-export function reelFindings(reels: Map<string, ReelFile>, ledger: SyndicationLedger, now: Date): Finding[] {
+export function reelFindings(
+  reels: Map<string, ReelFile>,
+  ledger: SyndicationLedger,
+  now: Date,
+  unreadable: readonly string[] = []
+): Finding[] {
   const today = localTime(now).day;
-  return scheduled(reels, ledger).flatMap(({ slug, day, reel }) => {
+  const bad = unreadable.map((slug) => ({
+    key: `syndication:reel:${slug}:unreadable`,
+    text: `the file for the video "${slug}" can't be read, so it will not post`,
+  }));
+  const late = scheduled(reels, ledger).flatMap(({ slug, day, reel }) => {
     if (reel.stopped) return [{ key: `syndication:reel:${slug}:stopped`, text: `the video "${slug}" was not posted: ${reel.stopped.why}` }];
+    if (!DAY.test(day)) return [{ key: `syndication:reel:${slug}:bad-day`, text: `the video "${slug}" has no valid day ("${day}"), so it will not post` }];
     if (day < today) return [{ key: `syndication:reel:${slug}:missed`, text: `the video "${slug}" was due on ${day} and did not go out` }];
     return [];
   });
+  return [...bad, ...late];
 }
 
 export function captionProblems(caption: string): string[] {

@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { CopyrightStop, InstagramAdapter, reelFields } from "../../scripts/syndication/adapters/instagram.ts";
 import { loadLedger } from "../../scripts/syndication/ledger.ts";
-import { approvalCode, captionProblems, loadReels, reelFindings, reelPath, runDueReel, runReel, scheduledReelDays, type ReelFile } from "../../scripts/syndication/reel.ts";
+import { approvalCode, captionProblems, heldDays, loadReels, reelFindings, reelPath, runDueReel, runReel, type ReelFile } from "../../scripts/syndication/reel.ts";
 
 const box = (type: string) => {
   const b = Buffer.alloc(8);
@@ -203,13 +203,27 @@ describe("a scheduled video", () => {
     await expect(runReel("clip", reels().get("clip")!, true, { ...deps(), now: MORNING })).rejects.toThrow(/stopped on/);
   });
 
-  it("keeps its day free of notes until it posts or is stopped", async () => {
+  it("keeps its day free of notes, also after it has posted, unless it was stopped", async () => {
     put("clip", queued());
     put("by-hand", approved());
-    expect(scheduledReelDays(reels(), ledger())).toEqual([DAY]);
-    expect(scheduledReelDays(new Map([["clip", { ...queued(), stopped: { on: DAY, why: "x" } }]]), ledger())).toEqual([]);
+    expect([...heldDays([], MORNING, reels())]).toEqual([DAY]);
     await due(MORNING);
-    expect(scheduledReelDays(reels(), ledger())).toEqual([]);
+    expect([...heldDays([], MORNING, reels())]).toEqual([DAY]);
+    expect([...heldDays([], MORNING, new Map([["clip", { ...queued(), stopped: { on: DAY, why: "x" } }]]))]).toEqual([]);
+  });
+
+  it("reports a file it can't read or a day it can't use, and carries on with the rest", async () => {
+    put("clip", queued());
+    put("odd-day", queued("2027-1-5"));
+    writeFileSync(join(dir, "reels", "broken.json"), '{ "caption": "x", }');
+    const unreadable: string[] = [];
+    const found = loadReels(join(dir, "reels"), unreadable);
+    expect(reelFindings(found, ledger(), MORNING, unreadable).map((f) => f.key)).toEqual([
+      "syndication:reel:broken:unreadable",
+      "syndication:reel:odd-day:bad-day",
+    ]);
+    await due(MORNING);
+    expect(poster.postReel).toHaveBeenCalledTimes(1);
   });
 
   it("tells the owner when it was missed or stopped, and stops telling once it posts", async () => {
@@ -225,7 +239,10 @@ describe("a scheduled video", () => {
 
 describe("the committed posts", () => {
   it("are approved exactly as committed: this file is public, so no drafts", () => {
-    for (const [slug, { caption, approved: ok, video, cover }] of loadReels()) {
+    const unreadable: string[] = [];
+    const reels = loadReels(undefined, unreadable);
+    expect(unreadable).toEqual([]);
+    for (const [slug, { caption, approved: ok, video, cover }] of reels) {
       expect(captionProblems(caption), slug).toEqual([]);
       expect(ok?.on, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(ok?.of, slug).toBe(approvalCode(caption, video!.sha256, cover!.sha256, ok));
@@ -302,7 +319,10 @@ describe("InstagramAdapter.postReel", () => {
   for (const [name, check] of unclear) {
     it(`publishes nothing when the copyright check ${name}, unless the owner said to`, async () => {
       const stopped = graph({ checks: [check] });
-      await expect(stopped.adapter.postReel(reel)).rejects.toThrow(/copyright.*Nothing was published/);
+      const err = await stopped.adapter.postReel(reel).catch((e: unknown) => e);
+      expect(String(err)).toMatch(/copyright.*Nothing was published/);
+      // Final unless the check is still running, which a later scheduled run may try again.
+      expect(err instanceof CopyrightStop).toBe(!name.includes("never finishes"));
       expect(stopped.calls.some((c) => c.path === "/123/media_publish")).toBe(false);
 
       const told = graph({ checks: [check] });
