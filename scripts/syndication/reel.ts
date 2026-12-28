@@ -114,6 +114,7 @@ export function loadReels(dir: string = REELS_DIR, unreadable: string[] = []): M
     try {
       const reel = JSON.parse(readFileSync(join(dir, name), "utf8")) as ReelFile;
       if (typeof reel?.caption !== "string") throw new Error("no caption");
+      if (typeof (reel.approved?.postOn ?? "") !== "string") throw new Error("the day is not text");
       reels.set(slug, reel);
     } catch {
       unreadable.push(slug);

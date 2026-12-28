@@ -216,10 +216,12 @@ describe("a scheduled video", () => {
     put("clip", queued());
     put("odd-day", queued("2027-1-5"));
     writeFileSync(join(dir, "reels", "broken.json"), '{ "caption": "x", }');
+    writeFileSync(join(dir, "reels", "number-day.json"), JSON.stringify({ ...queued(), approved: { postOn: 20270105 } }));
     const unreadable: string[] = [];
     const found = loadReels(join(dir, "reels"), unreadable);
     expect(reelFindings(found, ledger(), MORNING, unreadable).map((f) => f.key)).toEqual([
       "syndication:reel:broken:unreadable",
+      "syndication:reel:number-day:unreadable",
       "syndication:reel:odd-day:bad-day",
     ]);
     await due(MORNING);

@@ -191,7 +191,7 @@ addresses, and `approved`. The code is `scripts/syndication/reel.ts`.
 **Queued videos.** The hourly Syndicate runs post a video on its `postOn` day, from 09:00
 Los Angeles time, and never on another day. No note goes out that day, new or archived, and
 the plan moves around it. Pick a day that isn't kept for On This Day: the dry run checks. A
-network failure is tried again on the next run. A copyright stop is not: the run writes
+network failure, or a copyright check that hasn't finished, is tried again on the next run. A copyright stop is not: the run writes
 `stopped` into the file, and removing it takes the owner's decision. Either way, a video that
 didn't go out reaches the owner by email (once posting resumes, if everything was paused). To take one out of the queue, delete its file.
 
