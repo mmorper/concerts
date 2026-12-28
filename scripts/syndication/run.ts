@@ -84,6 +84,11 @@ export interface RunOptions {
    * by-hand `backlog` is an override and is not held back.
    */
   heldDays?: Set<string>;
+  /**
+   * The video days among them. A note part-way through its channels waits on these too: its
+   * retry would count as the day's post and the video would miss its only day.
+   */
+  videoDays?: Set<string>;
   /** Minutes of jitter between channels. 0 disables it (tests, dry runs). */
   jitterMinutes: number;
   /** Injected in tests. */
@@ -555,13 +560,16 @@ export function selectCandidates(
   );
 
   // A day with an On This Day post belongs to that post. A note that has gone nowhere yet
-  // waits for the next run on a free day; one part-way through its channels still finishes.
-  const heldToday = options.heldDays?.has(localTime(options.now ?? new Date()).day) ?? false;
+  // waits for the next run on a free day; one part-way through its channels still finishes,
+  // except on a video's day.
+  const localDay = localTime(options.now ?? new Date()).day;
+  const heldToday = options.heldDays?.has(localDay) ?? false;
+  const videoToday = options.videoDays?.has(localDay) ?? false;
   const started = (slug: string) => ledger.entries.some((e) => e.slug === slug && e.status === "posted");
 
   for (const post of fresh) {
     if (payloads.length >= options.limit) break;
-    if (heldToday && !started(post.slug)) {
+    if (videoToday || (heldToday && !started(post.slug))) {
       summary.skipped.push({ slug: post.slug, reason: "today is kept for another post, and a day gets one" });
       continue;
     }

@@ -254,6 +254,13 @@ describe("a new note waits on a day kept for On This Day", () => {
     expect(s.skipped.some((e) => e.slug === "second" && e.reason === reason)).toBe(false);
   });
 
+  it("makes that note wait too when the day is a video's", () => {
+    const s = summary();
+    const o = options({ now, heldDays: held, videoDays: held, limit: 3, channels: ["bluesky", "mastodon"] });
+    const ledger = { version: 1, updatedAt: "", entries: [{ slug: "second", platform: "bluesky", status: "posted", postedAt: "2026-12-08T18:00:00.000Z" }] } as unknown as SyndicationLedger;
+    expect(selectCandidates(o.archive!.posts, [], ledger, o, s, o.archive!.sources)).toEqual([]);
+  });
+
   it("holds nothing on a day that is not kept", () => {
     const s = summary();
     const o = options({ now, heldDays: new Set(["2026-12-21"]), limit: 3, channels: ["bluesky"] });

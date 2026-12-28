@@ -137,11 +137,18 @@ function scheduled(reels: Map<string, ReelFile>, ledger: SyndicationLedger): Arr
  * A video keeps its day after it has posted: a later run must not add a note to it.
  */
 export function heldDays(concerts: Concert[], now: Date, reels: Map<string, ReelFile>): Set<string> {
+  return new Set([...onThisDayDays(concerts, now), ...videoDays(reels)]);
+}
+
+/** The next two hundred days' On This Day days. */
+export function onThisDayDays(concerts: Concert[], now: Date): string[] {
   const today = localTime(now).day;
-  return new Set([
-    ...publishableDays(attendedShows(concerts, today), today, 200),
-    ...[...reels.values()].flatMap((r) => (r.approved?.postOn && !r.stopped ? [r.approved.postOn] : [])),
-  ]);
+  return publishableDays(attendedShows(concerts, today), today, 200);
+}
+
+/** The days of scheduled videos alone. */
+export function videoDays(reels: Map<string, ReelFile>): Set<string> {
+  return new Set([...reels.values()].flatMap((r) => (r.approved?.postOn && !r.stopped ? [r.approved.postOn] : [])));
 }
 
 /** Scheduled videos that did not go out, for the owner's email. Each clears once it posts or its file changes. */
@@ -149,7 +156,7 @@ export function reelFindings(
   reels: Map<string, ReelFile>,
   ledger: SyndicationLedger,
   now: Date,
-  unreadable: readonly string[] = []
+  { unreadable = [], onThisDay = [] }: { unreadable?: readonly string[]; onThisDay?: readonly string[] } = {}
 ): Finding[] {
   const today = localTime(now).day;
   const bad = unreadable.map((slug) => ({
@@ -160,6 +167,9 @@ export function reelFindings(
     if (reel.stopped) return [{ key: `syndication:reel:${slug}:stopped`, text: `the video "${slug}" was not posted: ${reel.stopped.why}` }];
     if (!DAY.test(day)) return [{ key: `syndication:reel:${slug}:bad-day`, text: `the video "${slug}" has no valid day ("${day}"), so it will not post` }];
     if (day < today) return [{ key: `syndication:reel:${slug}:missed`, text: `the video "${slug}" was due on ${day} and did not go out` }];
+    // A show added later can turn a video's day into an On This Day one. That post can only go
+    // out that day, so it keeps the day and the video needs a new one: say so while there's time.
+    if (onThisDay.includes(day)) return [{ key: `syndication:reel:${slug}:clash`, text: `the video "${slug}" is planned for ${day}, which is now kept for an On This Day post, so it needs a new day` }];
     return [];
   });
   return [...bad, ...late];

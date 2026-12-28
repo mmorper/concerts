@@ -212,6 +212,13 @@ describe("a scheduled video", () => {
     expect([...heldDays([], MORNING, new Map([["clip", { ...queued(), stopped: { on: DAY, why: "x" } }]]))]).toEqual([]);
   });
 
+  it("warns ahead of time when an added show turns its day into an On This Day one", () => {
+    put("clip", queued());
+    const now = at("2027-01-02T18:00:00Z");
+    expect(reelFindings(reels(), ledger(), now, { onThisDay: ["2027-01-04"] })).toEqual([]);
+    expect(reelFindings(reels(), ledger(), now, { onThisDay: [DAY] })).toMatchObject([{ key: "syndication:reel:clip:clash" }]);
+  });
+
   it("reports a file it can't read or a day it can't use, and carries on with the rest", async () => {
     put("clip", queued());
     put("odd-day", queued("2027-1-5"));
@@ -219,7 +226,7 @@ describe("a scheduled video", () => {
     writeFileSync(join(dir, "reels", "number-day.json"), JSON.stringify({ ...queued(), approved: { postOn: 20270105 } }));
     const unreadable: string[] = [];
     const found = loadReels(join(dir, "reels"), unreadable);
-    expect(reelFindings(found, ledger(), MORNING, unreadable).map((f) => f.key)).toEqual([
+    expect(reelFindings(found, ledger(), MORNING, { unreadable }).map((f) => f.key)).toEqual([
       "syndication:reel:broken:unreadable",
       "syndication:reel:number-day:unreadable",
       "syndication:reel:odd-day:bad-day",
