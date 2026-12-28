@@ -38,6 +38,7 @@ log = logging.getLogger("now_spinning")
 
 POLL_EVERY_S = 5
 UNREACHABLE_AFTER = 3
+IGNORED_AFTER = 3  # polls in a row that still want Zone 2 on: the web control reports, but doesn't obey
 AUDIO_STALL_S = 30
 AUDIO_RETRY_S = 60
 POST_RETRIES_S = (2, 5, 15)  # waits between attempts at one event; then it is dropped
@@ -62,6 +63,7 @@ class Listener:
         self.controller = Controller()
         self.tracker = LevelTracker()
         self.receiver_failures = 0
+        self.zone2_ignored = 0
         self.apple_tv_ok = True
         self._tasks: set[asyncio.Task] = set()
         self._dry_logged: dict[Action, float] = {}
@@ -72,7 +74,7 @@ class Listener:
 
     @property
     def receiver_ok(self) -> bool:
-        return self.receiver_failures < UNREACHABLE_AFTER
+        return self.receiver_failures < UNREACHABLE_AFTER and self.zone2_ignored <= IGNORED_AFTER
 
     @property
     def recognizer_status(self) -> str:
@@ -99,10 +101,21 @@ class Listener:
             if self.receiver_failures == UNREACHABLE_AFTER:
                 log.warning("receiver: unreachable after %d polls", UNREACHABLE_AFTER)
             return
-        if not self.receiver_ok:
-            log.info("receiver: reachable again")
+        was_ok = self.receiver_ok
         self.receiver_failures = 0
-        await self.run(self.controller.on_status(now, st))
+        actions = self.controller.on_status(now, st)
+        # The web control can report the truth and still not act on a command. Zone 2 asked for and
+        # still off, poll after poll, is as bad as no answer: say so, and the idle screen will.
+        # Leaving Phono proves nothing, so the count stays until Zone 2 is on or telnet is back.
+        if not self.receiver.on_web or (st.main_on_phono and Action.ZONE2_ON not in actions):
+            self.zone2_ignored = 0
+        elif Action.ZONE2_ON in actions and not self.cfg.dry_run:
+            self.zone2_ignored += 1
+        if self.receiver_ok and not was_ok:
+            log.info("receiver: reachable again")
+        elif was_ok and not self.receiver_ok:
+            log.warning("receiver: its web control isn't turning Zone 2 on")
+        await self.run(actions)
 
     async def on_reading(self, now: float, dbfs: float) -> None:
         level = self.tracker.add(dbfs)

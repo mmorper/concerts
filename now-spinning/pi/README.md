@@ -44,7 +44,7 @@ The rules and their reasons are in the spec, `docs/specs/implemented/global-now-
 | `now_spinning/loop.py` | The identification loop: loudness and results in, Worker events out. No I/O. |
 | `now_spinning/recognition.py` | The `Recognizer` interface, Shazam behind it, Shazam's answer → a `track` event |
 | `now_spinning/levels.py` | Loudness bands from Phase 0 check 3: music ≥ −45 dBFS, run-out, lifted < −75 |
-| `now_spinning/receiver.py` | The AV7703's telnet control: short connections, replies read to a deadline |
+| `now_spinning/receiver.py` | The AV7703's telnet control: short connections, replies read to a deadline. Its web control when telnet is silent |
 | `now_spinning/display.py` | Wake-on-LAN, and the Apple TV over pyatv |
 | `now_spinning/worker.py` | The health check-in |
 | `now_spinning/relay.py` | The Worker's Discogs requests, made from the house |
