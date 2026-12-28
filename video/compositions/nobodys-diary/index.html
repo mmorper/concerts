@@ -1,0 +1,131 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Nobody's Diary</title>
+<style>
+@font-face { font-family: P; font-weight: 700; src: url(../now-spinning/fonts/PlayfairDisplay-Bold.ttf); }
+@font-face { font-family: P; font-style: italic; src: url(../now-spinning/fonts/PlayfairDisplay-MediumItalic.ttf); }
+@font-face { font-family: S; src: url(../now-spinning/fonts/SourceSans3-SemiBold.ttf); }
+@font-face { font-family: S; font-weight: 700; src: url(../now-spinning/fonts/SourceSans3-Bold.ttf); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #070c1f; }
+section { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; color: #f5f3ff; font-family: S;
+  background: radial-gradient(900px 700px at 50% 18%, #3a3277, transparent), linear-gradient(#1e1b4b, #241253 78%, #2c1660); }
+#A .g { background: linear-gradient(transparent 45%, rgba(8,10,22,.6) 50%, rgba(8,10,22,.66) 64%, rgba(8,10,22,.2) 82%); }
+#B { background: #04060f; }
+#B .g { background: linear-gradient(transparent 34%, rgba(6,8,24,.8) 48%, rgba(6,8,24,.94) 58% 77%, rgba(6,8,24,.55) 90%); }
+#rig img { position: absolute; left: -719px; top: 0; height: 1920px; }
+/* The same photo twice more, showing only its red or only its blue lights, so each set can brighten on its own beat. */
+#red { -webkit-mask: radial-gradient(circle 170px at 873px 250px, #000 25%, transparent), radial-gradient(circle 170px at 870px 420px, #000 25%, transparent), radial-gradient(circle 170px at 1469px 92px, #000 25%, transparent), radial-gradient(circle 170px at 1349px 351px, #000 25%, transparent), radial-gradient(circle 170px at 1087px 461px, #000 25%, transparent); }
+#blue { -webkit-mask: radial-gradient(circle 170px at 904px 314px, #000 25%, transparent), radial-gradient(circle 170px at 863px 512px, #000 25%, transparent), radial-gradient(circle 170px at 1075px 545px, #000 25%, transparent), radial-gradient(circle 170px at 1128px 360px, #000 25%, transparent), radial-gradient(circle 170px at 1155px 82px, #000 25%, transparent), radial-gradient(circle 170px at 1309px 397px, #000 25%, transparent), radial-gradient(circle 170px at 1412px 159px, #000 25%, transparent), radial-gradient(circle 170px at 1610px 215px, #000 25%, transparent), radial-gradient(circle 170px at 1486px 969px, #000 25%, transparent); }
+section > *, .t > * { position: absolute; }
+.t { inset: 0; }
+/* Words stay inside x 65-1015, y 269-1248: Instagram's own buttons and caption cover the rest. */
+.k { left: 80px; font-weight: 700; font-size: 32px; letter-spacing: .16em; color: #c4b5fd; }
+.t .k { color: #ff8a80; }
+h1 { left: 80px; right: 80px; font: 700 92px/1.08 P; }
+.m { left: 80px; font-size: 46px; }
+.c { left: 0; right: 0; text-align: center; }
+.w { display: inline-block; }
+.v { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.g { inset: 0; background: linear-gradient(transparent 38%, rgba(8,14,36,.8) 56%, rgba(8,14,36,.92)); }
+#flash { inset: 0; background: #dff6ff; }
+#photo { left: -215px; top: 0; height: 1920px; transform-origin: 53% 30%; }
+</style>
+<!-- The owner's own copy, playing side one, which opens with "Nobody's Diary". -->
+<section id=A><img class=v id=rec><div class=g></div>
+<div id=a1 class=t><div class=k style="top:915px">ON OUR TURNTABLE</div>
+<h1 style="top:960px;font-size:104px"><span class=w>Yaz,</span><br><i><span class=w>You</span> <span class=w>and</span> <span class=w>Me</span> <span class=w>Both</span></i></h1></div>
+<div id=a2 class=t><div class=k style="top:915px">ONE SONG FROM IT</div>
+<h1 style="top:955px;font-size:76px"><span class=w>We’ve</span> <span class=w>heard</span><br><span class=w>“Nobody’s</span> <span class=w>Diary”</span><br><span class=w>live</span> <span class=w>three</span> <span class=w>times.</span></h1></div></section>
+<!-- The owner's own photo of this stage, from another night there (July 30, 2023). The band playing that night sits
+in the dark behind the words, so the picture shows the place and not another act. -->
+<section id=B><div id=rig class=t><img id=base src=../../../public/images/shows/2023-07-30-x-01.jpg><img id=red src=../../../public/images/shows/2023-07-30-x-01.jpg><img id=blue src=../../../public/images/shows/2023-07-30-x-01.jpg></div>
+<div class=g></div>
+<div id=t1 class=t><div class=k style="top:915px">JULY 24, 2008</div>
+<h1 style="top:960px;font-size:104px"><span class=w>The</span> <span class=w>first</span> <span class=w>time.</span></h1>
+<div class=m style="top:1098px;font-size:42px">Yaz at Pacific Amphitheatre, Costa Mesa</div>
+<div class=m id=split style="top:1172px;font-size:42px;color:#c3cdf5">They split up in 1983, before this album came out.</div></div></section>
+<section id=C><img id=photo src=../../../public/images/shows/2017-09-11-alison-moyet-01.jpg><div class=g></div>
+<div id=t2 class=t><div class=k style="top:985px">SEPTEMBER 11, 2017</div>
+<h1 style="top:1030px;font-size:104px"><span class=w>The</span> <span class=w>second</span> <span class=w>time.</span></h1>
+<div class=m style="top:1168px;font-size:42px">Alison Moyet at Sixth &amp; I, Washington, D.C.</div></div></section>
+<section id=F><img class=v id=vid><div class=g id=grad></div>
+<div id=t3 class=t><div class=k style="top:985px">JUNE 4, 2026</div>
+<h1 style="top:1030px;font-size:104px"><span class=w>The</span> <span class=w>third</span> <span class=w>time.</span></h1>
+<div class=m style="top:1168px;font-size:42px">Alison Moyet at the Hollywood Bowl</div></div></section>
+<div id=flash style="position:absolute"></div>
+<section id=D><svg style="left:140px;top:420px" width=800 height=800 viewBox="0 0 800 800" fill=none><circle id=ring pathLength=1000 cx=400 cy=400 r=390 stroke="#ddd6fe" stroke-width=6 stroke-dasharray="0 1000" stroke-linecap=round transform="rotate(20 400 400)"/></svg>
+<div class="c k" style="left:0;top:690px">MADE FOR OUR LIVING ROOM</div>
+<h1 class=c style="left:0;right:0;top:755px;font-size:88px"><svg width=74 height=74 viewBox="0 0 80 80" fill=none style="vertical-align:-10px;margin-right:18px"><circle cx=40 cy=40 r=34 stroke="#c4b5fd" stroke-width=5 stroke-dasharray="170 44" transform="rotate(-60 40 40)"/><circle cx=40 cy=40 r=10 fill="#f472b6"/></svg>Now Spinning</h1>
+<div class=c style="top:910px;font-size:32px;line-height:1.5">Part of the Morperhaus Concert Archives<br>concerts.morperhaus.org</div></section>
+<script>
+// render.mjs calls draw(t) once per frame. t is seconds into the clip, which is also seconds into the
+// concert recording, so the picture and the sound can't drift apart.
+// render.mjs also sets window.filmFrames, the number of frames in .work/film.
+// The song runs at 129 beats a minute; every cut lands on a beat.
+const beat = n => .44 + n * 60 / 129;
+const TURN = beat(7);     // the opening's second line
+const YAZ = beat(14);     // 2008
+const PHOTO = beat(24);   // 2017
+const CUT = 15.32;        // 2026, beat 32; render.mjs takes the film's frames from here
+const END = 32.53;        // the end card, beat 69
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const out = x => 1 - (1 - clamp(x)) ** 3;
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const rise = (el, p, px) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * px}px)`; };
+const words = (el, t, at, gap) => el.querySelectorAll('.w').forEach((w, i) => rise(w, out((t - at - i * gap) / .5), 26));
+
+async function record(t) {
+  $('rec').src = `.work/record/${String(Math.round(t * 30) + 1).padStart(4, '0')}.jpg`;
+  await $('rec').decode();
+  $('rec').style.transformOrigin = '50% 28%';
+  $('rec').style.transform = `scale(${1 + .05 * ease(t / YAZ)})`;
+  $('a1').style.opacity = out((t + .45) / .6) * (1 - ease((t - TURN + .35) / .35));
+  $('a2').style.opacity = ease((t - TURN) / .3);
+  words($('a1'), t, -.25, .12);
+  words($('a2'), t, TURN + .05, .11);
+}
+
+// The stage lights come up with the scene; then red and blue take turns, one beat each.
+function stageLights(t) {
+  const on = t - YAZ, up = ease(on / .45), n = (t - beat(0)) * 129 / 60;
+  const glow = odd => up * Math.exp(-1.6 * (((n - odd) % 2 + 2) % 2));
+  $('rig').style.transformOrigin = '50% 20%';
+  $('rig').style.transform = `scale(${1 + .06 * on / (PHOTO - YAZ)})`;
+  $('base').style.filter = `brightness(${.1 + .68 * up})`;
+  $('red').style.filter = $('blue').style.filter = 'brightness(1.25)';
+  $('red').style.opacity = glow(0);
+  $('blue').style.opacity = glow(1);
+  words($('t1'), t, YAZ + .1, .12);
+  $('split').style.opacity = ease((on - 1.2) / .5);
+}
+
+async function draw(t) {
+  const film = t >= CUT && t < END + .4;
+  const show = { A: t < YAZ, B: t >= YAZ && t < PHOTO, C: t >= PHOTO && t < CUT, F: film, D: t >= END };
+  for (const id in show) $(id).style.display = show[id] ? '' : 'none';
+  if (show.A) await record(t);
+  if (show.B) stageLights(t);
+  if (show.C) {
+    $('photo').style.transform = `scale(${1 + .07 * (t - PHOTO) / (CUT - PHOTO)})`;
+    words($('t2'), t, PHOTO + .1, .12);
+  }
+  if (film) {
+    const frame = Math.min(window.filmFrames, Math.round((t - CUT) * 30) + 1);
+    $('vid').src = `.work/film/${String(frame).padStart(4, '0')}.jpg`;
+    await $('vid').decode();
+    const third = ease((t - CUT - .3) / .5) * (1 - ease((t - CUT - 4.6) / .6));
+    $('grad').style.opacity = third;
+    $('t3').style.opacity = third;
+    words($('t3'), t, CUT + .4, .12);
+  }
+  // A short flash carries the photo into the film.
+  $('flash').style.opacity = .6 * (t < CUT ? clamp((t - CUT + .1) / .1) : 1 - clamp((t - CUT) / .35)) ** 2;
+  if (show.D) {
+    $('D').style.opacity = ease((t - END) / .4);
+    $('ring').setAttribute('stroke-dasharray', `${850 * ease((t - END - .1) / 1.4)} 1000`);
+    [...$('D').children].slice(1).forEach((el, i) => rise(el, out((t - END - .2 - i * .18) / .55), 20));
+  }
+}
+</script>
