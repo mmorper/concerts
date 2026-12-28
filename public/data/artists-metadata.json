@@ -2673,7 +2673,7 @@
     ],
     "formed": "2014",
     "source": "theaudiodb",
-    "fetchedAt": "2026-11-23T18:59:55.519Z"
+    "fetchedAt": "2026-12-28T17:31:14.235Z"
   },
   "andrew-tosh": {
     "name": "Andrew Tosh",
@@ -2687,5 +2687,29 @@
     "genres": [],
     "source": "deezer",
     "fetchedAt": "2026-11-30T19:59:31.841Z"
+  },
+  "madness": {
+    "name": "Madness",
+    "image": "https://r2.theaudiodb.com/images/media/artist/thumb/qypyqq1373130333.jpg",
+    "genres": [
+      "Ska",
+      "Rock/Pop"
+    ],
+    "formed": "1978",
+    "website": "www.madness.co.uk",
+    "source": "theaudiodb",
+    "fetchedAt": "2026-12-28T17:31:13.755Z"
+  },
+  "the-mighty-mighty-bosstones": {
+    "name": "The Mighty Mighty Bosstones",
+    "image": "https://r2.theaudiodb.com/images/media/artist/thumb/wysryr1370504232.jpg",
+    "genres": [
+      "Ska Punk",
+      "Rock/Pop"
+    ],
+    "formed": "1983",
+    "website": "www.bosstonesmusic.com",
+    "source": "theaudiodb",
+    "fetchedAt": "2026-12-28T17:31:14.738Z"
   }
 }

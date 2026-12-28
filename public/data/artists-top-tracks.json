@@ -2,19 +2,11 @@
   "a-certain-ratio": {
     "name": "A Certain Ratio",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T18:59:56.947Z",
+    "fetchedAt": "2026-12-28T17:31:15.834Z",
     "resolvedVia": "search",
     "itunesArtistId": 122146272,
     "itunesArtistName": "A Certain Ratio",
     "tracks": [
-      {
-        "name": "Do The Du (The Graveyard)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/83/63/61/83636144-5d31-6573-47a5-2b3fe3a725a7/mzaf_17762001245749815892.plus.aac.p.m4a",
-        "durationMs": 174053,
-        "albumName": "The Graveyard And The Ballroom",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/b0/c6/25/b0c62569-6e58-4617-f4fa-fa88f0d923c6/724596970355.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/do-the-du-the-graveyard/1316545201?i=1316546304&uo=4"
-      },
       {
         "name": "Lucinda",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/2c/41/f9/2c41f9cd-9b2b-deba-5604-27a73c6cad8d/mzaf_17140187032238496396.plus.aac.p.m4a",
@@ -22,6 +14,14 @@
         "albumName": "Sextet",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/0c/2a/1e/0c2a1ec6-f8ea-214f-0153-780cfcdb5741/724596966211.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/lucinda/1158319550?i=1158319636&uo=4"
+      },
+      {
+        "name": "Do The Du (The Graveyard)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/83/63/61/83636144-5d31-6573-47a5-2b3fe3a725a7/mzaf_17762001245749815892.plus.aac.p.m4a",
+        "durationMs": 174053,
+        "albumName": "The Graveyard And The Ballroom",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/b0/c6/25/b0c62569-6e58-4617-f4fa-fa88f0d923c6/724596970355.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/do-the-du-the-graveyard/1316545201?i=1316546304&uo=4"
       },
       {
         "name": "Knife Slits Water",
@@ -32,12 +32,12 @@
         "streamingUrl": "https://music.apple.com/us/album/knife-slits-water/1158319550?i=1158319642&uo=4"
       },
       {
-        "name": "Berlin",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/2a/6b/22/2a6b22a3-f8a1-9f7f-150b-5f41343b2087/mzaf_7270325307580029070.plus.aac.p.m4a",
-        "durationMs": 248273,
-        "albumName": "ACR Loco",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/08/e3/77/08e37752-c685-ed29-aae4-57115a0b8327/724596998755.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/berlin/1518860901?i=1518860910&uo=4"
+        "name": "Now and Laughter",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/35/c0/33/35c03390-8951-d5dd-f0cf-111b4a569a1b/mzaf_1814736863231292891.plus.aac.p.m4a",
+        "durationMs": 187525,
+        "albumName": "Christmasville UK - Single",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8a/73/b8/8a73b87d-eb44-2313-339e-d70cba3605b2/5400863174743.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/now-and-laughter/1774300080?i=1774300081&uo=4"
       },
       {
         "name": "Faceless (The Graveyard)",
@@ -52,7 +52,7 @@
   "awolnation": {
     "name": "AWOLNATION",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T18:59:58.713Z",
+    "fetchedAt": "2026-12-28T17:31:17.372Z",
     "resolvedVia": "search",
     "itunesArtistId": 371362363,
     "itunesArtistName": "AWOLNATION",
@@ -90,30 +90,30 @@
         "streamingUrl": "https://music.apple.com/us/album/not-your-fault/422478077?i=422478213&uo=4"
       },
       {
-        "name": "Panoramic View",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/c4/df/86c4df2b-d96a-4d5e-829a-99c7c306c8be/mzaf_15294210966954818010.plus.aac.p.m4a",
-        "durationMs": 232733,
-        "albumName": "Panoramic View - Single",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/7e/2c/88/7e2c888c-5a0c-228b-8a01-f0b3b452673f/198391409318.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/panoramic-view/1733887324?i=1733887330&uo=4"
+        "name": "I'm On Fire",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/11/14/d8/1114d879-34fb-6de6-6a13-74f7eabf2acc/mzaf_18383283482484924606.plus.aac.p.m4a",
+        "durationMs": 154360,
+        "albumName": "Fifty Shades of Grey (Original Motion Picture Soundtrack)",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/fd/7a/13/fd7a1394-5ce1-6da6-93ad-977533762a1f/15UMGIM00463.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/im-on-fire/1440845197?i=1440845936&uo=4"
       }
     ]
   },
   "aaron-lee-tasjan": {
     "name": "Aaron Lee Tasjan",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T18:59:59.843Z",
+    "fetchedAt": "2026-12-28T17:31:18.240Z",
     "resolvedVia": "search",
     "itunesArtistId": 295264702,
     "itunesArtistName": "Aaron Lee Tasjan",
     "tracks": [
       {
-        "name": "Good Luck Now!",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d6/ec/46/d6ec46f4-6c32-7b3c-f79c-42228b01bf0e/mzaf_15083118931119273685.plus.aac.p.m4a",
-        "durationMs": 200275,
-        "albumName": "Good Luck Now! - Single",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/04/a0/7a/04a07ae4-2572-d516-ee53-4ddc99f21c99/885288670745.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/good-luck-now/6813158249?i=6813158259&uo=4"
+        "name": "Dublin Blues",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b1/84/04/b18404bf-37f0-0d31-2f97-0632d0f2fd6b/mzaf_14901484230818960621.plus.aac.p.m4a",
+        "durationMs": 289552,
+        "albumName": "Luck Mansion Sessions - Single",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ef/a1/cc/efa1cca2-f216-18be-7bde-eba1846b5ce3/59739.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/dublin-blues/1854854710?i=1854854711&uo=4"
       },
       {
         "name": "Lost & Alone",
@@ -124,12 +124,12 @@
         "streamingUrl": "https://music.apple.com/us/album/lost-alone/1886493695?i=1886493701&uo=4"
       },
       {
-        "name": "Dublin Blues",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b1/84/04/b18404bf-37f0-0d31-2f97-0632d0f2fd6b/mzaf_14901484230818960621.plus.aac.p.m4a",
-        "durationMs": 289552,
-        "albumName": "Luck Mansion Sessions - Single",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ef/a1/cc/efa1cca2-f216-18be-7bde-eba1846b5ce3/59739.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/dublin-blues/1854854710?i=1854854711&uo=4"
+        "name": "Up All Night",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/60/bd/45/60bd4508-ec2b-5bbd-2865-12381931cba9/mzaf_10653765384716248719.plus.aac.p.m4a",
+        "durationMs": 185240,
+        "albumName": "Tasjan! Tasjan! Tasjan!",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f3/af/59/f3af59f5-ca46-7a63-4b66-ed9156408e55/607396649037.png/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/up-all-night/1534633577?i=1534633582&uo=4"
       },
       {
         "name": "Memphis Rain",
@@ -140,19 +140,19 @@
         "streamingUrl": "https://music.apple.com/us/album/memphis-rain/1436938914?i=1436938921&uo=4"
       },
       {
-        "name": "Up All Night",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/60/bd/45/60bd4508-ec2b-5bbd-2865-12381931cba9/mzaf_10653765384716248719.plus.aac.p.m4a",
-        "durationMs": 185240,
-        "albumName": "Tasjan! Tasjan! Tasjan!",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f3/af/59/f3af59f5-ca46-7a63-4b66-ed9156408e55/607396649037.png/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/up-all-night/1534633577?i=1534633582&uo=4"
+        "name": "Little Movies",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/7b/8b/d1/7b8bd18b-8565-1c32-e549-3daab8a135e1/mzaf_17729225117561744080.plus.aac.p.m4a",
+        "durationMs": 214735,
+        "albumName": "Silver Tears",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ef/15/89/ef15899a-6321-485d-cb76-31021bed01c6/607396635238.png/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/little-movies/1436938914?i=1436938920&uo=4"
       }
     ]
   },
   "abecedarians": {
     "name": "Abecedarians",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:00.808Z",
+    "fetchedAt": "2026-12-28T17:31:19.185Z",
     "resolvedVia": "search",
     "itunesArtistId": 331409970,
     "itunesArtistName": "Abecedarians",
@@ -182,27 +182,27 @@
         "streamingUrl": "https://music.apple.com/us/album/soil/720846643?i=720846730&uo=4"
       },
       {
-        "name": "Misery of Cities",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f3/78/5f/f3785fb2-ac4f-2015-b297-0b31df13280a/mzaf_614936834079568726.plus.aac.p.m4a",
-        "durationMs": 349307,
+        "name": "Spaghetti Western",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview71/v4/f6/fc/c2/f6fcc2e6-8d1f-0e19-2213-a952ac9b0f7b/mzaf_2152863116888744121.plus.aac.p.m4a",
+        "durationMs": 354920,
         "albumName": "Eureka",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/03/99/48/039948db-fb2f-2b3a-2e17-00db5ec83e6d/Abecedarians.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/misery-of-cities/720846643?i=720846735&uo=4"
+        "streamingUrl": "https://music.apple.com/us/album/spaghetti-western/720846643?i=720846743&uo=4"
       },
       {
-        "name": "Wildflower",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview71/v4/2f/d1/c2/2fd1c204-d54b-b745-eb58-c64731cd9163/mzaf_2392066383075759770.plus.aac.p.m4a",
-        "durationMs": 258440,
+        "name": "Smiling Monarchs",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/f7/92/5d/f7925d56-feb0-649a-84c9-8b4371739e9a/mzaf_1100936108098323772.plus.aac.p.m4a",
+        "durationMs": 408000,
         "albumName": "Eureka",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/03/99/48/039948db-fb2f-2b3a-2e17-00db5ec83e6d/Abecedarians.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/wildflower/720846643?i=720846741&uo=4"
+        "streamingUrl": "https://music.apple.com/us/album/smiling-monarchs/720846643?i=720846736&uo=4"
       }
     ]
   },
   "adam-ant": {
     "name": "Adam Ant",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:01.747Z",
+    "fetchedAt": "2026-12-28T17:31:20.065Z",
     "resolvedVia": "search",
     "itunesArtistId": 647739,
     "itunesArtistName": "Adam Ant",
@@ -216,20 +216,20 @@
         "streamingUrl": "https://music.apple.com/us/album/goody-two-shoes/391324319?i=391324334&uo=4"
       },
       {
-        "name": "Wonderful",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/83/03/13/83031392-15a5-83d5-1892-f994ba1edcca/mzaf_1500084828953828878.plus.aac.p.m4a",
-        "durationMs": 262533,
-        "albumName": "Wonderful",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/bb/bb/7b/bbbb7bfa-5365-1180-8d43-bd918840ae31/0724383033553_1500x1500_300dpi.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/wonderful/696691601?i=696692507&uo=4"
-      },
-      {
         "name": "Strip",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/f0/2f/3ff02f29-3bea-188a-b20d-edbdcafe238f/mzaf_17472975498973100632.plus.aac.p.m4a",
         "durationMs": 228707,
         "albumName": "Strip",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e9/a7/27/e9a727ee-8810-c00f-21ee-32a444da694c/5099751963929.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/strip/212250764?i=212250785&uo=4"
+      },
+      {
+        "name": "Wonderful",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/83/03/13/83031392-15a5-83d5-1892-f994ba1edcca/mzaf_1500084828953828878.plus.aac.p.m4a",
+        "durationMs": 262533,
+        "albumName": "Wonderful",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/bb/bb/7b/bbbb7bfa-5365-1180-8d43-bd918840ae31/0724383033553_1500x1500_300dpi.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/wonderful/696691601?i=696692507&uo=4"
       },
       {
         "name": "Desperate But Not Serious",
@@ -252,7 +252,7 @@
   "against-me": {
     "name": "Against Me!",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:02.770Z",
+    "fetchedAt": "2026-12-28T17:31:20.894Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 6946251,
     "itunesArtistName": "Against Me!",
@@ -302,7 +302,7 @@
   "alien-fashion-show": {
     "name": "Alien Fashion Show",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:03.922Z",
+    "fetchedAt": "2026-12-28T17:31:21.636Z",
     "resolvedVia": "search",
     "itunesArtistId": 474899489,
     "itunesArtistName": "Alien Fashion Show",
@@ -352,27 +352,11 @@
   "alison-moyet": {
     "name": "Alison Moyet",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:06.914Z",
+    "fetchedAt": "2026-12-28T17:31:22.488Z",
     "resolvedVia": "search",
     "itunesArtistId": 548342,
     "itunesArtistName": "Alison Moyet",
     "tracks": [
-      {
-        "name": "Invisible (2009 Remaster)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/0c/c3/410cc36c-74af-c85a-c9e3-f0578a757fcc/mzaf_8750505731829595775.plus.aac.p.m4a",
-        "durationMs": 240480,
-        "albumName": "Alf",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a5/dd/94/a5dd9496-ea16-0051-d16e-7e2dad5d34fe/4050538230987.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/invisible-2009-remaster/1455990790?i=1455990794&uo=4"
-      },
-      {
-        "name": "Situation",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a5/54/81/a554816a-92a2-950c-0726-548cc0af0745/mzaf_14956206014437024454.plus.aac.p.m4a",
-        "durationMs": 127533,
-        "albumName": "The Best Of... 25 Years Revisited",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/4c/e2/d4/4ce2d47a-0a63-aa50-798e-5922ceb60eda/884977320275.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/situation/332551510?i=332551573&uo=4"
-      },
       {
         "name": "Only You (Live)",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/b5/62/88b562fd-157b-bab3-085b-782c437904e3/mzaf_12235811954565306631.plus.aac.p.m4a",
@@ -380,6 +364,14 @@
         "albumName": "Minutes and Seconds (Live)",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ed/fd/22/edfd225e-0e37-f05c-a50a-6d59748758cf/120161.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/only-you-live/1853170778?i=1853170887&uo=4"
+      },
+      {
+        "name": "Invisible (2009 Remaster)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/0c/c3/410cc36c-74af-c85a-c9e3-f0578a757fcc/mzaf_8750505731829595775.plus.aac.p.m4a",
+        "durationMs": 240480,
+        "albumName": "Alf",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a5/dd/94/a5dd9496-ea16-0051-d16e-7e2dad5d34fe/4050538230987.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/invisible-2009-remaster/1455990790?i=1455990794&uo=4"
       },
       {
         "name": "Only You (Live)",
@@ -390,19 +382,27 @@
         "streamingUrl": "https://music.apple.com/us/album/only-you-live/1852621203?i=1852621373&uo=4"
       },
       {
-        "name": "All Cried Out",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/85/38/1f/85381f2c-6bf4-97b4-4d98-71beb2c3f8ee/mzaf_9652433192855861292.plus.aac.p.m4a",
-        "durationMs": 221362,
-        "albumName": "Alison Moyet: Singles",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/9f/aa/63/mzi.uqkjrioh.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/all-cried-out/323720819?i=323720878&uo=4"
+        "name": "Only You (Live for Burberry)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/91/9b/19919ba3-b921-9ad3-79aa-06ebecb638ab/mzaf_9640850996754624008.plus.aac.p.m4a",
+        "durationMs": 180142,
+        "albumName": "Live for Burberry - EP",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/1d/85/9c1d8552-1141-843a-27ac-41388534f448/126258.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/only-you-live-for-burberry/1895919486?i=6764800828&uo=4"
+      },
+      {
+        "name": "Situation",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a5/54/81/a554816a-92a2-950c-0726-548cc0af0745/mzaf_14956206014437024454.plus.aac.p.m4a",
+        "durationMs": 127533,
+        "albumName": "The Best Of... 25 Years Revisited",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/4c/e2/d4/4ce2d47a-0a63-aa50-798e-5922ceb60eda/884977320275.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/situation/332551510?i=332551573&uo=4"
       }
     ]
   },
   "andrew-tosh": {
     "name": "Andrew Tosh",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:08.036Z",
+    "fetchedAt": "2026-12-28T17:31:23.355Z",
     "resolvedVia": "search",
     "itunesArtistId": 23207843,
     "itunesArtistName": "Andrew Tosh",
@@ -452,7 +452,7 @@
   "andy-stavas": {
     "name": "Andy Stavas",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:09.196Z",
+    "fetchedAt": "2026-12-28T17:31:24.211Z",
     "resolvedVia": "search",
     "itunesArtistId": 1406017085,
     "itunesArtistName": "Andy Stavas",
@@ -490,19 +490,19 @@
         "streamingUrl": "https://music.apple.com/us/album/maureen/1406017622?i=1406018009&uo=4"
       },
       {
-        "name": "Tabula Rasa",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/67/9b/36/679b362e-c31e-4e9d-cceb-9e616a703ddc/mzaf_4160455384714606024.plus.aac.p.m4a",
-        "durationMs": 146269,
+        "name": "Frances Eve",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/d9/36/c9/d936c961-fe66-4355-1188-44b773c61207/mzaf_9193267621823844935.plus.aac.p.m4a",
+        "durationMs": 155691,
         "albumName": "Innatism",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/33/5c/cc/335ccc79-eb94-3e60-2966-1a9014b676fc/192914540250.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/tabula-rasa/1406017622?i=1406018005&uo=4"
+        "streamingUrl": "https://music.apple.com/us/album/frances-eve/1406017622?i=1406018008&uo=4"
       }
     ]
   },
   "animotion": {
     "name": "Animotion",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:10.151Z",
+    "fetchedAt": "2026-12-28T17:31:24.906Z",
     "resolvedVia": "search",
     "itunesArtistId": 382775,
     "itunesArtistName": "Animotion",
@@ -552,7 +552,7 @@
   "aswad": {
     "name": "Aswad",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:11.180Z",
+    "fetchedAt": "2026-12-28T17:31:25.797Z",
     "resolvedVia": "search",
     "itunesArtistId": 30917,
     "itunesArtistName": "Aswad",
@@ -566,12 +566,12 @@
         "streamingUrl": "https://music.apple.com/us/album/dont-turn-around/279412718?i=279412720&uo=4"
       },
       {
-        "name": "Dub Fire",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/72/e6/b872e67e-4bbd-244a-d31e-09b506a3a7b4/mzaf_17683702430965681760.plus.aac.p.m4a",
-        "durationMs": 270067,
-        "albumName": "A New Chapter of Dub",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/9f/84/20/9f842010-fd4c-dfdb-b0fc-aadcbbe2a53b/00042284292924.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/dub-fire/1444112538?i=1444112803&uo=4"
+        "name": "Your Recipe",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/d7/a5/8dd7a594-9ea3-5d08-1220-94137f15e11a/mzaf_18321274006424206785.plus.aac.p.m4a",
+        "durationMs": 217640,
+        "albumName": "Not Satisfied",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/2d/e4/b7/mzi.nvvgtkzd.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/your-recipe/209954118?i=209955746&uo=4"
       },
       {
         "name": "Best of My Love",
@@ -582,27 +582,27 @@
         "streamingUrl": "https://music.apple.com/us/album/best-of-my-love/1443163988?i=1443164185&uo=4"
       },
       {
-        "name": "Your Recipe",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/d7/a5/8dd7a594-9ea3-5d08-1220-94137f15e11a/mzaf_18321274006424206785.plus.aac.p.m4a",
-        "durationMs": 217640,
-        "albumName": "Not Satisfied",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/2d/e4/b7/mzi.nvvgtkzd.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/your-recipe/209954118?i=209955746&uo=4"
+        "name": "Dub Fire",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/72/e6/b872e67e-4bbd-244a-d31e-09b506a3a7b4/mzaf_17683702430965681760.plus.aac.p.m4a",
+        "durationMs": 270067,
+        "albumName": "A New Chapter of Dub",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/9f/84/20/9f842010-fd4c-dfdb-b0fc-aadcbbe2a53b/00042284292924.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/dub-fire/1444112538?i=1444112803&uo=4"
       },
       {
-        "name": "Feelings",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/4d/3c/ac4d3cda-d3e1-2440-5acd-1e9d28e13d55/mzaf_5249831680889821171.plus.aac.p.m4a",
-        "durationMs": 229067,
-        "albumName": "Distant Thunder",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/da/a6/8d/daa68d3a-a7f9-d9d9-fcd4-5159cf4d5993/00602557437096.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/feelings/1442775701?i=1442775854&uo=4"
+        "name": "I a Rebel Soul",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/2a/e0/3a2ae0e9-7c72-3ea4-8475-b5bf89c46b06/mzaf_14673228623679425603.plus.aac.p.m4a",
+        "durationMs": 301800,
+        "albumName": "Aswad",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/91/4f/c3/914fc3f2-ce07-39cf-8f2b-5329a10b1e47/00042284248228.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/i-a-rebel-soul/1443724436?i=1443724498&uo=4"
       }
     ]
   },
   "bandits-of-the-acoustic-revolution": {
     "name": "Bandits of the Acoustic Revolution",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:13.542Z",
+    "fetchedAt": "2026-12-28T17:31:27.514Z",
     "resolvedVia": "search",
     "itunesArtistId": 211283753,
     "itunesArtistName": "Bandits of the Acoustic Revolution",
@@ -632,27 +632,27 @@
         "streamingUrl": "https://music.apple.com/us/album/heres-to-life/1454312000?i=1454312192&uo=4"
       },
       {
-        "name": "Dear Sergio",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1b/30/51/1b3051a7-5fa0-8d34-5cba-590f5f634ba6/mzaf_2902753441205311200.plus.aac.p.m4a",
-        "durationMs": 184720,
-        "albumName": "A Call to Arms - EP",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/23/d3/9c/23d39cf9-8e90-1d5f-53de-1272782568f7/859731092347_cover.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/dear-sergio/1454312000?i=1454312202&uo=4"
-      },
-      {
         "name": "This Is a Call to Arms",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/97/19/76/97197671-26ee-1386-1c37-aae22b9160c3/mzaf_6922622681848961557.plus.aac.p.m4a",
         "durationMs": 82560,
         "albumName": "A Call to Arms - EP",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/23/d3/9c/23d39cf9-8e90-1d5f-53de-1272782568f7/859731092347_cover.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/this-is-a-call-to-arms/1454312000?i=1454312188&uo=4"
+      },
+      {
+        "name": "Dear Sergio",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1b/30/51/1b3051a7-5fa0-8d34-5cba-590f5f634ba6/mzaf_2902753441205311200.plus.aac.p.m4a",
+        "durationMs": 184720,
+        "albumName": "A Call to Arms - EP",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/23/d3/9c/23d39cf9-8e90-1d5f-53de-1272782568f7/859731092347_cover.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/dear-sergio/1454312000?i=1454312202&uo=4"
       }
     ]
   },
   "bangles": {
     "name": "Bangles",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:14.276Z",
+    "fetchedAt": "2026-12-28T17:31:28.295Z",
     "resolvedVia": "search",
     "itunesArtistId": 3932789,
     "itunesArtistName": "The Bangles",
@@ -674,20 +674,20 @@
         "streamingUrl": "https://music.apple.com/us/album/manic-monday/200007310?i=200007628&uo=4"
       },
       {
-        "name": "Walk Like an Egyptian",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/32/4d/fb/324dfb53-81c0-6ce9-7b20-c2bb6dcb214d/mzaf_10262086732057853737.plus.aac.p.m4a",
-        "durationMs": 203213,
-        "albumName": "Greatest Hits",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4c/33/3e/4c333e8d-8f6e-c661-531a-f241231074f4/mzi.ircnuisz.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/walk-like-an-egyptian/200007310?i=200008030&uo=4"
-      },
-      {
         "name": "Hazy Shade of Winter",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/de/8a/8b/de8a8b4f-1f46-7d43-a0a7-f1f62a9d7d54/mzaf_3922683527340051159.plus.aac.p.m4a",
         "durationMs": 167133,
         "albumName": "Greatest Hits",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4c/33/3e/4c333e8d-8f6e-c661-531a-f241231074f4/mzi.ircnuisz.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/hazy-shade-of-winter/200007310?i=200008782&uo=4"
+      },
+      {
+        "name": "Walk Like an Egyptian",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/32/4d/fb/324dfb53-81c0-6ce9-7b20-c2bb6dcb214d/mzaf_10262086732057853737.plus.aac.p.m4a",
+        "durationMs": 203213,
+        "albumName": "Greatest Hits",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4c/33/3e/4c333e8d-8f6e-c661-531a-f241231074f4/mzi.ircnuisz.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/walk-like-an-egyptian/200007310?i=200008030&uo=4"
       },
       {
         "name": "In Your Room",
@@ -702,7 +702,7 @@
   "barroom-heroes": {
     "name": "Barroom Heroes",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:15.467Z",
+    "fetchedAt": "2026-12-28T17:31:29.024Z",
     "resolvedVia": "search",
     "itunesArtistId": 306374341,
     "itunesArtistName": "Barroom Heroes",
@@ -724,20 +724,20 @@
         "streamingUrl": "https://music.apple.com/us/album/pick-a-fight/959252368?i=959253005&uo=4"
       },
       {
-        "name": "Lighters and Gasoline",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music1/v4/2c/3f/2b/2c3f2bc1-da4d-a9ff-a94c-f54e78cf122a/mzaf_6971632953905778678.plus.aac.p.m4a",
-        "durationMs": 237200,
+        "name": "New Told Story",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music3/v4/a6/d2/40/a6d240bc-e561-09e4-02f4-52c2b6dd715d/mzaf_7795227863348733569.plus.aac.p.m4a",
+        "durationMs": 124933,
         "albumName": "Leaving",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/79/4d/c2/794dc26d-682b-e78e-d78c-af5e3dfc8032/889211121083.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/lighters-and-gasoline/959252368?i=959253011&uo=4"
+        "streamingUrl": "https://music.apple.com/us/album/new-told-story/959252368?i=959253007&uo=4"
       },
       {
-        "name": "Moments",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music1/v4/b3/89/ae/b389aecb-dbc3-266c-8fd4-13c95e806e40/mzaf_4417569345028103915.plus.aac.p.m4a",
-        "durationMs": 187733,
+        "name": "Fake ID",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music3/v4/3d/50/9f/3d509f56-b329-87b3-6cfa-17c29fa8da90/mzaf_5836158047008966861.plus.aac.p.m4a",
+        "durationMs": 163733,
         "albumName": "Leaving",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/79/4d/c2/794dc26d-682b-e78e-d78c-af5e3dfc8032/889211121083.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/moments/959252368?i=959253016&uo=4"
+        "streamingUrl": "https://music.apple.com/us/album/fake-id/959252368?i=959253010&uo=4"
       },
       {
         "name": "Not for Free",
@@ -752,7 +752,7 @@
   "bat-fangs": {
     "name": "Bat Fangs",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:16.445Z",
+    "fetchedAt": "2026-12-28T17:31:29.894Z",
     "resolvedVia": "search",
     "itunesArtistId": 1296467007,
     "itunesArtistName": "Bat Fangs",
@@ -802,7 +802,7 @@
   "beach-boys": {
     "name": "Beach Boys",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:17.194Z",
+    "fetchedAt": "2026-12-28T17:31:30.644Z",
     "resolvedVia": "search",
     "itunesArtistId": 562555,
     "itunesArtistName": "The Beach Boys",
@@ -832,27 +832,27 @@
         "streamingUrl": "https://music.apple.com/us/album/wouldnt-it-be-nice/725823104?i=725824013&uo=4"
       },
       {
-        "name": "God Only Knows",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/d0/40/a6d040a3-40f1-c2cf-c6c1-3e9fd3f484aa/mzaf_11838690916794001351.plus.aac.p.m4a",
-        "durationMs": 175667,
-        "albumName": "Pet Sounds",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/35/bb/c4/35bbc4eb-9387-97b0-b138-64b7a949ea43/13UABIM03512.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/god-only-knows/1440841241?i=1440841258&uo=4"
-      },
-      {
         "name": "Good Vibrations",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cc/27/72/cc277242-c22b-ba8c-3593-a76729059b24/mzaf_14562576436294717358.plus.aac.p.m4a",
         "durationMs": 218929,
         "albumName": "50 Big Ones: Greatest Hits",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cd/55/61/cd5561db-4425-e245-18f9-c63e467766a9/13UABIM35559.rgb.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/good-vibrations/1567705492?i=1567706886&uo=4"
+      },
+      {
+        "name": "California Girls",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3f/f0/bc/3ff0bccc-9570-144e-9c0b-370d707c1dad/mzaf_17233619814454321701.plus.aac.p.m4a",
+        "durationMs": 167556,
+        "albumName": "Greatest Hits",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/57/6f/c7/576fc76a-2eb4-11b1-a5dd-ad2aee4cdf0f/13UABIM04230.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/california-girls/728254629?i=728254702&uo=4"
       }
     ]
   },
   "bear-hands": {
     "name": "Bear Hands",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:18.236Z",
+    "fetchedAt": "2026-12-28T17:31:31.397Z",
     "resolvedVia": "search",
     "itunesArtistId": 259611300,
     "itunesArtistName": "Bear Hands",
@@ -882,27 +882,27 @@
         "streamingUrl": "https://music.apple.com/us/album/agora/1847971619?i=1847971622&uo=4"
       },
       {
-        "name": "Back Seat Driver (Spirit Guide)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/04/7e/f8047ef2-a5fa-f857-1a5f-692b23eba90c/mzaf_13920435941673043718.plus.aac.p.m4a",
-        "durationMs": 229040,
-        "albumName": "Fake Tunes",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/a1/3f/20a13f1c-aea7-49ad-1bef-2508be5e629d/artwork.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/back-seat-driver-spirit-guide/6790139990?i=6790139994&uo=4"
-      },
-      {
         "name": "Bone Digger",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/09/21/af09216d-ec4a-4890-95b8-9bec33f78749/mzaf_5192265376293099432.plus.aac.p.m4a",
         "durationMs": 211120,
         "albumName": "Distraction",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5d/14/e8/5d14e849-0d13-7014-ed4c-2c80d52b20da/886444408035.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/bone-digger/1847971619?i=1847971623&uo=4"
+      },
+      {
+        "name": "Back Seat Driver (Spirit Guide)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/04/7e/f8047ef2-a5fa-f857-1a5f-692b23eba90c/mzaf_13920435941673043718.plus.aac.p.m4a",
+        "durationMs": 229040,
+        "albumName": "Fake Tunes",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/a1/3f/20a13f1c-aea7-49ad-1bef-2508be5e629d/artwork.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/back-seat-driver-spirit-guide/6790139990?i=6790139994&uo=4"
       }
     ]
   },
   "beastie-boys": {
     "name": "Beastie Boys",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:18.993Z",
+    "fetchedAt": "2026-12-28T17:31:32.150Z",
     "resolvedVia": "search",
     "itunesArtistId": 1971863,
     "itunesArtistName": "Beastie Boys",
@@ -932,27 +932,27 @@
         "streamingUrl": "https://music.apple.com/us/album/fight-for-your-right/1440912031?i=1440912353&uo=4"
       },
       {
-        "name": "Intergalactic",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/29/1b/6e291b7b-5cc5-79c2-af0d-47178644868e/mzaf_17397847024195052275.plus.aac.p.m4a",
-        "durationMs": 231493,
-        "albumName": "Hello Nasty (Deluxe Version) [Remastered]",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/aa/95/31/aa953192-7552-3a1d-d87f-e724717f3947/13UABIM07217.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/intergalactic/721224205?i=721224385&uo=4"
-      },
-      {
         "name": "Paul Revere",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a1/a7/a4/a1a7a48e-a8de-7a39-685d-773bf5971d17/mzaf_7141464957977967372.plus.aac.p.m4a",
         "durationMs": 220840,
         "albumName": "Licensed to Ill",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/e4/d7/81/e4d781e8-bd3f-486a-cd18-e9b3a7d12b34/00731452735126.rgb.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/paul-revere/1440912031?i=1440912357&uo=4"
+      },
+      {
+        "name": "Intergalactic",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/29/1b/6e291b7b-5cc5-79c2-af0d-47178644868e/mzaf_17397847024195052275.plus.aac.p.m4a",
+        "durationMs": 231493,
+        "albumName": "Hello Nasty (Deluxe Version) [Remastered]",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/aa/95/31/aa953192-7552-3a1d-d87f-e724717f3947/13UABIM07217.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/intergalactic/721224205?i=721224385&uo=4"
       }
     ]
   },
   "bell-biv-devoe": {
     "name": "Bell Biv DeVoe",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:20.590Z",
+    "fetchedAt": "2026-12-28T17:31:33.606Z",
     "resolvedVia": "search",
     "itunesArtistId": 64169,
     "itunesArtistName": "Bell Biv DeVoe",
@@ -982,27 +982,27 @@
         "streamingUrl": "https://music.apple.com/us/album/do-me/1440770076?i=1440770384&uo=4"
       },
       {
-        "name": "Something in Your Eyes",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/23/a3/4223a36d-f1aa-0d58-8508-54f12c5db978/mzaf_15815369172349242706.plus.aac.p.m4a",
-        "durationMs": 292827,
-        "albumName": "20th Century Masters - The Millennium Collection: The Best of Bel Biv DeVoe",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/75/e9/2c/75e92cf2-a877-61d2-e13e-b2a4b0ee2533/06UMGIM21441.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/something-in-your-eyes/1440770076?i=1440770533&uo=4"
-      },
-      {
         "name": "I Do Need You",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cb/0f/2e/cb0f2e5d-7664-26c5-a917-c65b5fd6fc58/mzaf_16025356653320021680.plus.aac.p.m4a",
         "durationMs": 276307,
         "albumName": "Poison",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d0/f5/e3/d0f5e334-65ab-4873-e9b0-aa3f11e76894/06UMGIM05576.rgb.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/i-do-need-you/1440791748?i=1440792159&uo=4"
+      },
+      {
+        "name": "Something in Your Eyes",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/23/a3/4223a36d-f1aa-0d58-8508-54f12c5db978/mzaf_15815369172349242706.plus.aac.p.m4a",
+        "durationMs": 292827,
+        "albumName": "20th Century Masters - The Millennium Collection: The Best of Bel Biv DeVoe",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/75/e9/2c/75e92cf2-a877-61d2-e13e-b2a4b0ee2533/06UMGIM21441.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/something-in-your-eyes/1440770076?i=1440770533&uo=4"
       }
     ]
   },
   "berlin": {
     "name": "Berlin",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:21.886Z",
+    "fetchedAt": "2026-12-28T17:31:34.510Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 364321,
     "itunesArtistName": "Berlin",
@@ -1033,7 +1033,7 @@
       },
       {
         "name": "The Metro",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1c/78/2f/1c782fc8-6700-3ab2-ea67-9b3369583ba4/mzaf_12183119543421753242.plus.aac.p.m4a",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/c0/29/19c0290d-42cd-b35b-2758-e324ef16e30f/mzaf_6614187826253243354.plus.aac.p.m4a",
         "durationMs": 249667,
         "albumName": "Best Of Berlin 1979-1988",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/02/86/b4/0286b416-ee54-7c98-4f66-4559e893ad26/00602567822882.rgb.jpg/100x100bb.jpg",
@@ -1041,7 +1041,7 @@
       },
       {
         "name": "The Metro",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/01/6b/f2/016bf29d-587f-fb14-4322-2bfa83de4a1d/mzaf_15552894231267843174.plus.aac.p.m4a",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c1/91/e4/c191e4ca-10a9-6a2a-b8c6-fd7eda8145bc/mzaf_4318121278501130471.plus.aac.p.m4a",
         "durationMs": 251200,
         "albumName": "Pleasure Victim",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/de/d8/3f/ded83f10-4162-4876-5fec-030bbb7c986c/00720642203620.rgb.jpg/100x100bb.jpg",
@@ -1052,19 +1052,11 @@
   "big-audio-dynamite": {
     "name": "Big Audio Dynamite",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:22.862Z",
+    "fetchedAt": "2026-12-28T17:31:35.283Z",
     "resolvedVia": "search",
     "itunesArtistId": 546956,
     "itunesArtistName": "Big Audio Dynamite",
     "tracks": [
-      {
-        "name": "Rush (Single Version)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/14/7d/8e147d50-f816-e054-2a48-17c875193e81/mzaf_711559000016433408.plus.aac.p.m4a",
-        "durationMs": 188373,
-        "albumName": "Planet BAD: Greatest Hits",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/e9/12/b2/mzi.mfnflsin.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/rush-single-version/194023958?i=194025252&uo=4"
-      },
       {
         "name": "E=MC2",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ee/72/94/ee729492-4af4-255e-fa35-7cb81469711d/mzaf_4237095909280844225.plus.aac.p.m4a",
@@ -1072,6 +1064,14 @@
         "albumName": "This Is Big Audio Dynamite",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Features114/v4/2a/46/6f/2a466faf-f01a-49ae-51ba-87b9d279ca5f/dj.gsfpkhkw.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/e-mc2/192786175?i=192786480&uo=4"
+      },
+      {
+        "name": "Rush (Single Version)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/14/7d/8e147d50-f816-e054-2a48-17c875193e81/mzaf_711559000016433408.plus.aac.p.m4a",
+        "durationMs": 188373,
+        "albumName": "Planet BAD: Greatest Hits",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/e9/12/b2/mzi.mfnflsin.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/rush-single-version/194023958?i=194025252&uo=4"
       },
       {
         "name": "The Globe",
@@ -1102,7 +1102,7 @@
   "billy-idol": {
     "name": "Billy Idol",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:23.536Z",
+    "fetchedAt": "2026-12-28T17:31:35.978Z",
     "resolvedVia": "search",
     "itunesArtistId": 550949,
     "itunesArtistName": "Billy Idol",
@@ -1152,19 +1152,11 @@
   "billy-joel": {
     "name": "Billy Joel",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:24.453Z",
+    "fetchedAt": "2026-12-28T17:31:36.757Z",
     "resolvedVia": "search",
     "itunesArtistId": 485953,
     "itunesArtistName": "Billy Joel",
     "tracks": [
-      {
-        "name": "Vienna",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e8/d2/03/e8d203cc-ce97-278b-5abb-c6de33d36d37/mzaf_5153648922176185845.plus.aac.p.m4a",
-        "durationMs": 213924,
-        "albumName": "The Stranger",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/37/68/4c/37684c52-dbdf-9bfe-0d87-07492f43dc4c/dj.gmcbwich.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/vienna/158617952?i=158618071&uo=4"
-      },
       {
         "name": "Piano Man",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b5/9b/40/b59b40e2-da43-4d2a-9e85-51f09ebedc3b/mzaf_17284150486262234531.plus.aac.p.m4a",
@@ -1174,12 +1166,12 @@
         "streamingUrl": "https://music.apple.com/us/album/piano-man/158815463?i=158815547&uo=4"
       },
       {
-        "name": "Summer, Highland Falls (Alternate acoustic version)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ef/26/53/ef2653aa-ee6c-23ef-fe22-ea43338e4867/mzaf_4731721742490766424.plus.aac.p.m4a",
-        "durationMs": 209465,
-        "albumName": "Turnstiles - 50th Anniversary",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b0/dc/67/b0dc6744-98a6-e39d-57db-6c7ac7972876/196874806500.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/summer-highland-falls-alternate-acoustic-version/6814651927?i=6814652199&uo=4"
+        "name": "Vienna",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e8/d2/03/e8d203cc-ce97-278b-5abb-c6de33d36d37/mzaf_5153648922176185845.plus.aac.p.m4a",
+        "durationMs": 213924,
+        "albumName": "The Stranger",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/37/68/4c/37684c52-dbdf-9bfe-0d87-07492f43dc4c/dj.gmcbwich.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/vienna/158617952?i=158618071&uo=4"
       },
       {
         "name": "She's Always a Woman",
@@ -1196,13 +1188,21 @@
         "albumName": "The Essential Billy Joel",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f0/7a/54/f07a54ab-3ebc-6813-e515-86200b8138fc/dj.uthntyfe.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/uptown-girl/158815463?i=158816148&uo=4"
+      },
+      {
+        "name": "Only the Good Die Young",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/5b/87/5b5b8714-ff90-5219-60ae-d50678c3c074/mzaf_1193504588177542300.plus.aac.p.m4a",
+        "durationMs": 235562,
+        "albumName": "The Essential Billy Joel",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f0/7a/54/f07a54ab-3ebc-6813-e515-86200b8138fc/dj.uthntyfe.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/only-the-good-die-young/158815463?i=158816070&uo=4"
       }
     ]
   },
   "black-rebel-motorcycle-club": {
     "name": "Black Rebel Motorcycle Club",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:25.556Z",
+    "fetchedAt": "2026-12-28T17:31:37.497Z",
     "resolvedVia": "search",
     "itunesArtistId": 624658,
     "itunesArtistName": "Black Rebel Motorcycle Club",
@@ -1232,27 +1232,27 @@
         "streamingUrl": "https://music.apple.com/us/album/done-all-wrong/334818018?i=334818027&uo=4"
       },
       {
-        "name": "Spread Your Love",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3a/8d/38/3a8d380d-0e8c-8a63-aaef-10b3dd15b4c5/mzaf_6247217703413246440.plus.aac.p.m4a",
-        "durationMs": 225333,
-        "albumName": "B.R.M.C.",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/da/d2/57/dad2570c-cccd-b9de-1561-0795f0b15e67/5400863121280_cover.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/spread-your-love/1660742086?i=1660742424&uo=4"
+        "name": "Fault Line",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c6/3b/5f/c63b5fb7-4887-7a25-d25b-1806737967f4/mzaf_7368909256406264584.plus.aac.p.m4a",
+        "durationMs": 177307,
+        "albumName": "Howl",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/4c/20/fa/4c20faaf-72d3-2ad8-09c3-2090916405f9/5400863096755_cover.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/fault-line/1643743074?i=1643743786&uo=4"
       },
       {
-        "name": "Stop",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4e/c8/9d/4ec89d13-5fae-09b7-1ff3-20a1e1c54298/mzaf_4160421234261836306.plus.aac.p.m4a",
-        "durationMs": 277640,
-        "albumName": "Take Them On, On Your Own (Expanded Edition)",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/71/f2/6a/71f26a77-71aa-2f0f-ce6c-daa24cbc0c89/5400863121341_cover.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/stop/1660758112?i=1660758129&uo=4"
+        "name": "Conscience Killer",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/2d/e8/182de8eb-2f00-ec4f-dea6-af29d71475d0/mzaf_10836261852011352597.plus.aac.p.m4a",
+        "durationMs": 225093,
+        "albumName": "Beat the Devil's Tattoo",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4a/33/7f/4a337f3c-b406-5a5f-124d-e0bea102f02a/0601091058651.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/conscience-killer/1766309339?i=1766309341&uo=4"
       }
     ]
   },
   "blancmange": {
     "name": "Blancmange",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:26.858Z",
+    "fetchedAt": "2026-12-28T17:31:38.166Z",
     "resolvedVia": "search",
     "itunesArtistId": 80834624,
     "itunesArtistName": "Blancmange",
@@ -1302,7 +1302,7 @@
   "blondie": {
     "name": "Blondie",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:27.544Z",
+    "fetchedAt": "2026-12-28T17:31:38.891Z",
     "resolvedVia": "search",
     "itunesArtistId": 1012882,
     "itunesArtistName": "Blondie",
@@ -1324,12 +1324,12 @@
         "streamingUrl": "https://music.apple.com/us/album/call-me/716231242?i=716231650&uo=4"
       },
       {
-        "name": "Come Back Home",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d4/e4/0c/d4e40cd4-0269-c982-85ce-3abda927955a/mzaf_10797632563195593880.plus.aac.p.m4a",
-        "durationMs": 224797,
-        "albumName": "High Noon",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5f/67/30/5f6730af-50fe-e6f6-52aa-c5a65effefe1/4099964176322.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/come-back-home/6810256113?i=6810256528&uo=4"
+        "name": "One Way or Another",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/79/d7/91/79d79195-8272-bf83-fe83-158316bb9766/mzaf_5203357627658319731.plus.aac.p.m4a",
+        "durationMs": 217364,
+        "albumName": "Parallel Lines",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2f/0b/25/2f0b252d-838e-4f19-3c08-91e49b269564/15UMGIM18445.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/one-way-or-another/1440929735?i=1440929996&uo=4"
       },
       {
         "name": "Rapture",
@@ -1340,31 +1340,23 @@
         "streamingUrl": "https://music.apple.com/us/album/rapture/724402839?i=724403460&uo=4"
       },
       {
-        "name": "One Way or Another",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/79/d7/91/79d79195-8272-bf83-fe83-158316bb9766/mzaf_5203357627658319731.plus.aac.p.m4a",
-        "durationMs": 217364,
-        "albumName": "Parallel Lines",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2f/0b/25/2f0b252d-838e-4f19-3c08-91e49b269564/15UMGIM18445.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/one-way-or-another/1440929735?i=1440929996&uo=4"
+        "name": "The Tide Is High",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d9/70/bc/d970bcb6-b087-1f0b-0424-95b14dae5254/mzaf_2258273500007424054.plus.aac.p.m4a",
+        "durationMs": 233893,
+        "albumName": "The Tide Is High - Single",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/11/12/3b/11123b7f-85be-0738-2856-8194ea0cb3bf/00094633139855.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/the-tide-is-high/716260984?i=716261258&uo=4"
       }
     ]
   },
   "blood-or-whiskey": {
     "name": "Blood or Whiskey",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:28.697Z",
+    "fetchedAt": "2026-12-28T17:31:39.730Z",
     "resolvedVia": "search",
     "itunesArtistId": 18237314,
     "itunesArtistName": "Blood or Whiskey",
     "tracks": [
-      {
-        "name": "King of the Fairies/Western Junk",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/bd/8d/7b/bd8d7be9-ba44-bf05-6d51-c0a13d4b4c46/mzaf_16808700700925125478.plus.aac.p.m4a",
-        "durationMs": 200280,
-        "albumName": "No Time to Explain",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d8/aa/22/d8aa2262-3097-69b4-08e3-9c097f554eae/s05.arytkihi.tif/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/king-of-the-fairies-western-junk/18237358?i=18237324&uo=4"
-      },
       {
         "name": "Sober Again",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/61/ed/d1/61edd186-6d58-8ca8-e0cc-b98f90c6f3bf/mzaf_3361899515452315893.plus.aac.p.m4a",
@@ -1372,6 +1364,14 @@
         "albumName": "No Time to Explain",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d8/aa/22/d8aa2262-3097-69b4-08e3-9c097f554eae/s05.arytkihi.tif/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/sober-again/18237358?i=18237320&uo=4"
+      },
+      {
+        "name": "King of the Fairies/Western Junk",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/bd/8d/7b/bd8d7be9-ba44-bf05-6d51-c0a13d4b4c46/mzaf_16808700700925125478.plus.aac.p.m4a",
+        "durationMs": 200280,
+        "albumName": "No Time to Explain",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d8/aa/22/d8aa2262-3097-69b4-08e3-9c097f554eae/s05.arytkihi.tif/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/king-of-the-fairies-western-junk/18237358?i=18237324&uo=4"
       },
       {
         "name": "Follow Me Up to Carlow/Holt's Way",
@@ -1390,19 +1390,19 @@
         "streamingUrl": "https://music.apple.com/us/album/paranoid-state/18237358?i=18237318&uo=4"
       },
       {
-        "name": "Your Majesty",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/87/16/b8/8716b817-f729-9f41-7589-fe139ecae18e/mzaf_12975627170613473707.plus.aac.p.m4a",
-        "durationMs": 131827,
+        "name": "Breaking Through",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/9f/7c/c7/9f7cc740-24bf-c1fa-10e3-5dac280a96ba/mzaf_17281807994136382138.plus.aac.p.m4a",
+        "durationMs": 108280,
         "albumName": "No Time to Explain",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d8/aa/22/d8aa2262-3097-69b4-08e3-9c097f554eae/s05.arytkihi.tif/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/your-majesty/18237358?i=18237329&uo=4"
+        "streamingUrl": "https://music.apple.com/us/album/breaking-through/18237358?i=18237312&uo=4"
       }
     ]
   },
   "blue-plate-special": {
     "name": "Blue Plate Special",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:29.980Z",
+    "fetchedAt": "2026-12-28T17:31:40.531Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 1693845167,
     "itunesArtistName": "Blue Plate Special",
@@ -1432,27 +1432,27 @@
         "streamingUrl": "https://music.apple.com/us/album/unchain-my-heart/206096433?i=206096967&uo=4"
       },
       {
-        "name": "Right Now",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/01/89/2e/mzm.hjtqhulm.aac.p.m4a",
-        "durationMs": 308307,
-        "albumName": "Can You Dig It !",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/21/f2/0d/mzi.oukjcmxs.tif/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/right-now/206096433?i=206096826&uo=4"
-      },
-      {
         "name": "Baby's Been On My Mind",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/b2/72/6b/mzm.ngtgelta.aac.p.m4a",
         "durationMs": 188680,
         "albumName": "Can You Dig It !",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/21/f2/0d/mzi.oukjcmxs.tif/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/babys-been-on-my-mind/206096433?i=206096917&uo=4"
+      },
+      {
+        "name": "Right Now",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/01/89/2e/mzm.hjtqhulm.aac.p.m4a",
+        "durationMs": 308307,
+        "albumName": "Can You Dig It !",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/21/f2/0d/mzi.oukjcmxs.tif/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/right-now/206096433?i=206096826&uo=4"
       }
     ]
   },
   "book-of-love": {
     "name": "Book of Love",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:31.917Z",
+    "fetchedAt": "2026-12-28T17:31:41.954Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 903133,
     "itunesArtistName": "Book of Love",
@@ -1502,7 +1502,7 @@
   "bowling-for-soup": {
     "name": "Bowling for Soup",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:33.889Z",
+    "fetchedAt": "2026-12-28T17:31:43.598Z",
     "resolvedVia": "search",
     "itunesArtistId": 1650849,
     "itunesArtistName": "Bowling for Soup",
@@ -1552,7 +1552,7 @@
   "boy-harsher": {
     "name": "Boy Harsher",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:34.611Z",
+    "fetchedAt": "2026-12-28T17:31:44.262Z",
     "resolvedVia": "search",
     "itunesArtistId": 1022460442,
     "itunesArtistName": "Boy Harsher",
@@ -1566,20 +1566,20 @@
         "streamingUrl": "https://music.apple.com/us/album/pain/1721029242?i=1721029554&uo=4"
       },
       {
-        "name": "Hard Beat",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/89/18/a7/8918a747-8ea8-69b1-8357-8125a868e60b/mzaf_7704068449274807591.plus.aac.p.m4a",
-        "durationMs": 225707,
-        "albumName": "GET MEAN",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0e/8e/82/0e8e8211-42bd-40d6-05b8-2b87f98ddd6c/075679568533.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/hard-beat/6791675210?i=6791675220&uo=4"
-      },
-      {
         "name": "Faulty",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/38/05/463805a1-4ca9-877f-5a16-55e0e8e3f9e0/mzaf_8446635866463766174.plus.aac.p.m4a",
         "durationMs": 199253,
         "albumName": "GET MEAN",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0e/8e/82/0e8e8211-42bd-40d6-05b8-2b87f98ddd6c/075679568533.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/faulty/6791675210?i=6791675218&uo=4"
+      },
+      {
+        "name": "Hard Beat",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/89/18/a7/8918a747-8ea8-69b1-8357-8125a868e60b/mzaf_7704068449274807591.plus.aac.p.m4a",
+        "durationMs": 225707,
+        "albumName": "GET MEAN",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0e/8e/82/0e8e8211-42bd-40d6-05b8-2b87f98ddd6c/075679568533.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/hard-beat/6791675210?i=6791675220&uo=4"
       },
       {
         "name": "Motion",
@@ -1602,7 +1602,7 @@
   "brian-setzer": {
     "name": "Brian Setzer",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:35.576Z",
+    "fetchedAt": "2026-12-28T17:31:44.955Z",
     "resolvedVia": "search",
     "itunesArtistId": 3560875,
     "itunesArtistName": "Brian Setzer",
@@ -1624,14 +1624,6 @@
         "streamingUrl": "https://music.apple.com/us/album/rock-this-town/724502315?i=724502686&uo=4"
       },
       {
-        "name": "Rockabilly Blues",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/35/79/c63579dc-9677-77f0-45fb-640feecef83e/mzaf_15827271104116850476.plus.aac.p.m4a",
-        "durationMs": 223893,
-        "albumName": "Rockabilly Riot! All Original",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ee/2c/73/ee2c73c4-0697-b608-3b38-993a49d968c6/822685664816_Cover.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/rockabilly-blues/1867773559?i=1867773896&uo=4"
-      },
-      {
         "name": "Stray Cat Strut (Live)",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6b/1d/51/6b1d5158-733b-ddbd-f501-c9eee5cddb0c/mzaf_3644074374124839271.plus.aac.p.m4a",
         "durationMs": 299320,
@@ -1646,13 +1638,21 @@
         "albumName": "Setzer Goes Instru-MENTAL!",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dd/be/cc/ddbeccf3-6ea6-2890-053c-3f2c052c327b/640424999476_Cover.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/go-go-godzilla/1867041865?i=1867042002&uo=4"
+      },
+      {
+        "name": "Rockabilly Blues",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/35/79/c63579dc-9677-77f0-45fb-640feecef83e/mzaf_15827271104116850476.plus.aac.p.m4a",
+        "durationMs": 223893,
+        "albumName": "Rockabilly Riot! All Original",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ee/2c/73/ee2c73c4-0697-b608-3b38-993a49d968c6/822685664816_Cover.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/rockabilly-blues/1867773559?i=1867773896&uo=4"
       }
     ]
   },
   "bruce-springsteen": {
     "name": "Bruce Springsteen",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:37.804Z",
+    "fetchedAt": "2026-12-28T17:31:46.907Z",
     "resolvedVia": "search",
     "itunesArtistId": 178834,
     "itunesArtistName": "Bruce Springsteen",
@@ -1664,6 +1664,14 @@
         "albumName": "Born In the U.S.A.",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/32/72/68/327268ba-b9dd-b322-2a16-bdd0212df48c/074643865326.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/im-on-fire/203708420?i=203708893&uo=4"
+      },
+      {
+        "name": "Santa Claus Is Comin' to Town (Live at C.W. Post College, Greenvale, NY - December 1975)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a3/a2/3b/a3a23bb1-0242-3bb4-76fa-058d7507f794/mzaf_16852466927974601006.plus.aac.p.m4a",
+        "durationMs": 267600,
+        "albumName": "Santa Claus Is Comin' to Town (Live at C.W. Post College, Greenvale, NY - December 1975) - Single",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/75/3e/0a/753e0a5e-888d-fca1-2e62-e4916c3cfc01/dj.jmpfisia.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/santa-claus-is-comin-to-town-live-at-c-w-post-college/299701857?i=299701862&uo=4"
       },
       {
         "name": "Dancing In the Dark",
@@ -1688,21 +1696,13 @@
         "albumName": "Born In the U.S.A.",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/32/72/68/327268ba-b9dd-b322-2a16-bdd0212df48c/074643865326.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/glory-days/203708420?i=203709191&uo=4"
-      },
-      {
-        "name": "Thunder Road",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/39/18/b5/3918b543-6684-d355-3bba-20d53961d33c/mzaf_16542914008395016473.plus.aac.p.m4a",
-        "durationMs": 289186,
-        "albumName": "Born to Run",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0a/02/f7/0a02f7a1-ca2a-c0d7-7192-50314971721f/884977157031.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/thunder-road/310730204?i=310730206&uo=4"
       }
     ]
   },
   "bryan-mcpherson": {
     "name": "Bryan Mcpherson",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:39.141Z",
+    "fetchedAt": "2026-12-28T17:31:47.732Z",
     "resolvedVia": "search",
     "itunesArtistId": 200827891,
     "itunesArtistName": "Bryan McPherson",
@@ -1740,19 +1740,19 @@
         "streamingUrl": "https://music.apple.com/us/album/no-creed-no-class-no-nation/999452482?i=999452484&uo=4"
       },
       {
-        "name": "Born on a Highway",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ed/d2/1b/edd21b20-9b86-e30b-37e2-006e07aded52/mzaf_1550888795870176428.plus.aac.p.m4a",
-        "durationMs": 230000,
-        "albumName": "Wedgewood",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/39/37/e6/3937e6e7-995f-a531-ec94-ed143de7af4a/819162018279.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/born-on-a-highway/991635394?i=991635545&uo=4"
+        "name": "Worker's Song",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/f8/85/7a/f8857ab5-d608-2e7d-9cd1-7d1a7193eca0/mzaf_18162709769282471790.plus.aac.p.m4a",
+        "durationMs": 167093,
+        "albumName": "American Boy / American Girl",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/42/d4/d8/42d4d8f6-0195-33be-eb3a-b302f24a48c5/879198008897.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/workers-song/999452482?i=999452486&uo=4"
       }
     ]
   },
   "buddy-guy": {
     "name": "Buddy Guy",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:39.933Z",
+    "fetchedAt": "2026-12-28T17:31:48.481Z",
     "resolvedVia": "search",
     "itunesArtistId": 97577,
     "itunesArtistName": "Buddy Guy",
@@ -1766,14 +1766,6 @@
         "streamingUrl": "https://music.apple.com/us/album/aint-no-sunshine-feat-tracy-chapman/299734207?i=299734281&uo=4"
       },
       {
-        "name": "Damn Right, I've Got the Blues",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/01/7d/cc/017dcc1e-0322-e3c4-5de1-451841a3739a/mzaf_5179733710568545546.plus.aac.p.m4a",
-        "durationMs": 271653,
-        "albumName": "Damn Right, I've Got the Blues (Expanded Edition)",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Features/4e/e0/61/dj.jwlzwfwd.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/damn-right-ive-got-the-blues/298384794?i=298384893&uo=4"
-      },
-      {
         "name": "Feels Like Rain",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7d/64/1b/7d641bc9-be5d-5834-193b-5c3011a6d5f7/mzaf_11843814297112694265.plus.aac.p.m4a",
         "durationMs": 275267,
@@ -1782,12 +1774,12 @@
         "streamingUrl": "https://music.apple.com/us/album/feels-like-rain/265624381?i=265624504&uo=4"
       },
       {
-        "name": "Mustang Sally",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9a/1a/ed/9a1aed62-7142-0546-c274-23a78634c406/mzaf_6842809873056614320.plus.aac.p.m4a",
-        "durationMs": 285800,
-        "albumName": "Buddy's Baddest: The Best of Buddy Guy",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/8a/4f/1b/mzi.gmeyrmdu.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/mustang-sally/266700910?i=266701228&uo=4"
+        "name": "Damn Right, I've Got the Blues",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/01/7d/cc/017dcc1e-0322-e3c4-5de1-451841a3739a/mzaf_5179733710568545546.plus.aac.p.m4a",
+        "durationMs": 271653,
+        "albumName": "Damn Right, I've Got the Blues (Expanded Edition)",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Features/4e/e0/61/dj.jwlzwfwd.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/damn-right-ive-got-the-blues/298384794?i=298384893&uo=4"
       },
       {
         "name": "What Kind of Woman Is This?",
@@ -1796,6 +1788,14 @@
         "albumName": "Bring 'Em In",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/41/16/da/4116da5f-21c5-1929-eb0b-d928036faefa/888880789457.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/what-kind-of-woman-is-this/299734207?i=299734267&uo=4"
+      },
+      {
+        "name": "Mustang Sally",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9a/1a/ed/9a1aed62-7142-0546-c274-23a78634c406/mzaf_6842809873056614320.plus.aac.p.m4a",
+        "durationMs": 285800,
+        "albumName": "Buddy's Baddest: The Best of Buddy Guy",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/8a/4f/1b/mzi.gmeyrmdu.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/mustang-sally/266700910?i=266701228&uo=4"
       }
     ]
   },
@@ -1852,11 +1852,19 @@
   "carlene-davis": {
     "name": "Carlene Davis",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:41.528Z",
+    "fetchedAt": "2026-12-28T17:31:49.794Z",
     "resolvedVia": "search",
     "itunesArtistId": 4116536,
     "itunesArtistName": "Carlene Davis",
     "tracks": [
+      {
+        "name": "Stealing Love",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/a1/1f/d4a11f54-a457-e0c2-e5b5-3782752f88cd/mzaf_9368866013479595823.plus.aac.p.m4a",
+        "durationMs": 269973,
+        "albumName": "Reggae Lasting Love Songs",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cc/f1/e1/ccf1e17e-4483-4d79-2339-5ae073f364bd/054645160667.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/stealing-love/309263881?i=309263952&uo=4"
+      },
       {
         "name": "One Day At a Time",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/fc/6c/84/fc6c848e-0327-9707-883e-c25c987974de/mzaf_7684689773161993692.plus.aac.p.m4a",
@@ -1866,12 +1874,12 @@
         "streamingUrl": "https://music.apple.com/us/album/one-day-at-a-time/335811726?i=335812030&uo=4"
       },
       {
-        "name": "Stealing Love",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/a1/1f/d4a11f54-a457-e0c2-e5b5-3782752f88cd/mzaf_9368866013479595823.plus.aac.p.m4a",
-        "durationMs": 269973,
-        "albumName": "Reggae Lasting Love Songs",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cc/f1/e1/ccf1e17e-4483-4d79-2339-5ae073f364bd/054645160667.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/stealing-love/309263881?i=309263952&uo=4"
+        "name": "Rivers of Babylon / I Shall Not Be Moved",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/80/46/34804656-eb1b-1569-9c92-c66ff1aedab7/mzaf_6157246805329584711.plus.aac.p.m4a",
+        "durationMs": 330628,
+        "albumName": "True Worship",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/27/43/9f/mzi.ggclggmh.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/rivers-of-babylon-i-shall-not-be-moved/328882753?i=328882780&uo=4"
       },
       {
         "name": "My Forever Friend",
@@ -1882,27 +1890,19 @@
         "streamingUrl": "https://music.apple.com/us/album/my-forever-friend/311579064?i=311579078&uo=4"
       },
       {
-        "name": "Lord I Lift Your Name On High",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/bd/a2/e7/bda2e799-f46f-951b-5fa6-d1cded14ccb4/mzaf_17109940207022422538.plus.aac.p.m4a",
-        "durationMs": 225787,
-        "albumName": "Redeemed",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/7b/22/ad/mzi.bdjlepfl.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/lord-i-lift-your-name-on-high/311580156?i=311580163&uo=4"
-      },
-      {
-        "name": "Caught Up to Meet Him",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9d/17/91/9d1791e0-8a96-3e14-a7b8-2a1c7c12c48a/mzaf_14223320405285658899.plus.aac.p.m4a",
-        "durationMs": 247667,
+        "name": "Stand Up for Jesus",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/83/fe/39/83fe39bf-6da0-8404-1bc8-be7b6c010f18/mzaf_17721824034178294605.plus.aac.p.m4a",
+        "durationMs": 246293,
         "albumName": "Vessel",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/77/7c/f3/mzi.pyuctacd.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/caught-up-to-meet-him/311579064?i=311579110&uo=4"
+        "streamingUrl": "https://music.apple.com/us/album/stand-up-for-jesus/311579064?i=311579075&uo=4"
       }
     ]
   },
   "chaka-khan": {
     "name": "Chaka Khan",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:42.274Z",
+    "fetchedAt": "2026-12-28T17:31:50.474Z",
     "resolvedVia": "search",
     "itunesArtistId": 17402,
     "itunesArtistName": "Chaka Khan",
@@ -1952,7 +1952,7 @@
   "chris-isaak": {
     "name": "Chris Isaak",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:43.070Z",
+    "fetchedAt": "2026-12-28T17:31:53.299Z",
     "resolvedVia": "search",
     "itunesArtistId": 151329,
     "itunesArtistName": "Chris Isaak",
@@ -2002,7 +2002,7 @@
   "chris-murray": {
     "name": "Chris Murray",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:44.216Z",
+    "fetchedAt": "2026-12-28T17:31:56.088Z",
     "resolvedVia": "search",
     "itunesArtistId": 5835490,
     "itunesArtistName": "Chris Murray",
@@ -2016,14 +2016,6 @@
         "streamingUrl": "https://music.apple.com/us/album/let-there-be-peace/353559784?i=353559859&uo=4"
       },
       {
-        "name": "The Real Ska",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/7e/43/96/7e43964f-0b87-d71a-b584-bf7784a505f6/mzaf_13954103152521391990.plus.aac.p.m4a",
-        "durationMs": 126720,
-        "albumName": "Slackness",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/74/48/00/744800e0-10af-65ec-6d8a-df854273bce5/mzi.iloulylm.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/the-real-ska/294117774?i=294117789&uo=4"
-      },
-      {
         "name": "Janie Jones",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/80/89/5f/80895f96-973c-6386-46e9-0af00aeaa3d1/mzaf_804680568176719228.plus.aac.p.m4a",
         "durationMs": 201787,
@@ -2032,39 +2024,39 @@
         "streamingUrl": "https://music.apple.com/us/album/janie-jones/294117774?i=294117782&uo=4"
       },
       {
-        "name": "Rock Steady",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/30/27/a1/3027a1cb-9c39-8a03-0100-9f17fe87db1e/mzaf_10357634999375458545.plus.aac.p.m4a",
-        "durationMs": 187195,
-        "albumName": "The 4-Track Adventures",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3e/a5/aa/3ea5aa59-0b95-5409-89a7-9077b2893624/mzi.hcshcmba.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/rock-steady/320926431?i=320926434&uo=4"
+        "name": "The Real Ska",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/7e/43/96/7e43964f-0b87-d71a-b584-bf7784a505f6/mzaf_13954103152521391990.plus.aac.p.m4a",
+        "durationMs": 126720,
+        "albumName": "Slackness",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/74/48/00/744800e0-10af-65ec-6d8a-df854273bce5/mzi.iloulylm.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/the-real-ska/294117774?i=294117789&uo=4"
       },
       {
-        "name": "Ex-Darling",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e2/f1/81/e2f18182-dbdf-7171-aabd-6b831e542bce/mzaf_16569934431008786316.plus.aac.p.m4a",
-        "durationMs": 259441,
-        "albumName": "The 4-Track Adventures",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3e/a5/aa/3ea5aa59-0b95-5409-89a7-9077b2893624/mzi.hcshcmba.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/ex-darling/320926431?i=320926440&uo=4"
+        "name": "The Promise",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/08/dd/af/08ddaf0e-2e10-e493-022f-18e2900aecb1/mzaf_1872523615847308990.plus.aac.p.m4a",
+        "durationMs": 301347,
+        "albumName": "Slackness",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/74/48/00/744800e0-10af-65ec-6d8a-df854273bce5/mzi.iloulylm.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/the-promise/294117774?i=294117839&uo=4"
+      },
+      {
+        "name": "Home",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/0a/f6/f9/0af6f913-594e-4f81-d491-d113454c8f5e/mzaf_2812363599552184854.plus.aac.p.m4a",
+        "durationMs": 174013,
+        "albumName": "Slackness",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/74/48/00/744800e0-10af-65ec-6d8a-df854273bce5/mzi.iloulylm.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/home/294117774?i=294117842&uo=4"
       }
     ]
   },
   "cold-war-kids": {
     "name": "Cold War Kids",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:46.834Z",
+    "fetchedAt": "2026-12-28T17:31:58.296Z",
     "resolvedVia": "search",
     "itunesArtistId": 196319371,
     "itunesArtistName": "Cold War Kids",
     "tracks": [
-      {
-        "name": "Hang Me up to Dry",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/43/9d/f9/439df936-45a6-f992-8f16-817ac2368506/mzaf_11414496344195750793.plus.aac.p.m4a",
-        "durationMs": 218787,
-        "albumName": "Robbers & Cowards",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3b/89/21/3b8921bd-63c6-1bab-2c47-9c807026bf0b/16UMGIM35703.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/hang-me-up-to-dry/1440946519?i=1440946526&uo=4"
-      },
       {
         "name": "First",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/65/59/f26559e9-abf7-06e7-8c05-6e1e447503f3/mzaf_7478554238383205023.plus.aac.p.m4a",
@@ -2072,6 +2064,14 @@
         "albumName": "Hold My Home",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d6/e1/a0/d6e1a047-f591-f789-6128-be00f5c474f9/16UMGIM35751.rgb.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/first/1440945882?i=1440945894&uo=4"
+      },
+      {
+        "name": "Hang Me up to Dry",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/43/9d/f9/439df936-45a6-f992-8f16-817ac2368506/mzaf_11414496344195750793.plus.aac.p.m4a",
+        "durationMs": 218787,
+        "albumName": "Robbers & Cowards",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3b/89/21/3b8921bd-63c6-1bab-2c47-9c807026bf0b/16UMGIM35703.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/hang-me-up-to-dry/1440946519?i=1440946526&uo=4"
       },
       {
         "name": "Love Is Mystical",
@@ -2090,19 +2090,19 @@
         "streamingUrl": "https://music.apple.com/us/album/we-used-to-vacation/1440946519?i=1440946521&uo=4"
       },
       {
-        "name": "What You Say",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/69/51/ad6951fd-f9c4-0124-4c3c-e698e2c2b140/mzaf_13619220353584198378.plus.aac.p.m4a",
-        "durationMs": 208973,
-        "albumName": "New Age Norms 3",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2f/51/f3/2f51f35a-b48e-2c66-d2a9-9512068c22c1/5056167163947_1.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/what-you-say/1569169807?i=1569169818&uo=4"
+        "name": "So Tied Up (feat. Bishop Briggs)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/72/82/66/728266b0-eb38-67fa-b3e5-e8be4381fa09/mzaf_17353725082412718761.plus.aac.p.m4a",
+        "durationMs": 189507,
+        "albumName": "LA DIVINE",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/8b/86/e3/8b86e321-44c3-b6e8-b49d-730fa1f50d5a/17UMGIM02959.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/so-tied-up-feat-bishop-briggs/1440884284?i=1440884807&uo=4"
       }
     ]
   },
   "colin-hay": {
     "name": "Colin Hay",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:47.859Z",
+    "fetchedAt": "2026-12-28T17:32:01.087Z",
     "resolvedVia": "search",
     "itunesArtistId": 6849087,
     "itunesArtistName": "Colin Hay",
@@ -2132,27 +2132,27 @@
         "streamingUrl": "https://music.apple.com/us/album/waiting-for-my-real-life-to-begin-album-version/65116418?i=65116322&uo=4"
       },
       {
-        "name": "Down Under (Acoustic Version)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/c9/b1/99c9b145-6038-f0cc-fde5-b414741f264b/mzaf_3362074990925870123.plus.aac.p.m4a",
-        "durationMs": 212840,
-        "albumName": "Man @ Work",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a1/83/e7/a183e74e-def0-e2bf-d5bf-04eb4a8bf196/s05.ezjjpqke.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/down-under-acoustic-version/63859981?i=63859170&uo=4"
-      },
-      {
         "name": "Beautiful World",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/f0/73/48f07368-5ff9-9e1a-fdd4-083d88af6cd6/mzaf_10691242539954291245.plus.aac.p.m4a",
         "durationMs": 243800,
         "albumName": "Going Somewhere (Extended Version)",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m05/d21/h06/s06.jozwuiwn.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/beautiful-world/65116418?i=65116242&uo=4"
+      },
+      {
+        "name": "Down Under (Acoustic Version)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/c9/b1/99c9b145-6038-f0cc-fde5-b414741f264b/mzaf_3362074990925870123.plus.aac.p.m4a",
+        "durationMs": 212840,
+        "albumName": "Man @ Work",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a1/83/e7/a183e74e-def0-e2bf-d5bf-04eb4a8bf196/s05.ezjjpqke.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/down-under-acoustic-version/63859981?i=63859170&uo=4"
       }
     ]
   },
   "crowded-house": {
     "name": "Crowded House",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:49.519Z",
+    "fetchedAt": "2026-12-28T17:32:02.859Z",
     "resolvedVia": "search",
     "itunesArtistId": 490131,
     "itunesArtistName": "Crowded House",
@@ -2202,7 +2202,7 @@
   "crown-of-thornz": {
     "name": "Crown of Thornz",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:50.461Z",
+    "fetchedAt": "2026-12-28T17:32:03.585Z",
     "resolvedVia": "search",
     "itunesArtistId": 41265199,
     "itunesArtistName": "Crown of Thornz",
@@ -2224,6 +2224,14 @@
         "streamingUrl": "https://music.apple.com/us/album/love-sick/661880635?i=661881036&uo=4"
       },
       {
+        "name": "Head Check",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/87/42/4f/87424fbe-b1bf-ba94-400b-ba4093b21a68/mzaf_4758437004567529638.plus.aac.p.m4a",
+        "durationMs": 192307,
+        "albumName": "Train Yard Blues / Mentally Vexed",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2c/cc/31/2ccc31fe-3265-e0f2-2f53-d901f4f19ffd/DMIR31_CrownOfThornz_RGB.tif/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/head-check/661880635?i=661880886&uo=4"
+      },
+      {
         "name": "Icepick",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/67/85/7067859e-33ed-0402-8c43-f9e1d4f61f0b/mzaf_15650877432008094357.plus.aac.p.m4a",
         "durationMs": 155013,
@@ -2238,21 +2246,13 @@
         "albumName": "Train Yard Blues / Mentally Vexed",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2c/cc/31/2ccc31fe-3265-e0f2-2f53-d901f4f19ffd/DMIR31_CrownOfThornz_RGB.tif/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/no-remorse/661880635?i=661881038&uo=4"
-      },
-      {
-        "name": "Head Check",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/87/42/4f/87424fbe-b1bf-ba94-400b-ba4093b21a68/mzaf_4758437004567529638.plus.aac.p.m4a",
-        "durationMs": 192307,
-        "albumName": "Train Yard Blues / Mentally Vexed",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2c/cc/31/2ccc31fe-3265-e0f2-2f53-d901f4f19ffd/DMIR31_CrownOfThornz_RGB.tif/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/head-check/661880635?i=661880886&uo=4"
       }
     ]
   },
   "culture-club": {
     "name": "Culture Club",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:51.346Z",
+    "fetchedAt": "2026-12-28T17:32:04.366Z",
     "resolvedVia": "search",
     "itunesArtistId": 525481,
     "itunesArtistName": "Culture Club",
@@ -2266,20 +2266,20 @@
         "streamingUrl": "https://music.apple.com/us/album/karma-chameleon/724214023?i=724214046&uo=4"
       },
       {
-        "name": "Time (Clock of the Heart)",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/92/bf/0a92bf04-1d82-7ee0-1fde-7dab5e85e84f/mzaf_12409753632484375884.plus.aac.p.m4a",
-        "durationMs": 224973,
-        "albumName": "Greatest Hits",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f7/ff/98/f7ff9867-5d2d-2cb6-0a42-783384506705/13UADIM60820.rgb.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/time-clock-of-the-heart/714832683?i=714832723&uo=4"
-      },
-      {
         "name": "Do You Really Want to Hurt Me",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e5/76/aa/e576aae3-f09c-e82b-2f30-892278cabf1d/mzaf_14178446555739795564.plus.aac.p.m4a",
         "durationMs": 264773,
         "albumName": "Greatest Hits",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f7/ff/98/f7ff9867-5d2d-2cb6-0a42-783384506705/13UADIM60820.rgb.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/do-you-really-want-to-hurt-me/714832683?i=714832721&uo=4"
+      },
+      {
+        "name": "Time (Clock of the Heart)",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/92/bf/0a92bf04-1d82-7ee0-1fde-7dab5e85e84f/mzaf_12409753632484375884.plus.aac.p.m4a",
+        "durationMs": 224973,
+        "albumName": "Greatest Hits",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f7/ff/98/f7ff9867-5d2d-2cb6-0a42-783384506705/13UADIM60820.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/time-clock-of-the-heart/714832683?i=714832723&uo=4"
       },
       {
         "name": "I'll Tumble 4 Ya",
@@ -2302,7 +2302,7 @@
   "dj-z-trip": {
     "name": "DJ Z-Trip",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:52.936Z",
+    "fetchedAt": "2026-12-28T17:32:05.339Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 6199422,
     "itunesArtistName": "Z-Trip",
@@ -2352,7 +2352,7 @@
   "dan-potthast": {
     "name": "Dan Potthast",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:53.983Z",
+    "fetchedAt": "2026-12-28T17:32:06.361Z",
     "resolvedVia": "search",
     "itunesArtistId": 6430493,
     "itunesArtistName": "Dan Potthast",
@@ -2374,20 +2374,20 @@
         "streamingUrl": "https://music.apple.com/us/album/tornado-joe/1751225319?i=1751225511&uo=4"
       },
       {
-        "name": "Where's Teddy",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music1/v4/31/98/e1/3198e19f-c141-1442-bb33-e6be7500b070/mzaf_1013729100113939898.plus.aac.p.m4a",
-        "durationMs": 133626,
-        "albumName": "Eyeballs",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/d0/0d/f3/mzi.pnthxilh.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/wheres-teddy/319880103?i=319880115&uo=4"
-      },
-      {
         "name": "I Went In",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music7/v4/a4/9e/33/a49e33a7-28f3-0250-b1a6-b2f39bf0df4f/mzaf_8464418568137556779.plus.aac.p.m4a",
         "durationMs": 116959,
         "albumName": "Eyeballs",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/d0/0d/f3/mzi.pnthxilh.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/i-went-in/319880103?i=319880154&uo=4"
+      },
+      {
+        "name": "Where's Teddy",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music1/v4/31/98/e1/3198e19f-c141-1442-bb33-e6be7500b070/mzaf_1013729100113939898.plus.aac.p.m4a",
+        "durationMs": 133626,
+        "albumName": "Eyeballs",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music/d0/0d/f3/mzi.pnthxilh.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/wheres-teddy/319880103?i=319880115&uo=4"
       },
       {
         "name": "My Favorite Song",
@@ -2402,7 +2402,7 @@
   "danger-painters": {
     "name": "Danger Painters",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:55.383Z",
+    "fetchedAt": "2026-12-28T17:32:07.151Z",
     "resolvedVia": "search",
     "itunesArtistId": 1082194630,
     "itunesArtistName": "Danger Painters",
@@ -9252,7 +9252,7 @@
   "bow-wow-wow": {
     "name": "Bow Wow Wow",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:33.122Z",
+    "fetchedAt": "2026-12-28T17:31:42.849Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 636669,
     "itunesArtistName": "Bow Wow Wow",
@@ -11502,7 +11502,7 @@
   "brian-setzer-and-the-nashvillians": {
     "name": "Brian Setzer and the Nashvillians",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:36.343Z",
+    "fetchedAt": "2026-12-28T17:31:45.516Z",
     "resolvedVia": "alias",
     "itunesArtistId": 3560875,
     "itunesArtistName": "Brian Setzer",
@@ -11524,14 +11524,6 @@
         "streamingUrl": "https://music.apple.com/us/album/rock-this-town/724502315?i=724502686&uo=4"
       },
       {
-        "name": "Rockabilly Blues",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/35/79/c63579dc-9677-77f0-45fb-640feecef83e/mzaf_15827271104116850476.plus.aac.p.m4a",
-        "durationMs": 223893,
-        "albumName": "Rockabilly Riot! All Original",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ee/2c/73/ee2c73c4-0697-b608-3b38-993a49d968c6/822685664816_Cover.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/rockabilly-blues/1867773559?i=1867773896&uo=4"
-      },
-      {
         "name": "Stray Cat Strut (Live)",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6b/1d/51/6b1d5158-733b-ddbd-f501-c9eee5cddb0c/mzaf_3644074374124839271.plus.aac.p.m4a",
         "durationMs": 299320,
@@ -11546,6 +11538,14 @@
         "albumName": "Setzer Goes Instru-MENTAL!",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dd/be/cc/ddbeccf3-6ea6-2890-053c-3f2c052c327b/640424999476_Cover.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/go-go-godzilla/1867041865?i=1867042002&uo=4"
+      },
+      {
+        "name": "Rockabilly Blues",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/35/79/c63579dc-9677-77f0-45fb-640feecef83e/mzaf_15827271104116850476.plus.aac.p.m4a",
+        "durationMs": 223893,
+        "albumName": "Rockabilly Riot! All Original",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ee/2c/73/ee2c73c4-0697-b608-3b38-993a49d968c6/822685664816_Cover.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/rockabilly-blues/1867773559?i=1867773896&uo=4"
       }
     ]
   },
@@ -11602,7 +11602,7 @@
   "brian-setzer-68-comeback-special": {
     "name": "Brian Setzer ’68 Comeback Special",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:37.009Z",
+    "fetchedAt": "2026-12-28T17:31:46.074Z",
     "resolvedVia": "alias",
     "itunesArtistId": 3560875,
     "itunesArtistName": "Brian Setzer",
@@ -11624,14 +11624,6 @@
         "streamingUrl": "https://music.apple.com/us/album/rock-this-town/724502315?i=724502686&uo=4"
       },
       {
-        "name": "Rockabilly Blues",
-        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/35/79/c63579dc-9677-77f0-45fb-640feecef83e/mzaf_15827271104116850476.plus.aac.p.m4a",
-        "durationMs": 223893,
-        "albumName": "Rockabilly Riot! All Original",
-        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ee/2c/73/ee2c73c4-0697-b608-3b38-993a49d968c6/822685664816_Cover.jpg/100x100bb.jpg",
-        "streamingUrl": "https://music.apple.com/us/album/rockabilly-blues/1867773559?i=1867773896&uo=4"
-      },
-      {
         "name": "Stray Cat Strut (Live)",
         "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6b/1d/51/6b1d5158-733b-ddbd-f501-c9eee5cddb0c/mzaf_3644074374124839271.plus.aac.p.m4a",
         "durationMs": 299320,
@@ -11646,13 +11638,21 @@
         "albumName": "Setzer Goes Instru-MENTAL!",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dd/be/cc/ddbeccf3-6ea6-2890-053c-3f2c052c327b/640424999476_Cover.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/go-go-godzilla/1867041865?i=1867042002&uo=4"
+      },
+      {
+        "name": "Rockabilly Blues",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/35/79/c63579dc-9677-77f0-45fb-640feecef83e/mzaf_15827271104116850476.plus.aac.p.m4a",
+        "durationMs": 223893,
+        "albumName": "Rockabilly Riot! All Original",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ee/2c/73/ee2c73c4-0697-b608-3b38-993a49d968c6/822685664816_Cover.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/rockabilly-blues/1867773559?i=1867773896&uo=4"
       }
     ]
   },
   "beck": {
     "name": "Beck",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:19.794Z",
+    "fetchedAt": "2026-12-28T17:31:32.887Z",
     "resolvedVia": "search",
     "itunesArtistId": 312095,
     "itunesArtistName": "Beck",
@@ -12152,7 +12152,7 @@
   "abc": {
     "name": "ABC",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T18:59:57.993Z",
+    "fetchedAt": "2026-12-28T17:31:16.660Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 391195,
     "itunesArtistName": "ABC",
@@ -12202,7 +12202,7 @@
   "bad-religion": {
     "name": "Bad Religion",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:12.404Z",
+    "fetchedAt": "2026-12-28T17:31:26.839Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 150160,
     "itunesArtistName": "Bad Religion",
@@ -12252,7 +12252,7 @@
   "chris-shiflett": {
     "name": "Chris Shiflett",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:45.511Z",
+    "fetchedAt": "2026-12-28T17:31:57.509Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 214324366,
     "itunesArtistName": "Chris Shiflett",
@@ -12302,7 +12302,7 @@
   "common-sense": {
     "name": "Common Sense",
     "source": "itunes",
-    "fetchedAt": "2026-11-23T19:00:48.800Z",
+    "fetchedAt": "2026-12-28T17:32:02.104Z",
     "resolvedVia": "artist-id",
     "itunesArtistId": 15898676,
     "itunesArtistName": "Common Sense",
@@ -12796,6 +12796,56 @@
         "albumName": "Constant Insult - EP",
         "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/67/ca/ce/67cace1d-edbc-f27f-7dc9-f09ac5aa9a47/889326375203_Cover.jpg/100x100bb.jpg",
         "streamingUrl": "https://music.apple.com/us/album/sir-dog/1038330667?i=1038330677&uo=4"
+      }
+    ]
+  },
+  "the-mighty-mighty-bosstones": {
+    "name": "The Mighty Mighty Bosstones",
+    "source": "itunes",
+    "fetchedAt": "2026-12-28T17:32:11.475Z",
+    "resolvedVia": "search",
+    "itunesArtistId": 118161,
+    "itunesArtistName": "The Mighty Mighty Bosstones",
+    "tracks": [
+      {
+        "name": "The Impression That I Get",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/31/89/0531890b-939c-dd20-6407-418c0ee5d854/mzaf_530888627750589267.plus.aac.p.m4a",
+        "durationMs": 195195,
+        "albumName": "Let’s Face It",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/7d/13/0d/7d130d93-37ce-35a5-9bfe-dfbd6d5261ad/23UMGIM61403.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/the-impression-that-i-get/1708975440?i=1708975446&uo=4"
+      },
+      {
+        "name": "Someday I Suppose",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/97/19/5a/97195a6b-c097-56a8-d09a-82ce3d621a7e/mzaf_2484236191273694261.plus.aac.p.m4a",
+        "durationMs": 208000,
+        "albumName": "Don't Know How to Party",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/5f/b3/b1/5fb3b14e-5b19-de01-c1ad-c8e68bc9a266/00731451483622.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/someday-i-suppose/1443739943?i=1443740518&uo=4"
+      },
+      {
+        "name": "The Rascal King",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/49/7c/6e/497c6e2c-1b85-23d5-3095-05a47064ea8a/mzaf_10521381152937673895.plus.aac.p.m4a",
+        "durationMs": 166166,
+        "albumName": "Let’s Face It",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/7d/13/0d/7d130d93-37ce-35a5-9bfe-dfbd6d5261ad/23UMGIM61403.rgb.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/the-rascal-king/1708975440?i=1708975444&uo=4"
+      },
+      {
+        "name": "A Jackknife to a Swan",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cf/b1/5d/cfb15d0f-2e1b-4b92-d461-ce639fae7f2f/mzaf_2399526307108012073.plus.aac.p.m4a",
+        "durationMs": 168347,
+        "albumName": "A Jackknife to a Swan",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8a/28/97/8a289795-d530-7038-aaf5-a0ec67112df0/109518.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/a-jackknife-to-a-swan/1880738401?i=1880738402&uo=4"
+      },
+      {
+        "name": "Zig Zag Dance",
+        "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/a3/79/f9/a379f973-5fad-597c-6da9-b7815215d8eb/mzaf_12965740792074709612.plus.aac.p.m4a",
+        "durationMs": 100747,
+        "albumName": "Sesame Street: Elmopalooza!",
+        "albumArt": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3f/d7/4a/3fd74af7-fbf7-aa8a-0b0c-85b01fcf13eb/885686252352.jpg/100x100bb.jpg",
+        "streamingUrl": "https://music.apple.com/us/album/zig-zag-dance/1409109048?i=1409109053&uo=4"
       }
     ]
   }

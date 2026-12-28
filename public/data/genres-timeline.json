@@ -826,11 +826,12 @@
         "2021": 1,
         "2022": 1,
         "2023": 2,
-        "2024": 1
+        "2024": 1,
+        "2027": 1
       },
-      "totalShows": 13,
+      "totalShows": 14,
       "firstYear": 2008,
-      "lastYear": 2024,
+      "lastYear": 2027,
       "artists": [
         {
           "name": "The English Beat",
@@ -889,6 +890,16 @@
           ],
           "firstYear": 2021,
           "lastYear": 2021
+        },
+        {
+          "name": "Madness",
+          "normalizedName": "madness",
+          "showCount": 1,
+          "years": [
+            2027
+          ],
+          "firstYear": 2027,
+          "lastYear": 2027
         }
       ]
     },
@@ -1535,7 +1546,7 @@
     "2024": 6,
     "2025": 4,
     "2026": 5,
-    "2027": 2
+    "2027": 3
   },
   "milestones": [
     {
@@ -1571,5 +1582,5 @@
     "start": 1984,
     "end": 2027
   },
-  "generatedAt": "2026-12-21T17:00:15.363Z"
+  "generatedAt": "2026-12-28T17:40:32.549Z"
 }

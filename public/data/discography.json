@@ -81939,7 +81939,9 @@
         "releaseDate": "2004",
         "year": 2004,
         "primaryType": "Album",
-        "secondaryTypes": [],
+        "secondaryTypes": [
+          "Live"
+        ],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/17e6cc49-e100-4157-ac00-70d22b134da2/front-500.jpg",
         "coverAvailable": true
@@ -82269,8 +82271,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:13.191Z",
-    "cachedAt": "2026-09-21T13:42:13.191Z"
+    "fetchedAt": "2026-12-28T17:33:08.711Z",
+    "cachedAt": "2026-12-28T17:33:08.711Z"
   },
   "chris-murray": {
     "artistName": "Chris Murray",
@@ -87234,8 +87236,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:42:42.052Z",
-    "cachedAt": "2026-09-21T13:42:42.052Z"
+    "fetchedAt": "2026-12-28T17:33:38.845Z",
+    "cachedAt": "2026-12-28T17:33:38.845Z"
   },
   "fear": {
     "artistName": "Fear",
@@ -92255,7 +92257,7 @@
     "artistName": "Inner Wave",
     "normalizedName": "inner-wave",
     "mbid": "593f5d0a-ea85-4e07-a8cc-d3a031925638",
-    "albumCount": 15,
+    "albumCount": 16,
     "albums": [
       {
         "id": "62299719-2f49-454c-ad33-4cdce3adb995",
@@ -92346,6 +92348,17 @@
         "coverAvailable": true
       },
       {
+        "id": "ec4e4cb7-51cf-41a6-b943-7027b2eacea9",
+        "title": "wya",
+        "releaseDate": "2019-05-23",
+        "year": 2019,
+        "primaryType": "EP",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/ec4e4cb7-51cf-41a6-b943-7027b2eacea9/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "22e71165-1dd2-43c2-8dc5-f3a85a526bb2",
         "title": "Mushroom",
         "releaseDate": "2019-05-07",
@@ -92423,8 +92436,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:08.059Z",
-    "cachedAt": "2026-09-21T13:43:08.059Z"
+    "fetchedAt": "2026-12-28T17:34:06.757Z",
+    "cachedAt": "2026-12-28T17:34:06.757Z"
   },
   "interpol": {
     "artistName": "Interpol",
@@ -98261,8 +98274,21 @@
     "artistName": "Living Colour",
     "normalizedName": "living-colour",
     "mbid": "dc6f8c1f-626b-42b0-9115-7e66ae4cecd6",
-    "albumCount": 41,
+    "albumCount": 43,
     "albums": [
+      {
+        "id": "8c8150c1-0a0c-4980-bcdd-e5d5dde1bc0e",
+        "title": "Earth Revolving (Live New York ‘89)",
+        "releaseDate": "2025-04-29",
+        "year": 2025,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/8c8150c1-0a0c-4980-bcdd-e5d5dde1bc0e/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "63d7ecaf-79c7-4196-a090-86a10b6b609d",
         "title": "Cult of Personality (Remastered 2023)",
@@ -98272,6 +98298,19 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/63d7ecaf-79c7-4196-a090-86a10b6b609d/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "00792346-85c3-4a3b-9f7d-eb173b4133ef",
+        "title": "Sittin’ On The Outside (Live California ‘89)",
+        "releaseDate": "2023-07-09",
+        "year": 2023,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/00792346-85c3-4a3b-9f7d-eb173b4133ef/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -98752,8 +98791,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:43:40.075Z",
-    "cachedAt": "2026-09-21T13:43:40.075Z"
+    "fetchedAt": "2026-12-28T17:34:36.863Z",
+    "cachedAt": "2026-12-28T17:34:36.863Z"
   },
   "los-lobos": {
     "artistName": "Los Lobos",
@@ -103346,8 +103385,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:06.238Z",
-    "cachedAt": "2026-09-21T13:44:06.238Z"
+    "fetchedAt": "2026-12-28T17:34:51.834Z",
+    "cachedAt": "2026-12-28T17:34:51.834Z"
   },
   "paul-oakenfold": {
     "artistName": "Paul Oakenfold",
@@ -104990,7 +105029,7 @@
     "albums": [
       {
         "id": "f293bdcd-e265-45e6-87d4-f6b86f06e0ab",
-        "title": "A man from the future",
+        "title": "A Man From the Future",
         "releaseDate": "2026-10-09",
         "year": 2026,
         "primaryType": "Album",
@@ -105143,6 +105182,28 @@
         "coverAvailable": true
       },
       {
+        "id": "a5772e48-7713-4557-90c7-5e88c6f29cc7",
+        "title": "Thursday",
+        "releaseDate": "2013-11-04",
+        "year": 2013,
+        "primaryType": "EP",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/a5772e48-7713-4557-90c7-5e88c6f29cc7/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "74d8f6cc-695f-429b-9cfd-c86620b42016",
+        "title": "Love Is a Bourgeois Construct",
+        "releaseDate": "2013-08-30",
+        "year": 2013,
+        "primaryType": "EP",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/74d8f6cc-695f-429b-9cfd-c86620b42016/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
         "id": "62fed054-42cf-4336-b0da-82665bbd6183",
         "title": "Electric",
         "releaseDate": "2013-07-12",
@@ -105262,6 +105323,19 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/173022fe-0fd7-35b8-8e8d-19843e99a1a9/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "980ef229-d8f7-388c-81dd-1f1af6429159",
+        "title": "Pet Shop Boys Story: 25 Years of Hits",
+        "releaseDate": "2009-03-08",
+        "year": 2009,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/980ef229-d8f7-388c-81dd-1f1af6429159/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -105497,28 +105571,6 @@
         "coverAvailable": true
       },
       {
-        "id": "cb9f98fc-dc36-3d09-9377-abe2168fe8e3",
-        "title": "New York City Boy",
-        "releaseDate": "1999-09-14",
-        "year": 1999,
-        "primaryType": "Single",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/cb9f98fc-dc36-3d09-9377-abe2168fe8e3/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "3e38d081-99df-3c2a-a3cd-ae3ff66455a7",
-        "title": "I Don’t Know What You Want but I Can’t Give It Any More",
-        "releaseDate": "1999-07-19",
-        "year": 1999,
-        "primaryType": "Single",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/3e38d081-99df-3c2a-a3cd-ae3ff66455a7/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
         "id": "cbd7b682-5f9a-34ef-81f6-1d5b98b2ac97",
         "title": "Essential",
         "releaseDate": "1998-03-31",
@@ -105532,36 +105584,16 @@
         "coverAvailable": true
       },
       {
-        "id": "ad0e84a5-0dbd-3e89-ac91-a70202815458",
-        "title": "Somewhere",
-        "releaseDate": "1997-06-02",
+        "id": "18a50ed3-61cb-47ab-8dcb-2b4057ba5faf",
+        "title": "Originals",
+        "releaseDate": "1997-04-07",
         "year": 1997,
-        "primaryType": "Single",
-        "secondaryTypes": [],
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
         "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/ad0e84a5-0dbd-3e89-ac91-a70202815458/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "b0d2b029-bab8-3ebb-9bbf-d8a6be1e8ad5",
-        "title": "A Red Letter Day",
-        "releaseDate": "1997-03-17",
-        "year": 1997,
-        "primaryType": "Single",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/b0d2b029-bab8-3ebb-9bbf-d8a6be1e8ad5/front-500.jpg",
-        "coverAvailable": true
-      },
-      {
-        "id": "b5ea6720-087b-3648-9b72-7b2ea934e5cf",
-        "title": "Single-Bilingual",
-        "releaseDate": "1996-10",
-        "year": 1996,
-        "primaryType": "Single",
-        "secondaryTypes": [],
-        "disambiguation": "",
-        "coverUrl": "https://coverartarchive.org/release-group/b5ea6720-087b-3648-9b72-7b2ea934e5cf/front-500.jpg",
+        "coverUrl": "https://coverartarchive.org/release-group/18a50ed3-61cb-47ab-8dcb-2b4057ba5faf/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -105795,6 +105827,17 @@
         "secondaryTypes": [],
         "disambiguation": "",
         "coverUrl": "https://coverartarchive.org/release-group/76d14b4c-0fd7-3593-9ec2-b8bba8715208/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "577ac956-ccaa-49e4-a993-03c60d03ee7a",
+        "title": "In Conversation",
+        "releaseDate": "1991-04-02",
+        "year": 1991,
+        "primaryType": "EP",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/577ac956-ccaa-49e4-a993-03c60d03ee7a/front-500.jpg",
         "coverAvailable": true
       },
       {
@@ -106155,8 +106198,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:44:12.085Z",
-    "cachedAt": "2026-09-21T13:44:12.085Z"
+    "fetchedAt": "2026-12-28T17:35:06.813Z",
+    "cachedAt": "2026-12-28T17:35:06.813Z"
   },
   "phox": {
     "artistName": "Phox",
@@ -114241,8 +114284,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:45:04.098Z",
-    "cachedAt": "2026-09-21T13:45:04.098Z"
+    "fetchedAt": "2026-12-28T17:35:36.977Z",
+    "cachedAt": "2026-12-28T17:35:36.977Z"
   },
   "the-struts": {
     "artistName": "The Struts",
@@ -117586,8 +117629,30 @@
     "artistName": "The Vandals",
     "normalizedName": "the-vandals",
     "mbid": "f54fc7c3-3a40-4f26-83cf-328d9b097e93",
-    "albumCount": 27,
+    "albumCount": 29,
     "albums": [
+      {
+        "id": "65f4bdb3-779c-41b1-a75f-a26b9de47dae",
+        "title": "I Don't Believe in Santa Claus (Part 2)",
+        "releaseDate": "2026-11-20",
+        "year": 2026,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/65f4bdb3-779c-41b1-a75f-a26b9de47dae/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "a011cd5e-8796-4e89-b7d5-73d0f0326fec",
+        "title": "Ball And Chain",
+        "releaseDate": "2025-06-13",
+        "year": 2025,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/a011cd5e-8796-4e89-b7d5-73d0f0326fec/front-500.jpg",
+        "coverAvailable": true
+      },
       {
         "id": "ca784020-958c-44ca-8351-321931150db5",
         "title": "25th Annual Christmas Formal",
@@ -117910,8 +117975,8 @@
         "coverAvailable": true
       }
     ],
-    "fetchedAt": "2026-09-21T13:46:06.434Z",
-    "cachedAt": "2026-09-21T13:46:06.434Z"
+    "fetchedAt": "2026-12-28T17:36:04.905Z",
+    "cachedAt": "2026-12-28T17:36:04.905Z"
   },
   "voodoo-glow-skulls": {
     "artistName": "Voodoo Glow Skulls",
@@ -140435,5 +140500,1180 @@
     ],
     "fetchedAt": "2026-11-23T19:04:39.245Z",
     "cachedAt": "2026-11-23T19:04:39.245Z"
+  },
+  "madness": {
+    "artistName": "Madness",
+    "normalizedName": "madness",
+    "mbid": "5f58803e-8c4c-478e-8b51-477f38483ede",
+    "albumCount": 98,
+    "albums": [
+      {
+        "id": "49641acc-355a-4383-b1ec-acca800be21b",
+        "title": "I Do Like to Be B-Side the A-Side",
+        "releaseDate": "2026-05-06",
+        "year": 2026,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/49641acc-355a-4383-b1ec-acca800be21b/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "8fa24433-10e4-40ea-b885-5c124e385455",
+        "title": "Faces for Radio: The BBC Sessions 1979-1982",
+        "releaseDate": "2026-04-18",
+        "year": 2026,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation",
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/8fa24433-10e4-40ea-b885-5c124e385455/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "76c53fa3-a0a2-49d1-94e5-413eba524bd3",
+        "title": "Hit Parade",
+        "releaseDate": "2025-11-21",
+        "year": 2025,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/76c53fa3-a0a2-49d1-94e5-413eba524bd3/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "bce0e5f2-f0e4-4408-9d60-4e9fa330cf94",
+        "title": "Oddities",
+        "releaseDate": "2025-06-18",
+        "year": 2025,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/bce0e5f2-f0e4-4408-9d60-4e9fa330cf94/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "a665ff8a-9fe1-4665-aefb-ec8ac8e2c471",
+        "title": "Madness, by Woody",
+        "releaseDate": "2024-04-05",
+        "year": 2024,
+        "primaryType": "EP",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/a665ff8a-9fe1-4665-aefb-ec8ac8e2c471/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "9070490b-9d4e-4146-bdcf-ebf044446749",
+        "title": "Madness, by Mark",
+        "releaseDate": "2024-03-15",
+        "year": 2024,
+        "primaryType": "EP",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/9070490b-9d4e-4146-bdcf-ebf044446749/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "d2f74859-1826-4367-9b77-9910a26f05fd",
+        "title": "Madness, by Chrissy Boy",
+        "releaseDate": "2024-03-01",
+        "year": 2024,
+        "primaryType": "EP",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/d2f74859-1826-4367-9b77-9910a26f05fd/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "f97911bf-dc88-4e3b-a705-f1b5dbb8a90d",
+        "title": "Madness, by Lee",
+        "releaseDate": "2024-02-23",
+        "year": 2024,
+        "primaryType": "EP",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/f97911bf-dc88-4e3b-a705-f1b5dbb8a90d/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "ba9de69b-ac0e-4e03-8317-e25a6994203a",
+        "title": "Madness, by Chas",
+        "releaseDate": "2024-02-16",
+        "year": 2024,
+        "primaryType": "EP",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/ba9de69b-ac0e-4e03-8317-e25a6994203a/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "b8ebee77-b418-4411-80fb-a426aa2261cd",
+        "title": "Madness, by Mike",
+        "releaseDate": "2024-02-02",
+        "year": 2024,
+        "primaryType": "EP",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/b8ebee77-b418-4411-80fb-a426aa2261cd/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "45b856fc-49ca-4c07-9745-fe181cbc7425",
+        "title": "Theatre of the Absurd Presents C’est La Vie",
+        "releaseDate": "2023-11-17",
+        "year": 2023,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/45b856fc-49ca-4c07-9745-fe181cbc7425/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "0acc5de0-df3f-4938-9309-7b86dcca2b6c",
+        "title": "Theatre of the Absurd Introduces Madness C’est la vie",
+        "releaseDate": "2023-09-27",
+        "year": 2023,
+        "primaryType": "EP",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/0acc5de0-df3f-4938-9309-7b86dcca2b6c/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "7cd753a8-bd49-43ea-9b5c-c7f2e8ee8ea4",
+        "title": "The Get Up!",
+        "releaseDate": "2022-11-18",
+        "year": 2022,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Soundtrack"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/7cd753a8-bd49-43ea-9b5c-c7f2e8ee8ea4/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "e907b5fd-4616-4047-9127-4d1a9c62fa84",
+        "title": "Never Knew Your Name",
+        "releaseDate": "2022-02-13",
+        "year": 2022,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/e907b5fd-4616-4047-9127-4d1a9c62fa84/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "c4062f79-aa34-4407-9213-bc618fc74cc4",
+        "title": "A Proper Party",
+        "releaseDate": "2021-12-17",
+        "year": 2021,
+        "primaryType": "EP",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/c4062f79-aa34-4407-9213-bc618fc74cc4/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "89d9114a-92e3-44d4-a770-71cbc372f83d",
+        "title": "Our House: The Very Best of Madness",
+        "releaseDate": "2021-03-12",
+        "year": 2021,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/89d9114a-92e3-44d4-a770-71cbc372f83d/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "e9386bba-9574-4b1b-b682-393d9e07ead5",
+        "title": "Full House: The Very Best of Madness",
+        "releaseDate": "2017-11-17",
+        "year": 2017,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/e9386bba-9574-4b1b-b682-393d9e07ead5/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "2efc64a4-e3dc-4146-ae87-6b258ed46e58",
+        "title": "Can’t Touch Us Now",
+        "releaseDate": "2016-10-28",
+        "year": 2016,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/2efc64a4-e3dc-4146-ae87-6b258ed46e58/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "5b17596a-9423-42c2-9a8e-250f14ecf315",
+        "title": "Mr. Apples",
+        "releaseDate": "2016-10-26",
+        "year": 2016,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/5b17596a-9423-42c2-9a8e-250f14ecf315/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "135f3891-315f-45e6-b474-9ee83d444998",
+        "title": "The Very Best Of",
+        "releaseDate": "2014-04",
+        "year": 2014,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/135f3891-315f-45e6-b474-9ee83d444998/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "785d7518-1b0c-44f1-934e-55f63d843923",
+        "title": "Live From the House of Fun Weekender November 23rd 2012",
+        "releaseDate": "2013-04-15",
+        "year": 2013,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/785d7518-1b0c-44f1-934e-55f63d843923/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "e9fa3c30-2977-4456-9616-bb6371b8ddb8",
+        "title": "Take It or Leave It",
+        "releaseDate": "2013",
+        "year": 2013,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Soundtrack"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/e9fa3c30-2977-4456-9616-bb6371b8ddb8/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "954b633a-aefd-49e2-8e60-8a7b15a495c3",
+        "title": "iTunes Festival: London 2012",
+        "releaseDate": "2012-10-02",
+        "year": 2012,
+        "primaryType": "EP",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/954b633a-aefd-49e2-8e60-8a7b15a495c3/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "db3508ca-5399-40f1-9cab-e86605931089",
+        "title": "Oui Oui, Si Si, Ja Ja, Da Da",
+        "releaseDate": "2012-09-28",
+        "year": 2012,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/db3508ca-5399-40f1-9cab-e86605931089/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "92697fce-6c0a-4252-8f75-fbb9e8d7ce1b",
+        "title": "Death of a Rude Boy",
+        "releaseDate": "2012-08-12",
+        "year": 2012,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/92697fce-6c0a-4252-8f75-fbb9e8d7ce1b/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "8c6dfa02-a1f8-4a5d-a6bb-5cb87bc8e9cd",
+        "title": "Absolutely Beyond Compare",
+        "releaseDate": "2012-04-20",
+        "year": 2012,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/8c6dfa02-a1f8-4a5d-a6bb-5cb87bc8e9cd/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "5f52a4f1-a6f3-4b78-8fc2-d3d0caae24bd",
+        "title": "Forever Young: The Ska Collection",
+        "releaseDate": "2012",
+        "year": 2012,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/5f52a4f1-a6f3-4b78-8fc2-d3d0caae24bd/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "6161d76e-45be-4570-9c40-bb5f860c7710",
+        "title": "Live in Germany 1981",
+        "releaseDate": "2012",
+        "year": 2012,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/6161d76e-45be-4570-9c40-bb5f860c7710/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "1ac51aed-9f7f-4111-824f-b75e4a50117a",
+        "title": "A Guided Tour of Madness",
+        "releaseDate": "2011-09-19",
+        "year": 2011,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/1ac51aed-9f7f-4111-824f-b75e4a50117a/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "ac7de30f-3917-4dce-b592-1aa8d5a5e315",
+        "title": "Ultimate Madness: 21 of Their Finest",
+        "releaseDate": "2010-06-07",
+        "year": 2010,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/ac7de30f-3917-4dce-b592-1aa8d5a5e315/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "ec36977d-f2cb-4ede-88b6-8dd4c39a0024",
+        "title": "Forever Young",
+        "releaseDate": "2010-01-08",
+        "year": 2010,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/ec36977d-f2cb-4ede-88b6-8dd4c39a0024/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "6c185434-21df-4503-a51a-4d9b9f68ed48",
+        "title": "Total Madness: All the Greatest Hits & More!",
+        "releaseDate": "2009-09-21",
+        "year": 2009,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/6c185434-21df-4503-a51a-4d9b9f68ed48/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "59fafbf5-faf5-48ae-801e-da560b535569",
+        "title": "Sugar and Spice",
+        "releaseDate": "2009-08-02",
+        "year": 2009,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/59fafbf5-faf5-48ae-801e-da560b535569/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "743146d1-9dcf-4470-a621-427bae59d4f6",
+        "title": "Dust Devil",
+        "releaseDate": "2009-05-10",
+        "year": 2009,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/743146d1-9dcf-4470-a621-427bae59d4f6/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "32ca3246-a4ed-3118-b7fb-0c87f96dc87a",
+        "title": "The Liberty of Norton Folgate",
+        "releaseDate": "2009-03-23",
+        "year": 2009,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/32ca3246-a4ed-3118-b7fb-0c87f96dc87a/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "66a007a9-7b64-4fb8-bc5e-76cc9b11cbd5",
+        "title": "Eight Madness Tracks",
+        "releaseDate": "2009",
+        "year": 2009,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/66a007a9-7b64-4fb8-bc5e-76cc9b11cbd5/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "8c81914b-4861-4f84-91d3-7701e992b65a",
+        "title": "On Board the Nutty Express: Live at the London Astoria 2007",
+        "releaseDate": "2007-12-03",
+        "year": 2007,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/8c81914b-4861-4f84-91d3-7701e992b65a/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "f33f3c5b-8824-3165-8a26-5a02c9c93a9c",
+        "title": "Sorry",
+        "releaseDate": "2007-03-05",
+        "year": 2007,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/f33f3c5b-8824-3165-8a26-5a02c9c93a9c/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "5473d2e9-75e4-308b-9ea2-0288def232c9",
+        "title": "NW5",
+        "releaseDate": "2007",
+        "year": 2007,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/5473d2e9-75e4-308b-9ea2-0288def232c9/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "eb4f5e1e-7aef-37aa-93c1-33fb5b59bdd4",
+        "title": "The Dangermen Sessions, Volume One",
+        "releaseDate": "2005-08-01",
+        "year": 2005,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/eb4f5e1e-7aef-37aa-93c1-33fb5b59bdd4/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "9e2efed5-a6c7-3966-9e87-d7e5f95f176e",
+        "title": "Shame & Scandal",
+        "releaseDate": "2005-07-25",
+        "year": 2005,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/9e2efed5-a6c7-3966-9e87-d7e5f95f176e/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "0997e46e-ec0d-44c4-ab51-e96a61fce67d",
+        "title": "Girl Why Don’t You?",
+        "releaseDate": "2005-05-28",
+        "year": 2005,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/0997e46e-ec0d-44c4-ab51-e96a61fce67d/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "f6c9ddce-2f1c-3aae-abc9-320723c069da",
+        "title": "20th Century Masters: The Millennium Collection: The Best of Madness",
+        "releaseDate": "2005-05-24",
+        "year": 2005,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/f6c9ddce-2f1c-3aae-abc9-320723c069da/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "df624afd-898d-447a-a31b-52de70173e30",
+        "title": "Our House: The Original Songs",
+        "releaseDate": "2002-11-26",
+        "year": 2002,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/df624afd-898d-447a-a31b-52de70173e30/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "b97c9f25-f508-4fe2-aedb-29c851532dc0",
+        "title": "Camden Cowboys",
+        "releaseDate": "2001",
+        "year": 2001,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/b97c9f25-f508-4fe2-aedb-29c851532dc0/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "ef86453d-1006-3592-bde2-f387f07c1c10",
+        "title": "Ultimate Collection",
+        "releaseDate": "2000-11-14",
+        "year": 2000,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/ef86453d-1006-3592-bde2-f387f07c1c10/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "33b2cb43-4944-3c47-90ef-89b20468f1d4",
+        "title": "Drip Fed Fred",
+        "releaseDate": "2000-01",
+        "year": 2000,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/33b2cb43-4944-3c47-90ef-89b20468f1d4/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "cf1193ad-3027-37c4-84ba-e94a248d2351",
+        "title": "Wonderful",
+        "releaseDate": "1999-11-01",
+        "year": 1999,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/cf1193ad-3027-37c4-84ba-e94a248d2351/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "80232bb1-9507-3607-b073-15237b345ce4",
+        "title": "Lovestruck",
+        "releaseDate": "1999-07-19",
+        "year": 1999,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/80232bb1-9507-3607-b073-15237b345ce4/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "24129797-610d-4a79-aeec-fc82d13f66d0",
+        "title": "The Lot",
+        "releaseDate": "1999",
+        "year": 1999,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/24129797-610d-4a79-aeec-fc82d13f66d0/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "c190ed10-7b6a-4cdc-8720-544f052340ca",
+        "title": "Johnny the Horse",
+        "releaseDate": "1999",
+        "year": 1999,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/c190ed10-7b6a-4cdc-8720-544f052340ca/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "676e8385-b2de-3cb7-9db0-2aa39021dfe8",
+        "title": "Universal Madness: Live in Los Angeles",
+        "releaseDate": "1998",
+        "year": 1998,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/676e8385-b2de-3cb7-9db0-2aa39021dfe8/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "7f749fab-d845-3406-adf2-8d655cf60a71",
+        "title": "The Heavy Heavy Hits",
+        "releaseDate": "1998",
+        "year": 1998,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/7f749fab-d845-3406-adf2-8d655cf60a71/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "a5044596-7ad5-378c-888d-1eb02e2992b9",
+        "title": "Total Madness: The Very Best of Madness",
+        "releaseDate": "1997-09-09",
+        "year": 1997,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/a5044596-7ad5-378c-888d-1eb02e2992b9/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "b5a3ba56-8401-34ee-818c-61550a60b3f3",
+        "title": "The Business: The Definitive Singles Collection",
+        "releaseDate": "1993-11-22",
+        "year": 1993,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/b5a3ba56-8401-34ee-818c-61550a60b3f3/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "d2fa3ed4-bfba-3e7c-9d7a-8161878b1426",
+        "title": "Divine Madness",
+        "releaseDate": "1992-02",
+        "year": 1992,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/d2fa3ed4-bfba-3e7c-9d7a-8161878b1426/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "4d2a2316-1a09-3d79-9d5b-fbdc4b82ebf1",
+        "title": "Madstock!",
+        "releaseDate": "1992",
+        "year": 1992,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/4d2a2316-1a09-3d79-9d5b-fbdc4b82ebf1/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "887a9cbe-a1be-4d89-bf47-5c653a379622",
+        "title": "The Harder They Come",
+        "releaseDate": "1992",
+        "year": 1992,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/887a9cbe-a1be-4d89-bf47-5c653a379622/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "f7026d39-d06e-3a6d-83f4-30969ba628bd",
+        "title": "1983-03-02: Nutty Dread: Dominion, Tottenham Court Road, London, UK",
+        "releaseDate": "1992",
+        "year": 1992,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/f7026d39-d06e-3a6d-83f4-30969ba628bd/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "1969815d-a409-315d-8ca6-362a093ec8c7",
+        "title": "It’s… Madness Too: Another 16 Classic Tracks",
+        "releaseDate": "1991-10",
+        "year": 1991,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/1969815d-a409-315d-8ca6-362a093ec8c7/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "4c31e00c-b55d-33ec-a20a-a96aa378735e",
+        "title": "It’s… Madness: 16 Classic Tracks",
+        "releaseDate": "1990",
+        "year": 1990,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/4c31e00c-b55d-33ec-a20a-a96aa378735e/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "6c6ef600-3efd-38dc-a9c2-d70a6cf9c9d6",
+        "title": "The Madness",
+        "releaseDate": "1988-04-25",
+        "year": 1988,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/6c6ef600-3efd-38dc-a9c2-d70a6cf9c9d6/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "4bdcb757-589c-4cb0-9556-558a2ed4f0c8",
+        "title": "I Pronounce You",
+        "releaseDate": "1988-03-07",
+        "year": 1988,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/4bdcb757-589c-4cb0-9556-558a2ed4f0c8/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "1b8d016e-bbcb-3609-8b54-387cec35ce52",
+        "title": "The Peel Sessions",
+        "releaseDate": "1988",
+        "year": 1988,
+        "primaryType": "EP",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/1b8d016e-bbcb-3609-8b54-387cec35ce52/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "b5d096fd-33e3-47e7-8e68-dd1368ba0e10",
+        "title": "The Madness",
+        "releaseDate": "1988",
+        "year": 1988,
+        "primaryType": "EP",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/b5d096fd-33e3-47e7-8e68-dd1368ba0e10/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "d659cefa-8983-4aea-8b30-de7de20b77bf",
+        "title": "What's That",
+        "releaseDate": "1988",
+        "year": 1988,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/d659cefa-8983-4aea-8b30-de7de20b77bf/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "368a21d5-92d5-3b8e-b1c0-783e2545d9db",
+        "title": "Utter Madness",
+        "releaseDate": "1986-11-24",
+        "year": 1986,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/368a21d5-92d5-3b8e-b1c0-783e2545d9db/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "21c42541-534c-3bc8-be81-1c08a03614a7",
+        "title": "(Waiting for) The Ghost-Train",
+        "releaseDate": "1986",
+        "year": 1986,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/21c42541-534c-3bc8-be81-1c08a03614a7/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "6e2c78dc-2884-4fcf-8516-50955f748245",
+        "title": "Uncle Sam (Ray Gun mix)",
+        "releaseDate": "1985-10",
+        "year": 1985,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/6e2c78dc-2884-4fcf-8516-50955f748245/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "3cf8f348-d1d0-4148-a9bb-ae1abdab6923",
+        "title": "Yesterday's Men",
+        "releaseDate": "1985",
+        "year": 1985,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/3cf8f348-d1d0-4148-a9bb-ae1abdab6923/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "eb2f2ad9-4abc-3f10-964e-54c8930749d5",
+        "title": "Mad Not Mad",
+        "releaseDate": "1985",
+        "year": 1985,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/eb2f2ad9-4abc-3f10-964e-54c8930749d5/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "21ebc528-391e-3da4-8b85-ab4baeddeb90",
+        "title": "Keep Moving",
+        "releaseDate": "1984",
+        "year": 1984,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/21ebc528-391e-3da4-8b85-ab4baeddeb90/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "94a6c9f6-f3b1-4d1a-9b0d-03bd8a8bf7fa",
+        "title": "One Better Day",
+        "releaseDate": "1984",
+        "year": 1984,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/94a6c9f6-f3b1-4d1a-9b0d-03bd8a8bf7fa/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "d25a3338-9e42-4583-866c-f39e2a82b9da",
+        "title": "Michael Caine",
+        "releaseDate": "1984",
+        "year": 1984,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/d25a3338-9e42-4583-866c-f39e2a82b9da/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "6ef6ddde-a622-312a-b434-4ad676cb942b",
+        "title": "Madness",
+        "releaseDate": "1983",
+        "year": 1983,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/6ef6ddde-a622-312a-b434-4ad676cb942b/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "8fbf2922-3e92-3a31-84f3-595b62eb28e6",
+        "title": "The Sun and the Rain",
+        "releaseDate": "1983",
+        "year": 1983,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/8fbf2922-3e92-3a31-84f3-595b62eb28e6/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "a8021d82-57a0-4ede-b499-b180fa88e489",
+        "title": "Tomorrow’s Just Another Day",
+        "releaseDate": "1983",
+        "year": 1983,
+        "primaryType": "EP",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/a8021d82-57a0-4ede-b499-b180fa88e489/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "ea12687b-7efd-34f7-b09b-138597dad136",
+        "title": "Wings of a Dove",
+        "releaseDate": "1983",
+        "year": 1983,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/ea12687b-7efd-34f7-b09b-138597dad136/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "f0b31cbe-3a5b-3fdc-b4b8-f25d7ab1fde1",
+        "title": "Driving in My Car",
+        "releaseDate": "1982-07-24",
+        "year": 1982,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/f0b31cbe-3a5b-3fdc-b4b8-f25d7ab1fde1/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "c1d1a373-11b8-399c-80e6-ef15aaf4720d",
+        "title": "House of Fun",
+        "releaseDate": "1982-04-30",
+        "year": 1982,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/c1d1a373-11b8-399c-80e6-ef15aaf4720d/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "d2711601-af5a-39c6-942e-34543752a1a5",
+        "title": "Complete Madness",
+        "releaseDate": "1982-04-23",
+        "year": 1982,
+        "primaryType": "Album",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/d2711601-af5a-39c6-942e-34543752a1a5/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "3e5aa388-0eda-464c-86e5-8e673c41ff38",
+        "title": "Our House",
+        "releaseDate": "1982",
+        "year": 1982,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/3e5aa388-0eda-464c-86e5-8e673c41ff38/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "7b3c2ec0-7390-39eb-a23c-f33d760f274a",
+        "title": "The Rise & Fall",
+        "releaseDate": "1982",
+        "year": 1982,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/7b3c2ec0-7390-39eb-a23c-f33d760f274a/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "8394abe5-6565-38c7-85e5-c288e53e3a55",
+        "title": "7",
+        "releaseDate": "1981-10",
+        "year": 1981,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/8394abe5-6565-38c7-85e5-c288e53e3a55/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "dae21bf9-7e32-4d50-9ae5-3da01cf22785",
+        "title": "Shut Up",
+        "releaseDate": "1981-09-11",
+        "year": 1981,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/dae21bf9-7e32-4d50-9ae5-3da01cf22785/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "137352a2-12e9-4811-bd5f-13880810b592",
+        "title": "Cardiac Arrest",
+        "releaseDate": "1981-02-12",
+        "year": 1981,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/137352a2-12e9-4811-bd5f-13880810b592/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "723101c2-5a7b-4e5d-8318-3ea8423d5926",
+        "title": "The Return of the Los Palmas 7",
+        "releaseDate": "1981-01-16",
+        "year": 1981,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/723101c2-5a7b-4e5d-8318-3ea8423d5926/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "84a7f933-e556-4cae-984f-c821a3e62c1f",
+        "title": "Grey Day",
+        "releaseDate": "1981",
+        "year": 1981,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/84a7f933-e556-4cae-984f-c821a3e62c1f/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "95f0bbf2-14f7-3af7-8611-6ca56a6c9305",
+        "title": "It Must Be Love",
+        "releaseDate": "1981",
+        "year": 1981,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/95f0bbf2-14f7-3af7-8611-6ca56a6c9305/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "f6ef5522-f5c7-45d3-895a-0965f9922f69",
+        "title": "Embarrassment",
+        "releaseDate": "1980-11-14",
+        "year": 1980,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/f6ef5522-f5c7-45d3-895a-0965f9922f69/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "efe07fcd-5e41-4341-9826-4508c19d2137",
+        "title": "Baggy Trousers",
+        "releaseDate": "1980-09-05",
+        "year": 1980,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/efe07fcd-5e41-4341-9826-4508c19d2137/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "2719c7cb-60ac-454e-af28-138e642adb2b",
+        "title": "Work Rest & Play",
+        "releaseDate": "1980-04-30",
+        "year": 1980,
+        "primaryType": "EP",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/2719c7cb-60ac-454e-af28-138e642adb2b/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "fb98f691-d804-32fe-8e5c-c2f1850d76ba",
+        "title": "Absolutely",
+        "releaseDate": "1980",
+        "year": 1980,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/fb98f691-d804-32fe-8e5c-c2f1850d76ba/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "3d23f7eb-92ff-42b2-b375-76b898ca0328",
+        "title": "My Girl",
+        "releaseDate": "1979-12-21",
+        "year": 1979,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/3d23f7eb-92ff-42b2-b375-76b898ca0328/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "5f7b6786-181b-491b-aa8d-b5b5b4662017",
+        "title": "One Step Beyond…",
+        "releaseDate": "1979-11",
+        "year": 1979,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/5f7b6786-181b-491b-aa8d-b5b5b4662017/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "f1e1b952-ec8d-363a-bd63-4c72d248cb51",
+        "title": "One Step Beyond…",
+        "releaseDate": "1979-10-19",
+        "year": 1979,
+        "primaryType": "Album",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/f1e1b952-ec8d-363a-bd63-4c72d248cb51/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "8d9a9c81-d594-47cf-89da-926fb2a3a38b",
+        "title": "The Prince",
+        "releaseDate": "1979-09-01",
+        "year": 1979,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/8d9a9c81-d594-47cf-89da-926fb2a3a38b/front-500.jpg",
+        "coverAvailable": true
+      },
+      {
+        "id": "49a247a7-87db-48ab-bcf7-bb66e26875c3",
+        "title": "Night Boat to Cairo",
+        "releaseDate": "1979",
+        "year": 1979,
+        "primaryType": "Single",
+        "secondaryTypes": [],
+        "disambiguation": "",
+        "coverUrl": "https://coverartarchive.org/release-group/49a247a7-87db-48ab-bcf7-bb66e26875c3/front-500.jpg",
+        "coverAvailable": true
+      }
+    ],
+    "fetchedAt": "2026-12-28T17:36:35.041Z",
+    "cachedAt": "2026-12-28T17:36:35.041Z"
   }
 }
