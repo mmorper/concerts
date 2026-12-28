@@ -27,12 +27,11 @@ import { join } from "path";
 
 import { CHANNEL_LIMITS } from "../budgets.ts";
 import { FacetedText, graphemeLength } from "../facets.ts";
-import { mentionsForPost, type HandlesFile, type Mention } from "../handles.ts";
+import { displacedTag, mentionsForPost, type HandlesFile } from "../handles.ts";
 import { ROOT } from "../payload.ts";
-import { TAG_LIMITS, tagsForChannel, toHashtag } from "../tags.ts";
+import { TAG_LIMITS, tagsForChannel } from "../tags.ts";
 import { withUtm } from "../utm.ts";
 import type { LedgerEntry, MediaAsset, SyndicationPayload } from "../types.ts";
-import { normalizeArtistName } from "../../../src/utils/normalize.js";
 import type { Adapter, PostResult } from "./types.ts";
 
 const SERVICE = process.env.BLUESKY_SERVICE ?? "https://bsky.social";
@@ -123,14 +122,6 @@ export function composeBlueskyText(
     text = build();
   }
   return text;
-}
-
-/** The bare tag (no `#`) this mention stands in for. */
-function displacedTag(mention: Mention, payload: SyndicationPayload): string {
-  if (mention.kind === "venue") return toHashtag(payload.credit.venue);
-  if (!mention.slug) return toHashtag(payload.credit.artists[0] ?? "");
-  const name = payload.credit.artists.find((n) => normalizeArtistName(n) === mention.slug);
-  return name ? toHashtag(name) : "";
 }
 
 /**

@@ -1,6 +1,6 @@
 # Artist and Venue Handles in Social Posts
 
-**Status:** Shipped on Bluesky (#423). X and Instagram sequenced behind #334/#335
+**Status:** Shipped on Bluesky (#423) and Instagram (2026-12-28; how it works now is in `docs/SYNDICATION.md`). X sequenced behind #335
 **Target Version:** Phase 3 of the syndication epic (#323)
 **Priority:** Medium
 **Estimated Complexity:** Low engineering, Medium data curation
@@ -283,7 +283,7 @@ Five rules govern the shape.
 **1. `evidence` is a required enum, and it is the publish gate.**
 
 ```ts
-type HandleEvidence = "site-domain" | "musicbrainz" | "wikidata" | "owner-checked";
+type HandleEvidence = "site-domain" | "musicbrainz" | "wikidata" | "site-link" | "owner-checked";
 ```
 
 Anything not in that union does not publish. This is the same move `MediaSource`
@@ -456,8 +456,8 @@ system declining to vouch for something it has not looked at.
 **X and Instagram will need a shorter cutoff and a liveness probe**, because
 they store a bare username with no stable identifier behind it and both
 platforms recycle usernames. There, a stale row can genuinely point at a
-different person. Set that number when #334/#335 land, against those platforms'
-behaviour rather than by analogy to this one.
+different person. Instagram's cutoff is 12 months (2026-12-28); its probe is not
+built. X needs both when #335 lands.
 
 ---
 
