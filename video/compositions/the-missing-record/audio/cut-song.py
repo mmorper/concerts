@@ -13,6 +13,8 @@ LIFT, PRE, N = 22.060, 0.02, int(0.012 * 48000)  # the full beat in the recordin
 at = lambda beats: LIFT + beats * B
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[1], "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
 x = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float)
+need = int((at(76) + 1) * SR)
+if len(x) < need: sys.exit(f"The recording is {len(x) / SR:.0f} s long; this needs at least {need / SR:.0f} s.")
 
 def join(y, to):
     j, r = int((to - PRE) * SR), np.linspace(0, np.pi / 2, N)[:, None]

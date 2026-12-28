@@ -1,6 +1,7 @@
 """Fetch the album covers the film shows into covers/ (gitignored: the art isn't ours to publish here).
 
-Uses the site's own list, public/data/album-covers.json. Run once before render.sh.
+Uses the site's own list, public/data/album-covers.json. render.sh runs this each time;
+it fetches only when the list below has changed since the last run.
 """
 import json, os, shutil, unicodedata, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -69,8 +70,13 @@ def fetch(job):
     with urllib.request.urlopen(url, timeout=30) as r: data = r.read()
     with open(os.path.join(PART, f"{i:02d}.jpg"), "wb") as f: f.write(data)
 
+# The list is kept beside the covers it fetched, so a folder made from an older list is replaced.
+LIST = os.path.join(COVERS, "list.txt")
+if os.path.exists(LIST) and open(LIST, encoding="utf-8").read().splitlines() == ALBUMS: raise SystemExit(0)
+
 # Fetched to one side first, so covers/ only ever exists complete.
 shutil.rmtree(PART, ignore_errors=True); os.makedirs(PART)
 with ThreadPoolExecutor(6) as pool: list(pool.map(fetch, enumerate(ALBUMS)))
+with open(os.path.join(PART, "list.txt"), "w", encoding="utf-8") as f: f.write("\n".join(ALBUMS))
 shutil.rmtree(COVERS, ignore_errors=True); os.rename(PART, COVERS)
 print(f"{len(ALBUMS)} covers")

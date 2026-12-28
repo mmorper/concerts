@@ -4,11 +4,12 @@
 # A project may hold only one index.html, so the phone version is the same page with its sides swapped,
 # built in a scratch copy. social is the phone version with its words clear of Instagram's own buttons and caption.
 set -e
-here=${0:a:h}; [[ -d $here/covers ]] || python3 $here/get-covers.py
+here=${0:a:h}
 [[ -f $here/audio/song.mp3 ]] || { print -u2 "audio/song.mp3 is missing: recordings are not in the repo. Make it with audio/cut-song.py."; exit 1; }
 shape=${1:-landscape}; [[ $# -gt 0 ]] && shift
 out=${here:h:h}/renders; mkdir -p $out
 [[ $shape == (landscape|portrait|social) ]] || { print -u2 "Usage: render.sh landscape|portrait|social [options]"; exit 1; }
+python3 $here/get-covers.py
 if [[ $shape != landscape ]]; then
   tmp=$(mktemp -d); [[ -z $PREP_ONLY ]] && trap "rm -rf $tmp" EXIT
   dir=$tmp/the-missing-record; cp -R $here $dir
