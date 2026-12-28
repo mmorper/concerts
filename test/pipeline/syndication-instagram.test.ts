@@ -13,6 +13,7 @@ import { join } from "path";
 import { InstagramAdapter, composeInstagramCaption } from "../../scripts/syndication/adapters/instagram.ts";
 import { R2Host, hostConfigFromEnv, type CardHost } from "../../scripts/syndication/host.ts";
 import { ROOT } from "../../scripts/syndication/payload.ts";
+import type { HandlesFile } from "../../scripts/syndication/handles.ts";
 import type { LedgerEntry, SyndicationPayload } from "../../scripts/syndication/types.ts";
 
 function payload(over: Partial<SyndicationPayload> = {}): SyndicationPayload {
@@ -103,6 +104,56 @@ describe("composeInstagramCaption", () => {
 
   it("falls back to a plain pointer when the payload has no link text", () => {
     expect(composeInstagramCaption(payload({ linkText: undefined }))).toContain("Link in bio.");
+  });
+});
+
+describe("composeInstagramCaption: mentions", () => {
+  const row = (handle: string) => ({
+    instagram: { handle, evidence: "site-link" as const, verifiedAt: new Date().toISOString().slice(0, 10) },
+  });
+  const handles = (artists: string[] = [], venues: string[] = []): HandlesFile => ({
+    version: 1,
+    updatedAt: "",
+    artists: Object.fromEntries(artists.map((a) => [a, row(`${a}hq`)])),
+    venues: Object.fromEntries(venues.map((v) => [v, row(v.replace(/-/g, "_"))])),
+  });
+  const lastLine = (p: SyndicationPayload, h: HandlesFile) => composeInstagramCaption(p, h).split("\n\n").at(-1);
+
+  it("keeps the hashtags when nobody has a confirmed account", () => {
+    expect(lastLine(payload(), handles())).toBe("#Bjork #GreekTheatre #LosAngeles #1990s #NewWave");
+  });
+
+  it("puts the artist, then the venue, in place of their own hashtags, five in all", () => {
+    expect(lastLine(payload(), handles(["bjork"], ["greek-theatre"]))).toBe(
+      "@bjorkhq @greek_theatre #LosAngeles #1990s #NewWave"
+    );
+  });
+
+  it("drops the venue's own tag on a venue mention, not the artist's", () => {
+    expect(lastLine(payload(), handles([], ["greek-theatre"]))).toBe(
+      "@greek_theatre #Bjork #LosAngeles #1990s #NewWave"
+    );
+  });
+
+  it("tags a second act only when the caption names it, and drops that act's hashtag", () => {
+    const bill = {
+      credit: { artists: ["Björk", "Heaven 17"], venue: "Greek Theatre", city: "Los Angeles", date: "1997-08-09" },
+      refs: { artists: ["bjork", "heaven-17"], venue: "greek-theatre" },
+      tags: ["Bjork", "Heaven17", "GreekTheatre", "LosAngeles", "1990s"],
+    };
+    const h = handles(["heaven-17"]);
+    expect(lastLine(payload({ ...bill, caption: "Heaven 17 opened." }), h)).toBe(
+      "@heaven-17hq #Bjork #GreekTheatre #LosAngeles #1990s"
+    );
+    expect(lastLine(payload({ ...bill, caption: "A good night." }), h)).not.toContain("@");
+  });
+
+  it("never uses another channel's handle", () => {
+    const h = handles();
+    h.artists.bjork = {
+      bluesky: { handle: "bjork.com", did: "did:plc:x", evidence: "site-domain", verifiedAt: new Date().toISOString().slice(0, 10) },
+    };
+    expect(composeInstagramCaption(payload(), h)).not.toContain("@");
   });
 });
 

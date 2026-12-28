@@ -37,7 +37,8 @@ import { readFileSync } from "fs";
 import { join } from "path";
 
 import { ROOT } from "./payload.ts";
-import type { Channel } from "./types.ts";
+import { toHashtag } from "./tags.ts";
+import type { Channel, SyndicationPayload } from "./types.ts";
 import { normalizeArtistName } from "../../src/utils/normalize.js";
 
 export const HANDLES_PATH = join(ROOT, "data/social-handles.json");
@@ -61,14 +62,23 @@ export const HANDLES_PATH = join(ROOT, "data/social-handles.json");
  *                  unattended.
  * - `musicbrainz`  A curated URL relationship on the MusicBrainz entity.
  * - `wikidata`     A curated Wikidata property (P12361, P4033, P2002, P2003).
+ * - `site-link`    The entity's own official website links to the account. Read off the
+ *                  site by a reviewer, never inferred. The usual proof on Instagram,
+ *                  which has no equivalent of `site-domain`.
  * - `owner-checked` Mike looked at the account and said yes.
  */
-export type HandleEvidence = "site-domain" | "musicbrainz" | "wikidata" | "owner-checked";
+export type HandleEvidence =
+  | "site-domain"
+  | "musicbrainz"
+  | "wikidata"
+  | "site-link"
+  | "owner-checked";
 
 const EVIDENCE: readonly HandleEvidence[] = [
   "site-domain",
   "musicbrainz",
   "wikidata",
+  "site-link",
   "owner-checked",
 ];
 
@@ -166,14 +176,14 @@ export function needsHarvest(
  * error — it is the archive declining to vouch for something nobody has looked
  * at since the last presidential election cycle.
  *
- * ⚠️ X and Instagram will need a shorter number and a liveness probe. They
- * store a bare username with no stable identifier behind it and both platforms
- * recycle usernames, so a stale row there can genuinely point at a different
- * person. A Bluesky DID cannot be reassigned, which is why 18 months is
- * defensible here and would not be there. Set that number against those
- * platforms' behaviour when #334/#335 land, not by analogy to this one.
+ * Instagram gets a shorter number. It stores a bare username with no stable
+ * identifier behind it, and a username given up can be taken by somebody else,
+ * so a stale row there can genuinely point at a different person. A Bluesky DID
+ * cannot be reassigned, which is why 18 months is defensible there. X will need
+ * the same treatment when #335 lands.
  */
 export const VERIFIED_MAX_AGE_MONTHS = 18;
+export const INSTAGRAM_VERIFIED_MAX_AGE_MONTHS = 12;
 
 export interface HandleRecord {
   /** Display text. What the reader sees; never the identity. */
@@ -329,7 +339,9 @@ export function mentionFor(
   // cannot be posted correctly, so it is not posted at all.
   if (channel === "bluesky" && !record.did) return undefined;
 
-  if (isStale(record.verifiedAt, now)) return undefined;
+  const maxMonths =
+    channel === "instagram" ? INSTAGRAM_VERIFIED_MAX_AGE_MONTHS : VERIFIED_MAX_AGE_MONTHS;
+  if (isStale(record.verifiedAt, now, maxMonths)) return undefined;
 
   return { handle: record.handle, did: record.did, evidence: record.evidence, kind };
 }
@@ -383,4 +395,15 @@ export function mentionsForPost(
     if (out.length === MENTIONS_MAX) break;
   }
   return out;
+}
+
+/**
+ * The bare tag (no `#`) this mention stands in for. A mention REPLACES its own entity's
+ * tag, and which tag goes is decided by WHICH ENTITY was mentioned, never by position.
+ */
+export function displacedTag(mention: Mention, payload: SyndicationPayload): string {
+  if (mention.kind === "venue") return toHashtag(payload.credit.venue);
+  if (!mention.slug) return toHashtag(payload.credit.artists[0] ?? "");
+  const name = payload.credit.artists.find((n) => normalizeArtistName(n) === mention.slug);
+  return name ? toHashtag(name) : "";
 }

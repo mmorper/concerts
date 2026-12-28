@@ -1,6 +1,6 @@
 # Artist and Venue Handles in Social Posts
 
-**Status:** Shipped on Bluesky (#423). X and Instagram sequenced behind #334/#335
+**Status:** Shipped on Bluesky (#423) and Instagram (2026-12-28; how it works now is in `docs/SYNDICATION.md`). X sequenced behind #335
 **Target Version:** Phase 3 of the syndication epic (#323)
 **Priority:** Medium
 **Estimated Complexity:** Low engineering, Medium data curation
