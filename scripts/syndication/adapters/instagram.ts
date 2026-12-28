@@ -258,6 +258,9 @@ export class InstagramAdapter implements Adapter {
    * Instagram checks an uploaded video for known recordings before it is published, and says
    * whether it found one. Only a finished check with no match passes: a published Reel can't be
    * deleted through the API, while an unpublished container just expires after a day.
+   *
+   * "Finished" is spelled two ways: Meta's field list says `completed`, but its sample answers
+   * and the live API (2026-12-27) say `complete`.
    */
   private async requireNoCopyrightMatch(containerId: string): Promise<void> {
     type Check = { status?: string; matches_found?: boolean };
@@ -270,12 +273,13 @@ export class InstagramAdapter implements Adapter {
       if (last?.matches_found === true) {
         throw new Error("Instagram found a copyright match in this video. Nothing was published.");
       }
-      if (last?.status === "completed" && last.matches_found === false) return;
+      const finished = last?.status === "complete" || last?.status === "completed";
+      if (finished && last?.matches_found === false) return;
       if (last?.status !== "in_progress" && last?.status !== "not_started") break;
       await this.sleep(REEL_POLL_INTERVAL_MS);
     }
     throw new Error(
-      `Instagram's copyright check gave no clear answer (${last?.status ?? "none"}). Nothing was published.`
+      `Instagram's copyright check gave no clear answer (${JSON.stringify(last ?? null)}). Nothing was published.`
     );
   }
 
