@@ -78,8 +78,9 @@ export interface RunOptions {
   /** Injected in tests; defaults to the wall clock. Decides whether the drip is due. */
   now?: Date;
   /**
-   * Days in California kept for an On This Day post (`publishableDays`). No note goes out on
-   * one, new or from the spaced drip: a day gets one post, and On This Day has the day. A
+   * Days in California kept for an On This Day post (`publishableDays`) or a scheduled video
+   * (`scheduledReelDays`). No note goes out on one, new or from the spaced drip: a day gets
+   * one post, and those have the day. A
    * by-hand `backlog` is an override and is not held back.
    */
   heldDays?: Set<string>;
@@ -561,7 +562,7 @@ export function selectCandidates(
   for (const post of fresh) {
     if (payloads.length >= options.limit) break;
     if (heldToday && !started(post.slug)) {
-      summary.skipped.push({ slug: post.slug, reason: "today is kept for the On This Day post, and a day gets one post" });
+      summary.skipped.push({ slug: post.slug, reason: "today is kept for another post, and a day gets one" });
       continue;
     }
     const payload = buildPayload(post, sources);

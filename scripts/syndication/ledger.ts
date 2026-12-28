@@ -42,7 +42,7 @@ import { ROOT } from "./payload.ts";
  */
 export const LEDGER_PATH = join(ROOT, "data", "syndication-log.json");
 
-/** Ledger slugs for videos posted by hand with `reel.ts`, so nothing mistakes one for a note. */
+/** Ledger slugs for videos posted with `reel.ts`, so nothing mistakes one for a note. */
 export const REEL_PREFIX = "reel-";
 
 export function emptyLedger(): SyndicationLedger {

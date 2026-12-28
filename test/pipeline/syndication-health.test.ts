@@ -237,6 +237,13 @@ describe("reportHealthAlerts", () => {
     expect(report).toHaveBeenCalledWith("syndication", [expect.objectContaining({ key: "syndication:mastodon:failing" })]);
   });
 
+  it("adds findings from outside the health file, such as a video that did not go out", async () => {
+    const report = vi.fn().mockResolvedValue(undefined);
+    const missed = { key: "syndication:reel:clip:missed", text: "x" };
+    await reportHealthAlerts({ ...failing, channels: [] }, { now: NOW, run: { dryRun: false, channels: [...ALL] }, allChannels: ALL, extra: [missed], report });
+    expect(report).toHaveBeenCalledWith("syndication", [missed]);
+  });
+
   it("reports an empty list when all is well, which is how alerts clear", async () => {
     const report = vi.fn(async () => undefined);
     await reportHealthAlerts({ ...failing, channels: [] }, { now: NOW, run: { dryRun: false, channels: [...ALL] }, allChannels: ALL, report });

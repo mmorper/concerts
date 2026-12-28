@@ -1,15 +1,14 @@
-/** Posting one video to Instagram by hand. No network: hosting and Graph are fakes. */
+/** Posting one video to Instagram, by hand or on its approved day. No network: hosting and Graph are fakes. */
 
 import { createHash } from "crypto";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { InstagramAdapter, reelFields } from "../../scripts/syndication/adapters/instagram.ts";
+import { CopyrightStop, InstagramAdapter, reelFields } from "../../scripts/syndication/adapters/instagram.ts";
 import { loadLedger } from "../../scripts/syndication/ledger.ts";
-import { ROOT } from "../../scripts/syndication/payload.ts";
-import { approvalCode, captionProblems, reelPath, runReel, type ReelFile } from "../../scripts/syndication/reel.ts";
+import { approvalCode, captionProblems, loadReels, reelFindings, reelPath, runDueReel, runReel, scheduledReelDays, type ReelFile } from "../../scripts/syndication/reel.ts";
 
 const box = (type: string) => {
   const b = Buffer.alloc(8);
@@ -70,7 +69,7 @@ describe("runReel", () => {
     const reel = approved();
     // Adding the choice to an approval that didn't include it voids the approval.
     await expect(runReel("x", { ...reel, approved: { ...reel.approved!, evenIfFlagged: true } }, true, deps())).rejects.toThrow(/changed since/);
-    const of = approvalCode(reel.caption, sha(VIDEO), sha(COVER), true);
+    const of = approvalCode(reel.caption, sha(VIDEO), sha(COVER), { evenIfFlagged: true });
     lines = [];
     await runReel("x", { ...reel, approved: { on: "2026-12-28", of, evenIfFlagged: true } }, true, deps());
     expect(poster.postReel).toHaveBeenCalledWith(expect.objectContaining({ evenIfFlagged: true }));
@@ -134,14 +133,108 @@ describe("runReel", () => {
   });
 });
 
+describe("a scheduled video", () => {
+  const DAY = "2027-01-05";
+  const at = (iso: string) => new Date(iso);
+  const MORNING = at("2027-01-05T17:23:00Z"); // 09:23 in Los Angeles
+  const queued = (postOn = DAY): ReelFile => ({
+    ...approved(),
+    approved: { on: "2026-12-28", of: approvalCode("Three nights, one song.", sha(VIDEO), sha(COVER), { postOn }), postOn },
+  });
+  const put = (slug: string, reel: ReelFile) => writeFileSync(join(dir, "reels", `${slug}.json`), JSON.stringify(reel));
+  const due = (now: Date, over = {}) => runDueReel(true, { ...deps(), dir: join(dir, "reels"), now, ...over });
+  const reels = () => loadReels(join(dir, "reels"));
+  const ledger = () => loadLedger(join(dir, "ledger.json"));
+  beforeEach(() => mkdirSync(join(dir, "reels")));
+
+  it("posts once, on its day, from 09:00 local", async () => {
+    put("clip", queued());
+    for (const early of ["2027-01-04T20:00:00Z", "2027-01-05T10:00:00Z", "2027-01-05T16:59:00Z"]) await due(at(early));
+    expect(poster.postReel).not.toHaveBeenCalled();
+    await due(MORNING);
+    await due(at("2027-01-05T18:52:00Z"));
+    expect(poster.postReel).toHaveBeenCalledTimes(1);
+    expect(ledger().entries).toMatchObject([{ slug: "reel-clip", status: "posted" }]);
+  });
+
+  it("never posts late, and never a video with no day", async () => {
+    put("late", queued());
+    put("by-hand", approved());
+    await due(at("2027-01-06T18:00:00Z"));
+    expect(poster.postReel).not.toHaveBeenCalled();
+    await expect(runReel("late", queued(), true, { ...deps(), now: at("2027-01-06T18:00:00Z") })).rejects.toThrow(/has passed/);
+  });
+
+  it("can't be posted by hand before its day, or moved to another without approval", async () => {
+    const now = at("2027-01-03T18:00:00Z");
+    await runReel("clip", queued(), false, { ...deps(), now });
+    expect(lines.join("\n")).toContain(`Ready, and waiting for ${DAY}`);
+    await expect(runReel("clip", queued(), true, { ...deps(), now })).rejects.toThrow(/not today/);
+    const moved = queued();
+    moved.approved!.postOn = "2027-01-03";
+    await expect(runReel("clip", moved, true, { ...deps(), now })).rejects.toThrow(/changed since the owner approved/);
+    expect(poster.postReel).not.toHaveBeenCalled();
+  });
+
+  it("says ahead of time when its day is kept for On This Day", async () => {
+    const held = { ...deps(), now: at("2027-01-03T18:00:00Z"), heldForOnThisDay: (d: string) => d === DAY };
+    await runReel("clip", queued(), false, held);
+    expect(lines.join("\n")).toContain(`${DAY} is kept for an On This Day post`);
+  });
+
+  it("still refuses while paused", async () => {
+    put("clip", queued());
+    writeFileSync(join(dir, "pause.json"), JSON.stringify({ paused: true }));
+    await expect(due(MORNING)).rejects.toThrow(/paused/);
+    expect(poster.postReel).not.toHaveBeenCalled();
+  });
+
+  it("tries again after a network failure, but not after a copyright stop", async () => {
+    put("clip", queued());
+    const failing = { postReel: vi.fn().mockRejectedValue(new Error("502")) };
+    await expect(due(MORNING, { poster: failing })).rejects.toThrow("502");
+    expect(reels().get("clip")!.stopped).toBeUndefined();
+
+    const flagged = { postReel: vi.fn().mockRejectedValue(new CopyrightStop("a match")) };
+    await expect(due(MORNING, { poster: flagged })).rejects.toThrow("a match");
+    expect(reels().get("clip")!.stopped).toEqual({ on: DAY, why: "a match" });
+    await due(MORNING, { poster: flagged });
+    expect(flagged.postReel).toHaveBeenCalledTimes(1);
+    await expect(runReel("clip", reels().get("clip")!, true, { ...deps(), now: MORNING })).rejects.toThrow(/stopped on/);
+  });
+
+  it("keeps its day free of notes until it posts or is stopped", async () => {
+    put("clip", queued());
+    put("by-hand", approved());
+    expect(scheduledReelDays(reels(), ledger())).toEqual([DAY]);
+    expect(scheduledReelDays(new Map([["clip", { ...queued(), stopped: { on: DAY, why: "x" } }]]), ledger())).toEqual([]);
+    await due(MORNING);
+    expect(scheduledReelDays(reels(), ledger())).toEqual([]);
+  });
+
+  it("tells the owner when it was missed or stopped, and stops telling once it posts", async () => {
+    put("clip", queued());
+    expect(reelFindings(reels(), ledger(), MORNING)).toEqual([]);
+    expect(reelFindings(reels(), ledger(), at("2027-01-06T18:00:00Z"))).toMatchObject([{ key: "syndication:reel:clip:missed" }]);
+    const stopped = new Map([["clip", { ...queued(), stopped: { on: DAY, why: "a match" } }]]);
+    expect(reelFindings(stopped, ledger(), MORNING)).toMatchObject([{ key: "syndication:reel:clip:stopped" }]);
+    await due(MORNING);
+    expect(reelFindings(reels(), ledger(), at("2027-01-06T18:00:00Z"))).toEqual([]);
+  });
+});
+
 describe("the committed posts", () => {
   it("are approved exactly as committed: this file is public, so no drafts", () => {
-    if (!existsSync(join(ROOT, "data/reels"))) return;
-    for (const name of readdirSync(join(ROOT, "data/reels"))) {
-      const reel = JSON.parse(readFileSync(join(ROOT, "data/reels", name), "utf8")) as ReelFile;
-      expect(captionProblems(reel.caption), name).toEqual([]);
-      expect(reel.approved?.on, name).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    for (const [slug, { caption, approved: ok, video, cover }] of loadReels()) {
+      expect(captionProblems(caption), slug).toEqual([]);
+      expect(ok?.on, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(ok?.of, slug).toBe(approvalCode(caption, video!.sha256, cover!.sha256, ok));
     }
+  });
+
+  it("never put two videos on one day", () => {
+    const days = [...loadReels().values()].flatMap((r) => r.approved?.postOn ?? []);
+    expect(new Set(days).size).toBe(days.length);
   });
 
   it("are looked up by slug only, never by path", () => {

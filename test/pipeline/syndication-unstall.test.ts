@@ -236,7 +236,7 @@ describe("a new note waits on a day kept for On This Day", () => {
   const summary = (): RunSummary => ({ posted: [], failed: [], skipped: [], seeded: 0, retracted: [] });
   const now = new Date("2026-12-09T21:00:00Z"); // 13:00 in California on 9 December
   const held = new Set(["2026-12-09"]);
-  const reason = "today is kept for the On This Day post, and a day gets one post";
+  const reason = "today is kept for another post, and a day gets one";
 
   it("holds a note that has gone nowhere yet", () => {
     const s = summary();

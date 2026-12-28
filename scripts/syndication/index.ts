@@ -37,6 +37,7 @@ import type { Concert } from "../../src/types/concert.ts";
 import { deriveHealth, reportHealthAlerts, type SyndicationHealth } from "./health.ts";
 import { loadLedger } from "./ledger.ts";
 import { ROOT, buildPayload } from "./payload.ts";
+import { loadReels, reelFindings, scheduledReelDays } from "./reel.ts";
 import { CHANNELS, IMPLEMENTED_CHANNELS, type Channel } from "./types.ts";
 import { isChannelPaused, pause, pauseChannel, resume, resumeChannel, readPause, PAUSE_PATH } from "./pause.ts";
 
@@ -259,6 +260,7 @@ async function writeHealth(options: RunOptions, summary: RunSummary): Promise<vo
     run: options,
     allChannels: DEFAULT_OPTIONS.channels,
     pausedChannels: Object.keys(pause.channels),
+    extra: reelFindings(loadReels(), ledger, new Date(now)),
   });
 }
 
@@ -279,12 +281,16 @@ function readDrafts(dir: string): DraftLite[] {
 }
 
 /**
- * The days ahead that are kept for an On This Day post, so no note is sent or planned on one.
+ * The days ahead that are kept for an On This Day post or a scheduled video, so no note is
+ * sent or planned on one.
  * Two hundred days covers the whole planned queue with room to spare.
  */
 function heldDays(concerts: Concert[], now: Date): Set<string> {
   const today = localTime(now).day;
-  return new Set(publishableDays(attendedShows(concerts, today), today, 200));
+  return new Set([
+    ...publishableDays(attendedShows(concerts, today), today, 200),
+    ...scheduledReelDays(loadReels(), loadLedger()),
+  ]);
 }
 
 /** Write `public/data/posting-desk.json`: the queue, the drafts awaiting approval, what went out. */
@@ -316,7 +322,7 @@ function writeDesk(): void {
   console.log(`   ✓ posting desk written: ${desk.queue.length} queued, ${desk.waiting.length} awaiting approval`);
 }
 
-// On This Day has its day. Worked out here, from the archive, so `run` stays a function of its inputs.
+// On This Day has its day, and so has a scheduled video. Worked out here, from the archive, so `run` stays a function of its inputs.
 options.heldDays = heldDays(loadArchive().sources.concerts, new Date());
 
 run(options)
