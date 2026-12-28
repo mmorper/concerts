@@ -98,8 +98,8 @@ break another. It renders into the shared `renders/` under the same name convent
 - `compositions/a-forest/`: the second one-record clip, built the same way (`node render.mjs`, `--at 2,9,17`
   for stills). The forest is drawn on a canvas. Save the album cover as `cover.jpg` in the folder first; it is
   gitignored.
-- `compositions/nobodys-diary/`: the third one-record clip, built and set up the same way (`--at 2,9,13,20` for
-  stills), with a photo of Pacific Amphitheatre whose stage lights brighten on the beat.
+- `compositions/nobodys-diary/`: the third one-record clip (`node render.mjs`, `--at 2,9,13,20` for stills). All
+  real footage: it needs two of the owner's films, named at the top of `render.mjs`, and no album cover.
 
 ## For AI agents
 

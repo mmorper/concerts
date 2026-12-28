@@ -1,3 +1,4 @@
-# the album cover and the frames of the film: not ours to publish, or rebuilt by render.mjs
-/cover.jpg
+# frames of the films, rebuilt by render.mjs
 /.work/
+# the album cover, for the post: not ours to publish
+/cover.jpg
