@@ -1,0 +1,225 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Nobody's Diary</title>
+<style>
+@font-face { font-family: P; font-weight: 700; src: url(../now-spinning/fonts/PlayfairDisplay-Bold.ttf); }
+@font-face { font-family: P; font-style: italic; src: url(../now-spinning/fonts/PlayfairDisplay-MediumItalic.ttf); }
+@font-face { font-family: S; src: url(../now-spinning/fonts/SourceSans3-SemiBold.ttf); }
+@font-face { font-family: S; font-weight: 700; src: url(../now-spinning/fonts/SourceSans3-Bold.ttf); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #070c1f; }
+section { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; color: #f5f3ff; font-family: S;
+  background: radial-gradient(900px 700px at 50% 18%, #3a3277, transparent), linear-gradient(#1e1b4b, #241253 78%, #2c1660); }
+#A { background: radial-gradient(1000px 800px at 60% 12%, #2c4b9a, transparent), linear-gradient(#142556, #0d1738 70%, #080e24); }
+#B { background: radial-gradient(900px 1000px at 50% 45%, #22397e, transparent), linear-gradient(#070c1f, #0d1738 78%, #13224f); }
+section > *, .t > * { position: absolute; }
+.t { inset: 0; }
+/* Words stay inside x 65-1015, y 269-1248: Instagram's own buttons and caption cover the rest. */
+.k { left: 80px; font-weight: 700; font-size: 32px; letter-spacing: .16em; color: #c4b5fd; }
+.t .k { color: #ff8a80; }
+h1 { left: 80px; right: 80px; font: 700 92px/1.08 P; }
+.m { left: 80px; font-size: 46px; }
+.c { left: 0; right: 0; text-align: center; }
+.w { display: inline-block; }
+.v { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.g { inset: 0; background: linear-gradient(transparent 38%, rgba(8,14,36,.8) 56%, rgba(8,14,36,.92)); }
+#flash { inset: 0; background: #dff6ff; }
+#photo { left: -215px; top: 0; height: 1920px; transform-origin: 53% 30%; }
+
+/* The turntable: the grooves, the gaps between songs, the label and the light all turn or hold still separately. */
+#lp, #lab, #shine { border-radius: 50%; }
+#lp, #shine { left: 90px; top: 810px; width: 860px; height: 860px; }
+#lp { background: repeating-radial-gradient(circle, #0c0e14 0 3px, #1a1e29 4px 5px); box-shadow: inset 0 0 0 7px #090b12; }
+#lp:after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle, transparent 27.6%, #06080e 27.8% 28.6%, transparent 28.8% 38%, #06080e 38.2% 38.8%,
+    transparent 39% 52%, #06080e 52.2% 52.8%, transparent 53%); }
+#lab { left: 370px; top: 1090px; width: 300px; height: 300px; background: #d9241f; color: #fff; text-align: center;
+  font-size: 23px; letter-spacing: .05em; }
+#lab b { display: block; margin-top: 52px; }
+#lab i { position: absolute; left: 140px; top: 140px; width: 20px; height: 20px; border-radius: 50%; background: #0e1322; }
+#lab span { position: absolute; left: 0; right: 0; top: 208px; font-size: 22px; }
+#shine { background: conic-gradient(from 25deg, #fff0, #e6ecff26 7%, #fff0 15% 50%, #e6ecff26 57%, #fff0 65%);
+  -webkit-mask: radial-gradient(circle, transparent 25%, #000 25.2%); }
+</style>
+<section id=A><div id=deck class=t><svg width=1080 height=1920 viewBox="0 0 1080 1920" style="left:0;top:0"><defs>
+<linearGradient id=pl x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#2b3a63"/><stop offset=1 stop-color="#0e1631"/></linearGradient>
+<linearGradient id=ar x1=0 x2=1><stop offset=0 stop-color="#8f97a8"/><stop offset=.45 stop-color="#f4f6fb"/><stop offset=1 stop-color="#7d8598"/></linearGradient></defs>
+<rect x=40 y=690 width=1000 height=1030 rx=44 fill="url(#pl)" stroke="#6f86c4" stroke-width=2 /><circle cx=520 cy=1240 r=452 fill="#5b678c"/><circle cx=520 cy=1240 r=446 fill="#131a30"/></svg>
+<div id=lp></div><div id=lab><b>YOU AND ME BOTH</b><i></i><span>YAZ</span></div><div id=shine></div>
+<svg width=1080 height=1920 viewBox="0 0 1080 1920" style="left:0;top:0;filter:drop-shadow(-14px 20px 12px #000a)"><circle cx=952 cy=800 r=62 fill="#1c2544" stroke="#7f8bb0" stroke-width=3 />
+<g id=arm><rect x=943 y=722 width=18 height=70 rx=8 fill="#5f6880"/><rect x=930 y=706 width=44 height=46 rx=8 fill="#8791a8"/><rect x=946 y=800 width=12 height=420 rx=6 fill="url(#ar)"/><path d="M936 1206h32l5 74q-21 12 -42 0z" fill="#cfd4e0"/><circle cx=952 cy=1276 r=5 fill="#ff5a5f"/></g>
+<circle cx=952 cy=800 r=26 fill="#c3c9d6"/></svg>
+<img id=cov src=cover.jpg style="left:80px;top:610px;width:390px;box-shadow:0 26px 60px #000c"></div>
+<div id=a1 class=t><div class=k style="top:290px">ON OUR TURNTABLE</div>
+<h1 style="top:340px;font-size:104px"><span class=w>Yaz,</span><br><i><span class=w>You</span> <span class=w>and</span> <span class=w>Me</span> <span class=w>Both</span></i></h1></div>
+<div id=a2 class=t><div class=k style="top:290px">ONE SONG FROM IT</div>
+<h1 style="top:330px;font-size:71px"><span class=w>We’ve</span> <span class=w>heard</span><br><span class=w>“Nobody’s</span> <span class=w>Diary”</span><br><span class=w>live</span> <span class=w>three</span> <span class=w>times.</span></h1></div></section>
+<!-- The Yaz show began with a reel-to-reel machine alone on the stage. "Nobody's Diary" was the first song. -->
+<section id=B><svg width=1080 height=1920 viewBox="0 0 1080 1920" style="left:0;top:0"><defs>
+<linearGradient id=bd x2=1 y2=1><stop stop-color="#5a5674"/>
+<stop offset=1 stop-color="#211e30"/>
+</linearGradient>
+<linearGradient id=fp x2=.3 y2=1><stop stop-color="#5b5872"/>
+<stop offset=.5 stop-color="#3b384e"/>
+<stop offset=1 stop-color="#29263a"/>
+</linearGradient>
+<linearGradient id=al x2=1 y2=1><stop stop-color="#fafbff"/>
+<stop offset=.4 stop-color="#aeb4c8"/>
+<stop offset=.6 stop-color="#eef0fa"/>
+<stop offset=1 stop-color="#8389a0"/>
+</linearGradient>
+<radialGradient id=pk><stop offset=.4 stop-color="#0000"/>
+<stop offset=1 stop-color="#0007"/>
+</radialGradient>
+<linearGradient id=vu y2=1><stop stop-color="#fff8"/>
+<stop offset=1 stop-color="#ff9d3b66"/>
+</linearGradient>
+<linearGradient id=bm y2=1><stop stop-color="#cfd6ff" stop-opacity=.5 />
+<stop offset=1 stop-color="#cfd6ff" stop-opacity=.07 />
+</linearGradient>
+<radialGradient id=fl><stop stop-color="#cdd3ff" stop-opacity=.75 />
+<stop offset=.55 stop-color="#8f8cf0" stop-opacity=.28 />
+<stop offset=1 stop-color="#8f8cf0" stop-opacity=0 />
+</radialGradient>
+<filter id=b><feGaussianBlur stdDeviation=26 />
+</filter></defs>
+<g id=beam><path d="M500 -60H580L930 1560H150Z" fill="url(#bm)" filter="url(#b)"/>
+<ellipse cx=540 cy=1540 rx=640 ry=130 fill="url(#fl)"/>
+</g><ellipse cx=540 cy=1532 rx=330 ry=26 fill="#04030ab0"/>
+<rect x=285 y=690 width=510 height=640 rx=16 fill="url(#bd)" stroke="#8c88a8" stroke-width=2 />
+<rect x=299 y=704 width=482 height=612 rx=8 fill="url(#fp)"/>
+<path d="M349 835L317 1010L372 1058H708L763 1010L757 835" fill=none stroke="#9a6750" stroke-width=6 />
+<circle cx=415 cy=835 r=112 fill="#15131c"/>
+<circle cx=415 cy=835 r=66 fill="#4a2f25"/>
+<circle cx=415 cy=835 r=66 fill="url(#pk)"/>
+<g id=reel1><path fill-rule=evenodd fill="url(#al)" stroke="#f2f4ff55" stroke-width=1.5 d="M303 835a112 112 0 1 0 224 0a112 112 0 1 0 -224 0ZM502.3 794.3A96.3 96.3 0 0 1 461.7 919.2L443.7 863.3A40.3 40.3 0 0 0 454.9 828.9ZM406.6 931.0A96.3 96.3 0 0 1 318.7 833.3L376.1 845.7A40.3 40.3 0 0 0 400.3 872.6ZM336.1 779.8A96.3 96.3 0 0 1 464.6 752.4L425.2 796.0A40.3 40.3 0 0 0 389.8 803.5Z"/>
+<circle cx=415 cy=835 r=22.4 fill="#23202e" stroke="#c9cede" stroke-width=3 />
+<rect x=411 y=816.0 width=8 height=14.6 rx=3 fill="#dfe3f0" transform="rotate(48 415 835)"/>
+<rect x=411 y=816.0 width=8 height=14.6 rx=3 fill="#dfe3f0" transform="rotate(168 415 835)"/>
+<rect x=411 y=816.0 width=8 height=14.6 rx=3 fill="#dfe3f0" transform="rotate(288 415 835)"/>
+</g>
+<circle cx=665 cy=835 r=112 fill="#15131c"/>
+<circle cx=665 cy=835 r=92 fill="#4a2f25"/>
+<circle cx=665 cy=835 r=92 fill="url(#pk)"/>
+<g id=reel2><path fill-rule=evenodd fill="url(#al)" stroke="#f2f4ff55" stroke-width=1.5 d="M553 835a112 112 0 1 0 224 0a112 112 0 1 0 -224 0ZM750.0 880.2A96.3 96.3 0 0 1 625.8 923.0L659.6 875.0A40.3 40.3 0 0 0 693.8 863.2ZM583.3 886.0A96.3 96.3 0 0 1 608.4 757.1L633.1 810.4A40.3 40.3 0 0 0 626.2 845.9ZM661.6 738.7A96.3 96.3 0 0 1 760.8 824.9L702.3 819.7A40.3 40.3 0 0 0 675.0 795.9Z"/>
+<circle cx=665 cy=835 r=22.4 fill="#23202e" stroke="#c9cede" stroke-width=3 />
+<rect x=661 y=816.0 width=8 height=14.6 rx=3 fill="#dfe3f0" transform="rotate(101 665 835)"/>
+<rect x=661 y=816.0 width=8 height=14.6 rx=3 fill="#dfe3f0" transform="rotate(221 665 835)"/>
+<rect x=661 y=816.0 width=8 height=14.6 rx=3 fill="#dfe3f0" transform="rotate(341 665 835)"/>
+</g>
+<circle cx=332 cy=1010 r=15 fill="#cfd3e2" stroke="#444" stroke-width=2 />
+<circle cx=748 cy=1010 r=15 fill="#cfd3e2" stroke="#444" stroke-width=2 />
+<rect x=440 y=1000 width=200 height=74 rx=8 fill="#24212f" stroke="#918dae"/>
+<circle cx=668 cy=1036 r=20 fill="#151319" stroke="#c9cede" stroke-width=3 />
+<rect x=345 y=1105 width=190 height=104 rx=8 fill="#ffe9b8"/>
+<rect x=345 y=1105 width=190 height=104 rx=8 fill="url(#vu)"/>
+<path d="M370 1160A100 100 0 0 1 510 1160" fill=none stroke="#3b3040" stroke-width=3 />
+<path d="M473 1138A100 100 0 0 1 510 1160" fill=none stroke="#d4303a" stroke-width=7 />
+<path d="M440 1205L440 1130" stroke="#241a26" stroke-width=4 id="needle1"/>
+<rect x=545 y=1105 width=190 height=104 rx=8 fill="#ffe9b8"/>
+<rect x=545 y=1105 width=190 height=104 rx=8 fill="url(#vu)"/>
+<path d="M570 1160A100 100 0 0 1 710 1160" fill=none stroke="#3b3040" stroke-width=3 />
+<path d="M673 1138A100 100 0 0 1 710 1160" fill=none stroke="#d4303a" stroke-width=7 />
+<path d="M640 1205L640 1130" stroke="#241a26" stroke-width=4 id="needle2"/>
+<rect x=400 y=1240 width=46 height=52 rx=6 fill="#cdd1e0" stroke="#0007"/>
+<rect x=458 y=1240 width=46 height=52 rx=6 fill="#cdd1e0" stroke="#0007"/>
+<rect x=516 y=1240 width=46 height=52 rx=6 fill="#cdd1e0" stroke="#0007"/>
+<rect x=574 y=1240 width=46 height=52 rx=6 fill="#cdd1e0" stroke="#0007"/>
+<rect x=632 y=1240 width=46 height=52 rx=6 fill="#e0444c" stroke="#0007"/>
+<circle cx=340 cy=1266 r=9 fill="#ff5a5f"/>
+<circle cx=340 cy=1266 r=22 fill="#ff5a5f33"/>
+<path d="M262 1330H818L832 1530H248Z" fill="#0c0a14" stroke="#4b4768" stroke-width=3 />
+<path d="M262 1330H818L820 1352H260Z" fill="#7f7ba0"/>
+</svg>
+<div id=dark style="inset:0;background:#04060f"></div>
+<div id=t1 class=t><div class=k style="top:290px">JULY 24, 2008</div>
+<h1 style="top:338px;font-size:104px"><span class=w>The</span> <span class=w>first</span> <span class=w>time.</span></h1>
+<div class=m style="top:478px;font-size:42px">Yaz at Pacific Amphitheatre, Costa Mesa</div>
+<div class=m id=tape style="top:560px;font-size:42px;color:#c3cdf5">The tape rolled, and this was the first song.</div></div></section>
+<section id=C><img id=photo src=../../../public/images/shows/2017-09-11-alison-moyet-01.jpg><div class=g></div>
+<div id=t2 class=t><div class=k style="top:985px">SEPTEMBER 11, 2017</div>
+<h1 style="top:1030px;font-size:104px"><span class=w>The</span> <span class=w>second</span> <span class=w>time.</span></h1>
+<div class=m style="top:1168px;font-size:42px">Alison Moyet at Sixth &amp; I, Washington, D.C.</div></div></section>
+<section id=F><img class=v id=vid><div class=g id=grad></div>
+<div id=t3 class=t><div class=k style="top:985px">JUNE 4, 2026</div>
+<h1 style="top:1030px;font-size:104px"><span class=w>The</span> <span class=w>third</span> <span class=w>time.</span></h1>
+<div class=m style="top:1168px;font-size:42px">Alison Moyet at the Hollywood Bowl</div></div></section>
+<div id=flash style="position:absolute"></div>
+<section id=D><svg style="left:140px;top:420px" width=800 height=800 viewBox="0 0 800 800" fill=none><circle id=ring pathLength=1000 cx=400 cy=400 r=390 stroke="#ddd6fe" stroke-width=6 stroke-dasharray="0 1000" stroke-linecap=round transform="rotate(20 400 400)"/></svg>
+<div class="c k" style="left:0;top:690px">MADE FOR OUR LIVING ROOM</div>
+<h1 class=c style="left:0;right:0;top:755px;font-size:88px"><svg width=74 height=74 viewBox="0 0 80 80" fill=none style="vertical-align:-10px;margin-right:18px"><circle cx=40 cy=40 r=34 stroke="#c4b5fd" stroke-width=5 stroke-dasharray="170 44" transform="rotate(-60 40 40)"/><circle cx=40 cy=40 r=10 fill="#f472b6"/></svg>Now Spinning</h1>
+<div class=c style="top:910px;font-size:32px;line-height:1.5">Part of the Morperhaus Concert Archives<br>concerts.morperhaus.org</div></section>
+<script>
+// render.mjs calls draw(t) once per frame. t is seconds into the clip, which is also seconds into the
+// concert recording, so the picture and the sound can't drift apart.
+// render.mjs also sets window.filmFrames, the number of frames in .work/film.
+// The song runs at 129 beats a minute; every cut lands on a beat.
+const beat = n => .44 + n * 60 / 129;
+const TURN = beat(7);     // the opening's second line
+const TAPE = beat(14);    // 2008
+const PHOTO = beat(24);   // 2017
+const CUT = 15.32;        // 2026, beat 32; render.mjs takes the film's frames from here
+const END = 32.53;        // the end card, beat 69
+// How loud the song is in each frame from 6.33 s, 0 to 9: it moves the needles on the tape machine.
+const LEVELS = "233333433332222221223333322222233444433333333222333324578888778999999999987776666655578998877654333221112445555666544444566666554444444432222233344443333322212232221122211122333222";
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const out = x => 1 - (1 - clamp(x)) ** 3;
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const rise = (el, p, px) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * px}px)`; };
+const words = (el, t, at, gap) => el.querySelectorAll('.w').forEach((w, i) => rise(w, out((t - at - i * gap) / .5), 26));
+
+function turntable(t) {
+  $('lab').style.transform = `rotate(${t * 200 - 20}deg)`; // 200 degrees a second is 33 1/3 rpm
+  $('lp').style.transform = `rotate(${t * 200}deg)`;
+  $('arm').setAttribute('transform', `rotate(${21 + t * .18} 952 800)`);
+  $('deck').style.transformOrigin = '50% 65%';
+  $('deck').style.transform = `scale(${1 + .045 * ease(t / TAPE)})`;
+  $('a1').style.opacity = out((t + .45) / .6) * (1 - ease((t - TURN + .35) / .35));
+  $('a2').style.opacity = ease((t - TURN) / .3);
+  words($('a1'), t, -.25, .12);
+  words($('a2'), t, TURN + .05, .11);
+}
+
+function tapeMachine(t) {
+  const on = t - TAPE, light = ease((on - .1) / .5);
+  $('dark').style.opacity = .8 * (1 - light);
+  $('beam').style.opacity = light;
+  // The fuller reel turns slower.
+  $('reel1').setAttribute('transform', `rotate(${on * 105} 415 835)`);
+  $('reel2').setAttribute('transform', `rotate(${on * 75} 665 835)`);
+  const level = at => Number(LEVELS[Math.max(0, Math.min(LEVELS.length - 1, Math.round(at * 30) - 190))]) / 9;
+  $('needle1').setAttribute('transform', `rotate(${-38 + 74 * level(t)} 440 1205)`);
+  $('needle2').setAttribute('transform', `rotate(${-38 + 68 * level(t - .05)} 640 1205)`);
+  words($('t1'), t, TAPE + .15, .12);
+  $('tape').style.opacity = ease((on - 1.5) / .5);
+}
+
+async function draw(t) {
+  const film = t >= CUT && t < END + .4;
+  const show = { A: t < TAPE, B: t >= TAPE && t < PHOTO, C: t >= PHOTO && t < CUT, F: film, D: t >= END };
+  for (const id in show) $(id).style.display = show[id] ? '' : 'none';
+  if (show.A) turntable(t);
+  if (show.B) tapeMachine(t);
+  if (show.C) {
+    $('photo').style.transform = `scale(${1 + .07 * (t - PHOTO) / (CUT - PHOTO)})`;
+    words($('t2'), t, PHOTO + .1, .12);
+  }
+  if (film) {
+    const frame = Math.min(window.filmFrames, Math.round((t - CUT) * 30) + 1);
+    $('vid').src = `.work/film/${String(frame).padStart(4, '0')}.jpg`;
+    await $('vid').decode();
+    const third = ease((t - CUT - .3) / .5) * (1 - ease((t - CUT - 4.6) / .6));
+    $('grad').style.opacity = third;
+    $('t3').style.opacity = third;
+    words($('t3'), t, CUT + .4, .12);
+  }
+  // A short flash carries the photo into the film.
+  $('flash').style.opacity = .6 * (t < CUT ? clamp((t - CUT + .1) / .1) : 1 - clamp((t - CUT) / .35)) ** 2;
+  if (show.D) {
+    $('D').style.opacity = ease((t - END) / .4);
+    $('ring').setAttribute('stroke-dasharray', `${850 * ease((t - END - .1) / 1.4)} 1000`);
+    [...$('D').children].slice(1).forEach((el, i) => rise(el, out((t - END - .2 - i * .18) / .55), 20));
+  }
+}
+</script>
