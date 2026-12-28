@@ -184,19 +184,26 @@ describe("InstagramAdapter.postReel", () => {
     expect(calls.some((c) => c.method === "POST")).toBe(false);
   });
 
-  it("waits for the copyright check, then publishes", async () => {
-    const { calls, adapter } = graph({
-      checks: [{ status: "not_started" }, { status: "in_progress", matches_found: false }, { status: "completed", matches_found: false }],
+  // Meta's docs use both spellings; the live API answered "complete".
+  for (const status of ["complete", "completed"]) {
+    it(`waits for the copyright check to be "${status}", then publishes`, async () => {
+      const { calls, adapter } = graph({
+        checks: [{ status: "not_started" }, { status: "in_progress", matches_found: false }, { status, matches_found: false }],
+      });
+      await adapter.postReel(reel);
+      expect(calls.some((c) => c.path === "/123/media_publish")).toBe(true);
     });
-    await adapter.postReel(reel);
-    expect(calls.some((c) => c.path === "/123/media_publish")).toBe(true);
-  });
+  }
 
   const unclear: Array<[string, unknown]> = [
     ["finds a match", { status: "completed", matches_found: true }],
+    ["finds a match (live spelling)", { status: "complete", matches_found: true }],
     ["fails", { status: "error" }],
     ["finishes without saying", { status: "completed" }],
+    ["finishes without saying (live spelling)", { status: "complete" }],
     ["never finishes", { status: "in_progress" }],
+    ["shows no match yet but never finishes", { status: "in_progress", matches_found: false }],
+    ["fails without a match", { status: "error", matches_found: false }],
     ["is missing from the answer", undefined],
   ];
   for (const [name, check] of unclear) {
