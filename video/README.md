@@ -95,6 +95,9 @@ break another. It renders into the shared `renders/` under the same name convent
   frame by frame and adds the sound (`--at 2,11,27` makes stills instead). It needs the root `npm ci`,
   ffmpeg, and the owner's film of the song, which stays out of the repo; the album cover is fetched and
   gitignored.
+- `compositions/a-forest/`: the second one-record clip, built the same way (`node render.mjs`, `--at 2,9,17`
+  for stills). The forest is drawn on a canvas. Save the album cover as `cover.jpg` in the folder first; it is
+  gitignored.
 
 ## For AI agents
 
