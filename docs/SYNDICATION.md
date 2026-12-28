@@ -603,6 +603,21 @@ Only these promote without a human.
   measurement rather than an opinion about names, which matters when the roster
   contains "The Forum" and "UCLA". Real matches cluster under 0.5 km.
 
+### Instagram: the act's own website is the proof
+
+Instagram has no equivalent of the domain rule, and MusicBrainz is not proof on its own: it
+lists one member's personal account for Bowling for Soup. So a row goes in only
+after somebody has looked at the act's or venue's **own official website** and found it
+linking to that exact account. It is recorded as `"evidence": "site-link"`, with the date.
+
+The first 101 rows (84 acts, 17 venues) were checked that way on 2026-12-28. The worksheet's
+other Instagram candidates are unconfirmed and stay hashtags: the official site shows no
+Instagram link, no longer exists, or hasn't been looked at. `--promote` never accepts an
+Instagram row and `--verify` checks Bluesky only, so confirming one is always done by hand:
+use `--accept` when the worksheet has the handle, or edit the file when the website shows a
+different one. `--accept` records where the *candidate* came from, so change `evidence` to
+`site-link` after it.
+
 ### Rules the pipeline enforces
 
 - **A mention replaces its own entity's tag; it never joins it.**
@@ -616,10 +631,13 @@ Only these promote without a human.
   mention, then the last tag. The caption and the link are never trimmed.
 - **The billing name only.** A post billed to Echo & The Bunnymen mentions the
   Bunnymen, never Ian McCulloch, however much livelier his account is.
-- **The facet carries a DID, never a handle.** Handles are re-assignable; a DID
+- **On Instagram, mentions and tags together never pass five.** The mentions come first on
+  the last line, then the hashtags that are left.
+- **On Bluesky, the facet carries a DID, never a handle.** Handles are re-assignable; a DID
   is not. `--verify` reports renames and **never acts on one** — a rename looks
   identical whether the artist rebranded or the account changed hands.
-- **A row nobody has confirmed in 18 months stops publishing.** Not an error;
+- **A row nobody has confirmed in 18 months stops publishing; on Instagram, 12.** An
+  Instagram username can pass to somebody else, and nothing in the row would show it. Not an error;
   the archive declining to vouch for something it has not looked at.
 - **An opt-out is `"blocked": true`, never a deleted row.** A deleted row reads
   as never-harvested, so the next harvest would re-propose it and silently undo
@@ -941,7 +959,7 @@ when posting stops and nobody remembers why.
 | X adapter (#335) | The 4:5 render target (#342) |
 | The 630×630 wide-card composition | #342 — Phase 1 posts the existing OG card |
 | YouTube Shorts + TikTok | L3 video and #100 |
-| `@artist` mentions on X and Instagram | Instagram: no open issue yet (#334, which listed it, is closed). X: #335. Bluesky ships now; that is where the coverage is — 170 of 257 artists on X and 143 on Instagram, against 21 on Bluesky. See *Naming the account* below |
+| `@artist` mentions on X | #335. Bluesky and Instagram have them; see *Naming the account* above |
 
 ---
 

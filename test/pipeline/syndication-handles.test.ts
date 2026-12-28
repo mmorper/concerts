@@ -23,6 +23,7 @@ import {
   isStale,
   loadHandles,
   VERIFIED_MAX_AGE_MONTHS,
+  INSTAGRAM_VERIFIED_MAX_AGE_MONTHS,
   type HandlesFile,
 } from "../../scripts/syndication/handles.ts";
 import { composeBlueskyText } from "../../scripts/syndication/adapters/bluesky.ts";
@@ -125,6 +126,16 @@ describe("mentionFor — every gate returns nothing, and nothing means hashtag",
     expect(mentionFor("artist", "depeche-mode", "bluesky", { now: NOW, file: f })).toBeUndefined();
   });
 
+  it("expires an Instagram row sooner: a username can change hands", () => {
+    const f = file();
+    const row = { handle: "depechemode", evidence: "site-link" as const, verifiedAt: "2025-08-28" };
+    f.artists["depeche-mode"].instagram = row;
+    expect(INSTAGRAM_VERIFIED_MAX_AGE_MONTHS).toBeLessThan(VERIFIED_MAX_AGE_MONTHS);
+    expect(mentionFor("artist", "depeche-mode", "instagram", { now: NOW, file: f })).toBeDefined();
+    row.verifiedAt = "2025-08-27";
+    expect(mentionFor("artist", "depeche-mode", "instagram", { now: NOW, file: f })).toBeUndefined();
+  });
+
   it("clamps a month-end shift instead of overflowing it", () => {
     // 31 August minus 18 months is 28 February. Rolling forward to 3 March
     // would hand three free days to exactly the dates most likely to be
@@ -214,6 +225,18 @@ describe("needsHarvest — new entities get crawled, everything else is left alo
   it("keys artists and venues separately", () => {
     const attempted = { "artist:the-anthem": "2026-08-28" };
     expect(needsHarvest("venue", "the-anthem", file(), attempted)).toBe(true);
+  });
+});
+
+describe("the committed handles file", () => {
+  it("holds only well-formed Instagram usernames, each with a real date", () => {
+    // Read raw, not through the gates: a bad row would otherwise just vanish into a hashtag.
+    const live = loadHandles();
+    for (const [slug, row] of [...Object.entries(live.artists), ...Object.entries(live.venues)]) {
+      if (!row.instagram) continue;
+      expect(row.instagram.handle, slug).toMatch(/^(?!.*\.\.)[a-z0-9_][a-z0-9_.]{0,28}[a-z0-9_]$/);
+      expect(row.instagram.verifiedAt, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
   });
 });
 

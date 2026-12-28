@@ -22,7 +22,8 @@
 
 import { hostConfigFromEnv, R2Host, type CardHost } from "../host.ts";
 import { CHANNEL_LIMITS } from "../budgets.ts";
-import { tagsForChannel } from "../tags.ts";
+import { displacedTag, mentionsForPost, type HandlesFile } from "../handles.ts";
+import { TAG_LIMITS, tagsForChannel } from "../tags.ts";
 import type { LedgerEntry, SyndicationPayload } from "../types.ts";
 import type { Adapter, PostResult } from "./types.ts";
 
@@ -37,14 +38,29 @@ const POLL_LIMIT = 20;
 const REEL_POLL_INTERVAL_MS = 10_000;
 const REEL_POLL_LIMIT = 60;
 
-export function composeInstagramCaption(payload: SyndicationPayload): string {
+/**
+ * The caption, the bio pointer, then one line of mentions and tags.
+ *
+ * Each mention takes the place of its own act's or room's hashtag, and the line never holds
+ * more than the channel's five in all, so tagging an account can't make a caption longer
+ * than the hashtags did by themselves.
+ *
+ * `handles` is a test seam, as in `composeBlueskyText`. Real calls read the committed file.
+ */
+export function composeInstagramCaption(payload: SyndicationPayload, handles?: HandlesFile): string {
   // The same words the other channels use ("Read the note →", "Setlist and the full
   // night →"), pointed at the bio link: an Instagram caption cannot carry a working URL.
   const pointer = payload.linkText
     ? `${payload.linkText.replace(/\s*→\s*$/, "")}: link in bio.`
     : "Link in bio.";
-  const tags = tagsForChannel(payload.tags, "instagram");
-  return [payload.caption, pointer, tags.join(" ")].filter(Boolean).join("\n\n");
+  const mentions = mentionsForPost(payload.refs, "instagram", { file: handles, text: payload.caption });
+  const displaced = new Set(mentions.map((m) => displacedTag(m, payload)));
+  const tags = tagsForChannel(
+    payload.tags.filter((t) => !displaced.has(t)),
+    "instagram"
+  ).slice(0, TAG_LIMITS.instagram.max - mentions.length);
+  const line = [...mentions.map((m) => `@${m.handle}`), ...tags].join(" ");
+  return [payload.caption, pointer, line].filter(Boolean).join("\n\n");
 }
 
 /** A Reel, already on public hosting. Instagram fetches both files itself. */

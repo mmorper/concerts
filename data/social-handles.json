@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-25T16:16:53.277Z",
+  "updatedAt": "2026-12-28T23:10:00.000Z",
   "artists": {
     "a-certain-ratio": {
       "bluesky": {
@@ -10,12 +10,108 @@
         "verifiedAt": "2026-09-06"
       }
     },
+    "abc": {
+      "instagram": {
+        "handle": "abcmartinfry",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "against-me": {
+      "instagram": {
+        "handle": "againstme",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "alison-moyet": {
+      "instagram": {
+        "handle": "alisonmoyetofficial",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "awolnation": {
+      "instagram": {
+        "handle": "awolnation",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "bad-religion": {
+      "instagram": {
+        "handle": "badreligionband",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "bangles": {
+      "instagram": {
+        "handle": "officialthebangles",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "beach-boys": {
+      "instagram": {
+        "handle": "thebeachboys",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "beck": {
+      "instagram": {
+        "handle": "beck",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "berlin": {
+      "instagram": {
+        "handle": "berlinofficialband",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "billy-idol": {
+      "instagram": {
+        "handle": "billyidol",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "billy-joel": {
+      "instagram": {
+        "handle": "billyjoel",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
     "blondie": {
       "bluesky": {
         "handle": "blondieband.bsky.social",
         "did": "did:plc:k4oh2rdaa2idznsyhpgrkyfq",
         "evidence": "musicbrainz",
         "verifiedAt": "2026-08-28"
+      },
+      "instagram": {
+        "handle": "blondieofficial",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "bowling-for-soup": {
+      "instagram": {
+        "handle": "bfs_official",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "brian-setzer": {
+      "instagram": {
+        "handle": "briansetzer59",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "bruce-springsteen": {
@@ -24,6 +120,32 @@
         "did": "did:plc:l3deti4ljirzjaof5zbp3v32",
         "evidence": "site-domain",
         "verifiedAt": "2026-10-25"
+      },
+      "instagram": {
+        "handle": "springsteen",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "chris-isaak": {
+      "instagram": {
+        "handle": "chrisisaak",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "cold-war-kids": {
+      "instagram": {
+        "handle": "coldwarkids",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "colin-hay": {
+      "instagram": {
+        "handle": "colinhay",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "crowded-house": {
@@ -32,6 +154,32 @@
         "did": "did:plc:ykzv5yoohsvzrcam2owtj3zr",
         "evidence": "musicbrainz",
         "verifiedAt": "2026-08-28"
+      },
+      "instagram": {
+        "handle": "crowdedhousehq",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "culture-club": {
+      "instagram": {
+        "handle": "cultureclubofficial",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "danny-elfman": {
+      "instagram": {
+        "handle": "dannyelfman",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "david-byrne": {
+      "instagram": {
+        "handle": "davidbyrneofficial",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "depeche-mode": {
@@ -40,6 +188,25 @@
         "did": "did:plc:ueppiwulfqikh4zl2qre3evh",
         "evidence": "site-domain",
         "verifiedAt": "2026-10-25"
+      },
+      "instagram": {
+        "handle": "depechemode",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "devo": {
+      "instagram": {
+        "handle": "clubdevo",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "dirty-heads": {
+      "instagram": {
+        "handle": "dirtyheads",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "dropkick-murphys": {
@@ -48,6 +215,11 @@
         "did": "did:plc:hlm3kwjeca33oy4cwren6qmt",
         "evidence": "site-domain",
         "verifiedAt": "2026-10-25"
+      },
+      "instagram": {
+        "handle": "dropkickmurphys",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "duran-duran": {
@@ -56,6 +228,11 @@
         "did": "did:plc:3jdqlmbkwhfgduaxbvh5wtcy",
         "evidence": "musicbrainz",
         "verifiedAt": "2026-08-28"
+      },
+      "instagram": {
+        "handle": "duranduran",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "echo-and-the-bunnymen": {
@@ -64,6 +241,11 @@
         "did": "did:plc:2kg343fegcf2rob5nhukdlbj",
         "evidence": "site-domain",
         "verifiedAt": "2026-10-25"
+      },
+      "instagram": {
+        "handle": "officialbunnymen",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "elton-john": {
@@ -73,6 +255,11 @@
         "evidence": "owner-checked",
         "verifiedAt": "2026-09-06",
         "blocked": true
+      },
+      "instagram": {
+        "handle": "eltonjohn",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "emf": {
@@ -83,12 +270,73 @@
         "verifiedAt": "2026-10-25"
       }
     },
+    "erasure": {
+      "instagram": {
+        "handle": "erasureinfo",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "foals": {
+      "instagram": {
+        "handle": "foals",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "foo-fighters": {
+      "instagram": {
+        "handle": "foofighters",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
     "garbage": {
       "bluesky": {
         "handle": "garbage.com",
         "did": "did:plc:llleov6gowwl2dsrhwpp2xxn",
         "evidence": "musicbrainz",
         "verifiedAt": "2026-08-28"
+      },
+      "instagram": {
+        "handle": "garbage",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "gary-clark-jr": {
+      "instagram": {
+        "handle": "garyclarkjr",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "gorillaz": {
+      "instagram": {
+        "handle": "gorillaz",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "haircut-100": {
+      "instagram": {
+        "handle": "haircutonehundred",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "howard-jones": {
+      "instagram": {
+        "handle": "thehowardjones",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "interpol": {
+      "instagram": {
+        "handle": "interpol",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "james": {
@@ -97,6 +345,11 @@
         "did": "did:plc:gs3k5wf6z6qwppc3xn4hhimn",
         "evidence": "owner-checked",
         "verifiedAt": "2026-09-06"
+      },
+      "instagram": {
+        "handle": "wearejames",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "jane-wiedlin": {
@@ -121,6 +374,11 @@
         "did": "did:plc:wyevu54nl24gdc4n6cidfg6l",
         "evidence": "site-domain",
         "verifiedAt": "2026-10-25"
+      },
+      "instagram": {
+        "handle": "joesatriani",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "kid-congo-powers": {
@@ -129,6 +387,13 @@
         "did": "did:plc:yjiov5vic4kxzgjmolw6qv5b",
         "evidence": "owner-checked",
         "verifiedAt": "2026-09-06"
+      }
+    },
+    "kings-of-leon": {
+      "instagram": {
+        "handle": "kingsofleon",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "kraftwerk": {
@@ -140,12 +405,24 @@
         "blocked": true
       }
     },
+    "lenny-kravitz": {
+      "instagram": {
+        "handle": "lennykravitz",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
     "living-colour": {
       "bluesky": {
         "handle": "livingcolour.com",
         "did": "did:plc:323zwrdcxyog36ewpu37iuag",
         "evidence": "site-domain",
         "verifiedAt": "2026-10-25"
+      },
+      "instagram": {
+        "handle": "livingcolourofficial",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "los-lobos": {
@@ -154,6 +431,32 @@
         "did": "did:plc:laff5qrh36d2meffdktnqgby",
         "evidence": "site-domain",
         "verifiedAt": "2026-10-25"
+      },
+      "instagram": {
+        "handle": "loslobos",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "madness": {
+      "instagram": {
+        "handle": "madnessband",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "midnight-oil": {
+      "instagram": {
+        "handle": "midnightoilband",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "molchat-doma": {
+      "instagram": {
+        "handle": "molchatdomaband",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "new-order": {
@@ -163,6 +466,24 @@
         "evidence": "owner-checked",
         "verifiedAt": "2026-09-06",
         "blocked": true
+      },
+      "instagram": {
+        "handle": "neworderofficial",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "nick-heyward": {
+      "bluesky": {
+        "handle": "nickheyward.com",
+        "did": "did:plc:oar2ux7aozrtcorpergy6yyo",
+        "evidence": "site-domain",
+        "verifiedAt": "2026-10-25"
+      },
+      "instagram": {
+        "handle": "nickheyward",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "nile-rodgers": {
@@ -171,6 +492,39 @@
         "did": "did:plc:r63fhpt7576gxaxtnihfud3k",
         "evidence": "owner-checked",
         "verifiedAt": "2026-09-06"
+      },
+      "instagram": {
+        "handle": "nilerodgers",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "no-doubt": {
+      "instagram": {
+        "handle": "nodoubt",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "omd": {
+      "instagram": {
+        "handle": "omdhq",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "pennywise": {
+      "instagram": {
+        "handle": "_pennywise",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "pet-shop-boys": {
+      "instagram": {
+        "handle": "petshopboys",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "peter-gabriel": {
@@ -179,6 +533,11 @@
         "did": "did:plc:mzmfsdx467gd6237vhi32rt3",
         "evidence": "owner-checked",
         "verifiedAt": "2026-09-06"
+      },
+      "instagram": {
+        "handle": "itspetergabriel",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "public-enemy": {
@@ -187,6 +546,18 @@
         "did": "did:plc:xbygbfc3oiwqxnzop4cqhdf4",
         "evidence": "wikidata",
         "verifiedAt": "2026-08-28"
+      },
+      "instagram": {
+        "handle": "publicenemy",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "rancid": {
+      "instagram": {
+        "handle": "rancid",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "red-hot-chili-peppers": {
@@ -195,6 +566,11 @@
         "did": "did:plc:eydwncrdcy2c3n3cgrt2vyqh",
         "evidence": "owner-checked",
         "verifiedAt": "2026-09-06"
+      },
+      "instagram": {
+        "handle": "chilipeppers",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "richard-cheese": {
@@ -205,6 +581,13 @@
         "verifiedAt": "2026-09-06"
       }
     },
+    "royal-blood": {
+      "instagram": {
+        "handle": "royalblooduk",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
     "snarky-puppy": {
       "bluesky": {
         "handle": "realsnarkypuppy.bsky.social",
@@ -213,12 +596,73 @@
         "verifiedAt": "2026-09-06"
       }
     },
+    "social-distortion": {
+      "instagram": {
+        "handle": "socialdistortion",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "soft-cell": {
+      "instagram": {
+        "handle": "softcellhq",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
     "squeeze": {
       "bluesky": {
         "handle": "squeezeofficial.com",
         "did": "did:plc:uvpag52jf6gb7orguavqu7fh",
         "evidence": "site-domain",
         "verifiedAt": "2026-10-25"
+      },
+      "instagram": {
+        "handle": "squeezeogram",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "sting": {
+      "instagram": {
+        "handle": "theofficialsting",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "stray-cats": {
+      "instagram": {
+        "handle": "straycatsmusic",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "tears-for-fears": {
+      "instagram": {
+        "handle": "tearsforfearsmusic",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "the-alarm": {
+      "instagram": {
+        "handle": "thealarm",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "the-aquabats": {
+      "instagram": {
+        "handle": "theaquabats",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "the-art-of-noise": {
+      "instagram": {
+        "handle": "artofnoiseofficial",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "the-black-keys": {
@@ -227,6 +671,18 @@
         "did": "did:plc:u5m76gpn73uwnub55lju7liv",
         "evidence": "owner-checked",
         "verifiedAt": "2026-09-06"
+      },
+      "instagram": {
+        "handle": "theblackkeys",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "the-cult": {
+      "instagram": {
+        "handle": "officialcult",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "the-cure": {
@@ -235,6 +691,25 @@
         "did": "did:plc:u2nnfhwfrul4lyw5dii2cris",
         "evidence": "musicbrainz",
         "verifiedAt": "2026-08-28"
+      },
+      "instagram": {
+        "handle": "thecure",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "the-english-beat": {
+      "instagram": {
+        "handle": "theenglishbeat",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "the-fixx": {
+      "instagram": {
+        "handle": "fixxonline",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "the-go-go-s": {
@@ -243,6 +718,11 @@
         "did": "did:plc:kwyrwuink7fu2rahgwoety4p",
         "evidence": "wikidata",
         "verifiedAt": "2026-08-28"
+      },
+      "instagram": {
+        "handle": "officialgogos",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "the-head-and-the-heart": {
@@ -251,6 +731,41 @@
         "did": "did:plc:wqtt3li5idtlvfr2d5vtzwk3",
         "evidence": "owner-checked",
         "verifiedAt": "2026-09-06"
+      }
+    },
+    "the-human-league": {
+      "instagram": {
+        "handle": "humanleaguehq",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "the-interrupters": {
+      "instagram": {
+        "handle": "theinterrupters",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "the-offspring": {
+      "instagram": {
+        "handle": "offspring",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "the-psychedelic-furs": {
+      "instagram": {
+        "handle": "pfurs",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "the-roots": {
+      "instagram": {
+        "handle": "theroots",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "the-smithereens": {
@@ -270,12 +785,24 @@
         "verifiedAt": "2026-09-06"
       }
     },
+    "u2": {
+      "instagram": {
+        "handle": "u2",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
     "ub40": {
       "bluesky": {
         "handle": "ub40official.bsky.social",
         "did": "did:plc:4trthbygycjprt63v7gbcno4",
         "evidence": "owner-checked",
         "verifiedAt": "2026-09-06"
+      },
+      "instagram": {
+        "handle": "ub40official",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "umphrey-s-mcgee": {
@@ -286,6 +813,13 @@
         "verifiedAt": "2026-10-25"
       }
     },
+    "violent-femmes": {
+      "instagram": {
+        "handle": "officialviolentfemmes",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
     "wire": {
       "bluesky": {
         "handle": "wirehq.bsky.social",
@@ -294,12 +828,18 @@
         "verifiedAt": "2026-09-06"
       }
     },
-    "nick-heyward": {
-      "bluesky": {
-        "handle": "nickheyward.com",
-        "did": "did:plc:oar2ux7aozrtcorpergy6yyo",
-        "evidence": "site-domain",
-        "verifiedAt": "2026-10-25"
+    "x": {
+      "instagram": {
+        "handle": "xthebandofficial",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "ziggy-marley": {
+      "instagram": {
+        "handle": "ziggymarley",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     }
   },
@@ -310,6 +850,32 @@
         "did": "did:plc:lavua33kp7iuapo42ldshfjl",
         "evidence": "owner-checked",
         "verifiedAt": "2026-09-06"
+      },
+      "instagram": {
+        "handle": "930club",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "birchmere": {
+      "instagram": {
+        "handle": "thebirchmere",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "capital-one-center": {
+      "instagram": {
+        "handle": "capitalonearena",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "capitol-one-arena": {
+      "instagram": {
+        "handle": "capitalonearena",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "dc9-nightclub": {
@@ -320,12 +886,47 @@
         "verifiedAt": "2026-09-06"
       }
     },
+    "dolby-theatre": {
+      "instagram": {
+        "handle": "dolbytheatre",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "greek-theatre": {
+      "instagram": {
+        "handle": "greek_theatre",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "hollywood-bowl": {
+      "instagram": {
+        "handle": "hollywoodbowl",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "kia-forum": {
+      "instagram": {
+        "handle": "thekiaforum",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
     "lincoln-theatre": {
       "bluesky": {
         "handle": "thelincolndc.bsky.social",
         "did": "did:plc:rncx2uhnowb6mbne6mwdcwti",
         "evidence": "owner-checked",
         "verifiedAt": "2026-09-06"
+      }
+    },
+    "los-angeles-memorial-coliseum": {
+      "instagram": {
+        "handle": "lacoliseum",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "pacific-amphitheatre": {
@@ -335,6 +936,11 @@
         "evidence": "owner-checked",
         "verifiedAt": "2026-09-06",
         "blocked": true
+      },
+      "instagram": {
+        "handle": "pacificamphitheatre",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "the-anthem": {
@@ -343,6 +949,25 @@
         "did": "did:plc:fv3ksu5ms3met4rn2n435u5e",
         "evidence": "musicbrainz",
         "verifiedAt": "2026-08-28"
+      },
+      "instagram": {
+        "handle": "theanthemdc",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "the-belasco": {
+      "instagram": {
+        "handle": "belascola",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "the-belly-up-tavern": {
+      "instagram": {
+        "handle": "bellyuptavern",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     },
     "the-black-cat": {
@@ -353,12 +978,40 @@
         "verifiedAt": "2026-09-06"
       }
     },
+    "the-rose-bowl": {
+      "instagram": {
+        "handle": "rosebowlstadium",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "the-wiltern": {
+      "instagram": {
+        "handle": "thewiltern",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
     "ucla": {
       "bluesky": {
         "handle": "ucla.edu",
         "did": "did:plc:gy552md2n6dm4ga73tm6kvn4",
         "evidence": "site-domain",
         "verifiedAt": "2026-10-25"
+      }
+    },
+    "warner-theatre": {
+      "instagram": {
+        "handle": "warnertheatre",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "youtube-theatre": {
+      "instagram": {
+        "handle": "youtubetheater",
+        "evidence": "site-link",
+        "verifiedAt": "2026-12-28"
       }
     }
   }
