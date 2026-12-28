@@ -768,6 +768,58 @@
       ],
       "status": "proposed",
       "proposedOn": "2026-12-21"
+    },
+    {
+      "id": "gorillaz-and-six-guests-in-one-night",
+      "title": "Gorillaz and six guests in one night",
+      "finding": "Guests walking on are listed on twelve nights in my archive, and on eleven of them it was a single guest. At Gorillaz on 2022-09-25 there were six: Beck, EarthGang, Fatoumata Diawara, Bootie Brown, De La Soul and Del the Funky Homosapien, on ten songs between them. EarthGang was also on the bill that night.",
+      "shows": [
+        "1993-09-18",
+        "1998-08-08",
+        "2000-11-17",
+        "2010-02-22",
+        "2014-07-30",
+        "2015-07-04",
+        "2016-09-24",
+        "2018-09-21",
+        "2018-10-28",
+        "2019-05-16",
+        "2022-09-25",
+        "2023-11-16"
+      ],
+      "overlap": "The Gwen Stefani, Terri Nunn, Lee Rocker and Pennywise guest notes each cover one of the single-guest nights. None covers the Gorillaz night, and this sets that night against all the others.",
+      "questions": [
+        "Did you know beforehand that guests would be coming out at Gorillaz, or did each one arrive unannounced?",
+        "Which of the six do you remember best?"
+      ],
+      "toCheck": [
+        "Whether each guest is the featured artist on the Gorillaz studio recording of the songs they joined for",
+        "Whether this many guests appeared at other dates on that Gorillaz tour or only at this one",
+        "Whether Bootie Brown should also be identified by a group he is a member of"
+      ],
+      "status": "proposed",
+      "proposedOn": "2026-12-28"
+    },
+    {
+      "id": "november-16-three-years-in-a-row",
+      "title": "November 16, three years in a row",
+      "finding": "I have been at a show on November 16 four times: Lee Rocker at The Galaxy Theatre in 2007, Foals at Hollywood Palladium in 2022, Devo at YouTube Theatre in 2023 and Cold War Kids at The Observatory in 2024. The last three are consecutive years, each at a different venue with a different act.",
+      "shows": [
+        "2007-11-16",
+        "2022-11-16",
+        "2023-11-16",
+        "2024-11-16"
+      ],
+      "overlap": "\"Same date, same venue, years apart\" and the Joe Jackson June 10 idea are also date coincidences, but on other dates; this one is a run of three consecutive years at three venues. The Devo night is in the Terri Nunn note, but for the guest and not the date.",
+      "questions": [
+        "Does November 16 mean anything to you, or is the run pure chance?",
+        "Had you noticed the repeat by the third year?"
+      ],
+      "toCheck": [
+        "Whether The Galaxy Theatre and The Observatory are the same building under two names, which would put the 2007 and 2024 shows at one address"
+      ],
+      "status": "proposed",
+      "proposedOn": "2026-12-28"
     }
   ]
 }
