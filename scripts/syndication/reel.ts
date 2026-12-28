@@ -137,18 +137,16 @@ function scheduled(reels: Map<string, ReelFile>, ledger: SyndicationLedger): Arr
  * A video keeps its day after it has posted: a later run must not add a note to it.
  */
 export function heldDays(concerts: Concert[], now: Date, reels: Map<string, ReelFile>): Set<string> {
-  return new Set([...onThisDayDays(concerts, now), ...videoDays(reels)]);
+  return new Set([
+    ...onThisDayDays(concerts, now),
+    ...[...reels.values()].flatMap((r) => (r.approved?.postOn && !r.stopped ? [r.approved.postOn] : [])),
+  ]);
 }
 
 /** The next two hundred days' On This Day days. */
 export function onThisDayDays(concerts: Concert[], now: Date): string[] {
   const today = localTime(now).day;
   return publishableDays(attendedShows(concerts, today), today, 200);
-}
-
-/** The days of scheduled videos alone. */
-export function videoDays(reels: Map<string, ReelFile>): Set<string> {
-  return new Set([...reels.values()].flatMap((r) => (r.approved?.postOn && !r.stopped ? [r.approved.postOn] : [])));
 }
 
 /** Scheduled videos that did not go out, for the owner's email. Each clears once it posts or its file changes. */

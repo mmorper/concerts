@@ -82,6 +82,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          # The branch as it is now, not as it was when this run was queued: a run that waited
+          # behind another must read the ledger that one just wrote, or it would post it again.
+          ref: ${{ github.ref_name }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7

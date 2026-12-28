@@ -34,7 +34,7 @@ import { latestShowOf } from "./drip.ts";
 import { deriveHealth, reportHealthAlerts, type SyndicationHealth } from "./health.ts";
 import { loadLedger } from "./ledger.ts";
 import { ROOT, buildPayload } from "./payload.ts";
-import { heldDays, loadReels, onThisDayDays, reelFindings, videoDays } from "./reel.ts";
+import { heldDays, loadReels, onThisDayDays, reelFindings } from "./reel.ts";
 import { CHANNELS, IMPLEMENTED_CHANNELS, type Channel } from "./types.ts";
 import { isChannelPaused, pause, pauseChannel, resume, resumeChannel, readPause, PAUSE_PATH } from "./pause.ts";
 
@@ -313,7 +313,7 @@ function writeDesk(): void {
 
 // On This Day has its day, and so has a scheduled video. Worked out here, from the archive, so `run` stays a function of its inputs.
 options.heldDays = heldDays(loadArchive().sources.concerts, new Date(), loadReels());
-options.videoDays = videoDays(loadReels());
+options.oneADay = !options.backlog;
 
 run(options)
   .then(async (summary) => {

@@ -257,6 +257,15 @@ describe("run loop", () => {
     expect(fixed.posted).toEqual(first.posted.map((p) => p.slug));
   });
 
+  it("sends one new note a day when several are ready", async () => {
+    const bluesky = new FakeAdapter("bluesky");
+    const go = () => run(options({ adapters: [bluesky], channels: ["bluesky"], limit: 3, oneADay: true }));
+    await go();
+    expect(bluesky.posted).toHaveLength(1);
+    await go();
+    expect(bluesky.posted).toHaveLength(1);
+  });
+
   it("seeds every published note so the back catalogue does not fire", async () => {
     const bluesky = new FakeAdapter("bluesky");
     const seeded = await run(options({ seedLedger: true, adapters: [bluesky], channels: ["bluesky"] }));

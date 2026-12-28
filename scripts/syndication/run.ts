@@ -85,10 +85,10 @@ export interface RunOptions {
    */
   heldDays?: Set<string>;
   /**
-   * The video days among them. A note part-way through its channels waits on these too: its
-   * retry would count as the day's post and the video would miss its only day.
+   * Send one post at most, and none if something else has already gone out today. The real runs
+   * set it (`index.ts`); a by-hand `backlog` is an override and does not.
    */
-  videoDays?: Set<string>;
+  oneADay?: boolean;
   /** Minutes of jitter between channels. 0 disables it (tests, dry runs). */
   jitterMinutes: number;
   /** Injected in tests. */
@@ -464,7 +464,16 @@ export async function run(options: RunOptions): Promise<RunSummary> {
 
   // ── Draw ───────────────────────────────────────────────────────────────
   console.log(`🎨 Drawing ${verified.length} card(s)…`);
-  const candidates = await renderSelected(verified, summary, options.renderCardFor);
+  let candidates = await renderSelected(verified, summary, options.renderCardFor);
+  if (options.oneADay && candidates.length > 1) {
+    // Chosen here, after the checks, so a post one of them refused cannot use up the day.
+    // On This Day first: it expires tonight and a note does not.
+    const pick = candidates.find((p) => onThisDay.some((o) => o.slug === p.slug)) ?? candidates[0];
+    for (const p of candidates) {
+      if (p !== pick) summary.skipped.push({ slug: p.slug, reason: "waits its turn, because a day gets one post" });
+    }
+    candidates = [pick];
+  }
   if (!candidates.length) {
     console.log("📭 Nothing left to syndicate — every card failed to draw.");
     return summary;
@@ -559,18 +568,22 @@ export function selectCandidates(
     options.channels.some((c) => !alreadyHandled(ledger, p.slug, c))
   );
 
-  // A day with an On This Day post belongs to that post. A note that has gone nowhere yet
-  // waits for the next run on a free day; one part-way through its channels still finishes,
-  // except on a video's day.
+  // A day kept for an On This Day post or a video belongs to that post, which can go out on no
+  // other day. Every note waits for the next free day, including one part-way through its
+  // channels: its retry would count as the day's post and the kept one would never go.
   const localDay = localTime(options.now ?? new Date()).day;
   const heldToday = options.heldDays?.has(localDay) ?? false;
-  const videoToday = options.videoDays?.has(localDay) ?? false;
-  const started = (slug: string) => ledger.entries.some((e) => e.slug === slug && e.status === "posted");
+  const postedToday = (slug: string) =>
+    ledger.entries.some((e) => e.status === "posted" && e.postedAt && e.slug !== slug && localTime(new Date(e.postedAt)).day === localDay);
 
   for (const post of fresh) {
     if (payloads.length >= options.limit) break;
-    if (videoToday || (heldToday && !started(post.slug))) {
+    if (heldToday) {
       summary.skipped.push({ slug: post.slug, reason: "today is kept for another post, and a day gets one" });
+      continue;
+    }
+    if (options.oneADay && postedToday(post.slug)) {
+      summary.skipped.push({ slug: post.slug, reason: "something else was already posted today, and a day gets one post" });
       continue;
     }
     const payload = buildPayload(post, sources);
@@ -605,11 +618,7 @@ export function selectCandidates(
     // and expires tomorrow. Its own rows do not count, so a channel that failed is
     // retried. The check is here, not in the workflow that asks for the run, because
     // runs are serialised and the ledger read here is the one the last run wrote.
-    const now = options.now ?? new Date();
-    const taken = ledger.entries.some(
-      (e) => e.status === "posted" && e.postedAt && e.slug !== post.slug && localTime(new Date(e.postedAt)).day === localTime(now).day,
-    );
-    if (taken) {
+    if (postedToday(post.slug)) {
       summary.skipped.push({ slug: post.slug, reason: "something else was already posted today, and a day gets one post" });
       continue;
     }

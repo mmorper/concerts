@@ -716,13 +716,19 @@ obvious from the code.
 
 ## How much a run posts
 
-**The 10:00 run posts at most 3 per channel.** Liner notes and On This Day
-share that cap. It never sends an archived note.
+**A day gets one post.** Liner notes, On This Day posts and videos share it, and
+days are California days. An On This Day post or a scheduled video has its day
+to itself: every note waits, even one retrying a channel that failed. On any
+other day, if something has already gone out, a new note waits for the next day.
+Two new notes ready at once go out a day apart.
+
+**The 10:00 run looks at up to 3 and sends one.** It never sends an archived
+note.
 
 **A drip run posts at most 1.** It runs with `--limit 0 --drip`, so it leaves
 the normal queue alone and sends one archived note or nothing.
 
-**By hand, the ceiling is `3 + backlog`.** `-f backlog=N` on a dispatch (or
+**By hand, `backlog` ignores the one-a-day rule, and the ceiling is `3 + backlog`.** `-f backlog=N` on a dispatch (or
 `--backlog N` on a machine) sends N archived notes at once on top of the normal
 queue, and ignores the spacing below. `--backlog 2` once posted five: two
 archived notes and three anniversaries that were already due. It is there for

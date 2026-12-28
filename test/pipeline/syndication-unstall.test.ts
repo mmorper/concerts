@@ -246,19 +246,21 @@ describe("a new note waits on a day kept for On This Day", () => {
     expect(s.skipped.filter((e) => e.reason === reason).map((e) => e.slug).sort()).toEqual(["oldest-blocked", "second", "third"]);
   });
 
-  it("lets a note finish the channels it has not reached", () => {
+  it("makes a note part-way through its channels wait too", () => {
     const s = summary();
     const o = options({ now, heldDays: held, limit: 3, channels: ["bluesky", "mastodon"] });
     const ledger = { version: 1, updatedAt: "", entries: [{ slug: "second", platform: "bluesky", status: "posted", postedAt: "2026-12-08T18:00:00.000Z" }] } as unknown as SyndicationLedger;
-    selectCandidates(o.archive!.posts, [], ledger, o, s, o.archive!.sources);
-    expect(s.skipped.some((e) => e.slug === "second" && e.reason === reason)).toBe(false);
+    expect(selectCandidates(o.archive!.posts, [], ledger, o, s, o.archive!.sources)).toEqual([]);
+    expect(s.skipped.some((e) => e.slug === "second" && e.reason === reason)).toBe(true);
   });
 
-  it("makes that note wait too when the day is a video's", () => {
+  it("makes a new note wait when something else went out today, but not its own retry", () => {
     const s = summary();
-    const o = options({ now, heldDays: held, videoDays: held, limit: 3, channels: ["bluesky", "mastodon"] });
-    const ledger = { version: 1, updatedAt: "", entries: [{ slug: "second", platform: "bluesky", status: "posted", postedAt: "2026-12-08T18:00:00.000Z" }] } as unknown as SyndicationLedger;
-    expect(selectCandidates(o.archive!.posts, [], ledger, o, s, o.archive!.sources)).toEqual([]);
+    const o = options({ now, oneADay: true, limit: 3, channels: ["bluesky", "mastodon"] });
+    const ledger = { version: 1, updatedAt: "", entries: [{ slug: "second", platform: "bluesky", status: "posted", postedAt: "2026-12-09T18:00:00.000Z" }] } as unknown as SyndicationLedger;
+    selectCandidates(o.archive!.posts, [], ledger, o, s, o.archive!.sources);
+    const waiting = s.skipped.filter((e) => e.reason.includes("already posted today")).map((e) => e.slug).sort();
+    expect(waiting).toEqual(["oldest-blocked", "third"]);
   });
 
   it("holds nothing on a day that is not kept", () => {
