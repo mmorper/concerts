@@ -14,7 +14,7 @@ song = lambda film: START + film * K
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[1], "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
 x = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float)
 need = int((song(69.5) + 8 * K) * SR) + 100
-if len(x) < need: sys.exit(f"The recording is {len(x) / SR:.0f} s long; this needs at least {need / SR:.0f} s.")
+if len(x) < need: sys.exit(f"The recording is {len(x) / SR:.1f} s long; this needs at least {need / SR:.1f} s.")
 
 n = int(0.012 * SR)                          # a 12 ms crossfade, just ahead of the beat
 cut, jump = int((song(63) - 0.012) * SR), int((song(71) - 0.012) * SR) + 52  # 52 samples line the two sides up
