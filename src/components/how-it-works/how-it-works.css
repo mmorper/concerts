@@ -105,6 +105,41 @@
   color: var(--hiw-ink-3);
 }
 
+/* ── The film at the top of the Now Spinning chapter ──────────────────── */
+
+.hiw-film {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--hiw-panel-line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1e1b4b;
+}
+.hiw-film video { display: block; width: 100%; height: 100%; }
+.hiw-film video:focus-visible { outline: 2px solid var(--hiw-lav); outline-offset: -2px; }
+.hiw-film-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  cursor: pointer;
+}
+.hiw-film-play span {
+  display: grid;
+  place-items: center;
+  width: clamp(52px, 7vw, 76px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  background: rgba(30, 27, 75, 0.92);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  transition: background-color 200ms;
+}
+.hiw-film-play:hover span { background: #4f46e5; }
+.hiw-film-play:focus-visible { outline: none; }
+.hiw-film-play:focus-visible span { outline: 3px solid var(--hiw-lav); outline-offset: 3px; }
+
 /* ── Controls ─────────────────────────────────────────────────────────── */
 
 .hiw-seg {
