@@ -33,7 +33,7 @@ each has its own vitest config and its own CI workflow (`test/README.md`).
    before re-baselining the number. On 2026-10-10 the "just update the count" fix
    would have hidden four artists silently losing their defining album.
 3. Never skip or loosen an assertion to get green.
-4. **A tvOS check that "failed" with no failed step never ran.** `Now Spinning
+4. **A tvOS check that "failed" with no steps at all never ran.** `Now Spinning
    tvOS CI` needs a `macos-26` runner. When GitHub doesn't assign one, the job
    is cancelled after 15 minutes and shows as failed or cancelled with every
    step empty. That is not a test result. Re-run it
@@ -92,7 +92,7 @@ Start it yourself; the owner shouldn't have to ask. The rubric is
    - One that only merges a base branch in, or only changes a comment: say so,
      and show `git diff --stat` between the reviewed commit and the new head.
 6. **Wait for every check on the head commit to finish green.** A check that is
-   queued, running or cancelled has not passed. This matters most for a PR that
+   queued, running or cancelled has not passed; one that was skipped is fine. This matters most for a PR that
    touches `now-spinning/tvos/`: a Code session can't build the Swift, so
    `Now Spinning tvOS CI` is the only proof it compiles and that the remote
    still drives the screens. If a check can't be made to run, say so plainly
