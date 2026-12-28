@@ -266,6 +266,17 @@ describe("run loop", () => {
     expect(bluesky.posted).toHaveLength(1);
   });
 
+  it("does not let a broken channel hold up the other notes", async () => {
+    const bluesky = new FakeAdapter("bluesky");
+    const broken = new FakeAdapter("mastodon", "fail");
+    for (const day of ["2030-03-01", "2030-03-02", "2030-03-03", "2030-03-04"]) {
+      vi.useFakeTimers({ toFake: ["Date"], now: new Date(`${day}T18:00:00Z`) });
+      await run(options({ adapters: [broken, bluesky], channels: ["mastodon", "bluesky"], limit: 3, oneADay: true }));
+    }
+    vi.useRealTimers();
+    expect([...bluesky.posted].sort()).toEqual(["note-one", "note-three", "note-two"]);
+  });
+
   it("seeds every published note so the back catalogue does not fire", async () => {
     const bluesky = new FakeAdapter("bluesky");
     const seeded = await run(options({ seedLedger: true, adapters: [bluesky], channels: ["bluesky"] }));

@@ -464,15 +464,11 @@ export async function run(options: RunOptions): Promise<RunSummary> {
 
   // ── Draw ───────────────────────────────────────────────────────────────
   console.log(`🎨 Drawing ${verified.length} card(s)…`);
-  let candidates = await renderSelected(verified, summary, options.renderCardFor);
-  if (options.oneADay && candidates.length > 1) {
-    // Chosen here, after the checks, so a post one of them refused cannot use up the day.
+  const candidates = await renderSelected(verified, summary, options.renderCardFor);
+  if (options.oneADay) {
     // On This Day first: it expires tonight and a note does not.
-    const pick = candidates.find((p) => onThisDay.some((o) => o.slug === p.slug)) ?? candidates[0];
-    for (const p of candidates) {
-      if (p !== pick) summary.skipped.push({ slug: p.slug, reason: "waits its turn, because a day gets one post" });
-    }
-    candidates = [pick];
+    const isNote = (p: SyndicationPayload) => Number(!onThisDay.some((o) => o.slug === p.slug));
+    candidates.sort((a, b) => isNote(a) - isNote(b));
   }
   if (!candidates.length) {
     console.log("📭 Nothing left to syndicate — every card failed to draw.");
@@ -485,6 +481,9 @@ export async function run(options: RunOptions): Promise<RunSummary> {
   // ── Fan out ────────────────────────────────────────────────────────────
   const sleep = options.sleep ?? ((ms: number) => new Promise((r) => setTimeout(r, ms)));
   let firstChannel = true;
+  // With one post a day, the first to actually go out has the day. Decided by what posted, not
+  // up front, so one that keeps failing cannot stand in front of the others for good.
+  let todays: string | undefined;
 
   for (const adapter of adapters) {
     if (!adapter.configured()) {
@@ -504,6 +503,7 @@ export async function run(options: RunOptions): Promise<RunSummary> {
     firstChannel = false;
 
     for (const payload of candidates) {
+      if (options.oneADay && todays && payload.slug !== todays) continue;
       // Re-checked per pair, not per post: this is what makes a partial
       // fan-out resume only what failed. Bluesky succeeded and Mastodon 500ed
       // means exactly one row is missing, and only that one is retried.
@@ -511,11 +511,13 @@ export async function run(options: RunOptions): Promise<RunSummary> {
 
       if (options.dryRun) {
         console.log(`   [dry-run] ${adapter.channel} ← ${payload.slug}`);
+        todays = payload.slug;
         continue;
       }
 
       try {
         const result = await adapter.post(payload);
+        todays = payload.slug;
         const card = payload.media.find((m) => m.role === "card");
         recordPost(ledger, {
           slug: payload.slug,
@@ -567,6 +569,12 @@ export function selectCandidates(
   const fresh = posts.filter((p) =>
     options.channels.some((c) => !alreadyHandled(ledger, p.slug, c))
   );
+  // With one post a day, a note that has gone nowhere comes before a retry of one that has, so
+  // a channel that stays broken cannot hold up new notes.
+  if (options.oneADay) {
+    const started = (slug: string) => Number(ledger.entries.some((e) => e.slug === slug && e.status === "posted"));
+    fresh.sort((a, b) => started(a.slug) - started(b.slug));
+  }
 
   // A day kept for an On This Day post or a video belongs to that post, which can go out on no
   // other day. Every note waits for the next free day, including one part-way through its
