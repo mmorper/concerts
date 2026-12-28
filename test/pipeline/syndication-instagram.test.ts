@@ -148,6 +148,16 @@ describe("composeInstagramCaption: mentions", () => {
     expect(lastLine(payload({ ...bill, caption: "A good night." }), h)).not.toContain("@");
   });
 
+  it("drops the act's hashtag even when its name doesn't normalize back to its slug", () => {
+    const p = payload({
+      caption: "Oingo Boingo, and The Bangles lower on the bill.",
+      credit: { artists: ["Oingo Boingo", "The Bangles"], venue: "Greek Theatre", city: "Los Angeles", date: "1986-08-09" },
+      refs: { artists: ["oingo-boingo", "bangles"], venue: "greek-theatre" },
+      tags: ["OingoBoingo", "TheBangles", "GreekTheatre"],
+    });
+    expect(lastLine(p, handles(["bangles"]))).toBe("@bangleshq #OingoBoingo #GreekTheatre");
+  });
+
   it("never uses another channel's handle", () => {
     const h = handles();
     h.artists.bjork = {

@@ -399,11 +399,17 @@ export function mentionsForPost(
 
 /**
  * The bare tag (no `#`) this mention stands in for. A mention REPLACES its own entity's
- * tag, and which tag goes is decided by WHICH ENTITY was mentioned, never by position.
+ * tag, and which tag goes is decided by WHICH ENTITY was mentioned, never by tag position.
+ *
+ * An act's name is read from the same place in `credit.artists` as its slug has in
+ * `refs.artists`, because a name doesn't always normalize back to its slug: "The Bangles"
+ * is filed as `bangles`. Matching by name left `@officialthebangles #TheBangles`.
  */
 export function displacedTag(mention: Mention, payload: SyndicationPayload): string {
   if (mention.kind === "venue") return toHashtag(payload.credit.venue);
   if (!mention.slug) return toHashtag(payload.credit.artists[0] ?? "");
-  const name = payload.credit.artists.find((n) => normalizeArtistName(n) === mention.slug);
+  const name =
+    payload.credit.artists[payload.refs.artists.indexOf(mention.slug)] ??
+    payload.credit.artists.find((n) => normalizeArtistName(n) === mention.slug);
   return name ? toHashtag(name) : "";
 }
