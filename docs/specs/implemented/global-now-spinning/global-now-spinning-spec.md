@@ -408,13 +408,19 @@ Checked in this order. Headlines are the mock's; all were run against the real a
 
 | # | `screen` | When | Headline | Photos from |
 |---|---|---|---|---|
-| 1 | `heard` | The act played it on a night Mike was there | "We've heard this one live N times." If someone else also played it, add "Y played it too." | the nights it was heard |
+| 1 | `heard` | The act played it on a night Mike was there | "We've heard this one live N times." If someone else also played it, add "Y played it too." For Yaz, Alison Moyet's own nights count in N (see below). | the nights it was heard |
 | 2 | `seen-cover` | Act seen, never heard from them, but someone else played it | "We've seen Wham! once, and we heard George Michael play this one." Second line says what the act's own setlists show. | the nights the other act played it |
 | 3 | `seen` | Act seen, song not found anywhere | Three wordings. Near miss: "Something close to it is on the setlist from …". Every night has a setlist and no near miss: "…but never heard this one live." Otherwise: the "maybe" copy about missing setlists. | every night the act was seen |
 | 4 | `cover-of-this` | Act never seen, someone else played this song | "We've never seen X. But we've heard this one live, played by Y." | those nights |
 | 5 | `covers` | Act never seen, others played other songs of theirs | "…we've heard N of their songs live, in other hands." | those nights |
 | 6 | `none` | No connection | "Never seen them live. Yet." | none (the screen takes its colour from the record) |
 | 7 | `unknown` | The index couldn't be loaded, or the act's name can't be looked up in it | Song, artist and Shazam's album, and which of the two it was. Nothing about the archive's history. | none |
+
+**An act's own singer (added after the mock).** Alison Moyet was Yaz's singer and plays Yaz songs
+under her own name, so on a Yaz record her nights count as hearing the song live. "Nobody's Diary"
+says "We've heard this one live 3 times.", then "Yaz once, Alison Moyet 2 times.", and the list
+names who played each night. `OWN_SINGER` in `identify.ts` holds the pair. Every other pair of
+acts, Vince Clarke's Erasure included, still gets "Y played it too."
 
 **Who is speaking (added after the mock).** The screen is in the household's living room, so it
 says "we". The index carries who was at each night (`who`: `me`, `wife` or `both`, from

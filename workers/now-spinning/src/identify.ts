@@ -42,6 +42,12 @@ const MAX_NIGHTS = 4;
 /** Enough for every photo of any night so far, and a bound for an act seen many times. */
 const MAX_PHOTOS = 24;
 
+/**
+ * An act's own singer, performing its songs under their own name: those nights count as hearing the
+ * song live, not as "played it too". By the act's slug in the archive. Alison Moyet was Yaz's singer.
+ */
+const OWN_SINGER: Record<string, string> = { yaz: "alison-moyet" };
+
 // ── Formatting ─────────────────────────────────────────────────────────────────
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -296,22 +302,30 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
 
   // 1. heard
   if (heard.length) {
-    const n = heard.length;
-    const first = heard[0].night.d.slice(0, 4);
-    const last = heard[n - 1].night.d;
-    const v = voiceOf(heard.map((h) => h.night), names);
+    // Its singer's own nights count too: one row a night, and none for a night already counted.
+    const singer = act ? OWN_SINGER[act.slug] : undefined;
+    const sung = coverOfThis.filter((r, i, all) => r.bySlug === singer && !heard.some((h) => h.night.d === r.d) && all.findIndex((x) => x.bySlug === singer && x.d === r.d) === i);
+    const others = performers(coverOfThis.filter((r) => r.bySlug !== singer));
+    const dates = [...heard.map((h) => h.night.d), ...sung.map((r) => r.d)].sort(cmp);
+    const n = dates.length;
+    const first = dates[0].slice(0, 4);
+    const last = dates[n - 1];
+    const v = voiceOf([...heard.map((h) => h.night), ...sung], names);
     const lines: string[] = [];
     if (v.split) lines.push(v.split);
     if (n > 1) lines.push(`First in ${first} · most recent ${dateLabel(last)}`);
-    if (coverOfThis.length) lines.push(`${listOf(performers(coverOfThis))} played it too.`);
+    // At most three lines, so who else played it shares one with whose nights these were.
+    const whose = sung.length ? `${artist} ${timesPhrase(heard.length)}, ${sung[0].by} ${timesPhrase(sung.length)}.` : "";
+    const too = others.length ? `${listOf(others)} played it too.` : "";
+    if (whose || too) lines.push([whose, too].filter(Boolean).join(" "));
     return {
       ...base,
       screen: "heard",
       count: { n, times: true },
       headline: n === 1 ? `${v.S} heard this one live, once.` : `${v.Have} heard this one live ${n} times.`,
       lines,
-      ...ownNights(heard, v),
-      photos: photosOf(heard.map((h) => ownPhotos(act!, h.night, h.at))),
+      ...(sung.length ? withSinger(ownNights(heard, v, artist), coverNights(sung, (r) => r.by, v)) : ownNights(heard, v)),
+      photos: photosOf([...heard.map((h) => ownPhotos(act!, h.night, h.at)), ...sung]),
     };
   }
 
@@ -443,14 +457,15 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
 
 // ── Nights and photos ──────────────────────────────────────────────────────────
 
-function ownNights(list: HeardNight[], v: Voice): Pick<Track, "nights" | "moreNights"> {
+/** `by`: the act's name, where the list also has nights that weren't the act's. It takes the city's place. */
+function ownNights(list: HeardNight[], v: Voice, by?: string): Pick<Track, "nights" | "moreNights"> {
   const newest = [...list].reverse();
   return {
     nights: newest.slice(0, MAX_NIGHTS).map(({ night, medley }) => ({
       date: night.d,
       dateLabel: dateLabel(night.d),
       // A medley note or a "just <name>" tag takes the city's place, so the line stays readable.
-      text: `${night.venue}${medley ? " · in a medley" : ""}${v.tag(night.who) || (!medley && night.city ? `, ${night.city}` : "")}${night.role === "o" ? " · opening" : ""}`,
+      text: `${by ? `${by} · ` : ""}${night.venue}${medley ? " · in a medley" : ""}${v.tag(night.who) || (!by && !medley && night.city ? `, ${night.city}` : "")}${night.role === "o" ? " · opening" : ""}`,
       hasPhotos: night.photos.length > 0,
     })),
     moreNights: Math.max(0, list.length - MAX_NIGHTS),
@@ -468,6 +483,12 @@ function coverNights(rows: CoverRow[], label: (r: CoverRow) => string, v: Voice)
     })),
     moreNights: Math.max(0, rows.length - MAX_NIGHTS),
   };
+}
+
+/** An act's nights and its singer's, as one list. Each holds its newest `MAX_NIGHTS`, so the newest of both are here. */
+function withSinger(own: Pick<Track, "nights" | "moreNights">, sung: Pick<Track, "nights" | "moreNights">): Pick<Track, "nights" | "moreNights"> {
+  const all = [...own.nights, ...sung.nights].sort((a, b) => cmp(b.date, a.date));
+  return { nights: all.slice(0, MAX_NIGHTS), moreNights: own.moreNights + sung.moreNights + Math.max(0, all.length - MAX_NIGHTS) };
 }
 
 /** The index's thumbnail box, if it's a usable one: four numbers, inside the image. */

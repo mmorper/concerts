@@ -174,6 +174,16 @@ describe("Now Spinning index (real data)", () => {
     const named = await lookup({ artist: "Depeche Mode", title: "Everything Counts" }, load, { names: { me: "Him", wife: "Her" } });
     expect(named.lines[0]).toMatch(/^\d+ together, \d+ just Him, \d+ just Her\.$/);
   });
+
+  it("counts Alison Moyet's nights when a Yaz record plays, under either name", async () => {
+    const load = async (p: string) => (p in files ? files[p] : null);
+    for (const artist of ["Yaz", "Yazoo"]) {
+      const r = await lookup({ artist, title: "Nobody's Diary" }, load);
+      expect(r.count?.n).toBeGreaterThanOrEqual(3);
+      expect(r.lines.at(-1)).toMatch(/^Yaz once, Alison Moyet \d+ times\.$/);
+      expect(r.nights.some((n) => n.text.startsWith("Alison Moyet · Hollywood Bowl"))).toBe(true);
+    }
+  });
 });
 
 describe("Now Spinning index builder", () => {
