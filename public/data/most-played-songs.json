@@ -1,28 +1,14 @@
 {
   "version": "1",
-  "generatedAt": "2026-12-28T23:44:00.577Z",
+  "generatedAt": "2026-12-29T00:19:31.961Z",
   "coverage": {
-    "concertsWithSetlist": 109,
+    "concertsWithSetlist": 110,
     "totalConcerts": 163,
-    "distinctSongs": 2056
+    "distinctSongs": 2049
   },
   "songs": [
     {
-      "name": "Cherry Lips (Go Baby Go!)",
-      "count": 6,
-      "artists": [
-        "Garbage"
-      ]
-    },
-    {
       "name": "Only Happy When It Rains",
-      "count": 6,
-      "artists": [
-        "Garbage"
-      ]
-    },
-    {
-      "name": "Push It",
       "count": 6,
       "artists": [
         "Garbage"
@@ -50,11 +36,25 @@
       ]
     },
     {
+      "name": "Cherry Lips (Go Baby Go!)",
+      "count": 5,
+      "artists": [
+        "Garbage"
+      ]
+    },
+    {
       "name": "Just Can't Get Enough",
       "count": 5,
       "artists": [
         "Blancmange",
         "Depeche Mode"
+      ]
+    },
+    {
+      "name": "Push It",
+      "count": 5,
+      "artists": [
+        "Garbage"
       ]
     },
     {
@@ -65,13 +65,6 @@
         "Brian Setzer ’68 Comeback Special",
         "Stray Cats",
         "The Brian Setzer Orchestra"
-      ]
-    },
-    {
-      "name": "Story of My Life",
-      "count": 5,
-      "artists": [
-        "Social Distortion"
       ]
     },
     {
@@ -192,6 +185,13 @@
       ]
     },
     {
+      "name": "Story of My Life",
+      "count": 4,
+      "artists": [
+        "Social Distortion"
+      ]
+    },
+    {
       "name": "Stray Cat Strut",
       "count": 4,
       "artists": [
@@ -212,6 +212,13 @@
       "count": 4,
       "artists": [
         "Streetlight Manifesto"
+      ]
+    },
+    {
+      "name": "Why Do You Love Me",
+      "count": 4,
+      "artists": [
+        "Garbage"
       ]
     },
     {
@@ -255,6 +262,13 @@
       "count": 3,
       "artists": [
         "Gary Numan"
+      ]
+    },
+    {
+      "name": "Bad Boyfriend",
+      "count": 3,
+      "artists": [
+        "Garbage"
       ]
     },
     {
@@ -313,6 +327,13 @@
       "count": 3,
       "artists": [
         "Royal Blood"
+      ]
+    },
+    {
+      "name": "Dear Lover",
+      "count": 3,
+      "artists": [
+        "Social Distortion"
       ]
     },
     {
@@ -533,6 +554,15 @@
       ]
     },
     {
+      "name": "Overkill",
+      "count": 3,
+      "artists": [
+        "Colin Hay",
+        "Jimmy Buffett",
+        "Men At Work"
+      ]
+    },
+    {
       "name": "Planet Earth",
       "count": 3,
       "artists": [
@@ -722,13 +752,6 @@
       ]
     },
     {
-      "name": "Why Do You Love Me",
-      "count": 3,
-      "artists": [
-        "Garbage"
-      ]
-    },
-    {
       "name": "(Can't Get My) Head Around You",
       "count": 2,
       "artists": [
@@ -912,13 +935,6 @@
       ]
     },
     {
-      "name": "Bad Boyfriend",
-      "count": 2,
-      "artists": [
-        "Garbage"
-      ]
-    },
-    {
       "name": "Bad Habit",
       "count": 2,
       "artists": [
@@ -962,6 +978,13 @@
       ]
     },
     {
+      "name": "Bent Nails",
+      "count": 2,
+      "artists": [
+        "Snarky Puppy"
+      ]
+    },
+    {
       "name": "Best of You",
       "count": 2,
       "artists": [
@@ -980,13 +1003,6 @@
       "count": 2,
       "artists": [
         "Foo Fighters"
-      ]
-    },
-    {
-      "name": "Binky",
-      "count": 2,
-      "artists": [
-        "Snarky Puppy"
       ]
     },
     {
@@ -1062,6 +1078,13 @@
       ]
     },
     {
+      "name": "Break It Down Again",
+      "count": 2,
+      "artists": [
+        "Tears For Fears"
+      ]
+    },
+    {
       "name": "Breakout",
       "count": 2,
       "artists": [
@@ -1110,14 +1133,6 @@
       "count": 2,
       "artists": [
         "Social Distortion"
-      ]
-    },
-    {
-      "name": "Call Me",
-      "count": 2,
-      "artists": [
-        "Blondie",
-        "Paul Oakenfold"
       ]
     },
     {
@@ -1264,13 +1279,6 @@
       ]
     },
     {
-      "name": "Dear Lover",
-      "count": 2,
-      "artists": [
-        "Social Distortion"
-      ]
-    },
-    {
       "name": "Dear Sergio",
       "count": 2,
       "artists": [
@@ -1331,13 +1339,6 @@
       "count": 2,
       "artists": [
         "Gary Clark Jr."
-      ]
-    },
-    {
-      "name": "Don't Take Me for Granted",
-      "count": 2,
-      "artists": [
-        "Social Distortion"
       ]
     },
     {
@@ -1403,6 +1404,13 @@
       "count": 2,
       "artists": [
         "Foo Fighters"
+      ]
+    },
+    {
+      "name": "Everybody Wants to Rule the World",
+      "count": 2,
+      "artists": [
+        "Tears For Fears"
       ]
     },
     {
@@ -1568,13 +1576,6 @@
       "artists": [
         "Blondie",
         "Mini Mansions"
-      ]
-    },
-    {
-      "name": "Highway 101",
-      "count": 2,
-      "artists": [
-        "Social Distortion"
       ]
     },
     {
@@ -1825,6 +1826,13 @@
       "count": 2,
       "artists": [
         "Royal Blood"
+      ]
+    },
+    {
+      "name": "Lingus",
+      "count": 2,
+      "artists": [
+        "Snarky Puppy"
       ]
     },
     {
@@ -2082,26 +2090,10 @@
       ]
     },
     {
-      "name": "Otherside",
-      "count": 2,
-      "artists": [
-        "Paul Oakenfold",
-        "Red Hot Chili Peppers"
-      ]
-    },
-    {
       "name": "Out of Our Heads",
       "count": 2,
       "artists": [
         "Dropkick Murphys"
-      ]
-    },
-    {
-      "name": "Overkill",
-      "count": 2,
-      "artists": [
-        "Colin Hay",
-        "Men At Work"
       ]
     },
     {
@@ -2190,6 +2182,13 @@
       ]
     },
     {
+      "name": "Quarter Master",
+      "count": 2,
+      "artists": [
+        "Snarky Puppy"
+      ]
+    },
+    {
       "name": "Radio",
       "count": 2,
       "artists": [
@@ -2208,6 +2207,14 @@
       "count": 2,
       "artists": [
         "Bad Religion"
+      ]
+    },
+    {
+      "name": "Restless",
+      "count": 2,
+      "artists": [
+        "Cold War Kids",
+        "New Order"
       ]
     },
     {
@@ -2404,6 +2411,13 @@
       ]
     },
     {
+      "name": "Sowing the Seeds of Love",
+      "count": 2,
+      "artists": [
+        "Tears For Fears"
+      ]
+    },
+    {
       "name": "Spacelab",
       "count": 2,
       "artists": [
@@ -2418,13 +2432,6 @@
       ]
     },
     {
-      "name": "Strawman",
-      "count": 2,
-      "artists": [
-        "Snarky Puppy"
-      ]
-    },
-    {
       "name": "Strength",
       "count": 2,
       "artists": [
@@ -2436,6 +2443,13 @@
       "count": 2,
       "artists": [
         "Depeche Mode"
+      ]
+    },
+    {
+      "name": "Sub-Culture",
+      "count": 2,
+      "artists": [
+        "New Order"
       ]
     },
     {
@@ -2646,6 +2660,13 @@
       ]
     },
     {
+      "name": "Tío Macaco",
+      "count": 2,
+      "artists": [
+        "Snarky Puppy"
+      ]
+    },
+    {
       "name": "Together in Electric Dreams",
       "count": 2,
       "artists": [
@@ -2851,6 +2872,13 @@
       "count": 2,
       "artists": [
         "Streetlight Manifesto"
+      ]
+    },
+    {
+      "name": "Woman in Chains",
+      "count": 2,
+      "artists": [
+        "Tears For Fears"
       ]
     },
     {
