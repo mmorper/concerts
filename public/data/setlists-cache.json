@@ -4765,10 +4765,10 @@
       "venue": "Universal Amphitheater",
       "city": "Los Angeles",
       "setlist": {
-        "id": "2beb0cee",
-        "versionId": "5b7807d4",
-        "eventDate": "05-11-1993",
-        "lastUpdated": "2018-07-29T03:28:02.255+0000",
+        "id": "23dd347b",
+        "versionId": "4b6bcf62",
+        "eventDate": "04-11-1993",
+        "lastUpdated": "2018-12-29T18:44:12.229+0000",
         "artist": {
           "mbid": "7c7f9c94-dee8-4903-892b-6cf44652e2de",
           "name": "Tears for Fears",
@@ -4799,12 +4799,35 @@
           "name": "Elemental"
         },
         "sets": {
-          "set": []
+          "set": [
+            {
+              "song": [
+                {
+                  "name": "Break It Down Again"
+                },
+                {
+                  "name": "Dog’s a Best Friend’s Dog"
+                },
+                {
+                  "name": "Sowing the Seeds of Love"
+                },
+                {
+                  "name": "Woman in Chains"
+                },
+                {
+                  "name": "Head Over Heels"
+                },
+                {
+                  "name": "Everybody Wants to Rule the World"
+                }
+              ]
+            }
+          ]
         },
-        "url": "https://www.setlist.fm/setlist/tears-for-fears/1993/universal-amphitheatre-universal-city-ca-2beb0cee.html"
+        "info": "Setlist incomplete, not in order.",
+        "url": "https://www.setlist.fm/setlist/tears-for-fears/1993/universal-amphitheatre-universal-city-ca-23dd347b.html"
       },
-      "fetchedAt": "2026-01-05T05:42:50.384Z",
-      "dateGap": 1
+      "fetchedAt": "2026-12-29T00:11:59.666Z"
     },
     {
       "concertId": "concert-44",
@@ -5012,10 +5035,10 @@
       "venue": "Irvine Meadows",
       "city": "Irvine",
       "setlist": {
-        "id": "7bd24e54",
-        "versionId": "gb4c7146",
-        "eventDate": "26-10-1997",
-        "lastUpdated": "2025-05-04T19:46:28.941+0000",
+        "id": "63d24e57",
+        "versionId": "32a8157",
+        "eventDate": "25-10-1997",
+        "lastUpdated": "2020-10-29T08:21:35.789+0000",
         "artist": {
           "mbid": "16fdd9af-467f-47ce-bd29-3413b445b90f",
           "name": "Jimmy Buffett",
@@ -5075,10 +5098,10 @@
                   "name": "Come Monday"
                 },
                 {
-                  "name": "Landfall"
+                  "name": "I Used to Have Money One Time"
                 },
                 {
-                  "name": "Cultural Infidel"
+                  "name": "Overkill"
                 },
                 {
                   "name": "They Don't Dance Like Carmen No More"
@@ -5116,19 +5139,12 @@
               "name": "Stumpo El Bando:",
               "song": [
                 {
-                  "name": "If I Could Just Get It On Paper",
-                  "info": "Not Stumped"
+                  "name": "Prince of Tides",
+                  "info": "Stumped"
                 },
                 {
-                  "name": "Defying Gravity",
-                  "cover": {
-                    "mbid": "455911db-b472-4702-bf0d-ae4f87c922bd",
-                    "name": "Jesse Winchester",
-                    "sortName": "Winchester, Jesse",
-                    "disambiguation": "singer-songwriter, producer",
-                    "url": "https://www.setlist.fm/setlists/jesse-winchester-1bd66920.html"
-                  },
-                  "info": "Stumped on purpose"
+                  "name": "Christmas in the Caribbean",
+                  "info": "Not Stumped"
                 }
               ]
             },
@@ -5139,7 +5155,7 @@
                   "name": "Havaña Daydreamin'"
                 },
                 {
-                  "name": "Gypsies in the Palace"
+                  "name": "Bank of Bad Habits"
                 },
                 {
                   "name": "Bob Robert's Society Band"
@@ -5173,23 +5189,22 @@
               "encore": 2,
               "song": [
                 {
-                  "name": "Stories We Could Tell",
+                  "name": "Pacing the Cage",
                   "cover": {
-                    "mbid": "95f9b1a1-dc0c-4440-9cd3-225aaba246ee",
-                    "name": "John Sebastian",
-                    "sortName": "Sebastian, John",
-                    "disambiguation": "",
-                    "url": "https://www.setlist.fm/setlists/john-sebastian-1bd60538.html"
+                    "mbid": "254b70d3-4aec-4c64-ac95-b13a1dbb30cb",
+                    "name": "Bruce Cockburn",
+                    "sortName": "Cockburn, Bruce",
+                    "disambiguation": "Canadian singer‐songwriter and guitarist",
+                    "url": "https://www.setlist.fm/setlists/bruce-cockburn-3d66d2f.html"
                   }
                 }
               ]
             }
           ]
         },
-        "url": "https://www.setlist.fm/setlist/jimmy-buffett/1997/irvine-meadows-amphitheatre-irvine-ca-7bd24e54.html"
+        "url": "https://www.setlist.fm/setlist/jimmy-buffett/1997/irvine-meadows-amphitheatre-irvine-ca-63d24e57.html"
       },
-      "fetchedAt": "2026-01-05T05:43:04.276Z",
-      "dateGap": 1
+      "fetchedAt": "2026-12-29T00:12:01.496Z"
     },
     {
       "concertId": "concert-48",
@@ -10105,10 +10120,10 @@
       "venue": "9:30 Club",
       "city": "Washington",
       "setlist": {
-        "id": "23daa4e3",
-        "versionId": "g53be73ad",
-        "eventDate": "07-11-2012",
-        "lastUpdated": "2024-04-12T02:00:32.110+0000",
+        "id": "bdaad92",
+        "versionId": "g5bbe73ac",
+        "eventDate": "06-11-2012",
+        "lastUpdated": "2024-04-12T02:00:32.115+0000",
         "artist": {
           "mbid": "e1e05cce-3922-44e1-8f20-015abe5e309d",
           "name": "Social Distortion",
@@ -10146,12 +10161,6 @@
                   "name": "I Was Wrong"
                 },
                 {
-                  "name": "Highway 101"
-                },
-                {
-                  "name": "Don't Take Me for Granted"
-                },
-                {
                   "name": "So Far Away"
                 },
                 {
@@ -10180,18 +10189,15 @@
                 },
                 {
                   "name": "Ball and Chain"
-                },
-                {
-                  "name": "Story of My Life"
-                },
-                {
-                  "name": "Sometimes I Do"
                 }
               ]
             },
             {
               "encore": 1,
               "song": [
+                {
+                  "name": "Dear Lover"
+                },
                 {
                   "name": "Pleasure Seeker"
                 },
@@ -10225,10 +10231,9 @@
             }
           ]
         },
-        "url": "https://www.setlist.fm/setlist/social-distortion/2012/930-club-washington-dc-23daa4e3.html"
+        "url": "https://www.setlist.fm/setlist/social-distortion/2012/930-club-washington-dc-bdaad92.html"
       },
-      "fetchedAt": "2026-03-31T14:38:05.211Z",
-      "dateGap": 1
+      "fetchedAt": "2026-12-29T00:12:03.322Z"
     },
     {
       "concertId": "concert-89",
@@ -12755,10 +12760,10 @@
       "venue": "The Hamilton Live",
       "city": "Washington",
       "setlist": {
-        "id": "6bc912fa",
-        "versionId": "g33d5c8ad",
-        "eventDate": "16-06-2015",
-        "lastUpdated": "2021-03-01T00:17:20.451+0000",
+        "id": "7bc94ec8",
+        "versionId": "g63eb466b",
+        "eventDate": "15-06-2015",
+        "lastUpdated": "2023-04-01T12:00:17.492+0000",
         "artist": {
           "mbid": "fe85367e-4036-43c1-874b-b91af81cb4f3",
           "name": "Snarky Puppy",
@@ -12788,36 +12793,33 @@
         "sets": {
           "set": [
             {
-              "name": "Set 1",
               "song": [
                 {
-                  "name": "Intelligent Design"
+                  "name": "Kite"
                 },
                 {
-                  "name": "Strawman"
+                  "name": "34 Klezma"
                 },
                 {
-                  "name": "Binky"
+                  "name": "Skate U"
                 },
                 {
-                  "name": "Young Stuff"
-                }
-              ]
-            },
-            {
-              "name": "Set 2",
-              "song": [
-                {
-                  "name": "Flood"
+                  "name": "Bent Nails"
                 },
                 {
-                  "name": "Outlier"
+                  "name": "Whitecap"
+                },
+                {
+                  "name": "What About Me?"
                 },
                 {
                   "name": "Thing of Gold"
                 },
                 {
-                  "name": "What About Me?"
+                  "name": "Tío Macaco"
+                },
+                {
+                  "name": "Lingus"
                 }
               ]
             },
@@ -12825,16 +12827,15 @@
               "encore": 1,
               "song": [
                 {
-                  "name": "Sleeper"
+                  "name": "Quarter Master"
                 }
               ]
             }
           ]
         },
-        "url": "https://www.setlist.fm/setlist/snarky-puppy/2015/the-hamilton-live-washington-dc-6bc912fa.html"
+        "url": "https://www.setlist.fm/setlist/snarky-puppy/2015/the-hamilton-live-washington-dc-7bc94ec8.html"
       },
-      "fetchedAt": "2026-03-31T14:39:05.570Z",
-      "dateGap": 1
+      "fetchedAt": "2026-12-29T00:12:05.149Z"
     },
     {
       "concertId": "concert-105",
@@ -13972,10 +13973,10 @@
       "venue": "9:30 Club",
       "city": "Washington",
       "setlist": {
-        "id": "4bf5eb46",
-        "versionId": "2badecb6",
-        "eventDate": "29-10-2015",
-        "lastUpdated": "2016-08-03T06:16:26.000+0000",
+        "id": "1bf5ed78",
+        "versionId": "23bc704b",
+        "eventDate": "28-10-2015",
+        "lastUpdated": "2015-10-29T02:50:16.000+0000",
         "artist": {
           "mbid": "f9ef7a22-4262-4596-a2a8-1d19345b8e50",
           "name": "Garbage",
@@ -14019,7 +14020,7 @@
                   "name": "Queer"
                 },
                 {
-                  "name": "Driving Lesson"
+                  "name": "Girl Don't Come"
                 },
                 {
                   "name": "As Heaven Is Wide"
@@ -14038,7 +14039,7 @@
                   "name": "Not My Idea"
                 },
                 {
-                  "name": "Trip My Wire"
+                  "name": "Driving Lesson"
                 },
                 {
                   "name": "Milk"
@@ -14053,10 +14054,7 @@
                   "name": "Sleep"
                 },
                 {
-                  "name": "#1 Crush"
-                },
-                {
-                  "name": "Stupid Girl"
+                  "name": "Vow"
                 },
                 {
                   "name": "Dog New Tricks"
@@ -14068,7 +14066,10 @@
                   "name": "Only Happy When It Rains"
                 },
                 {
-                  "name": "Vow"
+                  "name": "Stupid Girl"
+                },
+                {
+                  "name": "#1 Crush"
                 }
               ]
             },
@@ -14086,22 +14087,21 @@
                   }
                 },
                 {
-                  "name": "Girl Don't Come"
+                  "name": "Trip My Wire"
                 },
                 {
-                  "name": "Cherry Lips (Go Baby Go!)"
+                  "name": "Bad Boyfriend"
                 },
                 {
-                  "name": "Push It"
+                  "name": "Why Do You Love Me"
                 }
               ]
             }
           ]
         },
-        "url": "https://www.setlist.fm/setlist/garbage/2015/930-club-washington-dc-4bf5eb46.html"
+        "url": "https://www.setlist.fm/setlist/garbage/2015/930-club-washington-dc-1bf5ed78.html"
       },
-      "fetchedAt": "2026-03-31T14:39:29.491Z",
-      "dateGap": 1
+      "fetchedAt": "2026-12-29T00:12:06.972Z"
     },
     {
       "concertId": "concert-107",
@@ -17162,10 +17162,10 @@
       "venue": "Capital One Center",
       "city": "Washington",
       "setlist": {
-        "id": "43eaeb8b",
-        "versionId": "g7bd272c0",
-        "eventDate": "18-06-2018",
-        "lastUpdated": "2021-03-23T21:29:06.023+0000",
+        "id": "13eae935",
+        "versionId": "g63d22607",
+        "eventDate": "17-06-2018",
+        "lastUpdated": "2021-03-20T07:48:47.153+0000",
         "artist": {
           "mbid": "a3cb23fc-acd3-4ce0-8f36-1e5aa6a18432",
           "name": "U2",
@@ -17208,7 +17208,8 @@
                     "sortName": "Noel Gallagher’s High Flying Birds",
                     "disambiguation": "",
                     "url": "https://www.setlist.fm/setlists/noel-gallaghers-high-flying-birds-13d241d5.html"
-                  }
+                  },
+                  "info": "Noel Gallagher's High Flying Birds song"
                 },
                 {
                   "name": "Rain",
@@ -17246,7 +17247,7 @@
                   "name": "I Will Follow"
                 },
                 {
-                  "name": "All Because of You"
+                  "name": "Gloria"
                 },
                 {
                   "name": "Beautiful Day"
@@ -17261,12 +17262,10 @@
                   "name": "Cedarwood Road"
                 },
                 {
-                  "name": "Sunday Bloody Sunday",
-                  "info": "acoustic; without the final verse, with \"When Johnny Comes Marching Home\" snippet"
+                  "name": "Sunday Bloody Sunday"
                 },
                 {
-                  "name": "Until the End of the World",
-                  "info": "with \"The Garden of Love\" and \"Introduction\" snippet"
+                  "name": "Until the End of the World"
                 }
               ]
             },
@@ -17289,7 +17288,7 @@
                 },
                 {
                   "name": "Vertigo",
-                  "info": "with \"All These Things I've Done\" snippet"
+                  "info": "Rebel Rebel snippet"
                 },
                 {
                   "name": "Desire",
@@ -17297,11 +17296,11 @@
                 },
                 {
                   "name": "Acrobat",
-                  "info": "Started with snippet of Bono talking the lyrics to \"Sympathy for the Devil\""
+                  "info": "Started with snippet of Bono talking the lyrics to Sympathy For The Devil"
                 },
                 {
                   "name": "You're the Best Thing About Me",
-                  "info": "full band acoustic; The Drowning Man snippet"
+                  "info": "full band acoustic"
                 },
                 {
                   "name": "Staring at the Sun",
@@ -17314,7 +17313,7 @@
               "song": [
                 {
                   "name": "Pride (In the Name of Love)",
-                  "info": "The Edge and Adam Clayton on side stages in crowd"
+                  "info": "The Edge and Adam Clayton on side stages in crowd "
                 },
                 {
                   "name": "Get Out of Your Own Way"
@@ -17350,26 +17349,14 @@
                 },
                 {
                   "name": "13 (There Is a Light)"
-                },
-                {
-                  "name": "This Must Be the Place (Naive Melody)",
-                  "tape": true,
-                  "cover": {
-                    "mbid": "a94a7155-c79d-4409-9fcf-220cb0e4dc3a",
-                    "name": "Talking Heads",
-                    "sortName": "Talking Heads",
-                    "disambiguation": "",
-                    "url": "https://www.setlist.fm/setlists/talking-heads-3bd6b808.html"
-                  }
                 }
               ]
             }
           ]
         },
-        "url": "https://www.setlist.fm/setlist/u2/2018/capital-one-arena-washington-dc-43eaeb8b.html"
+        "url": "https://www.setlist.fm/setlist/u2/2018/capital-one-arena-washington-dc-13eae935.html"
       },
-      "fetchedAt": "2026-03-31T14:40:45.055Z",
-      "dateGap": 1
+      "fetchedAt": "2026-12-29T00:12:08.804Z"
     },
     {
       "concertId": "concert-130",
@@ -21420,10 +21407,10 @@
       "venue": "Hollywood Bowl",
       "city": "Hollywood",
       "setlist": {
-        "id": "63b1c6ff",
-        "versionId": "g63e43213",
-        "eventDate": "08-10-2022",
-        "lastUpdated": "2022-11-18T10:30:09.193+0000",
+        "id": "43b1cf2f",
+        "versionId": "g384c1df",
+        "eventDate": "07-10-2022",
+        "lastUpdated": "2023-09-30T11:31:57.735+0000",
         "artist": {
           "mbid": "f1106b17-dcbb-45f6-b938-199ccfab50cc",
           "name": "New Order",
@@ -21458,15 +21445,8 @@
             {
               "song": [
                 {
-                  "name": "Das Rheingold: Vorspiel",
-                  "tape": true,
-                  "cover": {
-                    "mbid": "eefd7c1e-abcf-4ccc-ba60-0fd435c9061f",
-                    "name": "Richard Wagner",
-                    "sortName": "Wagner, Richard",
-                    "disambiguation": "composer",
-                    "url": "https://www.setlist.fm/setlists/richard-wagner-7bd4f2a8.html"
-                  }
+                  "name": "Times Change",
+                  "tape": true
                 },
                 {
                   "name": "Regret"
@@ -21475,16 +21455,19 @@
                   "name": "Age of Consent"
                 },
                 {
-                  "name": "Ceremony"
+                  "name": "Restless"
                 },
                 {
-                  "name": "Academic"
+                  "name": "Ceremony"
                 },
                 {
                   "name": "Your Silent Face"
                 },
                 {
-                  "name": "Guilt Is a Useless Emotion"
+                  "name": "Be a Rebel"
+                },
+                {
+                  "name": "Sub-Culture"
                 },
                 {
                   "name": "Bizarre Love Triangle"
@@ -21500,16 +21483,6 @@
                 },
                 {
                   "name": "Temptation"
-                },
-                {
-                  "name": "Decades",
-                  "cover": {
-                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
-                    "name": "Joy Division",
-                    "sortName": "Joy Division",
-                    "disambiguation": "",
-                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
-                  }
                 }
               ]
             },
@@ -21524,7 +21497,8 @@
                     "sortName": "Mamas & the Papas, The",
                     "disambiguation": "American folk rock vocal group",
                     "url": "https://www.setlist.fm/setlists/the-mamas-and-the-papas-bd6053e.html"
-                  }
+                  },
+                  "info": "Live debut"
                 },
                 {
                   "name": "Love Will Tear Us Apart",
@@ -21532,7 +21506,7 @@
                     "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
                     "name": "Joy Division",
                     "sortName": "Joy Division",
-                    "disambiguation": "",
+                    "disambiguation": "English post-punk band",
                     "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
                   }
                 }
@@ -21540,10 +21514,9 @@
             }
           ]
         },
-        "url": "https://www.setlist.fm/setlist/new-order/2022/hollywood-bowl-los-angeles-ca-63b1c6ff.html"
+        "url": "https://www.setlist.fm/setlist/new-order/2022/hollywood-bowl-los-angeles-ca-43b1cf2f.html"
       },
-      "fetchedAt": "2026-03-31T14:42:24.838Z",
-      "dateGap": 1
+      "fetchedAt": "2026-12-29T00:12:10.638Z"
     },
     {
       "concertId": "concert-155",
@@ -21683,10 +21656,10 @@
       "venue": "Hollywood Bowl",
       "city": "Hollywood",
       "setlist": {
-        "id": "73b1c6e9",
-        "versionId": "g2be6484e",
-        "eventDate": "08-10-2022",
-        "lastUpdated": "2022-11-03T02:54:46.709+0000",
+        "id": "5bb1cf30",
+        "versionId": "g4bf83bce",
+        "eventDate": "07-10-2022",
+        "lastUpdated": "2022-10-10T16:58:11.826+0000",
         "artist": {
           "mbid": "7bf1f441-ccf1-4258-9797-07c8d16eb44c",
           "name": "Paul Oakenfold",
@@ -21718,57 +21691,6 @@
             {
               "song": [
                 {
-                  "name": "Dirty Cash (Money Talks)",
-                  "cover": {
-                    "mbid": "6500ea06-c13b-4bbe-8a48-65c2fddfdc21",
-                    "name": "Adventures of Stevie V",
-                    "sortName": "Adventures of Stevie V",
-                    "disambiguation": "",
-                    "url": "https://www.setlist.fm/setlists/adventures-of-stevie-v-3bd79c3c.html"
-                  }
-                },
-                {
-                  "name": "Otherside",
-                  "cover": {
-                    "mbid": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
-                    "name": "Red Hot Chili Peppers",
-                    "sortName": "Red Hot Chili Peppers",
-                    "disambiguation": "",
-                    "url": "https://www.setlist.fm/setlists/red-hot-chili-peppers-13d68969.html"
-                  }
-                },
-                {
-                  "name": "Breathe",
-                  "cover": {
-                    "mbid": "4a4ee089-93b1-4470-af9a-6ff575d32704",
-                    "name": "The Prodigy",
-                    "sortName": "Prodigy, The",
-                    "disambiguation": "UK electronic group, main member Liam Howlett",
-                    "url": "https://www.setlist.fm/setlists/the-prodigy-23d6b0b3.html"
-                  }
-                },
-                {
-                  "name": "Call Me",
-                  "cover": {
-                    "mbid": "4d2956d1-a3f7-44bb-9a41-67563e1a0c94",
-                    "name": "Blondie",
-                    "sortName": "Blondie",
-                    "disambiguation": "US rock band",
-                    "url": "https://www.setlist.fm/setlists/blondie-4bd68b26.html"
-                  },
-                  "info": "12\" Version"
-                },
-                {
-                  "name": "Losing It",
-                  "cover": {
-                    "mbid": "886dc0c9-3351-4d2d-b762-060cf1e66929",
-                    "name": "FISHER",
-                    "sortName": "FISHER",
-                    "disambiguation": "Australian house DJ and producer Paul Fisher",
-                    "url": "https://www.setlist.fm/setlists/fisher-3cc29c7.html"
-                  }
-                },
-                {
                   "name": "I Feel Love",
                   "cover": {
                     "mbid": "b60527cc-54f3-4bbe-a01b-dcf34c95ae14",
@@ -21779,33 +21701,13 @@
                   }
                 },
                 {
-                  "name": "Show Me Love",
+                  "name": "Sweet Dreams (Are Made of This)",
                   "cover": {
-                    "mbid": "37a0943e-9638-48fe-9a56-7192d7efbbed",
-                    "name": "Robin S",
-                    "sortName": "Robin S",
-                    "disambiguation": "US singer Robin Stone",
-                    "url": "https://www.setlist.fm/setlists/robin-s-4bd6935e.html"
-                  }
-                },
-                {
-                  "name": "Pump Up the Jam",
-                  "cover": {
-                    "mbid": "62173ce5-37ef-41b1-86cd-45401a8955fc",
-                    "name": "Technotronic",
-                    "sortName": "Technotronic",
-                    "disambiguation": "Belgian 90s electronic music project",
-                    "url": "https://www.setlist.fm/setlists/technotronic-3bd6bc24.html"
-                  }
-                },
-                {
-                  "name": "Another Brick in the Wall, Part 2",
-                  "cover": {
-                    "mbid": "83d91898-7763-47d7-b03b-b92132375c47",
-                    "name": "Pink Floyd",
-                    "sortName": "Pink Floyd",
+                    "mbid": "b4d32cff-f19e-455f-86c4-f347d824ca61",
+                    "name": "Eurythmics",
+                    "sortName": "Eurythmics",
                     "disambiguation": "",
-                    "url": "https://www.setlist.fm/setlists/pink-floyd-13d6adc5.html"
+                    "url": "https://www.setlist.fm/setlists/eurythmics-7bd6be44.html"
                   }
                 },
                 {
@@ -21819,23 +21721,26 @@
                   }
                 },
                 {
-                  "name": "9 PM (Till I Come)",
+                  "name": "Pump Up the Jam",
                   "cover": {
-                    "mbid": "22a096ef-c70d-4d70-ae19-4fc2412d4986",
-                    "name": "ATB",
-                    "sortName": "ATB",
-                    "disambiguation": "German EDM DJ, musician & producer André Tanneberger",
-                    "url": "https://www.setlist.fm/setlists/atb-63d63e6b.html"
+                    "mbid": "62173ce5-37ef-41b1-86cd-45401a8955fc",
+                    "name": "Technotronic",
+                    "sortName": "Technotronic",
+                    "disambiguation": "Belgian 90s electronic music project",
+                    "url": "https://www.setlist.fm/setlists/technotronic-3bd6bc24.html"
                   }
+                },
+                {
+                  "name": "Starry Eyed Surprise"
                 }
               ]
             }
           ]
         },
-        "url": "https://www.setlist.fm/setlist/paul-oakenfold/2022/hollywood-bowl-los-angeles-ca-73b1c6e9.html"
+        "info": "Opening act for Pet Shop Boys & New Order",
+        "url": "https://www.setlist.fm/setlist/paul-oakenfold/2022/hollywood-bowl-los-angeles-ca-5bb1cf30.html"
       },
-      "fetchedAt": "2026-03-31T14:42:28.287Z",
-      "dateGap": 1
+      "fetchedAt": "2026-12-29T00:12:12.355Z"
     },
     {
       "concertId": "concert-156",
