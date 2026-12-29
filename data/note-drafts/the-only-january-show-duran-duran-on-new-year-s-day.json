@@ -1,0 +1,31 @@
+{
+  "id": "the-only-january-show-duran-duran-on-new-year-s-day",
+  "headline": "My one January show, Duran Duran on New Year's Day",
+  "body": "Through the end of 2026 I have gone to one show in a January. It was Duran Duran at MGM National Harbor on New Year's Day 2017. I can't explain the gap in all the other years.\n\nMGM National Harbor had opened a little over three weeks earlier. My wife is a Duran Duran fan and we both wanted a look at the new venue, so we went. The band had played there on New Year's Eve as well, so ours was their second night. The sound was mixed poorly and I came away disappointed. I don't blame the band for it.",
+  "shows": [
+    "2017-01-01"
+  ],
+  "status": "draft",
+  "passed": false,
+  "writtenOn": "2026-12-28",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 4
+    },
+    "mustFix": [
+      {
+        "quote": "Through the end of 2026 I have gone to one show in a January.",
+        "problem": "Today is 2026-12-28, so the end of 2026 has not arrived. The sentence states something that is not yet known. Say it as of now, for example \"I have been to one show in a January.\""
+      }
+    ],
+    "summary": "This is a short, plain note that stays close to the brief, and its facts and arithmetic check out against the whole list. Fix the opening line, which claims a count through a date that has not yet passed, and it can go up."
+  },
+  "proof": null,
+  "unresolved": []
+}
