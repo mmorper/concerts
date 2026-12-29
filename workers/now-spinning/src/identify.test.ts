@@ -492,6 +492,58 @@ describe("who was there: the other screens", () => {
   });
 });
 
+describe("an act's own singer: Alison Moyet on a Yaz record", () => {
+  const yaz = (whos: Who[], dates?: string[]) => Object.assign(actWith(whos, dates), { slug: "yaz", name: "Yaz" });
+  const moyet = (d: string, who: Who = "both"): CoverRow => ({ ...coverRow(who, d), by: "Alison Moyet", bySlug: "alison-moyet" });
+  const play = (act: ActFile, covers: CoverRow[], names = {}) => describeTrack({ artist: "Yazoo", title: "The Song" }, act, covers, { names, today: TODAY });
+
+  it("counts her nights, and says whose each one was", () => {
+    const r = play(yaz(["both"], ["2008-07-24"]), [moyet("2017-09-11"), moyet("2026-06-04")]);
+    expect(r).toMatchObject({ screen: "heard", artist: "Yaz", count: { n: 3, times: true }, headline: "We've heard this one live 3 times.", moreNights: 0 });
+    expect(r.lines).toEqual(["First in 2008 · most recent Jun 4, 2026", "Yaz once, Alison Moyet 2 times."]);
+    expect(r.nights.map((n) => `${n.date} ${n.text}`)).toEqual(["2026-06-04 Alison Moyet · Club", "2017-09-11 Alison Moyet · Club", "2008-07-24 Yaz · Hall 1"]);
+  });
+
+  it("shows the photos from her nights, newest first, each with who is in it and her place in the set", () => {
+    const photo = (u: string) => [{ u, fx: 0.5, fy: 0.5 }];
+    const own = yaz(["both"], ["2008-07-24"]);
+    own.nights[0].photos = photo("/yaz.jpg");
+    const r = play(own, [{ ...moyet("2017-09-11"), at: [6, 24], photos: photo("/a.jpg") }, { ...moyet("2026-06-04"), photos: photo("/b.jpg") }]);
+    expect(r.photos.map((p) => [p.url.split("/").pop(), p.artist, p.song])).toEqual([
+      ["b.jpg", "Alison Moyet", undefined],
+      ["a.jpg", "Alison Moyet", "Song 6 of 24 that night"],
+      ["yaz.jpg", "Yaz", undefined],
+    ]);
+  });
+
+  it("counts the nights past four on either side", () => {
+    const r = play(yaz(Array(5).fill("both"), [1, 2, 3, 4, 5].map((n) => `200${n}-01-01`)), [1, 2, 3, 4, 5, 6].map((n) => moyet(`201${n}-01-01`)));
+    expect(r).toMatchObject({ count: { n: 11 }, moreNights: 7 });
+    expect(r.nights.map((n) => n.date)).toEqual(["2016-01-01", "2015-01-01", "2014-01-01", "2013-01-01"]);
+  });
+
+  it("splits the household over all the nights, and keeps to three lines", () => {
+    const r = play(yaz(["both"], ["2008-07-24"]), [moyet("2017-09-11", "wife"), coverRow("both", "2018-01-01")], NAMES);
+    expect(r.count?.n).toBe(2);
+    expect(r.lines).toEqual(["1 together, 1 just Her.", "First in 2008 · most recent Sep 11, 2017", "Yaz once, Alison Moyet once. Someone Else played it too."]);
+    expect(r.nights[0].text).toBe("Alison Moyet · Club · just Her");
+  });
+
+  it("counts a night once, leaves out one still to come, and lists the newest four", () => {
+    const own = yaz(["both", "both", "both"], ["2001-01-01", "2002-01-01", "2020-01-01"]);
+    const r = play(own, [moyet("2002-01-01"), moyet("2010-01-01"), { ...moyet("2010-01-01"), n: "The Song / Other" }, moyet("2015-01-01"), moyet("2027-01-01")]);
+    expect(r.count?.n).toBe(5);
+    expect(r.nights.map((n) => n.date)).toEqual(["2020-01-01", "2015-01-01", "2010-01-01", "2002-01-01"]);
+    expect(r.moreNights).toBe(1);
+  });
+
+  it("is only for that pair: anyone else 'played it too'", () => {
+    const erasure = { ...moyet("2017-09-11"), by: "Erasure", bySlug: "erasure" };
+    expect(play(yaz(["both"]), [erasure])).toMatchObject({ count: { n: 1 }, lines: ["Erasure played it too."] });
+    expect(play(actWith(["both"]), [moyet("2017-09-11")])).toMatchObject({ count: { n: 1 }, lines: ["Alison Moyet played it too."] });
+  });
+});
+
 describe("shows that haven't happened yet", () => {
   it("are not counted as heard or seen, today's included", () => {
     const dates = ["2020-01-01", TODAY, "2027-03-10"];
