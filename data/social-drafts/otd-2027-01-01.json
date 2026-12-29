@@ -2,7 +2,7 @@
   "id": "otd-2027-01-01",
   "kind": "on-this-day",
   "hook": "Ten years ago today I saw Duran Duran at MGM National Harbor.",
-  "caption": "My wife and I saw Duran Duran at MGM National Harbor ten years ago today. The venue had just opened, and theirs was either the first show there or the second.",
+  "caption": "My wife and I saw Duran Duran at MGM National Harbor ten years ago today. The venue had just opened, and they had played New Year's Eve there the night before.",
   "beats": [],
   "shows": [
     "2017-01-01"
@@ -18,21 +18,21 @@
   "unresolved": [],
   "lengths": {
     "bluesky": {
-      "length": 195,
+      "length": 196,
       "limit": 300
     },
     "mastodon": {
-      "length": 369,
+      "length": 370,
       "limit": 500
     },
     "x": {
-      "length": 190,
+      "length": 191,
       "limit": 280
     },
     "instagram": {
-      "length": 358,
+      "length": 359,
       "limit": 2200
     }
   },
-  "approvedOn": "2026-12-05"
+  "approvedOn": "2026-12-28"
 }
