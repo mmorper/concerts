@@ -172,7 +172,7 @@ The owner's rules: photos and videos never crop heads off the top; the monthly r
 year-end framing (the year in review is a separate video, from early 2028); an act whose songs
 were only heard played by others is never described as seen.
 
-A workflow there renders last month at 7 AM Pacific on the 1st, from a fresh copy of the log, and
+A workflow there renders last month on the 1st, from a fresh copy of the log, and
 can re-render any month by hand. The year in review comes later and is out of scope here.
 
 ## Phase 4: recaps on the TV
@@ -214,7 +214,8 @@ Selecting a tile plays it. Seasons are rows, newest first.
 click shows the transport bar, left and right scrub, Menu goes back. Swiping down opens an
 **Episodes** tab (`customInfoViewControllers`) to jump to another month. Near the end a
 **Next** button (`contextualActions`) offers the next newer month, or the next older one when
-this is the newest. Watched progress is kept on the Apple TV; past 90% counts as watched.
+this is the newest. Watched progress is kept on the Apple TV; past 90% counts as watched. A month
+that is rendered again starts unwatched, so its dot and the idle screen's line come back.
 
 **A record always wins.** When a song is identified while a recap plays, the recap stops and
 the song is shown; the place is kept for next time. Nothing plays by itself.

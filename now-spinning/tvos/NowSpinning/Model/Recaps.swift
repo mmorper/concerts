@@ -14,6 +14,12 @@ struct Recap: Decodable, Identifiable, Equatable, Hashable {
     var year: String { String(month.prefix(4)) }
     /// "December", for the shelf's tiles.
     var monthName: String { title.split(separator: " ").first.map(String.init) ?? title }
+    /// This copy of the month. The list's video address carries the upload time (`?v=`), so a month
+    /// that is rendered again is a new copy, and so not watched yet.
+    var copy: String {
+        let v = URLComponents(url: video, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "v" }?.value
+        return v.map { "\(month).\($0)" } ?? month
+    }
     /// "1:09"
     var length: String? {
         guard let seconds else { return nil }
@@ -112,8 +118,8 @@ final class RecapLibrary {
 
     // MARK: Watched
 
-    private func key(_ r: Recap) -> String { "nowSpinning.recap.\(r.month)" }
-    private func watchedKey(_ r: Recap) -> String { "nowSpinning.recap.\(r.month).watched" }
+    private func key(_ r: Recap) -> String { "nowSpinning.recap.\(r.copy)" }
+    private func watchedKey(_ r: Recap) -> String { "nowSpinning.recap.\(r.copy).watched" }
 
     /// Where to start: the saved place, or the top once it was watched to the end.
     func resumePosition(_ r: Recap) -> Double {
