@@ -286,6 +286,13 @@
   overflow-wrap: anywhere;
 }
 
+/* A numbered list, and a diagram's own list, inside a panel: no bullets */
+.hiw-hood-body .hiw-rules { list-style: decimal; padding-left: 22px; }
+.hiw-hood-body .hiw-rules > li { padding-left: 4px; }
+.hiw-hood-body .hiw-rules > li::before,
+.hiw-hood-body .hiw-figure li::before { content: none; }
+.hiw-hood-body .hiw-figure li { padding-left: 0; }
+
 /* ── Cards (landing, footer) ──────────────────────────────────────────── */
 
 .hiw-card {
@@ -340,9 +347,6 @@
 .hiw-slide { transition: transform 1.6s cubic-bezier(0.45, 0, 0.2, 1), opacity 500ms ease; }
 .hiw-reveal { transition: clip-path 1.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 500ms ease; }
 
-/* Ladder */
-.hiw-rung { transition: opacity 300ms, border-color 300ms, background 300ms; }
-
 @media (prefers-reduced-motion: reduce) {
   .hiw-dot,
   .hiw-flow,
@@ -372,7 +376,7 @@
   to { clip-path: inset(0 0 0 0); }
 }
 
-/* The TV screen landing in the ladder step that matched */
+/* The TV screen landing once the archive has answered */
 .hiw-land { opacity: 0; transform: translateY(14px) scale(0.985); transition: opacity 500ms ease, transform 600ms cubic-bezier(0.2, 0.7, 0.3, 1); }
 .hiw-land.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {

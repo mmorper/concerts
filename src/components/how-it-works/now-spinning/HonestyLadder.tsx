@@ -1,19 +1,16 @@
 /**
- * The Honesty Ladder: what the screen is allowed to say.
+ * What the screen is allowed to say.
  *
- * The screen asks its questions in order and stops at the first yes. Pick a record and the page
- * runs the TV's real lookup against the published archive, walks down the ladder, and shows the
- * screen the TV would show. Nothing here is written for the page: if the archive can't be
- * reached, the ladder lands on its first rung, which is exactly what that rung is for.
+ * HonestyLadder: pick a record and the page runs the TV's real lookup against the published
+ * archive, then shows the screen the TV would show and, in one line, why it says that. Nothing on
+ * the screen is written for the page: if the archive can't be reached, it shows the song alone.
+ *
+ * HonestyRules: the full list of questions, in the order the screen asks them, for "Under the hood".
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, X } from 'lucide-react'
 import type { Track } from '../../../../workers/now-spinning/src/types'
 import { analytics } from '../../../services/analytics'
-import { useReducedMotion } from '../shared'
 import { ask, EXAMPLES, rungOf, RUNG_ORDER, siteLoader, type RungId, type SeenWording } from './ladder'
-
-const PINK = '#f472b6'
 
 const RUNGS: Record<RungId, { q: string; rule: string }> = {
   unknown: {
@@ -49,223 +46,111 @@ const RUNGS: Record<RungId, { q: string; rule: string }> = {
 const WORDINGS: { id: SeenWording; when: string; says: string }[] = [
   { id: 'near', when: 'A similar title is on a setlist.', says: 'Name it. Don’t say “heard” or “never heard.”' },
   { id: 'never', when: 'Every one of those concerts has a setlist.', says: 'Only then is it safe to say “never heard this one live.”' },
-  { id: 'maybe', when: 'At least one concert has no setlist.', says: 'Say “maybe you did.”' },
+  { id: 'maybe', when: 'At least one concert has no setlist.', says: 'Say so, and don’t say “never heard.”' },
 ]
 
+/** Why the screen says what it says, in one line. */
+const WHY: Record<Exclude<RungId, 'seen'> | SeenWording, string> = {
+  unknown: 'The archive didn’t answer just now, so the TV shows only the song. It doesn’t guess.',
+  heard: 'We heard this band play it, so the TV says how many times and lists the nights.',
+  'seen-cover': 'We saw this band, but heard someone else play this song. The TV says who.',
+  near: 'We saw this band, and a similar title is on a setlist. The TV names it and leaves it there.',
+  never: 'We saw this band, and we have the setlist from every one of those concerts. The song isn’t on any of them, so the TV can say never.',
+  maybe: 'We saw this band, but at least one concert has no setlist. The song might have been played that night, so the TV doesn’t say never.',
+  'cover-of-this': 'We never saw this band, but we heard someone else play this song. The TV says who, and when.',
+  covers: 'We never saw this band, but we heard other bands play some of their songs.',
+  none: 'We never saw this band, or heard anyone else play their songs. So far.',
+}
+
 export function HonestyLadder() {
-  const reduced = useReducedMotion()
   const load = useMemo(() => siteLoader(), [])
   const [sel, setSel] = useState(0)
   const [track, setTrack] = useState<Track | null>(null)
-  const [walk, setWalk] = useState<number>(RUNG_ORDER.length) // how many rungs have been asked
   const runId = useRef(0)
-  const figure = useRef<HTMLElement>(null)
-  const started = useRef(false)
-  const [touched, setTouched] = useState(false) // has the reader picked a record yet?
 
-  const run = async (i: number, animate: boolean) => {
-    started.current = true
+  const run = async (i: number) => {
     const id = ++runId.current
     setSel(i)
     setTrack(null)
-    setWalk(animate && !reduced ? 0 : RUNG_ORDER.length)
     const ex = EXAMPLES[i]
     const t = await ask({ artist: ex.artist, title: ex.title, album: ex.album, artworkUrl: ex.artworkUrl }, load)
-    if (id !== runId.current) return
-    setTrack(t)
+    if (id === runId.current) setTrack(t)
   }
 
-  // Royal Blood, the record in the photo, plays out once when the ladder first scrolls into view,
-  // so the reader sees the steps decide before being asked to click anything.
+  // Royal Blood, the record in the photo, is already on when the reader gets here.
   useEffect(() => {
-    const el = figure.current
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      run(0, false)
-      return
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return
-        io.disconnect()
-        if (!started.current) run(0, true)
-      },
-      { threshold: 0.3 },
-    )
-    io.observe(el)
-    return () => io.disconnect()
+    run(0)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const pick = (i: number, surface: 'chip' | 'hint') => {
-    setTouched(true)
-    analytics.trackEvent('how_it_works_example_selected', { chapter: 'now-spinning', example: EXAMPLES[i].label, surface })
-    run(i, true)
+  const pick = (i: number) => {
+    analytics.trackEvent('how_it_works_example_selected', { chapter: 'now-spinning', example: EXAMPLES[i].label, surface: 'chip' })
+    run(i)
   }
-  const NEXT = 1 // Barrel of a Gun: the same kind of question, a very different answer
 
   const hit = track ? rungOf(track) : null
-  const hitIdx = hit ? RUNG_ORDER.indexOf(hit.rung) : -1
-
-  // Walk down the ladder one rung at a time until the hit.
-  useEffect(() => {
-    if (!track || walk > hitIdx) return
-    const t = window.setTimeout(() => setWalk((w) => w + 1), 420)
-    return () => window.clearTimeout(t)
-  }, [track, walk, hitIdx])
-
-  const settled = track !== null && walk > hitIdx
 
   return (
-    <figure ref={figure} className="hiw-figure" aria-labelledby="ladder-cap">
-      <div className="px-4 sm:px-6 pt-5">
-        <div className="hiw-step mb-3" style={{ color: 'var(--hiw-ink-3)' }}>
-          Pick a record
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Example records">
-          {EXAMPLES.map((ex, i) => (
-            <button
-              key={ex.title}
-              type="button"
-              className="hiw-chip"
-              aria-pressed={sel === i}
-              onClick={() => pick(i, 'chip')}
-            >
-              {ex.label}
-              <small>{ex.artist}</small>
-            </button>
-          ))}
-        </div>
-        {/* One invitation, once: the most instructive next pick. Gone after the first click. */}
-        {/* Space kept for the line, so the ladder doesn't jump when it appears or goes. */}
-        <div style={{ minHeight: 34 }}>
-        {settled && !touched && sel === 0 && (
-          <p className="font-sans pt-3" style={{ fontSize: 15, color: 'var(--hiw-ink-2)', animation: 'hiw-pop 0.5s ease 1s both' }}>
-            Now try{' '}
-            <button
-              type="button"
-              onClick={() => pick(NEXT, 'hint')}
-              className="font-semibold underline underline-offset-4"
-              style={{ color: 'var(--hiw-ink)', textDecorationColor: 'var(--hiw-dot)' }}
-            >
-              {EXAMPLES[NEXT].label}
-            </button>
-            : a band I’ve seen, but a very different answer.
-          </p>
-        )}
-        </div>
+    <figure className="hiw-figure px-4 sm:px-6 py-5" aria-labelledby="ladder-cap">
+      <div className="hiw-step mb-3" style={{ color: 'var(--hiw-ink-3)' }}>
+        Pick a record
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Example records">
+        {EXAMPLES.map((ex, i) => (
+          <button key={ex.title} type="button" className="hiw-chip" aria-pressed={sel === i} onClick={() => pick(i)}>
+            {ex.label}
+            <small>{ex.artist}</small>
+          </button>
+        ))}
       </div>
 
-      <ol className="px-4 sm:px-6 py-6" style={{ listStyle: 'none' }}>
-        {RUNG_ORDER.map((id, i) => {
-          const asked = track !== null && i < walk
-          const isHit = settled && i === hitIdx
-          const passed = asked && i < hitIdx
-          const pending = track === null || i >= walk || (settled && i > hitIdx)
-          return (
-            <li key={id} className="relative" style={{ paddingLeft: 40, paddingBottom: i === RUNG_ORDER.length - 1 ? 0 : 14 }}>
-              {/* The rail */}
-              {i < RUNG_ORDER.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: 'absolute',
-                    left: 13,
-                    top: 30,
-                    bottom: 0,
-                    width: 2,
-                    background: passed ? 'rgba(165,180,252,0.55)' : 'rgba(165,180,252,0.15)',
-                    transition: 'background 300ms',
-                  }}
-                />
-              )}
-              <span
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  left: 2,
-                  top: 4,
-                  width: 24,
-                  height: 24,
-                  borderRadius: '50%',
-                  display: 'grid',
-                  placeItems: 'center',
-                  background: isHit ? PINK : passed ? 'rgba(165,180,252,0.18)' : '#0a0e26',
-                  border: `1.5px solid ${isHit ? PINK : passed ? 'rgba(165,180,252,0.6)' : 'rgba(165,180,252,0.3)'}`,
-                  boxShadow: isHit ? '0 0 16px rgba(244,114,182,0.7)' : undefined,
-                  transition: 'all 300ms',
-                }}
-              >
-                {isHit ? <Check size={14} color="#fff" strokeWidth={3} /> : passed ? <X size={12} color="#a5b4fc" strokeWidth={3} /> : null}
-              </span>
+      {/* The screen's space is kept while the archive is asked, so the page doesn't jump. */}
+      <div className="mt-5">{track ? <TvScreen key={sel} track={track} /> : <div style={{ aspectRatio: '16 / 9' }} />}</div>
 
-              <div
-                className="hiw-rung"
-                style={{
-                  opacity: pending ? 0.55 : passed ? 0.5 : 1,
-                  borderRadius: 14,
-                  padding: isHit ? '12px 14px 14px' : '4px 0',
-                  marginLeft: isHit ? -6 : 0,
-                  background: isHit ? 'rgba(244,114,182,0.07)' : 'transparent',
-                  border: `1px solid ${isHit ? 'rgba(244,114,182,0.35)' : 'transparent'}`,
-                }}
-              >
-                <div className="font-sans" style={{ fontSize: 16.5, fontWeight: 600, color: 'var(--hiw-ink)', lineHeight: 1.4 }}>
-                  {RUNGS[id].q}
-                  {passed && <span className="sr-only"> Not true.</span>}
-                  {isHit && <span className="sr-only"> True: this is what the screen says.</span>}
-                </div>
-                <div className="font-sans mt-1" style={{ fontSize: 14.5, color: 'var(--hiw-ink-2)', lineHeight: 1.55 }}>
-                  {RUNGS[id].rule}
-                </div>
-                {id === 'seen' && (
-                  <ul className="mt-2 grid gap-2 sm:grid-cols-3" style={{ listStyle: 'none' }}>
-                    {WORDINGS.map((w) => {
-                      const on = isHit && hit?.wording === w.id
-                      return (
-                        <li
-                          key={w.id}
-                          className="font-sans"
-                          style={{
-                            fontSize: 13.5,
-                            lineHeight: 1.45,
-                            padding: '8px 10px',
-                            borderRadius: 10,
-                            border: `1px solid ${on ? PINK : 'rgba(165,180,252,0.2)'}`,
-                            background: on ? 'rgba(244,114,182,0.12)' : 'rgba(255,255,255,0.03)',
-                            color: 'var(--hiw-ink-2)',
-                            transition: 'all 300ms',
-                          }}
-                        >
-                          <span style={{ color: 'var(--hiw-ink)', fontWeight: 600 }}>{w.when}</span> {w.says}
-                        </li>
-                      )
-                    })}
-                  </ul>
-                )}
-                {/* The answer lands on the screen, in the step that decided it. */}
-                {isHit && track && <TvScreen key={sel} track={track} />}
-              </div>
-            </li>
-          )
-        })}
-      </ol>
-
-      <figcaption id="ladder-cap" className="hiw-figcaption px-4 sm:px-6 pb-5" aria-live="polite">
-        {settled
-          ? hit?.rung === 'unknown' && EXAMPLES[sel].expect !== 'unknown'
-            ? 'The archive didn’t answer just now, so the screen would show only the song, as the first rule says.'
-            : 'This is a live answer. The page just ran the same lookup as the TV, on the same archive.'
-          : 'Asking the archive…'}
+      <figcaption
+        id="ladder-cap"
+        className="font-sans mt-4"
+        aria-live="polite"
+        style={{ fontSize: 15.5, lineHeight: 1.55, minHeight: '3.1em', color: 'var(--hiw-ink-2)' }}
+      >
+        {hit ? (
+          <>
+            <strong style={{ color: 'var(--hiw-ink)', fontWeight: 600 }}>Why it says that:</strong> {WHY[hit.rung === 'seen' ? (hit.wording ?? 'maybe') : hit.rung]}
+          </>
+        ) : (
+          'Asking the archive…'
+        )}
       </figcaption>
     </figure>
+  )
+}
+
+/** Every question the screen asks, in order. */
+export function HonestyRules() {
+  return (
+    <ol className="hiw-rules mt-3">
+      {RUNG_ORDER.map((id) => (
+        <li key={id}>
+          <strong>{RUNGS[id].q}</strong> {RUNGS[id].rule}
+          {id === 'seen' && (
+            <ul className="mt-1">
+              {WORDINGS.map((w) => (
+                <li key={w.id}>
+                  {w.when} {w.says}
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ol>
   )
 }
 
 /**
  * The real TV screen: public/now-spinning.html in ?embed mode, the web twin of the tvOS app,
  * drawn from the same state. It is framed rather than copied, so any change to the screen's
- * design shows here too. It appears inside the step that matched, once the ladder has settled,
- * and stays hidden until it has painted, so the idle screen never flashes.
+ * design shows here too. It stays hidden until it has painted, so the idle screen never flashes.
  */
 const SCREEN_URL = import.meta.env.DEV ? '/now-spinning.html?embed' : '/now-spinning?embed'
 
@@ -296,7 +181,7 @@ function TvScreen({ track }: { track: Track }) {
   }, [ready, track])
 
   return (
-    <div className={`mt-4 hiw-land${painted ? ' is-in' : ''}`}>
+    <div className={`hiw-land${painted ? ' is-in' : ''}`}>
       <div
         style={{
           position: 'relative',
