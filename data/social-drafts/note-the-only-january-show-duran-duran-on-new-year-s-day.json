@@ -1,8 +1,8 @@
 {
   "id": "note-the-only-january-show-duran-duran-on-new-year-s-day",
   "kind": "note",
-  "hook": "In all my Januaries through 2026 I have gone to a show just once, Duran Duran on the first day of 2017.",
-  "caption": "My wife and I saw Duran Duran at MGM National Harbor when it had been open less than a month. The sound in the new room was off and I was disappointed, and none of that was the band's doing.",
+  "hook": "I have gone to a show in only one January through 2026, and that was Duran Duran on January 1, 2017.",
+  "caption": "My wife and I saw Duran Duran at MGM National Harbor less than a month after it opened. The sound in the hall was mixed poorly, through no fault of the band, and I was disappointed.",
   "beats": [],
   "shows": [
     "2017-01-01"
@@ -20,19 +20,19 @@
   ],
   "lengths": {
     "bluesky": {
-      "length": 206,
+      "length": 197,
       "limit": 300
     },
     "mastodon": {
-      "length": 380,
+      "length": 371,
       "limit": 500
     },
     "x": {
-      "length": 214,
+      "length": 205,
       "limit": 280
     },
     "instagram": {
-      "length": 369,
+      "length": 360,
       "limit": 2200
     }
   }
