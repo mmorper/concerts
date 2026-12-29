@@ -20941,9 +20941,374 @@
       "date": "2022-09-09",
       "venue": "Theatre at the Ace Hotel",
       "city": "Los Angeles",
-      "setlist": null,
-      "fetchedAt": "2026-12-28T17:39:08.957Z",
-      "error": "API error: 404 Not Found"
+      "setlist": {
+        "id": "6bb0ee46",
+        "versionId": "g73fd8209",
+        "eventDate": "09-09-2022",
+        "lastUpdated": "2022-09-10T05:57:45.178+0000",
+        "artist": {
+          "mbid": "9c03bf5d-9b0d-474f-942a-5a28bde04ef0",
+          "name": "Peter Hook & the Light",
+          "sortName": "Hook, Peter & the Light",
+          "disambiguation": "",
+          "url": "https://www.setlist.fm/setlists/peter-hook-and-the-light-bdd5d26.html"
+        },
+        "venue": {
+          "id": "43d44b8b",
+          "name": "The Theatre at Ace Hotel",
+          "city": {
+            "id": "5368361",
+            "name": "Los Angeles",
+            "state": "California",
+            "stateCode": "CA",
+            "coords": {
+              "lat": 34.052,
+              "long": -118.244
+            },
+            "country": {
+              "code": "US",
+              "name": "United States"
+            }
+          },
+          "url": "https://www.setlist.fm/venue/the-theatre-at-ace-hotel-los-angeles-ca-usa-43d44b8b.html"
+        },
+        "tour": {
+          "name": "Joy Division: A Celebration"
+        },
+        "sets": {
+          "set": [
+            {
+              "name": "New Order",
+              "song": [
+                {
+                  "name": "Your Silent Face",
+                  "cover": {
+                    "mbid": "f1106b17-dcbb-45f6-b938-199ccfab50cc",
+                    "name": "New Order",
+                    "sortName": "New Order",
+                    "disambiguation": "UK synth pop band",
+                    "url": "https://www.setlist.fm/setlists/new-order-63d6b237.html"
+                  }
+                },
+                {
+                  "name": "Age of Consent",
+                  "cover": {
+                    "mbid": "f1106b17-dcbb-45f6-b938-199ccfab50cc",
+                    "name": "New Order",
+                    "sortName": "New Order",
+                    "disambiguation": "UK synth pop band",
+                    "url": "https://www.setlist.fm/setlists/new-order-63d6b237.html"
+                  }
+                },
+                {
+                  "name": "Crystal",
+                  "cover": {
+                    "mbid": "f1106b17-dcbb-45f6-b938-199ccfab50cc",
+                    "name": "New Order",
+                    "sortName": "New Order",
+                    "disambiguation": "UK synth pop band",
+                    "url": "https://www.setlist.fm/setlists/new-order-63d6b237.html"
+                  }
+                },
+                {
+                  "name": "Vanishing Point",
+                  "cover": {
+                    "mbid": "f1106b17-dcbb-45f6-b938-199ccfab50cc",
+                    "name": "New Order",
+                    "sortName": "New Order",
+                    "disambiguation": "UK synth pop band",
+                    "url": "https://www.setlist.fm/setlists/new-order-63d6b237.html"
+                  }
+                },
+                {
+                  "name": "Temptation",
+                  "cover": {
+                    "mbid": "f1106b17-dcbb-45f6-b938-199ccfab50cc",
+                    "name": "New Order",
+                    "sortName": "New Order",
+                    "disambiguation": "UK synth pop band",
+                    "url": "https://www.setlist.fm/setlists/new-order-63d6b237.html"
+                  }
+                },
+                {
+                  "name": "The Perfect Kiss",
+                  "cover": {
+                    "mbid": "f1106b17-dcbb-45f6-b938-199ccfab50cc",
+                    "name": "New Order",
+                    "sortName": "New Order",
+                    "disambiguation": "UK synth pop band",
+                    "url": "https://www.setlist.fm/setlists/new-order-63d6b237.html"
+                  },
+                  "with": {
+                    "mbid": "6c99afec-a207-4519-9d39-616880b6177b",
+                    "name": "El Ten Eleven",
+                    "sortName": "El Ten Eleven",
+                    "disambiguation": "",
+                    "url": "https://www.setlist.fm/setlists/el-ten-eleven-5bd79334.html"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Unknown Pleasures",
+              "song": [
+                {
+                  "name": "Atmosphere",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Disorder",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Day of the Lords",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Candidate",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Insight",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "New Dawn Fades",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "She's Lost Control",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Shadowplay",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Wilderness",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Interzone",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "I Remember Nothing",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Closer",
+              "song": [
+                {
+                  "name": "Atrocity Exhibition",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Isolation",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Passover",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Colony",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "A Means to an End",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Heart and Soul",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Twenty Four Hours",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "The Eternal",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Decades",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                }
+              ]
+            },
+            {
+              "encore": 1,
+              "song": [
+                {
+                  "name": "Digital",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Ceremony",
+                  "cover": {
+                    "mbid": "f1106b17-dcbb-45f6-b938-199ccfab50cc",
+                    "name": "New Order",
+                    "sortName": "New Order",
+                    "disambiguation": "UK synth pop band",
+                    "url": "https://www.setlist.fm/setlists/new-order-63d6b237.html"
+                  }
+                },
+                {
+                  "name": "Transmission",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                },
+                {
+                  "name": "Love Will Tear Us Apart",
+                  "cover": {
+                    "mbid": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+                    "name": "Joy Division",
+                    "sortName": "Joy Division",
+                    "disambiguation": "English post-punk band",
+                    "url": "https://www.setlist.fm/setlists/joy-division-63d6b22b.html"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "url": "https://www.setlist.fm/setlist/peter-hook-and-the-light/2022/the-theatre-at-ace-hotel-los-angeles-ca-6bb0ee46.html"
+      },
+      "fetchedAt": "2026-12-29T00:36:00.000Z"
     },
     {
       "concertId": "concert-152",

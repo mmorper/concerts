@@ -1,10 +1,10 @@
 {
   "version": "1",
-  "generatedAt": "2026-12-29T00:19:31.961Z",
+  "generatedAt": "2026-12-29T00:36:26.141Z",
   "coverage": {
     "concertsWithSetlist": 110,
     "totalConcerts": 163,
-    "distinctSongs": 2049
+    "distinctSongs": 2073
   },
   "songs": [
     {
@@ -251,6 +251,14 @@
       ]
     },
     {
+      "name": "Age of Consent",
+      "count": 3,
+      "artists": [
+        "New Order",
+        "Peter Hook and the Light"
+      ]
+    },
+    {
       "name": "American Jesus",
       "count": 3,
       "artists": [
@@ -313,6 +321,14 @@
       "count": 3,
       "artists": [
         "Gary Numan"
+      ]
+    },
+    {
+      "name": "Ceremony",
+      "count": 3,
+      "artists": [
+        "New Order",
+        "Peter Hook and the Light"
       ]
     },
     {
@@ -464,6 +480,14 @@
       "count": 3,
       "artists": [
         "Gary Numan"
+      ]
+    },
+    {
+      "name": "Love Will Tear Us Apart",
+      "count": 3,
+      "artists": [
+        "New Order",
+        "Peter Hook and the Light"
       ]
     },
     {
@@ -694,6 +718,15 @@
       ]
     },
     {
+      "name": "Temptation",
+      "count": 3,
+      "artists": [
+        "Heaven 17",
+        "New Order",
+        "Peter Hook and the Light"
+      ]
+    },
+    {
       "name": "Ten Tonne Skeleton",
       "count": 3,
       "artists": [
@@ -854,13 +887,6 @@
       "count": 2,
       "artists": [
         "Kraftwerk"
-      ]
-    },
-    {
-      "name": "Age of Consent",
-      "count": 2,
-      "artists": [
-        "New Order"
       ]
     },
     {
@@ -1141,13 +1167,6 @@
       "artists": [
         "Bruce Springsteen",
         "UB40"
-      ]
-    },
-    {
-      "name": "Ceremony",
-      "count": 2,
-      "artists": [
-        "New Order"
       ]
     },
     {
@@ -1857,13 +1876,6 @@
       ]
     },
     {
-      "name": "Love Will Tear Us Apart",
-      "count": 2,
-      "artists": [
-        "New Order"
-      ]
-    },
-    {
       "name": "Lovesong",
       "count": 2,
       "artists": [
@@ -2467,14 +2479,6 @@
       ]
     },
     {
-      "name": "Temptation",
-      "count": 2,
-      "artists": [
-        "Heaven 17",
-        "New Order"
-      ]
-    },
-    {
       "name": "Tempted",
       "count": 2,
       "artists": [
@@ -2564,6 +2568,14 @@
       "count": 2,
       "artists": [
         "Kraftwerk"
+      ]
+    },
+    {
+      "name": "The Perfect Kiss",
+      "count": 2,
+      "artists": [
+        "New Order",
+        "Peter Hook and the Light"
       ]
     },
     {
@@ -2921,6 +2933,14 @@
       "count": 2,
       "artists": [
         "The Offspring"
+      ]
+    },
+    {
+      "name": "Your Silent Face",
+      "count": 2,
+      "artists": [
+        "New Order",
+        "Peter Hook and the Light"
       ]
     }
   ]
