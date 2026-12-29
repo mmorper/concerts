@@ -244,22 +244,6 @@ export function NowSpinningChapter() {
               </Hood>
             </div>
           </Section>
-
-          <Section id="limits" title="Good to know">
-            <ul className="hiw-prose mt-4" style={{ listStyle: 'disc', paddingLeft: 22 }}>
-              <li>
-                <strong>It needs the internet.</strong> Without it, the record still plays and the TV shows nothing.
-              </li>
-              <li className="mt-2">
-                <strong>It depends on Shazam.</strong> If Shazam doesn’t know a record, the screen just says
-                “Listening…”.
-              </li>
-              <li className="mt-2">
-                <strong>It remembers what we play.</strong> Now Spinning keeps a log of the songs so it can make us a
-                recap. The song-by-song log is private.
-              </li>
-            </ul>
-          </Section>
         </div>
       </article>
 
