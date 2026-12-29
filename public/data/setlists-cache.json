@@ -22948,10 +22948,10 @@
       "venue": "Hollywood Bowl",
       "city": "Hollywood",
       "setlist": {
-        "id": "bb9153a",
-        "versionId": "g6b95025e",
-        "eventDate": "25-05-2023",
-        "lastUpdated": "2023-05-28T04:50:33.877+0000",
+        "id": "3b91da3",
+        "versionId": "g6395024b",
+        "eventDate": "24-05-2023",
+        "lastUpdated": "2023-05-28T04:51:54.564+0000",
         "artist": {
           "mbid": "69ee3720-a7cb-4402-b48d-a02c366f2bcf",
           "name": "The Cure",
@@ -22992,43 +22992,38 @@
                   "name": "Pictures of You"
                 },
                 {
-                  "name": "A Night Like This"
-                },
-                {
                   "name": "Lovesong"
                 },
                 {
                   "name": "And Nothing Is Forever"
                 },
                 {
-                  "name": "It Can Never Be the Same"
-                },
-                {
-                  "name": "Trust"
+                  "name": "If Only Tonight We Could Sleep"
                 },
                 {
                   "name": "A Fragile Thing"
                 },
                 {
-                  "name": "Three Imaginary Boys"
-                },
-                {
-                  "name": "A Strange Day"
+                  "name": "Cold"
                 },
                 {
                   "name": "Burn"
                 },
                 {
-                  "name": "Fascination Street"
+                  "name": "Another Happy Birthday"
+                },
+                {
+                  "name": "A Night Like This"
                 },
                 {
                   "name": "Push"
                 },
                 {
-                  "name": "A Forest"
+                  "name": "Play for Today"
                 },
                 {
-                  "name": "Shake Dog Shake"
+                  "name": "A Forest",
+                  "info": "With Iron Maiden’s Death of the Celts bass tease in the outro"
                 },
                 {
                   "name": "From the Edge of the Deep Green Sea"
@@ -23045,13 +23040,13 @@
                   "name": "I Can Never Say Goodbye"
                 },
                 {
-                  "name": "Want"
-                },
-                {
-                  "name": "Another Happy Birthday"
+                  "name": "It Can Never Be the Same"
                 },
                 {
                   "name": "Plainsong"
+                },
+                {
+                  "name": "At Night"
                 },
                 {
                   "name": "Disintegration"
@@ -23065,7 +23060,13 @@
                   "name": "Lullaby"
                 },
                 {
+                  "name": "Six Different Ways"
+                },
+                {
                   "name": "The Walk"
+                },
+                {
+                  "name": "Let's Go to Bed"
                 },
                 {
                   "name": "Friday I'm in Love"
@@ -23086,10 +23087,9 @@
             }
           ]
         },
-        "url": "https://www.setlist.fm/setlist/the-cure/2023/hollywood-bowl-los-angeles-ca-bb9153a.html"
+        "url": "https://www.setlist.fm/setlist/the-cure/2023/hollywood-bowl-los-angeles-ca-3b91da3.html"
       },
-      "fetchedAt": "2026-03-31T14:42:52.235Z",
-      "dateGap": 1
+      "fetchedAt": "2026-12-28T23:41:19.985Z"
     },
     {
       "concertId": "concert-163",
@@ -25836,10 +25836,10 @@
       "venue": "Dolby Theatre",
       "city": "Hollywood",
       "setlist": {
-        "id": "6b44d64a",
-        "versionId": "gb63918e",
-        "eventDate": "21-11-2025",
-        "lastUpdated": "2025-11-22T11:31:52.075+0000",
+        "id": "6344d64b",
+        "versionId": "g2363b097",
+        "eventDate": "20-11-2025",
+        "lastUpdated": "2025-11-21T13:50:25.148+0000",
         "artist": {
           "mbid": "d4659efb-b8eb-4f03-95e9-f69ce35967a9",
           "name": "David Byrne",
@@ -25959,10 +25959,17 @@
                     "sortName": "Talking Heads",
                     "disambiguation": "",
                     "url": "https://www.setlist.fm/setlists/talking-heads-3bd6b808.html"
+                  },
+                  "with": {
+                    "mbid": "b1bad7e7-18fd-4c1d-9a64-66c3696209ac",
+                    "name": "Fred Armisen",
+                    "sortName": "Armisen, Fred",
+                    "disambiguation": "",
+                    "url": "https://www.setlist.fm/setlists/fred-armisen-6bd5ca16.html"
                   }
                 },
                 {
-                  "name": "I Met the Buddha at a Downtown Party"
+                  "name": "Moisturizing Thing"
                 },
                 {
                   "name": "My Apartment Is My Friend"
@@ -26029,10 +26036,9 @@
             }
           ]
         },
-        "url": "https://www.setlist.fm/setlist/david-byrne/2025/dolby-theatre-los-angeles-ca-6b44d64a.html"
+        "url": "https://www.setlist.fm/setlist/david-byrne/2025/dolby-theatre-los-angeles-ca-6344d64b.html"
       },
-      "fetchedAt": "2026-03-31T14:43:47.024Z",
-      "dateGap": 1
+      "fetchedAt": "2026-12-28T23:41:18.167Z"
     },
     {
       "concertId": "concert-181",
