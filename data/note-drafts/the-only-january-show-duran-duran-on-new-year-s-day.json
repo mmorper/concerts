@@ -1,12 +1,12 @@
 {
   "id": "the-only-january-show-duran-duran-on-new-year-s-day",
   "headline": "My one January show, Duran Duran on New Year's Day",
-  "body": "Through the end of 2026 I have gone to one show in a January. It was Duran Duran at MGM National Harbor on New Year's Day 2017. I can't explain the gap in all the other years.\n\nMGM National Harbor had opened a little over three weeks earlier. My wife is a Duran Duran fan and we both wanted a look at the new venue, so we went. The band had played there on New Year's Eve as well, so ours was their second night. The sound was mixed poorly and I came away disappointed. I don't blame the band for it.",
+  "body": "Through January 2026, the only show I have been to in any January is Duran Duran at MGM National Harbor on New Year's Day 2017. I have no explanation for the empty ones.\n\nMy wife is a Duran Duran fan, and it was the third time the two of us had seen them. We also went to get a look at the venue, which had opened a little over three weeks before. The band had played there on New Year's Eve too, so we were at their second night. The sound mix in the room was badly off, and that disappointed me in a place we had come partly to see. I don't put it on the band.",
   "shows": [
     "2017-01-01"
   ],
   "status": "draft",
-  "passed": false,
+  "passed": true,
   "writtenOn": "2026-12-28",
   "writer": "claude-fable-5-2",
   "judge": "claude-opus-5-5",
@@ -16,16 +16,11 @@
       "worthTelling": 4,
       "wasThere": 4,
       "plain": 4,
-      "faithful": 4
+      "faithful": 5
     },
-    "mustFix": [
-      {
-        "quote": "Through the end of 2026 I have gone to one show in a January.",
-        "problem": "Today is 2026-12-28, so the end of 2026 has not arrived. The sentence states something that is not yet known. Say it as of now, for example \"I have been to one show in a January.\""
-      }
-    ],
-    "summary": "This is a short, plain note that stays close to the brief, and its facts and arithmetic check out against the whole list. Fix the opening line, which claims a count through a date that has not yet passed, and it can go up."
+    "mustFix": [],
+    "summary": "Every statement checks out against the brief. The draft gets the third time with his wife right (2003, 2008, 2017) and the dates for the opening and the second night right. It tells the sound complaint in his own terms without copying the memory or faulting the band. Minor polish is optional: \"the empty ones\" could say \"the other Januaries\", and \"in a place we had come partly to see\" leans slightly toward phrasing, but neither blocks publication."
   },
-  "proof": null,
+  "proof": [],
   "unresolved": []
 }
