@@ -95,7 +95,7 @@ export function Memory() {
     const t = year(d) + (Number(d.slice(5, 7)) - 1) / 12
     return x0 + ((t - from) / (to - from)) * (x1 - x0)
   }
-  const fs = narrow ? 30 : 15
+  const fs = narrow ? 34 : 19
   // Year labels that would collide are lifted onto a second row.
   const labelRow = new Map<number, number>()
   {

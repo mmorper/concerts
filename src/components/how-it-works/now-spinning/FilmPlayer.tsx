@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronRight, Play } from 'lucide-react'
+import { Play } from 'lucide-react'
 import { analytics } from '../../../services/analytics'
 import { FILM_IN_WORDS, type Film } from './film'
 
 /**
- * The film, and the same story in words. Nothing but the still loads until someone presses play
+ * The film, and the same story in words for screen readers. Nothing but the still loads until someone presses play
  * (`preload="none"`), and it never starts by itself.
  */
 export function FilmPlayer({ film }: { film: Film }) {
@@ -20,7 +20,7 @@ export function FilmPlayer({ film }: { film: Film }) {
   }, [failed])
 
   return (
-    <div className="mt-8 lg:-mx-24">
+    <div className="relative mt-8 lg:-mx-24">
       <figure>
         <div className="hiw-film">
           <video
@@ -74,27 +74,18 @@ export function FilmPlayer({ film }: { film: Film }) {
           Watch the video: {film.length}, with music and no talking.
           {failed && (
             <span role="alert" className="block mt-1" style={{ color: 'var(--hiw-ink)' }}>
-              The video didn’t load. Press play to try again, or read it below.
+              The video didn’t load. Press play to try again.
             </span>
           )}
         </figcaption>
       </figure>
-      <details
-        className="hiw-hood mt-4"
-        onToggle={(e) => {
-          if (e.currentTarget.open) analytics.trackEvent('how_it_works_film_text_opened', { chapter: 'now-spinning' })
-        }}
-      >
-        <summary>
-          <span>Read what happens in the video</span>
-          <ChevronRight className="hiw-hood-chev" size={18} aria-hidden="true" />
-        </summary>
-        <div className="hiw-hood-body">
-          {FILM_IN_WORDS.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-      </details>
+      {/* The film has no narration, so this is how a screen reader tells its story. */}
+      <div className="sr-only">
+        <p>What happens in the video:</p>
+        {FILM_IN_WORDS.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </div>
     </div>
   )
 }
