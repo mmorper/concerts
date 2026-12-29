@@ -138,7 +138,8 @@ export function NowSpinningChapter() {
             <Prose>
               <p>
                 Now that the song has a name, the Pi asks my concert archive: have we heard this one live? The archive
-                looks through the setlists from our concerts, opening acts included, and finds every setlist with that song on it.
+                looks through the setlists from our concerts, opening acts included, for every night with that song
+                on the list.
               </p>
             </Prose>
             <div className="mt-6">
