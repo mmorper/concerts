@@ -20,19 +20,19 @@
   ],
   "lengths": {
     "bluesky": {
-      "length": 146,
+      "length": 145,
       "limit": 300
     },
     "mastodon": {
-      "length": 320,
+      "length": 319,
       "limit": 500
     },
     "x": {
-      "length": 154,
+      "length": 153,
       "limit": 280
     },
     "instagram": {
-      "length": 309,
+      "length": 308,
       "limit": 2200
     }
   }
