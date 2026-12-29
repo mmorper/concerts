@@ -3,6 +3,59 @@
   "dataHash": "04579f5a",
   "posts": [
     {
+      "id": "story-the-only-january-show-duran-duran-on-new-year-s-day",
+      "slug": "my-one-january-show-duran-duran-on-new-year-s-day",
+      "category": "personal",
+      "temporality": "evergreen",
+      "headline": "My one January show, Duran Duran on New Year's Day",
+      "prose": "Through January 2026, the only show I have been to in any January is Duran Duran at MGM National Harbor on New Year's Day 2017. I have no explanation for the empty ones.\n\nMy wife is a Duran Duran fan, and it was the third time the two of us had seen them. We also went to get a look at the venue, which had opened a little over three weeks before. The band had played there on New Year's Eve too, so we were at their second night. The sound mix in the room was badly off, and that disappointed me in a place we had come partly to see. I don't put it on the band.",
+      "image": {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg7Lobz7I8zOrEkT-3htJbi2-CGMqm2XnAvEyJBFykb0hHWhcRt9gunNBinN6FyXQRAjNy-P2AnhLX4kEDpu12OtZfGnILNtGZ9mMb4Ja3Friu8OSW2H38gVC3LXEv-o4dt7v8=s4800-h1200",
+        "alt": "MGM National Harbor",
+        "source": "venue",
+        "ref": "mgm-national-harbor"
+      },
+      "doNotSyndicate": "a story the owner approved for the site; its social copy has not been written",
+      "artists": [
+        "duran-duran"
+      ],
+      "venues": [
+        "mgm-national-harbor"
+      ],
+      "years": [
+        2017
+      ],
+      "tags": [
+        "#story"
+      ],
+      "deepLinks": [
+        {
+          "label": "Duran Duran",
+          "url": "/?scene=artists&artist=duran-duran",
+          "type": "artist"
+        },
+        {
+          "label": "MGM National Harbor",
+          "url": "/?scene=venues&venue=mgm-national-harbor",
+          "type": "venue"
+        }
+      ],
+      "relatedSlugs": [],
+      "sources": [
+        {
+          "label": "Duran Duran's tour archive",
+          "url": "https://duranduran.com/tour-archive/"
+        },
+        {
+          "label": "Eater DC on the opening of MGM National Harbor",
+          "url": "https://dc.eater.com/2016/12/8/13889198/mgm-national-harbor-casino-restaurants-opening"
+        }
+      ],
+      "score": 36.6,
+      "detector": "story",
+      "publishedAt": "2026-12-29T00:35:37.162Z"
+    },
+    {
       "id": "story-the-one-other-song-i-knew-at-springsteen",
       "slug": "the-one-other-song-i-knew-at-springsteen",
       "category": "personal",
@@ -3043,7 +3096,7 @@
     }
   ],
   "metadata": {
-    "totalPosts": 27,
+    "totalPosts": 28,
     "totalGenerated": 107,
     "averageScore": 36.6,
     "lastPipelineRun": "2026-12-02T06:07:31.267Z",

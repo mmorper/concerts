@@ -5,7 +5,7 @@
   "shows": [
     "2017-01-01"
   ],
-  "status": "draft",
+  "status": "published",
   "passed": true,
   "writtenOn": "2026-12-28",
   "writer": "claude-fable-5-2",
@@ -22,5 +22,6 @@
     "summary": "Every statement checks out against the brief. The draft gets the third time with his wife right (2003, 2008, 2017) and the dates for the opening and the second night right. It tells the sound complaint in his own terms without copying the memory or faulting the band. Minor polish is optional: \"the empty ones\" could say \"the other Januaries\", and \"in a place we had come partly to see\" leans slightly toward phrasing, but neither blocks publication."
   },
   "proof": [],
-  "unresolved": []
+  "unresolved": [],
+  "approvedOn": "2026-12-28"
 }

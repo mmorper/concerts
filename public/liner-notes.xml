@@ -5,13 +5,24 @@
     <link>https://concerts.morperhaus.org/liner-notes</link>
     <description>Weekly stories from 42 years of live music. First-person editorial posts about patterns, discoveries, and moments from a personal concert history spanning 1984 to present.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:35:37 +0000</lastBuildDate>
     <atom:link href="https://concerts.morperhaus.org/liner-notes.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://concerts.morperhaus.org/og-image.png</url>
       <title>Morperhaus Concert Archives — Liner Notes</title>
       <link>https://concerts.morperhaus.org/liner-notes</link>
     </image>
+  <item>
+    <title>My one January show, Duran Duran on New Year&apos;s Day</title>
+    <link>https://concerts.morperhaus.org/liner-notes/my-one-january-show-duran-duran-on-new-year-s-day</link>
+    <guid isPermaLink="true">https://concerts.morperhaus.org/liner-notes/my-one-january-show-duran-duran-on-new-year-s-day</guid>
+    <pubDate>Tue, 29 Dec 2026 00:35:37 +0000</pubDate>
+    <description>Through January 2026, the only show I have been to in any January is Duran Duran at MGM National Harbor on New Year&apos;s Day 2017. I have no explanation for the empty ones.
+
+My wife is a Duran Duran fan, and it was the third time the two of us had seen them. We also went to get a look at the venue, which had opened a little over three weeks before. The band had played there on New Year&apos;s Eve too, so we were at their second night. The sound mix in the room was badly off, and that disappointed me in a place we had come partly to see. I don&apos;t put it on the band.</description>
+    <category>#story</category>
+    <media:content url="https://lh3.googleusercontent.com/grass-cs/AL4_8Wg7Lobz7I8zOrEkT-3htJbi2-CGMqm2XnAvEyJBFykb0hHWhcRt9gunNBinN6FyXQRAjNy-P2AnhLX4kEDpu12OtZfGnILNtGZ9mMb4Ja3Friu8OSW2H38gVC3LXEv-o4dt7v8=s4800-h1200" medium="image" />
+  </item>
   <item>
     <title>The one other song I knew at Springsteen</title>
     <link>https://concerts.morperhaus.org/liner-notes/the-one-other-song-i-knew-at-springsteen</link>
@@ -242,21 +253,6 @@ My wife and I had gone to the Bowl for The Human League and Alison Moyet. Both w
 Almost six years later we saw Men At Work at the Peacock Theater in Los Angeles, on a bill with UB40 and Smash Mouth. Early in their set they played two of Colin Hay&apos;s solo songs, Come Tumblin&apos; Down and Can&apos;t Take This Town. I definitely remember that. He had played Come Tumblin&apos; Down in Washington too. Men At Work also played the same three songs of theirs that he had, so I heard four songs on both nights.</description>
     <category>#story</category>
     <media:content url="https://lh3.googleusercontent.com/grass-cs/AABkmLec9CoRJJbDSJiEw6UFs1J86k2oVoPZNoAZgMviAHjsd1Udj022yyq4MxgKecMveA7GR6rsuGLXzOBrGxYfDsUtRepQMz7Q1NqsQ2UP66VucQCIU-HA6L-kvkGjaTlkFgCRtDJq7A=s4800-h1200" medium="image" />
-  </item>
-  <item>
-    <title>Three long gaps, and the busy year after the third</title>
-    <link>https://concerts.morperhaus.org/liner-notes/three-long-gaps-and-the-busy-year-after-the-third</link>
-    <guid isPermaLink="true">https://concerts.morperhaus.org/liner-notes/three-long-gaps-and-the-busy-year-after-the-third</guid>
-    <pubDate>Thu, 28 May 2026 12:00:00 +0000</pubDate>
-    <description>Three times I have gone about two years without seeing a show, and each time there was a reason.
-
-The first stretch ran from Big Audio Dynamite at The Galaxy Theatre in October 1995 to Jimmy Buffett at Irvine Meadows in October 1997. My wife and I were newly married when it began, and buying a house in 1997 left nothing over for tickets.
-
-The second was the longest, a little over two years, and it has Brian Setzer on both sides. My wife and I saw his ’68 Comeback Special at The Coach House in November 2000, and the next show we saw was The Brian Setzer Orchestra at Universal Amphitheater in December 2002. Our first kid was born right as that stretch began, and concerts dropped down the list.
-
-The last show before the third was Lee Rocker at The Coach House in October 2019. Then Covid shut everything down. The next show was The Aquabats! at Pacific Amphitheatre in August 2021, almost two years later. After going that long without live music I was hungry for it, and I think that is why I went to 13 shows in 2022, the most of any year. Tears For Fears, Joe Jackson, Gorillaz, New Order and Danny Elfman were among them.</description>
-    <category>#story</category>
-    <media:content url="/images/shows/2022-10-28-danny-elfman-01.jpg" medium="image" />
   </item>
   </channel>
 </rss>
