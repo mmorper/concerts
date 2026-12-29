@@ -100,6 +100,9 @@ break another. It renders into the shared `renders/` under the same name convent
   gitignored.
 - `compositions/nobodys-diary/`: the third one-record clip (`node render.mjs`, `--at 2,9,13,20` for stills). All
   real footage: it needs two of the owner's films, named at the top of `render.mjs`, and no album cover.
+- `compositions/only-a-lad/`: Danny Elfman's "Only a Lad", built the same way (`node render.mjs`, `--at 2,6,10,25`
+  for stills). There is no record in this one. It needs one of the owner's films, named at the top of `render.mjs`;
+  the photos are the site's own.
 
 ## For AI agents
 
