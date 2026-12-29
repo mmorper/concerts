@@ -34,7 +34,7 @@ function LivingRoom() {
         />
       </picture>
       <figcaption className="hiw-figcaption mt-3 px-1">
-        The real thing, in our living room. Royal Blood’s “Out of the Black” is playing, and the TV lists the three nights we heard them play it.
+        Our turntable and TV, with Royal Blood’s “Out of the Black” playing.
       </figcaption>
     </motion.figure>
   )
@@ -54,14 +54,34 @@ export function NowSpinningChapter() {
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <ChapterHeader id="now-spinning" dek="Play a record, and the TV shows the concerts in my archive where that song was played." />
 
+          <div className="mt-8">
+            <Prose>
+              <p>
+                We play records at home. I also keep an archive of our concerts, going back to 1984, with the songs
+                played at many of them. Now Spinning connects the two: put a record on, and the TV tells us whether
+                we’ve heard that song live, and on which nights.
+              </p>
+              <p>This short video shows the idea. It follows one song from the turntable to the answer on the TV.</p>
+            </Prose>
+          </div>
+
           <FilmPlayer film={FILM} />
+
+          <div className="mt-12">
+            <Prose>
+              <p>
+                The video is animated, but the setup is real. Here it is in our living room, with a Royal Blood record
+                playing. The TV has named the song and found the three nights we heard them play it.
+              </p>
+            </Prose>
+          </div>
 
           <LivingRoom />
 
           <Section id="round-trip" title="From the record to the TV">
             <Prose>
               <p>
-                Nobody has to touch a phone or a remote. Press <em>Play a record</em> to
+                So how does the TV know? The song makes a short trip, and nobody has to touch a phone or a remote. Press <em>Play a record</em> to
                 follow one song all the way through.
               </p>
             </Prose>
