@@ -504,6 +504,24 @@ describe("an act's own singer: Alison Moyet on a Yaz record", () => {
     expect(r.nights.map((n) => `${n.date} ${n.text}`)).toEqual(["2026-06-04 Alison Moyet · Club", "2017-09-11 Alison Moyet · Club", "2008-07-24 Yaz · Hall 1"]);
   });
 
+  it("shows the photos from her nights, newest first, each with who is in it and her place in the set", () => {
+    const photo = (u: string) => [{ u, fx: 0.5, fy: 0.5 }];
+    const own = yaz(["both"], ["2008-07-24"]);
+    own.nights[0].photos = photo("/yaz.jpg");
+    const r = play(own, [{ ...moyet("2017-09-11"), at: [6, 24], photos: photo("/a.jpg") }, { ...moyet("2026-06-04"), photos: photo("/b.jpg") }]);
+    expect(r.photos.map((p) => [p.url.split("/").pop(), p.artist, p.song])).toEqual([
+      ["b.jpg", "Alison Moyet", undefined],
+      ["a.jpg", "Alison Moyet", "Song 6 of 24 that night"],
+      ["yaz.jpg", "Yaz", undefined],
+    ]);
+  });
+
+  it("counts the nights past four on either side", () => {
+    const r = play(yaz(Array(5).fill("both"), [1, 2, 3, 4, 5].map((n) => `200${n}-01-01`)), [1, 2, 3, 4, 5, 6].map((n) => moyet(`201${n}-01-01`)));
+    expect(r).toMatchObject({ count: { n: 11 }, moreNights: 7 });
+    expect(r.nights.map((n) => n.date)).toEqual(["2016-01-01", "2015-01-01", "2014-01-01", "2013-01-01"]);
+  });
+
   it("splits the household over all the nights, and keeps to three lines", () => {
     const r = play(yaz(["both"], ["2008-07-24"]), [moyet("2017-09-11", "wife"), coverRow("both", "2018-01-01")], NAMES);
     expect(r.count?.n).toBe(2);

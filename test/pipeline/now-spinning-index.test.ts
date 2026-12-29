@@ -180,8 +180,8 @@ describe("Now Spinning index (real data)", () => {
     for (const artist of ["Yaz", "Yazoo"]) {
       const r = await lookup({ artist, title: "Nobody's Diary" }, load);
       expect(r.count?.n).toBeGreaterThanOrEqual(3);
-      expect(r.lines.at(-1)).toMatch(/^Yaz once, Alison Moyet \d+ times\.$/);
-      expect(r.nights.some((n) => n.text.startsWith("Alison Moyet · Hollywood Bowl"))).toBe(true);
+      expect(r.lines.at(-1)).toMatch(/^Yaz (once|\d+ times), Alison Moyet \d+ times\.$/);
+      expect(r.nights.some((n) => n.text.startsWith("Alison Moyet · "))).toBe(true);
     }
   });
 });

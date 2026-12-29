@@ -417,7 +417,8 @@ Checked in this order. Headlines are the mock's; all were run against the real a
 | 7 | `unknown` | The index couldn't be loaded, or the act's name can't be looked up in it | Song, artist and Shazam's album, and which of the two it was. Nothing about the archive's history. | none |
 
 **An act's own singer (added after the mock).** Alison Moyet was Yaz's singer and plays Yaz songs
-under her own name, so on a Yaz record her nights count as hearing the song live. "Nobody's Diary"
+under her own name, so when Yaz played the song too, her nights count as hearing it live. (If Yaz
+didn't, the screen is `seen-cover`, as for any other act.) "Nobody's Diary"
 says "We've heard this one live 3 times.", then "Yaz once, Alison Moyet 2 times.", and the list
 names who played each night. `OWN_SINGER` in `identify.ts` holds the pair. Every other pair of
 acts, Vince Clarke's Erasure included, still gets "Y played it too."
