@@ -367,11 +367,15 @@ async function fetchSetlistFromAPI(
  * 404 (no results) on every run, so the Pavilion Theatre night (2026-09-16) never had the
  * headliner's set — while 1984 and 1985, filed under "Thompson Twins", matched fine.
  *
+ * Peter Hook and the Light: setlist.fm spells it with an ampersand, and a search for the
+ * archive's "and" returned 404, so the Ace Hotel night (2022-09-09) had no headliner set.
+ *
  * Add an act here only when setlist.fm is known to list it under another name. The search
  * is still constrained by city and year, and the match by venue and date.
  */
 export const SETLISTFM_BILLINGS: Record<string, string[]> = {
   'Thompson Twins': ["Thompson Twins' Tom Bailey", 'Tom Bailey'],
+  'Peter Hook and the Light': ['Peter Hook & the Light'],
 }
 
 /** setlist.fm answers a search with no results as HTTP 404. */

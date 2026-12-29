@@ -78,6 +78,15 @@ describe('fetchSetlistUnderBillings', () => {
     expect(asked).toEqual(['Thompson Twins'])
   })
 
+  it('finds Peter Hook under the ampersand spelling setlist.fm uses', async () => {
+    const out = await fetchSetlistUnderBillings(
+      'Peter Hook and the Light',
+      (name) => (name === 'Peter Hook & the Light' ? Promise.resolve(found) : noResults()),
+      quiet,
+    )
+    expect(out).toBe(found)
+  })
+
   it('an act with no other billing is one request, and its 404 is thrown as before', async () => {
     await expect(fetchSetlistUnderBillings('Blancmange', noResults, quiet)).rejects.toThrow('404')
   })
