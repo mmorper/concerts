@@ -1,8 +1,8 @@
 {
   "id": "note-the-only-january-show-duran-duran-on-new-year-s-day",
   "kind": "note",
-  "hook": "I have gone to a show in only one January through 2026, and that was Duran Duran on January 1, 2017.",
-  "caption": "My wife and I saw Duran Duran at MGM National Harbor less than a month after it opened. The sound in the hall was mixed poorly, through no fault of the band, and I was disappointed.",
+  "hook": "Through January 2026 I had been to one January show, Duran Duran on New Year's Day 2017.",
+  "caption": "My wife is a Duran Duran fan and MGM National Harbor had been open less than a month, so we went out to a show on New Year's Day.",
   "beats": [],
   "shows": [
     "2017-01-01"
@@ -16,23 +16,23 @@
   "judgement": null,
   "proof": null,
   "unresolved": [
-    "\"I was disappointed\" is a feeling, and the brief does not give it. Say only what the brief says."
+    "Hook and caption edited by hand after the last run; they pass the code gates but the judge has not read them."
   ],
   "lengths": {
     "bluesky": {
-      "length": 197,
+      "length": 146,
       "limit": 300
     },
     "mastodon": {
-      "length": 371,
+      "length": 320,
       "limit": 500
     },
     "x": {
-      "length": 205,
+      "length": 154,
       "limit": 280
     },
     "instagram": {
-      "length": 360,
+      "length": 309,
       "limit": 2200
     }
   }
