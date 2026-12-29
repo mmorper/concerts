@@ -368,7 +368,6 @@ fires these itself.
   question's id: `opener`, `times-seen`, `most-seen`)
 - `how_it_works_film_played`, `how_it_works_film_completed` — The film at the top of a chapter: first play,
   and each time it reaches the end. `chapter`
-- `how_it_works_film_text_opened` — "Read what happens in the video" opened: `chapter`
 - `how_it_works_preview_played` — A song preview played in "The sound": `chapter`, `artist`, `track`
 - `how_it_works_deep_link_clicked` — An "Open →" link in "Where it all lands": `chapter`, `panel`
 
