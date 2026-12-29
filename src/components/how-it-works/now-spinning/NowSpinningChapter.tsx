@@ -33,9 +33,6 @@ function LivingRoom() {
           style={{ borderRadius: 16, border: '1px solid var(--hiw-panel-line)' }}
         />
       </picture>
-      <figcaption className="hiw-figcaption mt-3 px-1">
-        Our turntable and TV, with Royal Blood’s “Out of the Black” playing.
-      </figcaption>
     </motion.figure>
   )
 }
@@ -70,8 +67,8 @@ export function NowSpinningChapter() {
           <div className="mt-12">
             <Prose>
               <p>
-                The video is animated, but the setup is real. Here it is in our living room, with a Royal Blood record
-                playing. The TV has named the song and found the three nights we heard them play it.
+                This is Now Spinning in our living room. We put on a Royal Blood record, and the TV showed the three
+                nights we’ve heard “Out of the Black” live.
               </p>
             </Prose>
           </div>
