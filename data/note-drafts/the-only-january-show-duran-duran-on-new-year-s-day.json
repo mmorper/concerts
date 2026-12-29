@@ -1,0 +1,27 @@
+{
+  "id": "the-only-january-show-duran-duran-on-new-year-s-day",
+  "headline": "My one January show, Duran Duran on New Year's Day",
+  "body": "Through January 2026, the only show I have been to in any January is Duran Duran at MGM National Harbor on New Year's Day 2017. I have no explanation for the empty ones.\n\nMy wife is a Duran Duran fan, and it was the third time the two of us had seen them. We also went to get a look at the venue, which had opened a little over three weeks before. The band had played there on New Year's Eve too, so we were at their second night. The sound mix in the room was badly off, and that disappointed me in a place we had come partly to see. I don't put it on the band.",
+  "shows": [
+    "2017-01-01"
+  ],
+  "status": "published",
+  "passed": true,
+  "writtenOn": "2026-12-28",
+  "writer": "claude-fable-5-2",
+  "judge": "claude-opus-5-5",
+  "revisions": 2,
+  "judgement": {
+    "scores": {
+      "worthTelling": 4,
+      "wasThere": 4,
+      "plain": 4,
+      "faithful": 5
+    },
+    "mustFix": [],
+    "summary": "Every statement checks out against the brief. The draft gets the third time with his wife right (2003, 2008, 2017) and the dates for the opening and the second night right. It tells the sound complaint in his own terms without copying the memory or faulting the band. Minor polish is optional: \"the empty ones\" could say \"the other Januaries\", and \"in a place we had come partly to see\" leans slightly toward phrasing, but neither blocks publication."
+  },
+  "proof": [],
+  "unresolved": [],
+  "approvedOn": "2026-12-28"
+}

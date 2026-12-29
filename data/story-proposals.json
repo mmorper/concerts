@@ -734,7 +734,7 @@
     {
       "id": "the-only-january-show-duran-duran-on-new-year-s-day",
       "title": "The only January show, Duran Duran on New Year's Day",
-      "finding": "Only one show in my archive falls in January: Duran Duran at MGM National Harbor on January 1, 2017.",
+      "finding": "Only one show in my archive falls in January: Duran Duran at MGM National Harbor on January 1, 2017. That count covers every January through January 2026; the next January has not started.",
       "shows": [
         "2017-01-01"
       ],
@@ -746,8 +746,20 @@
       "toCheck": [
         "Whether Duran Duran also played MGM National Harbor the night before, on New Year's Eve 2016"
       ],
-      "status": "proposed",
-      "proposedOn": "2026-12-21"
+      "status": "written",
+      "proposedOn": "2026-12-21",
+      "checked": [
+        {
+          "fact": "Duran Duran also played MGM National Harbor the night before, on New Year's Eve, December 31, 2016, so January 1 was their second night there and not the first show at the venue.",
+          "source": "https://duranduran.com/tour-archive/",
+          "label": "Duran Duran's tour archive"
+        },
+        {
+          "fact": "MGM National Harbor opened to the public on December 8, 2016, a little over three weeks before this show.",
+          "source": "https://dc.eater.com/2016/12/8/13889198/mgm-national-harbor-casino-restaurants-opening",
+          "label": "Eater DC on the opening of MGM National Harbor"
+        }
+      ]
     },
     {
       "id": "bandits-of-the-acoustic-revolution-then-streetlight-manifest",
