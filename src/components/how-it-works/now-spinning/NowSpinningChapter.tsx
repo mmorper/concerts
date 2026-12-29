@@ -61,7 +61,7 @@ export function NowSpinningChapter() {
           <Section id="round-trip" title="From the record to the TV">
             <Prose>
               <p>
-                It takes five steps, and nobody has to touch a phone or a remote. Press <em>Play a record</em> to
+                Nobody has to touch a phone or a remote. Press <em>Play a record</em> to
                 follow one song all the way through.
               </p>
             </Prose>
@@ -70,7 +70,7 @@ export function NowSpinningChapter() {
             </Wide>
             <Prose>
               <p>
-                Here is each step in plain words. If you’d like the engineering, open <em>Under the hood</em>.
+                Now each part in plain words, in the order it happens. If you’d like the engineering, open <em>Under the hood</em>.
               </p>
             </Prose>
           </Section>
@@ -92,12 +92,11 @@ export function NowSpinningChapter() {
                   </li>
                   <li>
                     <strong>Only when the turntable is on.</strong> Every 5 seconds the Pi asks the receiver over the
-                    home network which input it is using. It listens only when that’s the turntable.
+                    home network which input it is using. It listens when the receiver is on and set to the turntable.
                   </li>
                   <li>
                     <strong>Spotting a new song.</strong> Four seconds of silence is the gap between two songs. The Pi
-                    also checks again every 30 seconds. To replace a song already on screen, two checks in a row must
-                    agree, so the screen never flips between guesses.
+                    also checks again every 30 seconds. If a check names a different song mid-music, a second one must agree, so the screen never flips between guesses.
                   </li>
                 </ul>
               </Hood>
@@ -120,7 +119,7 @@ export function NowSpinningChapter() {
                 <li>
                   <strong>The software.</strong> <code>shazamio</code>, an unofficial Python library for Shazam, makes
                   the fingerprint on the Pi. The request holds the fingerprint, the clip’s length, a time zone and a
-                  timestamp, and no audio. I checked the library’s source code to confirm this.
+                  timestamp, and no audio. I checked the library’s source code to confirm this. If Shazam changes how it works, recognition stops until the library catches up.
                 </li>
                 <li>
                   <strong>Nothing is saved.</strong> Each 12-second clip stays in memory just long enough to make the
@@ -139,8 +138,7 @@ export function NowSpinningChapter() {
             <Prose>
               <p>
                 Now that the song has a name, the Pi asks my concert archive: have we heard this one live? The archive
-                looks through the setlists from our concerts, opening acts included, and finds every night the song
-                was played.
+                looks through the setlists from our concerts, opening acts included, and finds every setlist with that song on it.
               </p>
             </Prose>
             <div className="mt-6">
@@ -149,7 +147,7 @@ export function NowSpinningChapter() {
                   Shazam might say “Everything Counts (Remastered 2006)” where the setlist says “Everything Counts”, so
                   the archive tidies both names the same way before comparing them. This runs the real lookup:
                 </p>
-                <div className="my-4">
+                <div className="my-4 -mx-3 sm:mx-0">
                   <Memory />
                 </div>
                 <ul>
@@ -175,8 +173,7 @@ export function NowSpinningChapter() {
             <Prose>
               <p>
                 The TV shows the song, the album and the nights we heard it, with my photos from those nights when I
-                have some. Some of our concerts have no setlist, so it never claims more than it knows. Pick a
-                record to see its answer.
+                have some. Some of our concerts have no setlist, so it never claims more than it knows. When only one of us was there, it says that too. Pick a record to get its answer live from the archive.
               </p>
             </Prose>
             <Wide>
@@ -213,14 +210,14 @@ export function NowSpinningChapter() {
                   The Pi checks in with the archive every minute while a record plays. If it stops checking in, because
                   it lost power for example, the archive clears the screen itself after three minutes.
                 </p>
-                <div className="my-4">
+                <div className="my-4 -mx-3 sm:mx-0">
                   <Heartbeat />
                 </div>
                 <ul>
                   <li>
                     <strong>Switching back.</strong> The Pi waits 15 minutes if the needle was lifted, long enough to
                     find the next record, or an hour if it was left on the record. It can tell which by the sound: a
-                    needle in the silent groove at the end of a side is louder than no needle at all.
+                    needle in the silent groove at the end of a side is louder than no needle at all. To watch TV sooner, we switch the receiver by hand.
                   </li>
                 </ul>
               </Hood>

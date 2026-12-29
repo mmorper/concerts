@@ -49,17 +49,17 @@ const WORDINGS: { id: SeenWording; when: string; says: string }[] = [
   { id: 'maybe', when: 'At least one concert has no setlist.', says: 'Say so, and don’t say “never heard.”' },
 ]
 
-/** Why the screen says what it says, in one line. */
+/** Why the screen says what it says, in one line. No "we": some nights were only one of us, and the screen says so. */
 const WHY: Record<Exclude<RungId, 'seen'> | SeenWording, string> = {
   unknown: 'The archive didn’t answer just now, so the TV shows only the song. It doesn’t guess.',
-  heard: 'We heard this band play it, so the TV says how many times and lists the nights.',
-  'seen-cover': 'We saw this band, but heard someone else play this song. The TV says who.',
-  near: 'We saw this band, and a similar title is on a setlist. The TV names it and leaves it there.',
-  never: 'We saw this band, and we have the setlist from every one of those concerts. The song isn’t on any of them, so the TV can say never.',
-  maybe: 'We saw this band, but at least one concert has no setlist. The song might have been played that night, so the TV doesn’t say never.',
-  'cover-of-this': 'We never saw this band, but we heard someone else play this song. The TV says who, and when.',
-  covers: 'We never saw this band, but we heard other bands play some of their songs.',
-  none: 'We never saw this band, or heard anyone else play their songs. So far.',
+  heard: 'The song is on this band’s setlists in the archive, so the TV says how many times and lists the nights.',
+  'seen-cover': 'It isn’t on this band’s setlists, but it is on someone else’s. The TV says whose.',
+  near: 'A similar title is on one of this band’s setlists. The TV names it and leaves it there.',
+  never: 'The archive has a setlist for every one of this band’s concerts. The song isn’t on any of them, so the TV can say never.',
+  maybe: 'At least one of this band’s concerts has no setlist in the archive. The song might have been played that night, so the TV doesn’t say never.',
+  'cover-of-this': 'This band isn’t in the archive, but someone else played this song. The TV says who, and when.',
+  covers: 'This band isn’t in the archive, but other bands have played some of their songs.',
+  none: 'This band isn’t in the archive, and none of their songs are on anyone else’s setlist.',
 }
 
 export function HonestyLadder() {
@@ -104,14 +104,14 @@ export function HonestyLadder() {
         ))}
       </div>
 
-      {/* The screen's space is kept while the archive is asked, so the page doesn't jump. */}
-      <div className="mt-5">{track ? <TvScreen key={sel} track={track} /> : <div style={{ aspectRatio: '16 / 9' }} />}</div>
+      {/* The screen's space, and on phones its words', is kept while the archive is asked, so the page doesn't jump. */}
+      <div className="mt-5">{track ? <TvScreen key={sel} track={track} /> : <div className="pb-[104px] sm:pb-0"><div style={{ aspectRatio: '16 / 9' }} /></div>}</div>
 
       <figcaption
         id="ladder-cap"
-        className="font-sans mt-4"
+        className="font-sans mt-4 min-h-[6.2em] sm:min-h-[3.1em]"
         aria-live="polite"
-        style={{ fontSize: 15.5, lineHeight: 1.55, minHeight: '3.1em', color: 'var(--hiw-ink-2)' }}
+        style={{ fontSize: 15.5, lineHeight: 1.55,  color: 'var(--hiw-ink-2)' }}
       >
         {hit ? (
           <>
@@ -204,7 +204,7 @@ function TvScreen({ track }: { track: Track }) {
         />
       </div>
       {/* The screen's words, readable on a phone (where the TV is too small) and by a screen reader. */}
-      <div className="mt-3 sm:sr-only">
+      <div className="mt-3 min-h-[92px] sm:min-h-0 sm:sr-only">
         <p className="font-sans" style={{ fontSize: 15, lineHeight: 1.5, color: 'var(--hiw-ink-2)' }}>
           <span style={{ color: 'var(--hiw-ink)', fontWeight: 600 }}>
             {track.title}, {track.artist}.

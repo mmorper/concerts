@@ -123,7 +123,7 @@ export function Heartbeat() {
   const S = SCENARIOS[scenario]
 
   const W = 1000
-  const fs = narrow ? 30 : 14
+  const fs = narrow ? 36 : 19
   const laneGap = narrow ? 150 : 96
   const top = narrow ? 70 : 44
   const lanes = [top, top + laneGap, top + laneGap * 2]
@@ -230,7 +230,7 @@ export function Heartbeat() {
                   ) : (
                     <circle cx={x} cy={y} r={e.kind === 'track' ? r : r * 0.75} fill={e.kind === 'track' ? color : '#0a0e26'} stroke={color} strokeWidth={narrow ? 3 : 2} />
                   )}
-                  {e.n && <Marker x={x} y={y + r + (narrow ? 34 : 22)} n={e.n} r={narrow ? 17 : 10} fs={fs * 0.85} />}
+                  {e.n && <Marker x={x} y={y + r + (narrow ? 34 : 22)} n={e.n} r={narrow ? 21 : 13} fs={fs * 0.85} />}
                 </g>
               )
             })}
