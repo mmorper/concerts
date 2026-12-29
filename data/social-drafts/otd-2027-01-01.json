@@ -18,19 +18,19 @@
   "unresolved": [],
   "lengths": {
     "bluesky": {
-      "length": 196,
+      "length": 188,
       "limit": 300
     },
     "mastodon": {
-      "length": 370,
+      "length": 362,
       "limit": 500
     },
     "x": {
-      "length": 191,
+      "length": 183,
       "limit": 280
     },
     "instagram": {
-      "length": 359,
+      "length": 351,
       "limit": 2200
     }
   },
