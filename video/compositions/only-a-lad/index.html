@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8"><title>Only a Lad</title>
+<style>
+@font-face{font-family:P;font-weight:700;src:url(../now-spinning/fonts/PlayfairDisplay-Bold.ttf)}
+@font-face{font-family:P;font-style:italic;src:url(../now-spinning/fonts/PlayfairDisplay-MediumItalic.ttf)}
+@font-face{font-family:S;src:url(../now-spinning/fonts/SourceSans3-SemiBold.ttf)}
+@font-face{font-family:S;font-weight:700;src:url(../now-spinning/fonts/SourceSans3-Bold.ttf)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff6ee;font-family:S}
+body>*,.t>*{position:absolute}
+.p{height:1920px;top:0;display:none}
+#vid{inset:0;width:1080px;height:1920px;transform-origin:50% 22%}
+#g{inset:0;background:linear-gradient(transparent 36%,rgba(6,4,8,.82) 55% 68%,rgba(6,4,8,.55) 90%)}
+.t{inset:0;display:none}
+/* Words stay inside x 65-1015, y 269-1248: Instagram's own buttons and caption cover the rest. */
+.k{left:80px;font-weight:700;font-size:34px;letter-spacing:.14em;color:#ffae7a}
+h1{left:80px;right:70px;font:700 100px/1.08 P}
+.m{left:80px;font-size:44px}
+.w{display:inline-block}
+.c{left:0;right:0;text-align:center}
+</style>
+<img id=vid>
+<img class=p id=p3 src=../../../public/images/shows/2026-09-14-danny-elfman-03.jpg><img class=p id=p4 src=../../../public/images/shows/2026-09-14-danny-elfman-04.jpg><img class=p id=p5 src=../../../public/images/shows/2026-09-14-danny-elfman-05.jpg><img class=p id=p6 src=../../../public/images/shows/2026-09-14-danny-elfman-06.jpg><img class=p id=p7 src=../../../public/images/shows/2026-09-14-danny-elfman-07.jpg><img class=p id=p8 src=../../../public/images/shows/2026-09-14-danny-elfman-08.jpg>
+<div id=g></div>
+<div class=t id=t1><h1 style="top:890px"><span class=w>My</span> <span class=w>wife</span> <span class=w>saw</span><br><span class=w>Oingo</span> <span class=w>Boingo</span><br><span class=w>twice</span> <span class=w>in</span> <span class=w>the</span> <span class=w>’80s.</span></h1></div>
+<div class=t id=t2><h1 style="top:1010px;font-size:132px"><span class=w>I</span> <span class=w>never</span> <span class=w>did.</span></h1></div>
+<div class=t id=t3><div class=k style="top:930px">SEPTEMBER 14, 2026</div><h1 style="top:970px;font-size:112px"><span class=w>Danny</span> <span class=w>Elfman,</span></h1><h1 style="top:1088px;font:italic 80px/1.1 P"><span class=w>their</span> <span class=w>singer</span></h1><div class=m style="top:1200px;font-size:40px">The Fillmore, Silver Spring, Maryland</div></div>
+<div class=t id=t4><h1 style="top:930px;font-size:92px"><span class=w>He</span> <span class=w>played</span> <span class=w>nine</span><br><span class=w>Oingo</span> <span class=w>Boingo</span> <span class=w>songs.</span></h1><div class=m style="top:1158px">This one is “Only a Lad.”</div></div>
+<div class=t id=t5><h1 class=c style="left:0;right:0;top:905px;font-size:84px">Morperhaus<br>Concert Archives</h1><div class="c" style="top:1118px;font-size:42px;color:#ffae7a">concerts.morperhaus.org</div></div>
+<script>
+// render.mjs calls draw(t) once per frame. t is seconds into the clip. The sound is the film's own from FROM on, and the picture
+// uses the same clock, so they can't drift apart.
+// The song runs at 98 beats a minute; U is two beats, and every cut lands on one.
+const FROM=4.86, U=1.2245, u=n=>.05+n*U;
+const FILM=u(6), BURST=u(20), BACK=u(24), END=u(32);
+const $=id=>document.getElementById(id), cl=x=>Math.max(0,Math.min(1,x)), out=x=>1-(1-cl(x))**3, ease=x=>(x=cl(x),x*x*(3-2*x));
+const words=(el,t,at)=>el.querySelectorAll('.w').forEach((w,i)=>{const p=out((t-at-i*.09)/.45);w.style.opacity=p;w.style.transform=`translateY(${(1-p)*26}px)`});
+// photo: from, to, left offset at full height, zoom centre, zoom from/to, dim
+const P=[['p7',-1,u(4),-190,'53% 28%',1,1.07,1],['p8',u(4),FILM,-190,'50% 26%',1.12,1.02,1],
+['p4',BURST,u(21),-160,'48% 25%',1.02,1.07,1],['p5',u(21),u(22),-190,'50% 22%',1.02,1.07,1],['p6',u(22),u(23),-190,'50% 25%',1.02,1.07,1],['p3',u(23),BACK,-90,'50% 20%',1.02,1.07,1],
+['p7',END,99,-190,'53% 28%',1.07,1.12,.5]];
+const T=[['t1',.0,u(4),-.3],['t2',u(4),FILM,u(4)],['t3',FILM,u(11),FILM+.1],['t4',u(12),u(17),u(12)],['t5',END,99,END]];
+async function draw(t){
+  document.querySelectorAll('.p,.t').forEach(e=>e.style.display='none');
+  let photo=false;
+  for(const [id,a,b,x,o,z0,z1,dim] of P) if(t>=a-.001&&t<b-.001){photo=true;const e=$(id),k=(t-Math.max(a,0))/(Math.min(b,43.2)-Math.max(a,0));
+    const hit=a>0?.03*Math.exp(-9*(t-a)):0;
+    e.style.cssText=`display:block;left:${x}px;transform-origin:${o};transform:scale(${z0+(z1-z0)*k+hit});filter:brightness(${dim*(1+(a>0?.5*Math.exp(-14*(t-a)):0))})`}
+  $('vid').style.display=photo?'none':'block';
+  if(!photo){$('vid').src=`.work/film/${String(Math.round(t*30)+1).padStart(4,'0')}.jpg`;await $('vid').decode();
+    $('vid').style.transform=`scale(${t<BURST?1.0+.06*(t-FILM)/(BURST-FILM):1.12-.06*(t-BACK)/(END-BACK)})`}
+  let g=0;
+  for(const [id,a,b,at] of T) if(t>=a-.001&&t<b-.001){const e=$(id);e.style.display='block';const last=id=='t3'||id=='t4';
+    const o=last?1-ease((t-b+.4)/.4):1; e.style.opacity=o; words(e,t,at);
+    e.querySelectorAll('.k,.m').forEach(m=>m.style.opacity=ease((t-at-.35)/.4));
+    g=Math.max(g,last?o*ease((t-a)/.4):1)}
+  $('g').style.opacity=g;
+}
+</script>
