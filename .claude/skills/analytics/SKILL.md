@@ -362,8 +362,8 @@ fires these itself.
 - `how_it_works_diagram_mode_changed` — The Simple / Under the hood toggle: `chapter`, `diagram`, `mode`
 - `how_it_works_diagram_step` — A Fingerprint step chosen by hand: `chapter`, `diagram`, `step` (1–4)
 - `how_it_works_example_selected` — An example picked in a chapter: `chapter`, `example`, `surface`.
-  Surfaces: `chip` (the Honesty Ladder's records, or the concerts in "A row in a spreadsheet"), `hint`
-  (the ladder's "Now try …" line), `map`, `sound`, `setlist` (those steps' pickers), `lands` (a
+  Surfaces: `chip` (the Honesty Ladder's records, or the concerts in "A row in a spreadsheet"),
+  `map`, `sound`, `setlist` (those steps' pickers), `lands` (a
   concert chosen in "Where it all lands") and `ask` (an "Ask it for real" button; `example` is the
   question's id: `opener`, `times-seen`, `most-seen`)
 - `how_it_works_film_played`, `how_it_works_film_completed` — The film at the top of a chapter: first play,

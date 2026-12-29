@@ -105,7 +105,7 @@ export function HonestyLadder() {
       </div>
 
       {/* The screen's space, and on phones its words', is kept while the archive is asked, so the page doesn't jump. */}
-      <div className="mt-5">{track ? <TvScreen key={sel} track={track} /> : <div className="pb-[104px] sm:pb-0"><div style={{ aspectRatio: '16 / 9' }} /></div>}</div>
+      <div className="relative mt-5">{track ? <TvScreen key={sel} track={track} /> : <div className="pb-[104px] sm:pb-0"><div style={{ aspectRatio: '16 / 9' }} /></div>}</div>
 
       <figcaption
         id="ladder-cap"

@@ -20,7 +20,7 @@ export function FilmPlayer({ film }: { film: Film }) {
   }, [failed])
 
   return (
-    <div className="mt-8 lg:-mx-24">
+    <div className="relative mt-8 lg:-mx-24">
       <figure>
         <div className="hiw-film">
           <video
