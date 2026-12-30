@@ -37,8 +37,8 @@ keeps them:
 
 A few steps here can change the system that guide owns: `sudo` and home folder settings in step 3,
 firmware in step 4, and (rarely) `config.txt` in step 5. Each is marked **Record this in the Pi setup
-guide**, so that guide stays the full account of this machine. It already lists the log cap in
-step 5. Step 12 lists what Now Spinning itself adds.
+guide**, so that guide stays the full account of this machine. It already lists the log
+cap that step 5 here sets. Step 12 here lists what Now Spinning itself adds.
 
 **A widget watches Now Spinning.** The "Pi Health" widget, in the Unifi Administration project, shows
 whether Now Spinning is working. The Pi setup guide covers the status reporter behind it. The
@@ -178,7 +178,7 @@ running anything else as this user.
 System updates are covered by the Pi setup guide, under "Upgrades and maintenance". It also says
 whether automatic updates are on. Don't change that from here.
 
-**Before the first install,** run that guide's Pi OS update, then check the board's firmware, which
+**Before installing Now Spinning,** run that guide's Pi OS update, then check the board's firmware, which
 the guide has no steps for:
 
 ```bash
@@ -690,8 +690,9 @@ Within 5 minutes the page's `#debug` panel shows the listener online, with song 
 - [ ] A side longer than 15 minutes plays through without anything switching.
 
 **What Now Spinning adds to the shared Pi:** the `now-spinning` user (step 3) and service,
-`libportaudio2`, `/usr/local/bin/uv` (pinned), `/opt/now-spinning`, `/etc/now-spinning` and
-`/var/lib/now-spinning`. The Pi setup guide points here for this list, so keep it current.
+`/usr/local/bin/uv` (pinned), `/opt/now-spinning`, `/etc/now-spinning`, `/var/lib/now-spinning`, the
+code in `~/concerts`, and the packages `libportaudio2`, `git` and (step 6) `alsa-utils`, `sox` and
+`netcat-openbsd`. The Pi setup guide points here for this list, so keep it current.
 
 **Adding song recognition (4b) to a Pi that runs 4a.** Run the update below; nothing else is needed,
 since recognition is on unless `/etc/now-spinning/env` says `NS_RECOGNIZER=off`. Then:
