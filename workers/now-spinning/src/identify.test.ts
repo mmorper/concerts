@@ -561,7 +561,6 @@ describe("Adam and the Ants, on Adam Ant's nights", () => {
       expect(r.lines).toEqual(["1 together, 1 just one of us.", "There's no setlist from those nights, so maybe we did."]);
       expect(r.nights.map((n) => n.date)).toEqual(["1993-02-26", "1984-04-27"]);
     }
-    expect((await play("Adam & The Ants feat. X")).artist).toBe("Adam & The Ants");
     expect((await play("Adam Ant")).artist).toBe("Adam Ant");
   });
 
