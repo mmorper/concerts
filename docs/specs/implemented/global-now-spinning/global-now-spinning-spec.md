@@ -663,10 +663,10 @@ the Apple TV's identifier and address, the TV's MAC address (for Wake-on-LAN), a
 device. The file is readable by root only;
 systemd reads it (`EnvironmentFile=`) before it starts the service as its own user.
 
-**A shared Pi.** The Pi also runs the UniFi MCP servers, set up from their own runbook ("UniFi MCP
-on Raspberry Pi — Setup Guide", in the Unifi Administration project). They keep a view-only
-console password under `/home/unifi-mcp`. That password can sign in to the console directly and
-see the network and the cameras, so nothing of Now Spinning's may be able to read it:
+**A shared Pi.** The Pi also runs the UniFi MCP servers. The Pi itself is covered by the Pi setup
+guide: "UniFi MCP on Raspberry Pi — Setup Guide", kept in Mike's Unifi Administration project
+(private, so there is no link). Those servers keep a console password on the Pi that can see the
+network and the cameras, so nothing of Now Spinning's may be able to read it:
 - **Its own user.** The listener runs as the system user `now-spinning`: no login shell, no
   `sudo`, in the `audio` group, with its home at `/var/lib/now-spinning`.
 - **A sandboxed service.** `now-spinning.service` sets `User=now-spinning`, `NoNewPrivileges=yes`,
@@ -686,7 +686,7 @@ see the network and the cameras, so nothing of Now Spinning's may be able to rea
   `uv`, and installing must not build or run package code (`uv sync --frozen --no-build`).
 - **No open port.** The listener only makes outbound connections: to Shazam, the Worker, the
   receiver and the Apple TV.
-- **The operating system belongs to the UniFi runbook.** Never reflash the card for Now Spinning.
+- **The operating system belongs to the Pi setup guide.** Never reflash the card for Now Spinning.
 - **Other networks.** If the receiver or the Apple TV is on a different VLAN from the Pi, the
   firewall has to let the Pi reach it, and `pyatv` is given the Apple TV's address, because
   device discovery doesn't cross VLANs. Phase 0 checks 5 and 6b record what was needed.
@@ -861,13 +861,13 @@ which are paid but official, can replace it with a config change. Phase 0 check 
 
 **Running it.** Power the Pi from an outlet that stays on, because cutting power while it is
 writing can corrupt the card. The system log stays on the card with a size cap
-(`Storage=persistent`, `SystemMaxUse=64M`): the Pi holds credentials, so the record of SSH
-logins has to survive a reboot.
+(operations guide, step 5): the Pi holds credentials, so the record of SSH logins has to survive
+a reboot.
 
-**Updating is done on purpose,** as for the UniFi servers: pull the new code into
+**Updating is done on purpose:** pull the new code into
 `/opt/now-spinning`, rebuild the environment from the lockfile, restart the service. Nothing
 updates itself. Phase 4 adds the install, update and token-rotation steps to
-`docs/NOW_SPINNING_OPERATIONS.md`, which already covers preparing the Pi.
+`docs/NOW_SPINNING_OPERATIONS.md`, which already covers preparing the Pi for Now Spinning.
 
 ---
 
@@ -1047,11 +1047,11 @@ The simplest answer is a second Pi for the kiosk. On the shared Pi it would need
 - its own user for Chromium, which is third-party code and so can't run as `pi` or root
 - the display token kept off the command line, where every user on the Pi could read it,
   `unifi-mcp` included (a launch URL appears in the process list)
-- the compositor and Chromium recorded in the UniFi runbook, since they change its system
+- the compositor and Chromium recorded in the Pi setup guide, since they change its system
 
 The outline below is the original one.
 - A kiosk session on the Pi starts Chromium full screen on the display page at boot: no desktop,
-  no cursor, no screen blanking. The setup guide installs the no-desktop OS, so this adds a
+  no cursor, no screen blanking. The Pi setup guide installs the no-desktop OS, so this adds a
   minimal compositor (`cage` or `labwc`) and Chromium.
 - The display token reaches the page through a launch URL (`…/now-spinning#token=…`) kept in
   `/etc/now-spinning/env`, readable by root only, never in the repo.
@@ -1069,9 +1069,9 @@ the CanaKit 45 W USB-C power supply, the official active cooler and a 32 GB micr
 
 | Item | What it is | Notes |
 |---|---|---|
-| Computer | Raspberry Pi 5, 8 GB (`mh-unifi-now-playing`, `192.168.1.244`) | Shared with the UniFi MCP servers (see [A shared Pi](#pi-listener-now-spinningpi)). 8 GB is far more than both need: the listener is small, and those servers only run while a chat is using them. |
+| Computer | Raspberry Pi 5, 8 GB | Its name and address are in the Pi setup guide. Shared with the UniFi MCP servers (see [A shared Pi](#pi-listener-now-spinningpi)). 8 GB is far more than both need: the listener is small, and those servers only run while a chat is using them. |
 | Power | CanaKit 45 W USB-C supply (confirmed) | Underpowered Pis drop USB audio. Phase 0 check 1c confirms the Pi sees it as a 5 A supply. |
-| Storage | 32 GB microSD (confirmed), set up by the UniFi runbook | Raspberry Pi OS Lite, 64-bit. Never reflashed for Now Spinning. |
+| Storage | 32 GB microSD (confirmed) | Set up from the Pi setup guide. Never reflashed for Now Spinning. |
 | Cooling | Raspberry Pi 5 active cooler (confirmed); the case fan left unplugged | The active cooler is temperature-controlled and close to silent. Add the case fan only if the cabinet runs hot. |
 | TV | Samsung S95C 65" QD-OLED (already owned) | An OLED, so the display follows the [Screen care](#screen-care-the-tv-is-an-oled) rules. |
 | Display source | Apple TV 4K, 2026 (already owned) | Runs the Now Spinning tvOS app. Already the picture the TV shows while Phono plays. |
@@ -1351,6 +1351,9 @@ None open. Phase 0 (#688) is complete: every check it runs passed (check 7 is an
 
 ## Revision History
 
+- **2026-12-30: One source of truth for the shared Pi.** The Pi's name, address and operating system
+  are left to the Pi setup guide. No design change. Older entries below stay as written; where they
+  say "UniFi runbook", they mean that guide.
 - **2026-11-27, v1.12.0: Released in v7.0.0.** The spec moves to `docs/specs/implemented/`. The
   release went out before #697 was fully ticked, by the owner's decision; what remains, with the
   operator dashboard's listener line, is v7.0.x (see Release v7.0.0 above).
