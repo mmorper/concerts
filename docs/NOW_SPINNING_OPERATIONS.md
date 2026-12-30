@@ -1,8 +1,13 @@
-# Now Spinning: Raspberry Pi setup and operations
+# Now Spinning: setup and operations
 
-How to take the Raspberry Pi to a machine that hears the turntable and can identify songs, and to
-checking that it can drive the Apple TV. Parts 1–11 are everything Phase 0 needs. Part 12
-(installing the listener service) is filled in when Phase 4 builds the listener.
+How to take the shared Raspberry Pi to a machine that hears the turntable, identifies songs and
+drives the Apple TV, and how to find a problem later. Steps 1–11 are the Phase 0 checks. Step 12
+installs and updates the listener.
+
+**This guide covers Now Spinning only.** The Pi itself (its operating system, address, logins and
+system updates), the UniFi connection and the Pi status reporter are covered by the Pi setup guide:
+"UniFi MCP on Raspberry Pi — Setup Guide", kept in Mike's Unifi Administration project. It is private,
+so there is no link here. If the two disagree about the Pi, that guide is right.
 
 **Spec:** [`specs/implemented/global-now-spinning/global-now-spinning-spec.md`](specs/implemented/global-now-spinning/global-now-spinning-spec.md).
 Its Phase 0 table numbers the checks; this guide says which step covers which check.
@@ -10,39 +15,34 @@ Its Phase 0 table numbers the checks; this guide says which step covers which ch
 
 Commands are marked **Mac** (Terminal on your Mac), **Pi** (logged in to the Pi over SSH as
 `pi`) or **Pi (now-spinning)** (in a shell as the `now-spinning` user, which step 3 sets up).
-Anything in `<angle brackets>` is a value you fill in.
+Anything in `<angle brackets>` is a value you fill in. `<pi-ip>` is the Pi's fixed address, listed
+in the Pi setup guide under "Your setup at a glance".
 
 ---
 
 ## This Pi is shared
 
-The Pi is `mh-unifi-now-playing`, at `192.168.1.244`, with the admin user `pi`. It also runs the
-UniFi MCP servers, which have their own runbook: "UniFi MCP on Raspberry Pi — Setup Guide", in
-the Unifi Administration project. That runbook owns the operating system: the card, SSH and the
-fixed address.
+The Pi also runs the UniFi MCP servers, and the Pi setup guide owns the machine.
 
-The UniFi servers keep a console password on this Pi. It is a view-only account, but it can sign
-in to the console directly and see the network and the cameras. Three rules follow, and every
-step below keeps them:
+Those servers keep a UniFi console password on this Pi. Three rules follow, and every step below
+keeps them:
 
 - **Never reflash the card for Now Spinning.** It would wipe the UniFi servers. If the card
-  itself fails, rebuild from the UniFi runbook first, then return to step 3 here.
+  itself fails, rebuild from the Pi setup guide first, then return to step 3 here.
 - **Now Spinning runs as its own user, `now-spinning`.** That user can't log in and has no
   `sudo`, so it can't read the UniFi password. The `unifi-mcp` user can't read Now Spinning's
   token either.
 - **This project's third-party code never runs as `pi` or as root.** That means `shazamio`,
   `pyatv` and, later, the listener. `pi` can become root, and root can read everything.
 
-A few steps here do change the system the UniFi runbook owns: the new user in step 3, updates
-and firmware in step 4, the log settings and (rarely) `config.txt` in step 5. Each is marked
-**Record this in the UniFi runbook**, so that runbook stays the full account of this machine.
-Routine system updates and restarts are handled in the Unifi Administration project. This project
-looks after the Now Spinning code and its updates (step 12).
+A few steps here can change the system that guide owns: `sudo` and home folder settings in step 3,
+firmware in step 4, and (rarely) `config.txt` in step 5. Each is marked **Record this in the Pi setup
+guide**, so that guide stays the full account of this machine. It already lists the log cap in
+step 5. Step 12 lists what Now Spinning itself adds.
 
-**A widget watches Now Spinning.** The "Pi Health" widget, also in the Unifi Administration
-project, shows whether Now Spinning is working. A separate user on the Pi, `pi-health`, runs a
-status script for it. The script only reads; it changes nothing. The widget relies on three things
-from this project:
+**A widget watches Now Spinning.** The "Pi Health" widget, in the Unifi Administration project, shows
+whether Now Spinning is working. The Pi setup guide covers the status reporter behind it. The
+widget relies on three things from this project:
 
 - the service's name, `now-spinning.service`
 - the audio input's name, `Blackjack` (step 6)
@@ -56,8 +56,7 @@ a problem that isn't there.
 
 ## What you need
 
-- The Raspberry Pi 5 (8 GB) that already runs the UniFi servers, in its case with the active
-  cooler
+- The Raspberry Pi 5 that already runs the UniFi servers, in its case with the active cooler
 - Its CanaKit 45 W USB-C power supply. Step 5 checks that the Pi sees it as a 5 A supply: the
   Blackjack draws its power from the Pi.
 - Mackie Onyx Blackjack, its USB-A → USB-B cable, and the dual RCA → dual 1/4" cable
@@ -100,33 +99,28 @@ Skip this step if the Pi is already assembled and running.
 
 ---
 
-## 2. The operating system: already done
+## 2. The operating system: in the Pi setup guide
 
-The UniFi runbook's Step 2 set the Pi up: Raspberry Pi OS Lite (64-bit), wired Ethernet, SSH with
-keys only and password logins off, and a fixed address on the main network. Nothing to do here.
-
-Don't repeat that setup from this guide, and don't reflash (see
-[This Pi is shared](#this-pi-is-shared)).
+Step 2 of the Pi setup guide sets up the operating system, the network and SSH. Nothing to do here,
+and don't reflash (see [This Pi is shared](#this-pi-is-shared)).
 
 ---
 
-## 3. Log in, check the basics, and create the Now Spinning user
+## 3. Log in, check that users are kept apart, and create the Now Spinning user
 
 **Log in from the Mac:**
 
 ```bash
 # Mac
-ssh pi@192.168.1.244
+ssh pi@<pi-ip>
 ```
 
-You should land at the prompt `pi@mh-unifi-now-playing:~ $`.
+The prompt should start with `pi@`.
 
-**Check the basics.** Each line should print what its comment says:
+**Check that users are kept apart.** Each line should print what its comment says:
 
 ```bash
 # Pi
-uname -m                                             # aarch64
-sudo sshd -T | grep -i '^passwordauthentication'     # passwordauthentication no
 sudo stat -c '%A %U %n' /home/*                      # drwx------ for /home/unifi-mcp and /home/pi
 sudo -l | grep -o use_pty                            # use_pty
 ```
@@ -139,7 +133,7 @@ sudo -l | grep -o use_pty                            # use_pty
   listing it, so the line can print nothing when the setting is already on. Adding it again
   does no harm.
 
-**Record this in the UniFi runbook** if you changed either one.
+**Record this in the Pi setup guide** if you changed either one.
 
 **Create the Now Spinning user.** It has no password and no login shell, and it isn't in the
 `sudo` group. The `audio` group lets it hear the Blackjack:
@@ -151,9 +145,6 @@ sudo usermod -aG audio now-spinning
 sudo chmod 700 /var/lib/now-spinning
 ```
 
-**Record this in the UniFi runbook:** a second service user, `now-spinning`, with no login and
-no `sudo`.
-
 **Open a shell as that user.** Steps 8 and 10 run their commands there:
 
 ```bash
@@ -162,7 +153,7 @@ sudo -H -u now-spinning bash
 cd                                 # to its home, /var/lib/now-spinning
 ```
 
-The prompt changes to `now-spinning@mh-unifi-now-playing`. Type `exit` to return to `pi`.
+The prompt now starts with `now-spinning@`. Type `exit` to return to `pi`.
 From that shell, check that it really can't reach the UniFi files or use `sudo`:
 
 ```bash
@@ -182,15 +173,22 @@ running anything else as this user.
 
 ---
 
-## 4. Update everything (Pi)
+## 4. System updates (Pi)
+
+System updates are covered by the Pi setup guide, under "Upgrades and maintenance". It also says
+whether automatic updates are on. Don't change that from here.
+
+**Before the first install,** run that guide's Pi OS update, then check the board's firmware, which
+the guide has no steps for:
 
 ```bash
 # Pi
-sudo apt update && sudo apt full-upgrade -y
 sudo rpi-eeprom-update            # shows whether the board's firmware is current
 sudo rpi-eeprom-update -a         # only if the line above says an update is available
 sudo reboot
 ```
+
+**Record this in the Pi setup guide** if you updated the firmware.
 
 Wait a minute and SSH in again. Then check the clock, since recognition and logs rely on it:
 
@@ -199,11 +197,8 @@ Wait a minute and SSH in again. Then check the clock, since recognition and logs
 timedatectl          # "System clock synchronized: yes" and your time zone
 ```
 
-**Automatic updates are off for now, on purpose.** Don't install `unattended-upgrades`. System
-updates, security patches included, are run by hand from the Unifi Administration project. A
-reboot is safe for the UniFi servers: they only run while a chat is using them.
-
-**Record this in the UniFi runbook:** the date of this upgrade and any firmware update.
+**After any later update or restart,** once step 12 is done, check that Now Spinning came back with
+`systemctl status now-spinning`.
 
 ---
 
@@ -222,7 +217,7 @@ If `max_current` isn't 5000, the Pi didn't recognise the supply as 5 A. Check th
 the kit's supply, not a phone charger. If you're sure the label says **5 V / 5 A**, you can add
 `usb_max_current_enable=1` on its own line at the end of `/boot/firmware/config.txt` and reboot.
 Never do that with a weaker supply: the Pi would draw more than the supply can give.
-**Record this in the UniFi runbook** if you add that line.
+**Record this in the Pi setup guide** if you add that line.
 
 **Temperature.**
 
@@ -246,9 +241,6 @@ sudo systemctl restart systemd-journald
 
 An earlier version of this guide kept logs in memory (`Storage=volatile`), which lost them at
 each reboot. If you ran that step, this one replaces it: it writes the same file.
-
-**Record this in the UniFi runbook:** the system log is capped at 64 MB, by
-`/etc/systemd/journald.conf.d/now-spinning.conf`.
 
 **Plug the Pi into an outlet that stays on,** not a switched strip that cuts with the
 receiver. Cutting power while the Pi is writing can corrupt the card. To turn it off on
@@ -344,7 +336,7 @@ sox ~/level-test.wav -n stats 2>&1 | grep -E "Pk lev dB|RMS lev dB"
 
 ```bash
 # Mac: copy it over and play it
-scp pi@192.168.1.244:level-test.wav ~/Desktop/
+scp pi@<pi-ip>:level-test.wav ~/Desktop/
 ```
 
 `Pk lev dB` is the peak, first for both channels together, then left, then right. The `scp`
@@ -366,7 +358,7 @@ sudo -H -u now-spinning bash
 cd
 ```
 
-Paste nothing else until the prompt reads `now-spinning@mh-unifi-now-playing`. If you paste the
+Paste nothing else until the prompt starts with `now-spinning@`. If you paste the
 switch and the installs as one block and the switch fails (`sudo: unknown user now-spinning`
 means step 3 was skipped), the installs run as `pi`. If that happens, remove what they put in
 `pi`'s home, create the user (step 3), and start this step again:
@@ -378,10 +370,9 @@ rm -f ~/.local/bin/uv ~/.local/bin/uvx ~/.local/bin/env ~/.local/bin/env.fish
 sed -i '/\.local\/bin\/env/d' ~/.profile ~/.bashrc     # the lines the uv installer added
 ```
 
-**Install a test environment.** It uses `uv` and Python 3.13, the same tools as the UniFi
-servers. `uv` and its Python install into this user's home only, and they are for these tests
-only: step 11 deletes them. The real listener gets a separate copy that root owns, so nothing
-this user can change is ever run by root.
+**Install a test environment.** It uses `uv` and Python 3.13. Both install into this user's
+home only, and they are for these tests only: step 11 deletes them. The real listener gets a
+separate copy that root owns, so nothing this user can change is ever run by root.
 
 ```bash
 # Pi (now-spinning)
@@ -453,7 +444,7 @@ that matched, add a file name to the command and copy the file to your Mac:
 ```
 ```bash
 # Mac
-scp pi@192.168.1.244:/tmp/shazam-sample.json ~/Desktop/
+scp pi@<pi-ip>:/tmp/shazam-sample.json ~/Desktop/
 ```
 
 Attach it to issue #688. It names the song you were playing and nothing else about you.
@@ -474,7 +465,7 @@ standby. Find its IP address in its Network Information menu, or in the router's
 and give it a fixed address in UniFi.
 
 **If the receiver is on a different network from the Pi** (the IoT VLAN, say), the commands
-below time out until a firewall rule lets `192.168.1.244` reach it. The UniFi MCP can tell you
+below time out until a firewall rule lets the Pi's address reach it. The UniFi MCP can tell you
 which network the receiver is on. Note what you find, and any rule you add, on #688.
 
 ```bash
@@ -546,7 +537,7 @@ discovery doesn't cross VLANs.
 - If that finds it, add `--scan-hosts <apple-tv-ip>` to **every** `atvremote` command in this
   step, straight after `atvremote`. Each command looks the Apple TV up again, so `pair` and the
   rest fail without it.
-- If that also finds nothing, a firewall rule is blocking `192.168.1.244`.
+- If that also finds nothing, a firewall rule is blocking the Pi's address.
 
 Note the Apple TV's network, and any rule you add, on #688.
 
@@ -698,8 +689,9 @@ Within 5 minutes the page's `#debug` panel shows the listener online, with song 
   Apple TV input and stays in standby.
 - [ ] A side longer than 15 minutes plays through without anything switching.
 
-**Record this in the UniFi runbook:** the `now-spinning` service, `libportaudio2`,
-`/usr/local/bin/uv` (pinned), `/opt/now-spinning` and `/etc/now-spinning`.
+**What Now Spinning adds to the shared Pi:** the `now-spinning` user (step 3) and service,
+`libportaudio2`, `/usr/local/bin/uv` (pinned), `/opt/now-spinning`, `/etc/now-spinning` and
+`/var/lib/now-spinning`. The Pi setup guide points here for this list, so keep it current.
 
 **Adding song recognition (4b) to a Pi that runs 4a.** Run the update below; nothing else is needed,
 since recognition is on unless `/etc/now-spinning/env` says `NS_RECOGNIZER=off`. Then:
@@ -863,7 +855,7 @@ to the Apple TV input) and tries again every minute. `audio: readings are back` 
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| `ssh pi@192.168.1.244` times out | The Pi is off, or its address changed | Check its power and its fixed address in UniFi |
+| `ssh pi@<pi-ip>` times out | The Pi is off, or its address changed | Check its power, then its fixed address in UniFi against the Pi setup guide |
 | `Permission denied (publickey)` | The Mac's key isn't the one on the Pi | Plug a keyboard and screen into the Pi and fix `~/.ssh/authorized_keys`. Don't reflash. |
 | `atvremote scan` finds nothing | The Apple TV is on another network | Step 10: scan it by address |
 | `arecord -l` lists no Blackjack | Cable, or not enough USB power | Try the other black USB port; run step 5's power check |
