@@ -175,6 +175,14 @@ describe("Now Spinning index (real data)", () => {
     expect(named.lines[0]).toMatch(/^\d+ together, \d+ just Him, \d+ just Her\.$/);
   });
 
+  it("counts Adam Ant's nights when an Adam and the Ants record plays", async () => {
+    const load = async (p: string) => (p in files ? files[p] : null);
+    const r = await lookup({ artist: "Adam & The Ants", title: "Stand and Deliver" }, load);
+    expect(["seen", "heard"]).toContain(r.screen);
+    expect(r.artist).toBe("Adam & The Ants");
+    expect(r.count?.n).toBeGreaterThanOrEqual(1);
+  });
+
   it("counts Alison Moyet's nights when a Yaz record plays, under either name", async () => {
     const load = async (p: string) => (p in files ? files[p] : null);
     for (const artist of ["Yaz", "Yazoo"]) {

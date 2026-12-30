@@ -18,7 +18,7 @@
  * Spec: docs/specs/implemented/global-now-spinning/global-now-spinning-spec.md §Lookup, §Screen states
  */
 
-import { actKey, archiveKeysFor, foldSongTitle, rulesFingerprint, stripFeat, tidyTitle, titleMatcher } from "./match.js";
+import { actKey, archiveKeysFor, foldSongTitle, keepsName, rulesFingerprint, stripFeat, tidyTitle, titleMatcher } from "./match.js";
 import {
   INDEX_VERSION,
   type ActFile,
@@ -297,7 +297,8 @@ export function describe(input: TrackInput, act: ActFile | null, allCovers: Cove
       ? { title: input.album, ...(input.artworkUrl ? { coverUrl: input.artworkUrl } : {}) }
       : null;
 
-  const base = { title, artist, album, accentHue: accentHue(album?.title || title) };
+  // Over an Adam and the Ants record the band's own name; the words below say it was Adam Ant they saw.
+  const base = { title, artist: keepsName(input.artist) ? stripFeat(input.artist) : artist, album, accentHue: accentHue(album?.title || title) };
   const performers = (rs: CoverRow[]) => [...new Set(rs.map((r) => r.by))];
 
   // 1. heard

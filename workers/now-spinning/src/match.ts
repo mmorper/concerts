@@ -96,7 +96,12 @@ function spelledOut(s: string): string | null {
 const SAME_ACT = [
   ["omd", "orchestralmanoeuvresindark"],
   ["yaz", "yazoo"],
+  // Not one name but one singer: Mike counts his Adam Ant shows as Adam and the Ants.
+  ["adamant", "adamants"],
 ];
+/** The names above that are a band's in their own right: a record of theirs keeps the name on its sleeve. */
+const KEEPS_NAME = ["adamants"];
+export const keepsName = (artist: string): boolean => actKeysFor(stripFeat(artist)).some((k) => KEEPS_NAME.includes(k));
 /** The archive's name for an act whose Discogs name is shared, by the exact Discogs name, number included. */
 const DISCOGS_NAMES = new Map([["The Beat (2)", "The English Beat"]]);
 /** Names more than one act goes by. "The Beat" is The English Beat at home, and an American band too. */
