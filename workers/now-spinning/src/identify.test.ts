@@ -544,6 +544,32 @@ describe("an act's own singer: Alison Moyet on a Yaz record", () => {
   });
 });
 
+describe("Adam and the Ants, on Adam Ant's nights", () => {
+  const act = (songs: boolean): ActFile => {
+    const a = Object.assign(actWith(["me", "both"], ["1984-04-27", "1993-02-26"]), { slug: "adam-ant", name: "Adam Ant", names: ["Adam Ant"] });
+    if (!songs) for (const n of a.nights) n.setlist = false;
+    return songs ? a : { ...a, songs: [] };
+  };
+  const manifest = { v: 1, generatedAt: "", rules: rulesFingerprint(), acts: { adamant: "adam-ant" }, covers: [], ambiguous: [], problems: [] };
+  const play = (artist: string, songs = false) =>
+    lookup({ artist, title: "The Song" }, async (p) => (p === "manifest.json" ? manifest : p === "acts/adam-ant.json" ? act(songs) : null), { today: TODAY });
+
+  it("says they've seen Adam Ant, under the band's own name", async () => {
+    for (const artist of ["Adam & The Ants", "Adam and the Ants"]) {
+      const r = await play(artist);
+      expect(r).toMatchObject({ screen: "seen", artist, count: { n: 2, times: true }, headline: "We've seen Adam Ant 2 times." });
+      expect(r.lines).toEqual(["1 together, 1 just one of us.", "There's no setlist from those nights, so maybe we did."]);
+      expect(r.nights.map((n) => n.date)).toEqual(["1993-02-26", "1984-04-27"]);
+    }
+    expect((await play("Adam & The Ants feat. X")).artist).toBe("Adam & The Ants");
+    expect((await play("Adam Ant")).artist).toBe("Adam Ant");
+  });
+
+  it("counts a song on his setlists as heard", async () => {
+    expect(await play("Adam & The Ants", true)).toMatchObject({ screen: "heard", artist: "Adam & The Ants", count: { n: 2 } });
+  });
+});
+
 describe("shows that haven't happened yet", () => {
   it("are not counted as heard or seen, today's included", () => {
     const dates = ["2020-01-01", TODAY, "2027-03-10"];

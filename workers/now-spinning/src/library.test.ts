@@ -96,11 +96,12 @@ describe("the shows", () => {
 
   it("links a record to an act the archive has under another name, but not to its namesake", () => {
     const at = (date: string, headliner: string): ConcertRow => ({ date, headliner, venue: "The Orchard", attendedBy: "both" });
-    const s = showsByAct(manifestFor(["Yaz", "OMD", "The English Beat"]), [at("2020-01-01", "Yaz"), at("2020-01-02", "OMD"), at("2020-01-03", "The English Beat")]);
+    const s = showsByAct(manifestFor(["Yaz", "OMD", "The English Beat", "Adam Ant"]), [at("2020-01-04", "Adam Ant"), at("2020-01-01", "Yaz"), at("2020-01-02", "OMD"), at("2020-01-03", "The English Beat")]);
     const live = (artist: string) => build([row(artist, "T")], s).records[0].live;
     expect(live("Yazoo")?.nights[0].dateLabel).toBe("Jan 1, 2020");
     expect(live("Orchestral Manoeuvres In The Dark")?.nights[0].dateLabel).toBe("Jan 2, 2020");
     expect(live("The Beat (2)")?.nights[0].dateLabel).toBe("Jan 3, 2020");
+    for (const name of ["Adam And The Ants", "Adam & The Ants", "Adam Ant"]) expect(live(name)?.nights[0].dateLabel, name).toBe("Jan 4, 2020");
     expect(live("The Beat")).toBeUndefined();
     expect(live("The Beat (3)")).toBeUndefined();
   });
