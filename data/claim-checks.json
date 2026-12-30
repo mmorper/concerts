@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T01:54:17.537Z",
+  "updatedAt": "2026-12-30T07:50:25.817Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -45,6 +45,29 @@
       ]
     },
     {
+      "slug": "being-boiled-from-the-human-league-and-from-heaven-17",
+      "hash": "ca1af99bd26eaf91",
+      "checkedAt": "2026-12-30T07:50:25.817Z",
+      "issues": [
+        {
+          "field": "hook",
+          "sentence": "Being Boiled is a Human League song, and I've also heard it from Heaven 17, formed by two men who left them.",
+          "kind": "external",
+          "severity": "review",
+          "evidence": "Fact sheet gives no formation history or membership details for Heaven 17; the claim that it was formed by former Human League members is not sourced in the data provided.",
+          "replacement": "Being Boiled is a Human League song, and I've also heard it from Heaven 17, a band with ties to the same scene."
+        },
+        {
+          "field": "caption",
+          "sentence": "My wife and I heard The Human League play it in Anaheim in 2003, and from the foot of the stage at the Hollywood Bowl in 2026.",
+          "kind": "personal-invented",
+          "severity": "review",
+          "evidence": "Fact sheet confirms the owner's marriage timing but does not record who accompanied him to the 2003 or 2026 Human League shows, nor any detail about standing at the foot of the stage.",
+          "replacement": "I heard The Human League play it in Anaheim in 2003, and again at the Hollywood Bowl in 2026."
+        }
+      ]
+    },
+    {
       "slug": "billy-idol-caught-once-never-again",
       "hash": "920b33f86b56f7b6",
       "checkedAt": "2026-10-06T16:29:22.819Z",
@@ -60,32 +83,31 @@
     },
     {
       "slug": "brian-setzer-under-four-act-names",
-      "hash": "f859b366ea0b5973",
-      "checkedAt": "2026-12-27T01:54:02.120Z",
+      "hash": "530b595437ac48e5",
+      "checkedAt": "2026-12-30T07:50:07.484Z",
       "issues": [
-        {
-          "field": "caption",
-          "sentence": "The Brian Setzer Orchestra, the ’68 Comeback Special, the Nashvillians and Brian Setzer on his own.",
-          "kind": "contradicted",
-          "severity": "must-fix",
-          "evidence": "Fact sheet shows only three Setzer-related act names on record: The Brian Setzer Orchestra, Brian Setzer, and Brian Setzer ’68 Comeback Special (from the 2000-11-17 setlist). There is no 'Nashvillians' act anywhere in the archive.",
-          "replacement": "The Brian Setzer Orchestra, the ’68 Comeback Special and Brian Setzer on his own."
-        },
         {
           "field": "hook",
           "sentence": "I have seen Brian Setzer under four different act names, and my wife was with me every time.",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "Only three distinct Setzer-related act names appear in the archive (The Brian Setzer Orchestra, Brian Setzer, Brian Setzer ’68 Comeback Special), not four.",
+          "evidence": "Fact sheet supports only three Setzer billings: The Brian Setzer Orchestra, the solo 'Brian Setzer' billing at The Wiltern (2024-02-27), and the 'Brian Setzer ’68 Comeback Special' guest-appearance note from 2000-11-17. There is no fourth act name on record.",
           "replacement": "I have seen Brian Setzer under three different act names, and my wife was with me every time."
         },
         {
           "field": "hook",
-          "sentence": "my wife was with me every time",
+          "sentence": "and my wife was with me every time",
           "kind": "personal-invented",
           "severity": "review",
-          "evidence": "The fact sheet confirms only that the owner married in July 1995 and that she was his girlfriend before then; there is no record confirming her attendance at each individual Setzer-related show.",
-          "replacement": "my wife was with me most of those times"
+          "evidence": "Owner-confirmed personal facts only establish marriage date and pre-marriage girlfriend status, not that she attended every Setzer show."
+        },
+        {
+          "field": "caption",
+          "sentence": "The Brian Setzer Orchestra, the ’68 Comeback Special, the Nashvillians and Brian Setzer on his own.",
+          "kind": "contradicted",
+          "severity": "must-fix",
+          "evidence": "Fact sheet has no record of an act called 'the Nashvillians'; only The Brian Setzer Orchestra, Brian Setzer (solo, at The Wiltern 2024-02-27), and the Brian Setzer ’68 Comeback Special (2000-11-17 guest note) are documented.",
+          "replacement": "The Brian Setzer Orchestra, the ’68 Comeback Special and Brian Setzer on his own."
         }
       ]
     },
@@ -1301,30 +1323,36 @@
     },
     {
       "slug": "two-big-bills-at-huntington-state-beach-in-2018",
-      "hash": "6fa3d443c6484f28",
-      "checkedAt": "2026-12-27T01:54:08.187Z",
+      "hash": "bdcc2d1491535fb2",
+      "checkedAt": "2026-12-30T07:50:13.655Z",
       "issues": [
+        {
+          "field": "hook",
+          "sentence": "Two of The Reflexx, a cover band that played the Human League day at the beach, went to my high school.",
+          "kind": "contradicted",
+          "severity": "must-fix",
+          "evidence": "Openers for 2018-05-12 at Huntington State Beach are listed as The Alarm, Dramarama, The Motels, Naked Eyes, The Untouchables, Gene Loves Jezebel, When In Rome, The Polecats — no 'The Reflexx' appears."
+        },
         {
           "field": "hook",
           "sentence": "Two of The Reflexx, a cover band that played the Human League day at the beach, went to my high school.",
           "kind": "personal-invented",
           "severity": "review",
-          "evidence": "The fact sheet lists openers for 2018-05-12 as The Alarm, Dramarama, The Motels, Naked Eyes, The Untouchables, Gene Loves Jezebel, When In Rome, The Polecats — no band called 'The Reflexx' appears, and high school attendance is not an owner-confirmed personal fact."
+          "evidence": "Claim that band members attended the owner's high school is a concrete personal fact not in OWNER-CONFIRMED PERSONAL FACTS."
         },
         {
           "field": "caption",
           "sentence": "a two-day punk show in October with Social Distortion headlining",
           "kind": "contradicted",
           "severity": "must-fix",
-          "evidence": "The fact sheet lists only one date, 2018-10-28, for the Social Distortion show at Huntington State Beach — not a two-day event.",
-          "replacement": "and a stacked punk bill in October with Social Distortion headlining"
+          "evidence": "The Huntington State Beach show on 2018-10-28 is listed as a single date (Sunday, show #132), not a two-day event."
         },
         {
           "field": "caption",
           "sentence": "My wife came to that one.",
           "kind": "personal-invented",
           "severity": "review",
-          "evidence": "No owner-confirmed personal fact states the wife attended the 2018-10-28 show."
+          "evidence": "No fact sheet or owner-confirmed data states the wife's attendance at this specific show."
         }
       ]
     },

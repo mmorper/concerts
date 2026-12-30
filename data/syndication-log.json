@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T00:17:05.104Z",
+  "updatedAt": "2026-12-30T07:52:30.971Z",
   "entries": [
     {
       "slug": "25-shows-in-a-row-on-the-west-coast-1989-1999",
@@ -111,20 +111,30 @@
     {
       "slug": "being-boiled-from-the-human-league-and-from-heaven-17",
       "platform": "bluesky",
-      "status": "seeded",
-      "seededAt": "2026-12-06T01:05:08.198Z"
+      "status": "posted",
+      "uri": "at://did:plc:zmrewnmc4lh2vytxmsa5flyd/app.bsky.feed.post/3n5uoolfw7t2m",
+      "rkey": "3n5uoolfw7t2m",
+      "postedAt": "2026-12-30T07:50:29.433Z",
+      "tier": 1,
+      "source": "personal"
     },
     {
       "slug": "being-boiled-from-the-human-league-and-from-heaven-17",
       "platform": "instagram",
-      "status": "seeded",
-      "seededAt": "2026-12-06T01:05:08.198Z"
+      "status": "posted",
+      "uri": "18154704859602169",
+      "postedAt": "2026-12-30T07:52:30.971Z",
+      "tier": 1,
+      "source": "personal"
     },
     {
       "slug": "being-boiled-from-the-human-league-and-from-heaven-17",
       "platform": "mastodon",
-      "status": "seeded",
-      "seededAt": "2026-12-06T01:05:08.198Z"
+      "status": "posted",
+      "uri": "117874167080564634",
+      "postedAt": "2026-12-30T07:50:53.020Z",
+      "tier": 1,
+      "source": "personal"
     },
     {
       "slug": "billy-idol-caught-once-never-again",
