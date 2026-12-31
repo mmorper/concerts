@@ -16,7 +16,8 @@ import { Relay, toResponse, type RelayRequest } from "./relay.js";
 import { emptyListener, initialRoom, reduce, type Listener, type RoomEvent, type RoomState } from "./room-logic.js";
 import type { Guess } from "./guess.js";
 import { getMeta, matchSession, missingArtists, missingTracks, putArtists, putList, putTracks, rematch, setMeta, shelfStatus, SHELF_SCHEMA, withRecords, type ListedRecord, type TrackList } from "./shelf.js";
-import { shelfRows } from "./library.js";
+import { COVER_SEND_MS, shelfRows } from "./library.js";
+import { recordOn, withRecordOn } from "./record-on.js";
 import { added, addedSince, claim, failed, lookAgain, putCovers, putGuess, refreshHeard, shelfState, staleCovers, SUGGEST_SCHEMA, tidy, undone, wanted, type Answer, type Wanted } from "./suggest.js";
 import type { NowSpinningState } from "./types.js";
 
@@ -80,7 +81,7 @@ export class NowSpinningRoom {
   }
 
   private message(room: RoomState, nowMs: number): NowSpinningState {
-    const msg: NowSpinningState = { ...room.state, now: new Date(nowMs).toISOString() };
+    const msg: NowSpinningState = { ...this.onRecord(room, nowMs), now: new Date(nowMs).toISOString() };
     if (!shelfTokenOf(this.env)) return msg;
     try {
       return { ...msg, shelf: shelfState(this.ctx.storage.sql, nowMs) };
@@ -88,6 +89,18 @@ export class NowSpinningRoom {
       // The song matters more than the shelf.
       console.error("now-spinning: reading the shelf failed");
       return msg;
+    }
+  }
+
+  /** The state, with the record that is on. */
+  private onRecord(room: RoomState, nowMs: number): RoomState["state"] {
+    if (room.state.kind === "idle") return room.state;
+    try {
+      return withRecordOn(room, recordOn(this.ctx.storage.sql, nowMs, COVER_SEND_MS));
+    } catch {
+      // The song goes out as it was looked up.
+      console.error("now-spinning: naming the record failed");
+      return room.state;
     }
   }
 
