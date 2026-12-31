@@ -54,7 +54,12 @@ describe("acts", () => {
     for (const name of ["Yaz", "Yazoo", "Yazoo feat. X"]) expect(archiveKeysFor(name).keys, name).toEqual(expect.arrayContaining(["yaz", "yazoo"]));
     expect(archiveKeysFor("Orchestral Manoeuvres in the Dark")).toEqual({ keys: ["omd", "orchestralmanoeuvresindark"], sure: true });
     for (const name of ["Adam Ant", "Adam & The Ants", "Adam and the Ants"]) expect(archiveKeysFor(name).keys, name).toEqual(expect.arrayContaining(["adamant", "adamants"]));
-    expect(archiveKeysFor("The Beat")).toEqual({ keys: ["englishbeat"], sure: true });
+    expect(archiveKeysFor("The Beat")).toEqual({ keys: ["englishbeat", "beat"], sure: true });
+    expect(archiveKeysFor("The Beat feat. X").keys).toContain("englishbeat");
+    for (const name of ["Beat", "BEAT", "Beat & X"]) {
+      expect(archiveKeysFor(name).keys, name).not.toContain("englishbeat");
+      expect(archiveKeysFor(name).sure, name).toBe(false);
+    }
     expect(archiveKeysFor("The English Beat")).toEqual({ keys: ["englishbeat"], sure: true });
   });
 

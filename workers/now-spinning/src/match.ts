@@ -110,18 +110,21 @@ const DISCOGS_NAMES = new Map([["The Beat (2)", "The English Beat"]]);
  * wrong band. Discogs numbers its namesakes, so its names never go through this list (`discogsKeysFor`).
  */
 const SHARED_NAMES = new Map([["beat", "englishbeat"]]);
+/** Only as "The Beat": `actKey` drops "the", and BEAT is another band again. */
+const isTheBeat = (artist: string): boolean => /^the beat$/i.test(cleanArtist(artist));
 
 /**
  * The keys to look an act up in the archive by. The archive files acts under a–z, so a name written in
  * Cyrillic, even in part, is spelled out: "Бумага" is looked up as "bumaga". There is more than one way
  * to spell a name out, so when `sure` is false a hit is a hit, but a miss proves nothing. What a–z the
- * name has of its own is tried last ("Бумага (Paper)" may be filed as "Paper").
+ * name has of its own is tried last ("Бумага (Paper)" may be filed as "Paper"). Nor does a miss prove
+ * anything for a name that several acts share.
  */
 export function archiveKeysFor(artist: string): { keys: string[]; sure: boolean } {
   const own = actKeysFor(artist);
   const other = OTHER_SCRIPT.test(artist);
-  const keys = (other ? [...actKeysFor(spelledOut(artist) ?? ""), ...own] : own).flatMap((k) => SAME_ACT.find((names) => names.includes(k)) ?? SHARED_NAMES.get(k) ?? k);
-  return { keys: [...new Set(keys)], sure: !other };
+  const keys = (other ? [...actKeysFor(spelledOut(artist) ?? ""), ...own] : own).flatMap((k) => SAME_ACT.find((names) => names.includes(k)) ?? (isTheBeat(artist) && SHARED_NAMES.has(k) ? [SHARED_NAMES.get(k)!, k] : k));
+  return { keys: [...new Set(keys)], sure: !other && (isTheBeat(artist) || !keys.some((k) => SHARED_NAMES.has(k))) };
 }
 
 /** `archiveKeysFor` a name as Discogs gives it, whose number tells namesakes apart. A miss proves nothing for a shared one. */
