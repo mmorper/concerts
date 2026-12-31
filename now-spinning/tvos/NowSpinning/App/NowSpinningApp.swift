@@ -6,14 +6,16 @@ import UIKit
 /// The record screen only displays. The Pi listener identifies the song, the Worker looks it up
 /// and writes every word, and this app lays the result out, exactly as the web page at
 /// /now-spinning does. The remote does four things:
-/// - Choosing a record, while nothing plays (RestingView): three to pick from, and the whole shelf.
+/// - Choosing a record (RestingView): three to pick from while nothing plays, and the whole shelf, which
+///   Up opens over a song too.
 /// - The monthly recaps, from there: Play/Pause plays the newest, Up raises the shelf of every month
 ///   (RecapShelf).
 /// - Adding a record to the owner's collection (AddToShelf): Select, when the song playing comes
 ///   from one that isn't in it. Once that record is over, it's asked.
 /// - Looking through the photos from the nights behind the song (PhotoBrowser): left and right along
 ///   the thumbnails, Select for the whole photo.
-/// A record always wins: when a song is identified, all of that closes and the song is shown.
+/// A record always wins: when one starts, all of that closes and the song is shown. What he opens while
+/// it plays stays open from song to song.
 @main
 struct NowSpinningApp: App {
     @State private var display: Display
@@ -99,13 +101,19 @@ private struct RootView: View {
         guard isIdle, !shelf, playing == nil, !desk.isOpen, records.page == .suggestions, !records.inUse else { return nil }
         return desk.question(display.shelf)
     }
-    private var isResting: Bool { isIdle && !records.suggestions.isEmpty }
+    private var showsRecords: Bool {
+        isIdle ? !records.suggestions.isEmpty || records.canGoBack : records.overSong
+    }
+    private var nowPlaying: String? {
+        guard case .track(let track) = display.screen else { return nil }
+        return "\(track.title) · \(track.artist)"
+    }
 
     /// The stage takes the remote only when there is something for it to do, so that otherwise Menu
     /// still leaves the app as before.
     private var stageListens: Bool {
-        guard !shelf, !desk.isOpen, !isResting, browser.mode == .resting else { return false }
-        return isIdle ? !library.recaps.isEmpty : nowOffer != nil || !browser.photos.isEmpty
+        guard !shelf, !desk.isOpen, !showsRecords, browser.mode == .resting else { return false }
+        return isIdle ? !library.recaps.isEmpty : nowOffer != nil || !browser.photos.isEmpty || !records.records.isEmpty
     }
 
     private var readyLine: String? {
@@ -131,11 +139,17 @@ private struct RootView: View {
                     }
                     .onPlayPauseCommand(perform: playNewest)
                     .onMoveCommand { direction in
-                        if direction == .up { raiseRecaps() } else if !isIdle { browser.wake() }
+                        if isIdle {
+                            if direction == .up { raiseRecaps() }
+                        } else if direction == .up {
+                            records.browseOverSong()
+                        } else {
+                            browser.wake()
+                        }
                     }
             }
-            if isResting {
-                RestingView(library: records, line: restingLine, isActive: !shelf && !desk.isOpen && playing == nil, openRecaps: raiseRecaps)
+            if showsRecords {
+                RestingView(library: records, page: records.page, nowPlaying: nowPlaying, line: restingLine, isActive: !shelf && !desk.isOpen && playing == nil, openRecaps: raiseRecaps)
                     .onPlayPauseCommand(perform: playNewest)
                     .transition(.opacity)
             }
@@ -172,7 +186,7 @@ private struct RootView: View {
         }
         .animation(.easeOut(duration: 0.3), value: desk.isOpen)
         .animation(.easeOut(duration: 0.3), value: desk.note)
-        .animation(.easeOut(duration: 0.6), value: isResting)
+        .animation(.easeOut(duration: 0.6), value: showsRecords)
         .onExitCommand(perform: exit)
         .onChange(of: stageListens) { _, listens in
             guard listens else { return }
@@ -185,6 +199,12 @@ private struct RootView: View {
             guard browser.mode != .resting else { return }
             try? await Task.sleep(for: browser.mode == .open ? PhotoBrowser.openPatience : PhotoBrowser.choosingPatience)
             if !Task.isCancelled { withAnimation(.easeOut(duration: 0.35)) { browser.rest() } }
+        }
+        .task(id: records.presses) {
+            guard records.overSong else { return }
+            try? await Task.sleep(for: RecordLibrary.overSongPatience)
+            // Not once the record is over: the shelf is then where he left it, as after any browsing.
+            if !Task.isCancelled, records.overSong { records.close() }
         }
         .onChange(of: display.shelf, initial: true) { _, shelf in desk.received(shelf) }
         // A record added here belongs on the shelf he browses.
@@ -200,10 +220,12 @@ private struct RootView: View {
         .onChange(of: display.screen) { _, screen in
             if case .idle = screen {
                 browser.show([])
+                records.recordEnded()
                 records.refresh()
                 return
             }
-            records.close()
+            // Opened while a record played, the shelf stays, as the desk does below.
+            if !records.overSong { records.close() }
             desk.recordStarted()
             playing = nil
             shelf = false
@@ -233,7 +255,7 @@ private struct RootView: View {
         if desk.isOpen { return { desk.back() } }
         if browser.mode != .resting { return { browser.back() } }
         if shelf { return { withAnimation(.easeIn(duration: 0.25)) { shelf = false } } }
-        if isResting, records.canGoBack { return { records.back() } }
+        if showsRecords, records.canGoBack { return { records.back() } }
         return nil
     }
 }

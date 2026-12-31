@@ -118,6 +118,9 @@ their covers, a closer look at any of them, and the whole shelf to browse. `libr
 `GET /api/now-spinning/library` (display token): `records` in filing order and `picks`, up to thirty
 with a reason each, shown three at a time.
 
+- The shelf also opens while a record plays (owner, 2026-12-30): Up from the song. It stays open from
+  song to song, with the one playing in a line below it, and Menu or two minutes without a press go back
+  to the song.
 - The reasons: seen on this day, a show coming up, not played since a date, seen live, or not played
   since the log began. With nothing to say of any record, three are offered without one. Three together have different reasons and acts where there's a choice. A record
   played in the last 7 days isn't suggested, and nothing is said about plays while the shelf is still
