@@ -399,7 +399,9 @@ shape and all its copy; the matching follows the rules above.
 5. **Near miss.** If the act has been seen and no strict key matches, try the near-miss keys. A
    hit changes the wording of the `seen` screen and nothing else.
 6. **Album.** The archive's album when it has one (`songAlbumKey`); otherwise the album and
-   artwork Shazam sent.
+   artwork Shazam sent. When the play is matched to a record in Mike's Discogs collection, that
+   record's title and sleeve instead (`record-on.ts`), unless the song before it, by the same act,
+   wasn't on that record: then the one playing is likely a record he hasn't catalogued.
 7. **Displayed names.** The archive's spelling when the whole title matched. Otherwise Shazam's
    title with only its noise removed (`tidyTitle`) and Shazam's act with only `feat. X` removed
    (`stripFeat`).
@@ -454,7 +456,7 @@ States that aren't songs:
 |---|---|---|
 | `idle` | Nothing playing (the default) | Brand mark, dimmed, and a small "Put a record on." line. No clock or other data. If the listener is offline, can't identify songs or can't reach the receiver, one line under it says so (`notice`). It doesn't stay up: the app hands over to the Apple TV's screensaver, and the web page goes black after 10 minutes (see [Screen care](#screen-care-the-tv-is-an-oled)). |
 | `gap` | Between tracks or while flipping sides | Keep the last track's screen. After 90 s, fade the text and keep the sleeve and spinning record. |
-| `unmatched` | Sound present, no match after 3 tries | "Listening…" with the generic sleeve, and "Nothing I recognise yet." Never guess. |
+| `unmatched` | Sound present, no match after 3 tries | "Listening…" with the generic sleeve, and "Nothing I recognise yet." Never guess the song. If the last song was matched to a record he owns and the needle hasn't been lifted since (no more than 60 s from the start of a silence to this event), displays are sent a `track` instead: "Unknown song", with that record's artist, title and sleeve, and "Shazam doesn't know this one." |
 
 Copy follows `.claude/skills/liner-notes-voice/SKILL.md`: "you" addresses Mike, plainly, with
 no hype.

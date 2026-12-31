@@ -20,6 +20,11 @@ import { INDEX_VERSION, type Kind, type NowSpinningState, type Track } from "./t
 export const LIVENESS_MS = 3 * 60_000;
 /** No heartbeat of any kind for this long → the idle screen says the listener is offline. */
 export const OFFLINE_MS = 15 * 60_000;
+/**
+ * From the start of a silence to "unmatched" this much later, the needle was lifted: it may be another
+ * record. Between two songs it takes about 50 s, nearly all of it Shazam's three tries.
+ */
+export const LIFTED_MS = 60_000;
 
 export interface Listener {
   lastSeenAt: string | null;
@@ -35,6 +40,10 @@ export interface RoomState {
   /** Identifies the current track, so a repeat of it pushes nothing. */
   trackKey: string | null;
   lastIngestAt: string | null;
+  /** When the silence now going on, or just over, began. */
+  quietAt?: string | null;
+  /** No song has matched since the record may have been changed, so the last one's record may not be on. */
+  changed?: boolean;
 }
 
 export type RoomEvent =
@@ -108,16 +117,22 @@ export function reduce(room: RoomState, listener: Listener, ev: RoomEvent, nowMs
 
   switch (ev.event) {
     case "track":
+      r = { ...r, quietAt: null, changed: false };
       // The same song again while it's showing: keep the screen as it is.
       if (kind === "track" && r.trackKey === ev.key) break;
       set({ v: INDEX_VERSION, kind: "track", at: nowIso, track: ev.track }, ev.key);
       break;
     case "gap":
+      r = { ...r, quietAt: nowIso };
       if (kind === "track" && r.state.track) set({ v: INDEX_VERSION, kind: "gap", at: nowIso, track: r.state.track });
       break;
-    case "unmatched":
+    case "unmatched": {
+      const changed = r.changed || kind === "idle" || (!!r.quietAt && nowMs - Date.parse(r.quietAt) > LIFTED_MS);
+      if (changed !== !!r.changed) push = true;
+      r = { ...r, quietAt: null, changed };
       if (kind !== "unmatched") set({ v: INDEX_VERSION, kind: "unmatched", at: nowIso }, null);
       break;
+    }
     case "stopped":
       if (kind !== "idle") set(idle(nowIso, noticeFor(l, nowMs, tz)), null);
       break;

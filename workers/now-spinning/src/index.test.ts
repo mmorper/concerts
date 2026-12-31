@@ -291,6 +291,11 @@ describe("the shelf", () => {
     await handle(post({ event: "stopped" }), env);
     await handle(post({ event: "track", artist: "Depeche Mode", title: "Enjoy the Silence", shazamId: "1" }), env);
     expect((await exported(env)).map((p) => p.record_title)).toEqual(["An Invented Record", "An Invented Record"]);
+    // And on the screen, kept up when Shazam misses the next song.
+    const shown = async () => (await handle(req("/api/now-spinning", { token: DISPLAY }), env)).json();
+    expect(await shown()).toMatchObject({ kind: "track", track: { title: "Enjoy the Silence", album: { title: "An Invented Record" } } });
+    await handle(post({ event: "unmatched" }), env);
+    expect(await shown()).toMatchObject({ kind: "track", track: { title: "Unknown song", artist: "Depeche Mode", album: { title: "An Invented Record" } } });
     const h = (await (await handle(req("/api/now-spinning/health", { token: DISPLAY }), env)).json()) as { shelf: unknown };
     expect(h.shelf).toMatchObject({ records: 1, missing: 0 });
   });
