@@ -206,8 +206,8 @@ export function matchPlays(plays: PlayToMatch[], shelf: ShelfRecord[]): Map<numb
     const holding = shelf.filter((r) => holds(r, p));
     if (!holding.length) return undefined;
     // The listener knows which record it learned the song from, whatever else he has that song on. The act
-    // isn't asked for: it comes as the record prints it, which may not be the name Discogs files it under.
-    const learned = p.learned ? holding.filter((r) => r.titles?.includes(p.learned!)) : [];
+    // still has to fit: another act's "Greatest Hits" may have a song of the same name.
+    const learned = p.learned ? holding.filter((r) => r.titles?.includes(p.learned!) && holdsByAct(r, p)) : [];
     if (learned.length === 1) return learned[0];
     const songs = around(i);
     const score = (r: ShelfRecord) => songs.filter((s) => holds(r, s)).length;
