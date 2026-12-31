@@ -73,7 +73,12 @@ targets:
   NowSpinningUITests:
     type: bundle.ui-testing
     platform: tvOS
-    sources: [NowSpinningUITests]
+    # The search has tests of its own, which need no screen.
+    sources:
+      - NowSpinningUITests
+      - NowSpinning/Model/Contract.swift
+      - NowSpinning/Model/RecordLibrary.swift
+      - NowSpinning/Model/RecordSearch.swift
     dependencies:
       - target: NowSpinning
     settings:

@@ -175,6 +175,26 @@ final class RestingTests: RemoteTestCase {
         XCTAssertEqual(focused, "Low Tide, Glass Harbor")
     }
 
+    func testSearchStaysOpenOverSongsAndClosesForANewRecord() {
+        launch("seen-cover,cover-of-this,idle,heard")
+        see("Only a Lad")
+        press(.up)
+        press(.up)
+        press(.up)
+        press(.select)
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 1)
+        field.typeText("salyut")
+        see("Салют, Northern Post")
+        // Through the next song and the end of the record.
+        Thread.sleep(forTimeInterval: 32)
+        XCTAssertTrue(field.exists)
+        XCTAssertTrue(shows("Салют, Northern Post"))
+        XCTAssertTrue(field.waitForNonExistence(timeout: 40))
+        see("Everything Counts")
+    }
+
     func testReachesTheLastRecordFromTheLetters() {
         launch("idle")
         see("What should we play?")

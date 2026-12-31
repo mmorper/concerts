@@ -1,7 +1,7 @@
 import Foundation
 
 /// Finding a record by its artist, its title or one of its songs. The end of a word can be left off, and
-/// so can "The", accents, punctuation and the spaces in "AC/DC".
+/// so can "The", "and", accents, punctuation and the spaces in "AC/DC".
 struct RecordSearch {
     struct Hit: Identifiable, Equatable {
         let record: ShelfRecord
@@ -48,21 +48,35 @@ struct RecordSearch {
     /// A name as it's compared: plain lowercase words.
     private struct Text {
         let words: [String]
+        /// Without "the" and "and", which a name may have or not: "Echo & The Bunnymen", "The Talking Heads".
+        let core: [String]
+
+        private static let optional: Set<String> = ["the", "and"]
+        /// Letters that don't come apart into a plain one and an accent.
+        private static let plain: [Character: String] = ["ø": "o", "æ": "ae", "œ": "oe", "đ": "d", "ð": "d", "þ": "th", "ł": "l", "ß": "ss", "ı": "i"]
 
         init(_ s: String) {
-            let plain = (s.applyingTransform(.toLatin, reverse: false) ?? s)
-                .folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive], locale: Locale(identifier: "en_US"))
+            let folded = (s.applyingTransform(.toLatin, reverse: false) ?? s)
+                .folding(options: [.diacriticInsensitive, .widthInsensitive], locale: Locale(identifier: "en_US"))
                 .lowercased()
+                .map { Self.plain[$0] ?? String($0) }
+                .joined()
             // "Don't" is "dont" and "R.E.M." is "rem"; anything else that isn't a letter or a digit parts two words.
-            words = plain.filter { !"'’‘ʹʼ.".contains($0) }
+            words = folded.filter { !"'’‘ʹʼ.".contains($0) }
                 .split { !$0.isLetter && !$0.isNumber }
                 .map(String.init)
+            core = words.filter { !Self.optional.contains($0) }
         }
 
-        /// Every word of `q` starts one of these, or `q` run together starts these run together, from any word.
         func has(_ q: Text) -> Bool {
-            if q.words.allSatisfy({ w in words.contains { $0.hasPrefix(w) } }) { return true }
-            let joined = q.words.joined()
+            Self.starts(q.words, in: words) || Self.starts(q.core, in: core)
+        }
+
+        /// Every word of `q` starts one of `words`, or `q` run together starts `words` run together, from any word.
+        private static func starts(_ q: [String], in words: [String]) -> Bool {
+            guard !q.isEmpty else { return false }
+            if q.allSatisfy({ w in words.contains { $0.hasPrefix(w) } }) { return true }
+            let joined = q.joined()
             return words.indices.contains { words[$0...].joined().hasPrefix(joined) }
         }
     }

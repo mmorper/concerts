@@ -5,6 +5,8 @@ import SwiftUI
 struct SearchView: View {
     let library: RecordLibrary
 
+    @FocusState private var focused: Int?
+
     private static let columns = Array(repeating: GridItem(.fixed(300), spacing: 60, alignment: .top), count: 5)
 
     var body: some View {
@@ -23,6 +25,7 @@ struct SearchView: View {
                         ForEach(library.hits) { hit in
                             Button { library.found(hit.record) } label: { Tile(hit: hit) }
                                 .buttonStyle(BareButton())
+                                .focused($focused, equals: hit.id)
                         }
                     }
                     .padding(.vertical, 40)
@@ -31,6 +34,8 @@ struct SearchView: View {
             .scrollClipDisabled()
             .searchable(text: Binding(get: { library.query }, set: { library.search(for: $0) }), prompt: "Artists, albums and songs")
         }
+        // Looking through the results counts as using the remote.
+        .onChange(of: focused) { library.pressed() }
         .background { StageBackground().ignoresSafeArea() }
     }
 
