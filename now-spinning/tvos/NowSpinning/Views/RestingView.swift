@@ -65,19 +65,24 @@ struct RestingView: View {
             if before != nil, spot != nil { library.pressed() }
             switch spot {
             case .suggestion, .more, .browse: left = spot!
-            case .letter(let l): library.turn(toLetter: l)
-            case .record(let id): library.turn(to: id)
+            // Where tvOS puts focus by itself, as when the search closes, isn't where he went.
+            case .letter(let l) where before != nil: library.turn(toLetter: l)
+            case .record(let id) where before != nil: library.turn(to: id)
             default: break
             }
         }
         .task(id: Arrival(page: page, isActive: isActive)) {
             guard isActive else { return }
-            try? await Task.sleep(for: .milliseconds(50))
-            guard !Task.isCancelled else { return }
-            switch page {
-            case .suggestions: spot = left == .more && !library.hasMore ? .suggestion(0) : left
-            case .shelf: spot = library.current.map { .record($0.id) }
-            case .look: spot = .look
+            let presses = library.presses
+            // Again once a screen over this one has gone, should tvOS have passed over the first.
+            for wait in [50, 450] {
+                try? await Task.sleep(for: .milliseconds(wait))
+                guard !Task.isCancelled, library.presses == presses else { return }
+                switch page {
+                case .suggestions: spot = left == .more && !library.hasMore ? .suggestion(0) : left
+                case .shelf: spot = library.current.map { .record($0.id) }
+                case .look: spot = .look
+                }
             }
         }
     }

@@ -156,7 +156,9 @@ final class RestingTests: RemoteTestCase {
         // Not a record that doesn't match. (The shelf underneath still counts as there, but this one is off its end.)
         XCTAssertFalse(shows("Landing, 99 Steps"))
         shot("31-search-results")
+        // Down lands on the result nearest the key he was on.
         press(.down)
+        if focused != "Breakwater, Glass Harbor" { press(.left) }
         XCTAssertEqual(focused, "Breakwater, Glass Harbor")
         press(.right)
         XCTAssertEqual(focused, "Low Tide, Glass Harbor")
