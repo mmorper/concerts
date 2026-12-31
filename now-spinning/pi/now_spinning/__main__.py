@@ -25,6 +25,7 @@ import numpy as np
 from . import __version__, config
 from .app import Listener
 from .audio import LevelStream
+from .learn import LearnedFirst, Learner, Library, home
 from .levels import rms_dbfs
 from .loop import Failed, Loop, NoMatch
 from .receiver import Receiver
@@ -98,15 +99,16 @@ async def run_wav(path: str) -> int:
 
 async def serve(cfg: config.Config) -> int:
     loop = asyncio.get_running_loop()
-    stream = LevelStream(cfg.audio_device, loop)
+    shazam = ShazamRecognizer() if cfg.recognizer == "shazam" else None
+    recognizer = LearnedFirst(Library(home()), shazam) if shazam else None
+    stream = LevelStream(cfg.audio_device, loop, Learner(home()).hear)
     stream.start()
-    recognizer = ShazamRecognizer() if cfg.recognizer == "shazam" else None
     try:
         await Listener(cfg, recognizer=recognizer, clip=stream.clip).serve(stream.queue, restart_audio=stream.restart)
     finally:
         stream.stop()
-        if recognizer is not None:
-            await recognizer.close()
+        if shazam is not None:
+            await shazam.close()
     return 0
 
 

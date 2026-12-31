@@ -33,6 +33,12 @@ equipment since 2026-11-27:
 Pi keeps a WebSocket open to the Worker and makes them from here (`relay.py`). The listener doesn't
 depend on it. Nothing to set up: it uses the ingest token, and the Discogs token comes with each request.
 
+**Records Shazam doesn't know** (`learn.py`, `fingerprints.py`): `sudo now-spinning-learn <Discogs release
+number>`, then play each side once from its start. The service learns it as it plays, without stopping,
+and names its songs from then on, asking Shazam only about the rest. It keeps fingerprints and song names
+in `/var/lib/now-spinning/learned`, never sound. It knows recordings, so another version of a song is
+still Shazam's to name.
+
 The rules and their reasons are in the spec, `docs/specs/implemented/global-now-spinning/global-now-spinning-spec.md`
 §Pi listener. Installing, updating and checking it on the Pi: `docs/NOW_SPINNING_OPERATIONS.md` §12.
 
@@ -43,6 +49,8 @@ The rules and their reasons are in the spec, `docs/specs/implemented/global-now-
 | `now_spinning/controller.py` | The rules: receiver status and loudness in, actions out. No I/O. |
 | `now_spinning/loop.py` | The identification loop: loudness and results in, Worker events out. No I/O. |
 | `now_spinning/recognition.py` | The `Recognizer` interface, Shazam behind it, Shazam's answer → a `track` event |
+| `now_spinning/learn.py` | Learning a side Shazam doesn't know, recognising it, and the `now-spinning-learn` command |
+| `now_spinning/fingerprints.py` | The fingerprints it uses. No I/O. |
 | `now_spinning/levels.py` | Loudness bands from Phase 0 check 3: music ≥ −45 dBFS, run-out, lifted < −75 |
 | `now_spinning/receiver.py` | The AV7703's telnet control: short connections, replies read to a deadline |
 | `now_spinning/display.py` | Wake-on-LAN, and the Apple TV over pyatv |

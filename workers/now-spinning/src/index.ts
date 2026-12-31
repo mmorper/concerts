@@ -5,6 +5,7 @@
  *   GET  /api/now-spinning         display token  the current state (polling fallback, debugging)
  *   GET  /api/now-spinning/ws      display token  WebSocket: the current state, then each change
  *   GET  /api/now-spinning/relay   ingest token   WebSocket: the Pi, asking Discogs for this Worker (relay.ts)
+ *   GET  /api/now-spinning/release/ID   ingest token   a Discogs release's songs, for the Pi to learn its sides by
  *   GET  /api/now-spinning/health  display token  the listener's health; no song data
  *   GET  /api/now-spinning/plays   export token   one page of a year's play log, for the private copy job
  *   GET  /api/now-spinning/month   none           this month's totals, for the owner's iPad widget
@@ -30,7 +31,7 @@ import { playRow } from "./play-log.js";
 import { MAX_POSTER_BYTES, MAX_VIDEO_BYTES, parseRecapName, parseSeconds, RECAP_PREFIX, recapList } from "./recaps.js";
 import { fromResponse, type Send } from "./relay.js";
 import { json, NowSpinningRoom } from "./room.js";
-import { answer, refreshShelf, type RoomCall } from "./discogs.js";
+import { answer, refreshShelf, release, type RoomCall } from "./discogs.js";
 import type { RoomEvent } from "./room-logic.js";
 import type { Answer } from "./suggest.js";
 import type { TrackInput } from "./types.js";
@@ -226,6 +227,15 @@ export async function handle(req: Request, env: Env): Promise<Response> {
     if (!sameToken(token, ingestToken)) return json({ error: "unauthorized" }, 401);
     if (req.headers.get("Upgrade")?.toLowerCase() !== "websocket") return json({ error: "expected a WebSocket upgrade" }, 426);
     return room(env).fetch(roomUrl("/relay"), { headers: req.headers });
+  }
+
+  if (path.startsWith(`${BASE}/release/`)) {
+    if (!sameToken(token, ingestToken)) return json({ error: "unauthorized" }, 401);
+    if (!env.DISCOGS_TOKEN) return json({ error: "not configured" }, 503);
+    const id = path.slice(`${BASE}/release/`.length);
+    if (!/^[1-9]\d{0,11}$/.test(id)) return json({ error: "invalid release" }, 400);
+    const { status, body } = await release(env.DISCOGS_TOKEN, throughPi(env), Number(id));
+    return json(body, status);
   }
 
   if (path === `${BASE}/plays`) {

@@ -215,6 +215,22 @@ async function lookForOffers(inRoom: RoomCall, get: (path: string) => Promise<Re
   return !!stale;
 }
 
+/**
+ * A release's title, act and track list as Discogs has them, for the listener to learn its sides by
+ * (now-spinning/pi/now_spinning/learn.py). It comes through here because Discogs answers nobody without
+ * a token, and the Pi doesn't keep one.
+ */
+export async function release(token: string, send: Send, id: number): Promise<{ status: number; body: Record<string, unknown> }> {
+  try {
+    const { title, artists, tracklist } = await client(token, send)("GET", `/releases/${id}`, ANSWER_TIMEOUT_MS);
+    return { status: 200, body: { title, artists, tracklist } };
+  } catch (e) {
+    if (e instanceof DiscogsError && e.status === 404) return { status: 404, body: { error: "no such release" } };
+    console.error(`now-spinning: reading a release failed (${why(e)})`);
+    return { status: 502, body: { error: "discogs" } };
+  }
+}
+
 /** Seconds matter here: he's looking at the TV. */
 const ANSWER_TIMEOUT_MS = 10_000;
 
