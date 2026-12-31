@@ -206,9 +206,13 @@ def measure(request: dict, sound: np.ndarray, levels: list[float]) -> Heard | st
 
 
 def same_title(a: str, b: str) -> bool:
-    """Shazam often adds to a title: "One (Live)"."""
-    a, b = ("".join(c for c in x.casefold() if c.isalnum()) for x in (a, b))
-    return bool(a and b) and (a.startswith(b) or b.startswith(a))
+    """The same but for what is added after it, as in "One (Live)" or "One - 2012 Remaster"."""
+
+    def plain(x: str) -> str:
+        x = re.split(r"\s+[(\[]|\s+[-–—]\s", x.casefold().replace("&", " and "))[0]
+        return "".join(c for c in re.sub(r"^the\s+", "", x.strip()) if c.isalnum())
+
+    return plain(a) == plain(b) != ""
 
 
 # ── In the service ─────────────────────────────────────────────────────────────
@@ -240,7 +244,7 @@ class Learner:
         self.last = now
         before, self.quiet = self.quiet, self.quiet + 1 if level < SILENCE_DBFS else 0
         if self.request is None:
-            if self.quiet or before < BEFORE_S or (self.task and not self.task.done()):
+            if self.quiet or before < BEFORE_S:
                 return
             self.request = read_request(self.folder, self.wall())
             if self.request is None:
@@ -254,9 +258,16 @@ class Learner:
         if self.quiet < AFTER_S:
             note(self.folder, request, f"Heard {LONG_S // 60} minutes without an end, so nothing was learned. Lift the needle when a side is over.", self.wall())
         elif len(levels) - AFTER_S > SHORT_S:
-            self.task = asyncio.get_running_loop().create_task(self._learn(request, sound, levels))
+            self.task = asyncio.get_running_loop().create_task(self._learn(request, sound, levels, self.task))
 
-    async def _learn(self, request: dict, sound: list[np.ndarray], levels: list[float]) -> None:
+    async def _learn(self, request: dict, sound: list[np.ndarray], levels: list[float], before: asyncio.Task | None) -> None:
+        # The side before may still be being checked. Which side this one is depends on how that went.
+        if before is not None:
+            await before
+        current = read_request(self.folder, self.wall())
+        if current is None or current["asked"] != request["asked"]:
+            return  # nothing more is asked for
+        request = current
         try:
             why = await self.learn(request, sound, levels)
             log.info("learned: %s", "a side was heard, but not learned" if why else "a side was learned")
@@ -292,18 +303,18 @@ class Learner:
             return f"That was side {known[0][0].split('-')[1]} of {known[0][1].album}, which is learned already. {again}"
         if self.shazam is None:
             return None
-        others = []
+        right, others = 0, []
         for c in heard.clips:
             try:
                 m = await self.shazam.recognize(wav_bytes(c, SAMPLE_RATE // DOWN))
             except RecognitionError:
                 continue  # the length has to do
             if m and any(same_title(m.title, t) for t in titles):
-                return None
-            if m:
+                right += 1
+            elif m:
                 others.append(m)
         # Shazam can be wrong once.
-        if len(others) >= min(2, len(heard.clips)):
+        if len(others) > right and len(others) >= min(2, len(heard.clips)):
             return f"That sounded like another record: Shazam knows it as {others[0].title} by {others[0].artist}. {again}"
         return None
 
@@ -427,6 +438,7 @@ def main(argv: list[str] | None = None, get: Callable[[int], dict] = fetch) -> N
     order = " then ".join(todo)
     print(f"Ready to learn {album}: side {order}.")
     print("Play each from its start to its end, in that order, and lift the needle for half a minute after each.")
+    print("Played the wrong one? Ask for it again by its letter, and play the right one.")
     print("You can close this. To see how it went: sudo now-spinning-learn")
 
 

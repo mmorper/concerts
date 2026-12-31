@@ -735,7 +735,9 @@ Then play each side it names, in that order, from its start to its end, and lift
 minute after each. Nothing stops meanwhile and the terminal can be closed. `sudo now-spinning-learn` alone
 says what is learned and what it's waiting for. A side isn't learned if its length doesn't
 fit Discogs' listing, or if it's one already learned or a record Shazam knows under other names. It
-says so: play the right one. After 12 hours it stops waiting; `--cancel` stops it sooner. From
+says so: play the right one. It can't
+tell two sides of about the same length apart if Shazam knows neither, so if you played the wrong one,
+ask for that side again by its letter and play the right one. After 12 hours it stops waiting; `--cancel` stops it sooner. From
 then on those songs are named on the Pi, without asking Shazam (`NS_RECOGNIZER=off` turns this off too). To forget a side, delete its file in
 `/var/lib/now-spinning/learned`.
 

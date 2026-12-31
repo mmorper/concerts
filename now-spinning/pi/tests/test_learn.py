@@ -156,6 +156,34 @@ def test_a_record_shazam_knows_as_something_else_is_not_learned(folder, title, l
     assert bool(list(folder.glob("*.npz"))) is learned
 
 
+def test_the_next_side_can_start_while_the_last_is_still_being_checked(folder):
+    ask(7)
+    checked = asyncio.Event()
+
+    class Slow(Shazam):
+        async def recognize(self, wav):
+            await checked.wait()
+
+    async def run():
+        now = 0.0
+        learner = Learner(folder, Slow(), clock_=lambda: now)
+        for block in [QUIET] * 12 + side_a() + [QUIET] * 26 + music(120, 4) + [QUIET] * 26:
+            now += 1
+            learner.hear(rms_dbfs(block.astype(np.float32) / 32768), block)
+            await asyncio.sleep(0)
+        assert not list(folder.glob("*.npz"))
+        checked.set()
+        await learner.task
+
+    asyncio.run(run())
+    assert sorted(p.stem for p in folder.glob("*.npz")) == ["7-A", "7-B"] and read_request(folder, 0) is None
+
+
+@pytest.mark.parametrize("shazam, same", [("One (Live)", True), ("The One - 2012 Remaster", True), ("One Way Or Another", False)])
+def test_a_title_shazam_added_to_is_the_same_song(shazam, same):
+    assert learn.same_title(shazam, "One") is same
+
+
 def test_a_side_cancelled_while_it_plays_is_not_learned(folder):
     ask(7, "A")
     play(folder, [QUIET] * 12, side_a()[:60], lambda: ask("--cancel"), side_a()[60:], [QUIET] * 26)

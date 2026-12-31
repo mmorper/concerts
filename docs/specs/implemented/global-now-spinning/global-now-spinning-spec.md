@@ -842,7 +842,7 @@ does it with `pyatv`, using the commands Phase 0 check 5 found to work.
   (`now-spinning-learn`, operations guide step 12) and playing it once: the next stretch of sound after
   10 s of silence, until 25 s of silence, is taken as that side if its length fits Discogs' listing,
   unless a clip from the middle of each song says otherwise: half of them on a side already learned, or
-  two that Shazam knows as other songs and none as one of these.
+  two that Shazam knows as other songs, and more than it knows as these.
   The match goes to the Worker as any other, with Discogs' act, title and album, and no `shazamId`.
 - Network failures: retry with backoff. The listener never crashes because the Worker is down.
   Events go out in order, each retried after 2, 5 and 15 s, then dropped; after a drop the
