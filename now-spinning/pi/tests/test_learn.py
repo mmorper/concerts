@@ -184,6 +184,17 @@ def test_a_title_shazam_added_to_is_the_same_song(shazam, same):
     assert learn.same_title(shazam, "One") is same
 
 
+def test_two_sides_learned_as_each_other_can_be_put_right(folder):
+    release = {**RELEASE, "tracklist": [*RELEASE["tracklist"][:4], {"type_": "track", "title": "Four", "position": "B1", "duration": "2:15"}]}
+    a, b = ([QUIET] * 12 + side + [QUIET] * 26 for side in (side_a(), music(135, 4)))
+    ask(7, release=release)
+    play(folder, b, a)
+    assert Library(folder).find(clip(a[20:32])).title == "Four"
+    ask(7, "A", "B", release=release)
+    play(folder, a, b)
+    assert [Library(folder).find(clip(x[20:32])).title for x in (a, b)] == ["One", "Four"]
+
+
 def test_a_side_cancelled_while_it_plays_is_not_learned(folder):
     ask(7, "A")
     play(folder, [QUIET] * 12, side_a()[:60], lambda: ask("--cancel"), side_a()[60:], [QUIET] * 26)

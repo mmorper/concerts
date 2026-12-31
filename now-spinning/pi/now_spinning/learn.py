@@ -283,7 +283,7 @@ class Learner:
         heard = await asyncio.to_thread(lambda: measure(request, slow(sound), levels))
         if isinstance(heard, str):
             return heard
-        why = await self.another(name, request, heard)
+        why = await self.another(request, heard)
         if why:
             return why
         # Read again: the owner may have cancelled, or asked for something else, while it played.
@@ -294,11 +294,13 @@ class Learner:
         note(self.folder, request, f"Learned side {request['sides'][0]['side']}.", self.wall(), learned=True)
         return None
 
-    async def another(self, name: str, request: dict, heard: Heard) -> str | None:
+    async def another(self, request: dict, heard: Heard) -> str | None:
         """Two records can be equally long. Is this a side already learned, or one Shazam knows as something else?"""
         side, titles = request["sides"][0]["side"], [t["title"] for t in request["sides"][0]["tracks"]]
         again = f"Not learned: play side {side} from its start."
-        known = [m for c in heard.clips if (m := await asyncio.to_thread(self.library.match, c)) and m[0] != name]
+        # Those still asked for may be learned already, under each other's names: that's why they're asked for again.
+        asked = {f"{request['release']}-{s['side']}" for s in request["sides"]}
+        known = [m for c in heard.clips if (m := await asyncio.to_thread(self.library.match, c)) and m[0] not in asked]
         if len(known) * 2 >= len(heard.clips) and known:
             return f"That was side {known[0][0].split('-')[1]} of {known[0][1].album}, which is learned already. {again}"
         if self.shazam is None:
@@ -438,7 +440,7 @@ def main(argv: list[str] | None = None, get: Callable[[int], dict] = fetch) -> N
     order = " then ".join(todo)
     print(f"Ready to learn {album}: side {order}.")
     print("Play each from its start to its end, in that order, and lift the needle for half a minute after each.")
-    print("Played the wrong one? Ask for it again by its letter, and play the right one.")
+    print("Played the wrong one? Ask for it again by its letter (for two mixed up, both letters), and play it.")
     print("You can close this. To see how it went: sudo now-spinning-learn")
 
 
