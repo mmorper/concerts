@@ -69,6 +69,66 @@ final class RestingTests: RemoteTestCase {
         XCTAssertEqual(focused, "Browse your records")
     }
 
+    func testBrowsesWhileARecordPlays() {
+        launch("seen-cover,cover-of-this,idle")
+        see("Only a Lad")
+        press(.up)
+        XCTAssertEqual(focused, "Second Story, Amber Avenue")
+        XCTAssertTrue(shows("Now playing: Only a Lad"))
+        shot("17-shelf-over-song")
+        press(.right)
+        let open = focused
+        press(.select)
+        shot("18-look-over-song")
+        // Back goes one step at a time, to the song.
+        press(.menu)
+        XCTAssertEqual(focused, open)
+        press(.menu)
+        XCTAssertFalse(shows("Now playing:"))
+        press(.up)
+        XCTAssertEqual(focused, open)
+        // The next song leaves it open, and so does the end of the record.
+        XCTAssertTrue(app.staticTexts["Now playing: Let's Dance · David Bowie"].waitForExistence(timeout: 25))
+        XCTAssertEqual(focused, open)
+        XCTAssertTrue(app.staticTexts["Now playing: Let's Dance · David Bowie"].waitForNonExistence(timeout: 25))
+        XCTAssertEqual(focused, open)
+        press(.menu)
+        see("What should we play?")
+    }
+
+    func testBrowsesFromThePhotosAndClosesForANewRecord() {
+        launch("seen-cover,idle,heard")
+        see("Only a Lad")
+        press(.right)
+        press(.up)
+        press(.up)
+        XCTAssertEqual(focused, "Second Story, Amber Avenue")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Now playing:'")).firstMatch.waitForNonExistence(timeout: 25))
+        XCTAssertEqual(focused, "Second Story, Amber Avenue")
+        XCTAssertTrue(app.staticTexts["Everything Counts"].waitForExistence(timeout: 25))
+        Thread.sleep(forTimeInterval: 1)
+        XCTAssertFalse(app.buttons["Second Story, Amber Avenue"].exists)
+        // The song has the remote.
+        press(.up)
+        XCTAssertTrue(shows("Now playing: Everything Counts"))
+    }
+
+    func testGoesBackToTheSongWhenLeftAlone() {
+        launch("seen-cover", patience: 6)
+        see("Only a Lad")
+        press(.up)
+        Thread.sleep(forTimeInterval: 3)
+        // Each press starts the wait again.
+        press(.right)
+        Thread.sleep(forTimeInterval: 3)
+        XCTAssertTrue(shows("Now playing: Only a Lad"))
+        Thread.sleep(forTimeInterval: 5)
+        XCTAssertFalse(shows("Now playing:"))
+        // The song has the remote.
+        press(.up)
+        XCTAssertTrue(shows("Now playing: Only a Lad"))
+    }
+
     func testReachesTheLastRecordFromTheLetters() {
         launch("idle")
         see("What should we play?")

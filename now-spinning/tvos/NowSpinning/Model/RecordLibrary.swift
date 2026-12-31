@@ -88,6 +88,15 @@ final class RecordLibrary {
     static let quiet: TimeInterval = 10 * 60
     /// How long after his last press he's still taken to be using the remote.
     static let handsOn: Duration = .seconds(20)
+    /// Over a song, the record's screen comes back this long after his last press (OLED care).
+    static var overSongPatience: Duration {
+        #if DEBUG
+        // `-patience <seconds>`, for the UI tests.
+        let seconds = UserDefaults.standard.integer(forKey: "patience")
+        if seconds > 0 { return .seconds(seconds) }
+        #endif
+        return .seconds(120)
+    }
 
     /// In the order they're filed.
     private(set) var records: [ShelfRecord] = []
@@ -96,6 +105,10 @@ final class RecordLibrary {
     private(set) var at = 0
     /// He's using the remote now, so nothing should open under his thumb.
     private(set) var inUse = false
+    /// The shelf is up over a song that's playing.
+    private(set) var overSong = false
+    /// Counts his presses, so that the patience starts again with each.
+    private(set) var presses = 0
     private var picks: [Suggestion] = []
     private var round = 0
 
@@ -143,6 +156,21 @@ final class RecordLibrary {
         page = .shelf
     }
 
+    /// The shelf, while a record plays. The next song leaves it up.
+    func browseOverSong() {
+        guard !records.isEmpty else { return }
+        overSong = true
+        browse()
+    }
+
+    /// The record is over. He stays where he is, and Back now leads to the suggestions, made again
+    /// without what was just played.
+    func recordEnded() {
+        guard overSong else { return }
+        overSong = false
+        pickedAt = .distantPast
+    }
+
     func lookAtCurrent() {
         pressed()
         if let current { page = .look(current, reason: nil) }
@@ -165,12 +193,20 @@ final class RecordLibrary {
     /// The remote's Back button: one step out.
     func back() {
         pressed()
-        if case .look(_, reason: nil) = page { page = .shelf } else { page = .suggestions }
+        if case .look(_, reason: nil) = page {
+            page = .shelf
+        } else if overSong {
+            // Back to the song. He wasn't choosing among the suggestions, so they can change.
+            close()
+        } else {
+            page = .suggestions
+        }
     }
 
     /// A record is playing: next time, start from the top.
     func close() {
         page = .suggestions
+        overSong = false
         pressedAt = .distantPast
         inUseTask?.cancel()
         inUse = false
@@ -179,6 +215,7 @@ final class RecordLibrary {
     /// Every press counts, moving between the covers included.
     func pressed() {
         pressedAt = Date()
+        presses += 1
         if !inUse { inUse = true }
         inUseTask?.cancel()
         inUseTask = Task {
@@ -235,7 +272,10 @@ final class RecordLibrary {
         records = contents?.records ?? []
         at = records.firstIndex { $0.id == open } ?? 0
         let byID = Dictionary(records.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        if records.isEmpty { page = .suggestions }
+        if records.isEmpty {
+            page = .suggestions
+            overSong = false
+        }
         if case .look(let record, let reason) = page {
             if let now = byID[record.id] {
                 if now != record { page = .look(now, reason: reason) }

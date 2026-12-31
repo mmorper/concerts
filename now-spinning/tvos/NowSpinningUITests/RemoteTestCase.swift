@@ -11,9 +11,9 @@ class RemoteTestCase: XCTestCase {
         continueAfterFailure = false
     }
 
-    func launch(_ demo: String) {
+    func launch(_ demo: String, patience: Int? = nil) {
         app = XCUIApplication()
-        app.launchArguments = ["-demo", demo]
+        app.launchArguments = ["-demo", demo] + (patience.map { ["-patience", String($0)] } ?? [])
         app.launch()
     }
 

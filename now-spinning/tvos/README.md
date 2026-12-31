@@ -34,7 +34,11 @@ While nothing plays, once the Worker has sent the owner's records
 | Browse your records | Left and right along the shelf; the record with focus turns to face you. Up for the letters, Down to go back to the shelf |
 | Menu | One step back |
 
-A song being identified closes all of it.
+A record starting closes all of it.
+
+While a record plays, Up from the song opens Browse your records, with the song in a line below it. It
+stays open from song to song, and when the record ends, until the next record starts. Menu goes back to the song; so do two minutes
+without a press.
 
 ## The remote: the night's photos
 
@@ -43,8 +47,8 @@ them up:
 
 | Where | The remote |
 |---|---|
-| The song | Left, right or Down (or Select, with no "Add to collection" showing) picks up the photo that's showing |
-| The thumbnails | Left and right along them, three at a time. Select shows one whole. Up or Menu goes back to the song |
+| The song | Up opens his records (above). Left, right or Down (or Select, with no "Add to collection" showing) picks up the photo that's showing |
+| The thumbnails | Left and right along them, three at a time. Select shows one whole. Up or Menu goes back to the song, and Up again opens the records |
 | One photo | Left and right for the others. Menu goes back to the thumbnails |
 
 Without a press the thumbnails settle after 15 seconds, and a photo after two minutes. The next song
@@ -100,7 +104,7 @@ load from the site, so the Mac needs a network connection.
 | `NowSpinning/Model/Recaps.swift` | The recap list (hourly, display token) and how far each was watched |
 | `NowSpinning/Model/ShelfDesk.swift`, `Views/AddToShelf.swift` | Adding a record: where he is in the questions and what is sent, and the screens |
 | `NowSpinning/Model/PhotoBrowser.swift`, `Views/PhotoViews.swift` | The night's photos: where he is among them, and the thumbnails and the whole photo |
-| `NowSpinning/Model/RecordLibrary.swift`, `Views/RestingView.swift` | The owner's records (hourly, display token) and where he is among them, and the screens while nothing plays |
+| `NowSpinning/Model/RecordLibrary.swift`, `Views/RestingView.swift` | The owner's records (hourly, display token) and where he is among them, and the screens while nothing plays. The shelf opens over a song too |
 | `NowSpinning/Views/RecapShelf.swift`, `RecapPlayer.swift` | The episode shelf, and Apple's player with its Episodes tab and Next action |
 | `NowSpinning/Model/Room.swift` | The WebSocket with its heartbeat (ping every 30 s), polling every 10 s while it's down, and the token |
 | `NowSpinning/Views/` | The 1920×1080 stage, ported from the web page's CSS |

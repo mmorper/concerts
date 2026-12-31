@@ -1,9 +1,13 @@
 import SwiftUI
 
 /// The screen while nothing plays: three records to choose from, a closer look at one, and the whole
-/// shelf. The screens are the approved mockups', on the stage's 1920×1080 grid.
+/// shelf. The shelf also opens over a song. The screens are the approved mockups', on the stage's 1920×1080 grid.
 struct RestingView: View {
     let library: RecordLibrary
+    /// `library.page`, passed in so that the page he leaves for the song is the one that fades out.
+    let page: RecordLibrary.Page
+    /// The song that's playing, when this is open over it.
+    let nowPlaying: String?
     /// One quiet line along the top: the listener's notice, or a new recap.
     let line: String?
     /// Nothing is over this screen, so it has the remote.
@@ -25,7 +29,7 @@ struct RestingView: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             StageBackground()
-            switch library.page {
+            switch page {
             case .suggestions:
                 SuggestionsPage(library: library, line: line, openRecaps: openRecaps, spot: $spot)
                     .transition(.opacity)
@@ -39,13 +43,23 @@ struct RestingView: View {
                     .focused($spot, equals: .look)
                     .transition(.opacity)
             }
+            if let nowPlaying {
+                Text("Now playing: \(nowPlaying)")
+                    .font(Theme.sans(28, .semibold))
+                    .foregroundStyle(Theme.dim)
+                    .lineLimit(1)
+                    .id(nowPlaying)
+                    .transition(.opacity)
+                    .place(x: 120, y: 986, width: 1680, height: 40, alignment: .center)
+            }
         }
         .frame(width: Theme.stageSize.width, height: Theme.stageSize.height)
         .clipped()
         .background(Theme.night)
         .ignoresSafeArea()
         .disabled(!isActive)
-        .animation(.easeOut(duration: 0.3), value: library.page)
+        .animation(.easeOut(duration: 0.3), value: page)
+        .animation(.easeOut(duration: 0.6), value: nowPlaying)
         .onChange(of: spot) { before, spot in
             // From nothing, it's the screen placing focus and not a press.
             if before != nil, spot != nil { library.pressed() }
@@ -56,11 +70,11 @@ struct RestingView: View {
             default: break
             }
         }
-        .task(id: Arrival(page: library.page, isActive: isActive)) {
+        .task(id: Arrival(page: page, isActive: isActive)) {
             guard isActive else { return }
             try? await Task.sleep(for: .milliseconds(50))
             guard !Task.isCancelled else { return }
-            switch library.page {
+            switch page {
             case .suggestions: spot = left == .more && !library.hasMore ? .suggestion(0) : left
             case .shelf: spot = library.current.map { .record($0.id) }
             case .look: spot = .look

@@ -35,10 +35,10 @@ import SwiftUI
     StageView(display: Fixtures.display("seen-cover"), browser: browser)
         .task { browser.wake(); browser.open() }
 }
-#Preview("what should we play") { RestingView(library: Fixtures.library(), line: nil, isActive: true) {} }
+#Preview("what should we play") { RestingView(library: Fixtures.library(), page: Fixtures.library().page, nowPlaying: nil, line: nil, isActive: true) {} }
 #Preview("browse your records") {
     let library = Fixtures.library()
-    RestingView(library: library, line: nil, isActive: true) {}
+    RestingView(library: library, page: library.page, nowPlaying: nil, line: nil, isActive: true) {}
         .onAppear { library.browse() }
 }
 #Preview("add to the shelf") {
