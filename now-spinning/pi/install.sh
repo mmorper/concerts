@@ -59,8 +59,9 @@ cat > /usr/local/bin/now-spinning-learn <<'EOF'
 [ "$(id -u)" -eq 0 ] || { echo "run with sudo"; exit 1; }
 umask 077
 # In the environment, not on the command line, where any user could see the token.
-NS_WORKER_URL=$(sed -n 's/^NS_WORKER_URL=//p' /etc/now-spinning/env)
-NS_INGEST_TOKEN=$(sed -n 's/^NS_INGEST_TOKEN=//p' /etc/now-spinning/env)
+setting() { sed -n "s/^$1=//p" /etc/now-spinning/env | tr -d '"'; }
+NS_WORKER_URL=$(setting NS_WORKER_URL)
+NS_INGEST_TOKEN=$(setting NS_INGEST_TOKEN)
 export NS_WORKER_URL NS_INGEST_TOKEN HOME=/var/lib/now-spinning PYTHONDONTWRITEBYTECODE=1
 cd /opt/now-spinning/app && exec runuser -u now-spinning -- \
   /opt/now-spinning/venv/bin/python -m now_spinning.learn "$@"

@@ -733,9 +733,10 @@ sudo now-spinning-learn 1234567            # the sides it hasn't learned; add le
 
 Then play each side it names, in that order, from its start to its end, and lift the needle for half a
 minute after each. Nothing stops meanwhile and the terminal can be closed. `sudo now-spinning-learn` alone
-says what is learned and what it's waiting for. A side whose length doesn't fit Discogs' listing isn't
-learned, and it says so: play it again. After 12 hours it stops waiting; `--cancel` stops it sooner. From
-then on those songs are named on the Pi, without asking Shazam. To forget a side, delete its file in
+says what is learned and what it's waiting for. A side isn't learned if its length doesn't
+fit Discogs' listing, or if it's one already learned or a record Shazam knows under other names. It
+says so: play the right one. After 12 hours it stops waiting; `--cancel` stops it sooner. From
+then on those songs are named on the Pi, without asking Shazam (`NS_RECOGNIZER=off` turns this off too). To forget a side, delete its file in
 `/var/lib/now-spinning/learned`.
 
 **Stopping it.** `sudo systemctl disable --now now-spinning`. Zone 2 then stays as it is; switch

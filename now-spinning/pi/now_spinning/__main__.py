@@ -101,7 +101,7 @@ async def serve(cfg: config.Config) -> int:
     loop = asyncio.get_running_loop()
     shazam = ShazamRecognizer() if cfg.recognizer == "shazam" else None
     recognizer = LearnedFirst(Library(home()), shazam) if shazam else None
-    stream = LevelStream(cfg.audio_device, loop, Learner(home()).hear)
+    stream = LevelStream(cfg.audio_device, loop, Learner(home(), shazam).hear)
     stream.start()
     try:
         await Listener(cfg, recognizer=recognizer, clip=stream.clip).serve(stream.queue, restart_audio=stream.restart)

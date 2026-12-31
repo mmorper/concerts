@@ -840,7 +840,9 @@ does it with `pyatv`, using the commands Phase 0 check 5 found to work.
 - **Records Shazam doesn't know** (added 2026-12-30). A clip is first compared, on the Pi, with the sides
   the owner has taught it, and Shazam is asked only if none matches. A side is taught by asking for it
   (`now-spinning-learn`, operations guide step 12) and playing it once: the next stretch of sound after
-  10 s of silence, until 25 s of silence, is taken as that side if its length fits Discogs' listing.
+  10 s of silence, until 25 s of silence, is taken as that side if its length fits Discogs' listing,
+  unless a clip from the middle of each song says otherwise: half of them on a side already learned, or
+  two that Shazam knows as other songs and none as one of these.
   The match goes to the Worker as any other, with Discogs' act, title and album, and no `shazamId`.
 - Network failures: retry with backoff. The listener never crashes because the Worker is down.
   Events go out in order, each retried after 2, 5 and 15 s, then dropped; after a drop the

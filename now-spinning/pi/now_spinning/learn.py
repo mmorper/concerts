@@ -6,8 +6,8 @@
     sudo now-spinning-learn --cancel      stop waiting
 
 The command only leaves a request in the service's home and exits. The service, which hears every
-second anyway, takes the next side played from its start as the side asked for, checks it against the
-listed lengths, and saves its fingerprints. Nothing stops while it learns: the screen goes on as usual.
+second anyway, takes the next side played from its start as the side asked for, checks that it's
+as long as listed and isn't a side or record known by another name, and saves its fingerprints. Nothing stops while it learns: the screen goes on as usual.
 Song names come from Discogs through the Worker, since Discogs answers nobody without a token.
 
 Sound is kept in memory until the side ends, then dropped. The fingerprints and the song names are
@@ -36,7 +36,7 @@ import numpy as np
 from . import __version__
 from .fingerprints import DOWN, MIN_LEAD, MIN_SCORE, Side, down, songs, spans
 from .loop import SILENCE_DBFS
-from .recognition import CLIP_S, SAMPLE_RATE, Match, Recognizer
+from .recognition import CLIP_S, SAMPLE_RATE, Match, RecognitionError, Recognizer, wav_bytes
 
 log = logging.getLogger(__name__)
 
@@ -44,7 +44,7 @@ USER_AGENT = f"now-spinning-pi/{__version__}"
 
 BEFORE_S = 10  # a side starts after this much silence: more than there is between two songs
 AFTER_S = 25  # and is over after this much
-SHORT_S = 90  # anything shorter was a needle put down and lifted
+SHORT_S = 60  # anything shorter was a needle put down and lifted
 LONG_S = 45 * 60
 STALLED_S = 3  # seconds are missing: the audio stream broke off
 EXPIRES_S = 12 * 3600  # so a request forgotten about doesn't take another record for this one, days later
@@ -76,6 +76,8 @@ def save(folder: Path, name: str, side: Side, album: str, found: list[tuple[int,
     part = folder / f"{name}.part"
     with part.open("wb") as f:
         np.savez_compressed(f, keys=side.keys.astype(np.int32), at=side.at.astype(np.int32), about=np.array(json.dumps(about)))
+        f.flush()
+        os.fsync(f.fileno())
     part.replace(folder / f"{name}.npz")
 
 
@@ -91,33 +93,36 @@ class Library:
     def __init__(self, folder: Path) -> None:
         self.folder = folder
         self._seen: list[tuple[str, int]] | None = None
-        self._sides: list[Learned] = []
+        self._sides: list[tuple[str, Learned]] = []
 
-    def sides(self) -> list[Learned]:
+    def sides(self) -> list[tuple[str, Learned]]:
         paths = sorted(self.folder.glob("*.npz"))
         seen = [(p.name, p.stat().st_mtime_ns) for p in paths]
         if seen != self._seen:
             self._seen, self._sides = seen, []
             for p in paths:
                 try:
-                    self._sides.append(load(p))
+                    self._sides.append((p.stem, load(p)))
                 except Exception as e:  # noqa: BLE001 - one bad file mustn't cost the others
-                    log.warning("learned: can't read %s (%s)", p.name, type(e).__name__)
+                    log.warning("learned: can't read a side's file (%s)", type(e).__name__)
         return self._sides
 
     def find(self, wav: bytes) -> Match | None:
-        sides = self.sides()
-        if not sides:
+        if not self.sides():
             return None
         with wave.open(io.BytesIO(wav)) as w:
-            clip = down(np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(np.float32) / 32768)
+            found = self.match(down(np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(np.float32) / 32768))
+        return found[1] if found else None
+
+    def match(self, clip: np.ndarray) -> tuple[str, Match] | None:
+        """The learned side (its file's name) and the song."""
         best, match = MIN_SCORE - 1, None
-        for s in sides:
+        for name, s in self.sides():
             at, score, lead = s.side.find(clip)
             if score > best and lead >= MIN_LEAD:
                 middle = at + CLIP_S / 2
                 song = min(s.songs, key=lambda x: max(x["start"] - middle, middle - x["end"], 0))
-                best, match = score, Match(title=song["title"], artist=song["artist"], album=s.album)
+                best, match = score, (name, Match(title=song["title"], artist=song["artist"], album=s.album))
         return match
 
 
@@ -158,24 +163,52 @@ def write_request(folder: Path, request: dict | None) -> None:
     part.replace(path)
 
 
-def heard_side(folder: Path, request: dict, sound: np.ndarray, levels: list[float], now: float) -> bool:
-    """A side has been played: learn it as the next one asked for, if it's as long as that one."""
+@dataclass
+class Heard:
+    """A side as it was played, still to be checked."""
+
+    side: Side
+    where: list[tuple[int, int]]  # of each listed song
+    clips: list[bytes]  # from the middle of each
+
+
+def note(folder: Path, request: dict, text: str, wall: float, learned: bool = False) -> None:
+    """Say what became of a side, unless the owner has asked for something else since."""
+    current = read_request(folder, wall)
+    if current and current["asked"] == request["asked"]:
+        write_request(folder, {**current, "sides": current["sides"][1:] if learned else current["sides"], "note": text})
+
+
+def measure(request: dict, sound: np.ndarray, levels: list[float]) -> Heard | str:
+    """The side heard, if it's as long as the one asked for, or why it isn't that one."""
     side, tracks = request["sides"][0]["side"], request["sides"][0]["tracks"]
     found, lengths = songs(levels), [t["seconds"] for t in tracks]
     counted = len(found) == len(tracks)
     listed = sum(lengths) if all(lengths) else None
     music = found[-1][1] - found[0][0] if found else 0
-    fits = counted if listed is None else abs(music - listed) <= listed * (OFF_COUNTED if counted else OFF)
-    if found and fits:
-        save(folder, f"{request['release']}-{side}", Side.learn(sound), request["album"], spans(found, lengths), tracks)
-        note = f"Learned side {side}."
-    else:
-        note = f"Heard {clock(music)} of music in {len(found)} songs, but side {side} is listed as {clock(listed) + ' in ' if listed else ''}{len(tracks)}. Not learned: play side {side} again from its start."
-    # Read again: the owner may have asked for something else, or cancelled, while it played.
-    if (current := read_request(folder, now)) and current["asked"] == request["asked"]:
-        left = current["sides"][1:] if found and fits else current["sides"]
-        write_request(folder, {**current, "sides": left, "note": note})
-    return bool(found and fits)
+    if listed is None and not counted:
+        return (
+            f"Heard {len(found)} songs, but side {side} has {len(tracks)}, and Discogs doesn't list every length, so there's no telling "
+            f"which is which. Not learned: play side {side} again from its start, or add the lengths on Discogs if its songs run together."
+        )
+    if not found or (listed is not None and abs(music - listed) > listed * (OFF_COUNTED if counted else OFF)):
+        return (
+            f"Heard {clock(music)} of music in {len(found)} songs, but side {side} is listed as {clock(listed) + ' in ' if listed else ''}{len(tracks)}. "
+            f"Not learned: play side {side} again from its start."
+        )
+    where = spans(found, lengths)
+    rate = SAMPLE_RATE // DOWN
+    clips = []
+    for a, b in where:
+        first = max(a, (a + b - CLIP_S) // 2)
+        clips.append(sound[first * rate : (first + CLIP_S) * rate])
+    return Heard(Side.learn(sound), where, clips)
+
+
+def same_title(a: str, b: str) -> bool:
+    """Shazam often adds to a title: "One (Live)"."""
+    a, b = ("".join(c for c in x.casefold() if c.isalnum()) for x in (a, b))
+    return bool(a and b) and (a.startswith(b) or b.startswith(a))
 
 
 # ── In the service ─────────────────────────────────────────────────────────────
@@ -184,8 +217,9 @@ def heard_side(folder: Path, request: dict, sound: np.ndarray, levels: list[floa
 class Learner:
     """Gets every second of sound (audio.py). Does nothing with it unless a side was asked for."""
 
-    def __init__(self, folder: Path, clock_: Callable[[], float] = time.monotonic, wall: Callable[[], float] = time.time) -> None:
+    def __init__(self, folder: Path, shazam: Recognizer | None = None, clock_: Callable[[], float] = time.monotonic, wall: Callable[[], float] = time.time) -> None:
         self.folder, self.clock, self.wall = folder, clock_, wall
+        self.shazam, self.library = shazam, Library(folder)
         self.last = 0.0
         self.quiet = 0
         self.request: dict | None = None
@@ -199,6 +233,8 @@ class Learner:
     def hear(self, level: float, mono: np.ndarray) -> None:
         now = self.clock()
         if now - self.last > STALLED_S:
+            if self.request:
+                note(self.folder, self.request, "The sound broke off, so nothing was learned: play the side again from its start.", self.wall())
             self.drop()
             self.quiet = 0
         self.last = now
@@ -215,15 +251,61 @@ class Learner:
             return
         request, sound, levels = self.request, self.sound, self.levels
         self.drop()
-        if self.quiet >= AFTER_S and len(levels) > SHORT_S:
+        if self.quiet < AFTER_S:
+            note(self.folder, request, f"Heard {LONG_S // 60} minutes without an end, so nothing was learned. Lift the needle when a side is over.", self.wall())
+        elif len(levels) - AFTER_S > SHORT_S:
             self.task = asyncio.get_running_loop().create_task(self._learn(request, sound, levels))
 
     async def _learn(self, request: dict, sound: list[np.ndarray], levels: list[float]) -> None:
         try:
-            ok = await asyncio.to_thread(lambda: heard_side(self.folder, request, slow(sound), levels, self.wall()))
-            log.info("learned: %s", "a side was learned" if ok else "a side was heard, but not the one asked for")
+            why = await self.learn(request, sound, levels)
+            log.info("learned: %s", "a side was heard, but not learned" if why else "a side was learned")
         except Exception as e:  # noqa: BLE001 - a background task: never lose it silently
-            log.warning("learned: learning a side failed (%s: %s)", type(e).__name__, e)
+            log.warning("learned: learning a side failed (%s)", type(e).__name__)
+            why = "Something went wrong, so nothing was learned."
+        if why:
+            note(self.folder, request, why, self.wall())
+
+    async def learn(self, request: dict, sound: list[np.ndarray], levels: list[float]) -> str | None:
+        """Learn the side if it's the one asked for. Otherwise, why not."""
+        name = f"{request['release']}-{request['sides'][0]['side']}"
+        heard = await asyncio.to_thread(lambda: measure(request, slow(sound), levels))
+        if isinstance(heard, str):
+            return heard
+        why = await self.another(name, request, heard)
+        if why:
+            return why
+        # Read again: the owner may have cancelled, or asked for something else, while it played.
+        current = read_request(self.folder, self.wall())
+        if not current or current["asked"] != request["asked"]:
+            return "That side is no longer asked for."
+        await asyncio.to_thread(save, self.folder, name, heard.side, request["album"], heard.where, request["sides"][0]["tracks"])
+        note(self.folder, request, f"Learned side {request['sides'][0]['side']}.", self.wall(), learned=True)
+        return None
+
+    async def another(self, name: str, request: dict, heard: Heard) -> str | None:
+        """Two records can be equally long. Is this a side already learned, or one Shazam knows as something else?"""
+        side, titles = request["sides"][0]["side"], [t["title"] for t in request["sides"][0]["tracks"]]
+        again = f"Not learned: play side {side} from its start."
+        known = [m for c in heard.clips if (m := await asyncio.to_thread(self.library.match, c)) and m[0] != name]
+        if len(known) * 2 >= len(heard.clips) and known:
+            return f"That was side {known[0][0].split('-')[1]} of {known[0][1].album}, which is learned already. {again}"
+        if self.shazam is None:
+            return None
+        others = []
+        for c in heard.clips:
+            try:
+                m = await self.shazam.recognize(wav_bytes(c, SAMPLE_RATE // DOWN))
+            except RecognitionError:
+                continue  # the length has to do
+            if m and any(same_title(m.title, t) for t in titles):
+                return None
+            if m:
+                others.append(m)
+        # Shazam can be wrong once.
+        if len(others) >= min(2, len(heard.clips)):
+            return f"That sounded like another record: Shazam knows it as {others[0].title} by {others[0].artist}. {again}"
+        return None
 
 
 def slow(blocks: list[np.ndarray]) -> np.ndarray:
@@ -255,7 +337,8 @@ def listing(release: dict) -> dict[str, list[dict]]:
     for t in release["tracklist"]:
         # A medley is one song here, where its first part is.
         position = t.get("position") or next((p.get("position") for p in t.get("sub_tracks") or []), None)
-        m = re.match(r"([A-Z]{1,2})(\d|\.|$)", position or "")
+        # A1, A-1, AA2 or LP2-C1, but not CD1.
+        m = re.match(r"(?:LP ?\d*[ -])?(([A-Z])\2?)(?:[ .-]?\d|\.|$)", position or "")
         if t.get("type_") == "heading" or not m:
             continue
         length = re.fullmatch(r"(?:(\d+):)?(\d+):(\d\d)", t.get("duration") or "")
@@ -284,22 +367,22 @@ def take_test(folder: Path, release: int, side: str, album: str, tracks: list[di
 
 
 def status(folder: Path) -> None:
-    for p in sorted(folder.glob("*.npz")):
-        s = load(p)
-        print(f"{s.album}, side {p.stem.split('-')[1]}:")
+    sides = Library(folder).sides()
+    for name, s in sides:
+        print(f"{s.album}, side {name.split('-')[1]}:")
         for x in s.songs:
             print(f"  {clock(x['start']):>5}  {x['title']}")
     r = read_request(folder, time.time())
     if r:
         print(f"Waiting for side {r['sides'][0]['side']} of {r['album']}.")
-    elif not any(folder.glob("*.npz")):
+    elif not sides:
         print("Nothing learned yet.")
     try:
-        note = json.loads((folder / "request.json").read_text()).get("note")
+        last = json.loads((folder / "request.json").read_text()).get("note")
     except (OSError, ValueError):
-        note = None
-    if note:
-        print(f"Last: {note}")
+        last = None
+    if last:
+        print(f"Last: {last}")
 
 
 def main(argv: list[str] | None = None, get: Callable[[int], dict] = fetch) -> None:
@@ -330,9 +413,13 @@ def main(argv: list[str] | None = None, get: Callable[[int], dict] = fetch) -> N
         if len(args.side) != 1:
             sys.exit("Say which one side the file is.")
         take_test(folder, args.release, args.side[0], album, sides[args.side[0]], sys.stdin.buffer.read())
+        r = read_request(folder, time.time())
+        if r and r["release"] == args.release:
+            write_request(folder, {**r, "sides": [s for s in r["sides"] if s["side"] != args.side[0]]})
         print(f"Side {args.side[0]} of {album} is learned.")
         return
-    todo = args.side or [s for s in sides if not (folder / f"{args.release}-{s}.npz").exists()]
+    have = [name for name, _ in Library(folder).sides()]
+    todo = args.side or [s for s in sides if f"{args.release}-{s}" not in have]
     if not todo:
         print(f"Every side of {album} is learned already.")
         return

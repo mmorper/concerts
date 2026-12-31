@@ -55,16 +55,19 @@ def ask(*args, release=RELEASE):
     learn.main([str(a) for a in args], get=lambda _: release)
 
 
-def play(folder, *stretches, wall=None):
+def play(folder, *stretches, wall=None, shazam=None):
     """Seconds of sound through the learner, as the audio stream would give them. A number skips time."""
     now = 0.0
 
     async def run():
         nonlocal now
-        learner = Learner(folder, clock_=lambda: now, **({"wall": wall} if wall else {}))
+        learner = Learner(folder, shazam, clock_=lambda: now, **({"wall": wall} if wall else {}))
         for stretch in stretches:
             if isinstance(stretch, int):
                 now += stretch
+                continue
+            if callable(stretch):
+                stretch()
                 continue
             for block in stretch:
                 now += 1
@@ -132,7 +135,31 @@ def test_a_side_with_seconds_missing_is_dropped(folder):
     ask(7, "A")
     sound = side_a()
     play(folder, [QUIET] * 12, sound[:60], 10, sound[60:], [QUIET] * 26)
-    assert not list(folder.glob("*.npz")) and read_request(folder, 0)
+    assert not list(folder.glob("*.npz")) and "broke off" in read_request(folder, 0)["note"]
+
+
+def test_a_side_learned_already_is_not_learned_again_as_another(folder, capsys):
+    # B is as long as A, near enough, and this is A played twice.
+    release = {**RELEASE, "tracklist": [*RELEASE["tracklist"][:4], {"type_": "track", "title": "Four", "position": "B1", "duration": "2:15"}]}
+    ask(7, release=release)
+    side = [QUIET] * 12 + side_a() + [QUIET] * 26
+    play(folder, side, side)
+    assert [p.stem for p in folder.glob("*.npz")] == ["7-A"]
+    ask()
+    assert "That was side A of Live In The Shed, which is learned already." in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("title, learned", [("From Shazam", False), ("two (Live)", True)])
+def test_a_record_shazam_knows_as_something_else_is_not_learned(folder, title, learned):
+    ask(7, "A")
+    play(folder, [QUIET] * 12, side_a(), [QUIET] * 26, shazam=Shazam(title))
+    assert bool(list(folder.glob("*.npz"))) is learned
+
+
+def test_a_side_cancelled_while_it_plays_is_not_learned(folder):
+    ask(7, "A")
+    play(folder, [QUIET] * 12, side_a()[:60], lambda: ask("--cancel"), side_a()[60:], [QUIET] * 26)
+    assert not list(folder.glob("*.npz")) and not (folder / "request.json").exists()
 
 
 def test_a_request_runs_out_and_can_be_cancelled(folder):
@@ -152,7 +179,7 @@ def test_songs_that_run_together_are_placed_by_their_listed_lengths():
 def test_a_side_from_the_first_test_is_kept(folder, monkeypatch):
     ask(7, "A")
     play(folder, [QUIET] * 12, side_a(), [QUIET] * 26)
-    done = Library(folder).sides()[0]
+    _, done = Library(folder).sides()[0]
     old = io.BytesIO()
     np.savez_compressed(old, keys=done.side.keys, at=done.side.at, songs=np.array([f"{s['start']}|{s['end']}|x" for s in done.songs]))
     (folder / "7-A.npz").unlink()
@@ -178,12 +205,12 @@ def test_discogs_listing_gives_sides_names_and_lengths():
 
 
 class Shazam:
-    def __init__(self):
-        self.asked = 0
+    def __init__(self, title="From Shazam"):
+        self.asked, self.title = 0, title
 
     async def recognize(self, wav):
         self.asked += 1
-        return Match(title="From Shazam", artist="Someone")
+        return Match(title=self.title, artist="Someone")
 
 
 def test_shazam_is_asked_only_about_what_was_not_learned(folder):
@@ -198,5 +225,19 @@ def test_shazam_is_asked_only_about_what_was_not_learned(folder):
 def test_a_file_that_cannot_be_read_costs_nothing_else(folder):
     folder.mkdir()
     (folder / "7-A.npz").write_bytes(b"not one")
-    shazam = Shazam()
-    assert asyncio.run(LearnedFirst(Library(folder), shazam).recognize(clip(music(12, 1)))).title == "From Shazam"
+    assert asyncio.run(LearnedFirst(Library(folder), Shazam()).recognize(clip(music(12, 1)))).title == "From Shazam"
+    ask()
+    ask(7)
+    assert [s["side"] for s in read_request(folder, 0)["sides"]] == ["A", "B"]
+
+
+def test_songs_that_run_together_with_no_lengths_listed_are_not_guessed_at(folder):
+    ask(7, "A", release={**RELEASE, "tracklist": [{**t, "duration": ""} for t in RELEASE["tracklist"]]})
+    play(folder, [QUIET] * 12, side_a(gap=0), [QUIET] * 26)
+    assert "no telling" in read_request(folder, 0)["note"]
+
+
+@pytest.mark.parametrize("position, side", [("A", "A"), ("B12", "B"), ("A-1", "A"), ("AA2", "AA"), ("LP2-C1", "C"), ("C1a", "C"), ("CD1", None), ("1-01", None), ("", None)])
+def test_the_side_in_a_position(position, side):
+    listed = learn.listing({"artists": [{"name": "X"}], "tracklist": [{"type_": "track", "title": "T", "position": position}]})
+    assert list(listed) == ([side] if side else [])
