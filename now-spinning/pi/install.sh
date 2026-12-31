@@ -53,6 +53,21 @@ if [[ ! -f /etc/now-spinning/env ]]; then
   echo "created /etc/now-spinning/env: fill in NS_INGEST_TOKEN, NS_APPLE_TV_ID and NS_TV_MAC (sudo nano /etc/now-spinning/env)"
 fi
 
+# The command that teaches it a record Shazam doesn't know (now_spinning/learn.py), as the service's user.
+cat > /usr/local/bin/now-spinning-learn <<'EOF'
+#!/bin/sh
+[ "$(id -u)" -eq 0 ] || { echo "run with sudo"; exit 1; }
+umask 077
+# In the environment, not on the command line, where any user could see the token.
+setting() { sed -n "s/^$1=//p" /etc/now-spinning/env | tr -d '"'; }
+NS_WORKER_URL=$(setting NS_WORKER_URL)
+NS_INGEST_TOKEN=$(setting NS_INGEST_TOKEN)
+export NS_WORKER_URL NS_INGEST_TOKEN HOME=/var/lib/now-spinning PYTHONDONTWRITEBYTECODE=1
+cd /opt/now-spinning/app && exec runuser -u now-spinning -- \
+  /opt/now-spinning/venv/bin/python -m now_spinning.learn "$@"
+EOF
+chmod 0755 /usr/local/bin/now-spinning-learn
+
 install -o root -g root -m 0644 "$SRC/now-spinning.service" /etc/systemd/system/now-spinning.service
 systemctl daemon-reload
 if systemctl is-enabled --quiet now-spinning; then

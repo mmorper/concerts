@@ -690,14 +690,14 @@ Within 5 minutes the page's `#debug` panel shows the listener online, with song 
 - [ ] A side longer than 15 minutes plays through without anything switching.
 
 **What Now Spinning adds to the shared Pi:** the `now-spinning` user (step 3) and service,
-`/usr/local/bin/uv` (pinned), `/opt/now-spinning`, `/etc/now-spinning`, `/var/lib/now-spinning`, the
+`/usr/local/bin/uv` (pinned), `/usr/local/bin/now-spinning-learn`, `/opt/now-spinning`, `/etc/now-spinning`, `/var/lib/now-spinning`, the
 code in `~/concerts`, and the packages `libportaudio2`, `git` and (step 6) `alsa-utils`, `sox` and
 `netcat-openbsd`. The Pi setup guide points here for this list, so keep it current.
 
 **Adding song recognition (4b) to a Pi that runs 4a.** Run the update below; nothing else is needed,
 since recognition is on unless `/etc/now-spinning/env` says `NS_RECOGNIZER=off`. Then:
 1. Put a record on and run step 4's check: the `shazam:` line should name it.
-2. Within 5 minutes the `#debug` panel shows song recognition **`ok`** and version `pi-0.6.0`.
+2. Within 5 minutes the `#debug` panel shows song recognition **`ok`** and version `pi-0.8.0`.
 3. With the page open (`#debug` too), run the "Acceptance: the listener" checks on #697: the screen
    changes within about 30 seconds of the needle landing, keeps the last song through a side flip,
    goes idle 3 minutes after the needle is lifted, and recovers by itself after the Pi's power is
@@ -722,6 +722,24 @@ cd ~/concerts && git pull && cd now-spinning/pi && sudo ./install.sh
 journal says `relay: connected`, and `/health` says `"relay": true`. While the Pi is off or can't
 connect, the screens keep working, but the shelf isn't refreshed, no new record is offered, and "Add
 it" fails and can be tried again later.
+
+**Teaching it a record Shazam doesn't know** (version `pi-0.8.0` on). The number is the one in the
+record's address on Discogs (`discogs.com/release/1234567-…`):
+
+```bash
+# Pi
+sudo now-spinning-learn 1234567            # the sides it hasn't learned; add letters for only those: 1234567 C
+```
+
+Then play each side it names, in that order, from its start to its end, and lift the needle for half a
+minute after each. Nothing stops meanwhile and the terminal can be closed. `sudo now-spinning-learn` alone
+says what is learned and what it's waiting for. A side isn't learned if its length doesn't
+fit Discogs' listing, or if it's one already learned or a record Shazam knows under other names. It
+says so: play the right one. It can't
+tell two sides of about the same length apart if Shazam knows neither, so if you played the wrong one,
+ask for that side again by its letter and play it. If two were learned as each other, ask for both: `1234567 B C`. After 12 hours it stops waiting; `--cancel` stops it sooner. From
+then on those songs are named on the Pi, without asking Shazam (`NS_RECOGNIZER=off` turns this off too). To forget a side, delete its file in
+`/var/lib/now-spinning/learned`.
 
 **Stopping it.** `sudo systemctl disable --now now-spinning`. Zone 2 then stays as it is; switch
 it off from the Marantz app if needed.
@@ -815,7 +833,7 @@ The panel shows:
 | The right song | The app, but garbled or cut off | The tvOS app | Compare with the page. The app may be older than a newer screen type; rebuild and reinstall it (#701). |
 | Idle while a record plays | Idle | The Pi listener | The panel's listener lines. Offline: is the Pi powered and on the network? Online but not identifying: is Zone 2 on Phono, and does the meter in step 7 move? |
 | "Can't reach the receiver. Turn on Multi Zone by hand." | The same | The AV7703 isn't answering over the network, so the listener can't turn Zone 2 on and hears nothing. The notice can take five minutes to appear, and to clear. | Turn on MULTI ZONE with Phono as its source, and songs show again. If the receiver stopped answering before you chose Phono, the listener won't wake the TV or return the receiver to the Apple TV input either, so do those by hand. Then check that the receiver has power and its usual address, and try step 9's commands. If it connects but answers nothing, as on 2026-12-25, try unplugging it for a minute. |
-| "Listening…" that never resolves | The same | Song recognition | The panel's recognition line. If it says failing, Shazam is refusing or unreachable. If it says ok, Shazam doesn't know this record. Once one song has matched a record in your Discogs collection, the screen keeps that record's sleeve up and says "Unknown song" instead. |
+| "Listening…" that never resolves | The same | Song recognition | The panel's recognition line. If it says failing, Shazam is refusing or unreachable. If it says ok, Shazam doesn't know this record. Once one song has matched a record in your Discogs collection, the screen keeps that record's sleeve up and says "Unknown song" instead. To have its songs named, teach it the record (step 12). |
 | The right song, wrong history | The same | The Worker's lookup, or the archive data | The raw state in the panel. Note the artist and title Shazam sent and open an issue. |
 | "The archive isn't answering right now." | The same | The index file | It is rebuilt on every site deploy. Check the latest deploy succeeded. |
 | "Can't match this artist to the archive." | The same | Nothing is broken. The artist's name can't be looked up in the archive, such as one Shazam gave in Chinese characters. | If one artist always does this, open an issue with the name Shazam sent. |

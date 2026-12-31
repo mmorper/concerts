@@ -498,6 +498,7 @@ New self-contained Worker, matching `workers/mcp-server`: its own `package.json`
 | `GET /api/now-spinning/ws` | display token | WebSocket. Sends the current state on connect, then each change. Answers the text `ping` with `pong` (the heartbeat). Uses DO WebSocket hibernation, so an idle evening costs nothing. |
 | `GET /api/now-spinning/health` | display token | `{ online, lastSeenAt, recognizer, receiver, appleTv, version }`. No song data. Since 2026-12-13 also `log: { playsThisMonth, lastPlayDate } \| null`, a count and a date only ([recap spec](../global-now-spinning-recap.md) §Phase 2), and `shelf: { records, listedAt, missing } \| null`, counts and a time (same spec, §The play log). `relay`: whether the Pi is connected for Discogs (next row). |
 | `GET /api/now-spinning/relay` | ingest token | Since 2026-12-25: WebSocket. The Pi asks Discogs for the Worker, because Discogs refuses the address Workers share ([recap spec](../global-now-spinning-recap.md) §The play log). The messages: `workers/now-spinning/src/relay.ts`. |
+| `GET /api/now-spinning/release/ID` | ingest token | Since 2026-12-30: a Discogs release's `title`, `artists` and `tracklist`, for the Pi to learn a side by (§Pi listener, Identification loop). Read through the Pi's own relay with the Worker's Discogs token, since Discogs answers nobody without one. 404 if there is no such release, 502 if Discogs or the Pi doesn't answer. |
 | `POST /api/now-spinning/shelf/answer` | shelf token | Since 2026-12-25: `{ id, answer: "add", choice?, option? }`, or `answer: "later" \| "wrong" \| "never" \| "undo"`. The TV's answer about a record to add to the owner's collection ([recap spec](../global-now-spinning-recap.md) §The play log, "Add to the shelf"). `409` when there's nothing left to answer, `502` when Discogs didn't do it. |
 
 ### The state contract
@@ -682,7 +683,7 @@ network and the cameras, so nothing of Now Spinning's may be able to read it:
   system's Python). `uv` is a root-owned copy at a pinned version, in `/usr/local/bin`. The service
   can read and run all of it, not write any of it.
 - **Its home holds data only.** `/var/lib/now-spinning` is the one place the service can write. It
-  holds the Apple TV pairing and nothing that is ever executed: **root never runs anything from
+  holds the Apple TV pairing, the fingerprints of learned records, and nothing that is ever executed: **root never runs anything from
   it.** A virtual environment's `python` is a link to its base interpreter, so an interpreter
   kept there could be swapped by a compromised listener and then run by root at the next update.
   The copy of `uv` that Phase 0 puts there is for testing, and is deleted afterwards.
@@ -836,6 +837,13 @@ does it with `pyatv`, using the commands Phase 0 check 5 found to work.
   The health check-in reports `recognizer: "failing"` while the audio is out, since nothing can
   be recognised.
 - Clips stay in memory and are never written to disk.
+- **Records Shazam doesn't know** (added 2026-12-30). A clip is first compared, on the Pi, with the sides
+  the owner has taught it, and Shazam is asked only if none matches. A side is taught by asking for it
+  (`now-spinning-learn`, operations guide step 12) and playing it once: the next stretch of sound after
+  10 s of silence, until 25 s of silence, is taken as that side if its length fits Discogs' listing,
+  unless a clip from the middle of each song says otherwise: half of them on a side already learned, or
+  two that Shazam knows as other songs, and more than it knows as these.
+  The match goes to the Worker as any other, with Discogs' act, title and album, and no `shazamId`.
 - Network failures: retry with backoff. The listener never crashes because the Worker is down.
   Events go out in order, each retried after 2, 5 and 15 s, then dropped; after a drop the
   listener re-posts what the screen should show (`alive` can't: the Worker ignores it while idle).
@@ -1139,7 +1147,8 @@ The listener records the two channels as stereo and downmixes to mono itself.
   `shazamio-core` turns the clip into a signature on the Pi (an encoded set of frequency peaks),
   and the request carries that signature, its length, the time zone, a timestamp, empty
   `context` and `geolocation` fields, and two random IDs. No audio leaves the house.
-- Clips are held in memory for one recognition and never written to disk. The Pi's journal
+- Clips are held in memory for one recognition and never written to disk. A side being learned is held
+  until it ends, then only its fingerprints and song names are saved, on the Pi. The Pi's journal
   names event kinds (`track`, `gap`), never songs.
 - Reading the current state requires the display token. Nothing about it is public on the site.
 

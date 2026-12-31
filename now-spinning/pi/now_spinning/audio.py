@@ -1,8 +1,8 @@
 """Capture from the Blackjack: 44.1 kHz stereo, one RMS reading a second, nothing stored.
 
 The device is chosen by name, not card number, which can change between boots. Samples stay in
-memory: the newest CLIP_S seconds, downmixed to mono, for a recognition clip (Phase 4b), and
-nothing older. Nothing is written to disk.
+memory: the newest CLIP_S seconds, downmixed to mono, for a recognition clip (Phase 4b). Each second
+also goes to `hear`, which keeps them only while it learns a side (learn.py). No sound is written to disk.
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from collections import deque
+from collections.abc import Callable
 
 import numpy as np
 
@@ -34,8 +35,8 @@ def find_device(name: str) -> int:
 class LevelStream:
     """Puts one dBFS reading a second on an asyncio queue, from the audio thread."""
 
-    def __init__(self, device_name: str, loop: asyncio.AbstractEventLoop) -> None:
-        self.device_name, self.loop = device_name, loop
+    def __init__(self, device_name: str, loop: asyncio.AbstractEventLoop, hear: Callable[[float, np.ndarray], None] | None = None) -> None:
+        self.device_name, self.loop, self.hear = device_name, loop, hear
         self.queue: asyncio.Queue[float] = asyncio.Queue(maxsize=120)
         self._blocks: deque[np.ndarray] = deque(maxlen=CLIP_S)  # one second each, mono int16
         self._stream = None
@@ -53,6 +54,8 @@ class LevelStream:
         if self.queue.full():
             self.queue.get_nowait()
         self.queue.put_nowait(level)
+        if mono is not None and self.hear is not None:
+            self.hear(level, mono)
 
     def clip(self) -> bytes | None:
         """The newest CLIP_S seconds as a WAV, in memory; None until there are that many."""

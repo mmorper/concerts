@@ -301,6 +301,23 @@ describe("the shelf", () => {
     expect(h.shelf).toMatchObject({ records: 1, missing: 0 });
   });
 
+  it("gives the Pi a release's songs, and nobody else", async () => {
+    const { env } = makeEnv({ DISCOGS_TOKEN: "t" });
+    const site = globalThis.fetch;
+    const page = { title: "An Invented Record", artists: [{ name: "Depeche Mode" }], tracklist, lowest_price: 5 };
+    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) =>
+      !url.startsWith("https://api.discogs.com") ? site(url, init) : url.endsWith("/releases/5") ? Response.json(page) : new Response("{}", { status: url.endsWith("/releases/6") ? 404 : 500 }),
+    );
+    const get = (id: string, token = INGEST, e = env) => handle(req(`/api/now-spinning/release/${id}`, { token }), e);
+    const { lowest_price: _, ...songs } = page;
+    expect(await (await get("5")).json()).toEqual(songs);
+    expect((await get("6")).status).toBe(404);
+    expect((await get("7")).status).toBe(502);
+    for (const id of ["", "0", "5x", "../users/u"]) expect((await get(id)).status, id).toBeGreaterThanOrEqual(400);
+    for (const token of [DISPLAY, EXPORT]) expect((await get("5", token)).status).toBe(401);
+    expect((await get("5", INGEST, makeEnv().env)).status).toBe(503);
+  });
+
   it("can't be read or written from outside", async () => {
     const { env } = makeEnv();
     for (const token of [INGEST, DISPLAY, EXPORT]) {
