@@ -32,7 +32,7 @@ const shows = showsByAct(manifestFor(["The Paper Lanterns", "Tin Harvest", "Glas
 
 let nextId = 1;
 const row = (artist: string, title: string, more: Partial<ShelfRow> = {}): ShelfRow => ({
-  id: nextId++, title, artists: [artist], person: null, year: 1984, cover: null, played: null, unsure: false, ...more,
+  id: nextId++, title, artists: [artist], person: null, year: 1984, cover: null, played: null, unsure: false, songs: [], ...more,
 });
 const build = (rows: ShelfRow[], s: Shows | null = shows, settled = true) => buildLibrary({ rows, settled }, s, { today: TODAY, random: () => 0 });
 const reason = (r: ShelfRow, s: Shows | null = shows, settled = true) => build([r], s, settled).picks[0]?.reason;
@@ -62,6 +62,19 @@ describe("A to Z", () => {
   it("sorts by that, then title, with accents and Cyrillic among the letters and the rest last", () => {
     const { records } = build([row("99 Ferns", "Z"), row("Ada Quill", "Two", { person: true }), row("Квартал", "Салют"), row("The Quill", "B"), row("Ada Quill", "One", { person: true }), row("Écrin", "E"), row("Øya", "O"), row("Їжак", "I"), row("灯", "X")]);
     expect(records.map((r) => `${r.letter} ${r.title}`)).toEqual(["E E", "I I", "K Салют", "O O", "Q B", "Q One", "Q Two", "# Z", "# X"]);
+  });
+});
+
+describe("what the TV's search goes by", () => {
+  it("sends a record's songs, and the act's other names", () => {
+    const find = (artist: string, title: string, songs: string[] = []) => {
+      const { songs: s, also } = build([row(artist, title, { songs })]).records[0];
+      return { songs: s, also };
+    };
+    expect(find("Paper Lanterns", "Harbor", ["Lights", "Boats"])).toEqual({ songs: ["Lights", "Boats"], also: undefined });
+    expect(find("The Beat (2)", "One").also).toEqual(["englishbeat"]);
+    expect(find("Yaz", "One").also).toEqual(["yazoo"]);
+    expect(find("Квартал", "Салют").also).toEqual(["kvartal", "salyut"]);
   });
 });
 
@@ -192,7 +205,7 @@ describe("from the shelf's tables", () => {
     const { rows, settled } = shelfRows(sql, NOW);
     expect(settled).toBe(true);
     expect(rows).toEqual([
-      { id: 1, title: "R1", artists: ["Act 1"], person: true, year: 1984, cover: "https://i.example/1.jpg", played: "2027-05-01", unsure: false },
+      { id: 1, title: "R1", artists: ["Act 1"], person: true, year: 1984, cover: "https://i.example/1.jpg", played: "2027-05-01", unsure: false, songs: ["Song 1"] },
       expect.objectContaining({ id: 3, person: false, played: null, unsure: false }),
       expect.objectContaining({ id: 4, person: null, unsure: true }),
     ]);
@@ -229,8 +242,12 @@ describe("now-spinning-records.json", () => {
       ["Umbrella Weather", false, "Puddles"], ["Velvet Turnstile", false, "Exact Change"], ["Violet Hour", false, "Dusk"], ["Winter Garden", false, "Glasshouse"],
       ["Wild Post", false, "Undeliverable"], ["Yellow Umbrella", false, "Drizzle"], ["Zephyr", false, "Tailwind"], ["99 Steps", false, "Landing"],
     ];
+    const songs: Record<string, string[]> = {
+      "Night Boats": ["Harbor", "Don't Wait Up", "The Long Way Round"],
+      "Night Signals": ["Harbor Road", "Static"],
+    };
     const rows = acts.flatMap(([artist, person, ...titles]) =>
-      titles.map((title) => row(artist, title, { person, year: 1978 + (nextId % 15), played: artist === "Fern" ? "2027-04-02" : null })),
+      titles.map((title) => row(artist, title, { person, year: 1978 + (nextId % 15), played: artist === "Fern" ? "2027-04-02" : null, songs: songs[title] ?? [] })),
     );
     const library = buildLibrary({ rows, settled: true }, shows, { today: TODAY, random: () => 0.5 });
     const doc = {

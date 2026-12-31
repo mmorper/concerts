@@ -149,7 +149,7 @@ private struct RootView: View {
                     }
             }
             if showsRecords {
-                RestingView(library: records, page: records.page, nowPlaying: nowPlaying, line: restingLine, isActive: !shelf && !desk.isOpen && playing == nil, openRecaps: raiseRecaps)
+                RestingView(library: records, page: records.page, nowPlaying: nowPlaying, line: restingLine, isActive: !shelf && !desk.isOpen && playing == nil && !records.isSearching, openRecaps: raiseRecaps)
                     .onPlayPauseCommand(perform: playNewest)
                     .transition(.opacity)
             }
@@ -215,6 +215,10 @@ private struct RootView: View {
         .fullScreenCover(isPresented: Binding(get: { playing != nil }, set: { if !$0 { playing = nil } })) {
             RecapPlayer(library: library, recap: $playing)
                 .ignoresSafeArea()
+        }
+        // A screen of its own, so that tvOS gives its keyboard focus. Menu closes it.
+        .fullScreenCover(isPresented: Binding(get: { records.isSearching }, set: { if !$0 { records.closeSearch() } })) {
+            SearchView(library: records)
         }
         // A record always wins.
         .onChange(of: display.screen) { _, screen in

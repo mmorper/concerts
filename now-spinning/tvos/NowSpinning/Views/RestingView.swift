@@ -23,7 +23,7 @@ struct RestingView: View {
     enum Spot: Hashable {
         case suggestion(Int), more, browse
         case look
-        case letter(String), record(Int)
+        case search, letter(String), record(Int)
     }
 
     var body: some View {
@@ -250,8 +250,10 @@ private struct ShelfPage: View {
     private static let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".map(String.init)
 
     private var onLetters: Bool {
-        if case .letter = spot.wrappedValue { return true }
-        return false
+        switch spot.wrappedValue {
+        case .letter, .search: true
+        default: false
+        }
     }
 
     var body: some View {
@@ -313,11 +315,18 @@ private struct ShelfPage: View {
     private func letters(_ current: String) -> some View {
         let have = library.letters
         return HStack(spacing: 0) {
+            Button { library.openSearch() } label: { Image(systemName: "magnifyingglass") }
+                .buttonStyle(LetterButton(isCurrent: false, isEmpty: false))
+                .focused(spot, equals: .search)
+                .disabled(!onLetters)
+                .accessibilityLabel("Search")
+                .frame(maxWidth: .infinity)
             ForEach(Self.alphabet + (have.contains("#") ? ["#"] : []), id: \.self) { l in
                 Button(l) { spot.wrappedValue = library.current.map { .record($0.id) } }
                     .buttonStyle(LetterButton(isCurrent: l == current, isEmpty: !have.contains(l)))
                     .focused(spot, equals: .letter(l))
-                    // From the shelf, Up goes to the letter he's in.
+                    // From the shelf, Up goes to the letter he's in, and Up again to the search.
+                    .onMoveCommand { if $0 == .up { spot.wrappedValue = .search } }
                     .disabled(!have.contains(l) || (!onLetters && l != current))
                     .frame(maxWidth: .infinity)
             }

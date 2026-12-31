@@ -23,9 +23,12 @@ struct ShelfRecord: Decodable, Identifiable, Equatable, Sendable {
     let letter: String
     let hue: Double
     let coverURL: URL?
+    /// For the search. Empty from an older Worker.
+    let songs: [String]
+    let also: [String]
     let live: Live?
 
-    private enum CodingKeys: String, CodingKey { case id, title, artist, year, letter, hue, coverUrl, live }
+    private enum CodingKeys: String, CodingKey { case id, title, artist, year, letter, hue, coverUrl, songs, also, live }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -36,6 +39,8 @@ struct ShelfRecord: Decodable, Identifiable, Equatable, Sendable {
         letter = (try? c.decode(String.self, forKey: .letter)) ?? "#"
         hue = (try? c.decode(Double.self, forKey: .hue)) ?? 260
         coverURL = httpsURL(try? c.decode(String.self, forKey: .coverUrl))
+        songs = (try? c.decode([String].self, forKey: .songs)) ?? []
+        also = (try? c.decode([String].self, forKey: .also)) ?? []
         live = try? c.decode(Live.self, forKey: .live)
     }
 }
@@ -107,11 +112,16 @@ final class RecordLibrary {
     private(set) var inUse = false
     /// The shelf is up over a song that's playing.
     private(set) var overSong = false
+    /// The search is up, over the shelf.
+    private(set) var isSearching = false
+    private(set) var query = ""
+    private(set) var hits: [RecordSearch.Hit] = []
     /// Counts his presses, so that the patience starts again with each.
     private(set) var presses = 0
     private var picks: [Suggestion] = []
     private var round = 0
 
+    @ObservationIgnored private var index = RecordSearch()
     @ObservationIgnored private var pressedAt = Date.distantPast
     @ObservationIgnored private var loadedAt = Date.distantPast
     /// When `picks` were made: "on this day" is for that day only.
@@ -188,6 +198,34 @@ final class RecordLibrary {
         at = i
     }
 
+    // MARK: Searching
+
+    func openSearch() {
+        pressed()
+        query = ""
+        hits = []
+        isSearching = true
+    }
+
+    func search(for text: String) {
+        guard text != query else { return }
+        pressed()
+        query = text
+        hits = index.hits(text)
+    }
+
+    /// The shelf, open at the record he picked.
+    func found(_ record: ShelfRecord) {
+        turn(to: record.id)
+        isSearching = false
+    }
+
+    func closeSearch() {
+        guard isSearching else { return }
+        pressed()
+        isSearching = false
+    }
+
     var canGoBack: Bool { page != .suggestions }
 
     /// The remote's Back button: one step out.
@@ -207,6 +245,7 @@ final class RecordLibrary {
     func close() {
         page = .suggestions
         overSong = false
+        isSearching = false
         pressedAt = .distantPast
         inUseTask?.cancel()
         inUse = false
@@ -270,12 +309,15 @@ final class RecordLibrary {
     func show(_ contents: Contents?) {
         let open = current?.id
         records = contents?.records ?? []
+        index = RecordSearch(records)
         at = records.firstIndex { $0.id == open } ?? 0
         let byID = Dictionary(records.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         if records.isEmpty {
             page = .suggestions
             overSong = false
+            isSearching = false
         }
+        if isSearching { hits = index.hits(query) }
         if case .look(let record, let reason) = page {
             if let now = byID[record.id] {
                 if now != record { page = .look(now, reason: reason) }

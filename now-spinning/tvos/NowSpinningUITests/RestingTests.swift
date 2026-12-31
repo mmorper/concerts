@@ -129,6 +129,52 @@ final class RestingTests: RemoteTestCase {
         XCTAssertTrue(shows("Now playing: Only a Lad"))
     }
 
+    func testSearches() {
+        launch("idle")
+        see("What should we play?")
+        press(.down)
+        press(.right)
+        press(.select)
+        // Up is the letter he's in, and Up again is the search.
+        press(.up)
+        press(.up)
+        XCTAssertEqual(focused, "Search")
+        shot("19-search-button")
+        press(.right)
+        XCTAssertEqual(focused, "A")
+        press(.left)
+        press(.select)
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 1)
+        shot("30-search")
+        field.typeText("harbor")
+        // By artist, by title and by song.
+        see("Breakwater, Glass Harbor")
+        XCTAssertTrue(shows("Harbor Lights, The Paper Lanterns"))
+        XCTAssertTrue(shows("Night Boats, The Paper Lanterns. Has “Harbor”"))
+        XCTAssertFalse(shows("Second Story"))
+        shot("31-search-results")
+        press(.down)
+        XCTAssertEqual(focused, "Breakwater, Glass Harbor")
+        press(.right)
+        XCTAssertEqual(focused, "Low Tide, Glass Harbor")
+        press(.select)
+        see("Low Tide")
+        XCTAssertEqual(focused, "Low Tide, Glass Harbor")
+        XCTAssertFalse(app.searchFields.firstMatch.exists)
+        shot("32-found")
+        // Menu leaves the search where he was.
+        press(.up)
+        press(.up)
+        press(.select)
+        XCTAssertTrue(app.searchFields.firstMatch.waitForExistence(timeout: 10))
+        press(.menu)
+        XCTAssertTrue(app.searchFields.firstMatch.waitForNonExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 0.6)
+        XCTAssertEqual(focused, "Low Tide, Glass Harbor")
+    }
+
     func testReachesTheLastRecordFromTheLetters() {
         launch("idle")
         see("What should we play?")

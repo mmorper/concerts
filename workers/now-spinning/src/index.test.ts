@@ -344,7 +344,7 @@ describe("the shelf", () => {
     expect(await res.json()).toEqual({
       records: [
         {
-          id: 5, title: "An Invented Record", artist: "Depeche Mode", letter: "D", hue: expect.any(Number), coverUrl: cover_image,
+          id: 5, songs: ["Enjoy the Silence"], title: "An Invented Record", artist: "Depeche Mode", letter: "D", hue: expect.any(Number), coverUrl: cover_image,
           live: { headline: "We've seen them once", nights: [{ dateLabel: "Feb 3, 2001", text: "An Invented Hall, Los Angeles" }], moreNights: 0 },
         },
       ],
