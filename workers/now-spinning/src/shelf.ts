@@ -155,6 +155,8 @@ export interface ShelfTrack {
 
 export interface ShelfRecord {
   id: number;
+  /** As Discogs titles it, once for each pressing. */
+  titles?: string[];
   tracks: ShelfTrack[];
 }
 
@@ -164,9 +166,17 @@ export interface PlayToMatch {
   artist: string;
   /** Every spelling we have: the screen's and Shazam's. */
   titles: string[];
+  /** The title of the record the listener learned the song from, when it was one of those (`learnedFrom`). */
+  learned?: string | null;
   /** The record it was matched to before, if any. It wins a tie, so a match isn't lost to a new arrival. */
   current?: number | null;
 }
+
+/**
+ * The album of a play the listener recognised from a side it has learned (now-spinning/pi, learn.py).
+ * That is the record's own title from Discogs, not a guess. Those plays have no Shazam id; Shazam's do.
+ */
+export const learnedFrom = (shazamId: unknown, album: unknown): string | null => (shazamId === null && album ? String(album) : null);
 
 /** The record each play of one session came from, in play order; null where it can't be settled. */
 export function matchPlays(plays: PlayToMatch[], shelf: ShelfRecord[]): Map<number, number | null> {
@@ -195,6 +205,10 @@ export function matchPlays(plays: PlayToMatch[], shelf: ShelfRecord[]): Map<numb
   const first = ps.map((p, i): ShelfRecord | null | undefined => {
     const holding = shelf.filter((r) => holds(r, p));
     if (!holding.length) return undefined;
+    // The listener knows which record it learned the song from, whatever else he has that song on. The act
+    // still has to fit: another act's "Greatest Hits" may have a song of the same name.
+    const learned = p.learned ? holding.filter((r) => r.titles?.includes(p.learned!) && holdsByAct(r, p)) : [];
+    if (learned.length === 1) return learned[0];
     const songs = around(i);
     const score = (r: ShelfRecord) => songs.filter((s) => holds(r, s)).length;
     const byAct = holding.filter((r) => holdsByAct(r, p));
@@ -388,7 +402,7 @@ function selectIn(sql: Sql, query: (marks: string) => string, values: (string | 
  */
 function recordsHolding(sql: Sql, keys: string[], atIso: string): ShelfRecord[] {
   const ids = [...new Set(selectIn(sql, (m) => `SELECT DISTINCT record_id AS id FROM shelf_keys WHERE key IN (${m})`, keys).map((r) => Number(r.id)))];
-  const rows = selectIn(sql, (m) => `SELECT id, master, acts, gone_at FROM shelf_records WHERE id IN (${m})`, ids)
+  const rows = selectIn(sql, (m) => `SELECT id, master, title, acts, gone_at FROM shelf_records WHERE id IN (${m})`, ids)
     .filter((r) => r.gone_at === null || String(r.gone_at) > atIso)
     .sort((a, b) => Number(a.id) - Number(b.id));
   const tracks = new Map<number, Record<string, unknown>[]>();
@@ -398,12 +412,13 @@ function recordsHolding(sql: Sql, keys: string[], atIso: string): ShelfRecord[] 
     if (list) list.push(t);
     else tracks.set(id, [t]);
   }
-  const groups = new Map<string, ShelfRecord>();
+  const groups = new Map<string, Required<ShelfRecord>>();
   for (const r of rows) {
     const id = Number(r.id);
     const sleeve = (JSON.parse(String(r.acts)) as string[]).flatMap(actKeys);
     const group = r.master ? `m${r.master}` : `r${id}`;
-    const g = groups.get(group) ?? { id, tracks: [] };
+    const g = groups.get(group) ?? { id, titles: [], tracks: [] };
+    g.titles.push(String(r.title));
     for (const t of tracks.get(id) ?? []) {
       const own = (JSON.parse(String(t.acts)) as string[]).flatMap(actKeys);
       g.tracks.push({ title: String(t.title), keys: songKeys(String(t.title)), acts: own.length ? own : sleeve });
@@ -425,14 +440,14 @@ export function matchSession(sql: Sql, sessionId?: number): number {
   const live = sessionId === undefined;
   const rows = sql
     .exec(
-      `SELECT p.id, p.title, p.shazam_artist, p.shazam_title, r.record_id FROM plays p LEFT JOIN play_records r ON r.play_id = p.id
+      `SELECT p.id, p.title, p.shazam_artist, p.shazam_title, p.shazam_album, p.shazam_id, r.record_id FROM plays p LEFT JOIN play_records r ON r.play_id = p.id
        WHERE p.session_id = ? ORDER BY p.id DESC LIMIT ?`,
       Number(session.id),
       live ? LIVE_PLAYS : -1,
     )
     .toArray()
     .reverse();
-  const plays = rows.map((r): PlayToMatch => ({ id: Number(r.id), artist: String(r.shazam_artist), titles: [...new Set([String(r.title), String(r.shazam_title)])], current: r.record_id === null ? null : Number(r.record_id) }));
+  const plays = rows.map((r): PlayToMatch => ({ id: Number(r.id), artist: String(r.shazam_artist), titles: [...new Set([String(r.title), String(r.shazam_title)])], learned: learnedFrom(r.shazam_id, r.shazam_album), current: r.record_id === null ? null : Number(r.record_id) }));
   const shelf = recordsHolding(sql, [...new Set(plays.flatMap((p) => p.titles.flatMap(songKeys)))], String(session.started_at));
   const matched = matchPlays(plays, shelf);
   for (const r of live && rows.length === LIVE_PLAYS ? rows.slice(-LIVE_CHANGES) : rows) {
