@@ -9,7 +9,7 @@
  */
 
 import { accentHue, cleanNames, dateLabel, isManifest, voiceOf } from "./identify.js";
-import { actKey, cleanName, discogsKeysFor, latin, rulesFingerprint } from "./match.js";
+import { actKey, actKeysFor, cleanName, discogsKeysFor, latin, rulesFingerprint } from "./match.js";
 import type { Sql } from "./play-log.js";
 import { actKeys, getMeta, shelfStatus } from "./shelf.js";
 import { day } from "./suggest.js";
@@ -42,6 +42,8 @@ export interface ShelfRow {
   played: string | null;
   /** A song by this act played that couldn't be placed: it may have been this record. */
   unsure: boolean;
+  /** Its songs in order, from every pressing he has. */
+  songs: string[];
 }
 
 export interface ShelfRows {
@@ -68,6 +70,12 @@ export function shelfRows(sql: Sql, nowMs: number): ShelfRows {
       .toArray()
       .map((r) => [Number(r.id), String(r.d)]),
   );
+  const songs = new Map<number, string[]>();
+  for (const t of sql.exec("SELECT record_id, title FROM shelf_tracks ORDER BY record_id, seq").toArray()) {
+    const list = songs.get(Number(t.record_id)) ?? [];
+    songs.set(Number(t.record_id), list);
+    list.push(String(t.title));
+  }
   const albums = new Map<number, ShelfRow>();
   const rows = sql
     .exec(
@@ -83,6 +91,7 @@ export function shelfRows(sql: Sql, nowMs: number): ShelfRows {
     const same = albums.get(album);
     if (same) {
       same.cover ??= cover;
+      same.songs = [...new Set([...same.songs, ...(songs.get(id) ?? [])])];
       continue;
     }
     const artists = JSON.parse(String(r.acts)) as string[];
@@ -95,6 +104,7 @@ export function shelfRows(sql: Sql, nowMs: number): ShelfRows {
       cover,
       played: played.get(album) ?? null,
       unsure: artists.flatMap(actKeys).some((k) => unplaced.has(k)),
+      songs: [...new Set(songs.get(id) ?? [])],
     });
   }
   const { listedAt, missing } = shelfStatus(sql);
@@ -193,6 +203,16 @@ const sortKey = (s: string) => {
   return plain.replace(/[^\p{L}\p{N}]+/gu, " ").trim() || plain;
 };
 
+/** Names a search should find a record by that aren't on its sleeve: "Yazoo" for Yaz, "The English Beat" for The Beat. */
+function alsoKnownAs(r: ShelfRow): string[] {
+  const own = r.artists.flatMap((a) => actKeysFor(cleanName(a)));
+  const plain = latin(r.title);
+  return [
+    ...new Set(r.artists.flatMap((a) => discogsKeysFor(a).keys).filter((k) => !own.includes(k))),
+    ...(plain === r.title.normalize("NFC").toLowerCase() ? [] : [plain]),
+  ];
+}
+
 // ── The whole of it ────────────────────────────────────────────────────────────
 
 const times = (n: number) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
@@ -252,6 +272,7 @@ export function buildLibrary(shelf: ShelfRows, shows: Shows | null, opts: Librar
     }
 
     const headline = seen ?? (nights && r.artists.length === 1 ? (coming ? `Never seen them live. ${coming}.` : "Never seen them live. Yet.") : null);
+    const also = alsoKnownAs(r);
     const record: LibraryRecord = {
       id: r.id,
       title: r.title,
@@ -260,6 +281,8 @@ export function buildLibrary(shelf: ShelfRows, shows: Shows | null, opts: Librar
       hue: accentHue(r.title),
       ...(r.year ? { year: String(r.year) } : {}),
       ...(r.cover ? { coverUrl: r.cover } : {}),
+      ...(r.songs?.length ? { songs: r.songs } : {}),
+      ...(also.length ? { also } : {}),
       ...(headline
         ? {
             live: {

@@ -125,6 +125,10 @@
    "letter": "C",
    "hue": 299,
    "year": "1988",
+   "songs": [
+    "Harbor Road",
+    "Static"
+   ],
    "live": {
     "headline": "Never seen them live. Yet.",
     "nights": [],
@@ -437,6 +441,9 @@
    "letter": "N",
    "hue": 64,
    "year": "1982",
+   "also": [
+    "salyut"
+   ],
    "live": {
     "headline": "Never seen them live. Yet.",
     "nights": [],
@@ -485,6 +492,11 @@
    "letter": "P",
    "hue": 323,
    "year": "1985",
+   "songs": [
+    "Harbor",
+    "Don't Wait Up",
+    "The Long Way Round"
+   ],
    "live": {
     "headline": "We've seen them twice",
     "nights": [

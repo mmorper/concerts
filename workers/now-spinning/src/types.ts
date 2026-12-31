@@ -235,6 +235,10 @@ export interface LibraryRecord {
   hue: number;
   /** Where it's filed: A–Z, or "#". */
   letter: string;
+  /** Its songs, for the TV's search. */
+  songs?: string[];
+  /** What else the TV's search finds it by: the act's other names, and the title spelled out in a–z. */
+  also?: string[];
   /** The act's shows, for the closer look. Absent when the archive can't say. */
   live?: { headline: string; nights: { dateLabel: string; text: string }[]; moreNights: number };
 }

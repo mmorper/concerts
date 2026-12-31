@@ -23,7 +23,7 @@ struct RestingView: View {
     enum Spot: Hashable {
         case suggestion(Int), more, browse
         case look
-        case letter(String), record(Int)
+        case search, letter(String), record(Int)
     }
 
     var body: some View {
@@ -65,19 +65,24 @@ struct RestingView: View {
             if before != nil, spot != nil { library.pressed() }
             switch spot {
             case .suggestion, .more, .browse: left = spot!
-            case .letter(let l): library.turn(toLetter: l)
-            case .record(let id): library.turn(to: id)
+            // Where tvOS puts focus by itself, as when the search closes, isn't where he went.
+            case .letter(let l) where before != nil: library.turn(toLetter: l)
+            case .record(let id) where before != nil: library.turn(to: id)
             default: break
             }
         }
         .task(id: Arrival(page: page, isActive: isActive)) {
             guard isActive else { return }
-            try? await Task.sleep(for: .milliseconds(50))
-            guard !Task.isCancelled else { return }
-            switch page {
-            case .suggestions: spot = left == .more && !library.hasMore ? .suggestion(0) : left
-            case .shelf: spot = library.current.map { .record($0.id) }
-            case .look: spot = .look
+            let presses = library.presses
+            // Again once a screen over this one has gone, should tvOS have passed over the first.
+            for wait in [50, 450] {
+                try? await Task.sleep(for: .milliseconds(wait))
+                guard !Task.isCancelled, library.presses == presses else { return }
+                switch page {
+                case .suggestions: spot = left == .more && !library.hasMore ? .suggestion(0) : left
+                case .shelf: spot = library.current.map { .record($0.id) }
+                case .look: spot = .look
+                }
             }
         }
     }
@@ -250,8 +255,10 @@ private struct ShelfPage: View {
     private static let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".map(String.init)
 
     private var onLetters: Bool {
-        if case .letter = spot.wrappedValue { return true }
-        return false
+        switch spot.wrappedValue {
+        case .letter, .search: true
+        default: false
+        }
     }
 
     var body: some View {
@@ -313,11 +320,18 @@ private struct ShelfPage: View {
     private func letters(_ current: String) -> some View {
         let have = library.letters
         return HStack(spacing: 0) {
+            Button { library.openSearch() } label: { Image(systemName: "magnifyingglass") }
+                .buttonStyle(LetterButton(isCurrent: false, isEmpty: false))
+                .focused(spot, equals: .search)
+                .disabled(!onLetters)
+                .accessibilityLabel("Search")
+                .frame(maxWidth: .infinity)
             ForEach(Self.alphabet + (have.contains("#") ? ["#"] : []), id: \.self) { l in
                 Button(l) { spot.wrappedValue = library.current.map { .record($0.id) } }
                     .buttonStyle(LetterButton(isCurrent: l == current, isEmpty: !have.contains(l)))
                     .focused(spot, equals: .letter(l))
-                    // From the shelf, Up goes to the letter he's in.
+                    // From the shelf, Up goes to the letter he's in, and Up again to the search.
+                    .onMoveCommand { if $0 == .up { spot.wrappedValue = .search } }
                     .disabled(!have.contains(l) || (!onLetters && l != current))
                     .frame(maxWidth: .infinity)
             }
