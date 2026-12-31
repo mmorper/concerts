@@ -11,7 +11,7 @@ import { accentHue } from "./identify.js";
 import { nearKey } from "./match.js";
 import type { Sql } from "./play-log.js";
 import type { RoomState } from "./room-logic.js";
-import { actKeys } from "./shelf.js";
+import { actKeys, learnedFrom } from "./shelf.js";
 import type { NowSpinningState, Track } from "./types.js";
 
 export interface RecordOn {
@@ -28,21 +28,22 @@ export interface RecordOn {
 /**
  * The record the latest play of the listen now going on was matched to, or null. Null too when the song
  * before it, by the same act, wasn't on that record: then it's likely one he hasn't catalogued, whose
- * songs land here and there on those he has.
+ * songs land here and there on those he has. A song the listener learned from that record needs no such check.
  */
 export function recordOn(sql: Sql, nowMs: number, coverMaxMs: number): RecordOn | null {
   const [p, before] = sql
     .exec(
-      `SELECT p.title, p.artist, p.shazam_artist, p.shazam_id, r.record_id FROM plays p
+      `SELECT p.title, p.artist, p.shazam_artist, p.shazam_album, p.shazam_id, r.record_id FROM plays p
        JOIN sessions s ON s.id = p.session_id AND s.ended_at IS NULL LEFT JOIN play_records r ON r.play_id = p.id
        ORDER BY p.id DESC LIMIT 2`,
     )
     .toArray();
   if (!p || p.record_id === null) return null;
   const played = actKeys(String(p.shazam_artist));
-  if (before && before.record_id !== p.record_id && actKeys(String(before.shazam_artist)).some((k) => played.includes(k))) return null;
   const r = sql.exec("SELECT id, master, title, artist, acts, year FROM shelf_records WHERE id = ?", Number(p.record_id)).toArray()[0];
   if (!r) return null;
+  const sure = learnedFrom(p.shazam_id, p.shazam_album) === String(r.title);
+  if (!sure && before && before.record_id !== p.record_id && actKeys(String(before.shazam_artist)).some((k) => played.includes(k))) return null;
   // Any pressing's cover will do, as in the library.
   const cover = sql
     .exec(

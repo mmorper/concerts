@@ -38,6 +38,18 @@ describe("matchPlays", () => {
     expect(ids(matchPlays(plays("Paper Lanterns", "Harbor", "Night Bus"), [ALBUM, HITS]))).toEqual([null, null]);
   });
 
+  it("takes the listener's word for a song it learned from one of them", () => {
+    const both = [{ ...ALBUM, titles: ["Copper"] }, { ...HITS, titles: ["Best Of"] }];
+    const learned = (title: string, album: string) => plays("Paper Lanterns", title).map((p) => ({ ...p, learned: album }));
+    expect(ids(matchPlays(learned("Harbor", "Copper"), both))).toEqual([10]);
+    expect(ids(matchPlays(learned("Harbor", "Best Of"), both))).toEqual([20]);
+    // Whatever played around it.
+    expect(ids(matchPlays([...plays("Paper Lanterns", "Weathervane", "Matinee"), { ...learned("Harbor", "Copper")[0], id: 3 }], both))).toEqual([20, 20, 10]);
+    // A record he no longer has, or one of that name without the song, settles nothing.
+    expect(ids(matchPlays(learned("Harbor", "Gone"), both))).toEqual([null]);
+    expect(ids(matchPlays(learned("Matinee", "Copper"), both))).toEqual([20]);
+  });
+
   it("leaves a song on no record blank, and another act's song of the same name", () => {
     expect(ids(matchPlays(plays("Paper Lanterns", "Unheard Of"), [ALBUM]))).toEqual([null]);
     expect(ids(matchPlays(plays("Some Other Band", "Harbor", "Night Bus"), [ALBUM]))).toEqual([null, null]);

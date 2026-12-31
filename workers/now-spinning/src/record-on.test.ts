@@ -47,6 +47,21 @@ describe("the record that is on", () => {
     expect(on(shelf(["Someone Else", "Misheard"], [P, "Night Bus"]))?.title).toBe("Radio Sessions");
   });
 
+  it("is known from the first song when the listener learned it, though another record has that song or played before", () => {
+    const sql = shelf([P, "Slow Tide"], [P, "Night Bus"]);
+    putList(sql, [listedRecord(1, "Radio Sessions"), listedRecord(2, "Harbor Lights"), listedRecord(3, "Best Of")], new Date(NOW).toISOString());
+    putTracks(sql, [tracks(3, "Night Bus", "Weathervane")]);
+    const heard = (id: string | null) => {
+      sql.exec("UPDATE plays SET shazam_id = ?, shazam_album = 'Radio Sessions' WHERE title = 'Night Bus'", id);
+      sql.exec("DELETE FROM play_records");
+      matchSession(sql);
+      return on(sql);
+    };
+    expect(heard(null)).toMatchObject({ title: "Radio Sessions", cover: "https://img/1.jpg", playTitle: "Night Bus" });
+    // Shazam's album is a guess, so it settles nothing.
+    expect(heard("id-Night Bus")).toBeNull();
+  });
+
   it("is none once the listen is over, or when the latest song is on no record", () => {
     const sql = shelf([P, "Night Bus"]);
     sql.exec("UPDATE sessions SET ended_at = '2026-12-05T20:20:00Z'");
