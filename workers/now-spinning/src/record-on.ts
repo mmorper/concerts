@@ -42,7 +42,11 @@ export function recordOn(sql: Sql, nowMs: number, coverMaxMs: number): RecordOn 
   const played = actKeys(String(p.shazam_artist));
   const r = sql.exec("SELECT id, master, title, artist, acts, year FROM shelf_records WHERE id = ?", Number(p.record_id)).toArray()[0];
   if (!r) return null;
-  const sure = learnedFrom(p.shazam_id, p.shazam_album) === String(r.title);
+  // Matching counts the pressings of an album as one record, so the title may be another pressing's.
+  const learned = learnedFrom(p.shazam_id, p.shazam_album);
+  const sure =
+    learned !== null &&
+    sql.exec("SELECT 1 AS x FROM shelf_records WHERE (id = ? OR master = ?) AND title = ? LIMIT 1", Number(r.id), r.master ? Number(r.master) : -1, learned).toArray().length > 0;
   if (!sure && before && before.record_id !== p.record_id && actKeys(String(before.shazam_artist)).some((k) => played.includes(k))) return null;
   // Any pressing's cover will do, as in the library.
   const cover = sql

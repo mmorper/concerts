@@ -62,6 +62,17 @@ describe("the record that is on", () => {
     expect(heard("id-Night Bus")).toBeNull();
   });
 
+  it("is known by the title of any pressing of the album", () => {
+    const sql = shelf([P, "Slow Tide"], [P, "Night Bus"]);
+    const pressings = [listedRecord(1, "Radio Sessions"), listedRecord(3, "Radio Sessions (Deluxe)")].map((r) => ({ ...r, master: 9 }));
+    putList(sql, [...pressings, listedRecord(2, "Harbor Lights"), listedRecord(4, "Best Of")], new Date(NOW).toISOString());
+    putTracks(sql, [tracks(3, "Night Bus", "Matinee"), tracks(4, "Night Bus")]);
+    sql.exec("UPDATE plays SET shazam_id = NULL, shazam_album = 'Radio Sessions (Deluxe)' WHERE title = 'Night Bus'");
+    sql.exec("DELETE FROM play_records");
+    matchSession(sql);
+    expect(on(sql)?.title).toBe("Radio Sessions");
+  });
+
   it("is none once the listen is over, or when the latest song is on no record", () => {
     const sql = shelf([P, "Night Bus"]);
     sql.exec("UPDATE sessions SET ended_at = '2026-12-05T20:20:00Z'");

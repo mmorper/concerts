@@ -48,6 +48,11 @@ describe("matchPlays", () => {
     // A record he no longer has, or one of that name without the song, settles nothing.
     expect(ids(matchPlays(learned("Harbor", "Gone"), both))).toEqual([null]);
     expect(ids(matchPlays(learned("Matinee", "Copper"), both))).toEqual([20]);
+    // The act as that record prints it, which isn't the name on the shelf.
+    expect(ids(matchPlays(learned("Harbor", "Copper").map((p) => ({ ...p, artist: "Lanterns Of Paper" })), both))).toEqual([10]);
+    // Two of one name by different acts: the act decides, as ever.
+    const other = { ...rec(50, "Some Other Band", ["Harbor"]), titles: ["Copper"] };
+    expect(ids(matchPlays(learned("Harbor", "Copper"), [...both.slice(0, 1), other]))).toEqual([10]);
   });
 
   it("leaves a song on no record blank, and another act's song of the same name", () => {
