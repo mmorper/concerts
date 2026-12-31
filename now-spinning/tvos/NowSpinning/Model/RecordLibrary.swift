@@ -89,7 +89,14 @@ final class RecordLibrary {
     /// How long after his last press he's still taken to be using the remote.
     static let handsOn: Duration = .seconds(20)
     /// Over a song, the record's screen comes back this long after his last press (OLED care).
-    static let overSongPatience: Duration = .seconds(120)
+    static var overSongPatience: Duration {
+        #if DEBUG
+        // `-patience <seconds>`, for the UI tests.
+        let seconds = UserDefaults.standard.integer(forKey: "patience")
+        if seconds > 0 { return .seconds(seconds) }
+        #endif
+        return .seconds(120)
+    }
 
     /// In the order they're filed.
     private(set) var records: [ShelfRecord] = []
@@ -186,8 +193,14 @@ final class RecordLibrary {
     /// The remote's Back button: one step out.
     func back() {
         pressed()
-        if case .look(_, reason: nil) = page { page = .shelf } else { page = .suggestions }
-        if page == .suggestions { overSong = false }
+        if case .look(_, reason: nil) = page {
+            page = .shelf
+        } else if overSong {
+            // Back to the song. He wasn't choosing among the suggestions, so they can change.
+            close()
+        } else {
+            page = .suggestions
+        }
     }
 
     /// A record is playing: next time, start from the top.

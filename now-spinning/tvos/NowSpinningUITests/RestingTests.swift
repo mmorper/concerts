@@ -113,6 +113,22 @@ final class RestingTests: RemoteTestCase {
         XCTAssertTrue(shows("Now playing: Everything Counts"))
     }
 
+    func testGoesBackToTheSongWhenLeftAlone() {
+        launch("seen-cover", patience: 6)
+        see("Only a Lad")
+        press(.up)
+        Thread.sleep(forTimeInterval: 3)
+        // Each press starts the wait again.
+        press(.right)
+        Thread.sleep(forTimeInterval: 3)
+        XCTAssertTrue(shows("Now playing: Only a Lad"))
+        Thread.sleep(forTimeInterval: 5)
+        XCTAssertFalse(shows("Now playing:"))
+        // The song has the remote.
+        press(.up)
+        XCTAssertTrue(shows("Now playing: Only a Lad"))
+    }
+
     func testReachesTheLastRecordFromTheLetters() {
         launch("idle")
         see("What should we play?")

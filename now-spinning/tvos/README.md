@@ -34,10 +34,10 @@ While nothing plays, once the Worker has sent the owner's records
 | Browse your records | Left and right along the shelf; the record with focus turns to face you. Up for the letters, Down to go back to the shelf |
 | Menu | One step back |
 
-A song being identified closes all of it.
+A record starting closes all of it.
 
 While a record plays, Up from the song opens Browse your records, with the song in a line below it. It
-stays open from song to song, and when the record ends. Menu goes back to the song; so do two minutes
+stays open from song to song, and when the record ends, until the next record starts. Menu goes back to the song; so do two minutes
 without a press.
 
 ## The remote: the night's photos
