@@ -5,9 +5,12 @@ ZONE lit:
 
     sudo /opt/now-spinning/venv/bin/python -I fingerprint_test.py
 
-It stops the listener while it runs, since only one program can use the Blackjack, and starts it again
-at the end, also after Ctrl-C or a dropped connection. You play one side through once; it learns the
-side. Then it listens, and says every few seconds which song it thinks is on.
+It runs in the background as its own systemd unit and shows you what it prints, so a closed terminal
+doesn't stop it: run the same command again to see it from the start. It stops the listener while it
+runs, since only one program can use the Blackjack, and starts it again at the end. You play one side
+through once; it learns the side and saves that. Then it listens, and says every few seconds which song
+it thinks is on. With a side already saved it goes straight to listening; add --learn to learn it anew.
+It ends after three quiet minutes, or with: sudo systemctl stop fingerprint-test
 
 Sound stays in memory. Only the fingerprints are saved, which can't be turned back into music. Nothing
 leaves the Pi.
@@ -17,7 +20,6 @@ from __future__ import annotations
 
 import os
 import queue
-import select
 import signal
 import subprocess
 import sys
@@ -35,6 +37,8 @@ CLIP_S = 12  # what the listener sends Shazam
 SILENCE_DBFS = -50.0  # as loop.py
 GAP_S = 1  # this much silence parts two songs
 SIDE_OVER_S = 25
+DONE_S = 180  # this much silence while listening ends the test
+UNIT = "fingerprint-test"
 # Agreeing pairs a match needs, and how far ahead of the next best place it must be.
 MIN_SCORE, MIN_LEAD = 20, 1.5
 
@@ -171,13 +175,6 @@ def dbfs(x: np.ndarray) -> float:
     return float(20 * np.log10(max(np.sqrt(np.mean(np.square(x))), 1e-6)))
 
 
-def enter_pressed() -> bool:
-    if select.select([sys.stdin], [], [], 0)[0]:
-        sys.stdin.readline()
-        return True
-    return False
-
-
 class Ears:
     """One second of sound at a time."""
 
@@ -200,7 +197,7 @@ class Ears:
 
 def learn(ears: Ears, listed: list[tuple[str, int]]) -> tuple[Side, list[tuple[int, int, str]]]:
     print("\n1. Put the needle down at the start of side A and play it to the end.")
-    print("   Lift it when the side is over. (Or press Enter to stop learning.)\n")
+    print("   Lift it when the side is over.\n")
     sound: list[np.ndarray] = []
     levels: list[float] = []
     quiet = 0
@@ -215,7 +212,7 @@ def learn(ears: Ears, listed: list[tuple[str, int]]) -> tuple[Side, list[tuple[i
         quiet = quiet + 1 if db < SILENCE_DBFS else 0
         if len(levels) % 30 == 0:
             print(f"   {clock(len(levels))}  level {db:.0f} dB", flush=True)
-        if enter_pressed() or (quiet >= SIDE_OVER_S and len(levels) > 90):
+        if quiet >= SIDE_OVER_S and len(levels) > 90:
             break
     began = time.monotonic()
     side = Side.learn(down(np.concatenate(sound)))
@@ -233,14 +230,16 @@ def learn(ears: Ears, listed: list[tuple[str, int]]) -> tuple[Side, list[tuple[i
 def listen(ears: Ears, side: Side, named: list[tuple[int, int, str]]) -> None:
     print("\n2. Now play any song from side A again, from anywhere in it. Try a few.")
     print("   Then play a different record for a minute: it should say \"not this side\".")
-    print("   Press Enter when you're done.\n")
+    print("   When you're done, lift the needle. The test ends after three quiet minutes.\n")
     blocks: list[np.ndarray] = []
-    since = 0
-    while not enter_pressed():
+    since = quiet = 0
+    while quiet < DONE_S:
         mono, db = ears.second()
         if db < SILENCE_DBFS:
             blocks, since = [], 0
+            quiet += 1
             continue
+        quiet = 0
         blocks = [*blocks, mono][-CLIP_S:]
         since += 1
         if since < CLIP_S or (since - CLIP_S) % 5:
@@ -256,47 +255,65 @@ def listen(ears: Ears, side: Side, named: list[tuple[int, int, str]]) -> None:
             print(f"   not this side   (score {score}, {lead:.1f}x, {took:.1f} s)", flush=True)
 
 
-def save(side: Side, named: list[tuple[int, int, str]]) -> None:
+def saved_at() -> tuple[str, int, int]:
     """In the home of whoever ran it, so the side needn't be learned again."""
     import pwd
 
     who = pwd.getpwnam(os.environ.get("SUDO_USER") or "root")
-    path = os.path.join(who.pw_dir, "side-a-fingerprints.npz")
+    return os.path.join(who.pw_dir, "side-a-fingerprints.npz"), who.pw_uid, who.pw_gid
+
+
+def save(side: Side, named: list[tuple[int, int, str]]) -> None:
+    path, uid, gid = saved_at()
     np.savez_compressed(path, keys=side.keys, at=side.at, songs=np.array([f"{a}|{b}|{n}" for a, b, n in named]))
-    os.chown(path, who.pw_uid, who.pw_gid)
+    os.chown(path, uid, gid)
     print(f"   Saved the fingerprints to {path} (no sound is saved).")
 
 
-def main() -> None:
-    if os.geteuid() != 0:
-        sys.exit("Run it with sudo: it stops the listener and starts it again.")
-    for s in (signal.SIGTERM, signal.SIGHUP):
-        signal.signal(s, lambda *_: sys.exit(1))
-    unit = "now-spinning"
-    was_on = subprocess.run(["systemctl", "is-active", "--quiet", unit]).returncode == 0
+def load(path: str) -> tuple[Side, list[tuple[int, int, str]]]:
+    with np.load(path) as f:
+        side = Side(f["keys"], f["at"])
+        rows = [str(row).split("|", 2) for row in f["songs"]]
+    print(f"\n1. Side A is already learned: {len(side.keys):,} fingerprints.")
+    return side, [(int(a), int(b), n) for a, b, n in rows]
+
+
+def start(anew: bool) -> None:
+    """Run the test in the background, then show what it prints. If it's already running, only show it."""
+    if subprocess.run(["systemctl", "is-active", "--quiet", UNIT]).returncode != 0:
+        subprocess.run(
+            ["systemd-run", "--quiet", "--collect", f"--unit={UNIT}", f"--setenv=SUDO_USER={os.environ.get('SUDO_USER') or 'root'}",
+             sys.executable, "-Iu", os.path.abspath(__file__), "--run", *(["--learn"] if anew else [])],
+            check=True,
+        )
+    run = subprocess.run(["systemctl", "show", "--value", "-p", "InvocationID", UNIT], capture_output=True, text=True).stdout.strip()
+    print("The test runs in the background. If this session closes, run the same command to see it again.", flush=True)
+    os.execvp("journalctl", ["journalctl", "-f", "-n", "all", "-o", "cat", *([f"_SYSTEMD_INVOCATION_ID={run}"] if run else ["-u", UNIT])])
+
+
+def test(anew: bool) -> None:
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    listener = "now-spinning"
     try:
-        if was_on:
-            print("Stopping the Now Spinning listener for the test…")
-            subprocess.run(["systemctl", "stop", unit], check=True)
+        print("Stopping the Now Spinning listener for the test…")
+        subprocess.run(["systemctl", "stop", listener], check=True)
         ears = Ears()
-        side, named = learn(ears, SIDE_A)
-        save(side, named)
+        path = saved_at()[0]
+        if os.path.exists(path) and not anew:
+            side, named = load(path)
+        else:
+            side, named = learn(ears, SIDE_A)
+            save(side, named)
         listen(ears, side, named)
-    except KeyboardInterrupt:
-        pass
     except queue.Empty:
         print("No sound is arriving from the Blackjack.")
     finally:
-        if was_on:
-            # Again, whatever happens to the terminal: a second Ctrl-C must not leave it off.
-            for s in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
-                signal.signal(s, signal.SIG_IGN)
-            on = subprocess.run(["systemctl", "start", unit]).returncode == 0
-            try:
-                print("The Now Spinning listener is running again." if on else f"It didn't start again. Run: sudo systemctl start {unit}")
-            except OSError:
-                pass  # the connection has gone
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        on = subprocess.run(["systemctl", "start", listener]).returncode == 0
+        print("The test is over, and the Now Spinning listener is running again. Press Ctrl-C to leave." if on else f"The listener didn't start again. Run: sudo systemctl start {listener}")
 
 
 if __name__ == "__main__":
-    main()
+    if os.geteuid() != 0:
+        sys.exit("Run it with sudo: it stops the listener and starts it again.")
+    (test if "--run" in sys.argv else start)("--learn" in sys.argv)
