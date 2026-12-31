@@ -101,5 +101,6 @@ export function withRecordOn(room: RoomState, r: RecordOn | null): Omit<NowSpinn
   const { state } = room;
   if (!r) return state;
   if (state.track) return r.playTitle === state.track.title || (r.playKey !== null && r.playKey === room.trackKey) ? { ...state, track: onRecord(state.track, r) } : state;
-  return state.kind === "unmatched" && !room.changed ? { ...state, kind: "track", track: unknownSong(r) } : state;
+  if (state.kind !== "unmatched" || room.changed) return state;
+  return { ...state, ...(room.quiet ? { kind: "gap", at: room.quiet.at } : { kind: "track" }), track: unknownSong(r) };
 }

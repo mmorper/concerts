@@ -21,10 +21,12 @@ export const LIVENESS_MS = 3 * 60_000;
 /** No heartbeat of any kind for this long → the idle screen says the listener is offline. */
 export const OFFLINE_MS = 15 * 60_000;
 /**
- * From the start of a silence to "unmatched" this much later, the needle was lifted: it may be another
- * record. Between two songs it takes about 50 s, nearly all of it Shazam's three tries.
+ * From a `gap` to "unmatched" longer than this, the needle was lifted: it may be another record. Nearly
+ * all of it is the listener's three tries (loop.py), which are 30 s apart after a song it knew and 10 s
+ * after one it didn't: about 78 s and 38 s. Either way this leaves some 20 s of silence, more than there
+ * is between two songs and less than it usually takes to change a record.
  */
-export const LIFTED_MS = 60_000;
+export const LIFTED_MS = { track: 95_000, unmatched: 55_000 };
 
 export interface Listener {
   lastSeenAt: string | null;
@@ -40,8 +42,8 @@ export interface RoomState {
   /** Identifies the current track, so a repeat of it pushes nothing. */
   trackKey: string | null;
   lastIngestAt: string | null;
-  /** When the silence now going on, or just over, began. */
-  quietAt?: string | null;
+  /** When the `gap` came that no song or "unmatched" has followed yet, and what was showing then. */
+  quiet?: { at: string; after: keyof typeof LIFTED_MS } | null;
   /** No song has matched since the record may have been changed, so the last one's record may not be on. */
   changed?: boolean;
 }
@@ -117,23 +119,29 @@ export function reduce(room: RoomState, listener: Listener, ev: RoomEvent, nowMs
 
   switch (ev.event) {
     case "track":
-      r = { ...r, quietAt: null, changed: false };
+      r = { ...r, quiet: null, changed: false };
       // The same song again while it's showing: keep the screen as it is.
       if (kind === "track" && r.trackKey === ev.key) break;
       set({ v: INDEX_VERSION, kind: "track", at: nowIso, track: ev.track }, ev.key);
       break;
     case "gap":
-      r = { ...r, quietAt: nowIso };
+      // One sent again (the listener does after a dropped event) is still the first silence.
+      if (!r.quiet && (kind === "track" || kind === "unmatched")) {
+        r = { ...r, quiet: { at: nowIso, after: kind } };
+        // Over a song Shazam doesn't know, the words step back as they do over one it does (record-on.ts).
+        if (kind === "unmatched") push = true;
+      }
       if (kind === "track" && r.state.track) set({ v: INDEX_VERSION, kind: "gap", at: nowIso, track: r.state.track });
       break;
     case "unmatched": {
-      const changed = r.changed || kind === "idle" || (!!r.quietAt && nowMs - Date.parse(r.quietAt) > LIFTED_MS);
-      if (changed !== !!r.changed) push = true;
-      r = { ...r, quietAt: null, changed };
+      const changed = r.changed || kind === "idle" || (!!r.quiet && nowMs - Date.parse(r.quiet.at) > LIFTED_MS[r.quiet.after]);
+      if (r.quiet || changed !== !!r.changed) push = true;
+      r = { ...r, quiet: null, changed };
       if (kind !== "unmatched") set({ v: INDEX_VERSION, kind: "unmatched", at: nowIso }, null);
       break;
     }
     case "stopped":
+      r = { ...r, quiet: null };
       if (kind !== "idle") set(idle(nowIso, noticeFor(l, nowMs, tz)), null);
       break;
     case "alive":

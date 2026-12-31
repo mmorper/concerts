@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { unknownTrack } from "./identify.js";
 import { SCHEMA } from "./play-log.js";
 import { recordOn, withRecordOn } from "./record-on.js";
-import { emptyListener, initialRoom, LIFTED_MS, reduce, type RoomEvent, type RoomState } from "./room-logic.js";
+import { emptyListener, initialRoom, reduce, type RoomEvent, type RoomState } from "./room-logic.js";
 import { matchSession, putList, putTracks, SHELF_SCHEMA, type ListedRecord } from "./shelf.js";
 import { fakeSql } from "./test-sql.js";
 
@@ -89,30 +89,48 @@ describe("on the screen", () => {
     expect(withRecordOn(room, null)).toBe(room.state);
   });
 
+  // The listener's own timings (loop.py), with Shazam answering in 2 s: from `gap`, 4 s into the silence, to
+  // "unmatched" after three tries on 12 s of sound, 30 s apart after a song it knew and 10 s after one it didn't.
+  const missAfter = { known: (silence: number) => silence - 4 + 12 + 2 * 32 + 2, unknown: (silence: number) => silence - 4 + 12 + 2 * 12 + 2 };
+  const BETWEEN = [4, 5, 8, 12];
+  const LIFTED = [25, 40, 120];
+
   it("keeps the record up through songs Shazam doesn't know, naming none", () => {
-    for (const room of [after([song(), 0], [missed, 90]), after([song(), 0], [gap, 180], [missed, 45], [gap, 90], [missed, 45])]) {
-      expect(room.state.kind).toBe("unmatched");
-      expect(withRecordOn(room, record)).toMatchObject({ kind: "track", track: { title: "Unknown song", screen: "unknown", album: { title: "Radio Sessions" }, nights: [] } });
+    for (const s of BETWEEN) {
+      for (const room of [
+        after([song(), 0], [missed, 90]),
+        after([song(), 0], [gap, 180], [missed, missAfter.known(s)]),
+        after([song(), 0], [gap, 180], [missed, missAfter.known(s)], [gap, 20], [missed, missAfter.unknown(s)]),
+      ]) {
+        expect(room.state.kind).toBe("unmatched");
+        expect(withRecordOn(room, record), `${s} s`).toMatchObject({ kind: "track", track: { title: "Unknown song", screen: "unknown", album: { title: "Radio Sessions" }, nights: [] } });
+      }
     }
   });
 
   it("doesn't once the needle has been lifted, until a song matches", () => {
-    const lifted = LIFTED_MS / 1000 + 1;
-    for (const room of [
-      after([song(), 0], [gap, 180], [missed, lifted]),
-      after([song(), 0], [gap, 180], [missed, lifted], [gap, 90], [missed, 45]),
-      after([song(), 0], [missed, 90], [gap, 60], [missed, lifted]),
-      after([song(), 0], [{ event: "stopped" }, 200], [missed, 60]),
-      after([missed, 60]),
-    ]) {
-      expect(withRecordOn(room, record).kind).toBe("unmatched");
+    for (const s of LIFTED) {
+      const lifted: [RoomEvent, number][] = [[song(), 0], [gap, 180], [missed, missAfter.known(s)]];
+      for (const room of [after(...lifted), after(...lifted, [gap, 90], [missed, missAfter.unknown(5)]), after([song(), 0], [missed, 90], [gap, 60], [missed, missAfter.unknown(s)])]) {
+        expect(withRecordOn(room, record).kind, `${s} s`).toBe("unmatched");
+      }
+      expect(withRecordOn(after(...lifted, [song(), 60], [missed, 90]), record).kind).toBe("track");
     }
-    expect(withRecordOn(after([song(), 0], [gap, 180], [missed, lifted], [song(), 60], [missed, 90]), record).kind).toBe("track");
+    for (const room of [after([song(), 0], [{ event: "stopped" }, 200], [missed, 60]), after([missed, 60])]) expect(withRecordOn(room, record).kind).toBe("unmatched");
   });
 
-  it("tells displays when the needle is lifted during unknown songs", () => {
-    const room = after([song(), 0], [missed, 90], [gap, 60]);
-    expect(reduce(room, emptyListener(), missed, Date.parse(room.quietAt!) + LIFTED_MS + 1, "UTC").push).toBe(true);
-    expect(reduce(room, emptyListener(), missed, Date.parse(room.quietAt!) + 45_000, "UTC").push).toBe(false);
+  it("steps back in a silence over an unknown song, and tells displays then and after", () => {
+    const quiet = after([song(), 0], [missed, 90], [gap, 60]);
+    expect(withRecordOn(quiet, record)).toMatchObject({ kind: "gap", at: quiet.quiet!.at, track: { title: "Unknown song" } });
+    const at = Date.parse(quiet.quiet!.at);
+    // The same gap sent again doesn't restart the clock.
+    expect(reduce(quiet, emptyListener(), gap, at + 30_000, "UTC")).toMatchObject({ push: false, room: { quiet: quiet.quiet } });
+    for (const s of [5, 40]) expect(reduce(quiet, emptyListener(), missed, at + missAfter.unknown(s) * 1000, "UTC").push).toBe(true);
+    expect(reduce(after([song(), 0], [missed, 90]), emptyListener(), gap, NOW + HOUR, "UTC").push).toBe(true);
+  });
+
+  it("draws the record's sleeve, never another album's art, when it has no cover to show", () => {
+    const { track } = withRecordOn(after([song("Best Of", "https://img/best.jpg"), 0]), { ...record, cover: null });
+    expect(track?.album).toEqual({ title: "Radio Sessions", year: "2025" });
   });
 });

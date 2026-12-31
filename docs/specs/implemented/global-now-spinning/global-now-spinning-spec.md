@@ -456,7 +456,7 @@ States that aren't songs:
 |---|---|---|
 | `idle` | Nothing playing (the default) | Brand mark, dimmed, and a small "Put a record on." line. No clock or other data. If the listener is offline, can't identify songs or can't reach the receiver, one line under it says so (`notice`). It doesn't stay up: the app hands over to the Apple TV's screensaver, and the web page goes black after 10 minutes (see [Screen care](#screen-care-the-tv-is-an-oled)). |
 | `gap` | Between tracks or while flipping sides | Keep the last track's screen. After 90 s, fade the text and keep the sleeve and spinning record. |
-| `unmatched` | Sound present, no match after 3 tries | "Listening…" with the generic sleeve, and "Nothing I recognise yet." Never guess the song. If the last song was matched to a record he owns and the needle hasn't been lifted since (no more than 60 s from the start of a silence to this event), displays are sent a `track` instead: "Unknown song", with that record's artist, title and sleeve, and "Shazam doesn't know this one." |
+| `unmatched` | Sound present, no match after 3 tries | "Listening…" with the generic sleeve, and "Nothing I recognise yet." Never guess the song. If the last song was matched to a record he owns and the needle hasn't been lifted since (some 20 s of silence, judged by the time from `gap` to this event: `LIFTED_MS` in `room-logic.ts`), displays are sent a `track` instead: "Unknown song", with that record's artist, title and sleeve, and "Shazam doesn't know this one." A `gap` over it fades like any other. |
 
 Copy follows `.claude/skills/liner-notes-voice/SKILL.md`: "you" addresses Mike, plainly, with
 no hype.
