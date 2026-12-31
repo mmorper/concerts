@@ -104,25 +104,33 @@ const KEEPS_NAME = ["adamants"];
 export const keepsName = (artist: string): boolean => actKeysFor(stripFeat(artist)).some((k) => KEEPS_NAME.includes(k));
 /** The archive's name for an act whose Discogs name is shared, by the exact Discogs name, number included. */
 const DISCOGS_NAMES = new Map([["The Beat (2)", "The English Beat"]]);
-/** Names more than one act goes by. "The Beat" is The English Beat at home, and an American band too. */
-const SHARED_NAMES = ["beat"];
+/**
+ * Names Shazam uses for more than one act, and the one Mike means. "The Beat" is The English Beat at
+ * home (his call, 2026-12-30), and an American band too: a record of theirs would be taken for the
+ * wrong band. Discogs numbers its namesakes, so its names never go through this list (`discogsKeysFor`).
+ */
+const SHARED_NAMES = new Map([["beat", "englishbeat"]]);
 
 /**
  * The keys to look an act up in the archive by. The archive files acts under a–z, so a name written in
  * Cyrillic, even in part, is spelled out: "Бумага" is looked up as "bumaga". There is more than one way
  * to spell a name out, so when `sure` is false a hit is a hit, but a miss proves nothing. What a–z the
- * name has of its own is tried last ("Бумага (Paper)" may be filed as "Paper"). Nor does a miss prove
- * anything for a name that several acts share.
+ * name has of its own is tried last ("Бумага (Paper)" may be filed as "Paper").
  */
 export function archiveKeysFor(artist: string): { keys: string[]; sure: boolean } {
   const own = actKeysFor(artist);
   const other = OTHER_SCRIPT.test(artist);
-  const keys = (other ? [...actKeysFor(spelledOut(artist) ?? ""), ...own] : own).flatMap((k) => SAME_ACT.find((names) => names.includes(k)) ?? k);
-  return { keys: [...new Set(keys)], sure: !other && !keys.some((k) => SHARED_NAMES.includes(k)) };
+  const keys = (other ? [...actKeysFor(spelledOut(artist) ?? ""), ...own] : own).flatMap((k) => SAME_ACT.find((names) => names.includes(k)) ?? SHARED_NAMES.get(k) ?? k);
+  return { keys: [...new Set(keys)], sure: !other };
 }
 
-/** `archiveKeysFor` a name as Discogs gives it, whose number tells namesakes apart. */
-export const discogsKeysFor = (name: string) => archiveKeysFor(DISCOGS_NAMES.get(name.replace(/\*$/, "")) ?? cleanName(name));
+/** `archiveKeysFor` a name as Discogs gives it, whose number tells namesakes apart. A miss proves nothing for a shared one. */
+export function discogsKeysFor(name: string): { keys: string[]; sure: boolean } {
+  const known = DISCOGS_NAMES.get(name.replace(/\*$/, ""));
+  const own = actKeysFor(cleanName(name));
+  if (!known && own.some((k) => SHARED_NAMES.has(k))) return { keys: own, sure: false };
+  return archiveKeysFor(known ?? cleanName(name));
+}
 
 /** Discogs adds " (2)" to a name to tell namesakes apart, and "*" to a credited variation. */
 export const cleanName = (name: string): string => name.replace(/\*$/, "").replace(/ \(\d+\)$/, "");

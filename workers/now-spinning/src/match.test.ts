@@ -50,11 +50,11 @@ describe("acts", () => {
     for (const name of ["Tone-Lōc", "Björk", "Go\u02bcs + “Stops” 2", "Bjo\u0308rk"]) expect(archiveKeysFor(name).sure, name).toBe(true);
   });
 
-  it("knows an act by both its names, but not one of several that share a name", () => {
+  it("knows an act by both its names, and which one a shared name from Shazam means", () => {
     for (const name of ["Yaz", "Yazoo", "Yazoo feat. X"]) expect(archiveKeysFor(name).keys, name).toEqual(expect.arrayContaining(["yaz", "yazoo"]));
     expect(archiveKeysFor("Orchestral Manoeuvres in the Dark")).toEqual({ keys: ["omd", "orchestralmanoeuvresindark"], sure: true });
     for (const name of ["Adam Ant", "Adam & The Ants", "Adam and the Ants"]) expect(archiveKeysFor(name).keys, name).toEqual(expect.arrayContaining(["adamant", "adamants"]));
-    expect(archiveKeysFor("The Beat")).toEqual({ keys: ["beat"], sure: false });
+    expect(archiveKeysFor("The Beat")).toEqual({ keys: ["englishbeat"], sure: true });
     expect(archiveKeysFor("The English Beat")).toEqual({ keys: ["englishbeat"], sure: true });
   });
 

@@ -569,6 +569,17 @@ describe("Adam and the Ants, on Adam Ant's nights", () => {
   });
 });
 
+describe("The Beat, as Shazam names The English Beat", () => {
+  it("finds their nights, under the archive's name", async () => {
+    const act = Object.assign(actWith(["both", "both"], ["2008-09-06", "2023-03-03"]), { slug: "the-english-beat", name: "The English Beat", names: ["The English Beat"], songs: [] });
+    for (const n of act.nights) n.setlist = false; // no setlist for any of their shows, 2026-12-30
+    const manifest = { v: 1, generatedAt: "", rules: rulesFingerprint(), acts: { englishbeat: "the-english-beat" }, covers: [], ambiguous: [], problems: [] };
+    const r = await lookup({ artist: "The Beat", title: "Ranking Full Stop (John Peel Session)" }, async (p) => (p === "manifest.json" ? manifest : p === "acts/the-english-beat.json" ? act : null), { today: TODAY });
+    expect(r).toMatchObject({ screen: "seen", artist: "The English Beat", count: { n: 2, times: true }, headline: "We've seen The English Beat 2 times." });
+    expect(r.lines).toEqual(["There's no setlist from those nights, so maybe we did."]);
+  });
+});
+
 describe("shows that haven't happened yet", () => {
   it("are not counted as heard or seen, today's included", () => {
     const dates = ["2020-01-01", TODAY, "2027-03-10"];

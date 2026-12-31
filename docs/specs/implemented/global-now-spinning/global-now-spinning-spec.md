@@ -380,8 +380,8 @@ shape and all its copy; the matching follows the rules above.
    "Depeche Mode feat. X" still finds Depeche Mode. A name with Cyrillic in it is spelled out in
    a–z first, and if a name with letters of any other script finds nothing, the answer is `unknown`.
    An act the archive has under another name altogether (Yaz, Yazoo) is in a short list in
-   `match.ts`, and so is a name several acts share ("The Beat"), which is never guessed at. The
-   first list also has Adam and the Ants as Adam Ant, whose shows Mike counts as theirs: the
+   `match.ts`, and so is a name several acts share: "The Beat" from Shazam is The English Beat, though an American
+   band used it too. Discogs numbers its namesakes, so there only "The Beat (2)" is. The first list also has Adam and the Ants as Adam Ant, whose shows Mike counts as theirs: the
    screen keeps the band's name over the record and says "We've seen Adam Ant 2 times."
 2. **Title.** Shazam's title is compared whole: `foldSongTitle(title)`. A setlist entry answers to
    the fold of its whole name and to each part `songIndexKeys` gives. So "Head Over Heels /
