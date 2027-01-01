@@ -308,7 +308,8 @@ async function putRecap(req: Request, env: Env, path: string, token: string | nu
   const expecting = path.startsWith("expect/");
   const name = expecting ? path.slice("expect/".length) : path;
   const parsed = parseRecapName(name);
-  const expectKey = `${RECAP_PREFIX}expect/${name}`;
+  // Under a code too: the bucket's domain is public, and what is coming is nobody's business.
+  const expectKey = await recapKey(`expect/${name}`, recapToken);
   const trusted = sameToken(token, recapToken);
   let expected: Expected | null = null;
   if (!trusted) {
@@ -346,7 +347,8 @@ async function putRecap(req: Request, env: Env, path: string, token: string | nu
     });
   } catch (err) {
     if (!expected) throw err;
-    return json({ error: "not the expected file" }, 400);
+    // R2 doesn't say which it was in a way to rely on. What was expected is kept, so it can be sent again.
+    return json({ error: "not stored: either not the expected file, or try again" }, 400);
   }
   // The month's earlier copy under another name (a plain one, or one made with an older token), and
   // what was expected, now that it's here.

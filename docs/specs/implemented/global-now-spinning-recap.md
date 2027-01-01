@@ -198,7 +198,8 @@ The tvOS app plays the recaps like episodes of a show (owner, 2026-12-13/14).
    A video made where the token isn't held: the private repository's "Send a recap to the TV"
    workflow first names the exact file (`PUT …/recaps/expect/YYYY-MM.mp4`, recap token,
    `{ sha256, bytes, seconds }`). That one file may then be sent once, without the token, within an
-   hour. R2 checks the hash and keeps nothing else.
+   hour. R2 checks the hash and keeps nothing else. A month sent before this change keeps its plain
+   name until both its video and its poster are sent again.
 3. `GET /api/now-spinning/recaps` (display token) lists them newest first:
    `{ recaps: [{ month: "2026-12", title: "December 2026", seconds, video, poster, updated }] }`.
    `video` and `poster` carry `?v=<upload time>` so a re-render isn't hidden by the CDN cache.

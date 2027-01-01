@@ -852,6 +852,7 @@ describe("recaps", () => {
       const { env, bucket } = setup();
       expect((await handle(bare("2026-12.mp4", "final"), env)).status).toBe(401);
       expect((await handle(await expectFile("final"), env)).status).toBe(200);
+      expect([...bucket.objects.keys()][0]).toMatch(/^now-spinning\/recaps\/expect\/2026-12-[0-9a-f]{32}\.mp4$/);
       expect((await handle(bare("2026-12.mp4", "final"), env)).status).toBe(200);
       const [[, v]] = bucket.find("2026-12", "mp4");
       expect(v).toMatchObject({ body: "final", customMetadata: { seconds: "104.9" } });
