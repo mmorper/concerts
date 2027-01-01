@@ -4,7 +4,8 @@ import SwiftUI
 /// else, such as a preview canvas.
 struct StageView: View {
     let display: Display
-    /// "December 2026 recap is ready · press Play", on the idle screen, while the newest is unwatched.
+    /// "December 2026 recap is ready · press Play", on the idle screen when there are no records to
+    /// suggest, while the newest is unwatched.
     var recapReady: String? = nil
     /// "New record? Looks like …", with the song that's playing.
     var newRecord: String? = nil

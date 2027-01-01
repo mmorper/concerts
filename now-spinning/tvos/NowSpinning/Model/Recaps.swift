@@ -13,7 +13,7 @@ struct Recap: Decodable, Identifiable, Equatable, Hashable {
 
     var id: String { month }
     var year: String { String(month.prefix(4)) }
-    /// "December", for the shelf's tiles.
+    /// "December", for the page's tiles.
     var monthName: String { title.split(separator: " ").first.map(String.init) ?? title }
     /// This copy of the month. The list's video address carries the upload time (`?v=`), so a month
     /// that is rendered again is a new copy, and so not watched yet.
@@ -64,7 +64,7 @@ final class RecapLibrary {
     private(set) var recaps: [Recap] = []
     /// A frame of the newest recap, for the top of the page: the poster has its title drawn on it.
     private(set) var still: CGImage?
-    /// Bumped whenever a position changes, so the shelf redraws its progress bars.
+    /// Bumped whenever a position changes, so the page redraws its progress bars.
     private(set) var progressChange = 0
 
     /// How far into the video the frame is taken from.

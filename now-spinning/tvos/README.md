@@ -67,6 +67,8 @@ In the Recaps tab, once the Worker lists any recaps
 | The Recaps tab, with a dot while the newest is unwatched | The newest recap, with its Watch button, then a row per year and a tile per month. Menu goes back to Pick a record |
 | In the player, swipe down | The Episodes tab, to jump to another month. Near the end, Next offers one |
 
+With no records to suggest there are no tabs: the idle screen says a new recap is ready, and Up opens the recaps.
+
 A song being identified stops a recap at once; its place is kept. How far each month was watched
 is kept on the Apple TV only.
 
@@ -87,6 +89,7 @@ While a record plays, two minutes without a press brings its screen back.
 
 `NowSpinningUITests` drives these screens with the remote in the Simulator. To look at one yourself,
 launch with `-demo new-record`, `-demo seen-cover` (photos), `-demo new-record-photos`, `-demo idle-waiting` or `-demo idle` (Debug builds only); nothing is sent anywhere.
+`-recaps 2027-06` has the months up to then (or `none`), `-watched YES` has the newest watched, and `-records none` leaves out the records.
 
 ## Previews
 

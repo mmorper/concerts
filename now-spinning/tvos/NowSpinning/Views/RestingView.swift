@@ -331,7 +331,7 @@ private struct LookPage: View {
     }
 }
 
-// MARK: - Browse your records
+// MARK: - All records
 
 /// Every record as a spine. The one with focus turns to face him, and those beside it stand part way open.
 private struct ShelfPage: View {

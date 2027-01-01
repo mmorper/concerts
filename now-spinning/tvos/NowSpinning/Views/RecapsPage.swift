@@ -42,25 +42,36 @@ struct RecapsPage: View {
             ScrollView(.vertical) {
                 VStack(alignment: .leading, spacing: 40) {
                     ForEach(library.seasons) { season in
+                        let isFirst = season.year == library.seasons.first?.year
                         // Not lazy: at most 12 tiles a year, and one he left must exist to be given focus.
-                        ScrollView(.horizontal) {
-                            HStack(alignment: .top, spacing: 40) {
-                                row(season.year) {
-                                    ForEach(season.recaps) { r in
-                                        Button { choose(r) } label: { RecapTile(recap: r, library: library) }
-                                            .buttonStyle(BareButton())
-                                            .focused(spot, equals: .recap(r.month))
+                        ScrollViewReader { scroll in
+                            ScrollView(.horizontal) {
+                                HStack(alignment: .top, spacing: 40) {
+                                    row(season.year) {
+                                        ForEach(season.recaps) { r in
+                                            Button { choose(r) } label: { RecapTile(recap: r, library: library) }
+                                                .buttonStyle(BareButton())
+                                                .focused(spot, equals: .recap(r.month))
+                                        }
+                                        if let coming, coming.year == season.year { ComingTile(coming: coming) }
                                     }
-                                    if let coming, coming.year == season.year { ComingTile(coming: coming) }
+                                    // January stands beside December until its own year has a recap.
+                                    if let coming, isFirst, coming.year != season.year {
+                                        row(coming.year) { ComingTile(coming: coming) }
+                                    }
                                 }
-                                // January stands beside December until its own year has a recap.
-                                if let coming, season.year == library.seasons.first?.year, coming.year != season.year {
-                                    row(coming.year) { ComingTile(coming: coming) }
-                                }
+                                .padding(.horizontal, 90)
+                                .id(season.year)
                             }
-                            .padding(.horizontal, 90)
+                            .scrollClipDisabled()
+                            // The newest month and the one to come are at the end, past the edge from May on.
+                            .defaultScrollAnchor(isFirst ? .trailing : .leading, for: .initialOffset)
+                            // The month to come can't take focus, so focus alone wouldn't bring it into view.
+                            .onChange(of: spot.wrappedValue) { _, now in
+                                guard isFirst, let newest = library.newest, now == .recap(newest.month) else { return }
+                                withAnimation(.easeOut(duration: 0.3)) { scroll.scrollTo(season.year, anchor: .trailing) }
+                            }
                         }
-                        .scrollClipDisabled()
                         .focusSection()
                     }
                 }

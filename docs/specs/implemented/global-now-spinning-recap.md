@@ -237,7 +237,8 @@ that is rendered again starts unwatched, so its dot comes back.
 the song is shown; the place is kept for next time. Nothing plays by itself.
 
 The Recaps tab has a dot while the newest recap is unwatched, and is there only when the list has
-something in it.
+something in it. With no records to suggest there are no tabs: the idle screen has the line "<Month>
+recap is ready · press Play" while the newest is unwatched, and Up opens the recaps.
 
 ## Setting up (once)
 
