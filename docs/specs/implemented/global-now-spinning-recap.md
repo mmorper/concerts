@@ -191,8 +191,14 @@ The tvOS app plays the recaps like episodes of a show (owner, 2026-12-13/14).
    `NOW_SPINNING_RECAP_TOKEN`, which can upload recaps and nothing else. It sends the video's
    length in `X-Recap-Seconds`.
 2. The Worker writes them to the existing `concerts-media` R2 bucket under `now-spinning/recaps/`.
-   The bucket is public at `media.morperhaus.org`; plain file names, by the owner's choice. A
-   re-render overwrites the month.
+   The bucket is public at `media.morperhaus.org`, so since 2027-01 (owner's choice) each file's
+   name ends in a 32-digit code made from the recap token: nobody can guess the address, and only
+   the list below gives it out. A re-render overwrites the month and removes a copy kept under an
+   older name.
+   A video made where the token isn't held: the private repository's "Send a recap to the TV"
+   workflow first names the exact file (`PUT …/recaps/expect/YYYY-MM.mp4`, recap token,
+   `{ sha256, bytes, seconds }`). That one file may then be sent once, without the token, within an
+   hour. R2 checks the hash and keeps nothing else.
 3. `GET /api/now-spinning/recaps` (display token) lists them newest first:
    `{ recaps: [{ month: "2026-12", title: "December 2026", seconds, video, poster, updated }] }`.
    `video` and `poster` carry `?v=<upload time>` so a re-render isn't hidden by the CDN cache.

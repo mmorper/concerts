@@ -757,15 +757,20 @@ describe("recaps", () => {
   const RECAP = "d".repeat(64);
   const MEDIA = "https://media.morperhaus.org";
 
+  const sha = async (text: string) =>
+    [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+
   /** The R2 bucket, as far as these routes need it. */
   function fakeBucket() {
     const objects = new Map<string, { body: string; uploaded: Date; httpMetadata?: R2HTTPMetadata; customMetadata?: Record<string, string> }>();
     let clock = Date.parse("2026-12-14T15:00:00Z");
     const bucket = {
       objects,
-      async put(key: string, body: ReadableStream, opts: R2PutOptions = {}) {
+      async put(key: string, stream: ReadableStream | string, opts: R2PutOptions = {}) {
+        const body = await new Response(stream).text();
+        if (opts.sha256 && (await sha(body)) !== opts.sha256) throw new Error("put: The SHA-256 checksum you specified did not match what we received.");
         objects.set(key, {
-          body: await new Response(body).text(),
+          body,
           uploaded: new Date((clock += 1000)),
           httpMetadata: opts.httpMetadata as R2HTTPMetadata,
           customMetadata: opts.customMetadata as Record<string, string>,
@@ -775,6 +780,15 @@ describe("recaps", () => {
       async list(opts: { prefix?: string }) {
         return { objects: [...objects].filter(([k]) => k.startsWith(opts.prefix ?? "")).map(([key, o]) => ({ key, ...o })) };
       },
+      async get(key: string) {
+        const o = objects.get(key);
+        return o ? { json: async () => JSON.parse(o.body) } : null;
+      },
+      async delete(keys: string[]) {
+        for (const k of keys) objects.delete(k);
+      },
+      /** The one file of a month and kind, whatever its code. */
+      find: (month: string, kind: string) => [...objects].filter(([k]) => k.includes(`/${month}`) && k.endsWith(`.${kind}`)),
     };
     return bucket;
   }
@@ -795,11 +809,92 @@ describe("recaps", () => {
     const { env, bucket } = setup();
     expect((await handle(put("2026-12.mp4", "video", { "X-Recap-Seconds": "68.643" }), env)).status).toBe(200);
     expect((await handle(put("2026-12.jpg", "poster"), env)).status).toBe(200);
-    const v = bucket.objects.get("now-spinning/recaps/2026-12.mp4");
+    const [[key, v]] = bucket.find("2026-12", "mp4");
+    expect(key).toMatch(/^now-spinning\/recaps\/2026-12-[0-9a-f]{32}\.mp4$/);
     expect(v?.body).toBe("video");
     expect(v?.httpMetadata?.contentType).toBe("video/mp4");
     expect(v?.customMetadata).toEqual({ seconds: "68.6" });
-    expect(bucket.objects.get("now-spinning/recaps/2026-12.jpg")?.httpMetadata?.contentType).toBe("image/jpeg");
+    expect(bucket.find("2026-12", "jpg")[0][1].httpMetadata?.contentType).toBe("image/jpeg");
+  });
+
+  it("keeps the address out of its answer, and makes a different one for each file and token", async () => {
+    const { env, bucket } = setup();
+    const answer = await (await handle(put("2026-12.mp4", "v"), env)).text();
+    await handle(put("2026-12.jpg", "p"), env);
+    await handle(put("2027-01.mp4", "v"), env);
+    const codes = [...bucket.objects.keys()].map((k) => /-([0-9a-f]{32})\./.exec(k)![1]);
+    expect(new Set(codes).size).toBe(3);
+    expect(answer).not.toContain(codes[0]);
+    const other = setup({ NOW_SPINNING_RECAP_TOKEN: "e".repeat(64) });
+    await handle(put("2026-12.mp4", "v", {}, "e".repeat(64)), other.env);
+    expect(other.bucket.find("2026-12", "mp4")[0][0]).not.toContain(codes[0]);
+  });
+
+  it("replaces a month kept under its old, plain name, and only that file", async () => {
+    const { env, bucket } = setup();
+    const old = (key: string) => bucket.put(`now-spinning/recaps/${key}`, new Response("old").body!);
+    for (const k of ["2026-12.mp4", "2026-12.jpg", "2026-11.mp4"]) await old(k);
+    await handle(put("2026-12.mp4", "new"), env);
+    expect(bucket.find("2026-12", "mp4").map(([, o]) => o.body)).toEqual(["new"]);
+    expect(bucket.objects.has("now-spinning/recaps/2026-12.jpg")).toBe(true);
+    expect(bucket.objects.has("now-spinning/recaps/2026-11.mp4")).toBe(true);
+    const { recaps } = (await (await handle(req("/api/now-spinning/recaps", { token: DISPLAY }), env)).json()) as { recaps: { month: string }[] };
+    expect(recaps.map((x) => x.month)).toEqual(["2026-12", "2026-11"]);
+  });
+
+  describe("a file named ahead by its hash", () => {
+    const expectFile = async (body: string, more: object = {}, token = RECAP) =>
+      put("expect/2026-12.mp4", JSON.stringify({ sha256: await sha(body), bytes: body.length, seconds: 104.9, ...more }), {}, token);
+    const bare = (name: string, body: string) =>
+      req(`/api/now-spinning/recaps/${name}`, { method: "PUT", body, headers: { "Content-Length": String(body.length) } });
+
+    it("may be sent once without the token, with its length", async () => {
+      const { env, bucket } = setup();
+      expect((await handle(bare("2026-12.mp4", "final"), env)).status).toBe(401);
+      expect((await handle(await expectFile("final"), env)).status).toBe(200);
+      expect((await handle(bare("2026-12.mp4", "final"), env)).status).toBe(200);
+      const [[, v]] = bucket.find("2026-12", "mp4");
+      expect(v).toMatchObject({ body: "final", customMetadata: { seconds: "104.9" } });
+      expect(bucket.objects.size).toBe(1);
+      expect((await handle(bare("2026-12.mp4", "final"), env)).status).toBe(401);
+    });
+
+    it("keeps out any other file, month or kind, and leaves the earlier copy alone", async () => {
+      const { env, bucket } = setup();
+      await handle(put("2026-12.mp4", "before"), env);
+      await handle(await expectFile("final"), env);
+      expect((await handle(bare("2026-12.mp4", "fakes"), env)).status).toBe(400);
+      expect((await handle(bare("2026-12.mp4", "longer one"), env)).status).toBe(400);
+      expect((await handle(bare("2026-12.jpg", "final"), env)).status).toBe(401);
+      expect((await handle(bare("2027-01.mp4", "final"), env)).status).toBe(401);
+      expect((await handle(put("2026-12.mp4", "final", {}, DISPLAY), env)).status).toBe(401);
+      expect(bucket.find("2026-12", "mp4").filter(([k]) => !k.includes("expect")).map(([, o]) => o.body)).toEqual(["before"]);
+      // And the TV's list never shows what is expected.
+      const { recaps } = (await (await handle(req("/api/now-spinning/recaps", { token: DISPLAY }), env)).json()) as { recaps: unknown[] };
+      expect(recaps).toHaveLength(1);
+    });
+
+    it("is forgotten after an hour", async () => {
+      const { env } = setup();
+      vi.useFakeTimers({ toFake: ["Date"] });
+      try {
+        await handle(await expectFile("final"), env);
+        vi.setSystemTime(Date.now() + 61 * 60 * 1000);
+        expect((await handle(bare("2026-12.mp4", "final"), env)).status).toBe(401);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("can only be named with the recap token, and properly", async () => {
+      const { env, bucket } = setup();
+      expect((await handle(await expectFile("final", {}, DISPLAY), env)).status).toBe(401);
+      expect((await handle(req("/api/now-spinning/recaps/expect/2026-12.mp4", { method: "PUT", body: "{}" }), env)).status).toBe(401);
+      for (const bad of [{ sha256: "abc" }, { bytes: 0 }, { bytes: 96 * 1024 * 1024 }, { bytes: "5" }]) {
+        expect((await handle(await expectFile("final", bad), env)).status).toBe(400);
+      }
+      expect(bucket.objects.size).toBe(0);
+    });
   });
 
   it("lists recaps newest first for a display, with URLs that change on each upload", async () => {
@@ -813,7 +908,7 @@ describe("recaps", () => {
     expect(recaps.map((x) => x.month)).toEqual(["2027-01", "2026-12"]);
     expect(recaps[0]).toMatchObject({ title: "January 2027", seconds: null, poster: null });
     expect(recaps[1]).toMatchObject({ title: "December 2026", seconds: 70 });
-    expect(recaps[1].video).toMatch(/^https:\/\/media\.morperhaus\.org\/now-spinning\/recaps\/2026-12\.mp4\?v=\d+$/);
+    expect(recaps[1].video).toMatch(/^https:\/\/media\.morperhaus\.org\/now-spinning\/recaps\/2026-12-[0-9a-f]{32}\.mp4\?v=\d+$/);
     const before = recaps[1].video;
     await handle(put("2026-12.mp4", "v2"), env);
     const again = (await (await handle(req("/api/now-spinning/recaps", { token: DISPLAY }), env)).json()) as { recaps: Record<string, unknown>[] };

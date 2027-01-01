@@ -3,11 +3,15 @@
  *
  *   PUT /api/now-spinning/recaps/YYYY-MM.mp4   recap token    the video (sends X-Recap-Seconds)
  *   PUT /api/now-spinning/recaps/YYYY-MM.jpg   recap token    its poster still
+ *   PUT /api/now-spinning/recaps/expect/<name> recap token    { sha256, bytes, seconds? }: that one file may
+ *                                                            then be sent without a token, for an hour
  *   GET /api/now-spinning/recaps               display token  every recap, newest first
  *
  * The private repository's monthly workflow uploads them; they are kept in the media bucket
- * under `now-spinning/recaps/` and served from its public domain. A re-render overwrites the month,
- * so the list's URLs carry the upload time and a new copy isn't hidden by the CDN's cache.
+ * under `now-spinning/recaps/`. The bucket's domain is public, so each file's name there ends in a
+ * code made from the recap token: nobody can guess the address, and only the TV's list gives it out.
+ * A re-render overwrites the month, so the list's URLs carry the upload time and a new copy isn't
+ * hidden by the CDN's cache.
  *
  * Spec: docs/specs/implemented/global-now-spinning-recap.md §Phase 4
  */
@@ -28,10 +32,44 @@ export interface Recap {
   updated: string;
 }
 
+/** One file that may be sent without the token: a video made somewhere that doesn't hold it. */
+export interface Expected {
+  sha256: string;
+  bytes: number;
+  seconds?: string;
+  until: number;
+}
+export const EXPECT_MS = 60 * 60 * 1000;
+
+/** Validate what the workflow says is coming, or null. */
+export function parseExpected(body: unknown, maxBytes: number, now: number): Expected | null {
+  const b = body as Record<string, unknown> | null;
+  if (!b || typeof b !== "object") return null;
+  const { sha256, bytes, seconds } = b;
+  if (typeof sha256 !== "string" || !/^[0-9a-f]{64}$/.test(sha256)) return null;
+  if (typeof bytes !== "number" || !Number.isInteger(bytes) || bytes <= 0 || bytes > maxBytes) return null;
+  const s = parseSeconds(seconds === undefined ? null : String(seconds));
+  return { sha256, bytes, ...(s ? { seconds: s } : {}), until: now + EXPECT_MS };
+}
+
 /** `2026-12.mp4` → its month and kind, or null. Months 01 to 12 only. */
 export function parseRecapName(name: string): { month: string; kind: "mp4" | "jpg" } | null {
   const m = /^(\d{4}-(0[1-9]|1[0-2]))\.(mp4|jpg)$/.exec(name);
   return m ? { month: m[1], kind: m[3] as "mp4" | "jpg" } : null;
+}
+
+/** Where an upload is kept: `2026-12.mp4` → `now-spinning/recaps/2026-12-<32 hex digits>.mp4`. */
+export async function recapKey(name: string, secret: string): Promise<string> {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(`recap file ${name}`)));
+  const code = [...mac.slice(0, 16)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return `${RECAP_PREFIX}${name.replace(".", `-${code}.`)}`;
+}
+
+/** A kept file's key → its month and kind, or null. Files from before 2027 have plain names. */
+export function parseRecapKey(key: string): { month: string; kind: "mp4" | "jpg" } | null {
+  return key.startsWith(RECAP_PREFIX) ? parseRecapName(key.slice(RECAP_PREFIX.length).replace(/-[0-9a-f]{32}\./, ".")) : null;
 }
 
 export function monthTitle(month: string): string {
@@ -53,11 +91,13 @@ export function recapList(
 ): Recap[] {
   const byMonth = new Map<string, { video?: (typeof objects)[number]; poster?: (typeof objects)[number] }>();
   for (const o of objects) {
-    const parsed = parseRecapName(o.key.slice(RECAP_PREFIX.length));
-    if (!o.key.startsWith(RECAP_PREFIX) || !parsed) continue;
+    const parsed = parseRecapKey(o.key);
+    if (!parsed) continue;
     const entry = byMonth.get(parsed.month) ?? {};
-    if (parsed.kind === "mp4") entry.video = o;
-    else entry.poster = o;
+    const slot = parsed.kind === "mp4" ? "video" : "poster";
+    // Two copies of a month only while one replaces the other: the newer wins.
+    const had = entry[slot];
+    if (!had || o.uploaded > had.uploaded) entry[slot] = o;
     byMonth.set(parsed.month, entry);
   }
   const base = mediaBase.replace(/\/+$/, "");
