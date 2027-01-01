@@ -77,6 +77,7 @@ targets:
     sources:
       - NowSpinningUITests
       - NowSpinning/Model/Contract.swift
+      - NowSpinning/Model/Recaps.swift
       - NowSpinning/Model/RecordLibrary.swift
       - NowSpinning/Model/RecordSearch.swift
     dependencies:

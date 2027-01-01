@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import Observation
 import os
@@ -12,7 +13,7 @@ struct Recap: Decodable, Identifiable, Equatable, Hashable {
 
     var id: String { month }
     var year: String { String(month.prefix(4)) }
-    /// "December", for the shelf's tiles.
+    /// "December", for the page's tiles.
     var monthName: String { title.split(separator: " ").first.map(String.init) ?? title }
     /// This copy of the month. The list's video address carries the upload time (`?v=`), so a month
     /// that is rendered again is a new copy, and so not watched yet.
@@ -28,6 +29,29 @@ struct Recap: Decodable, Identifiable, Equatable, Hashable {
     }
 }
 
+/// The month after the newest recap, and when its own arrives: the 1st of the month after that.
+struct ComingRecap: Equatable {
+    let year: String
+    let monthName: String
+    /// "Arrives February 1", or "Coming soon" once that day has passed without it.
+    let arrives: String
+
+    init?(after recap: Recap, today: Date, calendar: Calendar = .current) {
+        let parts = recap.month.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 2,
+              let newest = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: 1)),
+              let month = calendar.date(byAdding: .month, value: 1, to: newest),
+              let day = calendar.date(byAdding: .month, value: 2, to: newest) else { return nil }
+        // In English like the rest of the app, whatever the Apple TV is set to.
+        var english = calendar
+        english.locale = Locale(identifier: "en_US")
+        let names = english.standaloneMonthSymbols
+        year = String(calendar.component(.year, from: month))
+        monthName = names[calendar.component(.month, from: month) - 1]
+        arrives = calendar.startOfDay(for: today) > day ? "Coming soon" : "Arrives \(names[calendar.component(.month, from: day) - 1]) 1"
+    }
+}
+
 /// The recaps, and how far each has been watched on this Apple TV.
 ///
 /// The list comes from the Worker (display token) when the app comes to the front and then hourly;
@@ -38,9 +62,13 @@ struct Recap: Decodable, Identifiable, Equatable, Hashable {
 final class RecapLibrary {
     /// Newest first.
     private(set) var recaps: [Recap] = []
-    /// Bumped whenever a position changes, so the shelf redraws its progress bars.
+    /// A frame of the newest recap, for the top of the page: the poster has its title drawn on it.
+    private(set) var still: CGImage?
+    /// Bumped whenever a position changes, so the page redraws its progress bars.
     private(set) var progressChange = 0
 
+    /// How far into the video the frame is taken from.
+    static let stillShare = 0.93
     /// Past this share of a video it counts as watched, and starts again from the top.
     static let watchedShare = 0.9
     static let refreshInterval: Duration = .seconds(3600)
@@ -50,6 +78,8 @@ final class RecapLibrary {
     private let defaults: UserDefaults
     private let session: URLSession
     private let log = Logger(subsystem: "org.morperhaus.nowspinning", category: "recaps")
+    /// The copy `still` is from.
+    @ObservationIgnored private var stillCopy: String?
     @ObservationIgnored private var refreshTask: Task<Void, Never>?
 
     init(base: URL, token: String?, defaults: UserDefaults = .standard) {
@@ -62,6 +92,8 @@ final class RecapLibrary {
     }
 
     var newest: Recap? { recaps.first }
+    /// The newest, until it has been watched.
+    var hasNew: Bool { newest.map { !isWatched($0) } ?? false }
 
     struct Season: Identifiable {
         let year: String
@@ -110,9 +142,34 @@ final class RecapLibrary {
             let (data, response) = try await session.data(for: req)
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { return }
             struct Body: Decodable { let recaps: [Recap] }
-            recaps = try JSONDecoder().decode(Body.self, from: data).recaps.sorted { $0.month > $1.month }
+            show(try JSONDecoder().decode(Body.self, from: data).recaps)
         } catch {
             log.notice("Couldn't load the recap list")
+            return
+        }
+        await loadStill()
+    }
+
+    func show(_ list: [Recap]) {
+        recaps = list.sorted { $0.month > $1.month }
+    }
+
+    private func loadStill() async {
+        guard let newest, newest.copy != stillCopy else { return }
+        still = nil
+        let asset = AVURLAsset(url: newest.video)
+        let generator = AVAssetImageGenerator(asset: asset)
+        generator.appliesPreferredTrackTransform = true
+        generator.maximumSize = CGSize(width: 1920, height: 1080)
+        generator.requestedTimeToleranceBefore = CMTime(seconds: 0.5, preferredTimescale: 600)
+        generator.requestedTimeToleranceAfter = CMTime(seconds: 0.5, preferredTimescale: 600)
+        do {
+            let total = try await asset.load(.duration).seconds
+            still = try await generator.image(at: CMTime(seconds: total * Self.stillShare, preferredTimescale: 600)).image
+            stillCopy = newest.copy
+        } catch {
+            // The page does without, and the next refresh tries again.
+            log.notice("Couldn't take a frame of the newest recap")
         }
     }
 

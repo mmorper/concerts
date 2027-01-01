@@ -1,8 +1,17 @@
 import XCTest
 
-/// What's on while nothing plays: three records to choose from, and the whole shelf.
+/// What's on while nothing plays: three records to choose from, the whole shelf, and the tabs above them.
 @MainActor
 final class RestingTests: RemoteTestCase {
+    /// From the three records, by the tabs.
+    private func openShelf() {
+        press(.up)
+        XCTAssertEqual(focused, "Pick a record")
+        press(.right)
+        XCTAssertEqual(focused, "All records")
+        press(.down)
+    }
+
     func testChoosesFromThree() {
         launch("idle")
         see("What should we play?")
@@ -37,10 +46,8 @@ final class RestingTests: RemoteTestCase {
     func testBrowsesTheShelf() {
         launch("idle")
         see("What should we play?")
-        press(.down)
-        press(.right)
-        XCTAssertEqual(focused, "Browse your records")
-        press(.select)
+        let first = focused
+        openShelf()
         XCTAssertEqual(focused, "Second Story, Amber Avenue")
         shot("13-shelf-start")
         for _ in 0..<5 { press(.right) }
@@ -66,7 +73,35 @@ final class RestingTests: RemoteTestCase {
         XCTAssertEqual(focused, "Candlepower, Cellar Door")
         press(.menu)
         see("What should we play?")
-        XCTAssertEqual(focused, "Browse your records")
+        XCTAssertEqual(focused, first)
+    }
+
+    func testMovesAlongTheTabs() {
+        launch("idle")
+        see("What should we play?")
+        press(.right)
+        press(.right)
+        let third = focused
+        // Up is the tab he's in, from wherever he is, and Down is the record he left.
+        press(.up)
+        XCTAssertEqual(focused, "Pick a record")
+        press(.down)
+        XCTAssertEqual(focused, third)
+        press(.up)
+        press(.right)
+        XCTAssertEqual(focused, "All records")
+        shot("20-browse-tab")
+        press(.select)
+        XCTAssertEqual(focused, "Second Story, Amber Avenue")
+        // The search is between the letters and the tabs.
+        press(.up)
+        press(.up)
+        XCTAssertEqual(focused, "Search")
+        press(.up)
+        XCTAssertEqual(focused, "All records")
+        press(.menu)
+        see("What should we play?")
+        XCTAssertEqual(focused, third)
     }
 
     func testBrowsesWhileARecordPlays() {
@@ -132,9 +167,7 @@ final class RestingTests: RemoteTestCase {
     func testSearches() {
         launch("idle")
         see("What should we play?")
-        press(.down)
-        press(.right)
-        press(.select)
+        openShelf()
         // Up is the letter he's in, and Up again is the search.
         press(.up)
         press(.up)
@@ -201,9 +234,7 @@ final class RestingTests: RemoteTestCase {
     func testReachesTheLastRecordFromTheLetters() {
         launch("idle")
         see("What should we play?")
-        press(.down)
-        press(.right)
-        press(.select)
+        openShelf()
         press(.up)
         XCTAssertEqual(focused, "A")
         // Letters with nothing under them are passed over.

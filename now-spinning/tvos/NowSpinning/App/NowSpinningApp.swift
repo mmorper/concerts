@@ -6,10 +6,9 @@ import UIKit
 /// The record screen only displays. The Pi listener identifies the song, the Worker looks it up
 /// and writes every word, and this app lays the result out, exactly as the web page at
 /// /now-spinning does. The remote does four things:
-/// - Choosing a record (RestingView): three to pick from while nothing plays, and the whole shelf, which
-///   Up opens over a song too.
-/// - The monthly recaps, from there: Play/Pause plays the newest, Up raises the shelf of every month
-///   (RecapShelf).
+/// - Choosing a record (RestingView), while nothing plays: three to pick from, and the whole shelf in the
+///   next tab. Up opens the shelf over a song too.
+/// - The monthly recaps, in the third tab (RecapsPage). Play/Pause plays the newest.
 /// - Adding a record to the owner's collection (AddToShelf): Select, when the song playing comes
 ///   from one that isn't in it. Once that record is over, it's asked.
 /// - Looking through the photos from the nights behind the song (PhotoBrowser): left and right along
@@ -31,7 +30,7 @@ struct NowSpinningApp: App {
             _display = State(initialValue: demo.display)
             _desk = State(initialValue: demo.desk)
             _room = State(initialValue: Room(base: Config.base, token: nil) { _ in })
-            _library = State(initialValue: RecapLibrary(base: Config.base, token: nil))
+            _library = State(initialValue: demo.recaps)
             _records = State(initialValue: demo.records)
             return
         }
@@ -78,12 +77,9 @@ private struct RootView: View {
     let library: RecapLibrary
     let records: RecordLibrary
     let desk: ShelfDesk
-    /// The recaps' shelf is up.
-    @State private var shelf = false
     @State private var playing: Recap?
     @State private var browser = PhotoBrowser()
-    /// Focus on the idle stage, handed back when the shelf closes: like the shelf opening, tvOS
-    /// doesn't move it there by itself.
+    /// Focus on the stage, handed back when what was over it closes: tvOS doesn't move it there by itself.
     @FocusState private var stageFocused: Bool
 
     private var isIdle: Bool {
@@ -98,7 +94,7 @@ private struct RootView: View {
     }
     /// The record to ask about, once nothing plays and nothing else is open.
     private var question: Offer? {
-        guard isIdle, !shelf, playing == nil, !desk.isOpen, records.page == .suggestions, !records.inUse else { return nil }
+        guard isIdle, playing == nil, !desk.isOpen, records.page == .suggestions, !records.inUse else { return nil }
         return desk.question(display.shelf)
     }
     private var showsRecords: Bool {
@@ -112,7 +108,7 @@ private struct RootView: View {
     /// The stage takes the remote only when there is something for it to do, so that otherwise Menu
     /// still leaves the app as before.
     private var stageListens: Bool {
-        guard !shelf, !desk.isOpen, !showsRecords, browser.mode == .resting else { return false }
+        guard !desk.isOpen, !showsRecords, browser.mode == .resting else { return false }
         return isIdle ? !library.recaps.isEmpty : nowOffer != nil || !browser.photos.isEmpty || !records.records.isEmpty
     }
 
@@ -123,7 +119,7 @@ private struct RootView: View {
 
     var body: some View {
         ZStack {
-            StageView(display: display, recapReady: shelf ? nil : readyLine, newRecord: nowOffer?.line, browser: browser)
+            StageView(display: display, recapReady: readyLine, newRecord: nowOffer?.line, browser: browser)
             // The stage's focus, beside it and not around it: the thumbnails in it take focus themselves,
             // and it is gone while they have it.
             if stageListens {
@@ -140,7 +136,7 @@ private struct RootView: View {
                     .onPlayPauseCommand(perform: playNewest)
                     .onMoveCommand { direction in
                         if isIdle {
-                            if direction == .up { raiseRecaps() }
+                            if direction == .up, !library.recaps.isEmpty { records.open(.recaps) }
                         } else if direction == .up {
                             records.browseOverSong()
                         } else {
@@ -149,21 +145,9 @@ private struct RootView: View {
                     }
             }
             if showsRecords {
-                RestingView(library: records, page: records.page, nowPlaying: nowPlaying, line: restingLine, isActive: !shelf && !desk.isOpen && playing == nil && !records.isSearching, openRecaps: raiseRecaps)
+                RestingView(library: records, recaps: library, page: records.page, nowPlaying: nowPlaying, line: notice, isActive: !desk.isOpen && playing == nil && !records.isSearching) { playing = $0 }
                     .onPlayPauseCommand(perform: playNewest)
                     .transition(.opacity)
-            }
-            if shelf {
-                // The idle screen steps back, so the shelf reads as a page of its own.
-                Theme.night.opacity(0.8)
-                    .ignoresSafeArea()
-                    .transition(.opacity)
-                    .zIndex(1)
-                RecapShelf(library: library) { playing = $0 }
-                    // The shelf gives its newest tile focus as it opens (RecapShelf).
-                    .focusSection()
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-                    .zIndex(2)
             }
             if desk.isOpen {
                 AddToShelf(desk: desk, isPlaying: !isIdle)
@@ -232,33 +216,26 @@ private struct RootView: View {
             if !records.overSong { records.close() }
             desk.recordStarted()
             playing = nil
-            shelf = false
             // Opened while a record played, it stays: the next song is part of the same record.
             if desk.fromIdle { desk.close() }
         }
     }
 
-    /// The listener's trouble before a new recap: it's the one that needs him.
-    private var restingLine: String? {
-        if case .idle(let notice?) = display.screen { return notice }
-        return readyLine
+    /// The listener's trouble. A new recap has its dot on the tabs.
+    private var notice: String? {
+        if case .idle(let notice) = display.screen { return notice }
+        return nil
     }
 
     private func playNewest() {
-        guard isIdle, !shelf, !desk.isOpen, playing == nil, let newest = library.newest else { return }
+        guard isIdle, !desk.isOpen, playing == nil, let newest = library.newest else { return }
         playing = newest
-    }
-
-    private func raiseRecaps() {
-        guard isIdle, !shelf, !desk.isOpen, !library.recaps.isEmpty else { return }
-        withAnimation(.easeOut(duration: 0.3)) { shelf = true }
     }
 
     /// What Menu closes. Nil when nothing is open, so that it leaves the app.
     private var exit: (() -> Void)? {
         if desk.isOpen { return { desk.back() } }
         if browser.mode != .resting { return { browser.back() } }
-        if shelf { return { withAnimation(.easeIn(duration: 0.25)) { shelf = false } } }
         if showsRecords, records.canGoBack { return { records.back() } }
         return nil
     }

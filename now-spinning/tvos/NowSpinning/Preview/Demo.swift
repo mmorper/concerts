@@ -10,6 +10,7 @@ struct Demo {
     let display: Display
     let desk: ShelfDesk
     let records: RecordLibrary
+    let recaps: RecapLibrary
 
     static var fromLaunch: Demo? {
         guard let name = UserDefaults.standard.string(forKey: "demo") else { return nil }
@@ -27,7 +28,7 @@ struct Demo {
             case .add: return .ok(count: count + 1, canUndo: true)
             default: return .ok(count: count, canUndo: false)
             }
-        }, records: Fixtures.library())
+        }, records: Fixtures.library(), recaps: Fixtures.recaps())
     }
 }
 #endif

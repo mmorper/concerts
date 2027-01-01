@@ -80,6 +80,8 @@ final class RecordLibrary {
     enum Page: Equatable {
         case suggestions
         case shelf
+        /// The monthly recaps (RecapLibrary).
+        case recaps
         /// A closer look at one record. `reason` is nil from the shelf.
         case look(ShelfRecord, reason: String?)
     }
@@ -161,16 +163,17 @@ final class RecordLibrary {
         page = .look(s.record, reason: s.reason)
     }
 
-    func browse() {
+    /// The page of a tab he moved to.
+    func open(_ tab: Page) {
         pressed()
-        page = .shelf
+        page = tab
     }
 
     /// The shelf, while a record plays. The next song leaves it up.
     func browseOverSong() {
         guard !records.isEmpty else { return }
         overSong = true
-        browse()
+        open(.shelf)
     }
 
     /// The record is over. He stays where he is, and Back now leads to the suggestions, made again
@@ -313,7 +316,7 @@ final class RecordLibrary {
         at = records.firstIndex { $0.id == open } ?? 0
         let byID = Dictionary(records.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         if records.isEmpty {
-            page = .suggestions
+            if page != .recaps { page = .suggestions }
             overSong = false
             isSearching = false
         }

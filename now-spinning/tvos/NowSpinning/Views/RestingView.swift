@@ -1,29 +1,74 @@
 import SwiftUI
 
-/// The screen while nothing plays: three records to choose from, a closer look at one, and the whole
-/// shelf. The shelf also opens over a song. The screens are the approved mockups', on the stage's 1920×1080 grid.
+/// The screen while nothing plays, in three tabs: three records to pick from, the whole shelf to browse,
+/// and the recaps to watch. The shelf also opens over a song, without the tabs. The screens are the approved mockups', on the stage's 1920×1080 grid.
 struct RestingView: View {
     let library: RecordLibrary
+    let recaps: RecapLibrary
     /// `library.page`, passed in so that the page he leaves for the song is the one that fades out.
     let page: RecordLibrary.Page
     /// The song that's playing, when this is open over it.
     let nowPlaying: String?
-    /// One quiet line along the top: the listener's notice, or a new recap.
+    /// The listener's notice, one quiet line along the bottom.
     let line: String?
     /// Nothing is over this screen, so it has the remote.
     let isActive: Bool
-    let openRecaps: () -> Void
+    let watch: (Recap) -> Void
 
-    /// Set as each page appears: tvOS doesn't move focus into a view that has just appeared
-    /// (RecapShelf).
+    /// Set as each page appears: tvOS doesn't move focus into a view that has just appeared by itself.
     @FocusState private var spot: Spot?
     /// Where he left the suggestions, to come back to.
     @State private var left: Spot = .suggestion(0)
+    /// The same among the recaps.
+    @State private var leftRecaps: Spot = .watch
 
     enum Spot: Hashable {
-        case suggestion(Int), more, browse
+        case tab(Tab)
+        case suggestion(Int), more
         case look
         case search, letter(String), record(Int)
+        /// The newest recap's button, and a month's tile.
+        case watch, recap(String)
+
+        var isTab: Bool {
+            if case .tab = self { return true }
+            return false
+        }
+    }
+
+    enum Tab: String, CaseIterable {
+        case pick = "Pick a record", all = "All records", recaps = "Recaps"
+
+        var page: RecordLibrary.Page {
+            switch self {
+            case .pick: .suggestions
+            case .all: .shelf
+            case .recaps: .recaps
+            }
+        }
+    }
+
+    /// The tabs with something in them.
+    private var tabs: [Tab] {
+        Tab.allCases.filter {
+            switch $0 {
+            case .pick: !library.suggestions.isEmpty
+            case .all: !library.records.isEmpty
+            case .recaps: !recaps.recaps.isEmpty
+            }
+        }
+    }
+    private var showsTabs: Bool {
+        if case .look = page { return false }
+        return !library.overSong && tabs.count > 1
+    }
+    /// Up leads to the tabs from here. Not before the page has placed its own focus, or tvOS might put it on
+    /// the tabs; and on the shelf only from the search, which is what Up from a letter leads to.
+    private var canReachTabs: Bool {
+        switch spot {
+        case .tab, .suggestion, .more, .search, .watch, .recap: true
+        case nil, .look, .letter, .record: false
+        }
     }
 
     var body: some View {
@@ -31,10 +76,13 @@ struct RestingView: View {
             StageBackground()
             switch page {
             case .suggestions:
-                SuggestionsPage(library: library, line: line, openRecaps: openRecaps, spot: $spot)
+                SuggestionsPage(library: library, line: line, left: left, spot: $spot)
                     .transition(.opacity)
             case .shelf:
-                ShelfPage(library: library, spot: $spot)
+                ShelfPage(library: library, hasTabs: showsTabs, spot: $spot)
+                    .transition(.opacity)
+            case .recaps:
+                RecapsPage(library: recaps, choose: watch, spot: $spot)
                     .transition(.opacity)
             case .look(let record, let reason):
                 LookPage(record: record, reason: reason)
@@ -43,6 +91,7 @@ struct RestingView: View {
                     .focused($spot, equals: .look)
                     .transition(.opacity)
             }
+            if showsTabs { tabBar }
             if let nowPlaying {
                 Text("Now playing: \(nowPlaying)")
                     .font(Theme.sans(28, .semibold))
@@ -64,7 +113,9 @@ struct RestingView: View {
             // From nothing, it's the screen placing focus and not a press.
             if before != nil, spot != nil { library.pressed() }
             switch spot {
-            case .suggestion, .more, .browse: left = spot!
+            case .tab(let tab): if tab.page != page { library.open(tab.page) }
+            case .suggestion, .more: left = spot!
+            case .watch, .recap: leftRecaps = spot!
             // Where tvOS puts focus by itself, as when the search closes, isn't where he went.
             case .letter(let l) where before != nil: library.turn(toLetter: l)
             case .record(let id) where before != nil: library.turn(to: id)
@@ -73,6 +124,8 @@ struct RestingView: View {
         }
         .task(id: Arrival(page: page, isActive: isActive)) {
             guard isActive else { return }
+            // He's moving along the tabs, and the page follows.
+            if case .tab(let tab) = spot, tab.page == page { return }
             let presses = library.presses
             // Again once a screen over this one has gone, should tvOS have passed over the first.
             for wait in [50, 450] {
@@ -81,9 +134,44 @@ struct RestingView: View {
                 switch page {
                 case .suggestions: spot = left == .more && !library.hasMore ? .suggestion(0) : left
                 case .shelf: spot = library.current.map { .record($0.id) }
+                case .recaps: spot = leftRecaps
                 case .look: spot = .look
                 }
             }
+        }
+    }
+
+    private var tabBar: some View {
+        HStack(spacing: 8) {
+            ForEach(tabs, id: \.self) { tab in
+                let isNew = tab == .recaps && recaps.hasNew
+                let isOpen = tab.page == page
+                Button { enter(tab) } label: {
+                    HStack(spacing: 14) {
+                        Text(tab.rawValue)
+                        if isNew { Circle().fill(Theme.pink).frame(width: 14, height: 14) }
+                    }
+                }
+                .buttonStyle(TabButton(isOpen: isOpen))
+                .focused($spot, equals: .tab(tab))
+                // From the page, Up can only mean the tab he's in.
+                .disabled(spot?.isTab != true && !(isOpen && canReachTabs))
+                .accessibilityLabel(isNew ? "\(tab.rawValue), one new" : tab.rawValue)
+            }
+        }
+        .padding(8)
+        .background(Theme.night.opacity(0.55), in: Capsule())
+        .frame(width: Theme.stageSize.width)
+        .focusSection()
+        .place(x: 0, y: 36, width: Theme.stageSize.width, height: 80, alignment: .center)
+    }
+
+    /// Select on a tab goes into its page, as Down does.
+    private func enter(_ tab: Tab) {
+        switch tab {
+        case .pick: spot = left == .more && !library.hasMore ? .suggestion(0) : left
+        case .all: spot = library.current.map { .record($0.id) }
+        case .recaps: spot = leftRecaps
         }
     }
 
@@ -98,7 +186,8 @@ struct RestingView: View {
 private struct SuggestionsPage: View {
     let library: RecordLibrary
     let line: String?
-    let openRecaps: () -> Void
+    /// Where he was before he went up to the tabs.
+    let left: RestingView.Spot
     let spot: FocusState<RestingView.Spot?>.Binding
 
     var body: some View {
@@ -106,37 +195,38 @@ private struct SuggestionsPage: View {
             Text(line)
                 .font(Theme.sans(24, .semibold))
                 .foregroundStyle(Theme.accent.opacity(0.85))
-                .place(x: 120, y: 34, width: 1680, height: 34, alignment: .center)
+                .place(x: 120, y: 1034, width: 1680, height: 34, alignment: .center)
         }
         Text("What should we play?")
-            .font(Theme.playfair(80, .bold))
+            .font(Theme.playfair(72, .bold))
             .foregroundStyle(Theme.ink)
-            .place(x: 120, y: 70, width: 1680, height: 110, alignment: .center)
+            .place(x: 120, y: 138, width: 1680, height: 94, alignment: .center)
         HStack(alignment: .top, spacing: 90) {
             // By place, not by record, so that focus stays where it is when the records change.
             ForEach(Array(library.suggestions.enumerated()), id: \.offset) { i, s in
                 Button { library.look(s) } label: { SuggestionTile(suggestion: s) }
                     .buttonStyle(BareButton())
                     .focused(spot, equals: .suggestion(i))
-                    // The recaps are above, as they were on the old idle screen.
-                    .onMoveCommand { if $0 == .up { openRecaps() } }
+                    // From the tabs, Down can only mean the one he left.
+                    .disabled(spot.wrappedValue?.isTab == true && back != i)
             }
         }
         .focusSection()
         .animation(.easeInOut(duration: 0.35), value: library.suggestions)
-        .place(x: 120, y: 222, width: 1680, height: 690, alignment: .top)
-        HStack(spacing: 64) {
-            if library.hasMore {
-                Button("Show three more") { library.showMore() }
-                    .focused(spot, equals: .more)
-            }
-            Button("Browse your records") { library.browse() }
-                .focused(spot, equals: .browse)
+        .place(x: 120, y: 270, width: 1680, height: 650, alignment: .top)
+        if library.hasMore {
+            Button("Show three more") { library.showMore() }
+                .focused(spot, equals: .more)
+                .buttonStyle(ShelfButton())
+                .frame(width: 1680)
+                .focusSection()
+                .place(x: 120, y: 930, width: 1680, height: 100, alignment: .center)
         }
-        .buttonStyle(ShelfButton())
-        .frame(width: 1680)
-        .focusSection()
-        .place(x: 120, y: 936, width: 1680, height: 100, alignment: .center)
+    }
+
+    private var back: Int {
+        if case .suggestion(let i) = left, library.suggestions.indices.contains(i) { return i }
+        return 0
     }
 }
 
@@ -144,7 +234,7 @@ private struct SuggestionTile: View {
     let suggestion: RecordLibrary.Suggestion
     @Environment(\.isFocused) private var isFocused
 
-    private static let side: CGFloat = 500
+    private static let side: CGFloat = 460
 
     var body: some View {
         let r = suggestion.record
@@ -241,11 +331,13 @@ private struct LookPage: View {
     }
 }
 
-// MARK: - Browse your records
+// MARK: - All records
 
 /// Every record as a spine. The one with focus turns to face him, and those beside it stand part way open.
 private struct ShelfPage: View {
     let library: RecordLibrary
+    /// The tabs are above, and the letters make room.
+    let hasTabs: Bool
     let spot: FocusState<RestingView.Spot?>.Binding
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -261,6 +353,8 @@ private struct ShelfPage: View {
         }
     }
 
+    private var onTabs: Bool { spot.wrappedValue?.isTab == true }
+
     var body: some View {
         let at = library.at
         let letter = library.current?.letter ?? ""
@@ -274,8 +368,8 @@ private struct ShelfPage: View {
                 }
                 .buttonStyle(BareButton())
                 .focused(spot, equals: .record(r.id))
-                // From the letters, Down can only mean the open record, wherever it is on the screen.
-                .disabled(onLetters && s.index != at)
+                // From the letters or the tabs, Down can only mean the open record, wherever it is on the screen.
+                .disabled((onLetters || onTabs) && s.index != at)
                 .accessibilityLabel("\(r.title), \(r.artist)")
                 .frame(width: pose.width, height: Jacket.side)
                 .position(x: 960 + pose.left + pose.width / 2, y: Jacket.side / 2)
@@ -332,12 +426,12 @@ private struct ShelfPage: View {
                     .focused(spot, equals: .letter(l))
                     // From the shelf, Up goes to the letter he's in, and Up again to the search.
                     .onMoveCommand { if $0 == .up { spot.wrappedValue = .search } }
-                    .disabled(!have.contains(l) || (!onLetters && l != current))
+                    .disabled(!have.contains(l) || onTabs || (!onLetters && l != current))
                     .frame(maxWidth: .infinity)
             }
         }
         .focusSection()
-        .place(x: 90, y: 64, width: 1740, height: 64)
+        .place(x: 90, y: hasTabs ? 146 : 64, width: 1740, height: 64)
     }
 }
 
@@ -442,6 +536,30 @@ private struct Spine: View {
 /// Only what's inside it: the label shows its own focus.
 struct BareButton: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View { configuration.label }
+}
+
+private struct TabButton: ButtonStyle {
+    let isOpen: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        Face(label: configuration.label, isOpen: isOpen)
+    }
+
+    private struct Face<Label: View>: View {
+        let label: Label
+        let isOpen: Bool
+        @Environment(\.isFocused) private var isFocused
+
+        var body: some View {
+            label
+                .font(Theme.sans(30, .semibold))
+                .foregroundStyle(isFocused ? ShelfButton.focusedInk : Theme.ink)
+                .padding(.horizontal, 36)
+                .frame(height: 64)
+                .background(isFocused ? Color.white : isOpen ? Theme.ink.opacity(0.2) : .clear, in: Capsule())
+                .animation(.easeOut(duration: 0.16), value: isFocused)
+        }
+    }
 }
 
 private struct LetterButton: ButtonStyle {
