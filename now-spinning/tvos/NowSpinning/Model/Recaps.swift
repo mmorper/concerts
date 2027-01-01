@@ -42,7 +42,10 @@ struct ComingRecap: Equatable {
               let newest = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: 1)),
               let month = calendar.date(byAdding: .month, value: 1, to: newest),
               let day = calendar.date(byAdding: .month, value: 2, to: newest) else { return nil }
-        let names = calendar.standaloneMonthSymbols
+        // In English like the rest of the app, whatever the Apple TV is set to.
+        var english = calendar
+        english.locale = Locale(identifier: "en_US")
+        let names = english.standaloneMonthSymbols
         year = String(calendar.component(.year, from: month))
         monthName = names[calendar.component(.month, from: month) - 1]
         arrives = calendar.startOfDay(for: today) > day ? "Coming soon" : "Arrives \(names[calendar.component(.month, from: day) - 1]) 1"
