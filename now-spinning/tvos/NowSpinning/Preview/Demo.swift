@@ -30,5 +30,15 @@ struct Demo {
             }
         }, records: Fixtures.library(), recaps: Fixtures.recaps())
     }
+
+    /// `-back <state>`: what plays when the app returns to the front, known 2 seconds later as from the Worker.
+    static func cameBack(_ display: Display) {
+        guard !display.isCurrent, UserDefaults.standard.string(forKey: "demo") != nil else { return }
+        let state = UserDefaults.standard.string(forKey: "back").flatMap { Fixtures.all[$0] } ?? display.lastState
+        Task {
+            try? await Task.sleep(for: .seconds(2))
+            display.apply(state)
+        }
+    }
 }
 #endif

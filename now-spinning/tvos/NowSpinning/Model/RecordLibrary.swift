@@ -122,6 +122,9 @@ final class RecordLibrary {
     private(set) var presses = 0
     private var picks: [Suggestion] = []
     private var round = 0
+    /// What he chose on the home screen, until the list asked for as the app came back is here: its new
+    /// suggestions don't push it out.
+    @ObservationIgnored private var fromHome: Suggestion?
 
     @ObservationIgnored private var index = RecordSearch()
     @ObservationIgnored private var pressedAt = Date.distantPast
@@ -168,10 +171,18 @@ final class RecordLibrary {
     func lookFromHome(_ record: ShelfRecord, reason: String, overSong: Bool) {
         isSearching = false
         self.overSong = overSong
-        picks.removeAll { $0.id == record.id }
-        picks.insert(Suggestion(record: record, reason: reason), at: 0)
+        let chosen = Suggestion(record: record, reason: reason)
+        fromHome = chosen
+        putFirst(chosen)
+        look(chosen)
+    }
+
+    private func putFirst(_ s: Suggestion) {
+        picks.removeAll { $0.id == s.id }
+        picks.insert(s, at: 0)
+        // They show three at a time.
+        if picks.count > 3 { picks.removeLast(picks.count % 3) }
         round = 0
-        look(picks[0])
     }
 
     /// The page of a tab he moved to.
@@ -349,6 +360,8 @@ final class RecordLibrary {
             pickedAt = Date()
             picks = (contents?.picks ?? []).compactMap { p in byID[p.id].map { Suggestion(record: $0, reason: p.reason) } }
             round = 0
+            if let s = fromHome, let now = byID[s.id] { putFirst(Suggestion(record: now, reason: s.reason)) }
         }
+        fromHome = nil
     }
 }

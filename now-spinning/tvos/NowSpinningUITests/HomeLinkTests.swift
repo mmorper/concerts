@@ -28,6 +28,19 @@ final class HomeLinkTests: RemoteTestCase {
         XCTAssertFalse(shows("Seen on a boat in 1999"))
         XCTAssertTrue(app.staticTexts["Everything Counts"].exists)
     }
+
+    /// A record started while he was on the home screen. What the app knew from before doesn't count.
+    func testWaitsForWhatPlaysNow() {
+        launch("idle", with: ["-back", "heard"])
+        see("What should we play?")
+        press(.home)
+        Thread.sleep(forTimeInterval: 2)
+        app.open(link)
+        see("Seen on a boat in 1999")
+        Thread.sleep(forTimeInterval: 3)
+        XCTAssertTrue(shows("Seen on a boat in 1999"))
+        XCTAssertTrue(shows("Now playing: Everything Counts"))
+    }
 }
 
 /// What a link does, and what the home screen shows, without the screen.
@@ -76,6 +89,22 @@ final class HomeScreenTests: XCTestCase {
         XCTAssertEqual(sections[1].items.map(\.title), ["Act 4 · Why", "Act 2", "Act 1 · C"])
         XCTAssertEqual(sections[1].items.first?.displayAction?.url, HomeLink.record(id: 4, reason: "Why").url)
         XCTAssertTrue(sections[1].items.allSatisfy { ($0.expirationDate?.timeIntervalSinceNow ?? .infinity) <= RecordLibrary.maxAge })
+    }
+
+    /// The app's suggestions are from before, and new ones arrive once the record is open.
+    @MainActor
+    func testKeepsTheChosenRecordFirst() throws {
+        let app = RecordLibrary(base: URL(fileURLWithPath: "/"), token: nil)
+        app.show(try library([(1, "A"), (2, "B"), (3, "C")]))
+        app.browseOverSong()
+        app.recordEnded()
+        app.lookFromHome(app.records[4], reason: "Why", overSong: false)
+        app.show(try library([(1, "D"), (2, "E"), (3, "F"), (4, "G")]))
+        XCTAssertEqual(app.page, .look(app.records[4], reason: "Why"))
+        app.back()
+        XCTAssertEqual(app.page, .suggestions)
+        XCTAssertEqual(app.suggestions.map(\.reason), ["Why", "D", "E"])
+        XCTAssertFalse(app.hasMore)
     }
 
     func testShowsNothingWithNothing() {

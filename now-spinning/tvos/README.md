@@ -97,7 +97,7 @@ Once the record is over, the app asks by itself, once: Add it, Not now (until it
 While a record plays, two minutes without a press brings its screen back.
 
 `NowSpinningUITests` drives these screens with the remote in the Simulator. To look at one yourself,
-launch with `-demo new-record`, `-demo seen-cover` (photos), `-demo new-record-photos`, `-demo idle-waiting` or `-demo idle` (Debug builds only); nothing is sent anywhere.
+launch with `-demo new-record`, `-demo seen-cover` (photos), `-demo new-record-photos`, `-demo idle-waiting` or `-demo idle` (Debug builds only; `-back <state>` is what plays when the app returns to the front); nothing is sent anywhere.
 `-recaps 2027-06` has the months up to then (or `none`), `-watched YES` has the newest watched, and `-records none` leaves out the records.
 
 ## Previews
