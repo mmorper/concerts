@@ -122,11 +122,12 @@ URLs (no times of day, no full play list), for the owner's iPad widget.
 A fourth, `NOW_SPINNING_RECAP_TOKEN`, uploads the monthly recap videos
 (`PUT /api/now-spinning/recaps/YYYY-MM.mp4|jpg`) into the `concerts-media` bucket through the
 Worker's R2 binding, and does nothing else. Until it is set, and differs from the other three,
-uploads alone answer `503`. No R2 API token is involved.
+uploads alone answer `503`. No R2 API token is involved. It can also name one file by its SHA-256
+(`…/recaps/expect/<name>`), which may then be sent once within an hour without it.
 
 | Secret | Homes | Notes |
 |--------|-------|-------|
-| `NOW_SPINNING_RECAP_TOKEN` | 1Password (the copy to restore from) · prod `wrangler secret` (now-spinning) · the private memories repository's Actions secrets (its "Monthly Now Spinning recap" workflow) | Rotating it: set the new value in both places, then run that workflow by hand; until they match, recaps still render but don't reach the TV. |
+| `NOW_SPINNING_RECAP_TOKEN` | 1Password (the copy to restore from) · prod `wrangler secret` (now-spinning) · the private memories repository's Actions secrets (its "Monthly Now Spinning recap" and "Send a recap to the TV" workflows) | Rotating it: set the new value in both places, then run that workflow by hand; until they match, recaps still render but don't reach the TV. The code in each recap's file name is made from it, so recaps sent before a change keep their old address until they are sent again. |
 
 `DISCOGS_TOKEN` reads the owner's Discogs collection, so each play can name the record it came
 from. It is a Discogs personal token, which Discogs doesn't offer with limits: it can do anything in

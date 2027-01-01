@@ -11,6 +11,7 @@
  *   GET  /api/now-spinning/month   none           this month's totals, for the owner's iPad widget
  *   POST /api/now-spinning/shelf/answer   shelf token   the TV's answer about a record that isn't on the shelf
  *   PUT  /api/now-spinning/recaps/YYYY-MM.(mp4|jpg)   recap token    a monthly recap video or its poster
+ *   PUT  /api/now-spinning/recaps/expect/<name>       recap token    names one file by its hash, which may then be sent without the token
  *   GET  /api/now-spinning/library  display token  the owner's records, and which to play tonight, for the TV
  *   GET  /api/now-spinning/recaps  display token  the recaps, newest first, for the TV
  *
@@ -28,7 +29,7 @@ import { localDate, lookup, unknownTrack, type Loader } from "./identify.js";
 import { buildLibrary, showsByAct, type ConcertRow, type ShelfRows, type Shows } from "./library.js";
 import { actKey, foldSongTitle } from "./match.js";
 import { playRow } from "./play-log.js";
-import { MAX_POSTER_BYTES, MAX_VIDEO_BYTES, parseRecapName, parseSeconds, RECAP_PREFIX, recapList } from "./recaps.js";
+import { type Expected, MAX_POSTER_BYTES, MAX_VIDEO_BYTES, parseExpected, parseRecapKey, parseRecapName, parseSeconds, RECAP_PREFIX, recapKey, recapList } from "./recaps.js";
 import { fromResponse, type Send } from "./relay.js";
 import { json, NowSpinningRoom } from "./room.js";
 import { answer, refreshShelf, release, type RoomCall } from "./discogs.js";
@@ -296,30 +297,66 @@ async function monthTotals(env: Env, url: URL): Promise<Response> {
   return out;
 }
 
-/** A recap upload. Fails closed on its own token, like the export, without affecting anything else. */
-async function putRecap(req: Request, env: Env, name: string, token: string | null): Promise<Response> {
+/**
+ * A recap upload. Fails closed on its own token, like the export, without affecting anything else.
+ * `expect/<name>` names one file by its hash; that exact file may then be sent once without the token.
+ */
+async function putRecap(req: Request, env: Env, path: string, token: string | null): Promise<Response> {
   const recapToken = env.NOW_SPINNING_RECAP_TOKEN;
   const others = [env.NOW_SPINNING_INGEST_TOKEN, env.NOW_SPINNING_DISPLAY_TOKEN, env.NOW_SPINNING_EXPORT_TOKEN];
   if (!recapToken || others.includes(recapToken) || !env.MEDIA_BUCKET) return json({ error: "not configured" }, 503);
-  if (!sameToken(token, recapToken)) return json({ error: "unauthorized" }, 401);
+  const expecting = path.startsWith("expect/");
+  const name = expecting ? path.slice("expect/".length) : path;
   const parsed = parseRecapName(name);
+  // Under a code too: the bucket's domain is public, and what is coming is nobody's business.
+  const expectKey = await recapKey(`expect/${name}`, recapToken);
+  const trusted = sameToken(token, recapToken);
+  let expected: Expected | null = null;
+  if (!trusted) {
+    // Only a request with no token at all may rely on an expected file.
+    if (token || expecting || !parsed) return json({ error: "unauthorized" }, 401);
+    expected = ((await (await env.MEDIA_BUCKET.get(expectKey))?.json()) as Expected | undefined) ?? null;
+    if (!expected || expected.until < Date.now()) return json({ error: "unauthorized" }, 401);
+  }
   if (!parsed) return json({ error: "name must be YYYY-MM.mp4 or YYYY-MM.jpg" }, 400);
+  const max = parsed.kind === "mp4" ? MAX_VIDEO_BYTES : MAX_POSTER_BYTES;
+  if (expecting) {
+    const coming = parseExpected(await req.json().catch(() => null), max, Date.now());
+    if (!coming) return json({ error: "needs { sha256, bytes, seconds? }" }, 400);
+    await env.MEDIA_BUCKET.put(expectKey, JSON.stringify(coming), { httpMetadata: { contentType: "application/json", cacheControl: "no-store" } });
+    return json({ ok: true, until: new Date(coming.until).toISOString() });
+  }
   // R2 needs the length up front, and it bounds the upload.
   const length = Number(req.headers.get("Content-Length") ?? NaN);
-  const max = parsed.kind === "mp4" ? MAX_VIDEO_BYTES : MAX_POSTER_BYTES;
   if (!Number.isInteger(length) || length <= 0) return json({ error: "Content-Length required" }, 411);
   if (length > max) return json({ error: "body too large" }, 413);
+  if (expected && length !== expected.bytes) return json({ error: "not the expected file" }, 400);
   if (!req.body) return json({ error: "empty body" }, 400);
-  const seconds = parsed.kind === "mp4" ? parseSeconds(req.headers.get("X-Recap-Seconds")) : undefined;
-  await env.MEDIA_BUCKET.put(`${RECAP_PREFIX}${name}`, req.body, {
-    httpMetadata: {
-      contentType: parsed.kind === "mp4" ? "video/mp4" : "image/jpeg",
-      // The TV asks with ?v=<upload time>, so a re-render is a new URL; a plain URL may be an hour stale.
-      cacheControl: "public, max-age=3600",
-    },
-    customMetadata: seconds ? { seconds } : undefined,
-  });
-  return json({ ok: true, key: `${RECAP_PREFIX}${name}` });
+  const seconds = parsed.kind !== "mp4" ? undefined : expected ? expected.seconds : parseSeconds(req.headers.get("X-Recap-Seconds"));
+  const key = await recapKey(name, recapToken);
+  try {
+    await env.MEDIA_BUCKET.put(key, req.body, {
+      httpMetadata: {
+        contentType: parsed.kind === "mp4" ? "video/mp4" : "image/jpeg",
+        // The TV asks with ?v=<upload time>, so a re-render is a new URL; a plain URL may be an hour stale.
+        cacheControl: "public, max-age=3600",
+      },
+      customMetadata: seconds ? { seconds } : undefined,
+      // R2 keeps nothing, and leaves the earlier copy alone, when the body doesn't match.
+      ...(expected ? { sha256: expected.sha256 } : {}),
+    });
+  } catch (err) {
+    if (!expected) throw err;
+    // R2 doesn't say which it was in a way to rely on. What was expected is kept, so it can be sent again.
+    return json({ error: "not stored: either not the expected file, or try again" }, 400);
+  }
+  // The month's earlier copy under another name (a plain one, or one made with an older token), and
+  // what was expected, now that it's here.
+  const { objects } = await env.MEDIA_BUCKET.list({ prefix: `${RECAP_PREFIX}${parsed.month}` });
+  const old = objects.map((o) => o.key).filter((k) => k !== key && parseRecapKey(k)?.kind === parsed.kind);
+  await env.MEDIA_BUCKET.delete([...old, expectKey]);
+  // Not the key: the workflow prints this answer in its log.
+  return json({ ok: true, month: parsed.month, kind: parsed.kind, replaced: old.length });
 }
 
 /** Validate an answer from the TV, or null. */
