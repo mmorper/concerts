@@ -29,7 +29,7 @@ import { localDate, lookup, unknownTrack, type Loader } from "./identify.js";
 import { buildLibrary, showsByAct, type ConcertRow, type ShelfRows, type Shows } from "./library.js";
 import { actKey, foldSongTitle } from "./match.js";
 import { playRow } from "./play-log.js";
-import { type Expected, MAX_POSTER_BYTES, MAX_VIDEO_BYTES, parseExpected, parseRecapKey, parseRecapName, parseSeconds, RECAP_PREFIX, recapKey, recapList } from "./recaps.js";
+import { type Expected, expectKey, MAX_POSTER_BYTES, MAX_VIDEO_BYTES, parseExpected, parseRecapKey, parseRecapName, parseSeconds, RECAP_PREFIX, recapList } from "./recaps.js";
 import { fromResponse, type Send } from "./relay.js";
 import { json, NowSpinningRoom } from "./room.js";
 import { answer, refreshShelf, release, type RoomCall } from "./discogs.js";
@@ -308,14 +308,13 @@ async function putRecap(req: Request, env: Env, path: string, token: string | nu
   const expecting = path.startsWith("expect/");
   const name = expecting ? path.slice("expect/".length) : path;
   const parsed = parseRecapName(name);
-  // Under a code too: the bucket's domain is public, and what is coming is nobody's business.
-  const expectKey = await recapKey(`expect/${name}`, recapToken);
+  const noteKey = await expectKey(name, recapToken);
   const trusted = sameToken(token, recapToken);
   let expected: Expected | null = null;
   if (!trusted) {
     // Only a request with no token at all may rely on an expected file.
     if (token || expecting || !parsed) return json({ error: "unauthorized" }, 401);
-    expected = ((await (await env.MEDIA_BUCKET.get(expectKey))?.json()) as Expected | undefined) ?? null;
+    expected = ((await (await env.MEDIA_BUCKET.get(noteKey))?.json()) as Expected | undefined) ?? null;
     if (!expected || expected.until < Date.now()) return json({ error: "unauthorized" }, 401);
   }
   if (!parsed) return json({ error: "name must be YYYY-MM.mp4 or YYYY-MM.jpg" }, 400);
@@ -323,7 +322,7 @@ async function putRecap(req: Request, env: Env, path: string, token: string | nu
   if (expecting) {
     const coming = parseExpected(await req.json().catch(() => null), max, Date.now());
     if (!coming) return json({ error: "needs { sha256, bytes, seconds? }" }, 400);
-    await env.MEDIA_BUCKET.put(expectKey, JSON.stringify(coming), { httpMetadata: { contentType: "application/json", cacheControl: "no-store" } });
+    await env.MEDIA_BUCKET.put(noteKey, JSON.stringify(coming), { httpMetadata: { contentType: "application/json", cacheControl: "no-store" } });
     return json({ ok: true, until: new Date(coming.until).toISOString() });
   }
   // R2 needs the length up front, and it bounds the upload.
@@ -333,7 +332,8 @@ async function putRecap(req: Request, env: Env, path: string, token: string | nu
   if (expected && length !== expected.bytes) return json({ error: "not the expected file" }, 400);
   if (!req.body) return json({ error: "empty body" }, 400);
   const seconds = parsed.kind !== "mp4" ? undefined : expected ? expected.seconds : parseSeconds(req.headers.get("X-Recap-Seconds"));
-  const key = await recapKey(name, recapToken);
+  const key = `${RECAP_PREFIX}${name}`;
+  const { objects: before } = await env.MEDIA_BUCKET.list({ prefix: `${RECAP_PREFIX}${parsed.month}` });
   try {
     await env.MEDIA_BUCKET.put(key, req.body, {
       httpMetadata: {
@@ -350,13 +350,12 @@ async function putRecap(req: Request, env: Env, path: string, token: string | nu
     // R2 doesn't say which it was in a way to rely on. What was expected is kept, so it can be sent again.
     return json({ error: "not stored: either not the expected file, or try again" }, 400);
   }
-  // The month's earlier copy under another name (a plain one, or one made with an older token), and
-  // what was expected, now that it's here.
-  const { objects } = await env.MEDIA_BUCKET.list({ prefix: `${RECAP_PREFIX}${parsed.month}` });
-  const old = objects.map((o) => o.key).filter((k) => k !== key && parseRecapKey(k)?.kind === parsed.kind);
-  await env.MEDIA_BUCKET.delete([...old, expectKey]);
-  // Not the key: the workflow prints this answer in its log.
-  return json({ ok: true, month: parsed.month, kind: parsed.kind, replaced: old.length });
+  // A copy under another name (from 2027-01-01) goes only when this name was already there: a TV may
+  // hold the other address for an hour, so the send that first brings the plain name leaves it.
+  const had = before.some((o) => o.key === key);
+  const old = had ? before.map((o) => o.key).filter((k) => k !== key && parseRecapKey(k)?.kind === parsed.kind) : [];
+  await env.MEDIA_BUCKET.delete([...old, noteKey]);
+  return json({ ok: true, month: parsed.month, kind: parsed.kind, url: `${(env.MEDIA_BASE_URL ?? "").replace(/\/+$/, "")}/${key}` });
 }
 
 /** Validate an answer from the TV, or null. */
