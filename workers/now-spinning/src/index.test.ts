@@ -822,7 +822,7 @@ describe("recaps", () => {
     expect(await (await handle(put("2026-12.mp4", "v"), env)).json()).toMatchObject({ url: `${MEDIA}/now-spinning/recaps/2026-12.mp4` });
   });
 
-  it("leaves a copy with a code in its name for the first plain one, then removes it, and only that file", async () => {
+  it("leaves a copy with a code in its name until the plain one is an hour old, then removes only that file", async () => {
     const { env, bucket } = setup();
     const code = "a".repeat(32);
     const old = (key: string) => bucket.put(`now-spinning/recaps/${key}`, new Response("old").body!);
@@ -833,6 +833,11 @@ describe("recaps", () => {
     expect(bucket.objects.has(`now-spinning/recaps/2026-12-${code}.mp4`)).toBe(true);
     expect((await listed()).map((x) => x.month)).toEqual(["2026-12", "2026-11"]);
     expect((await listed())[0].video).toContain("/2026-12.mp4?v=");
+    const plain = bucket.objects.get("now-spinning/recaps/2026-12.mp4")!;
+    plain.uploaded = new Date();
+    await handle(put("2026-12.mp4", "sent again at once"), env);
+    expect(bucket.objects.has(`now-spinning/recaps/2026-12-${code}.mp4`)).toBe(true);
+    bucket.objects.get("now-spinning/recaps/2026-12.mp4")!.uploaded = new Date(Date.now() - 61 * 60 * 1000);
     await handle(put("2026-12.mp4", "newer"), env);
     expect(bucket.find("2026-12", "mp4").map(([, o]) => o.body)).toEqual(["newer"]);
     expect(bucket.objects.has(`now-spinning/recaps/2026-12-${code}.jpg`)).toBe(true);

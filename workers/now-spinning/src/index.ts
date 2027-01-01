@@ -350,9 +350,9 @@ async function putRecap(req: Request, env: Env, path: string, token: string | nu
     // R2 doesn't say which it was in a way to rely on. What was expected is kept, so it can be sent again.
     return json({ error: "not stored: either not the expected file, or try again" }, 400);
   }
-  // A copy under another name (from 2027-01-01) goes only when this name was already there: a TV may
-  // hold the other address for an hour, so the send that first brings the plain name leaves it.
-  const had = before.some((o) => o.key === key);
+  // A copy under another name (from 2027-01-01) goes only once this name has been there for an hour:
+  // a TV rereads the list hourly, and may hold the other address until then.
+  const had = before.some((o) => o.key === key && Date.now() - o.uploaded.getTime() > 60 * 60 * 1000);
   const old = had ? before.map((o) => o.key).filter((k) => k !== key && parseRecapKey(k)?.kind === parsed.kind) : [];
   await env.MEDIA_BUCKET.delete([...old, noteKey]);
   return json({ ok: true, month: parsed.month, kind: parsed.kind, url: `${(env.MEDIA_BASE_URL ?? "").replace(/\/+$/, "")}/${key}` });
