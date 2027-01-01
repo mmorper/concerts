@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The recaps, like a show's page in the TV app: the newest one large, then every month below it, a row
-/// per year (a season). The Watch tab (RestingView).
+/// per year (a season). The Recaps tab (RestingView).
 struct RecapsPage: View {
     let library: RecapLibrary
     let choose: (Recap) -> Void

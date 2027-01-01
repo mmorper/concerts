@@ -209,15 +209,15 @@ export route; nothing else changes.
 
 ### The remote
 
-The recaps are the third of three tabs along the top while nothing plays: **Pick** (three records),
-**Browse** (the whole shelf) and **Watch**. They were first a shelf raised with Up, which nothing on
+The recaps are the third of three tabs along the top while nothing plays: **Pick a record**
+(three of them), **All records** (the whole shelf) and **Recaps**. They were first a shelf raised with Up, which nothing on
 the screen said; the owner chose the tabs on 2027-01-01.
 
 | While nothing plays | Does |
 |---|---|
 | Play/Pause | Plays the newest recap. |
 | Up | Leads to the tabs. Left and right change the page, Down goes into it. |
-| Menu / Back | Goes back to Pick. |
+| Menu / Back | Goes back to Pick a record. |
 
 **The page** reads like a show's page in the TV app. The newest recap is large at the top, over a
 frame taken from 93% of the way through its video, so each video needs a picture worth showing
@@ -236,7 +236,7 @@ that is rendered again starts unwatched, so its dot comes back.
 **A record always wins.** When a song is identified while a recap plays, the recap stops and
 the song is shown; the place is kept for next time. Nothing plays by itself.
 
-The Watch tab has a dot while the newest recap is unwatched, and is there only when the list has
+The Recaps tab has a dot while the newest recap is unwatched, and is there only when the list has
 something in it.
 
 ## Setting up (once)

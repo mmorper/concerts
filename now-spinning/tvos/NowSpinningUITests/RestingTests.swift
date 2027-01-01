@@ -6,9 +6,9 @@ final class RestingTests: RemoteTestCase {
     /// From the three records, by the tabs.
     private func openShelf() {
         press(.up)
-        XCTAssertEqual(focused, "Pick")
+        XCTAssertEqual(focused, "Pick a record")
         press(.right)
-        XCTAssertEqual(focused, "Browse")
+        XCTAssertEqual(focused, "All records")
         press(.down)
     }
 
@@ -84,12 +84,12 @@ final class RestingTests: RemoteTestCase {
         let third = focused
         // Up is the tab he's in, from wherever he is, and Down is the record he left.
         press(.up)
-        XCTAssertEqual(focused, "Pick")
+        XCTAssertEqual(focused, "Pick a record")
         press(.down)
         XCTAssertEqual(focused, third)
         press(.up)
         press(.right)
-        XCTAssertEqual(focused, "Browse")
+        XCTAssertEqual(focused, "All records")
         shot("20-browse-tab")
         press(.select)
         XCTAssertEqual(focused, "Second Story, Amber Avenue")
@@ -98,7 +98,7 @@ final class RestingTests: RemoteTestCase {
         press(.up)
         XCTAssertEqual(focused, "Search")
         press(.up)
-        XCTAssertEqual(focused, "Browse")
+        XCTAssertEqual(focused, "All records")
         press(.menu)
         see("What should we play?")
         XCTAssertEqual(focused, third)

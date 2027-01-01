@@ -30,15 +30,15 @@ While nothing plays, once the Worker has sent the owner's records
 
 | Where | The remote |
 |---|---|
-| The tabs | Pick, Browse and Watch, along the top. Up from a page leads to its tab, left and right change the page, and Down goes into it |
-| Pick: What should we play? | Three records, then "Show three more". Select a record for a closer look |
-| Browse: your records | Left and right along the shelf; the record with focus turns to face you. Up for the letters, Down to go back to the shelf |
+| The tabs | Pick a record, All records and Recaps, along the top. Up from a page leads to its tab, left and right change the page, and Down goes into it |
+| Pick a record: "What should we play?" | Three records, then "Show three more". Select a record for a closer look |
+| All records | Left and right along the shelf; the record with focus turns to face you. Up for the letters, Down to go back to the shelf |
 | Search | The magnifying glass before A, or Up from any letter; Up again is the tabs. Type or dictate an artist, an album or a song, then select a record to open the shelf at it |
 | Menu | One step back |
 
 A record starting closes all of it.
 
-While a record plays, Up from the song opens Browse, without the tabs and with the song in a line below it. It
+While a record plays, Up from the song opens All records, without the tabs and with the song in a line below it. It
 stays open from song to song, and when the record ends, until the next record starts. Menu goes back to the song; so do two minutes
 without a press.
 
@@ -58,13 +58,13 @@ closes them, unless the photo goes with that song too.
 
 ## The remote: monthly recaps
 
-In the Watch tab, once the Worker lists any recaps
+In the Recaps tab, once the Worker lists any recaps
 (`docs/specs/implemented/global-now-spinning-recap.md` §Phase 4):
 
 | Button | Does |
 |---|---|
 | Play/Pause, in any tab | Plays the newest recap |
-| The Watch tab, with a dot while the newest is unwatched | The newest recap, with its Watch button, then a row per year and a tile per month. Menu goes back to Pick |
+| The Recaps tab, with a dot while the newest is unwatched | The newest recap, with its Watch button, then a row per year and a tile per month. Menu goes back to Pick a record |
 | In the player, swipe down | The Episodes tab, to jump to another month. Near the end, Next offers one |
 
 A song being identified stops a recap at once; its place is kept. How far each month was watched

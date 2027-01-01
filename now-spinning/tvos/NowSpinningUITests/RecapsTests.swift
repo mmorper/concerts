@@ -8,7 +8,7 @@ final class RecapsTests: RemoteTestCase {
         press(.up)
         press(.right)
         press(.right)
-        XCTAssertEqual(focused, "Watch, new recap")
+        XCTAssertEqual(focused, "Recaps, one new")
         see("Your month in records")
     }
 
@@ -36,7 +36,7 @@ final class RecapsTests: RemoteTestCase {
         press(.up)
         XCTAssertEqual(focused, "Watch February 2027")
         press(.up)
-        XCTAssertEqual(focused, "Watch, new recap")
+        XCTAssertEqual(focused, "Recaps, one new")
         press(.menu)
         see("What should we play?")
         XCTAssertEqual(focused, first)
@@ -49,11 +49,11 @@ final class RecapsTests: RemoteTestCase {
         XCTAssertTrue(app.staticTexts["Everything Counts"].waitForExistence(timeout: 30))
         Thread.sleep(forTimeInterval: 1)
         XCTAssertFalse(shows("Your month in records"))
-        XCTAssertFalse(app.buttons["Pick"].exists)
+        XCTAssertFalse(app.buttons["Pick a record"].exists)
         // Up is his records, and there are no tabs over a song.
         press(.up)
         XCTAssertEqual(focused, "Second Story, Amber Avenue")
-        XCTAssertFalse(app.buttons["Browse"].exists)
+        XCTAssertFalse(app.buttons["All records"].exists)
     }
 }
 

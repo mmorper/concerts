@@ -37,13 +37,13 @@ struct RestingView: View {
     }
 
     enum Tab: String, CaseIterable {
-        case pick = "Pick", browse = "Browse", watch = "Watch"
+        case pick = "Pick a record", all = "All records", recaps = "Recaps"
 
         var page: RecordLibrary.Page {
             switch self {
             case .pick: .suggestions
-            case .browse: .shelf
-            case .watch: .recaps
+            case .all: .shelf
+            case .recaps: .recaps
             }
         }
     }
@@ -53,8 +53,8 @@ struct RestingView: View {
         Tab.allCases.filter {
             switch $0 {
             case .pick: !library.suggestions.isEmpty
-            case .browse: !library.records.isEmpty
-            case .watch: !recaps.recaps.isEmpty
+            case .all: !library.records.isEmpty
+            case .recaps: !recaps.recaps.isEmpty
             }
         }
     }
@@ -144,7 +144,7 @@ struct RestingView: View {
     private var tabBar: some View {
         HStack(spacing: 8) {
             ForEach(tabs, id: \.self) { tab in
-                let isNew = tab == .watch && recaps.hasNew
+                let isNew = tab == .recaps && recaps.hasNew
                 let isOpen = tab.page == page
                 Button { enter(tab) } label: {
                     HStack(spacing: 14) {
@@ -156,7 +156,7 @@ struct RestingView: View {
                 .focused($spot, equals: .tab(tab))
                 // From the page, Up can only mean the tab he's in.
                 .disabled(spot?.isTab != true && !(isOpen && canReachTabs))
-                .accessibilityLabel(isNew ? "\(tab.rawValue), new recap" : tab.rawValue)
+                .accessibilityLabel(isNew ? "\(tab.rawValue), one new" : tab.rawValue)
             }
         }
         .padding(8)
@@ -170,8 +170,8 @@ struct RestingView: View {
     private func enter(_ tab: Tab) {
         switch tab {
         case .pick: spot = left == .more && !library.hasMore ? .suggestion(0) : left
-        case .browse: spot = library.current.map { .record($0.id) }
-        case .watch: spot = leftRecaps
+        case .all: spot = library.current.map { .record($0.id) }
+        case .recaps: spot = leftRecaps
         }
     }
 
