@@ -239,6 +239,9 @@ The Recaps tab has a dot while the newest recap is unwatched, and is there only 
 something in it. With no records to suggest there are no tabs: the idle screen has the line "<Month>
 recap is ready · press Play" while the newest is unwatched, and Up opens the recaps.
 
+**The Apple TV's home screen** shows the newest recap, and the three records to play, above the apps while
+the app has focus in the top row. Selecting one plays the recap or opens the app on the record.
+
 ## Setting up (once)
 
 1. Generate the token: `openssl rand -hex 32`. Keep it in 1Password.

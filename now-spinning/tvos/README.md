@@ -72,6 +72,13 @@ With no records to suggest there are no tabs: the idle screen says a new recap i
 A song being identified stops a recap at once; its place is kept. How far each month was watched
 is kept on the Apple TV only.
 
+## The Apple TV's home screen
+
+While the app has focus in the home screen's top row, the newest recap and the first three records to play
+show above the apps (`TopShelf/`, an extension that asks the Worker itself). Selecting the recap plays it, unless a
+record is playing; selecting a record opens the app on it. The covers expire after 90 minutes, as in the app.
+Only the top row shows this; elsewhere on the home screen it's just the icon.
+
 ## The remote: adding a record
 
 When the songs come from a record that isn't in the owner's Discogs collection, the Worker guesses
@@ -112,7 +119,9 @@ load from the site, so the Mac needs a network connection.
 | `NowSpinning/Model/RecordLibrary.swift`, `Views/RestingView.swift` | The owner's records (hourly, display token) and where he is among them, the tabs, and the screens while nothing plays. The shelf opens over a song too |
 | `NowSpinning/Model/RecordSearch.swift`, `Views/SearchView.swift` | Finding a record by artist, title or song, and Apple's search screen for it |
 | `NowSpinning/Views/RecapsPage.swift`, `RecapPlayer.swift` | The recaps' page, whose picture is a frame from 93% of the way through the newest recap, and Apple's player with its Episodes tab and Next action |
-| `NowSpinning/Model/Room.swift` | The WebSocket with its heartbeat (ping every 30 s), polling every 10 s while it's down, and the token |
+| `TopShelf/ContentProvider.swift`, `NowSpinning/Model/HomeLink.swift` | What the home screen shows, and the links its pictures open |
+| `NowSpinning/Model/Room.swift` | The WebSocket with its heartbeat (ping every 30 s), polling every 10 s while it's down |
+| `NowSpinning/Model/Config.swift` | The Worker's address and the tokens |
 | `NowSpinning/Views/` | The 1920×1080 stage, ported from the web page's CSS |
 | `NowSpinning/Views/GlowMask.swift` | The glows' shape as a dithered image. A plain gradient that faint, over the dark stage, shows rings on the TV |
 | `NowSpinning/Resources/Fonts/` | Playfair Display and Source Sans 3, with their Open Font License files |

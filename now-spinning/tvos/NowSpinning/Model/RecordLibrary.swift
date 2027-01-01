@@ -163,6 +163,16 @@ final class RecordLibrary {
         page = .look(s.record, reason: s.reason)
     }
 
+    /// The record he chose on the Apple TV's home screen. Over a song, it opens over the song.
+    func look(at id: Int, overSong: Bool) {
+        guard let i = records.firstIndex(where: { $0.id == id }) else { return }
+        pressed()
+        isSearching = false
+        self.overSong = overSong
+        at = i
+        page = .look(records[i], reason: picks.first { $0.id == id }?.reason)
+    }
+
     /// The page of a tab he moved to.
     func open(_ tab: Page) {
         pressed()

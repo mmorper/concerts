@@ -60,6 +60,12 @@ targets:
           - SourceSans3-Bold.ttf
         NowSpinningDisplayToken: $(NOW_SPINNING_DISPLAY_TOKEN)
         NowSpinningShelfToken: $(NOW_SPINNING_SHELF_TOKEN)
+        # What the pictures on the Apple TV's home screen open (HomeLink).
+        CFBundleURLTypes:
+          - CFBundleURLName: org.morperhaus.nowspinning
+            CFBundleURLSchemes: [nowspinning]
+    dependencies:
+      - target: TopShelf
     settings:
       base:
         PRODUCT_NAME: NowSpinning
@@ -69,6 +75,34 @@ targets:
         CODE_SIGN_STYLE: Automatic
         ENABLE_PREVIEWS: YES
 
+  # What the Apple TV's home screen shows above the apps while this one has focus in the top row.
+  TopShelf:
+    type: tv-app-extension
+    platform: tvOS
+    sources:
+      - TopShelf
+      - NowSpinning/Model/Config.swift
+      - NowSpinning/Model/Contract.swift
+      - NowSpinning/Model/HomeLink.swift
+      - NowSpinning/Model/Recaps.swift
+      - NowSpinning/Model/RecordLibrary.swift
+      - NowSpinning/Model/RecordSearch.swift
+    info:
+      path: TopShelf/Info.plist
+      properties:
+        CFBundleDisplayName: Morperhaus Now Spinning
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NowSpinningDisplayToken: $(NOW_SPINNING_DISPLAY_TOKEN)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.tv-top-shelf
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ContentProvider
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.morperhaus.nowspinning.topshelf
+        TARGETED_DEVICE_FAMILY: "3"
+        CODE_SIGN_STYLE: Automatic
+
   # Drives the screens that take it with the remote, in the Simulator.
   NowSpinningUITests:
     type: bundle.ui-testing
@@ -77,6 +111,7 @@ targets:
     sources:
       - NowSpinningUITests
       - NowSpinning/Model/Contract.swift
+      - NowSpinning/Model/HomeLink.swift
       - NowSpinning/Model/Recaps.swift
       - NowSpinning/Model/RecordLibrary.swift
       - NowSpinning/Model/RecordSearch.swift

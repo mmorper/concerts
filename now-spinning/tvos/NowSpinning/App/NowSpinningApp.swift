@@ -1,4 +1,5 @@
 import SwiftUI
+import TVServices
 import UIKit
 
 /// Morperhaus Now Spinning: the record on the turntable, and what the archive knows about it.
@@ -64,6 +65,8 @@ struct NowSpinningApp: App {
                         room.stop()
                         library.stop()
                         records.stop()
+                        // He may be on his way to the home screen, which shows the recap and the records.
+                        TVTopShelfContentProvider.topShelfContentDidChange()
                     default: break
                     }
                 }
@@ -78,6 +81,8 @@ private struct RootView: View {
     let records: RecordLibrary
     let desk: ShelfDesk
     @State private var playing: Recap?
+    /// What he chose on the Apple TV's home screen, until its list is here.
+    @State private var link: HomeLink?
     @State private var browser = PhotoBrowser()
     /// Focus on the stage, handed back when what was over it closes: tvOS doesn't move it there by itself.
     @FocusState private var stageFocused: Bool
@@ -172,6 +177,17 @@ private struct RootView: View {
         .animation(.easeOut(duration: 0.3), value: desk.note)
         .animation(.easeOut(duration: 0.6), value: showsRecords)
         .onExitCommand(perform: exit)
+        .onOpenURL { url in
+            link = HomeLink(url)
+            follow()
+        }
+        .onChange(of: library.recaps) { follow() }
+        .onChange(of: records.records) { follow() }
+        .task(id: link) {
+            // By then he's doing something else.
+            try? await Task.sleep(for: .seconds(20))
+            if !Task.isCancelled { link = nil }
+        }
         .onChange(of: stageListens) { _, listens in
             guard listens else { return }
             Task {
@@ -225,6 +241,27 @@ private struct RootView: View {
     private var notice: String? {
         if case .idle(let notice) = display.screen { return notice }
         return nil
+    }
+
+    /// Opens what he chose on the home screen, once its list is here. A recap never plays over a record.
+    private func follow() {
+        switch link {
+        case .recap(let month):
+            guard !library.recaps.isEmpty else { return }
+            if isIdle, let recap = library.recaps.first(where: { $0.month == month }) {
+                desk.close()
+                records.closeSearch()
+                playing = recap
+            }
+        case .record(let id):
+            guard !records.records.isEmpty else { return }
+            desk.close()
+            browser.rest()
+            playing = nil
+            records.look(at: id, overSong: !isIdle)
+        case nil: return
+        }
+        link = nil
     }
 
     private func playNewest() {
