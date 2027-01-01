@@ -209,31 +209,35 @@ export route; nothing else changes.
 
 ### The remote
 
-The Siri Remote has no Info button, and the app used no buttons before this, so:
+The recaps are the third of three tabs along the top while nothing plays: **Pick** (three records),
+**Browse** (the whole shelf) and **Watch**. They were first a shelf raised with Up, which nothing on
+the screen said; the owner chose the tabs on 2027-01-01.
 
-| On the idle screen | Does |
+| While nothing plays | Does |
 |---|---|
 | Play/Pause | Plays the newest recap. |
-| Up (swipe or press) | Raises the episode shelf from the bottom. |
-| Menu / Back on the shelf | Lowers it. |
+| Up | Leads to the tabs. Left and right change the page, Down goes into it. |
+| Menu / Back | Goes back to Pick. |
 
-**The shelf** reads like a show page in the TV app. A season is a year, an episode a month
-(December 2026 is the pilot; the year in review will be a season's finale). Each tile shows the
-poster, the month, the length, a dot until it's been watched, and a bar for how far it got.
-Selecting a tile plays it. Seasons are rows, newest first.
+**The page** reads like a show's page in the TV app. The newest recap is large at the top, over a
+frame taken from 93% of the way through its video, so each video needs a picture worth showing
+there. A season is a year, an episode a month (December 2026 is the pilot; the year in review will
+be a season's finale). Each tile shows the poster, the month, the length, a dot until it's been
+watched, and a bar for how far it got. Selecting a tile plays it. Seasons are rows, newest first. The
+next month stands at the end of the first row with the day it arrives.
 
 **Playing** uses Apple's own player (AVPlayerViewController), so it behaves like any show:
 click shows the transport bar, left and right scrub, Menu goes back. Swiping down opens an
 **Episodes** tab (`customInfoViewControllers`) to jump to another month. Near the end a
 **Next** button (`contextualActions`) offers the next newer month, or the next older one when
 this is the newest. Watched progress is kept on the Apple TV; past 90% counts as watched. A month
-that is rendered again starts unwatched, so its dot and the idle screen's line come back.
+that is rendered again starts unwatched, so its dot comes back.
 
 **A record always wins.** When a song is identified while a recap plays, the recap stops and
 the song is shown; the place is kept for next time. Nothing plays by itself.
 
-The idle screen adds one line, "<Month> recap is ready · press Play", while the newest recap is
-unwatched. The shelf and the line appear only when the list has something in it.
+The Watch tab has a dot while the newest recap is unwatched, and is there only when the list has
+something in it.
 
 ## Setting up (once)
 

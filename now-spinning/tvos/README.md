@@ -30,14 +30,15 @@ While nothing plays, once the Worker has sent the owner's records
 
 | Where | The remote |
 |---|---|
-| What should we play? | Three records, then "Show three more" and "Browse your records". Select a record for a closer look |
-| Browse your records | Left and right along the shelf; the record with focus turns to face you. Up for the letters, Down to go back to the shelf |
-| Search | The magnifying glass before A, or Up from any letter. Type or dictate an artist, an album or a song, then select a record to open the shelf at it |
+| The tabs | Pick, Browse and Watch, along the top. Up from a page leads to its tab, left and right change the page, and Down goes into it |
+| Pick: What should we play? | Three records, then "Show three more". Select a record for a closer look |
+| Browse: your records | Left and right along the shelf; the record with focus turns to face you. Up for the letters, Down to go back to the shelf |
+| Search | The magnifying glass before A, or Up from any letter; Up again is the tabs. Type or dictate an artist, an album or a song, then select a record to open the shelf at it |
 | Menu | One step back |
 
 A record starting closes all of it.
 
-While a record plays, Up from the song opens Browse your records, with the song in a line below it. It
+While a record plays, Up from the song opens Browse, without the tabs and with the song in a line below it. It
 stays open from song to song, and when the record ends, until the next record starts. Menu goes back to the song; so do two minutes
 without a press.
 
@@ -57,13 +58,13 @@ closes them, unless the photo goes with that song too.
 
 ## The remote: monthly recaps
 
-On the idle screen, once the Worker lists any recaps
+In the Watch tab, once the Worker lists any recaps
 (`docs/specs/implemented/global-now-spinning-recap.md` §Phase 4):
 
 | Button | Does |
 |---|---|
-| Play/Pause | Plays the newest recap |
-| Up, from the three records | Raises the shelf: a row per year, a tile per month. Menu lowers it |
+| Play/Pause, in any tab | Plays the newest recap |
+| The Watch tab, with a dot while the newest is unwatched | The newest recap, with its Watch button, then a row per year and a tile per month. Menu goes back to Pick |
 | In the player, swipe down | The Episodes tab, to jump to another month. Near the end, Next offers one |
 
 A song being identified stops a recap at once; its place is kept. How far each month was watched
@@ -105,9 +106,9 @@ load from the site, so the Mac needs a network connection.
 | `NowSpinning/Model/Recaps.swift` | The recap list (hourly, display token) and how far each was watched |
 | `NowSpinning/Model/ShelfDesk.swift`, `Views/AddToShelf.swift` | Adding a record: where he is in the questions and what is sent, and the screens |
 | `NowSpinning/Model/PhotoBrowser.swift`, `Views/PhotoViews.swift` | The night's photos: where he is among them, and the thumbnails and the whole photo |
-| `NowSpinning/Model/RecordLibrary.swift`, `Views/RestingView.swift` | The owner's records (hourly, display token) and where he is among them, and the screens while nothing plays. The shelf opens over a song too |
+| `NowSpinning/Model/RecordLibrary.swift`, `Views/RestingView.swift` | The owner's records (hourly, display token) and where he is among them, the tabs, and the screens while nothing plays. The shelf opens over a song too |
 | `NowSpinning/Model/RecordSearch.swift`, `Views/SearchView.swift` | Finding a record by artist, title or song, and Apple's search screen for it |
-| `NowSpinning/Views/RecapShelf.swift`, `RecapPlayer.swift` | The episode shelf, and Apple's player with its Episodes tab and Next action |
+| `NowSpinning/Views/RecapsPage.swift`, `RecapPlayer.swift` | The recaps' page, whose picture is a frame from 93% of the way through the newest recap, and Apple's player with its Episodes tab and Next action |
 | `NowSpinning/Model/Room.swift` | The WebSocket with its heartbeat (ping every 30 s), polling every 10 s while it's down, and the token |
 | `NowSpinning/Views/` | The 1920×1080 stage, ported from the web page's CSS |
 | `NowSpinning/Views/GlowMask.swift` | The glows' shape as a dithered image. A plain gradient that faint, over the dark stage, shows rings on the TV |

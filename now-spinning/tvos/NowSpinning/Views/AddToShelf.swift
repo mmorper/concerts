@@ -10,7 +10,7 @@ struct AddToShelf: View {
     static let patience: Duration = .seconds(120)
 
     /// The choice with focus. Set as each page appears: tvOS doesn't move focus into a view that has
-    /// just appeared (RecapShelf).
+    /// just appeared (RestingView).
     @FocusState private var focused: Int?
 
     var body: some View {

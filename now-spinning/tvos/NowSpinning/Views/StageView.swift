@@ -151,7 +151,7 @@ private struct NowPlaying: View {
     let browser: PhotoBrowser
 
     /// Set as he moves between the thumbnails and the photo: tvOS doesn't move focus into a view that
-    /// has just appeared (RecapShelf).
+    /// has just appeared (RestingView).
     @FocusState private var spot: PhotoSpot?
 
     private var track: Track? {

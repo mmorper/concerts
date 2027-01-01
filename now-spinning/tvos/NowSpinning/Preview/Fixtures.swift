@@ -28,6 +28,19 @@ enum Fixtures {
         return library
     }
 
+    /// Three months, over the turn of a year. There is no video behind them, and nothing remembers that
+    /// they were watched.
+    @MainActor
+    static func recaps() -> RecapLibrary {
+        let defaults = UserDefaults(suiteName: "fixtures.recaps") ?? .standard
+        defaults.removePersistentDomain(forName: "fixtures.recaps")
+        let library = RecapLibrary(base: Config.base, token: nil, defaults: defaults)
+        library.show([("2026-12", "December 2026", 105.0), ("2027-01", "January 2027", 92.0), ("2027-02", "February 2027", 98.0)].map {
+            Recap(month: $0.0, title: $0.1, seconds: $0.2, video: URL(fileURLWithPath: "/no-video/\($0.0).mp4"), poster: nil)
+        })
+        return library
+    }
+
     /// A display showing one fixture, as it would after receiving it.
     @MainActor
     static func display(_ name: String, flipped: Bool = false) -> Display {
