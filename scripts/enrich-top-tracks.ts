@@ -327,6 +327,9 @@ const ARTIST_ID_OVERRIDES: Record<string, number> = {
   "Wire": 3184306, // Wire (Rock) — was "U2"; Pink Flag (1977)
   "X": 1295432230, // X (Punk) — was "Nicky Jam & J Balvin"; Los Angeles (1980)
 
+  // Checked against the Lookup API's tracks, 2026-12-31: "Love & Pride", Steps In Time, Bitter Sweet.
+  "King": 621747487, // King (Rock), Paul King's UK band; was songs titled "King" by Years & Years, Florence + the Machine
+
   // ── Post-rename keys (#275) ────────────────────────────────────────────────
   // The Google Sheet was corrected upstream on 2026-08-10, so `concerts.json`
   // will carry the RIGHT spellings after the next data refresh. This table is

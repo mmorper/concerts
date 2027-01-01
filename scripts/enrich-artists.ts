@@ -72,8 +72,10 @@ function getArtistNameVariants(artistName: string): string[] {
  * its "Heart" is another act's single, its "James" a Dutch rapper, and its "Beck", "F.E.A.R."
  * and "Johndoe" are not Beck, Fear or X's John Doe. The name match in deezer-client.ts can't
  * catch a namesake, so these skip Deezer and show the site's own tile instead of a stranger.
+ * Its "What Is This" (checked 2026-12-31) has releases from 2012 to 2024, not the 1980s
+ * band that opened for King.
  */
-const DEEZER_NAMESAKES = new Set(['heart', 'james', 'beck', 'fear', 'john-doe'])
+const DEEZER_NAMESAKES = new Set(['heart', 'james', 'beck', 'fear', 'john-doe', 'what-is-this'])
 
 /**
  * Acts Deezer has right but pictures wrong. Its "Sting" is Sting, but his picture is the
@@ -283,6 +285,16 @@ async function enrichArtists(options: { dryRun?: boolean } = {}) {
       }
 
       if (!found) {
+        // Keep a namesake in the file without a photo: enrich-discography.ts fetches albums
+        // only for the acts listed here, so with no record it would lose those too.
+        if (DEEZER_NAMESAKES.has(normalized) && !metadata[normalized]) {
+          metadata[normalized] = {
+            name: artistName,
+            genres: [],
+            source: 'manual',
+            fetchedAt: new Date().toISOString(),
+          }
+        }
         console.log(`  ⚠️  No metadata found (tried ${nameVariants.length} name variant${nameVariants.length > 1 ? 's' : ''})`)
         failed++
       }

@@ -426,6 +426,14 @@
       "imageUrl": "https://r2.theaudiodb.com/images/media/artist/thumb/rpxwvt1521641597.jpg"
     },
     {
+      "name": "King",
+      "normalizedName": "king",
+      "genre": "New Wave",
+      "genreNormalized": "new-wave",
+      "source": "manual",
+      "fetchedAt": "2027-01-01T02:05:00.000Z"
+    },
+    {
       "name": "Klangphonics",
       "normalizedName": "klangphonics",
       "genre": "Dance/Electronic",
