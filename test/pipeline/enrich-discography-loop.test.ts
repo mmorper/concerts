@@ -78,6 +78,14 @@ describe('enrichDiscography — re-fetching a stale record', () => {
     expect(rec.albums).toHaveLength(3)
   })
 
+  it("fetches King's albums by pin, since the name search never returns the band", async () => {
+    mb.getDiscography.mockResolvedValue([album('Steps in Time')])
+    const rec = await run('king', 'King', { mbid: null, albumCount: 0, albums: [] })
+    expect(mb.searchArtist).not.toHaveBeenCalled()
+    expect(mb.getDiscography).toHaveBeenCalledWith('e6b770d2-4fb6-4416-8722-471717fdd41d', 'King')
+    expect(rec.albums).toHaveLength(1)
+  })
+
   it('keeps the record when search finds nothing', async () => {
     mb.searchArtist.mockResolvedValue(null)
     const rec = await run('some-band', 'Some Band', held)

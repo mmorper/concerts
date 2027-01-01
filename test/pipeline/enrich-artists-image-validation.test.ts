@@ -17,6 +17,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
  */
 
 const getArtistInfo = vi.hoisted(() => vi.fn())
+const deezerInfo = vi.hoisted(() => vi.fn(async (_name: string): Promise<unknown> => null))
 const isBlankPicture = vi.hoisted(() => vi.fn(async (_url: string) => false))
 const writeFileSync = vi.hoisted(() => vi.fn())
 
@@ -27,7 +28,7 @@ vi.mock('../../scripts/utils/theaudiodb-client', () => ({
 }))
 vi.mock('../../scripts/utils/deezer-client', () => ({
   DeezerClient: class {
-    getArtistInfo = vi.fn(async () => null)
+    getArtistInfo = deezerInfo
     isBlankPicture = isBlankPicture
   },
 }))
@@ -210,6 +211,22 @@ describe('enrichArtists image validation', () => {
 
     expect(written().gorillaz.image).toBeUndefined()
     expect(written().gorillaz.name).toBe('Gorillaz')
+  })
+
+  it("keeps What Is This in the file with no photo, rather than its Deezer namesake's", async () => {
+    concertsFixture = { concerts: [{ headliner: 'King', openers: ['What Is This'] }] }
+    metadataFixture = {}
+    headStatus(() => 200)
+    getArtistInfo.mockResolvedValue(null)
+    deezerInfo.mockImplementation(async (name) => ({ name, image: 'https://cdn.test/d.jpg', genres: [], source: 'deezer' }))
+
+    await enrichArtists({ dryRun: false })
+    deezerInfo.mockImplementation(async () => null)
+
+    // Listed, so enrich-discography still fetches its albums
+    expect(written()['what-is-this']).toMatchObject({ name: 'What Is This', source: 'manual' })
+    expect(written()['what-is-this'].image).toBeUndefined()
+    expect(written()['king'].image).toBe('https://cdn.test/d.jpg')
   })
 
   it('leaves records with no image alone', async () => {

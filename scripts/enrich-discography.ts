@@ -163,6 +163,14 @@ const MBID_CORRECTIONS: Record<string, { mbid: string; note: string }> = {
     note: 'filed under the UK name "Yazoo"; "Yaz" matches an unrelated act',
   },
 
+  // A search for "King" returns 25 artists and none is this band: Stephen King,
+  // B.B. King, King Crimson. All score below the 0.8 bar, so it resolved to
+  // nothing. This is Paul King's Coventry band ("Love & Pride", Steps in Time).
+  'king': {
+    mbid: 'e6b770d2-4fb6-4416-8722-471717fdd41d',
+    note: 'search returns Stephen King, B.B. King and others, never the 1980s UK band',
+  },
+
   // 🔴 This one was resolved to the WRONG ARTIST and cached, rather than left
   // empty. `artists-metadata.json` carries the display name "smcke" for this
   // act, which is itself upstream corruption — the archive's booking is Smoke
