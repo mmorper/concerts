@@ -193,7 +193,8 @@ The tvOS app plays the recaps like episodes of a show (owner, 2026-12-13/14).
 2. The Worker writes them to the existing `concerts-media` R2 bucket under `now-spinning/recaps/`.
    The address is the month: `media.morperhaus.org/now-spinning/recaps/YYYY-MM.mp4`. The bucket is
    public, so anyone with the address can watch (owner's choice, 2027-01-01). A re-render overwrites
-   the month; no other month is touched.
+   the month; no other month is touched. December 2026 was first sent under a longer name, and a
+   second route on this Worker leads that address to the plain one.
    A video made where the token isn't held: the private repository's "Send a recap to the TV"
    workflow first names the exact file (`PUT …/recaps/expect/YYYY-MM.mp4`, recap token,
    `{ sha256, bytes, seconds }`). That one file may then be sent once, without the token, within an

@@ -780,6 +780,9 @@ describe("recaps", () => {
       async list(opts: { prefix?: string }) {
         return { objects: [...objects].filter(([k]) => k.startsWith(opts.prefix ?? "")).map(([key, o]) => ({ key, ...o })) };
       },
+      async head(key: string) {
+        return objects.get(key) ?? null;
+      },
       async get(key: string) {
         const o = objects.get(key);
         return o ? { json: async () => JSON.parse(o.body) } : null;
@@ -820,6 +823,25 @@ describe("recaps", () => {
   it("answers with the address", async () => {
     const { env } = setup();
     expect(await (await handle(put("2026-12.mp4", "v"), env)).json()).toMatchObject({ url: `${MEDIA}/now-spinning/recaps/2026-12.mp4` });
+  });
+
+  it("leads an address with a code in its name to the plain one, once that is there", async () => {
+    const { env } = setup();
+    const bucketAnswer = vi.fn(async () => new Response("the coded copy"));
+    vi.stubGlobal("fetch", bucketAnswer);
+    try {
+      const code = "a".repeat(32);
+      const get = (name: string) => handle(new Request(`${MEDIA}/now-spinning/recaps/${name}`), env);
+      expect(await (await get(`2026-12-${code}.mp4?v=1`)).text()).toBe("the coded copy");
+      await handle(put("2026-12.mp4", "v"), env);
+      const r = await get(`2026-12-${code}.mp4?v=1`);
+      expect([r.status, r.headers.get("Location")]).toEqual([302, `${MEDIA}/now-spinning/recaps/2026-12.mp4`]);
+      // Its poster isn't there yet, and any other name is the bucket's to answer.
+      for (const name of [`2026-12-${code}.jpg`, "2026-12-x.mp4", "2026-12.mp4"]) expect((await get(name)).status).toBe(200);
+      expect(bucketAnswer).toHaveBeenCalledTimes(4);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("leaves a copy with a code in its name until the plain one is an hour old, then removes only that file", async () => {

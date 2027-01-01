@@ -165,6 +165,7 @@ export function parseEvent(body: unknown): IngestEvent | null {
 export async function handle(req: Request, env: Env): Promise<Response> {
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, "");
+  if (env.MEDIA_BASE_URL && url.origin === new URL(env.MEDIA_BASE_URL).origin) return redirectRecap(req, env, path.slice(1));
   if (path !== BASE && !path.startsWith(`${BASE}/`)) return json({ error: "not found" }, 404);
 
   // Fail closed until both secrets exist.
@@ -295,6 +296,15 @@ async function monthTotals(env: Env, url: URL): Promise<Response> {
   out.headers.set("Cache-Control", res.ok ? `public, max-age=${MONTH_CACHE_S}` : "no-store");
   if (cache && res.ok) await cache.put(key, out.clone());
   return out;
+}
+
+/** An address with digits in its name leads to the month's plain one, once that is there. */
+async function redirectRecap(req: Request, env: Env, key: string): Promise<Response> {
+  const parsed = parseRecapKey(key);
+  const plain = parsed && `${RECAP_PREFIX}${parsed.month}.${parsed.kind}`;
+  if (plain && plain !== key && (await env.MEDIA_BUCKET?.head(plain))) return Response.redirect(new URL(`/${plain}`, req.url).href, 302);
+  // Otherwise the bucket answers, as if this Worker weren't here.
+  return fetch(req);
 }
 
 /**
