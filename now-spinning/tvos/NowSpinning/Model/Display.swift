@@ -27,6 +27,8 @@ final class Display {
     private(set) var shelf: Shelf?
     /// The last state the Worker sent, for logging.
     private(set) var lastState: NowSpinningState = .idle
+    /// The Worker has said what plays since the app last came to the front. Until then, `screen` may be old.
+    private(set) var isCurrent = false
 
     /// Set by an idle state; the next track mirrors the layout. A relaunch mid-record doesn't.
     @ObservationIgnored private var pendingFlip = false
@@ -44,7 +46,11 @@ final class Display {
         return true
     }
 
+    /// The app left the front, and hears nothing until it's back.
+    func wentAway() { isCurrent = false }
+
     func apply(_ state: NowSpinningState) {
+        defer { isCurrent = true }
         lastState = state
         if shelf != state.shelf { shelf = state.shelf }
         gapTask?.cancel()

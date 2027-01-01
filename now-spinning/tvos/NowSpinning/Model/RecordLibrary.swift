@@ -90,7 +90,7 @@ final class RecordLibrary {
     static let retryInterval: Duration = .seconds(60)
     /// Older than this, the list comes down rather than show a cover past its time: the Worker sends
     /// none older than four and a quarter hours (COVER_SEND_MS).
-    static let maxAge: TimeInterval = 90 * 60
+    nonisolated static let maxAge: TimeInterval = 90 * 60
     /// New suggestions don't replace the ones he's choosing from.
     static let quiet: TimeInterval = 10 * 60
     /// How long after his last press he's still taken to be using the remote.
@@ -163,14 +163,15 @@ final class RecordLibrary {
         page = .look(s.record, reason: s.reason)
     }
 
-    /// The record he chose on the Apple TV's home screen. Over a song, it opens over the song.
-    func look(at id: Int, overSong: Bool) {
-        guard let i = records.firstIndex(where: { $0.id == id }) else { return }
-        pressed()
+    /// The record he chose on the Apple TV's home screen, now the first of the suggestions, which Back
+    /// leads to. Over a song, it opens over the song, and Back leads to that.
+    func lookFromHome(_ record: ShelfRecord, reason: String, overSong: Bool) {
         isSearching = false
         self.overSong = overSong
-        at = i
-        page = .look(records[i], reason: picks.first { $0.id == id }?.reason)
+        picks.removeAll { $0.id == record.id }
+        picks.insert(Suggestion(record: record, reason: reason), at: 0)
+        round = 0
+        look(picks[0])
     }
 
     /// The page of a tab he moved to.

@@ -3,22 +3,82 @@ import XCTest
 /// Choosing a picture on the Apple TV's home screen.
 @MainActor
 final class HomeLinkTests: RemoteTestCase {
+    /// A record that isn't among the app's own suggestions, with the reason the home screen gave.
+    private let link = HomeLink.record(id: 13, reason: "Seen on a boat in 1999").url
+
     func testOpensARecord() {
         launch("idle")
         see("What should we play?")
-        app.open(HomeLink.record(id: 36).url)
-        see("We've seen them twice")
+        app.open(link)
+        see("Seen on a boat in 1999")
         shot("30-from-home-record")
         press(.menu)
         see("What should we play?")
+        XCTAssertTrue(focused.contains("Seen on a boat in 1999"), focused)
+    }
+
+    func testOpensARecordOverASong() {
+        launch("heard")
+        see("Everything Counts")
+        app.open(link)
+        see("Seen on a boat in 1999")
+        XCTAssertTrue(shows("Now playing: Everything Counts"))
+        press(.menu)
+        Thread.sleep(forTimeInterval: 1)
+        XCTAssertFalse(shows("Seen on a boat in 1999"))
+        XCTAssertTrue(app.staticTexts["Everything Counts"].exists)
+    }
+}
+
+/// What a link does, and what the home screen shows, without the screen.
+final class HomeScreenTests: XCTestCase {
+    private func recap(_ month: String) -> Recap {
+        Recap(month: month, title: "Title \(month)", seconds: 105, video: URL(fileURLWithPath: "/"), poster: URL(string: "https://example.com/\(month).jpg"))
+    }
+
+    private func library(_ picks: [(Int, String)]) throws -> RecordLibrary.Contents {
+        let records: [[String: Any]] = (1...5).map { ["id": $0, "artist": "Act \($0)", "title": "Record \($0)", "letter": "A", "hue": 0, "coverUrl": "https://example.com/\($0).jpg"] }
+        let json: [String: Any] = ["records": records, "picks": picks.map { ["id": $0.0, "reason": $0.1] as [String: Any] }]
+        return try JSONDecoder().decode(RecordLibrary.Contents.self, from: JSONSerialization.data(withJSONObject: json))
     }
 
     func testReadsItsOwnLinks() throws {
-        for link in [HomeLink.recap(month: "2026-12"), .record(id: 36)] {
+        for link in [HomeLink.recap(month: "2026-12"), .record(id: 36, reason: "We've seen them 8 times & more?"), .record(id: 36, reason: "")] {
             XCTAssertEqual(HomeLink(link.url), link)
         }
         for other in ["nowspinning://record/abc", "nowspinning://recap", "nowspinning://else/1", "https://recap/2026-12"] {
             XCTAssertNil(HomeLink(try XCTUnwrap(URL(string: other))), other)
         }
+    }
+
+    func testWaitsForWhatTheAppDoesntKnowYet() throws {
+        let records = try library([]).records
+        let december = HomeLink.recap(month: "2026-12")
+        // Just back: whether a record plays isn't known.
+        XCTAssertEqual(december.step(isIdle: nil, recaps: [recap("2026-12")], records: records), .wait)
+        // The list is from before the new month.
+        XCTAssertEqual(december.step(isIdle: true, recaps: [recap("2026-11")], records: records), .wait)
+        XCTAssertEqual(december.step(isIdle: true, recaps: [recap("2026-12")], records: records), .play(recap("2026-12")))
+        // A record always wins.
+        XCTAssertEqual(december.step(isIdle: false, recaps: [recap("2026-12")], records: records), .drop)
+
+        XCTAssertEqual(HomeLink.record(id: 9, reason: "").step(isIdle: true, recaps: [], records: records), .wait)
+        for idle in [true, false] {
+            XCTAssertEqual(HomeLink.record(id: 2, reason: "Why").step(isIdle: idle, recaps: [], records: records), .look(records[1], reason: "Why", overSong: !idle))
+        }
+    }
+
+    func testShowsTheNewestRecapAndThreeRecords() throws {
+        let sections = ContentProvider.sections(recaps: [recap("2026-12"), recap("2027-01")], library: try library([(4, "Why"), (2, ""), (1, "C"), (3, "D")]))
+        XCTAssertEqual(sections.map(\.title), ["Latest recap", "What should we play?"])
+        XCTAssertEqual(sections[0].items.map(\.title), ["Title 2027-01 · 1:45"])
+        XCTAssertEqual(sections[0].items.first?.displayAction?.url, HomeLink.recap(month: "2027-01").url)
+        XCTAssertEqual(sections[1].items.map(\.title), ["Act 4 · Why", "Act 2", "Act 1 · C"])
+        XCTAssertEqual(sections[1].items.first?.displayAction?.url, HomeLink.record(id: 4, reason: "Why").url)
+        XCTAssertTrue(sections[1].items.allSatisfy { ($0.expirationDate?.timeIntervalSinceNow ?? .infinity) <= RecordLibrary.maxAge })
+    }
+
+    func testShowsNothingWithNothing() {
+        XCTAssertTrue(ContentProvider.sections(recaps: [], library: nil).isEmpty)
     }
 }

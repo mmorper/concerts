@@ -122,6 +122,12 @@ struct RestingView: View {
             default: break
             }
         }
+        .onChange(of: page, initial: true) {
+            // From the Apple TV's home screen he hasn't been on its cover, and Back should lead there.
+            if case .look(let record, reason: .some) = page, let i = library.suggestions.firstIndex(where: { $0.id == record.id }) {
+                left = .suggestion(i)
+            }
+        }
         .task(id: Arrival(page: page, isActive: isActive)) {
             guard isActive else { return }
             // He's moving along the tabs, and the page follows.

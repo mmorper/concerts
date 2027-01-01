@@ -67,16 +67,18 @@ In the Recaps tab, once the Worker lists any recaps
 | The Recaps tab, with a dot while the newest is unwatched | The newest recap, with its Watch button, then a row per year and a tile per month. Menu goes back to Pick a record |
 | In the player, swipe down | The Episodes tab, to jump to another month. Near the end, Next offers one |
 
-With no records to suggest there are no tabs: the idle screen says a new recap is ready, and Up opens the recaps.
+With no records at all there are no tabs: the idle screen says a new recap is ready, and Up opens the recaps.
 
 A song being identified stops a recap at once; its place is kept. How far each month was watched
 is kept on the Apple TV only.
 
 ## The Apple TV's home screen
 
-While the app has focus in the home screen's top row, the newest recap and the first three records to play
-show above the apps (`TopShelf/`, an extension that asks the Worker itself). Selecting the recap plays it, unless a
-record is playing; selecting a record opens the app on it. The covers expire after 90 minutes, as in the app.
+While the app has focus in the home screen's top row, the newest recap and three records to play
+show above the apps (`TopShelf/`, an extension that asks the Worker itself). Selecting the recap
+plays it, unless a record is playing. Selecting a record opens the app on it, and Back then leads to
+"What should we play?" with that record first. The three are drawn anew for the home screen, so the
+app's others differ. The covers expire after 90 minutes, as in the app.
 Only the top row shows this; elsewhere on the home screen it's just the icon.
 
 ## The remote: adding a record

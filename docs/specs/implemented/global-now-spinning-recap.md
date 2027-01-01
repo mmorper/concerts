@@ -236,11 +236,13 @@ that is rendered again starts unwatched, so its dot comes back.
 the song is shown; the place is kept for next time. Nothing plays by itself.
 
 The Recaps tab has a dot while the newest recap is unwatched, and is there only when the list has
-something in it. With no records to suggest there are no tabs: the idle screen has the line "<Month>
+something in it. With no records at all there are no tabs: the idle screen has the line "<Month>
 recap is ready · press Play" while the newest is unwatched, and Up opens the recaps.
 
-**The Apple TV's home screen** shows the newest recap, and the three records to play, above the apps while
-the app has focus in the top row. Selecting one plays the recap or opens the app on the record.
+**The Apple TV's home screen** shows the newest recap, and three records to play, above the apps while
+the app has focus in the top row. Selecting the recap plays it, unless a record is playing. Selecting a
+record opens the app on it, and Back leads to "What should we play?" with that record first. The three
+are drawn anew for the home screen, so the app's other suggestions differ.
 
 ## Setting up (once)
 

@@ -65,6 +65,7 @@ struct NowSpinningApp: App {
                         room.stop()
                         library.stop()
                         records.stop()
+                        display.wentAway()
                         // He may be on his way to the home screen, which shows the recap and the records.
                         TVTopShelfContentProvider.topShelfContentDidChange()
                     default: break
@@ -83,6 +84,8 @@ private struct RootView: View {
     @State private var playing: Recap?
     /// What he chose on the Apple TV's home screen, until its list is here.
     @State private var link: HomeLink?
+    /// The Worker hasn't said what plays, and he has waited long enough.
+    @State private var linkIsLate = false
     @State private var browser = PhotoBrowser()
     /// Focus on the stage, handed back when what was over it closes: tvOS doesn't move it there by itself.
     @FocusState private var stageFocused: Bool
@@ -178,14 +181,22 @@ private struct RootView: View {
         .animation(.easeOut(duration: 0.6), value: showsRecords)
         .onExitCommand(perform: exit)
         .onOpenURL { url in
+            linkIsLate = false
             link = HomeLink(url)
-            follow()
         }
-        .onChange(of: library.recaps) { follow() }
-        .onChange(of: records.records) { follow() }
+        // The pause lets a song that has just arrived close what it closes first (below).
+        .task(id: Waiting(link: link, isCurrent: display.isCurrent, isLate: linkIsLate, recaps: library.recaps, records: records.records)) {
+            guard link != nil else { return }
+            try? await Task.sleep(for: .milliseconds(50))
+            if !Task.isCancelled { follow() }
+        }
         .task(id: link) {
+            guard link != nil else { return }
+            try? await Task.sleep(for: .seconds(4))
+            guard !Task.isCancelled else { return }
+            linkIsLate = true
             // By then he's doing something else.
-            try? await Task.sleep(for: .seconds(20))
+            try? await Task.sleep(for: .seconds(16))
             if !Task.isCancelled { link = nil }
         }
         .onChange(of: stageListens) { _, listens in
@@ -243,25 +254,32 @@ private struct RootView: View {
         return nil
     }
 
-    /// Opens what he chose on the home screen, once its list is here. A recap never plays over a record.
+    private struct Waiting: Equatable {
+        let link: HomeLink?
+        let isCurrent: Bool
+        let isLate: Bool
+        let recaps: [Recap]
+        let records: [ShelfRecord]
+    }
+
+    /// Opens what he chose on the home screen, once it can.
     private func follow() {
-        switch link {
-        case .recap(let month):
-            guard !library.recaps.isEmpty else { return }
-            if isIdle, let recap = library.recaps.first(where: { $0.month == month }) {
-                desk.close()
-                records.closeSearch()
-                playing = recap
-            }
-        case .record(let id):
-            guard !records.records.isEmpty else { return }
+        guard let link else { return }
+        let knows = display.isCurrent || linkIsLate
+        switch link.step(isIdle: knows ? isIdle : nil, recaps: library.recaps, records: records.records) {
+        case .wait: return
+        case .drop: break
+        case .play(let recap):
+            desk.close()
+            records.closeSearch()
+            playing = recap
+        case .look(let record, let reason, let overSong):
             desk.close()
             browser.rest()
             playing = nil
-            records.look(at: id, overSong: !isIdle)
-        case nil: return
+            records.lookFromHome(record, reason: reason, overSong: overSong)
         }
-        link = nil
+        self.link = nil
     }
 
     private func playNewest() {

@@ -110,6 +110,8 @@ targets:
     # The search has tests of its own, which need no screen.
     sources:
       - NowSpinningUITests
+      - TopShelf/ContentProvider.swift
+      - NowSpinning/Model/Config.swift
       - NowSpinning/Model/Contract.swift
       - NowSpinning/Model/HomeLink.swift
       - NowSpinning/Model/Recaps.swift
