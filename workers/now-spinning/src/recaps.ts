@@ -8,8 +8,8 @@
  *   GET /api/now-spinning/recaps               display token  every recap, newest first
  *
  * The private repository's monthly workflow uploads them; they are kept in the media bucket
- * under `now-spinning/recaps/`. The bucket's domain is public, so each file's name there ends in a
- * code made from the recap token: nobody can guess the address, and only the TV's list gives it out.
+ * under `now-spinning/recaps/` by the same name, so an address is simply the month. The bucket's
+ * domain is public, so anyone with the address can watch (the owner's choice, 2027-01-01).
  * A re-render overwrites the month, so the list's URLs carry the upload time and a new copy isn't
  * hidden by the CDN's cache.
  *
@@ -58,16 +58,19 @@ export function parseRecapName(name: string): { month: string; kind: "mp4" | "jp
   return m ? { month: m[1], kind: m[3] as "mp4" | "jpg" } : null;
 }
 
-/** Where an upload is kept: `2026-12.mp4` → `now-spinning/recaps/2026-12-<32 hex digits>.mp4`. */
-export async function recapKey(name: string, secret: string): Promise<string> {
+/**
+ * Where what is coming is noted, by file name: `…/recaps/expect/2026-12-<32 hex digits>.mp4`. The
+ * digits are made from the token, because the bucket is public and nobody else needs to read it.
+ */
+export async function expectKey(name: string, secret: string): Promise<string> {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(`recap file ${name}`)));
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(`recap file expect/${name}`)));
   const code = [...mac.slice(0, 16)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  return `${RECAP_PREFIX}${name.replace(".", `-${code}.`)}`;
+  return `${RECAP_PREFIX}expect/${name.replace(".", `-${code}.`)}`;
 }
 
-/** A kept file's key → its month and kind, or null. Files from before 2027 have plain names. */
+/** A kept file's key → its month and kind, or null. A few files of 2027-01-01 have such digits in their name. */
 export function parseRecapKey(key: string): { month: string; kind: "mp4" | "jpg" } | null {
   return key.startsWith(RECAP_PREFIX) ? parseRecapName(key.slice(RECAP_PREFIX.length).replace(/-[0-9a-f]{32}\./, ".")) : null;
 }
@@ -95,7 +98,7 @@ export function recapList(
     if (!parsed) continue;
     const entry = byMonth.get(parsed.month) ?? {};
     const slot = parsed.kind === "mp4" ? "video" : "poster";
-    // Two copies of a month only while one replaces the other: the newer wins.
+    // A month can have two copies for a while (see putRecap): the newer wins.
     const had = entry[slot];
     if (!had || o.uploaded > had.uploaded) entry[slot] = o;
     byMonth.set(parsed.month, entry);

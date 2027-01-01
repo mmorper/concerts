@@ -127,7 +127,7 @@ uploads alone answer `503`. No R2 API token is involved. It can also name one fi
 
 | Secret | Homes | Notes |
 |--------|-------|-------|
-| `NOW_SPINNING_RECAP_TOKEN` | 1Password (the copy to restore from) · prod `wrangler secret` (now-spinning) · the private memories repository's Actions secrets (its "Monthly Now Spinning recap" and "Send a recap to the TV" workflows) | Rotating it: set the new value in both places, then run that workflow by hand; until they match, recaps still render but don't reach the TV. The code in each recap's file name is made from it, so recaps sent before a change keep their old address until they are sent again. |
+| `NOW_SPINNING_RECAP_TOKEN` | 1Password (the copy to restore from) · prod `wrangler secret` (now-spinning) · the private memories repository's Actions secrets (its "Monthly Now Spinning recap" and "Send a recap to the TV" workflows) | Rotating it: set the new value in both places, then run that workflow by hand; until they match, recaps still render but don't reach the TV. |
 
 `DISCOGS_TOKEN` reads the owner's Discogs collection, so each play can name the record it came
 from. It is a Discogs personal token, which Discogs doesn't offer with limits: it can do anything in

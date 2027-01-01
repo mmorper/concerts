@@ -27,6 +27,12 @@ account_id = "6db8591bbcba4588ae4ef9c3839cd209"
 pattern = "concerts.morperhaus.org/api/now-spinning*"
 zone_name = "morperhaus.org"
 
+# December 2026 was first sent under a name ending in 32 digits. Those addresses lead to the plain
+# ones (redirectRecap). Nothing else on the media domain passes through this Worker.
+[[routes]]
+pattern = "media.morperhaus.org/now-spinning/recaps/2026-12-*"
+zone_name = "morperhaus.org"
+
 [vars]
 DATA_BASE_URL = "https://concerts.morperhaus.org/data"
 # The home's time zone, for "The listener has been offline since 3:12 PM."
