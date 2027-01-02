@@ -78,8 +78,9 @@ While the app has focus in the home screen's top row, the newest recap and three
 show above the apps (`TopShelf/`, an extension that asks the Worker itself). Selecting the recap
 plays it, unless a record is playing. Selecting a record opens the app on it, and Back then leads to
 "What should we play?" with that record first. The three are drawn anew for the home screen, so the
-app's others differ. tvOS asks for the row again every few minutes, and whenever the icon gets
-focus, which keeps the covers within Discogs' six hours.
+app's others differ. The covers have no expiry date, which would show as "1 hour Left". tvOS asks for
+the row again every few minutes, and whenever the icon gets focus (seen in the Simulator), so only
+after a long sleep could one older than Discogs' six hours show, until the new list arrives.
 Only the top row shows this; elsewhere on the home screen it's just the icon.
 
 ## The remote: adding a record

@@ -28,8 +28,9 @@ final class ContentProvider: TVTopShelfContentProvider {
     }
 
     /// The covers come from Discogs, which allows nothing older than six hours on screen, and the Worker sends
-    /// none older than four and a quarter. tvOS asks again every few minutes, and as the app's icon gets focus.
-    /// An `expirationDate` would put "1 hour Left" in place of the title.
+    /// none older than four and a quarter. Nothing here takes one down: an `expirationDate` would put "1 hour
+    /// Left" in place of the title. tvOS asks again every few minutes, and as the icon gets focus (seen in the
+    /// Simulator; Apple doesn't say). After a long sleep, an older cover may show until the answer arrives.
     private static func recordSection(_ library: RecordLibrary.Contents?) -> Section? {
         guard let library else { return nil }
         let byID = Dictionary(library.records.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })

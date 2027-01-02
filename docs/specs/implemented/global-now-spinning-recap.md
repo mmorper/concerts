@@ -133,8 +133,12 @@ with a reason each, shown three at a time.
   (`/artists/{id}`, asked once for each, when the schedule has nothing else to do). Pressings of one
   album are one record.
 - Covers are the ones in the collection's list, so they cost no extra requests. The list is read every
-  four hours. The Worker sends no cover read more than four and a quarter hours ago, and the TV keeps
-  what it's sent for an hour and a half at most, so none is on screen past Discogs' six.
+  four hours. The Worker sends no cover read more than four and a quarter hours ago, and the app
+  keeps what it's sent for an hour and a half at most, so none is on screen past Discogs' six.
+  The Apple TV's home screen has no such limit: an expiry date there would put "1 hour Left" in
+  place of the caption. It relies on tvOS asking again, which it did every three minutes, and
+  whenever the icon got focus, in the Simulator. After a long sleep an older cover may show until
+  the new list arrives (not tested).
 
 **The private copy.** A scheduled workflow in the owner's private repository runs once a day,
 fetches the current year (and the previous one during the first week of January) and commits
