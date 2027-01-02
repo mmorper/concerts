@@ -122,9 +122,11 @@ final class RecordLibrary {
     private(set) var presses = 0
     private var picks: [Suggestion] = []
     private var round = 0
-    /// What he chose on the home screen, until the list asked for as the app came back is here: its new
-    /// suggestions don't push it out.
+    /// What he chose on the home screen while the list asked for as the app came back is still on its way:
+    /// the new suggestions in it don't push this one out.
     @ObservationIgnored private var fromHome: Suggestion?
+    /// The list has come since the app came to the front.
+    @ObservationIgnored private var isFresh = false
 
     @ObservationIgnored private var index = RecordSearch()
     @ObservationIgnored private var pressedAt = Date.distantPast
@@ -172,7 +174,7 @@ final class RecordLibrary {
         isSearching = false
         self.overSong = overSong
         let chosen = Suggestion(record: record, reason: reason)
-        fromHome = chosen
+        fromHome = isFresh ? nil : chosen
         putFirst(chosen)
         look(chosen)
     }
@@ -271,6 +273,7 @@ final class RecordLibrary {
         page = .suggestions
         overSong = false
         isSearching = false
+        fromHome = nil
         pressedAt = .distantPast
         inUseTask?.cancel()
         inUse = false
@@ -303,13 +306,17 @@ final class RecordLibrary {
     func stop() {
         refreshTask?.cancel()
         refreshTask = nil
+        fromHome = nil
+        isFresh = false
     }
 
     /// Ask again now, if it's running at all: what was just played shouldn't be suggested.
     func refresh() {
         guard refreshTask != nil else { return }
+        let chosen = fromHome
         stop()
         start()
+        fromHome = chosen
     }
 
     private func load() async -> Bool {
@@ -363,5 +370,6 @@ final class RecordLibrary {
             if let s = fromHome, let now = byID[s.id] { putFirst(Suggestion(record: now, reason: s.reason)) }
         }
         fromHome = nil
+        isFresh = contents != nil
     }
 }

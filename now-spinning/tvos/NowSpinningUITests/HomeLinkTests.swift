@@ -100,6 +100,7 @@ final class HomeScreenTests: XCTestCase {
         app.show(try library([(1, "A"), (2, "B"), (3, "C")]))
         app.browseOverSong()
         app.recordEnded()
+        app.stop()
         app.lookFromHome(app.records[4], reason: "Why", overSong: false)
         app.show(try library([(1, "D"), (2, "E"), (3, "F"), (4, "G")]))
         XCTAssertEqual(app.page, .look(app.records[4], reason: "Why"))
@@ -107,6 +108,29 @@ final class HomeScreenTests: XCTestCase {
         XCTAssertEqual(app.page, .suggestions)
         XCTAssertEqual(app.suggestions.map(\.reason), ["Why", "D", "E"])
         XCTAssertFalse(app.hasMore)
+    }
+
+    /// Once he has played it, or left, it's suggested only if the Worker says so.
+    @MainActor
+    func testForgetsTheChosenRecord() throws {
+        let app = RecordLibrary(base: URL(fileURLWithPath: "/"), token: nil)
+        let next = try library([(1, "D"), (2, "E"), (3, "F")])
+        // The list was already here, as at a cold start.
+        app.show(try library([(1, "A"), (2, "B"), (3, "C")]))
+        app.lookFromHome(app.records[4], reason: "Why", overSong: false)
+        XCTAssertEqual(app.suggestions.map(\.reason), ["Why", "A", "B"])
+        app.close()
+        app.show(next)
+        XCTAssertEqual(app.suggestions.map(\.reason), ["D", "E", "F"])
+        // It was still on its way when the record started, or when he left.
+        let leaving: [@MainActor () -> Void] = [{ app.close() }, { app.stop(); app.close() }]
+        for leave in leaving {
+            app.stop()
+            app.lookFromHome(app.records[4], reason: "Why", overSong: false)
+            leave()
+            app.show(next)
+            XCTAssertEqual(app.suggestions.map(\.reason), ["D", "E", "F"])
+        }
     }
 
     func testShowsNothingWithNothing() {
