@@ -34,8 +34,10 @@ final class HomeLinkTests: RemoteTestCase {
         launch("idle", with: ["-back", "heard"])
         see("What should we play?")
         press(.home)
-        Thread.sleep(forTimeInterval: 2)
-        app.open(link)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 10) || app.state == .runningBackgroundSuspended)
+        Thread.sleep(forTimeInterval: 1)
+        // `app.open` would start the app afresh.
+        XCUIDevice.shared.system.open(link)
         see("Seen on a boat in 1999")
         Thread.sleep(forTimeInterval: 3)
         XCTAssertTrue(shows("Seen on a boat in 1999"))
