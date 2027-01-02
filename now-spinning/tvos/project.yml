@@ -77,7 +77,8 @@ targets:
 
   # What the Apple TV's home screen shows above the apps while this one has focus in the top row.
   TopShelf:
-    type: tv-app-extension
+    # Not tv-app-extension: that is the older kind, and tvOS 26 starts it, sees it quit and shows nothing.
+    type: app-extension
     platform: tvOS
     sources:
       - TopShelf
