@@ -17,8 +17,8 @@ import type { Library, LibraryRecord, Names, Who } from "./types.js";
 
 /**
  * A cover read from Discogs longer ago than this isn't sent. The list is read every four hours, and the
- * TV keeps what it's sent for up to an hour and a half (RecordLibrary.maxAge), so none is on screen
- * past Discogs' six.
+ * TV app keeps what it's sent for up to an hour and a half (RecordLibrary.maxAge), so none is on screen
+ * past Discogs' six. The Apple TV's home screen relies on tvOS asking again (TopShelf/ContentProvider.swift).
  */
 export const COVER_SEND_MS = 4.25 * 60 * 60_000;
 /** A record isn't suggested again this soon after it was played. */
