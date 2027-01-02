@@ -90,7 +90,7 @@ final class RecordLibrary {
     static let retryInterval: Duration = .seconds(60)
     /// Older than this, the list comes down rather than show a cover past its time: the Worker sends
     /// none older than four and a quarter hours (COVER_SEND_MS).
-    nonisolated static let maxAge: TimeInterval = 90 * 60
+    static let maxAge: TimeInterval = 90 * 60
     /// New suggestions don't replace the ones he's choosing from.
     static let quiet: TimeInterval = 10 * 60
     /// How long after his last press he's still taken to be using the remote.

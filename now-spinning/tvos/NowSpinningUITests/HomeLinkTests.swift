@@ -90,7 +90,8 @@ final class HomeScreenTests: XCTestCase {
         XCTAssertEqual(sections[0].items.first?.displayAction?.url, HomeLink.recap(month: "2027-01").url)
         XCTAssertEqual(sections[1].items.map(\.title), ["Act 4 · Why", "Act 2", "Act 1 · C"])
         XCTAssertEqual(sections[1].items.first?.displayAction?.url, HomeLink.record(id: 4, reason: "Why").url)
-        XCTAssertTrue(sections[1].items.allSatisfy { ($0.expirationDate?.timeIntervalSinceNow ?? .infinity) <= RecordLibrary.maxAge })
+        // With one, tvOS shows the time left and not the title.
+        XCTAssertTrue(sections[1].items.allSatisfy { $0.expirationDate == nil })
     }
 
     /// The app's suggestions are from before, and new ones arrive once the record is open.

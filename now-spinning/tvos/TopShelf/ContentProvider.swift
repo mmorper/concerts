@@ -27,16 +27,16 @@ final class ContentProvider: TVTopShelfContentProvider {
         return section("Latest recap", [item(.recap(month: newest.month), id: "recap-\(newest.month)", title, poster, .hdtv)])
     }
 
+    /// The covers come from Discogs, which allows nothing older than six hours on screen, and the Worker sends
+    /// none older than four and a quarter. tvOS asks again every few minutes, and as the app's icon gets focus.
+    /// An `expirationDate` would put "1 hour Left" in place of the title.
     private static func recordSection(_ library: RecordLibrary.Contents?) -> Section? {
         guard let library else { return nil }
         let byID = Dictionary(library.records.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         let items = library.picks.compactMap { pick -> TVTopShelfSectionedItem? in
             guard let record = byID[pick.id], let cover = record.coverURL else { return nil }
             let title = [record.artist, pick.reason].filter { !$0.isEmpty }.joined(separator: " · ")
-            let item = item(.record(id: record.id, reason: pick.reason), id: "record-\(record.id)", title, cover, .square)
-            // The covers come from Discogs, which allows nothing older than six hours on screen.
-            item.expirationDate = Date(timeIntervalSinceNow: RecordLibrary.maxAge)
-            return item
+            return item(.record(id: record.id, reason: pick.reason), id: "record-\(record.id)", title, cover, .square)
         }
         return items.isEmpty ? nil : section("What should we play?", Array(items.prefix(3)))
     }
