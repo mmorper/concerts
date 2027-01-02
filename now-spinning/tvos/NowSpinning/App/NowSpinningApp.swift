@@ -1,4 +1,5 @@
 import SwiftUI
+import TVServices
 import UIKit
 
 /// Morperhaus Now Spinning: the record on the turntable, and what the archive knows about it.
@@ -60,10 +61,16 @@ struct NowSpinningApp: App {
                         room.start()
                         library.start()
                         records.start()
+                        #if DEBUG
+                        Demo.cameBack(display)
+                        #endif
                     case .background:
                         room.stop()
                         library.stop()
                         records.stop()
+                        display.wentAway()
+                        // He may be on his way to the home screen, which shows the recap and the records.
+                        TVTopShelfContentProvider.topShelfContentDidChange()
                     default: break
                     }
                 }
@@ -78,6 +85,8 @@ private struct RootView: View {
     let records: RecordLibrary
     let desk: ShelfDesk
     @State private var playing: Recap?
+    /// What he chose on the Apple TV's home screen, until its list is here.
+    @State private var link: HomeLink?
     @State private var browser = PhotoBrowser()
     /// Focus on the stage, handed back when what was over it closes: tvOS doesn't move it there by itself.
     @FocusState private var stageFocused: Bool
@@ -172,6 +181,21 @@ private struct RootView: View {
         .animation(.easeOut(duration: 0.3), value: desk.note)
         .animation(.easeOut(duration: 0.6), value: showsRecords)
         .onExitCommand(perform: exit)
+        .onOpenURL { url in
+            link = HomeLink(url)
+        }
+        // The pause lets a song that has just arrived close what it closes first (below).
+        .task(id: Waiting(link: link, isCurrent: display.isCurrent, recaps: library.recaps, records: records.records)) {
+            guard link != nil else { return }
+            try? await Task.sleep(for: .milliseconds(50))
+            if !Task.isCancelled { follow() }
+        }
+        .task(id: link) {
+            guard link != nil else { return }
+            // By then he's doing something else.
+            try? await Task.sleep(for: .seconds(20))
+            if !Task.isCancelled { link = nil }
+        }
         .onChange(of: stageListens) { _, listens in
             guard listens else { return }
             Task {
@@ -225,6 +249,32 @@ private struct RootView: View {
     private var notice: String? {
         if case .idle(let notice) = display.screen { return notice }
         return nil
+    }
+
+    private struct Waiting: Equatable {
+        let link: HomeLink?
+        let isCurrent: Bool
+        let recaps: [Recap]
+        let records: [ShelfRecord]
+    }
+
+    /// Opens what he chose on the home screen, once it can.
+    private func follow() {
+        guard let link else { return }
+        switch link.step(isIdle: display.isCurrent ? isIdle : nil, recaps: library.recaps, records: records.records) {
+        case .wait: return
+        case .drop: break
+        case .play(let recap):
+            desk.close()
+            records.closeSearch()
+            playing = recap
+        case .look(let record, let reason, let overSong):
+            desk.close()
+            browser.rest()
+            playing = nil
+            records.lookFromHome(record, reason: reason, overSong: overSong)
+        }
+        self.link = nil
     }
 
     private func playNewest() {

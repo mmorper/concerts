@@ -67,10 +67,19 @@ In the Recaps tab, once the Worker lists any recaps
 | The Recaps tab, with a dot while the newest is unwatched | The newest recap, with its Watch button, then a row per year and a tile per month. Menu goes back to Pick a record |
 | In the player, swipe down | The Episodes tab, to jump to another month. Near the end, Next offers one |
 
-With no records to suggest there are no tabs: the idle screen says a new recap is ready, and Up opens the recaps.
+With no records at all there are no tabs: the idle screen says a new recap is ready, and Up opens the recaps.
 
 A song being identified stops a recap at once; its place is kept. How far each month was watched
 is kept on the Apple TV only.
+
+## The Apple TV's home screen
+
+While the app has focus in the home screen's top row, the newest recap and three records to play
+show above the apps (`TopShelf/`, an extension that asks the Worker itself). Selecting the recap
+plays it, unless a record is playing. Selecting a record opens the app on it, and Back then leads to
+"What should we play?" with that record first. The three are drawn anew for the home screen, so the
+app's others differ. The covers expire after 90 minutes, as in the app.
+Only the top row shows this; elsewhere on the home screen it's just the icon.
 
 ## The remote: adding a record
 
@@ -88,7 +97,7 @@ Once the record is over, the app asks by itself, once: Add it, Not now (until it
 While a record plays, two minutes without a press brings its screen back.
 
 `NowSpinningUITests` drives these screens with the remote in the Simulator. To look at one yourself,
-launch with `-demo new-record`, `-demo seen-cover` (photos), `-demo new-record-photos`, `-demo idle-waiting` or `-demo idle` (Debug builds only); nothing is sent anywhere.
+launch with `-demo new-record`, `-demo seen-cover` (photos), `-demo new-record-photos`, `-demo idle-waiting` or `-demo idle` (Debug builds only; `-back <state>` is what plays when the app returns to the front); nothing is sent anywhere.
 `-recaps 2027-06` has the months up to then (or `none`), `-watched YES` has the newest watched, and `-records none` leaves out the records.
 
 ## Previews
@@ -112,7 +121,9 @@ load from the site, so the Mac needs a network connection.
 | `NowSpinning/Model/RecordLibrary.swift`, `Views/RestingView.swift` | The owner's records (hourly, display token) and where he is among them, the tabs, and the screens while nothing plays. The shelf opens over a song too |
 | `NowSpinning/Model/RecordSearch.swift`, `Views/SearchView.swift` | Finding a record by artist, title or song, and Apple's search screen for it |
 | `NowSpinning/Views/RecapsPage.swift`, `RecapPlayer.swift` | The recaps' page, whose picture is a frame from 93% of the way through the newest recap, and Apple's player with its Episodes tab and Next action |
-| `NowSpinning/Model/Room.swift` | The WebSocket with its heartbeat (ping every 30 s), polling every 10 s while it's down, and the token |
+| `TopShelf/ContentProvider.swift`, `NowSpinning/Model/HomeLink.swift` | What the home screen shows, and the links its pictures open |
+| `NowSpinning/Model/Room.swift` | The WebSocket with its heartbeat (ping every 30 s), polling every 10 s while it's down |
+| `NowSpinning/Model/Config.swift` | The Worker's address and the tokens |
 | `NowSpinning/Views/` | The 1920×1080 stage, ported from the web page's CSS |
 | `NowSpinning/Views/GlowMask.swift` | The glows' shape as a dithered image. A plain gradient that faint, over the dark stage, shows rings on the TV |
 | `NowSpinning/Resources/Fonts/` | Playfair Display and Source Sans 3, with their Open Font License files |

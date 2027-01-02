@@ -136,10 +136,11 @@ __pycache__/
 # committed (docs/specs/implemented/global-now-spinning/global-now-spinning-spec.md §Data).
 public/data/now-spinning/
 
-# Now Spinning tvOS app (#698): XcodeGen generates the project and its Info.plist from
+# Now Spinning tvOS app (#698): XcodeGen generates the project and its Info.plists from
 # now-spinning/tvos/project.yml; Secrets.xcconfig holds the display token and signing team.
 now-spinning/tvos/*.xcodeproj/
 now-spinning/tvos/NowSpinning/Info.plist
+now-spinning/tvos/TopShelf/Info.plist
 now-spinning/tvos/Secrets.xcconfig
 now-spinning/tvos/build/
 xcuserdata/

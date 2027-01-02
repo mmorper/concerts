@@ -90,7 +90,7 @@ final class RecordLibrary {
     static let retryInterval: Duration = .seconds(60)
     /// Older than this, the list comes down rather than show a cover past its time: the Worker sends
     /// none older than four and a quarter hours (COVER_SEND_MS).
-    static let maxAge: TimeInterval = 90 * 60
+    nonisolated static let maxAge: TimeInterval = 90 * 60
     /// New suggestions don't replace the ones he's choosing from.
     static let quiet: TimeInterval = 10 * 60
     /// How long after his last press he's still taken to be using the remote.
@@ -122,6 +122,11 @@ final class RecordLibrary {
     private(set) var presses = 0
     private var picks: [Suggestion] = []
     private var round = 0
+    /// What he chose on the home screen while the list asked for as the app came back is still on its way:
+    /// the new suggestions in it don't push this one out.
+    @ObservationIgnored private var fromHome: Suggestion?
+    /// The list has come since the app came to the front.
+    @ObservationIgnored private var isFresh = false
 
     @ObservationIgnored private var index = RecordSearch()
     @ObservationIgnored private var pressedAt = Date.distantPast
@@ -161,6 +166,25 @@ final class RecordLibrary {
     func look(_ s: Suggestion) {
         pressed()
         page = .look(s.record, reason: s.reason)
+    }
+
+    /// The record he chose on the Apple TV's home screen, now the first of the suggestions, which Back
+    /// leads to. Over a song, it opens over the song, and Back leads to that.
+    func lookFromHome(_ record: ShelfRecord, reason: String, overSong: Bool) {
+        isSearching = false
+        self.overSong = overSong
+        let chosen = Suggestion(record: record, reason: reason)
+        fromHome = isFresh ? nil : chosen
+        putFirst(chosen)
+        look(chosen)
+    }
+
+    private func putFirst(_ s: Suggestion) {
+        picks.removeAll { $0.id == s.id }
+        picks.insert(s, at: 0)
+        // They show three at a time.
+        if picks.count > 3 { picks.removeLast(picks.count % 3) }
+        round = 0
     }
 
     /// The page of a tab he moved to.
@@ -249,6 +273,7 @@ final class RecordLibrary {
         page = .suggestions
         overSong = false
         isSearching = false
+        fromHome = nil
         pressedAt = .distantPast
         inUseTask?.cancel()
         inUse = false
@@ -281,13 +306,17 @@ final class RecordLibrary {
     func stop() {
         refreshTask?.cancel()
         refreshTask = nil
+        fromHome = nil
+        isFresh = false
     }
 
     /// Ask again now, if it's running at all: what was just played shouldn't be suggested.
     func refresh() {
         guard refreshTask != nil else { return }
+        let chosen = fromHome
         stop()
         start()
+        fromHome = chosen
     }
 
     private func load() async -> Bool {
@@ -338,6 +367,9 @@ final class RecordLibrary {
             pickedAt = Date()
             picks = (contents?.picks ?? []).compactMap { p in byID[p.id].map { Suggestion(record: $0, reason: p.reason) } }
             round = 0
+            if let s = fromHome, let now = byID[s.id] { putFirst(Suggestion(record: now, reason: s.reason)) }
         }
+        fromHome = nil
+        isFresh = contents != nil
     }
 }
